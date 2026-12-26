@@ -19,7 +19,6 @@ Raccolta degli appunti del corso di laurea triennale alla Sapienza Università d
 - [Fisica Tecnica](2-anno/Fisica-Tecnica/)
 - [Scienza delle Costruzioni](2-anno/Scienza-delle-Costruzioni/)
 - [Elettrotecnica I](2-anno/Elettrotecnica-I/)
-- [Introduzione all'Energia Nucleare](2-anno/Introduzione-all-Energia-Nucleare/)
 
 ## Terzo anno
 
