@@ -1,0 +1,1154 @@
+% ══════════════════════════════════════════════════════════════════════════════
+	\chapter{Equazioni Non Lineari: Metodi Iterativi}
+% ══════════════════════════════════════════════════════════════════════════════
+
+I metodi per la risoluzione di equazioni non lineari $f(x) = 0$ operano
+costruendo una successione $\{x_k\}$ che, sotto opportune condizioni, converge
+a una radice $x^*$ della funzione.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Ordine di Convergenza}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definizione}[Ordine di convergenza]
+	Sia $\{x_k\}$ una successione convergente a $x^*$, e sia
+	$e_k = x_k - x^*$ l'errore all'iterazione $k$. Si dice che la successione
+	converge con \textbf{ordine} $p \geq 1$ se esiste una costante $C > 0$ (con $C < 1$ nel caso $p = 1$) tale
+	che
+	\begin{equation}\label{eq:ordine_conv}
+		\lim_{k\to\infty} \frac{|e_{k+1}|}{|e_k|^p} = C.
+	\end{equation}
+	La costante $C$ è detta \textbf{costante asintotica dell'errore}.
+\end{definizione}
+
+I casi più importanti sono:
+\begin{itemize}
+	\item \textbf{Convergenza lineare} ($p = 1$): l'errore si riduce di un
+	fattore costante $C < 1$ ad ogni passo. È il caso più lento.
+	\item \textbf{Convergenza quadratica} ($p = 2$): l'errore al passo
+	successivo è proporzionale al \emph{quadrato} dell'errore corrente. La
+	precisione raddoppia (in termini di cifre decimali esatte) ad ogni
+	iterazione.
+\end{itemize}
+
+\subsection{Efficienza computazionale}
+
+L'ordine $p$ da solo non basta a confrontare i metodi: occorre tener conto
+anche del \textbf{costo per iterazione}, misurato dal numero $r$ di
+valutazioni funzionali richieste. L'\textbf{indice di efficienza} è
+\begin{equation}\label{eq:efficienza}
+	E = p^{1/r}.
+\end{equation}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{lccc}
+		\toprule
+		\textbf{Metodo}            & $p$       & $r$ & $E = p^{1/r}$          \\
+		\midrule
+		Bisezione                  & $1$       & $1$ & $1$                    \\
+		Newton--Raphson            & $2$       & $2$ & $\sqrt{2} \approx 1.414$ \\
+		Secanti                    & $\varphi \approx 1.618$ & $1$ & $\varphi \approx 1.618$ \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\noindent Il metodo delle secanti risulta quindi il più \emph{efficiente}:
+raggiunge un ordine superlineare con una sola valutazione di $f$ per passo,
+superando persino Newton in termini di $E$.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Metodo di Bisezione}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsubsection{Idea del metodo}
+
+Il \textbf{metodo di bisezione} è il più semplice e robusto tra i metodi per
+la ricerca di radici. Si basa sul \textbf{Teorema degli Zeri}: se $f$ è
+continua su $[a,b]$ e $f(a)\cdot f(b) < 0$, allora esiste almeno un
+$x^* \in (a,b)$ tale che $f(x^*) = 0$.
+
+Ad ogni iterazione si dimezza l'intervallo di incertezza:
+\begin{enumerate}
+	\item Si calcola il punto medio $x_k = \dfrac{a+b}{2}$.
+	\item Se $f(a)\cdot f(x_k) < 0$ la radice è in $[a, x_k]$: si pone
+	$b \leftarrow x_k$.
+	\item Altrimenti la radice è in $[x_k, b]$: si pone $a \leftarrow x_k$.
+\end{enumerate}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis x line=center,
+			axis y line=center,
+			xlabel={$x$},
+			ylabel={$y$},
+			domain=0:2.5,
+			ymin=-2.5, ymax=3.5,
+			xmin=-0.2, xmax=2.8,
+			samples=100,
+			width=10cm,
+			height=6.5cm,
+			xtick={0, 1, 1.414, 2},
+			xticklabels={$a$, $x_1$, $x^*$, $b$},
+			ytick=\empty,
+			enlargelimits=true,
+			clip=false,
+			every axis x label/.style={at={(ticklabel* cs:1.05)}, anchor=west},
+			every axis y label/.style={at={(ticklabel* cs:1.05)}, anchor=south}
+			]
+
+			\addplot[thick, blue] {x^2 - 2} node[right, pos=0.9] {$f(x)$};
+			\addplot[mark=*, red, mark size=2pt] coordinates {(1.414, 0)};
+			\draw[dashed, gray] (0, -2) -- (0, 0);
+			\draw[dashed, gray] (2, 2) -- (2, 0);
+			\draw[dashed, teal, thick] (1, -1) -- (1, 0);
+			\addplot[mark=*, black, mark size=1.5pt] coordinates {(0, -2)} node[below right] {$f(a)<0$};
+			\addplot[mark=*, black, mark size=1.5pt] coordinates {(2, 2)} node[above left] {$f(b)>0$};
+			\addplot[mark=*, teal, mark size=1.5pt] coordinates {(1, -1)} node[below right] {$f(x_1)<0$};
+			\draw[|<->|, thick, black] (0, 2.8) -- (2, 2.8) node[midway, fill=white] {Intervallo iniziale $[a,b]$};
+			\draw[|<->|, thick, teal] (1, -2.5) -- (2, -2.5) node[midway, fill=white] {Nuovo intervallo $[x_1,b]$};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Visualizzazione della prima iterazione del metodo di bisezione. Si valuta il punto medio $x_1$: poiché $f(x_1) < 0$ ha lo stesso segno di $f(a)$, l'estremo sinistro viene aggiornato e la radice $x^*$ rimane \textbf{intrappolata} nel nuovo sottointervallo $[x_1, b]$.}
+	\label{fig:grafico_bisezione}
+\end{figure}
+
+L'ampiezza dell'intervallo si dimezza ad ogni passo, garantendo la convergenza
+con errore:
+\begin{equation}\label{eq:bis_errore}
+	|x^* - x_k| \leq \frac{b-a}{2^k}.
+\end{equation}
+
+\subsubsection{Criteri di arresto}
+
+\textbf{Stima a priori.} Il numero di iterazioni necessarie per ridurre
+l'errore sotto una soglia $\varepsilon$ è stimabile prima di avviare il
+metodo:
+\begin{equation}\label{eq:bis_iter}
+	k \geq \left\lceil\log_2\!\left(\frac{b-a}{\varepsilon}\right)\right\rceil
+\end{equation}
+
+\textbf{Criteri a posteriori.} In alternativa si può arrestare il ciclo non
+appena si verifica almeno una delle due condizioni:
+\begin{equation}\label{eq:bis_stop}
+	|x_k - x_{k-1}| < \varepsilon \qquad \text{oppure} \qquad |f(x_k)| < \varepsilon.
+\end{equation}
+
+\begin{osservazione}[Insidie dei criteri a posteriori]
+	I due criteri della~\eqref{eq:bis_stop} possono essere individualmente
+	\emph{fuorvianti}:
+	\begin{itemize}
+		\item $|f(x_k)|$ piccolo non implica $x_k$ vicino a $x^*$: se $f$ è
+		molto piatta vicino alla radice, il residuo è già piccolo anche quando
+		la stima è ancora lontana.
+		\item $|x_k - x_{k-1}|$ piccolo non implica che la radice sia stata
+		trovata con precisione: nei metodi delle secanti, di Newton e del punto fisso, in prossimità di radici multiple
+		si possono avere iterati ravvicinati ma lontani da $x^*$ (nella bisezione invece $|x_k - x_{k-1}| = (b-a)/2^k$ controlla direttamente l'errore).
+	\end{itemize}
+	Per robustezza conviene verificare \emph{entrambe} le condizioni, oppure
+	usare la stima a priori~\eqref{eq:bis_iter}.
+\end{osservazione}
+
+\begin{osservazione}[Convergenza garantita ma lenta]
+	La bisezione converge sempre, indipendentemente dalla forma di $f$
+	(purché sia continua e cambi segno). Il suo ordine di convergenza è
+	\textbf{lineare} ($p=1$), con fattore di riduzione costante $1/2$:
+	è il più lento tra i metodi trattati, ma anche il più affidabile.
+\end{osservazione}
+
+\subsubsection{Implementazione MATLAB}
+
+\begin{lstlisting}[style=matlab,
+	caption={Metodo di bisezione per la ricerca di radici.},
+	label={lst:bisezione}]
+	function [k, dist, xn] = Bisezione1(a, b, f, toll, kmax)
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%                         help
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%
+	%   [k, dist, xn] = Bisezione1(a, b, f, toll, kmax);
+	%
+	% Inserire:
+	%   a, b : estremi dell'intervallo (f(a)*f(b) < 0 richiesto)
+	%   f    : function handle della funzione di cui cercare la radice
+	%   toll : tolleranza sull'ampiezza dell'intervallo
+	%   kmax : numero massimo di iterazioni
+	%
+	% Si riceve in output:
+	%   k    : numero di iterazioni eseguite
+	%   dist : vettore degli errori (ampiezza dell'intervallo / 2) per iterazione
+	%   xn   : vettore delle stime successive della radice
+
+	% Controllo preliminare: il teorema degli zeri richiede segni opposti
+	if f(a) * f(b) > 0
+	error('La funzione deve avere segni opposti agli estremi.');
+	end
+
+	err  = +inf;
+	k    = 0;
+	xn   = [];   % Vettore delle stime successive
+	dist = [];   % Vettore degli errori
+
+	while (err > toll) && (k < kmax)
+	k  = k + 1;
+	xk = (a + b) / 2;   % Punto medio dell'intervallo corrente
+	xn(k) = xk;
+
+	% Errore stimato come semiampiezza dell'intervallo
+	err     = (b - a) / 2;
+	dist(k) = err;
+
+	% Aggiornamento dell'intervallo secondo il segno di f nel punto medio
+	if f(xk) == 0        % Radice esatta trovata
+	return;
+	elseif f(a) * f(xk) < 0
+	b = xk;          % Radice nell'intervallo sinistro [a, xk]
+	else
+	a = xk;          % Radice nell'intervallo destro  [xk, b]
+	end
+	end
+
+	% Conversione in vettori colonna per uniformita' con gli altri metodi
+	xn   = xn';
+	dist = dist';
+	end
+\end{lstlisting}
+
+\subsubsection{Note sull'implementazione}
+
+\textbf{Errore.} La funzione usa come errore la semiampiezza
+$\frac{b-a}{2}$ dell'intervallo corrente, che dalla~\eqref{eq:bis_errore} è una
+stima garantita (per eccesso) della distanza dalla radice reale.
+
+\textbf{Uscita anticipata.} Se $f(x_k) = 0$ esattamente, la funzione esce
+con \texttt{return} prima di completare il ciclo: questa condizione è
+numericamente rara.
+
+\textbf{Output colonna.} \texttt{xn} e \texttt{dist} vengono trasposte in
+vettori colonna alla fine, per coerenza con gli altri metodi e per facilitare
+la costruzione della tabella riepilogativa.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Metodo delle Approssimazioni Successive (Punto unito)}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Idea del metodo}
+
+L'idea è riscrivere l'equazione $f(x) = 0$ nella forma equivalente
+\begin{equation}
+	x = \varphi(x),
+\end{equation}
+dove $\varphi : [a,b] \to \mathbb{R}$ è detta \textbf{funzione di iterazione}.
+A partire da un punto iniziale $x_0$, si costruisce la successione
+\begin{equation}\label{eq:punto_fisso}
+	x_{k+1} = \varphi(x_k), \qquad k = 0, 1, 2, \dots
+\end{equation}
+I punti uniti di $\varphi$ (cioè i valori $x^*$ tali che $\varphi(x^*) = x^*$)
+coincidono con le radici di $f$.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines=left,
+			xlabel={$x$},
+			ylabel={$y$},
+			xmin=1, xmax=1.7,
+			ymin=1, ymax=1.6,
+			domain=1:1.7,
+			samples=100,
+			width=10cm,
+			height=8cm,
+			xtick={1.1, 1.365, 1.472},
+			xticklabels={$x_0$, $x^*$, $x_1$},
+			ytick={1.365},
+			yticklabels={$x^*$},
+			enlargelimits=false,
+			clip=true,
+			every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+			every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south}
+			]
+
+			\addplot[thick, dashed, gray] {x} node[pos=0.85, below right] {$y=x$};
+			\addplot[thick, blue] {0.5*sqrt(10 - x^3)} node[pos=0.1, below left] {$y = \varphi(x)$};
+			\addplot[mark=*, red, mark size=2pt] coordinates {(1.365, 1.365)};
+			\draw[dotted, gray] (1.1, 1) -- (1.1, 1.472);
+			\draw[->, teal, thick] (1.1, 1.472) -- (1.472, 1.472) node[midway, above] {\scriptsize $x_1$};
+			\draw[->, teal, thick] (1.472, 1.472) -- (1.472, 1.305);
+			\draw[->, teal, thick] (1.472, 1.305) -- (1.305, 1.305) node[midway, below] {\scriptsize $x_2$};
+			\draw[->, teal, thick] (1.305, 1.305) -- (1.305, 1.396);
+			\draw[->, teal, thick] (1.305, 1.396) -- (1.396, 1.396) node[midway, above] {\scriptsize $x_3$};
+			\draw[dotted, gray] (1.472, 1) -- (1.472, 1.305);
+			\draw[dotted, gray] (1.365, 1) -- (1.365, 1.365);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Interpretazione geometrica del metodo (diagramma a ragnatela) applicato a $\varphi(x) = \frac{1}{2}\sqrt{10 - x^3}$. A partire da $x_0$, si calcola il valore sulla curva $\varphi(x)$ e lo si proietta sull'asse delle ascisse \textbf{rimbalzando} sulla bisettrice $y=x$. Poiché $\varphi'(x) < 0$, la successione non converge in modo monotono, ma forma una \textbf{spirale} che intrappola progressivamente il punto fisso $x^*$.}
+	\label{fig:grafico_punto_unito}
+\end{figure}
+\vspace{-2em}
+
+\begin{teorema}[\textbf{Condizione sufficiente di convergenza}]
+	\vspace{1cm}
+
+	Sia $\varphi \in C^1[a,b]$ con $ a \le \varphi(x) \le b, \quad \forall x \in [a,b] $.
+	Se esiste $\lambda \in (0,1)$ tale che $|\varphi'(x)| \leq \lambda$ per ogni
+	$x \in [a,b]$, allora:
+	\begin{enumerate}
+		\item esiste un \textbf{unico} punto unito $x^* \in [a,b]$;
+		\item la successione converge a $x^*$ per
+		qualsiasi scelta di $x_0 \in [a,b]$.
+	\end{enumerate}
+\end{teorema}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.5, >=stealth]
+
+    % 1. Assi e griglia di base
+    \draw[->, thick] (-0.5, 0) -- (6.5, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.5) -- (0, 4.5) node[above] {$y$};
+
+    % 2. Vincolo dei valori: a <= phi(x) <= b
+    % Definiamo visivamente a=1 e b=3.5
+    \draw[dashed, thick, black!60] (-0.5, 1) node[left, black] {$a$} -- (6.2, 1);
+    \draw[dashed, thick, black!60] (-0.5, 3.5) node[left, black] {$b$} -- (6.2, 3.5);
+    
+    % Ombreggiatura leggera per l'area di validità della funzione (codominio)
+    \fill[blue, opacity=0.03] (-0.5, 1) rectangle (6.2, 3.5);
+
+    % 3. Grafico della funzione phi(x)
+    % Usiamo la funzione phi(x) = 2.25 + 0.8*sin(x).
+    % Questa curva è limitata in [1.45, 3.05] (rispetta il vincolo a,b).
+    % La sua derivata è limitata in [-0.8, 0.8] (rispetta il vincolo -1,1).
+    \draw[thick, blue, domain=0:6.2, samples=100]
+        plot (\x, {2.25 + 0.8*sin(\x * 180 / 3.14159)});
+    \node[blue, right] at (6.2, {2.25 + 0.8*sin(6.2 * 180 / 3.14159)}) {$\phi(x)$};
+
+    % 4. Vincolo della derivata: -1 <= phi'(x) <= 1
+    % Scegliamo un punto P(x0, y0) per analizzare le pendenze, es. x0 = 3.14159 (pi greco)
+    % In x = pi, si ottiene y = 2.25 e phi'(pi) = -0.8
+    \coordinate (P) at (3.14159, 2.25);
+    \fill[black] (P) circle (1.5pt) node[anchor=north east] {$P$};
+
+    % Cono delle pendenze ammissibili (tra -45 e 45 gradi geometrici)
+    % Mostriamo l'area entro cui la curva DEVE rimanere partendo dal punto P
+    \fill[red, opacity=0.08] (P) -- ++(1.2, 1.2) -- ++(0, -2.4) -- cycle;
+    \fill[red, opacity=0.08] (P) -- ++(-1.2, 1.2) -- ++(0, -2.4) -- cycle;
+
+    % Linee limite della derivata (phi' = 1 e phi' = -1)
+    \draw[dashed, red] (P) -- ++(1.2, 1.2) node[font=\footnotesize, anchor=west] {$\phi' = 1$};
+    \draw[dashed, red] (P) -- ++(1.2, -1.2) node[font=\footnotesize, anchor=south west, yshift=-1pt] {$\phi' = -1$};
+    \draw[dashed, red] (P) -- ++(-1.2, 1.2);
+    \draw[dashed, red] (P) -- ++(-1.2, -1.2);
+
+    % Tangente effettiva alla curva nel punto P
+    % Dato che la pendenza analitica calcolata è -0.8
+    \draw[thick, green!60!black] (P) -- ++(1.2, -0.96) node[font=\footnotesize, anchor=north] {Tangente};
+    \draw[thick, green!60!black] (P) -- ++(-1.2, 0.96);
+
+	\end{tikzpicture}
+\caption{Visualizzazione delle condizioni di convergenza per il metodo delle approssimazioni successive. La funzione $\phi(x)$ (in blu) è limitata tra $a$ e $b$ (linee tratteggiate orizzontali) e la sua derivata è limitata in modulo da $\lambda < 1$ (area rossa). Queste condizioni garantiscono che ogni iterazione rimanga intrappolata in un intervallo che si restringe progressivamente attorno al punto fisso $x^*$.}
+\label{fig:condizioni_convergenza_punto_unito}
+\end{figure}
+\subsubsection{Stime di arresto}
+
+Sotto le ipotesi del Teorema di convergenza, con $\lambda = \max_{[a,b]}|\varphi'|$,
+valgono le seguenti stime dell'errore:
+\begin{align}
+	|e_k| &\leq \frac{\lambda}{1-\lambda}\,|x_k - x_{k-1}|
+	\label{eq:pu_posteriori} \tag{a posteriori}\\[4pt]
+	|e_k| &\leq \frac{\lambda^k}{1-\lambda}\,(b-a)
+	\label{eq:pu_priori} \tag{a priori}
+\end{align}
+La costante $\lambda = \max_{[a,b]}|\varphi'(x)|$ è il \textbf{fattore di
+contrazione}: quanto più è piccola, tanto più rapidamente converge il metodo.
+
+Per garantire $|e_k| \leq \varepsilon$ a priori si impone
+$\dfrac{\lambda^k}{1-\lambda}|x_1 - x_0|\leq\varepsilon$, da cui:
+\[
+	k \;\geq\;
+	\frac{\ln\!\left(\dfrac{\varepsilon\,(1-\lambda)}{|x_1 - x_0|}\right)}{\ln(\lambda)}.
+\]
+Poiché $x_1 = \varphi(x_0)$, il valore $|x_1 - x_0|=|\varphi(x_0)-x_0|$
+è noto già dopo il primo passo. Maggiorando con l'ampiezza dell'intervallo,
+$|x_1 - x_0| \leq b-a$, si ottiene la stima più conservativa:
+\[
+	k \;\geq\;
+	\frac{\ln\!\left(\dfrac{\varepsilon\,(1-\lambda)}{b-a}\right)}{\ln(\lambda)}.
+\]
+
+
+\subsubsection{Scelta di $\varphi$.} 
+Non esiste un modo unico di riscrivere
+$f(x) = 0$ come $x = \varphi(x)$: per $f(x) = x^3 + 4x^2 - 10$
+una scelta naturale è
+\begin{equation}
+	\varphi(x) = \frac{1}{2}\sqrt{10 - x^3},
+\end{equation}
+ottenuta isolando $x$ da $4x^2 = 10 - x^3$ e prendendo la radice positiva.
+
+\subsubsection{Implementazione MATLAB}
+\label{sec:appross_succ_codice}
+
+\begin{lstlisting}[style=matlab,
+	caption={Funzione \texttt{approssimazioni\_successive.m}: metodo del punto fisso.},
+	label={lst:appross_succ_function}]
+	function [radice, errore] = approssimazioni_successive(x0, phi, toll, k_max)
+	% APPROSSIMAZIONI_SUCCESSIVE  Risolve x = phi(x) tramite iterazione
+	% di punto fisso: x_{k+1} = phi(x_k), a partire da x0.
+	%
+	% INPUT:
+	%   x0     - approssimazione iniziale
+	%   phi    - function handle della funzione di iterazione phi(x)
+	%   toll   - tolleranza sull'errore (differenza tra iterate successive)
+	%   k_max  - numero massimo di iterazioni consentite
+	%
+	% OUTPUT:
+	%   radice - approssimazione della radice trovata
+	%   errore - errore stimato all'ultima iterazione effettuata
+
+	x_old  = x0;
+	errore = toll + 1;   % valore fittizio per entrare nel ciclo
+	k      = 0;
+
+	while errore > toll && k < k_max
+	x_new  = phi(x_old);     % nuova iterata: x_{k+1} = phi(x_k)
+	errore = abs(x_new - x_old);
+	x_old  = x_new;
+	k      = k + 1;
+	end
+
+	radice = x_old;
+
+	if k == k_max && errore > toll
+	warning(['Numero massimo di iterazioni raggiunto ', ...
+	'senza convergenza alla tolleranza richiesta.']);
+	else
+	fprintf('Convergenza raggiunta in %d iterazioni.\n', k);
+	end
+	end
+\end{lstlisting}
+
+\begin{lstlisting}[style=matlab,
+	caption={Metodo delle approssimazioni successive con verifica grafica.},
+	label={lst:appross_succ}]
+	clc; clear; close all;
+
+	%% Definizione della funzione e della funzione di iterazione
+	f   = @(x) x.^3 + 4*x.^2 - 10;
+	phi = @(x) (1/2)*(10 - x.^3).^(1/2);
+
+	%% Calcolo simbolico delle derivate per verificare le condizioni
+	syms x
+	f_sym   = f(x);
+	phi_sym = phi(x);
+	df_sym  = diff(f_sym,   x);   % f'(x): individua intervalli di monotonia
+	dphi_sym= diff(phi_sym, x);   % phi'(x): controlla il fattore di contrazione
+
+	df   = matlabFunction(df_sym);
+	dphi = matlabFunction(dphi_sym);
+
+	%% Figura 1: f(x) e phi(x) sull'intervallo [1,2]
+	figure;
+	fplot(f,   [1, 2], 'r', 'LineWidth', 1.5);
+	hold on;
+	fplot(phi, [1, 2], 'b', 'LineWidth', 1.5);
+	fplot(@(x) x, [1, 2], 'b--', 'LineWidth', 1.2);
+	hold off;
+	grid on;
+	title('f(x) e \phi(x) su [1,2]');
+	legend('f(x)', '\phi(x)', 'y = x', 'Location', 'best');
+
+	%% Figura 2: phi'(x) con banda di contrazione (-1,1)
+	figure;
+	fplot(dphi, [1, 2], 'b', 'LineWidth', 1.5);
+	hold on;
+	yline( 1, 'k--', 'LineWidth', 1.2);
+	yline(-1, 'k--', 'LineWidth', 1.2);
+	hold off;
+	grid on;
+	title("\phi'(x): verifica della condizione di contrazione");
+	legend("\phi'(x)", '|L| = 1', 'Location', 'best');
+
+	%% Metodo delle approssimazioni successive
+	toll  = 1e-11;
+	x0    = 1.3;
+	k_max = 35;
+	[radice, errore] = approssimazioni_successive(x0, phi, toll, k_max);
+	fprintf('La radice vale %g con errore %g\n', radice, errore);
+
+	%% Confronto con fzero (riferimento)
+	radice_check = fzero(f, 1.3);
+	fprintf('Radice calcolata con fzero = %g\n', radice_check);
+
+	%% Marcatura della radice sul grafico di f(x)
+	figure(1);
+	hold on;
+	plot(radice_check, 0, 'or', 'MarkerSize', 8, 'LineWidth', 2);
+	plot(radice,       0, 'db', 'MarkerSize', 8, 'LineWidth', 2);
+	legend('f(x)', '\phi(x)', 'y = x', 'fzero', 'App. successive', ...
+	'Location', 'best');
+	hold off;
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Metodo delle Tangenti (Newton-Raphson)}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Idea del metodo}
+
+Il \textbf{metodo delle tangenti}, noto anche come metodo di Newton-Raphson, è
+il più rapido (ordine di convergenza più alto) tra i metodi classici per la risoluzione di equazioni non
+lineari. L'idea è approssimare localmente $f$ con la sua retta tangente in
+$x_k$ e prendere lo zero di questa retta come nuova iterata:
+\begin{equation}\label{eq:newton}
+	x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}, \qquad k = 0, 1, 2, \dots
+\end{equation}
+Geometricamente, si traccia la tangente alla curva in $(x_k, f(x_k))$ e si
+prende come $x_{k+1}$ il punto in cui essa interseca l'asse delle $x$.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+    \begin{axis}[
+        axis x line=bottom,
+        axis y line=left,
+        xlabel={$x$},
+        ylabel={$y$},
+        ymin=-0.5, ymax=3,
+        xmin=0.4, xmax=1.7,
+        domain=0.5:1.6,
+        samples=100,
+        width=12cm,
+        height=8cm,
+        xtick={0.693, 0.723, 0.946, 1.5},
+        xticklabels={$x^*$, $x_2$, $x_1$, $x_0$},
+        ytick=\empty,
+        enlargelimits=true,
+        clip=true,
+        every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+        every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+        % --- CONFIGURAZIONE LEGENDA ---
+        legend pos=north west,
+        legend style={
+            draw=black,          % Bordo nero in stile MATLAB
+            fill=white,          % Sfondo opaco
+            font=\small,         % Dimensione del carattere bilanciata
+            cells={anchor=west}  % Allineamento del testo a sinistra
+        }
+        ]
+
+        % Asse orizzontale
+        \addplot[black, thin, forget plot] {0} node[right] {$y = 0$};
+        
+        % Funzione principale f(x) (esclusa dalla legenda)
+        \addplot[thick, blue, forget plot] {exp(x) - 2} node[pos=0.85, left] {$f(x)$};
+        
+        % Punto della radice
+        \addplot[mark=*, red, mark size=2pt, forget plot] coordinates {(0.693, 0)}
+            node[below left, red] {$x^*$};
+            
+        % Tratteggio e punto per x0
+        \draw[dashed, gray] (1.5, 0) -- (1.5, 2.481);
+        \addplot[mark=*, black, mark size=1.5pt, forget plot] coordinates {(1.5, 2.481)}
+            node[right] {$(x_0, f(x_0))$};
+            
+        % --- PRIMA TANGENTE (x0) ---
+        \addplot[thick, teal, domain=0.85:1.55] {4.481*(x - 1.5) + 2.481};
+        \addlegendentry{Tangente in $x_0$} % Assegnazione automatica per il teal
+        
+        % Freccia direzionale (aggiunto il punto e virgola mancante)
+        \draw[->, teal, thick] (1.5, 2.481) -- (0.946, 0);
+        
+        % Tratteggio e punto per x1
+        \draw[dashed, gray] (0.946, 0) -- (0.946, 0.576);
+        \addplot[mark=*, black, mark size=1.5pt, forget plot] coordinates {(0.946, 0.576)}
+            node[right] {\scriptsize $(x_1, f(x_1))$};
+            
+        % --- SECONDA TANGENTE (x1) ---
+        \addplot[thick, orange, domain=0.65:1.05] {2.576*(x - 0.946) + 0.576};
+        \addlegendentry{Tangente in $x_1$} % Assegnazione automatica per l'orange
+        
+        % Freccia direzionale (aggiunto il punto e virgola mancante)
+        \draw[->, orange, thick] (0.946, 0.576) -- (0.723, 0);
+        
+        % Tratteggio per x2
+        \draw[dashed, gray] (0.723, 0) -- (0.723, 0.06);
+
+    \end{axis}
+\end{tikzpicture}
+	\caption{Interpretazione geometrica del metodo delle tangenti applicato a $f(x) = e^x - 2$. A partire da $x_0$ si traccia la tangente alla curva e la si interseca con l'asse delle ascisse, ottenendo $x_1$; ripetendo il procedimento in $x_1$ si ottiene $x_2$, già molto vicino alla radice $x^*$.}
+	\label{fig:grafico_tangenti}
+\end{figure}
+
+\begin{teorema}[\textbf{Convergenza di Newton-Raphson}]
+	Supponiamo che:
+	\begin{itemize}
+		\item $f(a)f(b) < 0$ (cambio di segno su $[a,b]$);
+		\item $f \in C^2[a,b]$;
+		\item $f'(x) \neq 0$ per ogni $x \in [a,b]$ (la funzione è strettamente monotona);
+		\item $f''(x)$ non cambia segno su $[a,b]$ (la funzione non cambia concavità);
+		\item $x_0$ è l'\textbf{estremo di Fourier}, ossia il punto di $\{a,b\}$
+		in cui $f(x_0)\cdot f''(x_0) > 0$.
+	\end{itemize}
+	Allora:
+	\begin{enumerate}
+		\item esiste un'unica radice $x^* \in [a,b]$;
+		\item la successione~\eqref{eq:newton} è \textbf{monotona} e \textbf{converge}
+		a $x^*$;
+		\item la convergenza è \textbf{quadratica}.
+	\end{enumerate}
+\end{teorema}
+
+
+\subsubsection{Implementazione MATLAB}
+\label{sec:tangenti_codice}
+
+L'esercizio risolve l'equazione non lineare
+\begin{equation}\label{eq:newton_eq}
+	Y(x) = e^x + \frac{0.435}{x}\bigl(e^x - 1\bigr) - 1.564 = 0,
+\end{equation}
+che ha una radice nell'intervallo $(0, 1]$.
+
+\begin{lstlisting}[style=matlab,
+	caption={Metodo delle tangenti (Newton-Raphson) per equazioni non lineari.},
+	label={lst:tangenti}]
+	clear; clc; close all;
+
+	%% Definizione della funzione e calcolo simbolico delle derivate
+	Y = @(x) exp(x) + (0.435./x).*(exp(x)-1) - 1.564;
+
+	syms x
+	Y_sym  = sym(Y);
+	dY_sym  = diff(Y_sym, x);     % Y'(x): necessaria per Newton
+	ddY_sym = diff(Y_sym, x, 2);  % Y''(x): usata per la condizione di Fourier
+
+	dY  = matlabFunction(dY_sym);
+	ddY = matlabFunction(ddY_sym);
+
+	%% Ricerca automatica dell'intervallo di separazione [a,b]
+	xx   = 1e-6:0.2:1;
+	n    = length(xx);
+	for i = 1:n-1
+	if Y(xx(i))*Y(xx(i+1)) < 0
+	a = xx(i);  b = xx(i+1);
+	break;
+	elseif Y(xx(i))*Y(xx(i+1)) == 0
+	radice = xx(i);
+	break;
+	end
+	end
+	fprintf("Intervallo di separazione: [%.1f, %.1f]\n", a, b);
+
+	%% Grafici di Y, Y' e Y'' sull'intervallo [a,b]
+	figure;
+	fplot(Y,   [a, b], 'r', 'LineWidth', 1.5);
+	grid on; title("Y(x)");   xlabel("x"); ylabel("Y(x)");
+
+	figure;
+	fplot(dY,  [a, b], 'b', 'LineWidth', 1.5);
+	grid on; title("Y'(x)");  xlabel("x"); ylabel("Y'(x)");
+
+	figure;
+	fplot(ddY, [a, b], 'b', 'LineWidth', 1.5);
+	grid on; title("Y''(x)"); xlabel("x"); ylabel("Y''(x)");
+
+	%% Selezione dell'estremo di Fourier
+	x0 = b;
+	fprintf("Estremo di Fourier: x0 = %g\n", x0);
+
+	%% Metodo delle tangenti (Newton-Raphson)
+	toll   = 0.5e-5;
+	iter   = 0;
+	errore = inf;
+
+	while errore > toll
+	xnew   = x0 - Y(x0)/dY(x0);
+	errore  = abs(xnew - x0);
+	iter   = iter + 1;
+	x0     = xnew;
+	fprintf("Iter %2i | x = %.8f | errore = %e\n", iter, xnew, errore);
+	end
+
+	%% Marcatura della radice sul grafico di Y(x)
+	figure(1);
+	hold on;
+	plot(xnew, 0, 'or', 'MarkerSize', 8, 'LineWidth', 2, ...
+	'DisplayName', 'Radice (Newton)');
+	legend('Y(x)', 'Radice (Newton)', 'Location', 'best');
+	hold off;
+	exportgraphics(gcf, 'Grafico_radice_metodo_tangenti.png');
+\end{lstlisting}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{Grafico_radice_metodo_tangenti.png}\\[6pt]
+	\caption{Grafico della funzione $Y(x)$}
+	\label{fig:tangenti}
+\end{figure}
+\newpage
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Metodo delle Secanti}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsubsection{Idea del metodo}
+
+Il \textbf{metodo delle secanti} approssima la derivata di $f$ con un rapporto
+incrementale tra i due ultimi iterati, evitando il calcolo esplicito di
+$f'(x)$ richiesto dal metodo di Newton. Dati due punti iniziali $x_0$ e $x_1$,
+la formula iterativa è:
+\begin{equation}\label{eq:secanti}
+	x_{k+1} = x_k - f(x_k)\,\frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}.
+\end{equation}
+Geometricamente, $x_{k+1}$ è l'intersezione con l'asse $x$ della retta
+(secante) passante per i punti $(x_{k-1}, f(x_{k-1}))$ e $(x_k, f(x_k))$.
+\begin{figure}[H]
+	\centering
+\begin{tikzpicture}
+    \begin{axis}[
+        axis x line=bottom,
+        axis y line=left,
+        xlabel={$x$},
+        ylabel={$y$},
+        ymin=-0.8, ymax=3.5,
+        xmin=1.0, xmax=2.3, % Leggermente ampliato per ospitare la scritta y=0
+        domain=1.0:2.15,
+        samples=100,
+        width=12.5cm,
+        height=8.5cm,
+        xtick={1.26, 1.317, 1.446, 1.8, 2.0},
+        xticklabels={$x^*$, $x_3$, $x_2$, $x_1$, $x_0$},
+        ytick=\empty,
+        enlargelimits=true,
+        clip=true,
+        every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+        every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+        % --- CONFIGURAZIONE LEGENDA ---
+        legend pos=north west,
+        legend style={
+            draw=black,
+            fill=white,
+            font=\small,
+            cells={anchor=west}
+        }
+        ]
+
+        % Linea di riferimento orizzontale e indicazione esplicita
+        \addplot[black, thin, forget plot] {0};
+        \node[right, font=\small] at (2.15, 0) {$y=0$};
+        
+        % Funzione principale f(x)
+        \addplot[thick, blue, forget plot] {0.5*x^3 - 1} node[pos=0.85, left] {$f(x)$};
+        
+        % Punto della radice esatta
+        \addplot[mark=*, red, mark size=2pt, forget plot] coordinates {(1.26, 0)}
+            node[below left, red] {$x^*$};
+            
+        % Tratteggio e pallini per i punti di partenza (etichette testuali rimosse)
+        \draw[dashed, gray] (2.0, 0) -- (2.0, 3.0);
+        \addplot[mark=*, black, mark size=1.5pt, forget plot] coordinates {(2.0, 3.0)};
+            
+        \draw[dashed, gray] (1.8, 0) -- (1.8, 1.916);
+        \addplot[mark=*, black, mark size=1.5pt, forget plot] coordinates {(1.8, 1.916)};
+            
+        % --- PRIMA SECANTE ---
+        \addplot[thick, teal, domain=1.35:2.1] {5.42*x - 7.84};
+        \addlegendentry{Prima secante}
+        
+        \draw[->, teal, thick] (1.8, 1.916) -- (1.446, 0);
+           
+            
+        % Tratteggio e pallino per x2
+        \draw[dashed, gray] (1.446, 0) -- (1.446, 0.513);
+        \addplot[mark=*, black, mark size=1.5pt, forget plot] coordinates {(1.446, 0.513)};
+            
+        % --- SECONDA SECANTE ---
+        \addplot[thick, orange, domain=1.2:1.9] {3.9687*x - 5.2277};
+        \addlegendentry{Seconda secante}
+        
+        \draw[->, orange, thick] (1.446, 0.513) -- (1.317, 0);
+            
+            
+        % Tratteggio per x3
+        \draw[dashed, gray] (1.317, 0) -- (1.317, 0.142);
+
+    \end{axis}
+\end{tikzpicture}
+	\caption{Interpretazione geometrica del metodo delle secanti. Nel primo passo si usa la retta passante per $x_0$ e $x_1$ per trovare $x_2$. Nel passo successivo, l'algoritmo \textbf{dimentica} $x_0$ e traccia una nuova secante per $x_1$ e $x_2$, trovando $x_3$. Si osserva visivamente la convergenza superlineare verso la radice $x^*$.}
+	\label{fig:grafico_secanti}
+\end{figure}
+
+
+\begin{teorema}[\textbf{Convergenza del metodo delle secanti}]
+	Supponiamo che $f, f', f'' \in C[a,b]$, che $f'(x) \neq 0$ in $[a,b]$, e
+	che $x_0, x_1$ appartengano a un intorno $J$ di $x^*$ sufficientemente
+	piccolo. Allora la successione~\eqref{eq:secanti} converge a $x^*$ con
+	ordine superlineare
+	\begin{equation}
+		p = \frac{1+\sqrt{5}}{2} \approx 1.618,
+	\end{equation}
+	purché $f''(x^*) \neq 0$.
+\end{teorema}
+
+\begin{osservazione}[Ordine di convergenza]
+	Il metodo delle secanti converge con ordine superlineare
+	$p = \varphi \approx 1.618$ (rapporto aureo), intermedio tra il metodo
+	di bisezione ($p=1$) e Newton-Raphson ($p=2$). Non garantisce la
+	convergenza globale: la scelta dei punti iniziali $x_0$, $x_1$
+	influenza fortemente il comportamento del metodo.
+\end{osservazione}
+
+\subsubsection{Implementazione MATLAB}
+
+\begin{lstlisting}[style=matlab,
+	caption={Metodo delle secanti per la ricerca di radici.},
+	label={lst:secanti}]
+	function [iter, dist, xn] = secanti(x0, x1, f, toll, kmax)
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%                         help
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%
+	%   [iter, dist, xn] = secanti(x0, x1, f, toll, kmax);
+	%
+	% Inserire:
+	%   x0, x1 : due punti iniziali distinti
+	%   f      : function handle della funzione
+	%   toll   : tolleranza sull'incremento |x_{k+1} - x_k|
+	%   kmax   : numero massimo di iterazioni
+	%
+	% Si riceve in output:
+	%   iter : vettore colonna degli indici di iterazione (1, 2, ..., k)
+	%   dist : vettore colonna degli errori |x_{k+1} - x_k| per iterazione
+	%   xn   : vettore colonna delle stime successive della radice
+
+	k   = 0;
+	err = +inf;
+
+	while (err > toll) && (k < kmax)
+	k = k + 1;
+
+	xnew = x0 - (f(x0) * (x1 - x0)) / (f(x1) - f(x0));
+
+	x0 = x1;
+	x1 = xnew;
+
+	err     = abs(x1 - x0);
+	dist(k) = err;
+	xn(k)   = xnew;
+	end
+
+	fprintf('\n\nIterazioni eseguite = %i\n', k);
+
+	xn   = xn';
+	dist = dist';
+	iter = (1:k)';
+	end
+\end{lstlisting}
+
+\subsubsection{Note sull'implementazione}
+
+\textbf{Due punti iniziali.} A differenza della bisezione, il metodo delle
+secanti non richiede che $f(x_0)$ e $f(x_1)$ abbiano segni opposti: i due
+punti sono semplicemente i due ``ultimi noti'' usati per costruire la secante.
+
+\textbf{Aggiornamento scorrevole.} Ad ogni passo si scarta il punto più
+vecchio (\texttt{x0 $\leftarrow$ x1}, \texttt{x1 $\leftarrow$ xnew}),
+mantenendo sempre una finestra di ampiezza 2 sulla successione.
+
+\textbf{Errore.} Si usa $|x_{k+1} - x_k|$ come stima dell'errore: è una
+misura dello scarto tra iterati consecutivi, non una stima garantita della
+distanza dalla radice vera (a differenza della bisezione).
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Esercizio 3: Radici di un'Equazione Non Lineare}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Descrizione del problema}
+
+Si vuole trovare la radice reale della funzione
+\begin{equation}\label{eq:f_es3}
+	f(x) = \bigl(x^3 - 3x + 2\bigr)\,e^x,
+\end{equation}
+applicando e confrontando i tre metodi iterativi: \textbf{approssimazioni
+	successive}, \textbf{bisezione} e \textbf{secanti}. Poiché $e^x > 0$ per
+ogni $x \in \mathbb{R}$, gli zeri di $f$ coincidono con quelli del polinomio
+$p(x) = x^3 - 3x + 2$, che si fattorizza come:
+\[
+p(x) = (x-1)^2(x+2).
+\]
+Le radici sono dunque $x^* = 1$ (radice doppia) e $x^* = -2$.
+L'analisi grafica (Figure~\ref{fig:es3_globale}) permette
+di individuare gli intervalli di separazione da fornire ai metodi.
+
+\subsection{Dati e parametri}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{llc}
+		\toprule
+		\textbf{Parametro} & \textbf{Descrizione} & \textbf{Valore} \\
+		\midrule
+		\texttt{toll}  & Tolleranza sull'errore          & $10^{-5}$ \\
+		\texttt{kmax}  & Numero massimo di iterazioni    & $40$ \\
+		\texttt{x0}    & Punto iniziale (secanti/appross.) & $-1.8$ \\
+		\texttt{x1}    & Secondo punto iniziale (secanti)  & $2.2$ \\
+		\texttt{a}, \texttt{b} & Intervallo bisezione     & $[-3,\,-1.5]$ \\
+		$\phi(x)$      & Funzione di punto fisso         & $\sqrt[3]{3x-2}$ \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\subsection{Implementazione MATLAB}
+
+Per costruire la tabella di confronto serve una versione della funzione
+\texttt{approssimazioni\_successive} che restituisca, come \texttt{Bisezione1}
+e \texttt{secanti}, i vettori colonna delle iterazioni, degli errori e delle
+stime successive.
+
+\begin{lstlisting}[style=matlab,
+	caption={Funzione \texttt{approssimazioni\_successive1.m}: punto fisso con vettori in uscita.},
+	label={lst:appross_succ1}]
+	function [iter, dist, xn] = approssimazioni_successive1(x0, phi, toll, kmax)
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%                         help
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%
+	%   [iter, dist, xn] = approssimazioni_successive1(x0, phi, toll, kmax);
+	%
+	% Inserire:
+	%   x0   : approssimazione iniziale
+	%   phi  : function handle della funzione di iterazione phi(x)
+	%   toll : tolleranza sull'incremento |x_{k+1} - x_k|
+	%   kmax : numero massimo di iterazioni
+	%
+	% Si riceve in output:
+	%   iter : vettore colonna degli indici di iterazione (1, 2, ..., k)
+	%   dist : vettore colonna degli errori |x_{k+1} - x_k| per iterazione
+	%   xn   : vettore colonna delle stime successive della radice
+
+	k   = 0;
+	err = +inf;
+
+	while (err > toll) && (k < kmax)
+	k = k + 1;
+
+	xnew = phi(x0);     % nuova iterata: x_{k+1} = phi(x_k)
+
+	err     = abs(xnew - x0);
+	dist(k) = err;
+	xn(k)   = xnew;
+
+	x0 = xnew;
+	end
+
+	if err > toll
+	warning('Numero massimo di iterazioni raggiunto senza convergenza.');
+	end
+
+	xn   = xn';
+	dist = dist';
+	iter = (1:k)';
+	end
+\end{lstlisting}
+
+\begin{lstlisting}[style=matlab,
+	caption={Confronto tra bisezione, secanti e approssimazioni successive
+		per le radici di $f(x)=(x^3-3x+2)e^x$.},
+	label={lst:es3}]
+	clc; close all; clear;
+
+	% Definizione della funzione
+	f = @(x) (x.^3 - 3*x + 2) .* exp(x);
+
+	% Grafico globale della funzione
+	figure;
+	fplot(f, 'r');
+	title('Grafico di f(x) = (x^3 - 3x + 2) * exp(x)');
+	xlabel('x'); ylabel('f(x)');
+	grid on;
+	axis([-inf +inf -1 1]);
+	yline(0, 'b');
+
+	% Zoom sugli intervalli di separazione delle radici
+	figure;
+	subplot(2,1,1);
+	fplot(f, [-2.5, -1.5], 'r', 'LineWidth', 1.5);
+	title("f(x) nell'intervallo [-2.5, -1.5]");
+	xlabel('x'); ylabel('f(x)'); grid on;
+
+	subplot(2,1,2);
+	fplot(f, [0.5, 1.5], 'b', 'LineWidth', 1.5);
+	title("f(x) nell'intervallo [0.5, 1.5]");
+	xlabel('x'); ylabel('f(x)'); grid on;
+
+	% Parametri comuni
+	toll = 1e-5;
+	kmax = 40;
+	x0   = -1.8;
+	x1   =  2.2;
+	a    = -3;
+	b    = -1.5;
+	phi  = @(x) nthroot(3*x - 2, 3);   % phi'(-2) = 1/4: converge a x* = -2
+
+	% Applicazione dei tre metodi (radice x* = -2)
+	[iter_pu, dist_pu, xn_pu] = approssimazioni_successive1(x0, phi, toll, kmax);
+	[k,       dist_bi, xn_bi] = Bisezione1(a, b, f, toll, kmax);
+	iter_bi = (1:k)';
+	[iter_se, dist_se, xn_se] = secanti(x0, x1, f, toll, kmax);
+
+	% Valori di f nelle stime finali di ciascun metodo
+	f_se = f(xn_se);
+	f_bi = f(xn_bi);
+	f_pu = f(xn_pu);
+
+	% Aggiunta del punto soluzione (secanti) al grafico globale
+	figure(1);
+	hold on;
+	plot(xn_se(end), 0, 'og', 'LineWidth', 4);
+	exportgraphics(gcf, 'Grafico_esercizio_3_equazioni_non_lineari.png', ...
+	'Resolution', 600);
+
+	%% Costruzione tabella riepilogativa
+	se = [iter_se, dist_se, xn_se, f_se];
+	bi = [iter_bi, dist_bi, xn_bi, f_bi];
+	pu = [iter_pu, dist_pu, xn_pu, f_pu];
+
+	max_iter = max([size(se,1), size(bi,1), size(pu,1)]);
+	se = [se; NaN(max_iter - size(se,1), 4)];
+	bi = [bi; NaN(max_iter - size(bi,1), 4)];
+	pu = [pu; NaN(max_iter - size(pu,1), 4)];
+
+	resultsTable = table( ...
+	se(:,1), se(:,3), se(:,4), ...
+	bi(:,1), bi(:,3), bi(:,4), ...
+	pu(:,1), pu(:,3), pu(:,4), ...
+	'VariableNames', { ...
+		'Iter_Se', 'Xn_Se', 'F_Se', ...
+		'Iter_Bi', 'Xn_Bi', 'F_Bi', ...
+		'Iter_Pu', 'Xn_Pu', 'F_Pu'});
+	disp(resultsTable);
+\end{lstlisting}
+
+\subsection{Risultati grafici}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{Grafico_esercizio_3_equazioni_non_lineari.png}
+	\caption{Grafico di $f(x) = (x^3-3x+2)\,e^x$ con evidenziata in verde
+		la stima finale della radice $x^* = -2$ ottenuta dal metodo delle
+		secanti. La linea blu orizzontale indica $f(x) = 0$.}
+	\label{fig:es3_globale}
+\end{figure}
+
+
+\subsection{Osservazioni}
+
+\begin{osservazione}[Radice doppia e convergenza]
+	La radice $x^* = 1$ è una radice doppia di $p(x)$: in quel punto
+	$f'(x^*) = 0$. Il metodo delle secanti, che sfrutta una stima di $f'$,
+	rallenta sensibilmente in prossimità di radici multiple. La bisezione
+	invece non è applicabile a questa radice: essendo basata solo sul
+	segno di $f$, richiede un cambio di segno, che attorno a $x^* = 1$ non avviene ($f(x) \geq 0$).
+\end{osservazione}
+
+\begin{osservazione}[Costruzione della tabella con \texttt{NaN}]
+	Poiché i tre metodi convergono in un numero diverso di iterazioni, le
+	matrici vengono allineate alla lunghezza del metodo più lento riempiendo
+	le righe mancanti con \texttt{NaN}. Questo consente di costruire la
+	tabella riepilogativa in modo compatto senza perdere la corrispondenza
+	tra le iterazioni.
+\end{osservazione}
+
+\begin{osservazione}[Confronto tra i metodi]
+	A parità di tolleranza $\varepsilon = 10^{-5}$:
+	\begin{itemize}
+		\item la \textbf{bisezione} impiega il maggior numero di iterazioni
+		(stimabile da~\eqref{eq:bis_iter}), ma converge in modo garantito;
+		\item le \textbf{secanti} convergono più rapidamente (ordine
+		$p \approx 1.618$) con solo una valutazione di $f$ per passo;
+		\item le \textbf{approssimazioni successive} dipendono fortemente
+		dalla scelta di $\phi(x)$: la convergenza (locale) è assicurata
+		se $|\phi'(x^*)| < 1$.
+	\end{itemize}
+\end{osservazione}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Tabella riepilogativa dei metodi iterativi}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{2.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l p{4.2cm} p{6.5cm} p{5.2cm}}
+\toprule
+\textbf{Metodo}
+  & \textbf{Formula iterativa}
+  & \textbf{Condizioni / Da ricordare}
+  & \textbf{Stime dell'errore} \\
+\midrule
+
+\textbf{Bisezione}
+  & $\displaystyle x_k = \frac{a+b}{2}$\newline\smallskip
+    Aggiorna: se $f(a)\cdot f(x_k)<0$ \newline\smallskip
+	allora $b\leftarrow x_k$, \newline\smallskip
+	altrimenti $a\leftarrow x_k$
+  & $\bullet$ $f \in C^0[a,b]$\newline
+    $\bullet$ $f(a)\cdot f(b) < 0$ (cambio di segno)\newline
+    $\bullet$ Convergenza \emph{sempre} garantita\newline
+    $\bullet$ Ordine lineare: $p = 1$, fattore $1/2$
+  & $\displaystyle |x^* - x_k| \leq \frac{b-a}{2^k}$\newline\smallskip
+    \newline 
+    Iterazioni minime:\newline
+	\newline
+    $\displaystyle k \geq \left\lceil\log_2\frac{b-a}{\varepsilon}\right\rceil$ \\
+
+\midrule
+
+\textbf{Appross.\ Successive}
+  & $x_{k+1} = \varphi(x_k)$\newline\smallskip
+    Riscrivere $f(x)=0$ come $x=\varphi(x)$
+  & $\bullet$ $\varphi : [a,b] \to [a,b]$ (codominio contenuto nel dominio)\newline
+    $\bullet$ $|\varphi'(x)| \leq \lambda < 1$ su tutto $[a,b]$\newline
+    $\bullet$ La scelta di $\varphi$ influenza velocità e convergenza\newline
+    $\bullet$ Ordine lineare: $p = 1$
+  & A posteriori:\newline
+    $\displaystyle |e_k| \leq \frac{\lambda}{1-\lambda}|x_k - x_{k-1}|$\newline\smallskip
+    A priori:\newline
+    $\displaystyle |e_k| \leq \frac{\lambda^k}{1-\lambda}(b-a)$ \\
+
+\midrule
+
+\textbf{Tangenti}
+  & $\displaystyle x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}$\newline\smallskip
+  & $\bullet$ $f \in C^2[a,b]$\newline
+    $\bullet$ $f'(x) \neq 0$ su $[a,b]$ (monotonia)\newline
+    $\bullet$ $f''$ non cambia segno su $[a,b]$\newline
+    $\bullet$ Partire dall'\textbf{estremo di Fourier}:\newline
+    \quad $x_0$ t.c.\ $f(x_0)\cdot f''(x_0) > 0$
+  & Ordine $p = 2$ (quadratica)\newline\smallskip
+    \\
+
+\midrule
+
+\textbf{Secanti}
+  & $\displaystyle x_{k+1}=$\newline \smallskip
+   $x_k - f(x_k)\,\frac{x_k - x_{k-1}}{f(x_k)-f(x_{k-1})}$
+  & $\bullet$ Due punti iniziali distinti $x_0,\,x_1$\newline
+    $\bullet$ \emph{Non} richiede $f(x_0)\cdot f(x_1)<0$\newline
+    $\bullet$ Non richiede il calcolo esplicito di $f'(x)$ \newline
+    $\bullet$ $f''(x^*)\neq 0$ per ordine esattamente $\frac{1+\sqrt{5}}{2}$\newline
+    $\bullet$ Nessuna garanzia di convergenza globale
+  & Ordine $\displaystyle p = \frac{1+\sqrt{5}}{2} \approx 1.618$\newline\smallskip
+    Indice di efficienza:\newline
+    $E = p^{1/1} = \varphi \approx 1.618$\newline\smallskip
+    (migliore di Newton per valutazioni di $f$) \\
+
+\bottomrule
+\end{tabular}%
+}
+\caption{Riepilogo dei metodi iterativi per la risoluzione di $f(x) = 0$: formula, condizioni di applicabilità e stime dell'errore.}
+\label{tab:riepilogo_metodi}
+\end{table}

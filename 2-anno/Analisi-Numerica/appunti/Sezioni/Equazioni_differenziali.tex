@@ -1,0 +1,1402 @@
+\chapter{Equazioni e sistemi di equazioni differenziali}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Il Problema di Cauchy}
+	% ══════════════════════════════════════════════════════════════════════════════
+
+	\subsection{Formulazione generale}
+
+	Molti fenomeni fisici, biologici e ingegneristici sono descritti da
+	\textbf{equazioni differenziali ordinarie}: equazioni che coinvolgono una
+	funzione incognita $y(t)$ e le sue derivate rispetto alla variabile indipendente
+	$t$ (che tipicamente rappresenta il tempo). Un'equazione del primo ordine ha la
+	forma generale
+	\[
+		y'(t) = f(t, y(t)).
+	\]
+	Per individuare un'unica soluzione è necessario specificare un \textbf{dato
+	iniziale}, ottenendo così il \textbf{problema di Cauchy}:
+	\begin{equation}\label{eq:cauchy}
+		\begin{cases}
+			y'(t) = f(t, y(t)), & t > t_0, \\
+			y(t_0) = y_0.
+		\end{cases}
+	\end{equation}
+	Nei problemi applicativi l'espressione di $f(t,y(t))$ è in genere complicata
+	e non si riesce a calcolare esplicitamente la soluzione: si ricorre quindi a un
+	\textbf{metodo numerico} per approssimare $y(t)$.
+
+	\begin{osservazione}[Esempio: crescita di una popolazione]
+		Un modello elementare per la crescita di una popolazione descrive il tasso
+		di variazione $y'(t)$ come proporzionale alla popolazione stessa:
+		$f(t,y) = K\,y$. Il problema di Cauchy
+		\[
+			\begin{cases} y'(t) = K\,y(t), & t > t_0, \\ y(t_0) = y_0 \end{cases}
+		\]
+		ammette la soluzione esatta $y(t) = y_0\,e^{K(t-t_0)}$. Se invece il tasso
+		di morte è proporzionale alla densità di popolazione
+		(\textbf{equazione logistica}), la soluzione esatta è più complessa;
+		complicando ulteriormente il modello (ad esempio con un prelievo o con coefficienti variabili nel tempo), in genere non è più esprimibile in forma elementare: si rende necessario un
+		metodo numerico.
+	\end{osservazione}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+\section{Metodi numerici per ODE: consistenza, stabilità e convergenza}
+% ══════════════════════════════════════════════════════════════════════════════
+
+Un \textbf{metodo one step} per il problema di Cauchy
+\[
+y'(t) = f(t,y), \quad y(t_0) = y_0,
+\]
+produce una successione di approssimazioni $y_k \approx y(t_k)$ tramite una
+formula del tipo
+\[
+y_{k+1} = y_k + h\,\Phi(t_k,\, y_k,\, h),
+\]
+dove $h$ è il passo di integrazione e $\Phi$ è la \emph{funzione incremento},
+che caratterizza il metodo. Prima di usare un metodo in pratica è necessario
+verificare che soddisfi tre proprietà fondamentali.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Consistenza}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{definizione}
+	Un metodo one step è \textbf{consistente} se la sua funzione incremento
+	$\Phi$ soddisfa
+	\[
+	\lim_{h \to 0} \Phi(t,\, y(t),\, h) = f(t,\, y(t))
+	\]
+	per ogni soluzione esatta $y(t)$. In termini di errore locale unitario di
+	troncamento $\tau_k(h)$, il metodo è consistente se
+	\[
+	\lim_{h \to 0} \tau_k(h) = 0.
+	\]
+	Se $\tau_k(h) = O(h^p)$ si dice che il metodo è \textbf{consistente di
+	ordine} $p$.
+\end{definizione}
+
+La consistenza garantisce che, \textit{step by step}, il metodo approcci
+correttamente l'equazione differenziale: un metodo non consistente è
+fondamentalmente sbagliato, indipendentemente da quanto $h$ sia piccolo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Stabilità}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{definizione}
+	Un metodo one step è \textbf{(zero-)stabile} se piccole perturbazioni
+	sui dati iniziali (o sui dati del problema) producono perturbazioni
+	limitate sulla soluzione numerica, uniformemente rispetto a $h \to 0$.
+	Formalmente, esiste una costante $C > 0$ indipendente da $h$ tale che
+	\[
+	\|y_k - z_k\| \leq C\,\|y_0 - z_0\|
+	\]
+	per tutte le coppie di soluzioni numeriche $\{y_k\}$ e $\{z_k\}$
+	corrispondenti a dati iniziali vicini.
+\end{definizione}
+
+La stabilità controlla la propagazione degli errori di arrotondamento lungo le
+iterazioni: un metodo instabile amplifica gli errori accumulati fino a rendere
+la soluzione numerica inutilizzabile.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Convergenza}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{definizione}
+	Un metodo one step è \textbf{convergente} se la soluzione numerica
+	$y_k$ tende alla soluzione esatta $y(t_k)$ al tendere di $h \to 0$, cioè
+	\[
+	\max_{k}\,\|y_k - y(t_k)\| \to 0 \quad \text{per } h \to 0.
+	\]
+\end{definizione}
+
+Il legame tra le tre proprietà è sintetizzato dal seguente risultato
+fondamentale.
+
+\begin{teorema}[Equivalenza di Lax per metodi one step]
+	Per un metodo one step applicato a un problema di Cauchy con $f$
+	sufficientemente regolare:
+	\[
+	\text{convergenza} \;\iff\; \text{consistenza} + \text{stabilità}.
+	\]
+\end{teorema}
+
+In pratica: la consistenza assicura che il metodo risolva l'equazione giusta,
+la stabilità che non amplifichi gli errori, e la loro combinazione garantisce
+che la soluzione numerica converga a quella esatta man mano che $h \to 0$.
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Metodo di Eulero}
+	% ══════════════════════════════════════════════════════════════════════════════
+
+	\subsection{Idea del metodo}
+
+	Il \textbf{metodo di Eulero esplicito} è il più elementare tra i metodi numerici
+	per la risoluzione di un \textbf{problema di Cauchy}:
+	\begin{equation}
+		\begin{cases}
+			y'(t) = f(t, y(t)), & t \in [t_0,\, t_f], \\
+			y(t_0) = y_0.
+		\end{cases}
+	\end{equation}
+	L'idea è di rinunciare alla soluzione analitica esatta e di costruire una
+	successione di valori approssimati $y_0, y_1, \dots, y_n$ avanzando di un passo
+	alla volta su una griglia uniforme. 
+
+	Per visualizzare meglio questo concetto, osserviamo la Figura~\ref{fig:eulero_grafico}. 
+
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[scale=1.5]
+			% Assi
+			\draw[->, thick] (-0.2,0) -- (4,0) node[right] {$t$};
+			\draw[->, thick] (0,-0.2) -- (0,3) node[above] {$y(t)$};
+			
+			% Curva esatta
+			\draw[thick, blue, domain=0:3.5] plot (\x, {0.2*\x*\x + 0.5}) node[right] {Soluzione esatta $y(t)$};
+			
+			% Punto iniziale
+			\coordinate (P0) at (1, {0.2*1*1 + 0.5});
+			\fill[black] (P0) circle (1.5pt) node[above left] {$(t_0, y_0)$};
+			\draw[dashed, gray] (1,0) node[below, text=black] {$t_0$} -- (P0);
+			
+			% Retta tangente (Eulero)
+			\draw[thick, red, domain=1:3] plot (\x, {0.4*\x + 0.3}) node[right] {Retta tangente};
+			
+			% Passo h
+			\draw[<->] (1, 0.2) -- (2.5, 0.2) node[midway, below] {$h$};
+			\draw[dashed, gray] (2.5,0) node[below, text=black] {$t_1$} -- (2.5, {0.4*2.5 + 0.3});
+			
+			% Punto approssimato
+			\coordinate (P1) at (2.5, {0.4*2.5 + 0.3});
+			\fill[red] (P1) circle (1.5pt) node[right, xshift=2pt] {$(t_1, y_1)$ approssimato};
+			
+			% Errore e punto esatto
+			\coordinate (P1exact) at (2.5, {0.2*2.5*2.5 + 0.5});
+			\fill[blue] (P1exact) circle (1.5pt);
+			\draw[<->, dashed, thick, orange] (P1) -- (P1exact) node[midway, left] {Errore};
+		\end{tikzpicture}
+		\caption{Interpretazione grafica del metodo di Eulero: a partire dal punto noto $(t_0, y_0)$, calcoliamo la pendenza $f(t_0, y_0)$ e ci muoviamo lungo la retta tangente di un passo temporale $h$. Raggiungiamo così il punto approssimato $(t_1, y_1)$, discostandoci inevitabilmente dalla curva reale.}
+		\label{fig:eulero_grafico}
+	\end{figure}
+
+	L'intervallo $[t_0, t_f]$ viene suddiviso in
+	$n$ sottointervalli di ampiezza costante
+	\begin{equation}
+		h = \frac{t_f - t_0}{n},
+	\end{equation}
+	detto \textbf{passo di discretizzazione}. I nodi della griglia sono quindi
+	$t_i = t_0 + i\,h$ per $i = 0, 1, \dots, n$.
+
+	Il metodo si ricava approssimando la derivata $y'(t_i)$ con il \textbf{rapporto
+		incrementale in avanti}:
+	\[
+	y'(t_i) \approx \frac{y(t_{i+1}) - y(t_i)}{h}.
+	\]
+	Sostituendo $y'(t_i) = f(t_i, y_i)$ e risolvendo rispetto a $y_{i+1}$ si ottiene
+	la \textbf{formula di aggiornamento esplicita}:
+	\begin{equation}\label{eq:eulero}
+		y_{i+1} = y_i + h \cdot f(t_i,\, y_i), \qquad i = 0, 1, \dots, n-1.
+	\end{equation}
+	Il termine ``esplicito'' indica che $y_{i+1}$ è calcolato direttamente dai valori
+	già noti al passo precedente, senza dover risolvere alcun sistema non lineare.
+	Il metodo ha \textbf{errore locale di troncamento} dell'ordine $\mathcal{O}(h^2)$
+	e \textbf{errore globale} dell'ordine $\mathcal{O}(h)$: dimezzare il passo dimezza
+	l'errore finale, al costo di raddoppiare il numero di valutazioni di $f$.
+
+	\subsection{Implementazione MATLAB}
+	\label{sec:eulero_codice}
+
+	La funzione seguente implementa la formula~\eqref{eq:eulero} ricevendo in
+	ingresso la funzione $f$, la condizione iniziale $y_0$, il numero di passi $n$
+	e l'intervallo $I = [t_0, t_f]$. Restituisce il vettore dei nodi temporali
+	\texttt{Ti} e il vettore delle approssimazioni \texttt{Yi}.
+
+	\begin{lstlisting}[style=matlab,
+		caption={Implementazione MATLAB del Metodo di Eulero esplicito.},
+		label={lst:eulero}]
+		function [Ti, Yi] = Eulero(f, Y0, n, I)
+		%----------help-----------
+		% Function che usa il metodo di Eulero
+		%
+		%----------Inserire:
+		%   f  = termine noto del problema differenziale
+		%   Y0 = condizione iniziale
+		%   n  = numero di sottointervalli (nodi - 1)
+		%   I  = intervallo di discretizzazione [t0, tf]
+		%
+		%----------Output:
+		%   Ti = vettore dei nodi temporali
+		%   Yi = vettore delle approssimazioni di y nei nodi
+		%......................................................................
+
+		% Passo di discretizzazione
+		h = (I(2) - I(1)) / n;
+
+		% Costruisco il vettore Ti dell'intervallo
+		Ti = linspace(I(1), I(2), n+1);
+
+		% Inizializzo Yi e imposto la condizione iniziale
+		Yi = zeros(n+1, 1);
+		Yi(1) = Y0;
+
+		for i = 1:n
+		% Formula di aggiornamento: y_{i+1} = y_i + h * f(t_i, y_i)
+		Yi(i+1) = Yi(i) + h * f(Ti(i), Yi(i));
+		end
+
+		end
+	\end{lstlisting}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Metodo di Eulero per Sistemi di Equazioni Differenziali}
+	% ══════════════════════════════════════════════════════════════════════════════
+
+	\subsection{Idea del metodo}
+
+	Il metodo di Eulero scalare si estende in modo naturale al caso vettoriale.
+	Un \textbf{sistema di equazioni differenziali ordinarie} di primo ordine si
+	scrive nella forma
+	\begin{equation}
+		\begin{cases}
+			\mathbf{y}'(t) = \mathbf{f}(t,\, \mathbf{y}(t)), & t \in [t_0,\, t_f], \\
+			\mathbf{y}(t_0) = \mathbf{y}_0,
+		\end{cases}
+	\end{equation}
+	dove $\mathbf{y}(t) \in \mathbb{R}^D$ è il vettore delle incognite,
+	$\mathbf{f} : \mathbb{R} \times \mathbb{R}^D \to \mathbb{R}^D$ è il termine
+	noto vettoriale e $\mathbf{y}_0 \in \mathbb{R}^D$ è il vettore delle condizioni
+	iniziali. La dimensione $D$ del sistema corrisponde al numero di equazioni
+	accoppiate.
+
+	\begin{osservazione}
+		Qualsiasi equazione differenziale scalare di ordine $p$ può essere ricondotta
+		a un sistema di primo ordine di dimensione $D = p$ tramite la sostituzione
+		$y_1 = y,\; y_2 = y',\; \dots,\; y_p = y^{(p-1)}$. Il metodo qui descritto
+		è quindi applicabile anche in quel contesto.
+	\end{osservazione}
+
+	La griglia temporale rimane identica al caso scalare: si suddivide $[t_0, t_f]$
+	in $n$ sottointervalli di ampiezza
+	\begin{equation}
+		h = \frac{t_f - t_0}{n},
+	\end{equation}
+	ottenendo i nodi $t_i = t_0 + i\,h$ per $i = 0, 1, \dots, n$.
+	La \textbf{formula di aggiornamento vettoriale} è la diretta generalizzazione
+	dell'equazione~\eqref{eq:eulero}:
+	\begin{equation}\label{eq:eulero_sistemi}
+		\mathbf{y}_{i+1} = \mathbf{y}_i + h \cdot \mathbf{f}(t_i,\, \mathbf{y}_i),
+		\qquad i = 0, 1, \dots, n-1.
+	\end{equation}
+	Poiché tutte le operazioni coinvolte — somma e moltiplicazione per scalare —
+	sono definite componente per componente, la struttura dell'algoritmo è identica
+	al caso scalare: basta sostituire i numeri con vettori.
+
+	\subsection{Implementazione MATLAB}
+	\label{sec:eulero_sistemi_codice}
+
+	La differenza implementativa rispetto a \texttt{Eulero} riguarda la gestione
+	delle dimensioni: \texttt{Yi} è ora una \textbf{matrice} $(n+1) \times D$, dove
+	ogni riga $i$ contiene il vettore $\mathbf{y}_i \in \mathbb{R}^D$. Il prodotto
+	$h \cdot \mathbf{f}(t_i, \mathbf{y}_i)$ restituisce una colonna, che viene
+	trasposta prima di essere sommata alla riga $i$-esima di \texttt{Yi}.
+
+	\begin{lstlisting}[style=matlab,
+		caption={Implementazione MATLAB del Metodo di Eulero per sistemi.},
+		label={lst:eulero_sistemi}]
+		function [Ti, Yi] = Eulerosistemi(f, Y0, I, n)
+		%----------help-----------
+		% Metodo di Eulero per sistemi di equazioni differenziali
+		%
+		%----------Inserire:
+		%   f  = vettore con i termini noti del problema differenziale
+		%   Y0 = vettore con la condizione iniziale  (dim D x 1)
+		%   I  = intervallo di discretizzazione [t0, tf]
+		%   n  = numero di sottointervalli (nodi - 1)
+		%
+		%----------Output:
+		%   Ti = vettore colonna dei nodi temporali  (dim n+1 x 1)
+		%   Yi = matrice delle approssimazioni       (dim n+1 x D)
+		%......................................................................
+
+		% Passo di discretizzazione
+		h = (I(2) - I(1)) / n;
+
+		% Vettore colonna dei nodi temporali
+		Ti = linspace(I(1), I(2), n+1)';
+
+		% Dimensione del sistema (numero di equazioni)
+		D = length(Y0);
+
+		% Inizializzazione della matrice Yi e condizione iniziale
+		Yi = nan(n+1, D);
+		Yi(1,:) = Y0;
+
+		for i = 1:n
+		% y_{i+1} = y_i + h * f(t_i, y_i)
+		% f restituisce una colonna: si traspone per sommarla alla riga i-esima
+		Yi(i+1,:) = Yi(i,:) + h * f(Ti(i), Yi(i,:)')';
+		end
+
+		end
+	\end{lstlisting}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Metodo di Heun}
+	% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{L'intuizione geometrica e l'idea del metodo}
+
+Se con il metodo di Eulero ci accontentavamo di "procedere alla cieca" basandoci unicamente sulla pendenza iniziale, il \textbf{metodo di Heun} ci offre un approccio decisamente più astuto. Questo algoritmo a due stadi migliora nettamente la precisione, abbattendo l'errore globale da $\mathcal{O}(h)$ a $\mathcal{O}(h^2)$ pur mantenendo un'ossatura algoritmica molto simile. L'intuizione alla base è brillante nella sua semplicità: invece di usare una sola pendenza per l'intero passo, calcoliamo una \textbf{pendenza media} lanciando uno sguardo in avanti prima di fare il nostro passo definitivo.
+
+Possiamo visualizzare chiaramente questo meccanismo nella Figura~\ref{fig:heun_grafico}. Il metodo si articola in due "mosse" ben distinte, ripetute fedelmente a ogni passo $i = 0, 1, \dots, n-1$:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=1.5]
+		% Assi
+		\draw[->, thick] (-0.2,0) -- (4,0) node[right] {$t$};
+		\draw[->, thick] (0,-0.2) -- (0,2.5) node[above] {$y(t)$};
+		
+		% Curva "esatta"
+		\draw[thick, blue, domain=0:3.5] plot (\x, {0.1*\x*\x + 0.5}) node[right] {Soluzione esatta};
+		
+		% Punto iniziale
+		\coordinate (P0) at (1, 0.6);
+		\fill[black] (P0) circle (1.5pt) node[above left] {$(t_i, y_i)$};
+		\draw[dashed, gray] (1,0) node[below, text=black] {$t_i$} -- (P0);
+		
+		% FASE 1: Predizione (Eulero) - Linea tratteggiata rossa
+		\coordinate (P1pred) at (3, 1.0); 
+		\draw[thick, dashed, red] (1, 0.6) -- (P1pred) node[midway, below=3pt, sloped] {\footnotesize{Predizione Eulero}};
+		\fill[red] (P1pred) circle (1.5pt) node[below right] {$\tilde{y}_{i+1}$};
+		\draw[dashed, gray] (3,0) node[below, text=black] {$t_{i+1}$} -- (3, 1.6);
+		
+		% Pendenza nel punto predetto (verde)
+		\draw[thick, green!60!black] (2.2, 0.52) -- (3.5, 1.3) node[right] {Pendenza $f(t_{i+1}, \tilde{y}_{i+1})$};
+		
+		% FASE 2: Correzione - Linea continua arancione
+		\coordinate (P1corr) at (3, 1.4);
+		\draw[thick, orange, ->] (1, 0.6) -- (P1corr) node[midway, above left] {Correzione};
+		\fill[orange] (P1corr) circle (1.5pt) node[above left] {$y_{i+1}$};
+		
+	\end{tikzpicture}
+	\caption{Interpretazione grafica del metodo di Heun. Dapprima ci spingiamo in avanti seguendo la pendenza in $t_i$, trovando il punto predetto $\tilde{y}_{i+1}$ (fase di predizione). In quel punto calcoliamo la nuova pendenza (linea verde). Infine, mediamo la pendenza iniziale con quest'ultima per ricalcolare il percorso, arrivando al punto definitivo $y_{i+1}$ (freccia arancione), nettamente più vicino alla curva reale.}
+	\label{fig:heun_grafico}
+\end{figure}
+
+\textbf{Fase 1 — Predizione.} Come prima cosa, simuliamo un classico passo di Eulero esplicito per "tastare il terreno". Calcoliamo un valore provvisorio $\tilde{y}_{i+1}$ che ci fornisce una prima, ruvida stima del punto di arrivo:
+\begin{equation}\label{eq:heun_pred}
+	\tilde{y}_{i+1} = y_i + h \cdot f(t_i,\, y_i).
+\end{equation}
+
+\textbf{Fase 2 — Correzione.} È qui che entra in gioco l'astuzia. Valutiamo la pendenza della nostra curva anche in questo punto "esplorativo" $\tilde{y}_{i+1}$. A questo punto, correggiamo il tiro e aggiorniamo la nostra posizione reale usando la \textbf{media aritmetica} tra la pendenza di partenza e quella stimata per l'arrivo:
+\begin{equation}\label{eq:heun_corr}
+	y_{i+1} = y_i + \frac{h}{2} \Bigl[ f(t_i,\, y_i) + f(t_{i+1},\, \tilde{y}_{i+1}) \Bigr].
+\end{equation}
+
+Geometricamente il discorso fila liscio: $f(t_i, y_i)$ è la pendenza della tangente esatta all'inizio del passo, mentre $f(t_{i+1}, \tilde{y}_{i+1})$ è un'ottima previsione della pendenza alla fine. Fare la media tra le due ci garantisce un'approssimazione decisamente più fedele del reale andamento di $y$ nell'intervallo $[t_i, t_{i+1}]$.
+
+Questa elegante struttura inserisce di diritto il metodo di Heun nella famiglia dei \textbf{metodi di Runge-Kutta al secondo ordine} (RK2): il valore predetto in~\eqref{eq:heun_pred} svolge la funzione di primo stadio, mentre la correzione in~\eqref{eq:heun_corr} funge da secondo. È vero, lo sforzo computazionale a ogni iterazione raddoppia rispetto a Eulero (dobbiamo valutare due volte la funzione $f$), ma l'ordine di convergenza quadratico compensa ampiamente la spesa, permettendoci di ottenere soluzioni molto accurate adottando un passo $h$ sufficientemente piccolo.
+	
+	\subsection{Implementazione MATLAB}
+	\label{sec:heun_codice}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Implementazione MATLAB del Metodo di Heun.},
+		label={lst:heun}]
+		function [Ti, Yi] = Heun(f, Y0, I, n)
+		%---------------------------------------------------
+		%+++++++++++++++++++++++++++++++++++++++++++++++++++
+		%                    Metodo di Heun
+		%+++++++++++++++++++++++++++++++++++++++++++++++++++
+		%---------------------------------------------------
+		% Inserire [Ti, Yi] = Heun(f, Y0, I, n)
+		%
+		%   f  = elemento noto del problema differenziale
+		%   Y0 = condizione iniziale
+		%   I  = intervallo di discretizzazione [t0, tf]
+		%   n  = numero di sottointervalli (nodi - 1)
+		%
+		%----------Output:
+		%   Ti = vettore dei nodi temporali
+		%   Yi = vettore delle approssimazioni di y nei nodi
+		%......................................................................
+
+		% Passo di discretizzazione
+		h = (I(2) - I(1)) / n;
+
+		% Vettore dei nodi temporali
+		Ti = linspace(I(1), I(2), n+1);
+
+		% Inizializzazione e condizione iniziale
+		Yi = NaN(n+1, 1);
+		Yi(1) = Y0;
+
+		for i = 1:n
+		% --- Fase 1: predizione con il metodo di Eulero ---
+		Ye = Yi(i) + h * f(Ti(i), Yi(i));
+
+		% --- Fase 2: correzione con la media delle pendenze ---
+		Yi(i+1) = Yi(i) + (h/2) * (f(Ti(i), Yi(i)) + f(Ti(i+1), Ye));
+		end
+
+		end
+	\end{lstlisting}
+
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Il Metodo di Heun per Sistemi Differenziali}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Idea del metodo}
+	
+	Il \textbf{metodo di Heun} è uno schema predictor-corrector del secondo ordine
+	che migliora il metodo di Eulero esplicito al prezzo di una sola valutazione di $\mathbf{f}$ in più
+	per passo. L'idea di fondo è approssimare l'integrale
+	$\int_{t_i}^{t_{i+1}}\mathbf{f}\,\mathrm{d}t$ con la \textbf{regola del
+		trapezio} anziché con quella del rettangolo sinistro (Eulero), ottenendo così
+	un errore di troncamento locale $\mathcal{O}(h^3)$ e un errore globale
+	$\mathcal{O}(h^2)$.
+	
+	Il metodo si articola in due fasi per ogni passo $i \to i+1$:
+	
+	\begin{enumerate}
+		\item \textbf{Predizione} (passo di Eulero): si stima il valore al tempo
+		$t_{i+1}$ con uno step di Eulero esplicito, ottenendo il
+		\emph{predittore} $\widetilde{\mathbf{Y}}^{(i+1)}$:
+		\begin{equation}\label{eq:heun_pred_sist}
+			\widetilde{\mathbf{Y}}^{(i+1)}
+			= \mathbf{Y}^{(i)}
+			+ h\,\mathbf{f}\!\left(t_i,\,\mathbf{Y}^{(i)}\right).
+		\end{equation}
+		
+		\item \textbf{Correzione} (regola del trapezio): si calcola la pendenza
+		nel punto predetto e si aggiorna la soluzione usando la media delle
+		due pendenze:
+		\begin{equation}\label{eq:heun_corr_sist}
+			\mathbf{Y}^{(i+1)}
+			= \mathbf{Y}^{(i)}
+			+ \frac{h}{2}\!\left[
+			\mathbf{f}\!\left(t_i,\,\mathbf{Y}^{(i)}\right)
+			+ \mathbf{f}\!\left(t_{i+1},\,
+			\widetilde{\mathbf{Y}}^{(i+1)}\right)
+			\right].
+		\end{equation}
+	\end{enumerate}
+	
+	\subsection{Estensione ai sistemi}
+	
+	Per un sistema di $D$ equazioni differenziali del primo ordine
+	\begin{equation}
+		\frac{\mathrm{d}\mathbf{Y}}{\mathrm{d}t} = \mathbf{f}(t,\mathbf{Y}),
+		\qquad \mathbf{Y} \in \mathbb{R}^D,
+	\end{equation}
+	le equazioni~\eqref{eq:heun_pred_sist}--\eqref{eq:heun_corr_sist} si applicano
+	\emph{componente per componente} in modo del tutto analogo al caso scalare.
+	La matrice soluzione $Y \in \mathbb{R}^{(n+1)\times D}$ raccoglie sulla riga
+	$i$ il vettore di stato $\mathbf{Y}^{(i)}$, mentre il vettore dei tempi
+	$T \in \mathbb{R}^{n+1}$ è costruito con un passo uniforme
+	$h = (I_2 - I_1)/n$.
+	
+	\begin{osservazione}[Confronto con Eulero]
+		A parità di passo $h$, il metodo di Heun richiede \emph{due valutazioni}
+		di $\mathbf{f}$ per ogni passo (contro una sola di Eulero), ma l'errore
+		globale scala come $h^2$ anziché $h$: dimezzare il passo riduce l'errore
+		di un fattore $4$ per Heun e solo di un fattore $2$ per Eulero.
+	\end{osservazione}
+	
+	\subsection{Implementazione MATLAB}
+	
+	La funzione riceve il termine noto $f$, le condizioni iniziali $\mathbf{Y}_0$,
+	l'intervallo di integrazione $I = [t_0,\, t_{\text{fine}}]$ e il numero di
+	passi $n$; restituisce il vettore dei tempi $T$ e la matrice delle soluzioni
+	$Y$, con una riga per ogni istante temporale e una colonna per ogni
+	componente del sistema.
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Metodo di Heun per sistemi di equazioni differenziali.},
+		label={lst:heun_sist}]
+		function [T,Y] = Heunsistemi1(f, Y0, I, n)
+		% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+		%                         help
+		% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+		%
+		%   [T,Y] = Heunsistemi1(f, Y0, I, n);
+		%
+		% Inserire:
+		%           f:  termine noto del sistema differenziale
+		%           Y0: condizioni iniziali (vettore riga)
+		%           I:  intervallo di discretizzazione [t0, tfine]
+		%           n:  numero di sottointervalli
+		%
+		% Si riceve in output:
+		%           T:  vettore colonna dei tempi (n+1 elementi)
+		%           Y:  matrice delle soluzioni (n+1) x D
+
+		% Passo di discretizzazione
+		h = (I(2) - I(1)) / n;
+
+		% Vettore dei tempi
+		T = linspace(I(1), I(2), n+1);
+		T = T';
+
+		% Numero di equazioni del sistema
+		D = length(Y0);
+
+		% Inizializzazione della matrice soluzione
+		Y = nan(n+1, D);
+		Y(1,:) = Y0;
+
+		% Ciclo di integrazione
+		for i = 1:n
+		% Predizione: passo di Eulero esplicito
+		Ye = Y(i,:) + h * f(T(i), Y(i,:)')';
+
+		% Correzione: regola del trapezio (formula di Heun)
+		Y(i+1,:) = Y(i,:) + (h/2) * ...
+		(f(T(i), Y(i,:)') + f(T(i+1), Ye'))';
+		end
+
+		end
+	\end{lstlisting}
+	
+	\subsection{Note sull'implementazione}
+	
+	\textbf{Trasposizioni.} Poiché $\mathbf{f}$ si aspetta un vettore colonna,
+	le righe di $Y$ (vettori riga) vengono trasposti con \texttt{'} prima di
+	passarle a $f$; il risultato, vettore colonna, viene nuovamente trasposto con
+	\texttt{'} per essere sommato alla riga corrente di $Y$.
+	
+	\textbf{Predittore \texttt{Ye}.} Il predittore è una riga di dimensione $D$:
+	si nota che la trasposizione finale \texttt{h*f(...)'} riporta il risultato
+	di Eulero nel formato riga coerente con le righe di $Y$.
+	
+	\textbf{Struttura della matrice $Y$.} La scelta di memorizzare ogni istante
+	su una \emph{riga} (anziché su una colonna) è coerente con la convenzione di
+	\texttt{ode45}, facilitando il confronto diretto tra i metodi e il tracciamento
+	grafico tramite \texttt{Y(:,k)} per la $k$-esima componente.
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Metodo di Runge-Kutta al Quarto Ordine}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Idea del metodo}
+	
+	Il \textbf{metodo di Runge-Kutta al quarto ordine} (RK4) è l'estensione naturale
+	dell'idea di Heun: anziché mediare due stime della pendenza, se ne calcolano
+	\textbf{quattro} disposte strategicamente nell'intervallo $[t_i, t_{i+1}]$,
+	ottenendo un errore globale di $\mathcal{O}(h^4)$. È il metodo
+	\emph{general-purpose} più usato in pratica, poiché offre un ottimo equilibrio
+	tra precisione e costo computazionale.
+	
+	Ad ogni passo $i = 0, 1, \dots, n-1$ si calcolano quattro \textbf{coefficienti
+		di stadio} $k_1, k_2, k_3, k_4$, ciascuno dei quali rappresenta una stima della
+	derivata in un punto diverso del passo:
+	\begin{align}
+		k_1 &= f\!\left(t_i,\; y_i\right), \label{eq:k1} \\[4pt]
+		k_2 &= f\!\left(t_i + \tfrac{h}{2},\; y_i + \tfrac{h}{2}\,k_1\right),
+		\label{eq:k2} \\[4pt]
+		k_3 &= f\!\left(t_i + \tfrac{h}{2},\; y_i + \tfrac{h}{2}\,k_2\right),
+		\label{eq:k3} \\[4pt]
+		k_4 &= f\!\left(t_i + h,\; y_i + h\,k_3\right). \label{eq:k4}
+	\end{align}
+	$k_1$ è la pendenza all'inizio del passo; $k_2$ e $k_3$ sono due stime
+	successive della pendenza al punto medio $t_i + h/2$, calcolate usando
+	rispettivamente $k_1$ e $k_2$ come predittori; $k_4$ è la pendenza alla fine
+	del passo, calcolata usando $k_3$. La \textbf{formula di aggiornamento} combina
+	i quattro stadi con una media pesata in cui i valori centrali contano doppio:
+	\begin{equation}\label{eq:rk4}
+		y_{i+1} = y_i + \frac{h}{6}\!\left(k_1 + 2k_2 + 2k_3 + k_4\right).
+	\end{equation}
+	I pesi $1, 2, 2, 1$ (che sommano a $6$) rispecchiano la regola di Simpson:
+	i due stadi centrali, essendo valutati al punto medio, portano un'informazione
+	più accurata e vengono quindi pesati il doppio rispetto agli stadi estremi.
+	
+	Vale la pena confrontare i tre metodi introdotti finora dal punto di vista del
+	costo e della precisione:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{lccc}
+			\toprule
+			\textbf{Metodo} & \textbf{Stadi} & \textbf{Val.\ di $f$ per passo}
+			& \textbf{Ordine} \\
+			\midrule
+			Eulero esplicito & 1 & 1 & $\mathcal{O}(h)$   \\
+			Heun (RK2)       & 2 & 2 & $\mathcal{O}(h^2)$ \\
+			Runge-Kutta (RK4)& 4 & 4 & $\mathcal{O}(h^4)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	RK4 richiede quattro volte più valutazioni di $f$ rispetto a Eulero, ma
+	l'errore scala con la \emph{quarta} potenza di $h$: dimezzare il passo riduce
+	l'errore di un fattore $16$.
+	
+	\subsection{Implementazione MATLAB}
+	\label{sec:rk4_codice}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Implementazione MATLAB del Metodo di Runge-Kutta al quarto ordine.},
+		label={lst:rk4}]
+		function [T, Y] = RungeKutta(f, Y0, I, n)
+		%---------------------------------------------------------
+		%------------------------help-----------------------------
+		%---------------------------------------------------------
+		% Metodo di Runge-Kutta [T, Y] = RungeKutta(f, Y0, I, n)
+		%
+		% Inserire:
+		%   f  = termine noto del problema differenziale
+		%   Y0 = condizione iniziale
+		%   I  = intervallo di discretizzazione [t0, tf]
+		%   n  = numero di sottointervalli (nodi - 1)
+		%
+		% Output:
+		%   T  = vettore colonna dei nodi temporali
+		%   Y  = vettore delle approssimazioni di y nei nodi
+		%---------------------------------------------------------
+		% Formula: Y(i+1) = Y(i) + (h/6)*(k1 + 2*k2 + 2*k3 + k4)
+		%
+		%   k1 = f(T(i), Y(i))
+		%   k2 = f(T(i) + h/2, Y(i) + h/2*k1)
+		%   k3 = f(T(i) + h/2, Y(i) + h/2*k2)
+		%   k4 = f(T(i) + h, Y(i) + h*k3  )
+		%---------------------------------------------------------
+
+		% Passo di discretizzazione
+		h = (I(2) - I(1)) / n;
+
+		% Vettore colonna dei nodi temporali
+		T = linspace(I(1), I(2), n+1)';
+
+		% Inizializzazione e condizione iniziale
+		Y = nan(n+1, 1);
+		Y(1) = Y0;
+
+		for i = 1:n
+		k1 = f(T(i), Y(i));
+		k2 = f(T(i) + h/2, Y(i) + (h/2)*k1);
+		k3 = f(T(i) + h/2, Y(i) + (h/2)*k2);
+		k4 = f(T(i) + h, Y(i) + h*k3);
+
+		Y(i+1) = Y(i) + (h/6)*(k1 + 2*k2 + 2*k3 + k4);
+		end
+
+		end
+	\end{lstlisting}
+
+	
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Metodo di Runge-Kutta per Sistemi}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Idea del metodo}
+
+La funzione \texttt{RK4} presentata in questa sezione è la generalizzazione
+vettoriale del metodo scalare di Sezione~\ref{sec:rk4_codice} a un sistema
+di $D$ equazioni differenziali del primo ordine:
+\begin{equation}\label{eq:ode_sistema}
+    \mathbf{y}'(t) = \mathbf{f}(t, \mathbf{y}(t)),
+    \qquad \mathbf{y}(t_0) = \mathbf{y}_0 \in \mathbb{R}^D.
+\end{equation}
+I quattro stadi diventano ora operazioni su vettori:
+\begin{align}
+    \mathbf{K}_1 &= \mathbf{f}(t_i,\; \mathbf{y}_i), \\[3pt]
+    \mathbf{K}_2 &= \mathbf{f}\!\left(t_i+\tfrac{h}{2},\;
+                    \mathbf{y}_i+\tfrac{h}{2}\mathbf{K}_1\right), \\[3pt]
+    \mathbf{K}_3 &= \mathbf{f}\!\left(t_i+\tfrac{h}{2},\;
+                    \mathbf{y}_i+\tfrac{h}{2}\mathbf{K}_2\right), \\[3pt]
+    \mathbf{K}_4 &= \mathbf{f}\!\left(t_i+h,\;
+                    \mathbf{y}_i+h\,\mathbf{K}_3\right),
+\end{align}
+e l'aggiornamento è identico al caso scalare con la stessa media pesata
+$1{:}2{:}2{:}1$:
+\begin{equation}\label{eq:rk4_sistema}
+    \mathbf{y}_{i+1} = \mathbf{y}_i
+    + \frac{h}{6}\!\left(\mathbf{K}_1 + 2\mathbf{K}_2
+      + 2\mathbf{K}_3 + \mathbf{K}_4\right).
+\end{equation}
+
+La differenza implementativa rispetto al caso scalare sta nella gestione
+delle dimensioni: \texttt{Yi} è una matrice $(n\_step+1) \times D$, ogni riga
+contiene il vettore $\mathbf{y}_i \in \mathbb{R}^D$, e il vettore dello
+stato $\mathbf{y}_{\text{old}}$ viene estratto come colonna prima di
+calcolare i quattro stadi.
+
+\begin{osservazione}
+Qualsiasi ODE scalare di ordine $p$ può essere ridotta a un sistema del
+primo ordine di dimensione $D=p$ e risolta con questa funzione.
+Ad esempio, l'equazione $y'' + \omega^2 y = 0$ diventa
+$\mathbf{y}' = [y_2,\; -\omega^2 y_1]^T$ con $\mathbf{y} = [y, y']^T$.
+\end{osservazione}
+
+\subsection{Implementazione MATLAB}
+\label{sec:rk4_sistemi_codice}
+
+\begin{lstlisting}[style=matlab,
+    caption={Metodo RK4 vettoriale per sistemi di ODE del primo ordine.},
+    label={lst:rk4_sistemi}]
+function [Ti, Yi] = RK4(f, Tspan, Y0, n_step)
+% Risolve il sistema y'(t) = f(t,y) con y(t0) = Y0
+% tramite il metodo di Runge-Kutta al quarto ordine.
+%
+% Input:
+%   f      : function handle f(t, y) con y vettore colonna D x 1
+%   Tspan  : [t0, tf]
+%   Y0     : condizione iniziale (vettore D x 1)
+%   n_step : numero di passi
+%
+% Output:
+%   Ti : vettore riga dei nodi temporali (1 x n_step+1)
+%   Yi : matrice delle approssimazioni   (n_step+1 x D)
+
+%% Griglia temporale
+h  = (Tspan(end) - Tspan(1)) / n_step;
+Ti = linspace(Tspan(1), Tspan(end), n_step+1);
+
+%% Inizializzazione
+D  = length(Y0);
+Yi = NaN(n_step+1, D);
+Yi(1,:) = Y0;
+
+%% Ciclo RK4 vettoriale
+for i = 1:n_step
+    Y_old = Yi(i,:)';              % Estrae lo stato corrente come colonna
+
+    K1 = f(Ti(i), Y_old);
+    K2 = f(Ti(i) + h/2, Y_old + (h/2)*K1);
+    K3 = f(Ti(i) + h/2, Y_old + (h/2)*K2);
+    K4 = f(Ti(i) + h, Y_old + h*K3);
+
+    % Aggiornamento con media pesata 1:2:2:1
+    Yi(i+1,:) = (Y_old + (h/6)*(K1 + 2*K2 + 2*K3 + K4))';
+end
+end
+\end{lstlisting}
+
+\begin{osservazione}
+Rispetto alla versione scalare di Listing~\ref{lst:rk4}, l'unica differenza
+strutturale è la riga \texttt{Y\_old = Yi(i,:)'}: estrarre la riga $i$-esima
+di \texttt{Yi} come \emph{colonna} è necessario perché \texttt{f} si aspetta
+un vettore colonna $D \times 1$. Il risultato dell'aggiornamento viene
+riscritto come riga con \texttt{(...)'} prima di essere salvato in
+\texttt{Yi(i+1,:)}.
+\end{osservazione}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Analisi dei Metodi One-Step Espliciti}
+	% ══════════════════════════════════════════════════════════════════════════════
+
+	\subsection{Struttura generale e funzione incremento}
+
+	I metodi di Eulero, Heun e Runge-Kutta appartengono tutti alla famiglia dei
+	\textbf{metodi one-step espliciti}, che possono essere scritti nella forma
+	unificata
+	\begin{equation}\label{eq:onestep}
+		y_{i+1} = y_i + h\,\Phi(t_i,\, y_i;\, h;\, f), \qquad i = 0,1,\dots,n-1,
+	\end{equation}
+	dove $\Phi(t, y; h; f)$ è la \textbf{funzione incremento}, caratteristica del
+	metodo. Per i tre metodi introdotti:
+	\begin{itemize}
+		\item Eulero esplicito: $\Phi = f(t, y)$.
+		\item Heun (RK2): $\Phi = \tfrac{1}{2}\bigl[f(t,y) + f(t+h,\, y + h f(t,y))\bigr]$.
+		\item RK4: $\Phi = \tfrac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ con i quattro stadi
+		in~\eqref{eq:k1}--\eqref{eq:k4}.
+	\end{itemize}
+
+	\subsection{Errore locale di troncamento e ordine del metodo}
+
+	L'\textbf{errore locale unitario di troncamento} (ELT) misura di quanto la soluzione
+	esatta $y(t)$ viola la formula del metodo quando si parte dal valore esatto al
+	passo $i$:
+	\begin{equation}\label{eq:elt}
+		\tau(t, y(t); h; f) = \frac{y(t+h) - y(t)}{h} - \Phi(t, y(t); h; f).
+	\end{equation}
+	In modo equivalente, la soluzione esatta soddisfa la relazione
+	\[
+		y(t+h) = y(t) + h\,\Phi(t, y(t); h; f) + h\,\tau(t, y(t); h; f).
+	\]
+	Il residuo $R = h\,\tau$ (\textbf{errore locale di troncamento}) rappresenta l'errore commesso in un singolo passo quando
+	si parte \emph{esattamente} da $y(t)$: per il metodo di Eulero, dallo sviluppo
+	di Taylor si ottiene
+	\[
+		y(t+h) = y(t) + h\,f(t,y(t)) + \tfrac{1}{2}h^2 y''(\tau_i),
+		\qquad \tau_i \in [t, t+h],
+	\]
+	da cui $R = \tfrac{1}{2}h^2 y''(\tau_i) = \mathcal{O}(h^2)$.
+
+	\begin{teorema}[\textbf{Definizione --- Ordine del metodo}]
+		Un metodo one-step esplicito ha \textbf{ordine $p$} se
+		\[
+			\tau(t, y(t); h; f) = \mathcal{O}(h^p),
+		\]
+		ovvero se $p$ è il massimo intero per cui esiste una costante $C_p > 0$
+		tale che $|\tau| \leq C_p h^p$ indipendentemente da $h$.
+		Se $f$ dipende solo da $t$, un metodo di ordine $p$ è esatto quando la soluzione è un polinomio di grado $\leq p$.
+	\end{teorema}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+\section{Problema ai Limiti: Metodo delle Differenze Finite}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Il problema ai limiti di secondo ordine}
+
+Un \textbf{problema ai limiti} (BVP, \textit{Boundary Value Problem}) di
+secondo ordine con \textbf{condizioni al bordo di Dirichlet} ha la forma
+\begin{equation}\label{eq:bvp}
+    \begin{cases}
+        y''(x) = p(x)\,y'(x) + q(x)\,y(x) - r(x), & a < x < b, \\
+        y(a) = \alpha, \quad y(b) = \beta.
+    \end{cases}
+\end{equation}
+Le funzioni $p(x)$, $q(x)$, $r(x)$ sono i coefficienti del problema
+differenziale; $\alpha$ e $\beta$ sono i valori imposti agli estremi
+dell'intervallo $[a,b]$.
+
+\begin{teorema}[\textbf{Esistenza e unicità}]
+La soluzione del problema~\eqref{eq:bvp} esiste ed è unica se
+$p, q, r \in C[a,b]$ e valgono le due condizioni:
+\[
+    K = \max_{x\in[a,b]}|p(x)| < \infty,
+    \qquad
+    0 < \min_{x\in[a,b]} q(x) < \infty.
+\]
+\end{teorema}
+
+A differenza dei problemi di Cauchy (Sezione~\ref{sec:eulero_codice}), dove
+si prescrivono condizioni \emph{iniziali} in un unico punto, nei BVP le
+condizioni sono fissate ai \emph{due estremi} dell'intervallo: non è quindi
+possibile avanzare direttamente con un metodo one-step. La struttura diversa
+si riflette anche sulla questione dell'esistenza e unicità.
+
+\subsection{Discretizzazione alle differenze finite}
+
+L'idea del \textbf{metodo delle differenze finite} è approssimare le derivate
+di $y$ con rapporti incrementali su una griglia uniforme di $N+2$ nodi:
+\[
+    x_i = a + i\,h, \quad i = 0, 1, \dots, N+1,
+    \qquad h = \frac{b-a}{N+1}.
+\]
+I nodi interni sono $x_1, \dots, x_N$ (gli estremi $x_0=a$ e $x_{N+1}=b$
+hanno valori noti $\alpha$ e $\beta$). Le derivate vengono sostituite con:
+\begin{align}
+    y''(x_i) &\approx \frac{y_{i-1} - 2y_i + y_{i+1}}{h^2},
+    \label{eq:diff_seconda}\\[4pt]
+    y'(x_i)  &\approx \frac{y_{i+1} - y_{i-1}}{2h}.
+    \label{eq:diff_prima}
+\end{align}
+Sostituendo~\eqref{eq:diff_seconda}--\eqref{eq:diff_prima}
+nell'equazione~\eqref{eq:bvp} e raccogliendo i termini in $y_{i-1}$, $y_i$,
+$y_{i+1}$ si ottiene, per ogni nodo interno $i = 1,\dots,N$:
+\begin{equation}\label{eq:fdm_riga}
+    \underbrace{\left(-1 - \frac{h}{2}p_i\right)}_{\displaystyle A_{\text{inf},i}}\!
+    y_{i-1}
+    +
+    \underbrace{\left(2 + h^2 q_i\right)}_{\displaystyle A_{\text{diag},i}}\!
+    y_i
+    +
+    \underbrace{\left(-1 + \frac{h}{2}p_i\right)}_{\displaystyle A_{\text{sup},i}}\!
+    y_{i+1}
+    = h^2 r_i,
+\end{equation}
+dove si usa la notazione $p_i = p(x_i)$, $q_i = q(x_i)$, $r_i = r(x_i)$.
+
+\subsection{Il sistema lineare tridiagonale}
+
+Le $N$ equazioni~\eqref{eq:fdm_riga} formano il sistema $AY = B$ con
+$Y = [y_1, y_2, \dots, y_N]^T$, dove la matrice $A$ è \textbf{tridiagonale}:
+
+\begin{equation}\label{eq:matrice_A}
+A =
+\begin{bmatrix}
+    2{+}h^2 q_1 & -1{+}\frac{h}{2}p_1 & 0 & \cdots & 0 \\[4pt]
+    -1{-}\frac{h}{2}p_2 & 2{+}h^2 q_2 & -1{+}\frac{h}{2}p_2 & \cdots & 0 \\[4pt]
+    & \ddots & \ddots & \ddots & \\[4pt]
+    0 & \cdots & -1{-}\frac{h}{2}p_N & 2{+}h^2 q_N
+\end{bmatrix},
+\end{equation}
+e il termine noto $B$ incorpora le condizioni al bordo:
+\begin{equation}\label{eq:termine_B}
+B =
+\begin{bmatrix}
+    h^2 r_1 + \!\left(1+\dfrac{h}{2}p_1\right)\!\alpha \\[8pt]
+    h^2 r_2 \\[2pt]
+    \vdots \\[2pt]
+    h^2 r_{N-1} \\[8pt]
+    h^2 r_N + \!\left(1-\dfrac{h}{2}p_N\right)\!\beta
+\end{bmatrix}.
+\end{equation}
+
+\begin{osservazione}
+La struttura tridiagonale di $A$ è identica a quella sfruttata
+dall'Algoritmo di Thomas (Sezione~\ref{sec:Algoritmo di Thomas}): il costo
+di risoluzione è $\mathcal{O}(N)$ anziché $\mathcal{O}(N^3)$.
+La condizione sufficiente di invertibilità è $hK \leq 2$, dove
+$K = \max|p(x)|$ — un vincolo sul passo di discretizzazione.
+\end{osservazione}
+
+La struttura della matrice è visualizzata in Figura~\ref{fig:diffin_matrice}.
+\begin{figure}[ht]
+\centering
+% ─────────────────────────────────────────────────────────────────────────────
+%  Celle: larghezza 2.5 cm × altezza 1.1 cm  →  griglia 10 × 4.4 cm
+%  (non usa \mcell; tutto autocontenuto)
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{tikzpicture}[>=latex]
+
+  \colorlet{cDiag}{colD}
+  \colorlet{cSup} {colU}
+  \colorlet{cInf} {colL}
+  \colorlet{cZero}{colZ}
+
+  % ── riempimenti ─────────────────────────────────────────────────────────────
+
+  % riga 1 (in alto)
+  \fill[cDiag] ( 0.0,3.3) rectangle ( 2.5,4.4);
+  \fill[cSup]  ( 2.5,3.3) rectangle ( 5.0,4.4);
+  \fill[cZero] ( 5.0,3.3) rectangle ( 7.5,4.4);
+  \fill[cZero] ( 7.5,3.3) rectangle (10.0,4.4);
+
+  % riga 2
+  \fill[cInf]  ( 0.0,2.2) rectangle ( 2.5,3.3);
+  \fill[cDiag] ( 2.5,2.2) rectangle ( 5.0,3.3);
+  \fill[cSup]  ( 5.0,2.2) rectangle ( 7.5,3.3);
+  \fill[cZero] ( 7.5,2.2) rectangle (10.0,3.3);
+
+  % riga 3
+  \fill[cZero] ( 0.0,1.1) rectangle ( 2.5,2.2);
+  \fill[cInf]  ( 2.5,1.1) rectangle ( 5.0,2.2);
+  \fill[cDiag] ( 5.0,1.1) rectangle ( 7.5,2.2);
+  \fill[cSup]  ( 7.5,1.1) rectangle (10.0,2.2);
+
+  % riga 4 (in basso)
+  \fill[cZero] ( 0.0,0.0) rectangle ( 2.5,1.1);
+  \fill[cZero] ( 2.5,0.0) rectangle ( 5.0,1.1);
+  \fill[cInf]  ( 5.0,0.0) rectangle ( 7.5,1.1);
+  \fill[cDiag] ( 7.5,0.0) rectangle (10.0,1.1);
+
+  % ── griglia ─────────────────────────────────────────────────────────────────
+  \draw[gray!55, thin] (0,0) grid[xstep=2.5, ystep=1.1] (10.0,4.4);
+
+  % ── contenuto celle ─────────────────────────────────────────────────────────
+  % riga 1  (centro y = 3.85)
+  \node[font=\footnotesize] at (1.25,3.85) {$2{+}h^2q_1$};
+  \node[font=\footnotesize] at (3.75,3.85) {$-1{+}\dfrac{h}{2}p_1$};
+  \node[font=\footnotesize] at (6.25,3.85) {$0$};
+  \node[font=\footnotesize] at (8.75,3.85) {$0$};
+
+  % riga 2  (centro y = 2.75)
+  \node[font=\footnotesize] at (1.25,2.75) {$-1{-}\dfrac{h}{2}p_2$};
+  \node[font=\footnotesize] at (3.75,2.75) {$2{+}h^2q_2$};
+  \node[font=\footnotesize] at (6.25,2.75) {$-1{+}\dfrac{h}{2}p_2$};
+  \node[font=\footnotesize] at (8.75,2.75) {$0$};
+
+  % riga 3  (centro y = 1.65)
+  \node[font=\footnotesize] at (1.25,1.65) {$0$};
+  \node[font=\footnotesize] at (3.75,1.65) {$-1{-}\dfrac{h}{2}p_3$};
+  \node[font=\footnotesize] at (6.25,1.65) {$2{+}h^2q_3$};
+  \node[font=\footnotesize] at (8.75,1.65) {$-1{+}\dfrac{h}{2}p_3$};
+
+  % riga 4  (centro y = 0.55)
+  \node[font=\footnotesize] at (1.25,0.55) {$0$};
+  \node[font=\footnotesize] at (3.75,0.55) {$0$};
+  \node[font=\footnotesize] at (6.25,0.55) {$-1{-}\dfrac{h}{2}p_4$};
+  \node[font=\footnotesize] at (8.75,0.55) {$2{+}h^2q_4$};
+
+  % ── etichetta ───────────────────────────────────────────────────────────────
+  \node[font=\normalsize\bfseries] at (5.0,-0.6) {$A\;(N=4)$};
+
+  % ── legenda ─────────────────────────────────────────────────────────────────
+  % centrata verticalmente rispetto alla griglia (altezza legenda ≈ 2.1 cm)
+  \begin{scope}[xshift=10.7cm, yshift=1.15cm]
+    \fill[cDiag] (0,1.6) rectangle (0.52,2.12);
+    \draw[gray!55,thin] (0,1.6) rectangle (0.52,2.12);
+    \node[anchor=west, font=\footnotesize] at (0.68,1.86)
+      {diagonale: $2+h^2 q_i$};
+
+    \fill[cSup]  (0,0.8) rectangle (0.52,1.32);
+    \draw[gray!55,thin] (0,0.8) rectangle (0.52,1.32);
+    \node[anchor=west, font=\footnotesize] at (0.68,1.06)
+      {codiag.\ sup.: $-1+\dfrac{h}{2}p_i$};
+
+    \fill[cInf]  (0,0.0) rectangle (0.52,0.52);
+    \draw[gray!55,thin] (0,0.0) rectangle (0.52,0.52);
+    \node[anchor=west, font=\footnotesize] at (0.68,0.26)
+      {codiag.\ inf.: $-1-\dfrac{h}{2}p_i$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Struttura della matrice $A$ per il problema alle differenze finite
+  con $N=4$ nodi interni.
+  \textcolor[RGB]{70,130,180}{\textbf{Azzurro}}: diagonale principale.
+  \textcolor[RGB]{210,130,50}{\textbf{Arancio}}: codiagonale superiore.
+  \textcolor[RGB]{100,160,60}{\textbf{Verde}}: codiagonale inferiore.}
+\label{fig:diffin_matrice}
+\end{figure}
+\subsection{Implementazione MATLAB}
+\label{sec:diffin_codice}
+
+La funzione riceve l'intervallo \texttt{I}, le condizioni al bordo
+\texttt{Ybc}~$= [\alpha,\beta]$, i tre function handle \texttt{p}, \texttt{q},
+\texttt{r} e il numero di nodi interni \texttt{N}. Restituisce il vettore
+dei nodi \texttt{xi} e la soluzione approssimata \texttt{yi} (inclusi gli
+estremi).
+
+\begin{lstlisting}[style=matlab,
+    caption={Differenze finite per BVP di secondo ordine con condizioni di Dirichlet.},
+    label={lst:diffin}]
+function [xi, yi] = Diffin_ODE(I, Ybc, p, q, r, N)
+% Risolve il BVP:  y'' = p(x)*y' + q(x)*y - r(x)
+%                  y(a) = Ybc(1),  y(b) = Ybc(2)
+% tramite differenze finite centrate su griglia uniforme di N+2 nodi.
+
+%% Passo e nodi
+a = I(1);  b = I(2);
+h = (b - a) / (N + 1);           % Passo di discretizzazione
+xi = linspace(a, b, N+2)';       % N+2 nodi (inclusi gli estremi)
+
+%% Costruzione della matrice tridiagonale A
+% Nodi interni: xi(2) ... xi(N+1)
+A_diag  =  2 + h^2 * q(xi(2:N+1));          % Diagonale principale
+A_coinf = -1 - h/2  * p(xi(3:N+1));         % Codiagonale inferiore
+A_cosup = -1 + h/2  * p(xi(2:N));           % Codiagonale superiore
+
+A = diag(A_diag) + diag(A_coinf,-1) + diag(A_cosup,1);
+
+%% Costruzione del termine noto B
+% Il contributo delle condizioni al bordo modifica solo la prima e ultima riga
+alpha = Ybc(1);  beta = Ybc(2);
+
+B    = h^2 * r(xi(2:N+1));
+B(1) = B(1) + (1 + h/2 * p(xi(2)))   * alpha;  % Condizione in a
+B(N) = B(N) + (1 - h/2 * p(xi(N+1))) * beta;   % Condizione in b
+
+%% Risoluzione del sistema tridiagonale
+yi = A\B;
+
+% Aggiunge le condizioni al bordo alla soluzione
+yi = [alpha; yi; beta];
+end
+\end{lstlisting}
+
+\textit{Nota: Nello script il sistema viene risolto con \texttt{yi = A\textbackslash B}, come nella function \texttt{ODE\_limiti} del corso. Poichè la matrice $A$ è tridiagonale, si potrebbe usare in alternativa l'Algoritmo di Thomas, con un costo computazionale minore.}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Esercizio: Dinamica di una Popolazione con Prelievo}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Il modello matematico}
+	
+	Un classico problema della biomatematica studia l'evoluzione di una popolazione
+	ittica soggetta a \textbf{crescita logistica} e \textbf{prelievo costante}
+	(harvesting). Il modello è descritto dall'equazione differenziale
+	\begin{equation}\label{eq:logistica}
+		\frac{dy}{dt} = r\,y\!\left(1 - \frac{y}{K}\right) - H,
+	\end{equation}
+	dove $y(t)$ è la dimensione della popolazione al tempo $t$, $r > 0$ è il
+	\textbf{tasso intrinseco di crescita}, $K > 0$ è la \textbf{capacità portante}
+	dell'ambiente (dimensione massima sostenibile senza prelievo) e $H \geq 0$ è il
+	\textbf{prelievo costante} per unità di tempo.
+	
+	Il termine $r\,y(1-y/K)$ descrive una crescita che rallenta man mano che la
+	popolazione si avvicina a $K$; il termine $-H$ rappresenta la sottrazione
+	costante di individui dovuta alla pesca. La competizione tra questi due effetti
+	determina l'esistenza di \textbf{punti di equilibrio} $\bar{y}$, ottenuti
+	ponendo $dy/dt = 0$:
+	\begin{equation}\label{eq:equilibri}
+		r\,\bar{y}\!\left(1 - \frac{\bar{y}}{K}\right) = H
+		\quad\Longrightarrow\quad
+		\bar{y} = \frac{K}{2}\left(1 \pm \sqrt{1 - \frac{4H}{rK}}\right).
+	\end{equation}
+	L'equilibrio superiore è stabile (attrattore), quello inferiore è instabile
+	(repulsore): se la popolazione scende al di sotto di quest'ultimo, il prelievo
+	supera la crescita e la popolazione si estingue.
+	
+	Con i parametri dell'esercizio ($r = 0.5$, $K = 1000$, $H = 50$) il
+	discriminante vale $1 - 4H/(rK) = 1 - 0.4 = 0.6 > 0$, quindi esistono due
+	equilibri reali. Partendo da $y(0) = 200$ ci si aspetta che la soluzione
+	converga all'equilibrio stabile superiore.
+	
+	\subsection{Confronto tra metodi e analisi dell'errore}
+	
+	Lo script seguente risolve il problema di Cauchy~\eqref{eq:logistica} con
+	quattro approcci: Eulero, Heun, Runge-Kutta RK4 e il solutore adattivo
+	\texttt{ode45} di MATLAB (usato come soluzione di riferimento). I risultati
+	vengono sovrapposti in un unico grafico e l'errore di ciascun metodo rispetto
+	a \texttt{ode45} viene visualizzato e quantificato tramite la norma euclidea.
+	
+	% --- SPAZIO PER I GRAFICI INDIVIDUALI (Spezza il testo prima del codice lungo) ---
+	\begin{figure}[htbp]
+		\centering
+		% Inserisci qui i nomi dei tuoi file immagine
+		\includegraphics[width=0.48\textwidth]{grafico_eulero.png}
+		\hfill
+		\includegraphics[width=0.48\textwidth]{grafico_heun.png}
+		\vspace{0.5cm} \\
+		\includegraphics[width=0.48\textwidth]{grafico_rk.png}
+		\hfill
+		\includegraphics[width=0.48\textwidth]{grafico_ode45.png}
+		\caption{Risultati individuali dei quattro metodi di risoluzione applicati alla dinamica di popolazione.}
+		\label{fig:grafici_singoli}
+	\end{figure}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Dinamica di una popolazione con prelievo: confronto tra metodi e calcolo dell'errore.},
+		label={lst:pesca}]
+		close all; clc; clear;
+		
+		%% Parametri del modello
+		r  = 0.5;     % Tasso di crescita
+		K  = 1000;    % Capacita' portante
+		H  = 50;      % Prelievo costante
+		I  = [0; 20]; % Intervallo temporale [anni]
+		y0 = 200;     % Condizione iniziale (individui)
+		n  = 44;      % Numero di sottointervalli
+		
+		%% Termine noto: crescita logistica con prelievo
+		f = @(t,y) r*y*(1 - y/K) - H;
+		
+		%% Soluzioni numeriche
+		[Ti,  Yi ] = Eulero(f, y0, n, I);
+		[TiH, YiH] = Heun(f, y0, I, n);
+		[TiR, YiR] = RungeKutta(f, y0, I, n);
+		[Ti45,Yi45] = ode45(f, I, y0);  % Griglia adattiva (riferimento)
+		
+		%% Grafici individuali
+		figure;
+		plot(Ti, Yi, 'ob--', 'LineWidth', 1.5);
+		title('Metodo di Eulero');
+		xlabel('Anni'); ylabel('Popolazione');
+		
+		figure;
+		plot(TiH, YiH, 'og--', 'LineWidth', 1.5);
+		title('Metodo di Heun');
+		xlabel('Anni'); ylabel('Popolazione');
+		
+		figure;
+		plot(TiR, YiR, 'or--', 'LineWidth', 1.5);
+		title('Metodo di Runge-Kutta');
+		xlabel('Anni'); ylabel('Popolazione');
+		
+		figure;
+		plot(Ti45, Yi45, 'ok--', 'LineWidth', 1.5);
+		title('Metodo ode45');
+		xlabel('Anni'); ylabel('Popolazione');
+		
+		%% Sovrapposizione dei quattro grafici
+		figure;
+		plot(Ti45, Yi45, 'k-',  'LineWidth', 2);
+		hold on;
+		plot(Ti,   Yi,   'b--', 'LineWidth', 1.5);
+		plot(TiH,  YiH,  'g--', 'LineWidth', 1.5);
+		plot(TiR,  YiR,  'r--', 'LineWidth', 1.5);
+		hold off;
+		title('Confronto tra i metodi numerici');
+		xlabel('Anni'); ylabel('Popolazione');
+		legend('ode45','Eulero','Heun','Runge-Kutta','Location','best');
+		
+		%% Calcolo dell'errore rispetto a ode45
+		% ode45 usa una griglia adattiva: si interpola sul vettore Ti uniforme
+		Yi45Interp = interp1(Ti45, Yi45, Ti(:));
+		errE = Yi        - Yi45Interp;
+		errH = YiH       - Yi45Interp;
+		errR = YiR       - Yi45Interp;
+		
+		figure;
+		plot(Ti, errE, 'b--', 'LineWidth', 1);
+		hold on;
+		plot(Ti, errH, 'g--', 'LineWidth', 1);
+		plot(Ti, errR, 'r--', 'LineWidth', 1);
+		hold off;
+		title("Errore assoluto rispetto a ode45");
+		xlabel('Anni'); ylabel('Errore');
+		legend('Eulero','Heun','Runge-Kutta','Location','best');
+		
+		%% Norma euclidea dell'errore
+		eE = norm(errE, 2);
+		eH = norm(errH, 2);
+		eR = norm(errR, 2);
+		fprintf('\nNorma dell''errore:  Eulero = %g   Heun = %g   RK4 = %g\n', ...
+		eE, eH, eR);
+	\end{lstlisting}
+	
+	% --- SPAZIO PER I GRAFICI DI CONFRONTO ED ERRORE ---
+	\begin{figure}[htbp]
+		\centering
+		% Inserisci qui il nome del file per il grafico sovrapposto
+		\includegraphics[width=0.75\textwidth]{grafico_sovrapposizione.png}
+		\caption{Confronto generale e sovrapposizione tra le diverse approssimazioni e la soluzione di riferimento.}
+		\label{fig:confronto_metodi}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\centering
+		% Inserisci qui il nome del file per il grafico dell'errore
+		\includegraphics[width=0.75\textwidth]{grafico_errore.png}
+		\caption{Andamento dell'errore assoluto nel tempo rispetto al metodo \texttt{ode45}.}
+		\label{fig:errore_metodi}
+	\end{figure}
+	
+	\begin{osservazione}
+		Il codice originale calcolava l'errore sottraendo direttamente \texttt{Yi45}
+		da \texttt{Yi}, il che causa un errore di dimensione poiché \texttt{ode45}
+		restituisce una griglia \emph{adattiva} con un numero di nodi diverso da
+		quello della griglia uniforme usata da Eulero, Heun e RK4. La versione
+		corretta interpola \texttt{Yi45} sui nodi uniformi \texttt{Ti}.
+	\end{osservazione}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Esercizio: Transitorio di un Circuito RLC Serie}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Descrizione del problema}
+	
+	Si consideri un circuito RLC in serie alimentato da un generatore di tensione
+	continua costante $E$. Le variabili di stato del sistema sono la corrente
+	nell'induttore $i_L(t)$ e la tensione ai capi del condensatore $v_C(t)$.
+	La dinamica del circuito è descritta dal seguente sistema di equazioni
+	differenziali del primo ordine:
+	
+	\begin{equation}\label{eq:rlc_sistema}
+		\begin{cases}
+			\dfrac{\mathrm{d}i_L}{\mathrm{d}t}
+			= \dfrac{1}{L}\bigl(E - R\,i_L - v_C\bigr), \\[10pt]
+			\dfrac{\mathrm{d}v_C}{\mathrm{d}t}
+			= \dfrac{1}{C}\,i_L.
+		\end{cases}
+	\end{equation}
+	
+	\subsection{Dati del problema}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{llcc}
+			\toprule
+			\textbf{Grandezza} & \textbf{Simbolo} & \textbf{Valore} & \textbf{Unità} \\
+			\midrule
+			Resistenza         & $R$ & $4$     & $\Omega$ \\
+			Induttanza         & $L$ & $0.5$   & H \\
+			Capacità           & $C$ & $0.02$  & F \\
+			Tensione continua  & $E$ & $24$    & V \\
+			\midrule
+			Istante iniziale   & $t_0$    & $0$     & s \\
+			Passo di integrazione & $h$   & $0.005$ & s \\
+			Numero di passi    & $n$      & $400$   & --- \\
+			Durata simulazione & $T = nh$ & $2$     & s \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	Le \textbf{condizioni iniziali} corrispondono al circuito scarico al tempo $t_0 = 0$:
+	\[
+	i_L(0) = 0 \text{ A}, \qquad v_C(0) = 0 \text{ V},
+	\qquad \text{ovvero} \quad \mathbf{Y}_0 = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
+	\]
+	
+	\subsection{Metodi di integrazione utilizzati}
+	
+	Il sistema~\eqref{eq:rlc_sistema} viene integrato numericamente con tre approcci,
+	confrontandone accuratezza e comportamento sul transitorio:
+	\begin{itemize}
+		\item \textbf{Metodo di Eulero esplicito} — schema del primo ordine,
+		$\mathcal{O}(h)$; semplice ma meno accurato a parità di passo.
+		\item \textbf{Metodo di Heun} — schema predictor-corrector del secondo
+		ordine, $\mathcal{O}(h^2)$; migliora la precisione con lo stesso
+		passo $h$.
+		\item \textbf{\texttt{ode45} (MATLAB)} — metodo di Runge-Kutta adattivo
+		del quarto-quinto ordine (Dormand-Prince); usato come riferimento
+		per la soluzione ``esatta''.
+	\end{itemize}
+	
+	
+	\subsection{Implementazione MATLAB}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Transitorio RLC: definizione del sistema e integrazione numerica.},
+		label={lst:rlc}]
+		clear; clc; close all;
+		
+		% Parametri del circuito
+		R = 4;      % Resistenza [Ohm]
+		L = 0.5;    % Induttanza [H]
+		C = 0.02;   % Capacita   [F]
+		E = 24;     % Tensione   [V]
+		
+		% Parametri di discretizzazione
+		h      = 0.005;         % Passo di integrazione [s]
+		n      = 400;           % Numero di passi
+		I      = [0, h*n];      % Intervallo di integrazione [0, 2] s
+		Y0     = [0, 0];        % Condizioni iniziali [iL0, vC0]
+		
+		% Sistema differenziale come function handle
+		f = @(t,Y) [(1/L)*(E - R*Y(1) - Y(2)); ...
+		(1/C)*Y(1)];
+		
+		% Metodo di Eulero esplicito
+		[TE, YE] = Eulerosistemi(f, Y0, I, n);
+		
+		% Metodo di Heun
+		[TH, YH] = Heunsistemi1(f, Y0, I, n);
+		
+		% Metodo ode45 (riferimento)
+		[T45, Y45] = ode45(f, I, Y0);
+		
+		%% Subplot: confronto dei tre metodi
+		figure;
+		
+		subplot(3,1,1);
+		plot(TE, YE(:,1), 'b', TE, YE(:,2), 'r', 'LineWidth', 1.2);
+		xlabel('Tempo (s)'); ylabel('$i_L$ [A], $v_C$ [V]');
+		title('Eulero esplicito');
+		legend('Corrente $i_L$', 'Tensione $v_C$', 'Location', 'best');
+		grid on;
+		
+		subplot(3,1,2);
+		plot(TH, YH(:,1), 'b', TH, YH(:,2), 'r', 'LineWidth', 1.2);
+		xlabel('Tempo (s)'); ylabel('$i_L$ [A], $v_C$ [V]');
+		title('Metodo di Heun');
+		legend('Corrente $i_L$', 'Tensione $v_C$', 'Location', 'best');
+		grid on;
+		
+		subplot(3,1,3);
+		plot(T45, Y45(:,1), 'b', T45, Y45(:,2), 'r', 'LineWidth', 1.2);
+		xlabel('Tempo (s)'); ylabel('$i_L$ [A], $v_C$ [V]');
+		title('ode45 (riferimento)');
+		legend('Corrente $i_L$', 'Tensione $v_C$', 'Location', 'best');
+		grid on;
+	\end{lstlisting}
+	
+	\subsection{Grafici}
+
+	La Figura~\ref{fig:rlc_subplot} mostra il confronto tra i tre metodi di
+	integrazione per le variabili di stato $i_L(t)$ e $v_C(t)$ sull'intervallo
+	$[0,\, 2]$ s.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{rlc_subplot.png}
+		\caption{Transitorio RLC: corrente $i_L(t)$ (blu) e tensione $v_C(t)$
+			(rosso) ottenute con Eulero esplicito (in alto), metodo di Heun
+			(al centro) e \texttt{ode45} (in basso). Passo $h = 0.005$ s,
+			$n = 400$ passi.}
+		\label{fig:rlc_subplot}
+	\end{figure}
+	
+	\subsection{Osservazioni}
+	
+	\begin{osservazione}[Regime stazionario]
+		Per $t \to \infty$ il condensatore si comporta da circuito aperto e
+		l'induttore da cortocircuito; la corrente si annulla e la tensione
+		ai capi del condensatore raggiunge il valore di regime
+		$v_C(\infty) = E = 24$ V.
+	\end{osservazione}
+	
+	\begin{osservazione}[Accuratezza dei metodi]
+		Il metodo di Eulero, essendo del primo ordine, può accumulare un errore
+		di troncamento locale $\mathcal{O}(h^2)$ ad ogni passo, con un errore
+		globale $\mathcal{O}(h)$. Il metodo di Heun, del secondo ordine, riduce
+		l'errore globale a $\mathcal{O}(h^2)$ a parità di passo, avvicinandosi
+		sensibilmente alla soluzione di riferimento \texttt{ode45}.
+	\end{osservazione}
+

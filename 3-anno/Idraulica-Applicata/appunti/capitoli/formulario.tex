@@ -1,0 +1,144 @@
+% Formulario (12/12, richiesta di Marco): le formule usate negli esercizi, divise per caso,
+% prima della raccolta degli esercizi. Solo formule fatte a lezione; ogni riga rimanda
+% alla pagina in cui la formula e' ricavata. Esclusi su richiesta di Marco: Colebrook--White,
+% Swamee--Jain, confine del moto pienamente turbolento, geometria delle sezioni dei canali;
+% esclusi perche' non servono negli esercizi: equazioni locali, teorema del trasporto.
+\chapter{Formulario}
+\label{formulario:cap}
+
+Questo formulario raccoglie le formule che servono negli esercizi, divise per caso: prima le grandezze, la statica, la cinematica e le leggi che valgono sempre, poi le perdite di carico, il confronto tra moto laminare e moto turbolento, le formule empiriche e le correnti a superficie libera. La pressione è relativa, le sezioni sono numerate nel verso del moto (1 a monte) e l'ultima colonna rimanda alla pagina in cui la formula è ricavata.
+
+% Tabella delle formule: descrizione | formula | pagina
+\newcommand{\rigasottile}{\arrayrulecolor{black!18}\midrule\arrayrulecolor{black}}
+\newenvironment{formule}{%
+  \par\noindent\renewcommand{\arraystretch}{2.1}%
+  \begin{tabular}{@{}>{\raggedright\small}m{4.3cm}>{\(\displaystyle}m{9.5cm}<{\)}>{\raggedleft\footnotesize\arraybackslash}m{1.0cm}@{}}
+  \toprule}{%
+  \bottomrule
+  \end{tabular}\par\medskip}
+\newcommand{\rif}[1]{p.\,\pageref{#1}}
+% formula su piu' righe dentro una cella, con interlinea normale
+\newcommand{\righe}[1]{{\renewcommand{\arraystretch}{1.3}\begin{array}[c]{@{}l@{}}#1\end{array}}}
+
+\section{Grandezze e definizioni}
+
+\begin{formule}
+Peso specifico e densità relativa (gravità specifica) & \gamma=\rho\,g,\qquad S=\frac{\rho}{\rho_{\text{acqua a }\qty{4}{\celsius}}}=\frac{\gamma}{\gamma_{\text{acqua a }\qty{4}{\celsius}}} & \rif{l0924:eq:gamma} \\ \rigasottile
+Pressione assoluta e relativa & p_{\mathrm{ass}}=p_{\mathrm{atm}}+p & \rif{l0924:eq:assoluta} \\ \rigasottile
+Legge di Newton della viscosità e viscosità cinematica & \tau=\mu\left\lvert\frac{\dif u}{\dif z}\right\rvert,\qquad \nu=\frac{\mu}{\rho} & \rif{l0930:eq:newton} \\ \rigasottile
+Risalita capillare in un tubo di diametro $D$ ($\sigma$ tensione superficiale, $\theta$ angolo di contatto) & h=\frac{4\,\sigma\cos\theta}{\gamma\,D} & \rif{l0924:eq:capillare} \\ \rigasottile
+Carico piezometrico e carico totale & h=z+\frac{p}{\gamma},\qquad H=z+\frac{p}{\gamma}+\frac{V^2}{2g} & \rif{l1028:def:carichi} \\ \rigasottile
+Portata e portata massica & Q=V A,\qquad \dot m=\rho\,Q & \rif{l1111:sec:massa} \\ \rigasottile
+Numero di Reynolds & \Rey=\frac{V D}{\nu}=\frac{\rho\,V D}{\mu} & \rif{l1126:eq:regimi} \\ \rigasottile
+Regime di moto in condotta & \righe{\Rey<2000\ \text{laminare}\\ 2000<\Rey<4000\ \text{transizione}\\ \Rey>4000\ \text{turbolento}} & \rif{l1126:eq:regimi} \\ \rigasottile
+Raggio idraulico ($P_{\mathrm{bagnato}}$: parte del contorno a contatto con il fluido) & \Rh=\frac{A}{P_{\mathrm{bagnato}}},\qquad \Rh=\frac{D}{4}\ \text{in condotta circolare piena} & \rif{l1203:def:raggio-idraulico} \\ \rigasottile
+Scabrezza relativa ($\eps$ altezza media delle asperità) & \frac{\eps}{D} & \rif{l1125:def:scabrezza} \\ \rigasottile
+Spinta su una superficie piana ($\bar h$ profondità del baricentro) & \lvert\vec F\rvert=\gamma\,\bar h\,A & \rif{l1028:eq:spinta} \\
+\end{formule}
+
+\section{Statica dei fluidi}
+
+\begin{formule}
+Equazione fondamentale della statica (fluido accelerato come un corpo rigido; $z$ verso l'alto) & \dif p=-\rho\,a_x\,\dif x-\rho\,a_y\,\dif y-\rho\,(g+a_z)\,\dif z & \rif{l1001:eq:statica} \\ \rigasottile
+Pelo libero di un liquido accelerato ($\alpha$ inclinazione sull'orizzontale; le isobare sono parallele) & \tan\alpha=\frac{a_x}{g+a_z} & \rif{l1014:eq:tan} \\ \rigasottile
+Legge di Stevino (un solo liquido in quiete; $d$ profondità sotto il pelo libero) & \frac{p}{\gamma}+z=\text{cost},\qquad p=\gamma\,d & \rif{l1001:eq:stevino} \\ \rigasottile
+Aria come gas perfetto ($R=\qty{287}{\joule\per\kilo\gram\per\kelvin}$, $T$ in kelvin) & p=\rho\,R\,T & \rif{l1007:eq:gas} \\ \rigasottile
+Pressione nella troposfera, con $T=T_0-\alpha z$ ($T_0=\qty{288}{\kelvin}$, $\alpha=\qty{0.0065}{\kelvin\per\metre}$) & p=p_0\left(\frac{T_0-\alpha z}{T_0}\right)^{g/(\alpha R)} & \rif{l1007:eq:troposfera} \\ \rigasottile
+Atmosfera isoterma ($T_R$ temperatura di riferimento) & p=p_0\,e^{-g z/(R\,T_R)} & \rif{l1007:eq:isoterma} \\
+\end{formule}
+
+\begin{formule}
+Manometro: tratto per tratto, scendendo di $\Delta z$ in un liquido la pressione aumenta di $\gamma\,\Delta z$ & \righe{p_1=\gamma\,h\ \ \text{(manometro semplice)}\\ p_1=\gamma_2\,d_2-\gamma_1\,d_1\ \ \text{(due liquidi)}} & \rif{l1001:eq:elevate} \\ \rigasottile
+Manometro con due serbatoi di diametro $D$ e tubicini di diametro $d$ ($h=z_5-z_2$, $H=z_4-z_3$; spostamenti $\Delta z$ nei serbatoi) & \righe{p_1=\gamma_1(z_2-z_1)+h\,\gamma_2+H\,(\gamma_3-\gamma_2)\\ \Delta H=2\,\Delta z\,(D/d)^2} & \rif{l1007:eq:micro} \\ \rigasottile
+Centro di spinta su una superficie piana ($y$ lungo il piano dal pelo libero, $I$ rispetto all'asse baricentrico orizzontale) & y_p=\bar y+\frac{I}{A\,\bar y} & \rif{l1001:eq:centro} \\ \rigasottile
+Rettangolo con il bordo superiore sul pelo libero ($d$ estensione lungo $y$) & y_p=\frac23\,d & \rif{l1008:es:cilindro} \\ \rigasottile
+Più liquidi sovrapposti: per una superficie bagnata dal liquido 1 si misura $y$ dal punto O in cui la sua pressione si annullerebbe ($p_B$ pressione sulla superficie superiore del liquido 1) & OB=\frac{p_B}{\gamma_1},\qquad \lvert\vec F\rvert=\gamma_1\,\bar y\,A & \rif{l1014:es:stratificato} \\ \rigasottile
+Momenti d'inerzia baricentrici & \righe{\text{rettangolo: } I=\frac{b\,h^3}{12}\\ \text{cerchio: } I=\frac{\pi D^4}{64}} & \rif{l1001:eq:inerzie} \\ \rigasottile
+Triangolo di base $b$ e altezza $h$ (baricentro a $h/3$ dalla base; $h$ misurata lungo $y$) & I=\frac{b\,h^3}{36} & \rif{l1022:eq:inerzia-triangolo} \\ \rigasottile
+Spinta di Archimede (verso l'alto; $V_c$ volume immerso del corpo) & F_{\mathrm B}=\gamma\,V_c & \rif{l1008:eq:archimede} \\
+\end{formule}
+
+\section{Cinematica}
+
+\begin{formule}
+Linea di corrente (tangente alla velocità in un istante fissato) & \vec V\times\dif\vec r=0 & \rif{l1015:eq:corrente} \\ \rigasottile
+Accelerazione: derivata sostanziale (termine locale più convettivo) & \vec a=\frac{\mathrm D\vec V}{\mathrm Dt}=\frac{\partial\vec V}{\partial t}+u\,\frac{\partial\vec V}{\partial x}+v\,\frac{\partial\vec V}{\partial y}+w\,\frac{\partial\vec V}{\partial z} & \rif{l1015:eq:sostanziale} \\ \rigasottile
+Vorticità e velocità angolare nel piano $x,y$ & \nabla\times\vec V=\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\vec k,\qquad \vec\omega=\frac12\,\nabla\times\vec V & \rif{l1015:eq:rotore} \\ \rigasottile
+Tensore delle velocità di deformazione (simmetrico) & \varepsilon_{xx}=\frac{\partial u}{\partial x},\qquad \varepsilon_{xy}=\varepsilon_{yx}=\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right),\ \dots & \rif{l1015:eq:E} \\ \rigasottile
+Gradiente della velocità: parte simmetrica (deformazione) e antisimmetrica (rotazione rigida) & \righe{\nabla\vec V=\mathbf E+\boldsymbol\Omega\\ \mathbf E=\tfrac12\bigl(\nabla\vec V+\nabla\vec V^{T}\bigr),\qquad \boldsymbol\Omega=\tfrac12\bigl(\nabla\vec V-\nabla\vec V^{T}\bigr)\\ (u_i)_P=(u_i)_G+\Omega_{ij}\,x_j+\varepsilon_{ij}\,x_j} & \rif{l1021:eq:particella} \\ \rigasottile
+Flusso incomprimibile; per un aeriforme, numero di Mach ($c$ velocità del suono, $k=1{,}4$ per l'aria) & \righe{\frac{\mathrm D\rho}{\mathrm Dt}=0\\ M=\frac{V}{c}<0{,}3,\qquad c=\sqrt{k\,R\,T}} & \rif{l1021:eq:mach} \\
+\end{formule}
+
+\section{Leggi che valgono sempre}
+
+\begin{formule}
+Continuità, fluido incomprimibile e moto stazionario & Q=V_1A_1=V_2A_2 & \rif{l1111:sec:massa} \\ \rigasottile
+Bilancio della massa in forma integrale & \int_{\mathcal V}\frac{\partial\rho}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,\vec V\cdot\vec n\,\dif A=0 & \rif{l1111:eq:massa-int} \\ \rigasottile
+Bernoulli: fluido ideale, moto stazionario, incomprimibile, lungo una traiettoria & z_1+\frac{p_1}{\gamma}+\frac{V_1^2}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^2}{2g} & \rif{l1028:eq:bernoulli} \\ \rigasottile
+Tubo di Pitot (2 punto di ristagno, alla quota del punto 1) & V_1=\sqrt{\frac{2\,(p_2-p_1)}{\rho}} & \rif{l1022:eq:pitot} \\ \rigasottile
+Direzione normale alle traiettorie ($r$ raggio di curvatura; con traiettorie rettilinee $h$ è costante sulla sezione) & -\frac{\partial h}{\partial n}=\frac{V^2}{g\,r} & \rif{l1028:eq:normale} \\ \rigasottile
+Bilancio dell'energia in forma integrale tra la sezione 1 e la 2 & H_P+z_1+\frac{p_1}{\gamma}+\frac{V_1^2}{2g}=H_T+z_2+\frac{p_2}{\gamma}+\frac{V_2^2}{2g}+\hL & \rif{l1118:eq:energia} \\ \rigasottile
+Potenza assorbita dalla pompa e resa dalla turbina & P_P=\frac{\gamma\,Q\,H_P}{\eta_P},\qquad P_T=\eta_T\,\gamma\,Q\,H_T & \rif{l1203:eq:potenza} \\ \rigasottile
+Bilancio della quantità di moto in forma integrale ($\vec n$ normale uscente) & \sum\vec F=\int_{\mathcal V}\frac{\partial(\rho\vec V)}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,\vec V\,(\vec V\cdot\vec n)\,\dif A & \rif{l1111:eq:qdm} \\ \rigasottile
+Lo stesso bilancio in moto stazionario, con un ingresso 1 e un'uscita 2 ($\vec\Pi_3$ forza della parete sul fluido, $\vec S$ spinta del fluido sulla parete) & \righe{\vec G+\vec\Pi_1+\vec\Pi_2+\vec\Pi_3=\rho\,Q\,\bigl(\vec V_2-\vec V_1\bigr)\\ \lvert\vec\Pi_i\rvert=p_iA_i,\qquad \vec S=-\vec\Pi_3} & \rif{l1111:eq:qdm} \\
+\end{formule}
+
+\section{Perdite di carico}
+
+\begin{formule}
+Perdite distribuite: formula di Darcy--Weisbach e cadente $J$ & \hL=f\,\frac{L}{D}\,\frac{V^2}{2g}=J\,L,\qquad J=\frac{f}{D}\,\frac{V^2}{2g} & \rif{l1126:eq:cadente} \\ \rigasottile
+Coefficiente di frizione & f=\frac{8\,\tau_0}{\rho\,V^2} & \rif{l1119:eq:f} \\ \rigasottile
+Perdite concentrate, con la velocità a monte della discontinuità & h_{\mathrm{L,conc}}=k\,\frac{V^2}{2g} & \rif{l1126:eq:concentrate} \\ \rigasottile
+Valori di $k$ usati a lezione (all'esame vengono dati) & \righe{\text{imbocco: \num{0.5} a spigolo vivo, \num{0.8} tubo sporgente,}\\ \text{\phantom{imbocco: }\num{0.3} raccordato}\\ \text{sbocco in un serbatoio: \num{1}}\\ \text{gomito: \num{0.64}}} & \rif{l1202:fig:imbocchi} \\ \rigasottile
+Allargamento brusco, con il coefficiente (velocità di monte) o con la formula di Borda & \hL=\Bigl(1-\frac{A_1}{A_2}\Bigr)^{2}\frac{V_1^2}{2g}=\frac{(V_1-V_2)^2}{2g} & \rif{l1202:eq:k-allargamento} \\ \rigasottile
+Divergente: formula di Gibson ($m$ dato dal testo) & \hL=m\,\frac{(V_1-V_2)^2}{2g} & \rif{l1203:eq:gibson} \\ \rigasottile
+Restringimento brusco, con la velocità di valle ($k$ dato dal testo, cresce con $A_1/A_2$) & h_{\mathrm{L,restr}}=k_{\mathrm{restringimento}}\,\frac{V_2^2}{2g} & \rif{l1216:eq:restringimento} \\ \rigasottile
+Cavitazione: in ogni punto la pressione assoluta non deve scendere sotto la tensione di vapore ($p_{\mathrm v}=\qty{2450}{\pascal}$ per l'acqua a \qty{20}{\degreeCelsius}) & p_{\mathrm{ass}}\geq p_{\mathrm v} & \rif{l1216:eq:pv} \\
+\end{formule}
+
+\clearpage
+\section{Moto laminare e moto turbolento in condotta}
+
+Le due colonne mettono a confronto le stesse grandezze nei due regimi. $R_0$ è il raggio della condotta, $r$ la distanza dall'asse.
+
+\begingroup
+\renewcommand{\arraystretch}{2.1}
+\setlength{\tabcolsep}{4pt}
+\par\medskip\noindent
+\begin{tabular}{@{}>{\raggedright\small}m{2.6cm}>{\raggedright\arraybackslash}m{5.25cm}>{\raggedleft\footnotesize\arraybackslash}m{0.85cm}>{\raggedright\arraybackslash}m{5.25cm}>{\raggedleft\footnotesize\arraybackslash}m{0.85cm}@{}}
+\toprule
+ & \multicolumn{2}{l}{\textcolor{colLam}{\textbf{Moto laminare}}} & \multicolumn{2}{l@{}}{\textcolor{colTur}{\textbf{Moto turbolento}}} \\
+\midrule
+Campo di validità & $\Rey<2000$ & & $\Rey>4000$ & \\ \rigasottile
+Coefficiente di frizione & $\displaystyle f=\frac{64}{\Rey}$ & \rif{l1125:eq:f-laminare} & $f=f\bigl(\Rey,\eps/D\bigr)$ dal diagramma di Moody & \rif{l1125:fig:moody} \\ \rigasottile
+Dipendenza dalla scabrezza & nessuna: $f$ dipende solo da $\Rey$ & & in moto pienamente turbolento $f=\fPT(\eps/D)$, indipendente da $\Rey$ & \rif{l1125:def:pienamente-turbolento} \\ \rigasottile
+Lunghezza d'ingresso & $\LE=\num{0.065}\,\Rey\,D$ & \rif{l1119:eq:LE} & $L_{\mathrm{E},T}\simeq120\,D$ & \rif{l1126:eq:LE-turbolenta} \\ \rigasottile
+Profilo di velocità & $\displaystyle u(r)=\frac{1}{4\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert\bigl(R_0^2-r^2\bigr)$, parabola & \rif{l1119:eq:profilo} & quasi piatto; $u=\media{u}+\fluct{u}$ con $\media{\fluct{u}}=0$ & \rif{l1125:def:scomposizione} \\ \rigasottile
+Velocità massima e media & $\displaystyle u_{\max}=2V,\quad V=\frac{R_0^2}{8\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert$ & \rif{l1119:eq:umax} & $V=Q/A$ & \\ \rigasottile
+Portata & $\displaystyle Q=\frac{\pi R_0^4}{8\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert$ & \rif{l1119:eq:portata} & $Q=V A$ & \\ \rigasottile
+Caduta di pressione in condotta orizzontale & $\displaystyle \Delta p=\frac{32\,\mu\,V L}{D^2}$ (Hagen--Poiseuille) & \rif{l1119:eq:hagen} & $\Delta p=\gamma\,\hL$, con $f$ dal diagramma di Moody & \rif{l1125:eq:darcy} \\ \rigasottile
+Sforzo a parete & $\displaystyle \tau_0=\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{R_0}{2}$ & \rif{l1119:eq:tau0} & $u_\tau=\sqrt{\tau_0/\rho}$; tubo liscio se $\eps<\delta_v$, scabro se $\eps>\delta_v$ & \rif{l1126:def:liscio} \\ \rigasottile
+Portata in una condotta inclinata (da 1 a 2) & $\displaystyle Q=\frac{\pi\gamma D^4}{128\,\mu L}\Bigl(z_1-z_2+\frac{p_1-p_2}{\gamma}\Bigr)$ & \rif{l1216:eq:Q-laminare} & dal bilancio dell'energia con $\hL$ di Darcy--Weisbach, per tentativi su $f$ & \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\endgroup
+
+\section{Formule empiriche per il moto turbolento}
+
+\begin{formule}
+Formula di Blasius, tubi lisci, $\num{4000}<\Rey<\num{e5}$ & f=\num{0.316}\,\Rey^{-\num{0.25}} & \rif{l1126:eq:blasius} \\ \rigasottile
+Formula di Chézy per la cadente & J=\frac{V^2}{C^2\Rh} & \rif{l1126:eq:chezy} \\ \rigasottile
+Coefficiente di Chézy secondo Kutter ($m$ in \unit{\metre\tothe{1/2}}) & C=\frac{100}{1+m/\sqrt{\Rh}} & \rif{l1203:eq:kutter} \\ \rigasottile
+Coefficiente di Chézy secondo Gauckler--Strickler ($k_{\mathrm S}$ in \unit{\metreterzo\per\second}) & C=k_{\mathrm S}\,\Rh^{1/6} & \rif{l1203:eq:strickler} \\
+\end{formule}
+
+\section{Correnti a superficie libera in moto uniforme}
+
+\begin{formule}
+Formula di Chézy ($i_0$ pendenza del fondo) & V=C\sqrt{\Rh\,i_0},\qquad Q=V A & \rif{l1210:eq:chezy} \\ \rigasottile
+Coefficiente di Chézy con Manning ($n=1/k_{\mathrm S}$ in \unit{\second\per\metreterzo}) & C=\frac{\Rh^{1/6}}{n} & \rif{l1210:eq:manning} \\ \rigasottile
+Portata di moto uniforme (Chézy con Manning); nota $Q$, il tirante $y_0$ si trova per tentativi & Q=\frac{A}{n}\,\Rh^{2/3}\sqrt{i_0} & \rif{l1216:eq:Q-manning} \\ \rigasottile
+Numero di Froude. $A/B$ è l'area della sezione divisa per la larghezza $B$ del pelo libero, cioè la profondità media della corrente; nel canale rettangolare $A/B=y$ & \mathrm{Fr}=\frac{V}{\sqrt{g\,A/B}},\qquad \mathrm{Fr}=\frac{V}{\sqrt{g\,y}}\ \text{nel rettangolo} & \rif{l1210:eq:froude} \\ \rigasottile
+Corrente lenta e veloce & \mathrm{Fr}<1\ \text{lenta},\qquad \mathrm{Fr}>1\ \text{veloce} & \rif{l1210:sec:froude} \\
+\end{formule}

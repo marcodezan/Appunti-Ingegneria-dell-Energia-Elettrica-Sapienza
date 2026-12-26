@@ -1,0 +1,31 @@
+% Consegna dell'esempio l1111:es:gomito (lezione dell'11/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un gomito a quarto di circonferenza giace in un piano verticale: riceve acqua da un tratto orizzontale e la scarica verso l'alto, in atmosfera.
+\begin{itemize}[nosep]
+  \item raggio dell'asse del gomito $r_0=\qty{35}{\centi\metre}$; diametro $\phi=\qty{100}{\milli\metre}$;
+  \item portata $Q=\qty{25}{\litre\per\second}$;
+  \item fluido inviscido, moto stazionario, profilo di velocità uniforme sulle sezioni.
+\end{itemize}
+
+\richiesta La spinta $\vec S$ che la corrente esercita sul gomito: componenti, modulo e direzione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (C) at (0,3.5);
+  \path[fill=acqua] (-2.8,-0.5) -- (0,-0.5) arc[start angle=270, end angle=360, radius=4.0] -- (3.0,3.5) arc[start angle=360, end angle=270, radius=3.0] -- (-2.8,0.5) -- cycle;
+  \draw[parete] (-2.8,-0.5) -- (0,-0.5) arc[start angle=270, end angle=360, radius=4.0];
+  \draw[parete] (-2.8,0.5) -- (0,0.5) arc[start angle=270, end angle=360, radius=3.0];
+  \draw[asse] (-2.8,0) -- (0,0) arc[start angle=270, end angle=360, radius=3.5] -- (3.5,3.9);
+  \draw[colQuota, dashed] (0,0) -- (C) -- (3.5,3.5);
+  \draw[quota] (C) -- node[above, etichetta, sloped] {$r_0$} ($(C)+(-40:3.5)$);
+  \draw[flusso] (-3.7,0) -- (-2.95,0) node[midway, above, etichetta] {$Q$};
+  \draw[flusso] (3.75,3.7) -- (3.75,4.6) node[right, etichetta] {atmosfera};
+  \draw[quota] (-1.5,-0.5) -- node[right, etichetta] {$\phi$} (-1.5,0.5);
+\end{tikzpicture}
+\captionof{figure}{Gomito verticale a quarto di circonferenza che scarica in atmosfera.}
+\conslabel{l1111:fig:gomito-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V=\qty{3.18}{\metre\per\second}$, $p_1\simeq\qty{3434}{\pascal}$, $G\simeq\qty{42.4}{\newton}$; $S_x\simeq\qty{106.5}{\newton}$, $S_z\simeq\qty{-122.0}{\newton}$ (verso destra e verso il basso), $\lvert\vec S\rvert\simeq\qty{162}{\newton}$, $\theta\simeq\ang{-48.9}$ rispetto all'asse $x$ orizzontale nel verso del moto in ingresso.}

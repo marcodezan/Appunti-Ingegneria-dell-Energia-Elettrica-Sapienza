@@ -1,0 +1,736 @@
+% Lezione del 9 dicembre 2026.
+% Fonti: Lezioni/2026-12-09_9_dicembre (appunti a mano 9dic.pdf, trascrizione Whisper
+% corretta, verifica_9_dicembre.md). Le macro definite qui restano locali al capitolo.
+
+\lezione{9 dicembre 2026}{Il bipolare per piccoli segnali e il sommatore seriale}
+
+\newcommand{\Vsat}{V_{CE,\mathrm{sat}}}
+\newcommand{\pll}{\mathbin{\|}}
+\newcommand{\Rp}{R'}
+\ctikzset{bipoles/length=1.2cm}
+\tikzset{
+  pallino/.style={circle, fill, inner sep=0pt, minimum size=3.2pt},
+  blocco/.style={draw, thick, minimum width=1.5cm, minimum height=0.9cm, fill=white, font=\small},
+  freccia/.style={-{Stealth[length=2mm]}, thick},
+  cella/.style={draw, thick, fill=grigio!12, minimum width=0.8cm, minimum height=0.6cm, inner sep=0pt, font=\small},
+}
+
+\section{La polarizzazione dell'emettitore comune}
+\label{l1209:sec:pol}
+% ==================================================================
+
+\subsection{La maglia di base}
+
+La lezione si apre con un riepilogo di quanto si è visto finora sulla polarizzazione del bipolare, applicato al circuito di figura~\ref{l1209:fig:pol}: un transistor NPN con la resistenza $R_C$ verso l'alimentazione, una resistenza $R_E$ tra l'emettitore e la massa e la base pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$. Le due tensioni $V_{BB}$ e $V_{CC}$ sono riferite a massa. Più avanti, nel corso della lezione, il professore chiamerà questo circuito \emph{con degenerazione}, per la presenza della resistenza di emettitore.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (4.4,2.8) node[npn](Q){};
+    \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5.6) -- (Q.C |- 0,5.6) to[R, l=$R_C$] (Q.C);
+    \draw (Q.E) to[short, i=$I_E$] ++(0,-0.45) to[R, l=$R_E$] (Q.E |- 0,0);
+    \draw (Q.B) to[short, i<_=$I_B$] ++(-0.6,0) to[R, l_=$R_B$] ++(-1.6,0) coordinate(b) to[V, l_=$V_{BB}$] (b |- 0,0);
+    \draw (0,0) -- (Q.E |- 0,0);
+    \draw (Q.C) -- ++(1.3,0) node[ocirc]{} node[right]{$V_C$};
+    \draw (Q.E) -- ++(1.3,0) node[ocirc]{} node[right]{$V_E$};
+    \fill (Q.C) circle (1.4pt) (Q.E) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \draw (Q.E |- 0,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Il bipolare a emettitore comune con la resistenza di emettitore $R_E$. Negli appunti $R_B$ e $R_E$ sono disegnate senza nome; le tensioni d'uscita $V_C$ e $V_E$ sono riferite a massa.}
+  \label{l1209:fig:pol}
+\end{figure}
+
+Lo studio comincia, come sempre, dal circuito di base. La legge di Kirchhoff alla maglia che contiene $V_{BB}$, $R_B$, la giunzione base--emettitore e $R_E$ è
+\begin{equation}
+  V_{BB} - R_B I_B - V_{BE} - R_E I_E = 0 ,
+  \label{l1209:eq:maglia}
+\end{equation}
+ed è vera sempre. Se si fa l'ipotesi di regione attiva, la corrente di emettitore diventa $(\beta+1)I_B$ e si stima la corrente di base:
+\begin{equation}
+  I_B^* = \frac{V_{BB} - V_{BE}}{R_B + (\beta+1)\, R_E} .
+  \label{l1209:eq:ibstar}
+\end{equation}
+L'asterisco ricorda che il valore è stato ottenuto con un'ipotesi, e che vale solo se il transistor è davvero in regione attiva: altrimenti il fattore $\beta+1$ non esiste, e il circuito va studiato in un altro modo.
+
+Per orientarsi c'è un primo controllo. La corrente di collettore non può superare la corrente di cortocircuito del circuito d'uscita, quindi se
+\begin{equation}
+  I_B^* < \frac{I_{sc}}{\beta}
+\end{equation}
+si può stare tranquilli che il transistor lavori sulla sua caratteristica di generatore di corrente, con $I_C^* = \beta I_B^*$. Se invece $I_B^*$ risulta maggiore di quella grandezza, il transistor è in saturazione e il modello da usare è l'altro. Quando le due quantità sono quasi uguali, però, il confronto non basta: bisogna studiare il circuito più a fondo per capire se si è sopra o sotto. È una condizione molto utile per orientarsi, non una verifica.
+
+\begin{nota}[la corrente di cortocircuito con $R_E$]
+  In questo circuito, con il transistor in saturazione, la corrente di collettore attraversa sia $R_C$ sia $R_E$, e la corrente di cortocircuito vale circa $I_{sc} \simeq V_{CC}/(R_C + R_E)$, non $V_{CC}/R_C$ come nei circuiti del 2 dicembre. La verifica che decide resta comunque quella sulla tensione $V_{CE}$, che segue.
+\end{nota}
+
+\subsection{La verifica sulla maglia d'uscita}
+
+Noto $I_B^*$, si studia la maglia d'uscita, che contiene l'alimentazione, $R_C$, il transistor ed $R_E$:
+\begin{equation}
+  V_{CC} - V_{CE} - R_C I_C - R_E I_E = 0 .
+  \label{l1209:eq:uscita}
+\end{equation}
+In regione attiva $I_C = \beta I_B^*$ e $I_E = (\beta+1)I_B^*$, e la relazione si usa direttamente per esplicitare la tensione collettore--emettitore:
+\begin{equation}
+  V_{CE} = V_{CC} - \bigl[\beta R_C + (\beta+1)\, R_E\bigr]\, I_B^* .
+  \label{l1209:eq:vce}
+\end{equation}
+Se il risultato è maggiore di $\Vsat \simeq \SI{0.2}{V}$, l'ipotesi di regione attiva è verificata e $I_B = I_B^*$. Se invece è minore, l'ipotesi era sbagliata: il transistor è in saturazione, e l'analisi va ricominciata con il modello giusto.
+
+\subsection{Il caso di saturazione}
+
+In saturazione il transistor tra collettore ed emettitore è un generatore di tensione $\Vsat$, e le due maglie diventano
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    V_{CC} - R_C I_C - \Vsat - R_E I_E &= 0 , \\
+    V_{BB} - R_B I_B - V_{BE} - R_E I_E &= 0 ,
+  \end{aligned}
+  \right.
+  \qquad I_E = I_C + I_B .
+  \label{l1209:eq:sat}
+\end{equation}
+La relazione $I_E = I_C + I_B$ è sempre vera, ma non c'è più il legame di diretta proporzionalità tra le correnti. Bisogna fare un piccolo sforzo analitico in più: sostituendo $I_E$, restano due equazioni nelle due incognite $I_B$ e $I_C$, che si risolvono per esempio per sostituzione. Il professore non ha scritto la soluzione esplicita.
+
+A differenza dell'inseguitore, questo circuito va in saturazione abbastanza facilmente. La base stabilisce un valore di corrente $I_B$, che il transistor moltiplica per $\beta$, e bisogna solo sperare che $V_{CC}$ sia abbastanza alta da non far cadere su $R_C$ (e su $R_E$) tutta la tensione, spingendo $V_{CE}$ verso zero. Il collettore comune, invece, si manda in saturazione con difficoltà: serve una tensione di base superiore a $V_{CC}$, come si è visto il 3 dicembre con la~\eqref{l1203:eq:satcc}.
+
+\section{Il modello per piccoli segnali del bipolare}
+\label{l1209:sec:modello}
+% ==================================================================
+
+\subsection{Polarizzazione e segnale}
+
+Il prossimo argomento è il modello per piccoli segnali del transistor bipolare, a cominciare dal modello \emph{a $\pi$ greco}, molto simile a quello del MOSFET ma non uguale. Lo si applica al circuito classico, che si chiama \emph{emettitore comune}: l'emettitore è il terminale comune al circuito d'ingresso e a quello d'uscita. Delle tre configurazioni possibili, la base comune è un po' più complicata; ha applicazioni importanti soprattutto nei circuiti ad alta frequenza.
+
+L'impostazione è sempre la stessa (figura~\ref{l1209:fig:segnale}). Alla base si applica una tensione con una parte di polarizzazione e una di segnale, $v_{IN} = V_{BB0} + v_{bb}$, e nella maglia di base scorre una corrente che ha anch'essa un termine di polarizzazione e un termine di perturbazione:
+\begin{equation}
+  I_{B0} + i_b = \frac{V_{BB0} + v_{bb} - (V_{BE0} + v_{be})}{R_B} .
+  \label{l1209:eq:ibtot}
+\end{equation}
+Lo zero al pedice delle grandezze di polarizzazione serve a non doversi arrampicare sugli specchi della calligrafia, tra maiuscole e minuscole. A questa corrente corrisponde la corrente di collettore
+\begin{equation}
+  I_{C0} + i_c = \beta I_{B0} + h_{fe}\, i_b .
+  \label{l1209:eq:ictot}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (4.4,3.0) node[npn](Q){};
+    \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5.6) -- (Q.C |- 0,5.6) to[R, l=$R_C$] (Q.C);
+    \draw (Q.E) -- (Q.E |- 0,0);
+    \draw (Q.B) to[short, i<_=$i_B$] ++(-0.6,0) to[R, l_=$R_B$] ++(-1.6,0) coordinate(b) to[V, l_=$v_{bb}$] ++(0,-1.5) to[V, l_=$V_{BB0}$] (b |- 0,0);
+    \draw (0,0) -- (Q.E |- 0,0);
+    \draw (Q.C) -- ++(1.3,0) node[ocirc]{} node[right]{$v_{CE}$};
+    \fill (Q.C) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \draw (Q.E |- 0,0) node[ground]{};
+  \end{circuitikz}
+  \caption{L'emettitore comune con il generatore di segnale $v_{bb}$ in serie alla polarizzazione $V_{BB0}$. La corrente di base totale è $i_B = I_{B0} + i_b$.}
+  \label{l1209:fig:segnale}
+\end{figure}
+
+\begin{correzione}
+  Negli appunti questo circuito conserva la resistenza di emettitore del circuito di figura~\ref{l1209:fig:pol}. Le equazioni scritte accanto, però, non la contengono, e nemmeno il circuito per piccoli segnali e l'esercizio che seguono: l'emettitore è a massa, come ha detto il professore. La figura è stata disegnata senza $R_E$.
+\end{correzione}
+
+Nella~\eqref{l1209:eq:ictot} c'è una sottigliezza. Per la parte di segnale il valore del guadagno di corrente è praticamente sempre $\beta$, e i due parametri sono abbastanza scambiabili; per correttezza, però, il parametro che moltiplica la corrente di segnale si chiama $h_{fe}$. Il nome viene dal fatto che, a voler essere rigorosi, il transistor andrebbe studiato come un doppio bipolo descritto dai parametri $h$, e $h_{fe}$ sarebbe il parametro che lega la corrente di collettore alla corrente di base. Nei testi la distinzione è affidata alle lettere: $h_{FE}$, con il pedice maiuscolo, è un sinonimo di $\beta$; $h_{fe}$, con il pedice minuscolo, è il parametro di piccolo segnale. Il professore ha ammesso di aver scambiato l'indice, alla lavagna, in qualche punto.
+
+La differenza tra i due si vede guardando la corrente di collettore in funzione della corrente di base su molti ordini di grandezza, dai nanoampere agli ampere (figura~\ref{l1209:fig:beta}). Per gran parte di questo intervallo il rapporto $I_C/I_B$ è costante e vale $\beta$. Se si porta il transistor a correnti molto elevate la curva comincia a spianare; e lo stesso accade se la corrente è così piccola che i pochi portatori si perdono per strada, e il campo elettrico non riesce più a produrre gli effetti su cui si conta. Dove la curva si allontana dalla retta, la sua pendenza nel punto di lavoro non è più $\beta$: è $h_{fe}$. Per cinque o sei ordini di grandezza di corrente, tuttavia, i due numeri coincidono, e per tutto il resto del corso si potrà assumere $h_{fe} = \beta$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=9cm, height=6.2cm, axis lines=left, xmin=-11.3, xmax=-1.6, ymin=-10, ymax=0.6,
+        xtick={-11,-8,-5,-2}, xticklabels={{\SI{10}{pA}},{\SI{10}{nA}},{\SI{10}{\micro A}},{\SI{10}{mA}}},
+        ytick={-9,-6,-3,0}, yticklabels={{\SI{1}{nA}},{\SI{1}{\micro A}},{\SI{1}{mA}},{\SI{1}{A}}},
+        ticklabel style={font=\scriptsize},
+        xlabel={$I_B$}, ylabel={$I_C$},
+        xlabel style={at={(axis description cs:1,0)}, anchor=west},
+        ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+      \addplot[dashed, grigio, domain=-11.2:-1.8] {x+2};
+      \addplot[very thick, blu, domain=-11.2:-1.8, samples=150]
+        {x + 2 - 0.6*ln(1+exp(3*(x+4.2)))/3 - 0.5*ln(1+exp(3*(-9.6-x)))/3};
+      \node[grigio, font=\small, anchor=west, align=left] at (axis cs:-10.9,-2.0) {$I_C = \beta I_B$\\(pendenza unitaria)};
+      \draw[-{Stealth[length=1.6mm]}, grigio] (axis cs:-9.6,-3.1) -- (axis cs:-8.15,-5.9);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{La corrente di collettore in funzione della corrente di base, in scala logaritmica su entrambi gli assi. Il rapporto $I_C/I_B = \beta$ è costante su cinque o sei ordini di grandezza; a correnti molto alte o molto basse la curva si allontana dalla retta tratteggiata.}
+  \label{l1209:fig:beta}
+\end{figure}
+
+\begin{correzione}
+  Negli appunti il grafico ha $I_B$ sull'asse verticale e $I_C$ su quello orizzontale, con scala lineare. Con quegli assi un appiattimento in alto vorrebbe dire un guadagno che cresce, mentre il professore ha descritto $I_C$ in funzione di $I_B$ su molte decadi, con $\beta$ che cala alle due estremità. La figura è stata disegnata con gli assi scambiati e in scala logaritmica.
+\end{correzione}
+
+\subsection{Il circuito d'ingresso: la resistenza \texorpdfstring{$r_\pi$}{r-pi}}
+
+La~\eqref{l1209:eq:ibtot} si può riordinare mettendo da una parte tutti i termini di polarizzazione e dall'altra tutti i termini di segnale:
+\begin{equation}
+  \bigl(V_{BB0} - R_B I_{B0} - V_{BE0}\bigr) + \bigl(v_{bb} - R_B\, i_b - v_{be}\bigr) = 0 .
+\end{equation}
+La prima parentesi è la legge di Kirchhoff scritta per le sole tensioni e correnti di polarizzazione, ed è nulla. Resta l'equazione del circuito d'ingresso per piccoli segnali:
+\begin{equation}
+  v_{bb} - R_B\, i_b - v_{be} = 0 .
+  \label{l1209:eq:kvlps}
+\end{equation}
+
+\begin{correzione}
+  Negli appunti la parte di polarizzazione è scritta $R_B I_{B0} - V_{BB0} - V_{BE0}$, con i segni dei primi due termini invertiti; anche alla lavagna il professore si è accorto di un segno cambiato e lo ha corretto. La forma giusta è quella qui sopra: $V_{BB0} - R_B I_{B0} - V_{BE0} = 0$.
+\end{correzione}
+
+La tensione $V_{BE0}$ è costante, fissata dalla polarizzazione; $v_{be}$ invece no. La caratteristica d'ingresso è quella di un diodo, con il suo andamento esponenziale, e non la si può forzare in verticale come nel modello per grandi segnali (figura~\ref{l1209:fig:esponenziali}\,(a)). Scrivere il modello per piccoli segnali vuol dire mettersi nel punto di lavoro e muoversi nel suo intorno, dove la curva si può approssimare con la sua tangente: è il primo termine dello sviluppo di Taylor, la derivata della curva nel punto di lavoro. Questa pendenza si rappresenta con una resistenza incrementale,
+\begin{equation}
+  v_{be} = r_\pi\, i_b ,
+  \label{l1209:eq:rpi}
+\end{equation}
+che si chiama $r_\pi$ e non $r_b$ per non confonderla con la resistenza $R_B$ esterna.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=5.8cm, height=5cm, axis lines=left, xmin=0, xmax=0.95, ymin=0, ymax=5.5,
+          xtick={0.7}, xticklabels={$V_{BE0}$}, ytick={2.19}, yticklabels={$I_{B0}$},
+          ticklabel style={font=\scriptsize},
+          xlabel={$V_{BE}$}, ylabel={$I_B$},
+          xlabel style={at={(axis description cs:1,0)}, anchor=west},
+          ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+        \addplot[very thick, blu, domain=0:0.79, samples=100] {0.002*exp(x/0.1)};
+        \addplot[thick, rosso, domain=0.61:0.8] {2.19 + 21.9*(x-0.7)};
+        \draw[dashed, grigio] (axis cs:0.7,0) -- (axis cs:0.7,2.19) -- (axis cs:0,2.19);
+        \fill[rosso] (axis cs:0.7,2.19) circle (1.6pt);
+        \node[rosso, font=\scriptsize, anchor=east] at (axis cs:0.6,3.6) {pendenza $1/r_\pi$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Corrente di base.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=5.8cm, height=5cm, axis lines=left, xmin=0, xmax=0.95, ymin=0, ymax=5.5,
+          xtick={0.7}, xticklabels={$V_{BE0}$}, ytick={2.19}, yticklabels={$I_{C0}$},
+          ticklabel style={font=\scriptsize},
+          xlabel={$V_{BE}$}, ylabel={$I_C$},
+          xlabel style={at={(axis description cs:1,0)}, anchor=west},
+          ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+        \addplot[very thick, blu, domain=0:0.79, samples=100] {0.002*exp(x/0.1)};
+        \addplot[thick, rosso, domain=0.61:0.8] {2.19 + 21.9*(x-0.7)};
+        \draw[dashed, grigio] (axis cs:0.7,0) -- (axis cs:0.7,2.19) -- (axis cs:0,2.19);
+        \fill[rosso] (axis cs:0.7,2.19) circle (1.6pt);
+        \node[rosso, font=\scriptsize, anchor=east] at (axis cs:0.6,3.6) {pendenza $g_m$};
+        \node[blu, font=\scriptsize, anchor=east] at (axis cs:0.74,4.9) {$I_{rif}\, e^{V_{BE}/V_T}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Corrente di collettore.}
+  \end{subfigure}
+  \caption{Le correnti di base e di collettore in funzione di $V_{BE}$, con la tangente nel punto di lavoro. La pendenza della prima è $1/r_\pi$, quella della seconda è la transconduttanza $g_m$; le due curve hanno la stessa forma, perché in regione attiva $I_C = \beta I_B$.}
+  \label{l1209:fig:esponenziali}
+\end{figure}
+
+È l'unico punto in cui il modello differisce da quello del MOSFET. Il MOSFET in continua non assorbe corrente di gate, e all'ingresso del suo modello c'è un circuito aperto; nel bipolare c'è invece la resistenza $r_\pi$, perché la corrente di base deve continuare a scorrere, altrimenti il transistor si spegne.
+
+\subsection{Il circuito d'uscita e l'effetto Early}
+
+In uscita c'è un generatore di corrente controllato, il cui valore dipende da $h_{fe}$, numericamente uguale a $\beta$ ma concettualmente distinto: $i_c = h_{fe}\, i_b$, come nella~\eqref{l1209:eq:ictot}. Tutto questo vale solo in regione attiva, cioè se il transistor sta facendo l'amplificazione di corrente. In saturazione il transistor è un generatore di tensione, e l'intera questione del modello per piccoli segnali salta.
+
+Accanto al generatore c'è la resistenza d'uscita $r_o$, che descrive l'effetto Early (figura~\ref{l1209:fig:pi}\,(a)). Anche se l'origine fisica è molto diversa da quella del MOSFET, il bipolare finisce per comportarsi allo stesso modo: i tratti delle caratteristiche d'uscita che si erano descritti come a corrente costante hanno una pendenza, e i loro prolungamenti si incontrano tutti nello stesso punto dell'asse delle ascisse, $-V_A$ (figura~\ref{l1209:fig:early}). La tensione $V_A$ si chiama \emph{tensione di Early}: fa piacere che sia grande, anche se non sempre è abbastanza grande da poter trascurare la resistenza che ne deriva. Le curve sono nulle fino a circa \SI{0.2}{V} e da lì in poi seguono questo andamento.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=9cm, height=5.6cm, axis lines=middle, xmin=-3.5, xmax=5.6, ymin=0, ymax=5.6,
+        xtick={-3}, xticklabels={$-V_A$}, ytick=\empty,
+        ticklabel style={font=\small},
+        xlabel={$V_{CE}$}, ylabel={$I_C$},
+        xlabel style={anchor=north east}, ylabel style={anchor=south east}, clip=false]
+      \pgfplotsinvokeforeach{0.25,0.45,0.65}{
+        \addplot[dashed, grigio, domain=-3:0.3] {#1*(x+3)};
+        \addplot[very thick, blu, domain=0.2:5, samples=120] {#1*(x+3)*(1-exp(-(x-0.2)/0.09))};
+      }
+      \node[font=\scriptsize, anchor=west] at (axis cs:5,2.0) {$\beta I_{B1}$};
+      \node[font=\scriptsize, anchor=west] at (axis cs:5,3.6) {$\beta I_{B2}$};
+      \node[font=\scriptsize, anchor=west] at (axis cs:5,5.2) {$\beta I_{B3}$};
+      \draw[arancio, thick] (axis cs:2.6,3.64) -- (axis cs:3.8,3.64) -- (axis cs:3.8,4.42);
+      \node[arancio, font=\scriptsize, anchor=west] at (axis cs:3.8,4.0) {$1/r_o$};
+    \end{axis}
+    \legenda{\voce{very thick, blu}{caratteristiche}\quad \voce{dashed, grigio}{prolungamenti fino a $-V_A$}\quad \voce{thick, arancio}{pendenza $1/r_o$}}
+  \end{tikzpicture}
+  \caption{Le caratteristiche d'uscita del bipolare con l'effetto Early. I prolungamenti dei tratti in regione attiva (tratteggiati) si incontrano nel punto $-V_A$ dell'asse delle ascisse; la pendenza di ciascuna curva è $1/r_o$.}
+  \label{l1209:fig:early}
+\end{figure}
+
+La relazione è la stessa già scritta per il MOSFET:
+\begin{equation}
+  I_C = \beta I_B \left(1 + \frac{V_{CE}}{V_A}\right) = \beta I_B\, (1 + \lambda V_{CE}) ,
+  \qquad \lambda = \frac{1}{V_A} .
+  \label{l1209:eq:early}
+\end{equation}
+La derivata della corrente di collettore rispetto a $V_{CE}$, calcolata nel punto di lavoro, è $\lambda \beta I_{B0} = \lambda I_{C0}$, e la resistenza d'uscita ne è il reciproco:
+\begin{equation}
+  \frac{1}{r_o} = \left.\frac{\partial I_C}{\partial V_{CE}}\right|_{I_C = I_{C0}} = \lambda I_{C0}
+  \qquad\Longrightarrow\qquad
+  r_o = \frac{1}{\lambda I_{C0}} = \frac{V_A}{I_{C0}} .
+  \label{l1209:eq:ro}
+\end{equation}
+
+\begin{correzione}
+  Negli appunti ci sono alcune sviste di scrittura. La corrente di collettore è scritta $I_{C0} + i_c = \beta I_B + h_{fe} + i_B$, al posto della~\eqref{l1209:eq:ictot}; nella derivata manca $\beta$ ($\lambda_B I_B$ invece di $\lambda \beta I_{B0}$); la tensione termica è indicata con $V_t$, che nel resto del documento è la soglia del MOSFET, e qui diventa $V_T$; l'ingresso è indicato ora con $v_B$ ora con $v_{BB}$, e qui è sempre $v_{bb}$. Accanto al grafico delle caratteristiche, infine, c'è scritto ``tensione di (Early?)'': il dubbio è sciolto dalla registrazione, si tratta proprio della tensione di Early.
+\end{correzione}
+
+\subsection{La transconduttanza}
+
+Per completare il quadro bisogna ridisegnare la caratteristica d'ingresso, questa volta per la corrente di collettore (figura~\ref{l1209:fig:esponenziali}\,(b)). Nel modello approssimato la curva era verticale; in realtà è l'esponenziale
+\begin{equation}
+  I_C = I_{rif}\, e^{V_{BE}/V_T} ,
+  \label{l1209:eq:icexp}
+\end{equation}
+dove $I_{rif}$ è una corrente di riferimento. Il professore l'ha chiamata così, e non $I_{C0}$ come altre volte, per non confonderla con la corrente di polarizzazione; è la $\beta I_{B0}$ della~\eqref{l1202:eq:ib}. Per la polarizzazione interessa che la corrente sia costante, per il piccolo segnale interessa la pendenza di questa curva. Se nel modello per piccoli segnali si volesse usare come grandezza di comando $v_{be}$, servirebbe la derivata di $I_C$ rispetto a $V_{BE}$ nel punto di lavoro:
+\begin{equation}
+  \left.\frac{dI_C}{dV_{BE}}\right|_{I_C = I_{C0}} = \frac{I_{rif}\, e^{V_{BE0}/V_T}}{V_T} = \frac{I_{C0}}{V_T} = g_m .
+  \label{l1209:eq:gm}
+\end{equation}
+È la stessa grandezza che per il MOSFET era la derivata della corrente di drain rispetto a $v_{GS}$, la transconduttanza: per il transistor bipolare $g_m = I_{C0}/V_T$.
+
+$V_T$ è il potenziale termico, $V_T = kT/q$: la costante di Boltzmann per la temperatura assoluta, normalizzata rispetto alla carica dell'elettrone. A temperatura ambiente vale \SI{26}{mV}, e dipende fortemente dalla temperatura. Il prodotto $kT$ lega la termodinamica all'elettronica, ma si salta tutto: nel potenziale termico si nascondono la chimica e la fisica del dispositivo, e fenomenologicamente resta una tensione proporzionale alla temperatura assoluta.
+
+\begin{professore}[Dal professore: perché \SI{25}{mV}]
+  Negli esercizi si usa \SI{25}{mV}, come se il transistor fosse freddo: pazienza, perché $1/\SI{25}{mV} = \SI{40}{V^{-1}}$ e i conti si fanno facilmente, mentre 26 è un numero stranissimo. Il conto si fa con \SI{25}{mV} tutte le volte, anche quando non viene detto.
+\end{professore}
+
+\begin{nota}[a che temperatura corrispondono \SI{25}{mV}]
+  Il professore non ricordava a quale temperatura corrisponda $V_T = \SI{25}{mV}$. Con $k/q \simeq \SI{86.17}{\micro V/K}$ si ottengono circa \SI{290}{K}, cioè \SI{17}{\degreeCelsius}; \SI{26}{mV} corrispondono a circa \SI{302}{K}, e a \SI{300}{K} il potenziale termico vale \SI{25.85}{mV}.
+\end{nota}
+
+Il modello si può allora usare in due forme equivalenti: con il generatore di corrente proporzionale alla corrente di base, $h_{fe}\, i_b$, oppure con lo stesso identico circuito e un generatore proporzionale alla tensione base--emettitore, $g_m v_{be}$ (figura~\ref{l1209:fig:pi}\,(b)). Il legame tra i parametri si trova subito. Nel circuito di base $v_{be} = r_\pi\, i_b$, quindi la corrente di segnale del collettore è
+\begin{equation}
+  i_c = h_{fe}\, i_b = h_{fe}\, \frac{v_{be}}{r_\pi} = g_m v_{be} ,
+\end{equation}
+da cui $g_m = h_{fe}/r_\pi$. La transconduttanza si calcola direttamente dalla corrente di collettore nel punto di lavoro, mentre $r_\pi$ non si conosce ancora: questa relazione permette di ricavarla,
+\begin{equation}
+  r_\pi = \frac{h_{fe}}{g_m} = \frac{h_{fe}\, V_T}{I_{C0}} .
+  \label{l1209:eq:rpigm}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.66, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[left]{$B$} to[short, i=$i_b$] (1.1,2.4) to[R, l_=$r_\pi$] (1.1,0);
+      \draw (0,0) node[ocirc]{} node[left]{$E$} -- (5.0,0);
+      \draw (2.5,2.4) to[cI, l=$h_{fe} i_b$] (2.5,0);
+      \draw (2.5,2.4) -- (5.0,2.4) node[ocirc]{} node[right]{$C$};
+      \draw (4.3,2.4) to[R, l=$r_o$] (4.3,0);
+      \fill (1.1,0) circle (1.4pt) (2.5,0) circle (1.4pt) (4.3,0) circle (1.4pt) (4.3,2.4) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Con $h_{fe}\, i_b$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.66, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[left]{$B$} -- (1.1,2.4) to[R, l_=$r_\pi$, v^>=$v_{be}$] (1.1,0);
+      \draw (0,0) node[ocirc]{} node[left]{$E$} -- (5.2,0);
+      \draw (2.7,2.4) to[cI, l=$g_m v_{be}$] (2.7,0);
+      \draw (2.7,2.4) -- (5.2,2.4) node[ocirc]{} node[right]{$C$};
+      \draw (4.5,2.4) to[R, l=$r_o$] (4.5,0);
+      \fill (1.1,0) circle (1.4pt) (2.7,0) circle (1.4pt) (4.5,0) circle (1.4pt) (4.5,2.4) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Con $g_m v_{be}$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.66, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[left]{$B$} -- (1.1,2.4) to[R, l_=$r_\pi$, v^>=$v_{be}$] (1.1,0);
+      \draw (0,0) node[ocirc]{} node[left]{$E$} -- (2.7,0);
+      \draw (2.7,0) to[cV, l_=$\mu v_{be}$] (2.7,2.4) to[R, l=$r_o$] (4.4,2.4) node[ocirc]{} node[right]{$C$};
+      \fill (1.1,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Equivalente di Thévenin.}
+  \end{subfigure}
+  \caption{Il modello per piccoli segnali del bipolare. (a) e (b) sono il modello a $\pi$ greco, con il generatore comandato dalla corrente di base o dalla tensione base--emettitore; (c) è l'equivalente di Thévenin, con $\mu = g_m r_o$ e il negativo del generatore dal lato del collettore. Negli appunti (c) si chiama ``modello a T''.}
+  \label{l1209:fig:pi}
+\end{figure}
+
+\begin{risultato}[Parametri del bipolare per piccoli segnali]
+  Nel punto di lavoro, con corrente di collettore $I_{C0}$,
+  \begin{equation}
+    g_m = \frac{I_{C0}}{V_T} , \qquad
+    r_\pi = \frac{h_{fe}}{g_m} , \qquad
+    r_o = \frac{1}{\lambda I_{C0}} = \frac{V_A}{I_{C0}} .
+    \label{l1209:eq:parametri}
+  \end{equation}
+\end{risultato}
+
+\begin{esame}
+  In tutti i problemi in cui c'è uno studio per piccoli segnali, il professore invita a scrivere esplicitamente i parametri, anche se non sono richiesti. I conti si possono sbagliare, ma se i parametri sono calcolati correttamente qualche punto resta. Conviene risolvere il problema in tre tempi: prima la polarizzazione; poi il calcolo esplicito dei parametri per piccoli segnali, $g_m$, $r_\pi$ e, se serve, la resistenza d'uscita; infine il circuito per piccoli segnali, scrivendo i passaggi. Un esercizio come questo vale sette o otto punti: con i passaggi giusti e un errore di calcolo se ne perdono pochi, mentre se il risultato arriva per aria, senza che si capisca come ci si è arrivati, e per giunta è sbagliato, si perdono tutti, e bisogna andarli a cercare negli altri esercizi per arrivare alla sufficienza.
+\end{esame}
+
+\subsection{Due rappresentazioni dello stesso fenomeno}
+
+Queste definizioni ripetono ciò che si è visto per il MOSFET; cambiano solo le relazioni da memorizzare. Chi per semplificarsi la vita volesse studiare tutto in termini di corrente di base può farlo: si possono studiare tutti i circuiti in entrambi i modi, ed è una questione di forma mentis, di vedere quale rappresentazione rende più semplice il circuito che si ha davanti. I due modelli descrivono lo stesso fenomeno, e se sono validi devono portare allo stesso risultato: sono proprio le relazioni tra i parametri a garantirlo, sia quando si lavora con le correnti sia quando si lavora con le tensioni.
+
+Anche per il bipolare, come per il MOSFET, si può definire un modello alternativo. Negli appunti è disegnato con il titolo ``modello a T'' (figura~\ref{l1209:fig:pi}\,(c)): all'ingresso resta $r_\pi$, mentre tra collettore ed emettitore c'è un generatore di tensione comandato in serie a $r_o$, con il negativo dal lato del collettore. È l'equivalente di Thévenin della lezione del 25 novembre (figura~\ref{l1125:fig:thevenin}), con $\mu = g_m r_o$ come nella~\eqref{l1125:eq:mu}. Per il bipolare questo prodotto non dipende dal punto di lavoro:
+\begin{equation}
+  \mu = g_m r_o = \frac{I_{C0}}{V_T}\, \frac{V_A}{I_{C0}} = \frac{V_A}{V_T} .
+  \label{l1209:eq:mu}
+\end{equation}
+Il professore ha precisato a che cosa serve: se si vuole tener conto della resistenza d'uscita $r_o$, nel circuito con degenerazione d'emettitore visto all'inizio della lezione l'analisi diventa più semplice con questo modello. È lo stesso motivo per cui lo si era usato per il source comune con resistenza di source (figura~\ref{l1126:fig:ro}): con il generatore di tensione in serie a $r_o$ il circuito d'uscita diventa una maglia sola.
+
+\begin{nota}[il ``modello a T'']
+  A lezione il professore lo ha chiamato ``modello a T'', e l'uso che ne indica è quello dell'equivalente di Thévenin del 26 novembre: con buona probabilità la T sta per Thévenin. Nei testi lo stesso nome indica un circuito diverso, con una resistenza sull'emettitore al posto di $r_\pi$ sulla base, da non confondere con questo. Con i dati dell'esercizio che segue, $\mu = \SI{100}{V}/\SI{25}{mV} = 4000$.
+\end{nota}
+
+\section{L'emettitore comune per piccoli segnali}
+\label{l1209:sec:ce}
+% ==================================================================
+
+Scelto il punto di lavoro e ricavati da questo i parametri per piccolo segnale secondo le~\eqref{l1209:eq:parametri}, il modello si sostituisce nel circuito di figura~\ref{l1209:fig:segnale}. L'emettitore è a massa. Tra collettore e massa ci sono il generatore di corrente e, in parallelo, la resistenza $r_o$; dalla parte della base c'è il generatore di segnale $v_{bb}$, con in serie le resistenze $R_B$ e $r_\pi$. Il collettore è collegato alla resistenza $R_C$, che dall'altra parte ha un generatore di tensione costante: nel mondo dei piccoli segnali è un cortocircuito, e quindi $R_C$ va a massa e si ritrova in parallelo a $r_o$ (figura~\ref{l1209:fig:ceps}), come si sapeva dalle lezioni precedenti.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) to[V, invert, l=$v_{bb}$] (0,2.6) to[R, l=$R_B$, i>_=$i_b$] (2.4,2.6) to[R, l_=$r_\pi$] (2.4,0);
+    \node[above] at (2.4,2.6) {$B$};
+    \draw (0,0) -- (8.2,0);
+    \draw (4.0,2.6) to[cI, l=$h_{fe} i_b$] (4.0,0);
+    \draw (4.0,2.6) -- (8.2,2.6);
+    \node[above] at (4.0,2.6) {$C$};
+    \draw (5.6,2.6) to[R, l=$r_o$] (5.6,0);
+    \draw (7.0,2.6) to[R, l=$R_C$] (7.0,0);
+    \draw (8.2,2.6) node[ocirc](ot){};
+    \draw (8.2,0) node[ocirc](ob){};
+    \draw (ot) to[open, v^=$v_o$] (ob);
+    \fill (2.4,0) circle (1.4pt) (4.0,0) circle (1.4pt) (5.6,0) circle (1.4pt) (7.0,0) circle (1.4pt)
+          (5.6,2.6) circle (1.4pt) (7.0,2.6) circle (1.4pt);
+    \node[below] at (3.2,0) {$E$};
+    \draw (1.2,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Il circuito per piccoli segnali dell'emettitore comune. L'alimentazione è diventata massa, e $R_C$ è in parallelo alla resistenza d'uscita $r_o$.}
+  \label{l1209:fig:ceps}
+\end{figure}
+
+Nel circuito di base scorre la corrente
+\begin{equation}
+  i_b = \frac{v_{bb}}{R_B + r_\pi} ,
+  \label{l1209:eq:ibce}
+\end{equation}
+e nel circuito d'uscita il generatore $h_{fe}\, i_b$ fa scorrere la sua corrente nel parallelo $r_o \pll R_C$. La corrente scende nel generatore, quindi risale nel parallelo dalla massa verso il collettore, e la tensione d'uscita è negativa:
+\begin{equation}
+  v_o = -(r_o \pll R_C)\, h_{fe}\, i_b = -\frac{h_{fe}\,(r_o \pll R_C)}{R_B + r_\pi}\, v_{bb} .
+  \label{l1209:eq:avhfe}
+\end{equation}
+Se $r_o$ non è infinita ma è molto più grande di $R_C$, almeno dieci volte, la si può considerare trascurabile, e nel parallelo resta semplicemente $R_C$.
+
+Lo stesso identico risultato si ottiene ragionando in termini di tensione. La tensione base--emettitore si ricava con il partitore tra $R_B$ e $r_\pi$,
+\begin{equation}
+  v_{be} = r_\pi\, i_b = \frac{r_\pi}{R_B + r_\pi}\, v_{bb} ,
+\end{equation}
+e la corrente del generatore è $g_m v_{be}$:
+\begin{equation}
+  v_o = -g_m\,(r_o \pll R_C)\, v_{be} = -g_m\,(r_o \pll R_C)\, \frac{r_\pi}{R_B + r_\pi}\, v_{bb} .
+  \label{l1209:eq:avgm}
+\end{equation}
+Le due espressioni coincidono, perché $g_m r_\pi = h_{fe}$ per la~\eqref{l1209:eq:rpigm}.
+
+\begin{risultato}[Guadagno dell'emettitore comune]
+  \begin{equation}
+    A_v = \frac{v_o}{v_{bb}} = -\frac{h_{fe}\,(r_o \pll R_C)}{R_B + r_\pi}
+        = -g_m\,(r_o \pll R_C)\, \frac{r_\pi}{R_B + r_\pi} ,
+    \qquad r_o \pll R_C \simeq R_C \ \text{ se } r_o \geq 10\, R_C .
+    \label{l1209:eq:avce}
+  \end{equation}
+\end{risultato}
+
+\begin{correzione}
+  Negli appunti l'ultima formula è $v_o = -g_m\, r_\pi v_B/(r_\pi + R_B)$, senza il carico: $g_m v_{be}$ è una corrente, e per avere una tensione va moltiplicata per $r_o \pll R_C$. Il professore se ne è accorto durante l'esercizio, e la forma corretta è la~\eqref{l1209:eq:avgm}. Negli appunti, inoltre, la resistenza di collettore nel circuito per piccoli segnali è chiamata $R_L$; è la stessa $R_C$ del circuito di partenza, e qui ha sempre questo nome.
+\end{correzione}
+
+\section{Un esercizio}
+\label{l1209:sec:esercizio}
+% ==================================================================
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (4.6,3.0) node[npn](Q){};
+    \draw (0,0) to[V, invert, l={$V_{CC} = \SI{20}{V}$}] (0,5.6) -- (Q.C |- 0,5.6) to[R, l={$R_C = \SI{5}{\kilo\ohm}$}] (Q.C);
+    \draw (Q.E) -- (Q.E |- 0,0);
+    \draw (Q.B) to[R, l_={$R_B = \SI{100}{\kilo\ohm}$}] ++(-2.2,0) coordinate(b) to[V, l_=$v_{bb}$] ++(0,-1.5) to[V, l_={$V_{BB0} = \SI{2.6}{V}$}] (b |- 0,0);
+    \draw (0,0) -- (Q.E |- 0,0);
+    \draw (Q.C) -- ++(1.3,0) node[ocirc]{} node[right]{$v_{CE}$};
+    \fill (Q.C) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \draw (Q.E |- 0,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Il circuito dell'esempio~\ref{l1209:es:ce}. Il transistor ha $\beta = h_{fe} = 100$, $V_A = \SI{100}{V}$ e $V_\gamma = \SI{0.6}{V}$, e lavora a una temperatura per cui $V_T = \SI{25}{mV}$.}
+  \label{l1209:fig:esercizio}
+\end{figure}
+
+\begin{esempio}[emettitore comune]
+  \label{l1209:es:ce}
+  Il circuito è quello di figura~\ref{l1209:fig:esercizio}. Si vuole il guadagno per piccoli segnali $A_v = v_o/v_{bb}$, con $v_o$ la parte di segnale della tensione di collettore.
+
+  \emph{Polarizzazione.} Il primo passo, come sempre, è trovare il punto di lavoro intorno al quale ci si muove, fissato dal circuito di base:
+  \[
+    I_{B0} = \frac{V_{BB0} - V_{BE0}}{R_B} = \frac{\SI{2.6}{V} - \SI{0.6}{V}}{\SI{100}{\kilo\ohm}} = \SI{20}{\micro\ampere} .
+  \]
+  In regione attiva corrisponde una corrente di collettore $I_{C0} = \beta I_{B0} = \SI{2}{mA}$, e quindi
+  \[
+    V_{CE} = V_{CC} - R_C I_{C0} = \SI{20}{V} - \SI{5}{\kilo\ohm} \cdot \SI{2}{mA} = \SI{10}{V} :
+  \]
+  il transistor non è in saturazione. La corrente di cortocircuito è $\SI{20}{V}/\SI{5}{\kilo\ohm} = \SI{4}{mA}$, e con \SI{2}{mA} il punto di lavoro cade al centro della retta di carico. Lo stesso controllo si fa sulla corrente di base: $I_{sc}/\beta = \SI{40}{\micro\ampere}$, più del doppio di $I_{B0}$.
+
+  \emph{Parametri.} Con le~\eqref{l1209:eq:parametri},
+  \[
+    g_m = \frac{I_{C0}}{V_T} = \frac{\SI{2}{mA}}{\SI{25}{mV}} = \SI{80}{\milli\siemens} , \qquad
+    r_\pi = \frac{h_{fe}}{g_m} = \frac{100}{\SI{80}{\milli\siemens}} = \SI{1250}{\ohm} ,
+  \]
+  \[
+    r_o = \frac{1}{\lambda I_{C0}} = \frac{1}{\SI{0.01}{V^{-1}} \cdot \SI{2}{mA}} = \SI{50}{\kilo\ohm} .
+  \]
+  Qui si apprezza la scelta di \SI{25}{mV}: dividere per \SI{25}{mV} vuol dire moltiplicare per 40. La resistenza $r_\pi$ è piccola, e dà un certo fastidio, come si vedrà nel guadagno.
+
+  \emph{Circuito per piccoli segnali.} Con la~\eqref{l1209:eq:avce}, dove $r_o \pll R_C = (50 \pll 5)\,\si{\kilo\ohm} = \SI{4.545}{\kilo\ohm}$,
+  \[
+    A_v = -g_m\,(r_o \pll R_C)\, \frac{r_\pi}{R_B + r_\pi}
+        = -\SI{80}{\milli\siemens} \cdot \SI{4.545}{\kilo\ohm} \cdot \frac{1{,}25}{101{,}25}
+        \simeq -4{,}5 .
+  \]
+  Con l'altra forma, $A_v = -h_{fe}(r_o \pll R_C)/(R_B + r_\pi) = -100 \cdot 4{,}545/101{,}25 \simeq -4{,}5$: lo stesso risultato, come deve essere. Il conto esatto dà $-4{,}49$; senza $r_o$ si avrebbe $-4{,}94$.
+\end{esempio}
+
+Se non è data la tensione di Early, vuol dire che la resistenza d'uscita non interessa e la si considera infinita. Può anche capitare che un problema abbia un dato ridondante, che alla fine non serve: per caratterizzare il transistor si danno tutti i parametri, senza stare a pensare a quali servano per quel particolare problema.
+
+\begin{professore}[Dal professore: il conto a mente]
+  Il risultato si ottiene senza calcolatrice: $50 \pll 5$ è un po' meno di 5, circa 4,5; il rapporto $1{,}25/101{,}25$ è circa $1/80$, che si semplifica con gli \SI{80}{mS} di $g_m$; e il guadagno viene $-4{,}5$. Nel calcolo alla lavagna il professore aveva dimenticato il parallelo $r_o \pll R_C$, e lo ha aggiunto scusandosi.
+\end{professore}
+
+\begin{correzione}
+  Negli appunti il rapporto del partitore d'ingresso è scritto $1{,}25/102{,}25$. Il denominatore è $R_B + r_\pi = \SI{100}{\kilo\ohm} + \SI{1.25}{\kilo\ohm} = \SI{101.25}{\kilo\ohm}$, come dice anche la registrazione; il risultato $A_v \simeq -4{,}5$ non cambia.
+\end{correzione}
+
+\begin{nota}[l'effetto Early nella polarizzazione]
+  Nella polarizzazione si è usato $I_C = \beta I_B$, senza il fattore $1 + V_{CE}/V_A$ della~\eqref{l1209:eq:early}, e $V_A$ è servita solo per $r_o$. Con $V_A = \SI{100}{V}$ quel fattore porterebbe la corrente di collettore intorno a \SI{2.2}{mA}, quasi il 10\,\% in più: un'approssimazione accettabile, ed è quella che si fa sempre negli esercizi.
+\end{nota}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.75, transform shape]
+      \draw (4.6,3.0) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,4.8) -- (Q.C |- 0,4.8) -- (Q.C);
+      \draw (Q.E) -- ++(0,-0.3) coordinate(e) to[R, l=$R_S$] (e |- 0,0);
+      \draw (Q.B) -- ++(-1.5,0) coordinate(b) to[V, l_=$v_{bb}$] ++(0,-1.5) to[V, l_=$V_{BB0}$] (b |- 0,0);
+      \draw (0,0) -- (e |- 0,0);
+      \draw (e) -- ++(1.1,0) node[ocirc]{} node[right]{$v_O$};
+      \fill (e) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.75, transform shape]
+      \draw (0,0) to[V, invert, l=$v_{bb}$] (0,3.4) -- (1.5,3.4) to[R, l_=$r_\pi$] (1.5,1.6);
+      \node[above] at (1.5,3.4) {$B$};
+      \draw (1.5,1.6) -- (5.0,1.6);
+      \node[above] at (2.4,1.6) {$E$};
+      \draw (3.4,3.4) to[cI, l=$h_{fe} i_b$] (3.4,1.6);
+      \draw (5.0,3.4) to[R, l=$r_o$] (5.0,1.6);
+      \draw (3.4,3.4) -- (6.0,3.4) -- (6.0,0);
+      \node[above] at (6.0,3.4) {$C$};
+      \draw (2.4,1.6) to[R, l_=$R_S$, v^=$v_o$] (2.4,0);
+      \draw (0,0) -- (6.0,0);
+      \fill (2.4,1.6) circle (1.4pt) (3.4,1.6) circle (1.4pt) (5.0,3.4) circle (1.4pt) (2.4,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Con il modello a $\pi$ greco.}
+  \end{subfigure}
+  \caption{Il bipolare a collettore comune. In (b) il collettore, collegato all'alimentazione, è a massa per i piccoli segnali; la tensione d'uscita $v_o$ è presa ai capi di $R_S$.}
+  \label{l1209:fig:cc}
+\end{figure}
+
+\section{Il collettore comune per piccoli segnali}
+\label{l1209:sec:cc}
+% ==================================================================
+
+\subsection{Il circuito per piccoli segnali}
+
+Dopo la pausa si torna al collettore comune del 3 dicembre (figura~\ref{l1209:fig:cc}\,(a)): il collettore è collegato all'alimentazione, sull'emettitore c'è la resistenza $R_S$ verso massa, e la base è pilotata dal generatore di segnale $v_{bb}$ in serie alla polarizzazione $V_{BB0}$. Si suppone di aver studiato il circuito e verificato che il transistor è in regione attiva; ora lo si studia per piccoli segnali. Basta sostituire al transistor il suo modello ibrido a $\pi$ greco, con la resistenza $r_\pi$, il generatore di corrente e la resistenza $r_o$. Il generatore di segnale è collegato alla base, e l'altro suo capo va a massa; l'emettitore va a massa attraverso $R_S$; il collettore è collegato al generatore $V_{CC}$, che per i piccoli segnali è un cortocircuito. Si ottiene il circuito di figura~\ref{l1209:fig:cc}\,(b).
+
+Il circuito si può ridisegnare come nella figura~\ref{l1209:fig:ccrid}. Il generatore di corrente si trova in parallelo a $r_o$, e in parallelo a $r_o$ c'è anche $R_S$; la tensione d'uscita, che si vuole ai capi di $R_S$, si misura proprio su questo parallelo. L'incognita è sempre la tensione $v_{be}$, o se si preferisce la corrente $i_b$: una volta nota quella il problema è risolto, perché la tensione d'uscita è la corrente che esce dal generatore per la resistenza del parallelo. Qualunque sia il modello usato per scrivere la corrente del generatore, $h_{fe}\, i_b$ o $g_m v_{be}$, il vero problema è capire che cosa succede nella maglia di base, dove la tensione di comando è la differenza tra il potenziale della base e quello dell'emettitore:
+\begin{equation}
+  v_{be} = v_{bb} - v_o = r_\pi\, i_b .
+  \label{l1209:eq:vbecc}
+\end{equation}
+
+\begin{professore}[Dal professore: due domande sul ridisegno]
+  Uno studente non riconosceva il circuito ridisegnato. Il collettore coincide con la massa; il nodo dell'emettitore è stato riportato in alto, e per questo il generatore comandato, che prima puntava verso il basso, ora risulta girato, ma la corrente entra sempre nell'emettitore. Un altro studente ha chiesto se a sinistra del generatore comandato ci fosse un cortocircuito verticale: era un tratto disegnato per errore, e il professore lo ha cancellato. Non si è con un MOSFET, che ha il gate aperto: qui tra base ed emettitore c'è $r_\pi$.
+\end{professore}
+
+\begin{figure}[tbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) to[V, invert, l=$v_{bb}$] (0,3.4) -- (1.4,3.4) to[R, l=$r_\pi$, v_=$v_{be}$] (1.4,1.8) -- (5.4,1.8);
+    \draw (2.6,0) to[cI, l=$h_{fe} i_b$] (2.6,1.8);
+    \draw (3.8,1.8) to[R, l=$r_o$] (3.8,0);
+    \draw (5.0,1.8) to[R, l=$R_S$] (5.0,0);
+    \draw (0,0) -- (6.2,0);
+    \draw (5.0,1.8) -- (6.2,1.8);
+    \draw (6.2,1.8) node[ocirc](ot){};
+    \draw (6.2,0) node[ocirc](ob){};
+    \draw (ot) to[open, v^=$v_o$] (ob);
+    \draw[-{Stealth[length=2mm]}, rosso, thick] (2.75,2.05) -- node[above, font=\small]{$i_3$} (3.65,2.05);
+    \fill (2.6,1.8) circle (1.4pt) (3.8,1.8) circle (1.4pt) (5.0,1.8) circle (1.4pt)
+          (2.6,0) circle (1.4pt) (3.8,0) circle (1.4pt) (5.0,0) circle (1.4pt);
+    \node[below, font=\small] at (2.6,0) {$C$};
+    \node[above, font=\small] at (5.0,1.8) {$E$};
+  \end{circuitikz}
+  \caption{Il circuito della figura~\ref{l1209:fig:cc}\,(b) ridisegnato: il collettore coincide con la massa, e il generatore comandato, $r_o$ e $R_S$ sono in parallelo tra l'emettitore e la massa. La corrente $i_3$ è quella che arriva al parallelo $r_o \pll R_S$. Il generatore si può scrivere come $h_{fe}\, i_b$ o come $g_m v_{be}$.}
+  \label{l1209:fig:ccrid}
+\end{figure}
+
+\subsection{Il guadagno con la transconduttanza}
+
+Usando $g_m$, la tensione d'uscita è la corrente del generatore per il parallelo delle resistenze, con il segno positivo perché la corrente esce dal generatore verso l'emettitore ed entra nel parallelo:
+\begin{equation}
+  v_o = g_m v_{be}\,(r_o \pll R_S) .
+\end{equation}
+Sostituendo nella~\eqref{l1209:eq:vbecc},
+\begin{equation}
+  v_{be} = v_{bb} - g_m\,(r_o \pll R_S)\, v_{be}
+  \quad\Longrightarrow\quad
+  v_{be} = \frac{v_{bb}}{1 + g_m\,(r_o \pll R_S)} ,
+\end{equation}
+e quindi
+\begin{equation}
+  A_v = \frac{v_o}{v_{bb}} = \frac{g_m\,(r_o \pll R_S)}{1 + g_m\,(r_o \pll R_S)} .
+  \label{l1209:eq:avccgm}
+\end{equation}
+È la stessa espressione del guadagno dell'inseguitore a MOSFET, la~\eqref{l1125:eq:av-dc-ro}. Se $g_m (r_o \pll R_S) \gg 1$ il guadagno tende a uno, così come per il drain comune. La differenza è nei numeri: a parità di condizioni il $g_m$ del bipolare è più alto di quello del MOSFET. Nel bipolare la corrente è un esponenziale della tensione di comando, nel MOSFET una parabola, e l'esponenziale ha una pendenza più alta; siccome $g_m$ è proprio la pendenza di quella curva, è normale attendersi che l'inseguitore a bipolare approssimi meglio il guadagno unitario.
+
+\begin{correzione}
+  Negli appunti la prima riga di questo passaggio è una catena di uguaglianze che parte da $v_o$: $v_o = g_m v_{be}(r_o \pll R_S) = v_{bb} - g_m (r_o \pll R_S) v_{be} = \dots$ I passaggi sono giusti, ma la catena va letta a partire da $v_{be}$, come sopra.
+\end{correzione}
+
+\subsection{Il guadagno con il guadagno di corrente}
+
+Visto che prima o poi le differenze con i modelli studiati per i MOSFET potrebbero venire fuori, il professore ha voluto mostrare come si arriva al risultato usando per il generatore comandato l'espressione $h_{fe}\, i_b$. Bisogna fare attenzione all'uscita: nel parallelo $r_o \pll R_S$ arriva sia la corrente del generatore comandato sia la corrente che viene dalla base attraverso $r_\pi$. La corrente totale, chiamata $i_3$ in figura~\ref{l1209:fig:ccrid}, è
+\begin{equation}
+  i_3 = h_{fe}\, i_b + i_b = (h_{fe} + 1)\, i_b ,
+\end{equation}
+e non c'è da stupirsi: la corrente di emettitore è $\beta + 1$ volte la corrente di base. La tensione d'uscita è
+\begin{equation}
+  v_o = i_3\,(R_S \pll r_o) = (h_{fe} + 1)\,(R_S \pll r_o)\, i_b ,
+  \label{l1209:eq:vocc}
+\end{equation}
+e la corrente di base si ricava dalla maglia d'ingresso, con la~\eqref{l1209:eq:vbecc}:
+\begin{equation}
+  i_b = \frac{v_{bb} - v_o}{r_\pi} = \frac{v_{bb}}{r_\pi} - \frac{(R_S \pll r_o)(h_{fe} + 1)}{r_\pi}\, i_b .
+\end{equation}
+Moltiplicando per $r_\pi$ si raccoglie $i_b$:
+\begin{equation}
+  i_b\, \bigl[r_\pi + (R_S \pll r_o)(h_{fe} + 1)\bigr] = v_{bb}
+  \quad\Longrightarrow\quad
+  i_b = \frac{v_{bb}}{r_\pi + (R_S \pll r_o)(h_{fe} + 1)} .
+\end{equation}
+Uno studente aveva fatto notare che nel passaggio mancava $r_\pi$ al denominatore: il modo più rapido per non perderla è proprio moltiplicare tutto per $r_\pi$, come qui. Sostituendo nella~\eqref{l1209:eq:vocc} si trova
+\begin{equation}
+  A_v = \frac{v_o}{v_{bb}} = \frac{(R_S \pll r_o)(h_{fe} + 1)}{r_\pi + (R_S \pll r_o)(h_{fe} + 1)} ,
+  \label{l1209:eq:avcchfe}
+\end{equation}
+molto simile alla precedente. La condizione da considerare è che il termine $(R_S \pll r_o)(h_{fe}+1)$ sia molto maggiore di $r_\pi$, che di solito vale un kiloohm o giù di lì: in questo caso il guadagno tende a uno, lo stesso risultato di prima, come è giusto che sia, perché si stanno usando due rappresentazioni dello stesso fenomeno. Con $g_m$, ha concluso il professore, il gioco è più facile.
+
+\begin{nota}[le due formule non sono identiche]
+  Con $\Rp = r_o \pll R_S$ e $g_m = h_{fe}/r_\pi$, la~\eqref{l1209:eq:avccgm} si riscrive
+  \[
+    \frac{g_m \Rp}{1 + g_m \Rp} = \frac{h_{fe}\, \Rp}{r_\pi + h_{fe}\, \Rp} ,
+  \]
+  che differisce dalla~\eqref{l1209:eq:avcchfe} per $h_{fe}$ al posto di $h_{fe}+1$. Il motivo è che la derivazione con $g_m$ ha trascurato la corrente di base: nel ridisegno $r_\pi$ porta al nodo d'uscita la corrente $v_{be}/r_\pi$, che si somma a quella del generatore, e il conto esatto dà $v_o = (g_m + 1/r_\pi)\,\Rp\, v_{be} = (h_{fe}+1)\,\Rp\, v_{be}/r_\pi$. Il risultato esatto è quindi la~\eqref{l1209:eq:avcchfe}; la~\eqref{l1209:eq:avccgm} ne è un'ottima approssimazione, perché con $h_{fe} \simeq 100$ la differenza tra $h_{fe}$ e $h_{fe}+1$ è dell'uno per cento. È questa, probabilmente, la differenza dai modelli del MOSFET a cui alludeva il professore: nel gate del MOSFET non entra corrente, e per il drain comune la~\eqref{l1125:eq:av-dc-ro} è esatta.
+\end{nota}
+
+\section{Il sommatore seriale}
+\label{l1209:sec:seriale}
+% ==================================================================
+
+\subsection{Un solo full adder e tre registri}
+
+L'ultima parte della lezione torna all'elettronica digitale, con il metodo per semplificare il sommatore annunciato il 3 dicembre. Il sommatore a 64 bit della lezione del 2 dicembre (figura~\ref{l1202:fig:ripple}) risolveva il problema di sommare due numeri in un certo tempo, ma era una rete complessissima, formata da 64 sommatori. Qui ci si accontenta di un solo sommatore completo e di tre registri a scorrimento (figura~\ref{l1209:fig:seriale}): il registro $A$ contiene uno degli addendi, il registro $B$ l'altro, e nel registro $S$ alla fine si troverà la somma. Per fissare le idee, i due numeri $A$ e $B$ sono di tre bit.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[x=1cm, y=1cm]
+    % registri degli addendi
+    \foreach \n/\y in {A/3.4, B/2.4} {
+      \node[cella] at (0.4,\y) {$\n_2$};
+      \node[cella] at (1.2,\y) {$\n_1$};
+      \node[cella] at (2.0,\y) {$\n_0$};
+      \node[left, font=\small] at (-0.75,\y) {$\n$};
+    }
+    % full adder
+    \node[blocco, minimum width=2.8cm, minimum height=1.5cm] (fa) at (5.0,0.4) {};
+    \node[font=\small] at (5.0,0.4) {full adder};
+    \node[font=\scriptsize, anchor=north] at (4.2,1.15) {$B$};
+    \node[font=\scriptsize, anchor=north] at (5.0,1.15) {$A$};
+    \node[font=\scriptsize, anchor=north] at (5.8,1.15) {$C$};
+    \node[font=\scriptsize, anchor=south] at (4.2,-0.35) {$S$};
+    \node[font=\scriptsize, anchor=south] at (5.8,-0.35) {$C$};
+    \draw[freccia] (2.4,3.4) -- (5.0,3.4) -- (5.0,1.15);
+    \draw[freccia] (2.4,2.4) -- (4.2,2.4) -- (4.2,1.15);
+    % flip-flop del riporto
+    \draw (9.8,0.4) node[flipflop D, flipflop def={n3=1}](F){};
+    \draw[freccia] (5.8,-0.35) -- (5.8,-0.75) -- (8.2,-0.75) |- (F.pin 1);
+    \draw[freccia] (F.pin 6) -- ++(0.4,0) |- (5.8,1.9) -- (5.8,1.15);
+    \node[font=\small, anchor=south] at (7.4,1.9) {riporto};
+    % registro della somma
+    \foreach \x in {5.4,6.2,7.0} \node[cella] at (\x,-1.6) {};
+    \draw[freccia] (4.2,-0.35) -- (4.2,-1.6) -- (5.0,-1.6);
+    \node[right, font=\small] at (7.45,-1.6) {$S$};
+    % clock
+    \draw[rosso, thick] (-0.9,-2.6) node[left, black, font=\small]{$Ck$} -- (6.2,-2.6);
+    \draw[rosso, thick] (-0.5,-2.6) -- (-0.5,3.4) -- (0,3.4);
+    \draw[rosso, thick] (-0.5,2.4) -- (0,2.4);
+    \draw[rosso, thick] (6.2,-2.6) -- (6.2,-1.9);
+    \draw[rosso, thick] (F.pin 3) -- ++(-0.4,0) coordinate(ck) -- (ck |- 0,-2.6) -- (6.2,-2.6);
+    \fill[rosso] (-0.5,-2.6) circle (1.4pt) (-0.5,2.4) circle (1.4pt) (6.2,-2.6) circle (1.4pt);
+  \end{circuitikz}
+  \caption{Il sommatore seriale: un solo full adder, i registri a scorrimento $A$ e $B$ con gli addendi, il registro $S$ in cui si accumula la somma e un flip-flop D che memorizza il riporto. Tutti ricevono lo stesso clock (in rosso). Negli appunti il flip-flop è disegnato come un riquadro con il pallino del fronte di discesa.}
+  \label{l1209:fig:seriale}
+\end{figure}
+
+Si immagini che al tempo zero siano stati caricati i due registri a scorrimento, e che il registro $S$ sia stato azzerato. Al sommatore sono applicati i bit $A_0$ e $B_0$, e dopo il tempo di propagazione la sua uscita presenta la somma $S_0$ e il riporto $C_0$. Quando arriva il fronte successivo del clock succedono diverse cose insieme: $S_0$ viene copiato nel registro $S$; $C_0$ viene memorizzato nel flip-flop, e da lì torna all'ingresso del riporto del sommatore; $A_0$ e $B_0$ scompaiono, e i registri a scorrimento presentano la nuova configurazione, con $A_1$ e $B_1$ in uscita. Nel tempo che separa due fronti il sommatore si stabilizza nella nuova configurazione, e la sua uscita diventa $S_1$ e $C_1$. Al fronte successivo c'è un altro scorrimento: nel registro $S$ si trovano $S_1$ e $S_0$, il riporto $C_1$ prende il posto di $C_0$, e al sommatore arrivano $A_2$ e $B_2$, che producono $S_2$ e $C_2$. Al terzo fronte il registro $S$ legge $S_2$, e contiene il risultato $S_2 S_1 S_0$ (tabella~\ref{l1209:tab:seriale}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{c|ccc|cc|c}
+    \toprule
+    Fronte & \multicolumn{3}{c|}{Ingressi del sommatore} & \multicolumn{2}{c|}{Uscite} & Registro $S$ \\
+           & $A$ & $B$ & $C$ & $S$ & $C$ & \\
+    \midrule
+    0 (caricamento) & $A_0$ & $B_0$ & 0 & $S_0$ & $C_0$ & 0\ 0\ 0 \\
+    1 & $A_1$ & $B_1$ & $C_0$ & $S_1$ & $C_1$ & $S_0$\ 0\ 0 \\
+    2 & $A_2$ & $B_2$ & $C_1$ & $S_2$ & $C_2$ & $S_1$\ $S_0$\ 0 \\
+    3 & -- & -- & $C_2$ & -- & -- & $S_2$\ $S_1$\ $S_0$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Il contenuto dei registri del sommatore seriale dopo ciascun fronte del clock. La colonna $C$ degli ingressi è il riporto memorizzato nel flip-flop; nel registro $S$ i dati entrano da sinistra e scorrono verso destra. Negli appunti le tre configurazioni sono scritte in tre colori accanto ai registri.}
+  \label{l1209:tab:seriale}
+\end{table}
+
+Il registro $S$ si azzera al momento di caricare gli addendi: prima dell'operazione poteva contenere un numero a casaccio, il risultato di un'operazione precedente. Il riporto dell'ultimo passo, $C_2$, è il quarto bit del risultato: come si era visto per il sommatore a 64 bit, la somma di due numeri di tre bit può avere un bit in più, e il risultato completo è $C_2 S_2 S_1 S_0$. Un clock esterno, a fine operazione, ripete il caricamento di due nuovi addendi, e il risultato viene letto.
+
+\begin{nota}[il riporto iniziale]
+  Perché la prima cifra sia giusta, all'inizio anche il flip-flop del riporto va azzerato, insieme al registro $S$: altrimenti $A_0$ e $B_0$ si sommerebbero a un riporto casuale. Né gli appunti né la registrazione lo dicono esplicitamente; nella tabella~\ref{l1209:tab:seriale} il riporto iniziale è zero.
+\end{nota}
+
+\subsection{Il microprogramma}
+
+La rete è stata semplificata, ma al prezzo di una sequenza di passi da ripetere: si è eseguito un \emph{microprogramma}. Le reti logiche dei processori sono qualcosa di molto più complesso, ma in generale anche i processori più complicati non arrivano a più di poche decine di istruzioni elementari: una moltiplicazione, una somma, la lettura della memoria. A ciascuna di queste istruzioni corrisponde un microprogramma, cioè una sequenza di stati logici che si susseguono fino al completamento dell'operazione. In questo caso il microprogramma era soltanto: dai il clock, fai avanzare lo scorrimento dei registri d'ingresso e di quello d'uscita.
+
+Il sommatore seriale non è un processore, ma fa vedere come lavorano i processori, che normalmente si prendono un po' di tempo per fare le operazioni e non sono sempre ottimizzati per farle in un solo passaggio. Quando lo sono, sono processori specializzati, e cambiano nome: per le operazioni complicate si è implementato un hardware che le esegue in un solo ciclo di clock, e la velocità di calcolo si è pagata con un hardware complesso. Nel sommatore seriale c'è invece il seme dei processori: un hardware combinatorio semplice e dei registri a scorrimento, un registro da cui si leggono gli operandi e un registro d'uscita in cui si scrive il risultato. Dentro un processore, ha detto il professore, c'è poco di più.
+
+\begin{esame}
+  Il professore ha detto di tenere a questo argomento, anche in vista dell'esame. Nella registrazione la frase è poco chiara, ma il senso sembra essere che il sommatore seriale e l'idea del microprogramma possono essere oggetto di domanda.
+\end{esame}
+
+\begin{osservazione}[il programma delle ultime lezioni]
+  Con questo si chiude la parte di elettronica digitale. Dalla lezione successiva fino alla fine del corso si studieranno i convertitori analogico--digitali. Il professore si è impegnato a non chiedere all'esame argomenti che non siano stati spiegati a lezione.
+\end{osservazione}

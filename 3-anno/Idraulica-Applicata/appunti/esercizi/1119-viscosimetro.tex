@@ -1,0 +1,40 @@
+% Consegna dell'esempio l1119:es:viscosimetro (lezione del 19/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio d'acqua alimenta un capillare orizzontale che scarica in atmosfera; allo sbocco si raccoglie l'acqua in un cilindro graduato.
+\begin{itemize}[nosep]
+  \item diametro del capillare $D=\qty{1}{\milli\metre}$, lunghezza $L=\qty{1,2}{\metre}$;
+  \item asse del capillare \qty{2}{\metre} sotto il pelo libero del serbatoio;
+  \item volume raccolto $\mathcal{V}=\qty{6600}{\milli\metre\cubed}$ in $t=\qty{10}{\second}$;
+  \item acqua, $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$.
+\end{itemize}
+
+\richiesta La viscosità dinamica $\mu$ dell'acqua; il controllo che il moto nel capillare sia laminare e pienamente sviluppato; la perdita di carico nel capillare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[acqua] (-3.2,0) rectangle (0,3);
+  \draw[serbatoio] (-3.2,0) -- (0,0) -- (0,0.32);
+  \draw[serbatoio] (0,0.48) -- (0,3.5);
+  \draw[pelolibero] (-3.2,3) -- (0,3);
+  \pic at (-1.6,3) {pelo};
+  \node[font=\small, text=acquascura!80!black] at (-1.6,1.4) {acqua};
+  \fill[acqua] (0,0.32) rectangle (5,0.48);
+  \draw[parete] (0,0.32) -- (5,0.32) (0,0.48) -- (5,0.48);
+  \draw[asse] (-0.4,0.4) -- (5.3,0.4);
+  \draw[quota] (0.55,3) -- node[right, etichetta] {\qty{2}{\metre}} (0.55,0.48);
+  \draw[richiamo] (0,3) -- (0.75,3);
+  \draw[quota] (0,1.0) -- node[above, etichetta] {$L=\qty{1,2}{\metre}$} (5,1.0);
+  \draw[freccia] (3.6,-0.4) node[below, etichetta] {$D=\qty{1}{\milli\metre}$} -- (3.6,0.3);
+  \draw[acquascura, thick] (5,0.4) .. controls (5.6,0.4) and (5.85,0) .. (5.9,-0.9);
+  \fill[acqua] (5.45,-1.9) rectangle (6.35,-1.35);
+  \draw[thick] (5.45,-0.7) -- (5.45,-1.9) -- (6.35,-1.9) -- (6.35,-0.7);
+  \foreach \y in {-1.75,-1.6,...,-0.85} \draw[thin] (6.35,\y) -- (6.2,\y);
+  \node[etichetta, align=left, anchor=west] at (6.6,-1.3) {$\mathcal{V}=\qty{6600}{\milli\metre\cubed}$\\in $t=\qty{10}{\second}$};
+\end{tikzpicture}
+\captionof{figure}{Viscosimetro a capillare (il diametro del capillare è esagerato).}
+\conslabel{l1119:fig:viscosimetro-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$Q\simeq\qty{6.6e-7}{\cubic\metre\per\second}$, $V\simeq\qty{0.84}{\metre\per\second}$; $p_2\simeq\qty{19267}{\pascal}$ all'imbocco; $\mu\simeq\qty{6.0e-4}{\pascal\second}$; $\Rey\simeq\num{1400}$ (laminare), $\LE\simeq\qty{91}{\milli\metre}\ll L$ (pienamente sviluppato); $\hL\simeq\qty{1.97}{\metre}$.}

@@ -1,0 +1,34 @@
+% Consegna dell'esempio l1014:es:accelerato (lezione del 14/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio chiuso a forma di parallelepipedo, fermo, contiene acqua e uno strato d'aria a pressione atmosferica. Il serbatoio viene poi spinto con un'accelerazione orizzontale costante $a_x$, nel verso della sua lunghezza.
+\begin{itemize}[nosep]
+  \item lunghezza \qty{2}{\metre}, larghezza (perpendicolare al foglio) $w=\qty{1}{\metre}$;
+  \item a serbatoio fermo: acqua alta \qty{1}{\metre}, aria alta \qty{0.2}{\metre} (altezza interna \qty{1.2}{\metre});
+  \item acqua, $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$; $g=\qty{9.81}{\metre\per\second\squared}$.
+\end{itemize}
+
+\richiesta L'accelerazione $a_x$ per cui il pelo libero raggiunge lo spigolo inferiore A del serbatoio, dalla parte verso cui accelera; in quella condizione la pressione $p_B$ nell'altro spigolo del fondo e la forza dell'acqua sul fondo AB.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.3]
+  \fill[acqua] (0,0) rectangle (2,1);
+  \draw[pelolibero] (0,1) -- (2,1);
+  \pic at (0.4,1) {pelo};
+  \draw[parete] (0,0) rectangle (2,1.2);
+  \node[font=\small] at (1,0.45) {acqua};
+  \draw[richiamo] (1.2,1.12) -- (1.45,1.5) node[above, etichetta] {aria};
+  \fill (2,0) circle (1.2pt) node[below right, font=\small] {A};
+  \fill (0,0) circle (1.2pt) node[below left, font=\small] {B};
+  \draw[flusso] (-1.0,0.6) -- (-0.3,0.6) node[pos=0.4, above, font=\small] {$a_x$};
+  \draw[quota] (0,-0.35) -- node[below, etichetta] {\qty{2}{\metre}} (2,-0.35);
+  \draw[richiamo] (2.05,1) -- (2.55,1) (2.05,1.2) -- (2.55,1.2);
+  \draw[quota] (2.45,0) -- node[right, etichetta] {\qty{1}{\metre}} (2.45,1);
+  \draw[quota] (2.45,1) -- node[right, etichetta] {\qty{0.2}{\metre}} (2.45,1.2);
+\end{tikzpicture}
+\captionof{figure}{Il serbatoio a riposo, come nel primo schizzo degli appunti; la freccia indica il verso dell'accelerazione.}
+\conslabel{l1014:fig:accelerato-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$a_x=\qty{17.66}{\metre\per\second\squared}$; $p_B=\qty{35.3}{\kilo\pascal}$; forza sul fondo \qty{35.3}{\kilo\newton}.}

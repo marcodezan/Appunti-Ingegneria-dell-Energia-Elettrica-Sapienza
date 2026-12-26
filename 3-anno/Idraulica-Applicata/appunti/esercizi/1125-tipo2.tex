@@ -1,0 +1,28 @@
+% Consegna dell'esempio l1125:es:tipo2 (lezione del 25/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In una condotta orizzontale in ferro battuto circola olio; è nota la caduta di pressione su un tratto.
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{10}{\centi\metre}$, lunghezza del tratto $L=\qty{300}{\metre}$;
+  \item caduta di pressione $\Delta p=\qty{700}{\kilo\pascal}$;
+  \item olio: densità relativa $S=\num{0.9}$, viscosità cinematica $\nu=\qty{1e-5}{\square\metre\per\second}$;
+  \item scabrezza del ferro battuto $\eps=\qty{0.046}{\milli\metre}$ (tabella del diagramma di Moody).
+\end{itemize}
+
+\richiesta La portata $Q$, usando il diagramma di Moody.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[olio] (0,-0.5) rectangle (4,0.5);
+  \draw[parete] (0,0.5) -- (4,0.5) (0,-0.5) -- (4,-0.5);
+  \draw[thick, fill=olio!70!gray!50] (0,0) ellipse (0.14 and 0.5);
+  \draw[quota] (-0.45,-0.5) -- node[left, etichetta] {$D=\qty{10}{\centi\metre}$} (-0.45,0.5);
+  \draw[quota] (0,0.85) -- node[above, etichetta] {$L=\qty{300}{\metre}$,\quad $\Delta p=\qty{700}{\kilo\pascal}$} (4,0.85);
+  \draw[flusso] (1.4,0) -- (2.6,0) node[midway, below, etichetta] {olio};
+\end{tikzpicture}
+\captionof{figure}{La condotta d'olio, come nello schizzo degli appunti.}
+\conslabel{l1125:fig:tipo2}
+\end{minipage}
+\end{center}
+
+\risultati{$\eps/D=\num{0.00046}$; tentativi su $f$: $\num{0.0165}\to\num{0.022}\to\num{0.023}$; $V\simeq\qty{4.75}{\metre\per\second}$, $Q\simeq\qty{0.037}{\cubic\metre\per\second}$.}

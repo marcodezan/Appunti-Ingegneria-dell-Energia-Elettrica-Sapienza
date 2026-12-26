@@ -1,0 +1,53 @@
+% Consegna dell'esempio l1216:es:cavitazione (lezione del 16/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Acqua a \qty{20}{\degreeCelsius} defluisce dal serbatoio A a un secondo serbatoio attraverso tre condotte in serie con l'asse orizzontale. La condotta centrale è più stretta delle altre due, che hanno lo stesso diametro.
+\begin{itemize}[nosep]
+  \item pelo libero del serbatoio A a \qty{20}{\metre} sopra l'asse delle condotte ($z=0$ sull'asse);
+  \item prima condotta $D_1=\qty{20}{\centi\metre}$, $L_1=\qty{30}{\metre}$; condotta centrale $L_2=\qty{20}{\metre}$, diametro $D_2$ incognito; la terza condotta ha diametro $D_1$ e la sua lunghezza non serve;
+  \item portata $Q=\qty{0.06}{\cubic\metre\per\second}$; viscosità cinematica dell'acqua $\nu=\qty{e-6}{\square\metre\per\second}$;
+  \item scabrezza delle condotte $\eps=\qty{0.26}{\milli\metre}$ ($f$ dal diagramma di Moody);
+  \item imbocco a spigolo vivo, $k_{\mathrm{entrata}}=\num{0.5}$;
+  \item restringimento brusco, con la velocità di valle: $k_{\mathrm{restringimento}}=\num{0.25}$, \num{0.41}, \num{0.46} per rapporti tra le aree di 2\,:\,1, 4\,:\,1, 10\,:\,1;
+  \item tensione di vapore dell'acqua a \qty{20}{\degreeCelsius}, $p_{\mathrm v}=\qty{2450}{\pascal}$ (pressione assoluta); pressione atmosferica $p_{\mathrm{atm}}=\qty{101000}{\pascal}$.
+\end{itemize}
+
+\richiesta Il diametro minimo $D_2$ della condotta centrale per il quale non avviene la cavitazione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % serbatoio A
+  \fill[acqua] (0,-0.9) rectangle (1.6,2.6);
+  \draw[serbatoio] (0,3.0) -- (0,-0.9) -- (1.6,-0.9) -- (1.6,-0.25);
+  \draw[serbatoio] (1.6,0.25) -- (1.6,3.0);
+  \draw[pelolibero] (0,2.6) -- (1.6,2.6);
+  \pic at (0.5,2.6) {pelo};
+  \node[font=\small] at (0.8,0.9) {A};
+  % condotte
+  \fill[acqua] (1.6,-0.25) rectangle (4.6,0.25);
+  \fill[acqua] (4.6,-0.13) rectangle (6.6,0.13);
+  \fill[acqua] (6.6,-0.25) rectangle (8.6,0.25);
+  \draw[condotta] (1.6,0.25) -- (4.6,0.25) -- (4.6,0.13) -- (6.6,0.13) -- (6.6,0.25) -- (8.6,0.25);
+  \draw[condotta] (1.6,-0.25) -- (4.6,-0.25) -- (4.6,-0.13) -- (6.6,-0.13) -- (6.6,-0.25) -- (8.6,-0.25);
+  % serbatoio di valle
+  \fill[acqua] (8.6,-0.9) rectangle (10.0,1.0);
+  \draw[serbatoio] (8.6,0.25) -- (8.6,1.4);
+  \draw[serbatoio] (8.6,-0.25) -- (8.6,-0.9) -- (10.0,-0.9) -- (10.0,1.4);
+  \draw[pelolibero] (8.6,1.0) -- (10.0,1.0);
+  \pic at (9.5,1.0) {pelo};
+  % asse e quote
+  \draw[asse] (1.3,0) -- (10.3,0);
+  \node[etichetta, anchor=west] at (10.3,0) {$z=0$};
+  \draw[richiamo] (1.6,2.6) -- (2.6,2.6);
+  \draw[quota] (2.4,0) -- node[right, etichetta] {\qty{20}{\metre}} (2.4,2.6);
+  \draw[flusso] (3.0,0.55) -- (3.7,0.55);
+  \node[etichetta, align=center, anchor=north] at (3.1,-0.35) {$D_1=\qty{20}{\centi\metre}$\\$L_1=\qty{30}{\metre}$};
+  \node[etichetta, align=center, anchor=north] at (5.6,-0.35) {$D_2=\,?$\\$L_2=\qty{20}{\metre}$};
+  \node[etichetta, anchor=north] at (7.6,-0.35) {$D_1$};
+\end{tikzpicture}
+\captionof{figure}{Le tre condotte in serie tra i due serbatoi (non in scala).}
+\conslabel{l1216:fig:cavitazione-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1\simeq\qty{1.91}{\metre\per\second}$, $\Rey_1\simeq\num{3.8e5}$, $\eps/D_1=\num{0.0013}$, $f_1\simeq\num{0.022}$; con $D_2=\qty{10}{\centi\metre}$: $V_2\simeq\qty{7.64}{\metre\per\second}$, $\Rey_2\simeq\num{7.6e5}$, $f_2\simeq\num{0.026}$, $p_{B,\mathrm{ass}}\simeq\qty{102}{\kilo\pascal}$, nessuna cavitazione; con $D_2=\qty{9}{\centi\metre}$ la pressione in B scende sotto $p_{\mathrm v}$; diametro minimo $D_2\simeq\qty{9.2}{\centi\metre}$ (rapporto tra le aree di circa 4,7\,:\,1, $k_{\mathrm{restringimento}}=\num{0.41}$).}

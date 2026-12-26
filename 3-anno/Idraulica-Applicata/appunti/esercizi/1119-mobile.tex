@@ -1,0 +1,35 @@
+% Consegna dell'esempio l1119:es:mobile (lezione del 19/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Il getto del deflettore statico (lezione del 18 novembre) colpisce ora un deflettore che trasla lungo $x$, nel verso del getto.
+\begin{itemize}[nosep]
+  \item sezione del getto rettangolare, \qty{2}{\milli\metre} per \qty{40}{\centi\metre}, che si mantiene uscito dall'ugello;
+  \item velocità del getto $V_1=\qty{80}{\metre\per\second}$;
+  \item angolo di deviazione $\alpha=\ang{30}$;
+  \item velocità del deflettore $V_{\mathrm B}=\qty{30}{\metre\per\second}$;
+  \item perdite di carico, differenza di quota e peso dell'acqua sul deflettore trascurabili.
+\end{itemize}
+
+\richiesta La forza $\vec F_{\mathrm D}$ necessaria per sostenere il deflettore, la velocità $\vec V_2$ dell'acqua all'uscita vista da un osservatore fisso e la potenza generata.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (P) at ($(2.5,4)+(-60:4)$);
+  \fill[acqua] (-1.6,0) rectangle (-0.3,0.25);
+  \draw[condotta] (-1.6,0) -- (-0.3,0) (-1.6,0.25) -- (-0.3,0.25);
+  \node[etichetta, above] at (-0.95,0.3) {getto fisso};
+  \fill[acqua] (-0.3,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(120:0.25) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=3.75] -- (-0.3,0.25) -- cycle;
+  \fill[pattern=north east lines, pattern color=colQuota] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(-60:0.2) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=4.2] -- (0.8,-0.2) -- cycle;
+  \draw[parete] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0);
+  \draw[flusso, colTur] (1.6,-0.65) -- (2.8,-0.65) node[right, etichetta, text=colTur] {$V_{\mathrm B}$};
+  \draw[flusso, colLam] (0.6,0.6) -- (1.5,0.6) node[above, etichetta, text=colLam] {$V_1$};
+  \draw[richiamo, dashed] (P) -- ++(2.6,0);
+  \draw[colQuota] ($(P)+(1.7,0)$) arc[start angle=0, end angle=30, radius=1.7];
+  \node[etichetta] at ($(P)+(15:2.0)$) {$\alpha$};
+\end{tikzpicture}
+\captionof{figure}{Deflettore che trasla sotto un getto fisso.}
+\conslabel{l1119:fig:mobile-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_{1\mathrm r}=V_{2\mathrm r}=\qty{50}{\metre\per\second}$, $\dot m=\qty{40}{\kilo\gram\per\second}$; $F_{\mathrm Dx}\simeq\qty{-268}{\newton}$, $F_{\mathrm Dz}=\qty{1000}{\newton}$; $\vec V_2\simeq(\num{73.3};\,25)\,\unit{\metre\per\second}$; $P\simeq\qty{8.04}{\kilo\watt}$.}

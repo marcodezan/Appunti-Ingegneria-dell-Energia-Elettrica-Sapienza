@@ -1,0 +1,36 @@
+% Consegna dell'esempio l1202:es:nafta (lezione del 2/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Due serbatoi di nafta sono collegati da una condotta in acciaio.
+\begin{itemize}[nosep]
+  \item nafta: viscosità dinamica $\mu=\qty{0.0039}{\pascal\second}$, peso specifico $\gamma=\qty{8335}{\newton\per\cubic\metre}$;
+  \item differenza di quota tra le superfici libere $Y=\qty{30}{\metre}$;
+  \item condotta: lunghezza $L=\qty{4000}{\metre}$, diametro $D=\qty{0.25}{\metre}$, scabrezza $\eps=\qty{e-4}{\metre}$.
+\end{itemize}
+
+\richiesta La portata $Q$, usando il diagramma di Moody.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[olio] (0,3.2) rectangle (1.6,3.9);
+  \fill[olio] (5.4,0) rectangle (7,0.7);
+  \draw[serbatoio] (0,4.3) -- (0,3.2) -- (1.6,3.2) -- (1.6,3.27);
+  \draw[serbatoio] (1.6,3.57) -- (1.6,4.3);
+  \draw[serbatoio] (5.4,0.4) -- (5.4,1.1) (5.4,0.1) -- (5.4,0) -- (7,0) -- (7,1.1);
+  % condotta: due pareti parallele, riempite di nafta
+  \draw[line width=1.2pt, double=olio, double distance=6.1pt] (1.6,3.42) .. controls (3.6,3.42) and (3.4,0.25) .. (5.4,0.25);
+  \draw[pelolibero] (0,3.9) -- (1.6,3.9); \pic at (0.5,3.9) {pelo};
+  \draw[pelolibero] (5.4,0.7) -- (7,0.7); \pic at (6.6,0.7) {pelo};
+  \node[font=\small] at (0.8,3.5) {A};
+  \node[font=\small] at (6.2,0.3) {B};
+  \draw[richiamo, dashed] (1.6,3.9) -- (8,3.9);
+  \draw[richiamo] (7,0.7) -- (8,0.7);
+  \draw[quota] (7.8,3.9) -- node[right, etichetta] {$Y=\qty{30}{\metre}$} (7.8,0.7);
+  \node[etichetta, align=left, anchor=west] at (4.3,2.5) {$L=\qty{4000}{\metre}$\\$D=\qty{0.25}{\metre}$\\$\eps=\qty{e-4}{\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Due serbatoi di nafta collegati da una condotta in acciaio (lunghezze non in scala).}
+\conslabel{l1202:fig:nafta}
+\end{minipage}
+\end{center}
+
+\risultati{$\eps/D=\num{0.0004}$; tentativi su $f$: $\num{0.016}\to\num{0.021}$; $V\simeq\qty{1.32}{\metre\per\second}$, $\Rey\simeq\num{7e4}$; $Q\simeq\qty{0.065}{\cubic\metre\per\second}$ (perdite concentrate trascurabili).}

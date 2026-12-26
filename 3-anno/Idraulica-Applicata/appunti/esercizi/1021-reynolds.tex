@@ -1,0 +1,26 @@
+% Consegna dell'esempio l1021:es:reynolds (lezione del 21/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un tubo commerciale (metallo o calcestruzzo) scorre acqua a \qty{20}{\celsius}.
+\begin{itemize}[nosep]
+  \item diametro del tubo $D=\qty{2}{\centi\metre}$;
+  \item viscosità cinematica dell'acqua a \qty{20}{\celsius}: $\nu=\qty{1.0e-6}{\metre\squared\per\second}$;
+  \item numero di Reynolds critico per i tubi commerciali: $\mathrm{Re}_{cr}=2000$.
+\end{itemize}
+
+\richiesta La massima velocità media dell'acqua per cui il moto resta laminare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (5,1);
+  \draw[parete] (0,0) -- (5,0) (0,1) -- (5,1);
+  \draw[asse] (-0.3,0.5) -- (5.3,0.5);
+  \draw[flusso] (1.2,0.5) -- (2.4,0.5) node[above, font=\small] {$V$};
+  \draw[quota] (4.2,0) -- node[right, etichetta] {$D$} (4.2,1);
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il tubo, con la velocità media $V$.}
+\conslabel{l1021:fig:reynolds-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_{\max}=\qty{0.1}{\metre\per\second}$.}

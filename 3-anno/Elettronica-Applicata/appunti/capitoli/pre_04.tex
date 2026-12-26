@@ -1,0 +1,971 @@
+% Filtri, diagrammi di Bode e campionamento (lezioni precedenti al 29 ottobre 2026).
+% Fonte: Lezioni/Prima_del_29_ottobre/, foto del 12 ottobre. F1, F2 e F3 fino al filtro LC, poi F4, F5 e F6.
+% Verifica e risposte di Marco in verifica_pre_04.md e stato_pre_04.json.
+% Le macro definite qui restano locali al capitolo.
+
+\lezione{Prima del 29 ottobre 2026}{Filtri, diagrammi di Bode e campionamento}
+
+\ctikzset{bipoles/length=1.1cm}
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rect}{\operatorname{rect}}
+\newcommand{\Fou}[1]{\mathcal{F}\{#1\}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+
+\tikzset{
+  guida/.style={thin, grigio, dashed},
+  quota/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin},
+  freccia/.style={-{Stealth[length=2.4mm]}, very thick},
+  tens/.style={-{Stealth[length=2mm]}, thin},
+}
+% aggiunte del redattore: in corsivo nel testo, senza riquadro
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+
+% funzioni usate nei grafici. Le frequenze sono in scala logaritmica, u = log10(f/f_1)
+\pgfkeys{/pgf/declare function={
+  seincard(\x)=less(abs(\x),0.01)+(1-less(abs(\x),0.01))*sin(180*\x)/(3.14159265*\x+less(abs(\x),0.01));
+  modRC(\u)=-0.5*log10(1+10^(2*\u));
+  modLC(\u)=-log10(abs(1-10^(2*\u)));
+  modLCr(\u)=-0.5*log10((1-10^(2*\u))^2+0.01*10^(2*\u));
+}}
+% filtri di ordine 5 con taglio in x = 1, ondulazione 1 dB, fuori banda 40 dB. Coefficienti calcolati con scipy
+\pgfkeys{/pgf/declare function={
+  modCEB(\x)=1/sqrt(1+0.258925*(16*\x^5-20*\x^3+5*\x)^2);
+  razELL(\x)=41.838*\x*(\x^2-0.477135)*(\x^2-0.944754)/((\x^2-1.572033)*(\x^2-3.112714));
+  logELL(\x)=max(-2.85,-0.5*log10(1+0.258925*razELL(\x)^2));
+  faseBUT(\x)=-atan(\x)-atan2(0.618034*\x,1-\x^2)-atan2(1.618034*\x,1-\x^2);
+  faseBES(\x)=-atan(\x/1.502316)-atan2(2.761755*\x,2.422216-\x^2)-atan2(1.915353*\x,3.081351-\x^2);
+  spettro(\x)=(1+4*\x^2)*(1-\x^2)^2*less(abs(\x),1);
+}}
+
+\pgfplotsset{
+  onda/.style={scale only axis, width=5.6cm, height=2.5cm, axis lines=middle, clip=false,
+    xtick=\empty, ytick=\empty, samples=241,
+    ticklabel style={font=\scriptsize},
+    /pgf/number format/use comma,
+    xlabel={$t$}, xlabel style={font=\small, anchor=west, at={(rel axis cs:1,0)}},
+    ylabel style={font=\small, anchor=south}},
+  segnale/.style={thick, blu, no marks},
+  uscita/.style={very thick, verde, no marks},
+  inviluppo/.style={thin, grigio, dashed, no marks},
+  righe/.style={ycomb, thick, blu, mark=*, mark size=1.1pt},
+}
+
+Nel dominio del tempo l'uscita di una rete si trova con una convoluzione, e l'integrale va ricalcolato per ogni istante. Passando alle frequenze lo stesso problema diventa un prodotto,
+\begin{equation}
+  Y(f) = H(f)\cdot X(f) ,
+  \label{p04:eq:prodotto}
+\end{equation}
+e per capire che cosa fa una rete basta guardare la sua funzione di trasferimento. Dove $|H(f)|$ è grande le componenti del segnale passano, dove è piccolo vengono fermate. Una rete costruita per lasciar passare alcune frequenze e fermare le altre si chiama \emph{filtro}.
+
+\section{I filtri ideali}
+\label{p04:sec:ideali}
+% ==================================================================
+
+Le funzioni di trasferimento più interessanti sono di tre tipi (figura~\ref{p04:fig:ideali}). Il \emph{passa-basso} (in inglese \emph{low-pass}, L.P.) lascia passare le frequenze fino a $f_1$ e ferma le altre. Il \emph{passa-alto} (\emph{high-pass}, H.P.) fa il contrario, e lascia passare quelle da $f_2$ in su. Il \emph{passa-banda} ferma tutto, tranne ciò che sta fra $f_1$ e $f_2$. In ciascuno il modulo vale 1 nella banda che passa e 0 altrove, e il passaggio dall'uno all'altro valore è netto. Il modulo di $H(f)$ è una funzione pari, quindi ogni banda compare anche alle frequenze negative.
+
+\begin{figure}[htbp]
+  \centering
+  \pgfplotsset{ideale/.style={onda, width=5.2cm, height=1.9cm, xmin=-3.3, xmax=3.4, ymin=0, ymax=1.5, xlabel={$f$}, ylabel={$|H(f)|$},
+    ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:3.4,0)}}}}
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,0) rectangle (1.7,1.1);
+      \node[font=\small] at (0.85,0.55) {$H(f)$};
+      \draw[asse] (-1.5,0.55) -- node[above, font=\small]{$X(f)$} (0,0.55);
+      \draw[asse] (1.7,0.55) -- node[above, font=\small]{$Y(f)$} (3.2,0.55);
+      \path (0,-0.75);
+    \end{tikzpicture}
+    \caption{La rete come blocco.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ideale, xtick={-1.7,1.7}, xticklabels={$-f_1$,$f_1$}]
+        \addplot[segnale] coordinates {(-3.1,0) (-1.7,0) (-1.7,1) (1.7,1) (1.7,0) (3,0)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Passa-basso.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ideale, xtick={-2.4,-1.2,1.2,2.4}, xticklabels={$-f_2$,$-f_1$,$f_1$,$f_2$}]
+        \addplot[segnale] coordinates {(-3.1,0) (-2.4,0) (-2.4,1) (-1.2,1) (-1.2,0) (1.2,0) (1.2,1) (2.4,1) (2.4,0) (3,0)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Passa-banda.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ideale, xtick={-1.2,1.2}, xticklabels={$-f_2$,$f_2$}]
+        \addplot[segnale] coordinates {(-3,1) (-1.2,1) (-1.2,0) (1.2,0) (1.2,1) (3,1)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Passa-alto.}
+  \end{subfigure}
+  \caption{Una rete e i tre filtri ideali.}
+  \label{p04:fig:ideali}
+\end{figure}
+
+\section{Un treno di impulsi attraverso i filtri}
+\label{p04:sec:treno}
+% ==================================================================
+
+Si prenda un treno di impulsi di altezza $A$, che resta alto per metà del periodo $T_0$ (figura~\ref{p04:fig:treno}).%
+\footnote{Nello schizzo degli appunti l'impulso dura due terzi del periodo. In quel caso però il valor medio sarebbe $2A/3$, la seconda armonica sarebbe presente e la terza no. Il valor medio $A/2$ e la frase «componenti dalla terza in poi», che si trovano poco sotto, valgono per $\tau = T_0/2$.}
+È l'onda quadra del capitolo precedente, sollevata di $A/2$. Dalla~\eqref{p03:eq:quadra}, con $a_0/2 = A/2$, si legge di quali armoniche è fatta,
+\begin{equation}
+  x(t) = \frac{A}{2} + \frac{2A}{\pi}\left[\cos\omega_0 t - \frac13\cos 3\omega_0 t + \frac15\cos 5\omega_0 t - \dots\right] .
+  \label{p04:eq:treno}
+\end{equation}
+Nello spettro ogni coseno diventa una coppia di righe alte la metà della sua ampiezza. Alla riga del valor medio, alta $A/2$, seguono quelle in $\pm f_0$, alte $A/\pi$, e poi quelle in $\pm 3f_0$, tre volte più basse. Le armoniche pari mancano.%
+\footnote{Negli appunti gli assi dello spettro sono vuoti, e qui le righe sono calcolate. L'etichetta è $|X(f)|$, quindi sono disegnate in modulo, mentre nella figura~\ref{p03:fig:treno} hanno il loro segno.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.4cm, height=2.4cm, xmin=-0.7, xmax=1.5, ymin=0, ymax=1.5, ylabel={$x(t)$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:1.5,0)}}]
+        \addplot[segnale] coordinates {(-0.65,0) (-0.25,0) (-0.25,1) (0.25,1) (0.25,0) (0.75,0) (0.75,1) (1.12,1)};
+        \addplot[thick, blu, dotted, no marks] coordinates {(1.12,1) (1.35,1)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {$A$};
+        \draw[quota] (axis cs:-0.25,-0.17) -- node[below, font=\small]{$T_0/2$} (axis cs:0.25,-0.17);
+        \draw[quota] (axis cs:-0.25,-0.62) -- node[below, font=\small]{$T_0$} (axis cs:0.75,-0.62);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il segnale.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=6.6cm, height=2.9cm, xmin=-7.8, xmax=8, ymin=0, ymax=0.66, xlabel={$f$}, ylabel={$|X(f)|$},
+        xtick={-5,-3,-1,1,3,5}, xticklabels={$-5f_0$,$-3f_0$,$-f_0$,$f_0$,$3f_0$,$5f_0$},
+        ylabel style={at={(axis cs:0,0.66)}}, xlabel style={at={(axis cs:8,0)}}]
+        \addplot[inviluppo, domain=-7.6:7.6, samples=305] {0.5*abs(seincard(x/2))};
+        \addplot[righe, samples at={-7,-5,-3,-1,0,1,3,5,7}] {0.5*abs(seincard(x/2))};
+        \node[font=\scriptsize, right, inner sep=3pt] at (axis cs:0.1,0.52) {$A/2$};
+        \node[font=\scriptsize, right, inner sep=3pt] at (axis cs:1.1,0.33) {$A/\pi$};
+      \end{axis}
+      \path (0,-0.95);
+      \legenda{\voce{thick, blu}{righe}\quad \voce{thin, grigio, dashed}{inviluppo}}
+    \end{tikzpicture}
+    \caption{Il suo spettro.}
+  \end{subfigure}
+  \caption{Il treno di impulsi con $\tau = T_0/2$ e le sue righe.}
+  \label{p04:fig:treno}
+\end{figure}
+
+Il segnale entra ora in ciascuno dei tre filtri (figura~\ref{p04:fig:uscite}). Le uscite si trovano senza integrali, perché basta tenere i termini della~\eqref{p04:eq:treno} che cadono nella banda e cancellare gli altri.%
+\footnote{I filtri degli appunti hanno solo il modulo. Qui la loro fase è nulla. Con una fase proporzionale alla frequenza le uscite avrebbero la stessa forma, e sarebbero soltanto in ritardo.}
+
+\begin{figure}[!t]
+  \centering
+  \pgfplotsset{
+    filtro/.style={onda, width=5cm, height=2.5cm, xmin=-6.3, xmax=6.6, ymin=0, ymax=1.45, xlabel={$f$}, ylabel={$|H(f)|$},
+      ylabel style={at={(axis cs:0,1.45)}}, xlabel style={at={(axis cs:6.6,0)}}},
+    esce/.style={onda, xshift=6.9cm, width=6.2cm, height=2.5cm, xmin=-0.62, xmax=1.62, ymin=-0.6, ymax=1.3, ylabel={$y(t)$},
+      ylabel style={at={(axis cs:0,1.3)}}, xlabel style={at={(axis cs:1.62,0)}}},
+    fermata/.style={ycomb, thick, grigio!60, mark=*, mark size=1pt},
+    passa/.style={ycomb, very thick, verde, mark=*, mark size=1.2pt},
+  }
+  \newcommand{\ingresso}{\addplot[inviluppo] coordinates {(-0.6,0) (-0.25,0) (-0.25,1) (0.25,1) (0.25,0) (0.75,0) (0.75,1) (1.25,1) (1.25,0) (1.55,0)};}
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[filtro, xtick={-3,-1,1,3}, xticklabels={$-3f_0$,$-f_0$,$f_0$,$3f_0$}]
+        \addplot[fermata, samples at={-5,-3,3,5}] {0.8*abs(seincard(x/2))};
+        \addplot[passa, samples at={-1,0,1}] {0.8*abs(seincard(x/2))};
+        \addplot[segnale] coordinates {(-6,0) (-2,0) (-2,1) (2,1) (2,0) (6,0)};
+      \end{axis}
+      \begin{axis}[esce]
+        \ingresso
+        \draw[guida] (axis cs:-0.6,0.5) -- (axis cs:1.55,0.5);
+        \draw[guida] (axis cs:-0.6,1) -- (axis cs:1.55,1);
+        \node[font=\scriptsize, left] at (axis cs:-0.6,1) {$A$};
+        \node[font=\scriptsize, left] at (axis cs:-0.6,0.5) {$A/2$};
+        \addplot[uscita, domain=-0.6:1.55] {0.5+0.63662*cos(360*x)};
+      \end{axis}
+      \legenda{\voce{thick, blu}{filtro}\quad \voce{very thick, verde}{righe che passano e uscita}\quad \voce{thick, grigio!55}{righe fermate}\quad \voce{thin, grigio, dashed}{ingresso}}
+    \end{tikzpicture}
+    \caption{Il passa-basso lascia la continua e la prima armonica.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[filtro, xtick={-3,-1,1,3}, xticklabels={$-3f_0$,$-f_0$,$f_0$,$3f_0$}]
+        \addplot[fermata, samples at={-1,0,1}] {0.8*abs(seincard(x/2))};
+        \addplot[passa, samples at={-5,-3,3,5}] {0.8*abs(seincard(x/2))};
+        \addplot[segnale] coordinates {(-6,1) (-2,1) (-2,0) (2,0) (2,1) (6,1)};
+      \end{axis}
+      \begin{axis}[esce]
+        \ingresso
+        \addplot[uscita, domain=-0.6:-0.25, samples=60] {-0.5-0.63662*cos(360*x)};
+        \addplot[uscita, domain=-0.25:0.25, samples=80] {0.5-0.63662*cos(360*x)};
+        \addplot[uscita, domain=0.25:0.75, samples=80] {-0.5-0.63662*cos(360*x)};
+        \addplot[uscita, domain=0.75:1.25, samples=80] {0.5-0.63662*cos(360*x)};
+        \addplot[uscita, domain=1.25:1.55, samples=60] {-0.5-0.63662*cos(360*x)};
+        \foreach \k in {-0.25,0.25,0.75,1.25}{\edef\fronte{\noexpand\draw[very thick, verde] (axis cs:\k,-0.5) -- (axis cs:\k,0.5);}\fronte}
+        \draw[guida] (axis cs:-0.6,0.5) -- (axis cs:-0.25,0.5);
+        \draw[guida] (axis cs:-0.6,-0.5) -- (axis cs:-0.25,-0.5);
+        \node[font=\scriptsize, left] at (axis cs:-0.6,0.5) {$A/2$};
+        \node[font=\scriptsize, left] at (axis cs:-0.6,-0.5) {$-A/2$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{filtro}\quad \voce{very thick, verde}{righe che passano e uscita}\quad \voce{thick, grigio!55}{righe fermate}\quad \voce{thin, grigio, dashed}{ingresso}}
+    \end{tikzpicture}
+    \caption{Il passa-alto lascia le componenti dalla terza in poi.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[filtro, xtick={-3,-1,1,3}, xticklabels={$-3f_0$,$-f_0$,$f_0$,$3f_0$}]
+        \addplot[fermata, samples at={-5,-1,0,1,5}] {0.8*abs(seincard(x/2))};
+        \addplot[passa, samples at={-3,3}] {0.8*abs(seincard(x/2))};
+        \addplot[segnale] coordinates {(-6,0) (-4,0) (-4,1) (-2,1) (-2,0) (2,0) (2,1) (4,1) (4,0) (6,0)};
+      \end{axis}
+      \begin{axis}[esce]
+        \ingresso
+        \addplot[uscita, domain=-0.6:1.55, samples=361] {-0.212207*cos(1080*x)};
+      \end{axis}
+      \legenda{\voce{thick, blu}{filtro}\quad \voce{very thick, verde}{righe che passano e uscita}\quad \voce{thick, grigio!55}{righe fermate}\quad \voce{thin, grigio, dashed}{ingresso}}
+    \end{tikzpicture}
+    \caption{Il passa-banda intorno a $3f_0$ lascia la sola terza armonica.}
+  \end{subfigure}
+  \caption{Il treno di impulsi nei tre filtri. A sinistra il filtro e le righe del segnale, in verde quelle che passano e in scala arbitraria. A destra l'uscita, con l'ingresso tratteggiato.}
+  \label{p04:fig:uscite}
+\end{figure}
+
+Un passa-basso che taglia fra $f_0$ e $3f_0$ lascia soltanto la continua e la prima armonica,
+\begin{equation}
+  y(t) = \frac{A}{2} + \frac{2A}{\pi}\cos\omega_0 t .
+\end{equation}
+È una sinusoide appoggiata sul valor medio $A/2$. La sua ampiezza è \num{0.64}$\,A$, un po' più di metà dell'altezza dell'impulso, per cui sale fino a \num{1.14}$\,A$ e scende fino a \num{-0.14}$\,A$.%
+\footnote{Nello schizzo la sinusoide scende sotto lo zero ma non supera $A$. Per simmetria intorno ad $A/2$ fa entrambe le cose.}
+L'ingresso non esce mai dall'intervallo fra 0 e $A$, ma a tenerlo dentro erano proprio le armoniche che il filtro ha tolto.
+
+Un passa-alto con lo stesso taglio fa l'opposto, e lascia le componenti dalla terza in poi. L'uscita è ciò che manca alla precedente per ridare $x(t)$,
+\begin{equation}
+  y(t) = x(t) - \frac{A}{2} - \frac{2A}{\pi}\cos\omega_0 t .
+\end{equation}
+Senza la continua il valor medio è nullo. I fronti sono rimasti verticali e alti $A$, perché a farli ripidi sono le armoniche di frequenza alta, mentre nei tratti piani, dove il segnale cambia poco, l'uscita ricade verso lo zero e lo supera di \num{0.14}$\,A$.%
+\footnote{Le uscite del passa-alto e del passa-banda negli appunti sono assi vuoti, e qui sono calcolate.}
+
+Un passa-banda lascia «soltanto una certa componente», quella che cade nella sua banda. Se la banda è stretta intorno a $3f_0$, dall'onda quadra esce una sinusoide di frequenza tripla,%
+\footnote{Gli appunti non dicono quale componente passi. La scelta della terza è di chi scrive. Con la banda intorno a $f_0$ uscirebbe la prima, ampia \num{0.64}$\,A$ e con valor medio nullo.}
+\begin{equation}
+  y(t) = -\frac{2A}{3\pi}\cos 3\omega_0 t ,
+\end{equation}
+ampia \num{0.21}$\,A$. Nell'onda quadra non si vede niente che oscilli a quella frequenza, eppure la componente c'era, e il filtro l'ha soltanto isolata.
+
+\begin{notabreve}
+Un filtro ideale non si può costruire. La risposta impulsiva è l'antitrasformata di $H(f)$, e per il passa-basso è un rettangolo in frequenza a diventare un $\sinc$ nel tempo, $h(t) = 2f_1\sinc(2f_1t)$, con lo stesso conto della~\eqref{p03:eq:rect}. Il $\sinc$ si estende all'infinito anche per $t<0$, quindi la rete dovrebbe cominciare a rispondere prima che la delta arrivi. Un filtro reale può soltanto avvicinarsi a quel rettangolo, e i due circuiti che seguono mostrano come.
+\end{notabreve}
+
+\section{Il filtro RC}
+\label{p04:sec:rc}
+% ==================================================================
+
+Il passa-basso più semplice è formato da un resistore e da un condensatore (figura~\ref{p04:fig:rc}). L'ingresso è applicato alla serie dei due, e l'uscita si prende ai capi del condensatore.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.2) -- (0.8,2.2) to[R, l=$R$, o-o] (2.7,2.2) -- (4.9,2.2) node[ocirc]{};
+    \draw (3.5,2.2) to[C, l=$C$] (3.5,0);
+    \draw (0,0) -- (4.9,0) node[ocirc]{};
+    \fill (3.5,2.2) circle (1.5pt) (3.5,0) circle (1.5pt);
+    \draw[tens] (4.9,0.2) -- node[right]{$V_o$} (4.9,2.0);
+  \end{circuitikz}
+  \caption{Il filtro RC.}
+  \label{p04:fig:rc}
+\end{figure}
+
+A una sinusoide di pulsazione $\omega$ il condensatore oppone l'impedenza $1/(j\omega C)$, e il circuito è un partitore. Per ogni $\omega$ si ha%
+\footnote{Negli appunti il partitore è scritto fra $v_o(t)$ e $v_{IN}(t)$. L'impedenza $1/(j\omega C)$ vale però per una sinusoide alla volta, quindi la relazione lega gli spettri, o i fasori, e non i valori istantanei.}
+\begin{equation}
+  V_o = V_{IN}\,\frac{\dfrac{1}{j\omega C}}{R+\dfrac{1}{j\omega C}}
+  \qquad\Longrightarrow\qquad
+  H(f) = \frac{V_o}{V_{IN}} = \frac{1}{1+j\omega RC} , \qquad \omega = 2\pi f .
+  \label{p04:eq:rc}
+\end{equation}
+Il modulo e la fase sono
+\begin{equation}
+  |H| = \frac{1}{\sqrt{1+\omega^2R^2C^2}} ,
+  \qquad
+  \varphi = \arctan\frac{\operatorname{Im}H}{\operatorname{Re}H} = -\arctan(\omega RC) .
+  \label{p04:eq:modfase}
+\end{equation}
+
+Il comportamento del modulo dipende da quanto $\omega RC$ è grande rispetto a 1,
+\begin{equation}
+  |H| \simeq 1 \ \text{ se } \omega RC \ll 1 ,
+  \quad\ 
+  |H| \simeq \frac{1}{\omega RC} \ \text{ se } \omega RC \gg 1 ,
+  \quad\ 
+  |H| = \frac{1}{\sqrt2} \simeq \num{0.7} \ \text{ se } \omega RC = 1 .
+  \label{p04:eq:limiti}
+\end{equation}
+Il confine fra i due casi è la pulsazione $\omega_1 = 1/(RC)$. La frequenza corrispondente si chiama \emph{frequenza di taglio},%
+\footnote{Negli appunti il nome è dato a $\omega = 1/(RC)$, che è una pulsazione. Sugli assi dei grafici, che sono in frequenza, è segnato giustamente $1/(2\pi RC)$, ma i multipli sono indicati con $10\omega_1$ e $100\omega_1$.}
+e usandola come unità di misura le formule diventano più leggibili.
+
+\begin{risultato}[Il filtro RC passa-basso]
+  \[
+    H(f) = \frac{1}{1+j\,f/f_1}
+    \qquad
+    |H(f)| = \frac{1}{\sqrt{1+(f/f_1)^2}}
+    \qquad
+    \varphi(f) = -\arctan\frac{f}{f_1}
+    \qquad
+    f_1 = \frac{1}{2\pi RC}
+  \]
+\end{risultato}
+
+\begin{notabreve}
+Che si tratti di un passa-basso si capisce anche senza formule. A bassa frequenza il condensatore è quasi un circuito aperto. Nella resistenza non passa corrente, non c'è caduta, e l'uscita segue l'ingresso. Ad alta frequenza il condensatore è quasi un cortocircuito, e ai suoi capi non resta tensione.
+\end{notabreve}
+
+\subsection{Il modulo in scala logaritmica e in scala lineare}
+
+Oltre la frequenza di taglio il modulo è circa $f_1/f$. Prendendo i logaritmi si ottiene $\log|H| \simeq \log f_1 - \log f$, che in funzione di $\log f$ è una retta di pendenza $-1$. In scala logaritmica i primi due casi della~\eqref{p04:eq:limiti} sono quindi due rette, una orizzontale e una che scende (figura~\ref{p04:fig:modulo}\,(a)). Ogni volta che la frequenza si moltiplica per dieci il modulo si divide per dieci, e vale $1/10$ a $10f_1$ e $1/100$ a $100f_1$. Le due rette sono gli asintoti della curva e si incontrano in $f_1$, il punto in cui la curva se ne allontana di più. Lì il modulo è $1/\sqrt2$, con logaritmo \num{-0.15}.%
+\footnote{Negli appunti il logaritmo è \num{-0.3}. È però il logaritmo di $1/2$, cioè del rapporto fra le potenze, che vanno con il quadrato delle tensioni. Nello schizzo inoltre la retta comincia a scendere prima di $f_1$. Con lo spigolo in $f_1/2$, a $10f_1$ si avrebbe $1/20$ al posto di $1/10$.}
+
+L'asse verticale passa per $\log f = 0$, cioè per $f = \SI{1}{\hertz}$. Alla sua sinistra ci sono le frequenze fra 0 e \SI{1}{\hertz}, mentre quelle negative non compaiono e $f=0$ è infinitamente lontana.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=6.3cm, height=4.3cm, xmin=-1.1, xmax=4.7, ymin=-2.5, ymax=0.75, xlabel={$\log f$}, ylabel={$\log|H|$},
+        ylabel style={at={(axis cs:0,0.75)}}, xlabel style={at={(axis cs:4.7,0)}}]
+        \addplot[thick, rosso, dashed, no marks] coordinates {(-1,0) (2,0) (4.25,-2.25)};
+        \addplot[segnale, very thick, domain=-1:4.25] {modRC(x-2)};
+        \draw[guida] (axis cs:3,0) -- (axis cs:3,-1) -- (axis cs:0,-1) node[left, font=\scriptsize, black]{$\frac{1}{10}$};
+        \draw[guida] (axis cs:4,0) -- (axis cs:4,-2) -- (axis cs:0,-2) node[left, font=\scriptsize, black]{$\frac{1}{100}$};
+        \draw[thin] (axis cs:2,-0.05) -- (axis cs:2,0.05) node[above, font=\scriptsize, inner sep=2pt]{$f_1$};
+        \draw[thin] (axis cs:3,-0.05) -- (axis cs:3,0.05) node[above, font=\scriptsize, inner sep=2pt]{$10f_1$};
+        \draw[thin] (axis cs:4,-0.05) -- (axis cs:4,0.05) node[above, font=\scriptsize, inner sep=2pt]{$100f_1$};
+        \fill[blu] (axis cs:2,-0.1505) circle (1.6pt);
+        \node[font=\scriptsize, below left, inner sep=3pt] at (axis cs:2,-0.15) {$1/\sqrt2$};
+        \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {1};
+        \node[font=\scriptsize, below left, inner sep=3pt] at (axis cs:0,-0.05) {\SI{1}{\hertz}};
+        \draw[thin] (axis cs:3.3,-1.3) -- (axis cs:3.65,-1.3) -- (axis cs:3.65,-1.65);
+        \node[font=\scriptsize, right, inner sep=2pt] at (axis cs:3.65,-1.4) {$\frac{1}{f}$};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{filtro RC}\quad \voce{thick, rosso, dashed}{asintoti}}
+    \end{tikzpicture}
+    \caption{Scala logaritmica.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.9cm, height=3.1cm, xmin=-4.3, xmax=4.4, ymin=0, ymax=1.4, xlabel={$f$}, ylabel={$|H(f)|$},
+        xtick={-1,1}, xticklabels={$-f_1$,$f_1$},
+        ylabel style={at={(axis cs:0,1.4)}}, xlabel style={at={(axis cs:4.4,0)}}]
+        \addplot[thick, rosso, dashed, no marks] coordinates {(-4,0) (-1,0) (-1,1) (1,1) (1,0) (4,0)};
+        \addplot[segnale, very thick, domain=-4:4] {1/sqrt(1+x^2)};
+        \draw[guida] (axis cs:-1,0.7071) -- (axis cs:1,0.7071);
+        \fill[blu] (axis cs:1,0.7071) circle (1.6pt) (axis cs:-1,0.7071) circle (1.6pt);
+        \node[font=\scriptsize, right, inner sep=4pt] at (axis cs:1,0.76) {$1/\sqrt2$};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{filtro RC}\quad \voce{thick, rosso, dashed}{passa-basso ideale}}
+    \end{tikzpicture}
+    \caption{Scala lineare.}
+  \end{subfigure}
+  \caption{Il modulo del filtro RC. In rosso gli asintoti nel primo grafico e il passa-basso ideale nel secondo.}
+  \label{p04:fig:modulo}
+\end{figure}
+
+In scala lineare la stessa curva è una campana (figura~\ref{p04:fig:modulo}\,(b)), ancora lontana dal rettangolo del filtro ideale.%
+\footnote{Lo schizzo degli appunti è quasi rettangolare, piatto fino al taglio e subito dopo nullo. È il modulo di un filtro di ordine più alto.}
+A $f_1/2$ il modulo è già sceso a \num{0.89}, a $2f_1$ vale ancora \num{0.45} e solo a $10f_1$ si riduce a un decimo. Una frequenza appena sopra il taglio passa quasi come una appena sotto.
+
+Quello della figura~\ref{p04:fig:rc} è un passa-basso del \emph{primo ordine}. L'ordine di un filtro è il numero dei suoi componenti reattivi indipendenti,%
+\footnote{Negli appunti l'ordine è il «numero di componenti reattivi». Vanno contati solo quelli indipendenti. Due condensatori in parallelo, per esempio, equivalgono a uno solo.}
+e qui c'è un solo condensatore.
+
+\subsection{La fase}
+
+La fase va da 0 a $-90^\circ$ e nella frequenza di taglio vale $-45^\circ$ (figura~\ref{p04:fig:fase}). Il segno meno indica che la sinusoide in uscita è in ritardo su quella in ingresso. Quasi tutta la variazione avviene nelle due decadi intorno a $f_1$. A $f_1/10$ la fase è ancora $-\ang{5.7}$, a $10f_1$ è già $-\ang{84.3}$, per cui nel disegno rapido la si prende nulla prima di $f_1/10$ e pari a $-90^\circ$ dopo $10f_1$. A un decimo della frequenza di taglio il modulo vale \num{0.995} e non mostra ancora niente. La fase risente del taglio una decade prima.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=8cm, height=3cm, xmin=-1.1, xmax=4.7, ymin=-105, ymax=28, xlabel={$\log f$}, ylabel={$\varphi$},
+      ylabel style={at={(axis cs:0,28)}}, xlabel style={at={(axis cs:4.7,0)}}]
+      \addplot[thick, rosso, dashed, no marks] coordinates {(-1,0) (1,0) (3,-90) (4.4,-90)};
+      \addplot[segnale, very thick, domain=-1:4.4] {-atan(10^(x-2))};
+      \draw[guida] (axis cs:1,0) -- (axis cs:1,-45);
+      \draw[guida] (axis cs:2,0) -- (axis cs:2,-45) -- (axis cs:0,-45) node[left, font=\scriptsize, black]{$-45^\circ$};
+      \draw[guida] (axis cs:3,0) -- (axis cs:3,-90) -- (axis cs:0,-90) node[left, font=\scriptsize, black]{$-90^\circ$};
+      \draw[thin] (axis cs:1,-2) -- (axis cs:1,2) node[above, font=\scriptsize, inner sep=2pt]{$f_1/10$};
+      \draw[thin] (axis cs:2,-2) -- (axis cs:2,2) node[above, font=\scriptsize, inner sep=2pt]{$f_1$};
+      \draw[thin] (axis cs:3,-2) -- (axis cs:3,2) node[above, font=\scriptsize, inner sep=2pt]{$10f_1$};
+      \fill[blu] (axis cs:2,-45) circle (1.6pt);
+      \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {0};
+    \end{axis}
+    \legenda{\voce{very thick, blu}{fase vera}\quad \voce{thick, rosso, dashed}{approssimazione con tre segmenti}}
+  \end{tikzpicture}
+  \caption{La fase del filtro RC. In rosso l'andamento approssimato con tre segmenti.}
+  \label{p04:fig:fase}
+\end{figure}
+
+\section{Il filtro LC e la risonanza}
+\label{p04:sec:lc}
+% ==================================================================
+
+Per avere un taglio più netto serve un secondo componente reattivo. Mettendo un induttore al posto del resistore (figura~\ref{p04:fig:lc}\,(a)) si ottiene un filtro del \emph{secondo ordine}, e il partitore diventa
+\begin{equation}
+  H(f) = \frac{\dfrac{1}{j\omega C}}{j\omega L+\dfrac{1}{j\omega C}} = \frac{1}{1-\omega^2LC} = \frac{1}{1-(f/f_1)^2} ,
+  \qquad
+  f_1 = \frac{1}{2\pi\sqrt{LC}} .
+  \label{p04:eq:lc}
+\end{equation}
+Il ruolo della frequenza di taglio lo ha ora $f_1$, che corrisponde alla pulsazione $\omega_1 = 1/\sqrt{LC}$.%
+\footnote{Negli appunti sull'asse delle frequenze è segnato $1/\sqrt{LC}$, che è la pulsazione. Nel capitolo del 14 dicembre la stessa frequenza si chiama $f_0$, si veda la~\eqref{l1214:eq:f0}. Qui $f_0$ è già la frequenza del segnale periodico.}
+Molto al di sotto di $f_1$ il modulo è circa 1. Molto al di sopra è circa $(f_1/f)^2$ e scende come $1/f^2$, con una pendenza doppia rispetto a prima. A $10f_1$ l'uscita è già ridotta a un centesimo, mentre con il filtro RC era un decimo.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.38\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,2.2) node[ocirc]{} to[L, l=$L$] (2.4,2.2) -- (3.6,2.2) node[ocirc]{};
+      \draw (2.4,2.2) to[C, l_=$C$] (2.4,0);
+      \draw (0,0) node[ocirc]{} -- (3.6,0) node[ocirc]{};
+      \fill (2.4,2.2) circle (1.5pt) (2.4,0) circle (1.5pt);
+      \draw[tens] (0,0.2) -- node[left]{$V_{IN}$} (0,2.0);
+      \draw[tens] (3.6,0.2) -- node[right]{$V_o$} (3.6,2.0);
+      \path (0,-2.2);
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.6\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=7cm, height=4.3cm, xmin=-0.5, xmax=3.2, ymin=-2.5, ymax=1.6, xlabel={$\log f$}, ylabel={$\log|H|$},
+        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:3.2,0)}}]
+        \addplot[thick, rosso, dashed, no marks, domain=-0.4:1.4, samples=120] {modLC(x-1.5)};
+        \addplot[thick, rosso, dashed, no marks, domain=1.4:1.491, samples=120] {modLC(x-1.5)};
+        \addplot[thick, rosso, dashed, no marks, domain=1.5085:1.65, samples=120] {modLC(x-1.5)};
+        \addplot[thick, rosso, dashed, no marks, domain=1.65:2.65, samples=80] {modLC(x-1.5)};
+        \addplot[segnale, very thick, domain=-0.4:1.4, samples=80] {modLCr(x-1.5)};
+        \addplot[segnale, very thick, domain=1.4:1.6, samples=161] {modLCr(x-1.5)};
+        \addplot[segnale, very thick, domain=1.6:2.65, samples=80] {modLCr(x-1.5)};
+        \draw[guida] (axis cs:2.5,0) -- (axis cs:2.5,-2) -- (axis cs:0,-2) node[left, font=\scriptsize, black]{$\frac{1}{100}$};
+        \draw[thin] (axis cs:2.5,-0.06) -- (axis cs:2.5,0.06) node[above, font=\scriptsize, inner sep=2pt]{$10f_1$};
+        \draw[guida] (axis cs:1.5,1) -- (axis cs:0,1) node[left, font=\scriptsize, black]{10};
+        \draw[guida] (axis cs:1.5,1.0) -- (axis cs:1.5,-6.05);
+        \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {1};
+        \node[font=\scriptsize, below left, inner sep=3pt] at (axis cs:1.5,0) {$f_1$};
+        \node[font=\scriptsize, rosso, right, inner sep=4pt] at (axis cs:1.52,1.35) {senza perdite};
+        \draw[thin] (axis cs:1.95,-0.84) -- (axis cs:2.15,-0.84) -- (axis cs:2.15,-1.28);
+        \node[font=\scriptsize, right, inner sep=2pt] at (axis cs:2.15,-1.02) {$\frac{1}{f^2}$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-4.1cm, width=7cm, height=2.9cm, xmin=-0.5, xmax=3.2, ymin=-205, ymax=30, xlabel={$\log f$}, ylabel={$\varphi$},
+        ylabel style={at={(axis cs:0,30)}}, xlabel style={at={(axis cs:3.2,0)}}]
+        \addplot[thick, rosso, dashed, no marks] coordinates {(-0.4,0) (1.5,0) (1.5,-180) (3,-180)};
+        \addplot[segnale, very thick, domain=-0.4:3, samples=401] {-atan2(0.1*10^(x-1.5),1-10^(2*(x-1.5)))};
+        \draw[guida] (axis cs:1.5,-90) -- (axis cs:0,-90) node[left, font=\scriptsize, black]{$-90^\circ$};
+        \draw[guida] (axis cs:1.5,-180) -- (axis cs:0,-180) node[left, font=\scriptsize, black]{$-180^\circ$};
+        \fill[blu] (axis cs:1.5,-90) circle (1.6pt);
+        \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {0};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{con una piccola resistenza}\quad \voce{thick, rosso, dashed}{senza perdite}}
+    \end{tikzpicture}
+    \caption{Il modulo e la fase.}
+  \end{subfigure}
+  \caption{Il filtro LC. Tratteggiato in rosso il caso senza perdite, in blu quello con una piccola resistenza, per cui il picco è alto 10.}
+  \label{p04:fig:lc}
+\end{figure}
+
+In $f_1$ il denominatore della~\eqref{p04:eq:lc} si annulla e il modulo diventa infinito, perché il circuito è in \emph{risonanza} e non contiene niente che dissipi energia. Anche la fase ha un comportamento estremo. $H(f)$ è un numero reale, positivo sotto $f_1$ e negativo sopra, quindi la fase salta da 0 a $-180^\circ$.%
+\footnote{Qui la formula $\varphi = \arctan(\operatorname{Im}H/\operatorname{Re}H)$ darebbe 0 anche sopra la risonanza. Vale solo se la parte reale è positiva, come nel filtro RC.}
+In un circuito vero c'è sempre almeno la resistenza dell'avvolgimento. Il picco resta allora finito, e la fase scende con continuità e passa per $-90^\circ$ proprio alla risonanza.%
+\footnote{Negli appunti il picco è quello del circuito senza dissipazione, mentre la fase ha l'andamento continuo di un circuito con una piccola resistenza. Inoltre il picco, la tacca e la linea verticale sono in tre punti vicini ma diversi, e qui sono allineati.}
+
+\begin{notabreve}
+Alla risonanza le impedenze $j\omega L$ e $1/(j\omega C)$ sono uguali e opposte, e la loro serie si comporta come un cortocircuito. L'unico limite alla corrente è la resistenza, e se manca la corrente cresce senza fine, e con lei la tensione sul condensatore. L'energia passa dall'induttore al condensatore e torna indietro, e a ogni periodo il generatore ne aggiunge altra. Con una resistenza $r$ in serie a $L$ si ha
+\begin{equation}
+  H(f) = \frac{1}{1-\left(\dfrac{f}{f_1}\right)^{\!2}+\dfrac{j}{Q}\,\dfrac{f}{f_1}} ,
+  \qquad
+  Q = \frac{\omega_1L}{r} .
+\end{equation}
+In $f_1$ il modulo vale $Q$, e la fase è $-90^\circ$ qualunque sia $r$. Senza perdite il modulo rimane maggiore di 1 fino a $\sqrt2\,f_1$. In quella fascia il filtro amplifica, e di un segnale che vi cada bisogna tenere conto quando si sceglie $f_1$.
+\end{notabreve}
+
+\section{I filtri più usati}
+\label{p04:sec:famiglie}
+% ==================================================================
+
+Aumentando il numero dei componenti reattivi l'ordine cresce e il modulo si avvicina al rettangolo del filtro ideale. A parità di ordine, però, i valori dei componenti si possono scegliere in molti modi, e nessuno è il migliore sotto ogni aspetto. Le scelte più diffuse sono quattro (figura~\ref{p04:fig:famiglie}).
+
+Il filtro di \emph{Butterworth} è quello piatto. Il modulo resta vicinissimo a 1 per buona parte della banda, poi scende senza mai oscillare.
+
+Il filtro di \emph{Čebyšëv} accetta in banda una piccola ondulazione, e in cambio scende più in fretta. Nell'esempio della figura il modulo a $2f_1$ è \num{0.005}, mentre nel Butterworth dello stesso ordine è \num{0.03}.%
+\footnote{Gli appunti non danno né l'ordine né l'ondulazione, e i valori della figura sono di chi scrive. Negli schizzi le due curve arrivano a zero a una frequenza finita, mentre il modulo di questi filtri si annulla soltanto all'infinito.}
+
+Il filtro \emph{ellittico}, o di Cauer, ondula sia in banda sia fuori. In alcune frequenze il modulo si annulla, e quelle componenti vengono eliminate del tutto. La discesa verso il primo di questi zeri è la più ripida di tutte. Il modulo si riduce a un centesimo già a \num{1.22}$\,f_1$, mentre il Čebyšëv ci arriva a \num{1.80}$\,f_1$ e il Butterworth a \num{2.51}$\,f_1$. Fra uno zero e l'altro il modulo risale, senza superare però quel centesimo.%
+\footnote{La curva degli appunti è piatta in banda e si annulla due volte fuori. È quella di un filtro di Čebyšëv inverso, o di tipo II, perché l'ellittico ondula anche in banda. Nello schizzo la curva scende sotto l'asse, e questo ha senso solo in scala logaritmica, dove uno zero del modulo va a $-\infty$. Nella figura gli zeri sono interrotti in basso.}
+
+\needspace{8\baselineskip}
+Il filtro di \emph{Bessel} dà il miglior comportamento in fase. Fino a $f_1$, e anche un po' oltre, la sua fase è quasi esattamente proporzionale alla frequenza, mentre quella del Butterworth si incurva già in banda.%
+\footnote{Nello schizzo la fase di Bessel è una retta e quella di Butterworth una S che la attraversa. Le due curve hanno però scale diverse, perché la prima è una retta se la frequenza è in scala lineare e la seconda ha quella forma in scala logaritmica. Con la stessa scala, lo stesso ordine e lo stesso taglio partono insieme da 0, tendono entrambe a $-450^\circ$ e non si incrociano.}
+Il modulo invece scende piano, e a $2f_1$ vale ancora \num{0.20}.
+
+\begin{figure}[!t]
+  \centering
+  \pgfplotsset{fam/.style={onda, width=5.9cm, height=2.5cm, xmin=0, xmax=2.7, ymin=0, ymax=1.4, xlabel={$f$}, ylabel={$|H(f)|$},
+    xtick={1}, xticklabels={$f_1$},
+    ylabel style={at={(axis cs:0,1.4)}}, xlabel style={at={(axis cs:2.7,0)}}}}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[fam]
+        \addplot[inviluppo] coordinates {(0,1) (1,1) (1,0)};
+        \addplot[segnale, very thick, domain=0:2.5] {1/sqrt(1+x^10)};
+        \node[font=\scriptsize, left] at (axis cs:0,1) {1};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{Butterworth}\quad \voce{thin, grigio, dashed}{filtro ideale}}
+    \end{tikzpicture}
+    \caption{Butterworth.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[fam]
+        \addplot[inviluppo] coordinates {(0,1) (1,1) (1,0)};
+        \addplot[segnale, very thick, domain=0:1.1, samples=161] {modCEB(x)};
+        \addplot[segnale, very thick, domain=1.1:2.5, samples=81] {modCEB(x)};
+        \node[font=\scriptsize, left] at (axis cs:0,1) {1};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{Čebyšëv}\quad \voce{thin, grigio, dashed}{filtro ideale}}
+    \end{tikzpicture}
+    \caption{Čebyšëv.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[fam, height=3.6cm, ymin=-0.45, ymax=3, ylabel={$\log|H(f)|$}, xtick=\empty,
+        ylabel style={at={(axis cs:0,3)}}]
+        \addplot[inviluppo] coordinates {(0,2.5) (1,2.5) (1,0)};
+        \draw[guida] (axis cs:0,0.5) -- (axis cs:2.5,0.5);
+        \addplot[segnale, very thick, domain=0:1.1, samples=161] {2.5+logELL(x)};
+        \addplot[segnale, very thick, domain=1.1:1.4, samples=241] {2.5+logELL(x)};
+        \addplot[segnale, very thick, domain=1.4:2, samples=301] {2.5+logELL(x)};
+        \addplot[segnale, very thick, domain=2:2.5, samples=41] {2.5+logELL(x)};
+        \node[font=\scriptsize, left] at (axis cs:0,2.5) {1};
+        \node[font=\scriptsize, left] at (axis cs:0,1.5) {$\frac{1}{10}$};
+        \node[font=\scriptsize, left] at (axis cs:0,0.5) {$\frac{1}{100}$};
+        \draw[thin] (axis cs:-0.04,1.5) -- (axis cs:0.04,1.5);
+        \draw[thin] (axis cs:1,-0.07) -- (axis cs:1,0.07);
+        \node[font=\scriptsize, below] at (axis cs:1,-0.02) {$f_1$};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{ellittico}\quad \voce{thin, grigio, dashed}{filtro ideale}}
+    \end{tikzpicture}
+    \caption{Ellittico, in scala logaritmica.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[fam, height=3.6cm, ymin=-400, ymax=60, ylabel={$\varphi$}, xtick=\empty,
+        ylabel style={at={(axis cs:0,60)}}]
+        \addplot[inviluppo] coordinates {(0,0) (2.6,-361.6)};
+        \addplot[segnale, very thick, domain=0:2.5] {faseBUT(x)};
+        \addplot[very thick, rosso, no marks, domain=0:2.5] {faseBES(x)};
+        \draw[guida] (axis cs:1,0) -- (axis cs:1,-225) -- (axis cs:0,-225) node[left, font=\scriptsize, black]{$-225^\circ$};
+        \draw[guida] (axis cs:1,-139) -- (axis cs:0,-139) node[left, font=\scriptsize, black]{$-139^\circ$};
+        \draw[thin] (axis cs:1,-8) -- (axis cs:1,8) node[above, font=\scriptsize, inner sep=2pt]{$f_1$};
+        \node[font=\scriptsize, left] at (axis cs:0,0) {0};
+        \node[font=\scriptsize, blu, anchor=north east] at (axis cs:1.5,-322) {Butterworth};
+        \node[font=\scriptsize, rosso, anchor=south west] at (axis cs:1.55,-205) {Bessel};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{Butterworth}\quad \voce{very thick, rosso}{Bessel}\\
+        \voce{thin, grigio, dashed}{fase proporzionale a $f$}}
+    \end{tikzpicture}
+    \caption{La fase di Butterworth e di Bessel.}
+  \end{subfigure}
+  \caption{I quattro filtri, tutti di ordine 5 e con lo stesso taglio $f_1$. L'ondulazione in banda è fra 1 e \num{0.89}. In grigio il filtro ideale e, nell'ultimo grafico, una fase proporzionale alla frequenza.}
+  \label{p04:fig:famiglie}
+\end{figure}
+
+\begin{notabreve}
+Una fase proporzionale alla frequenza conserva la forma del segnale. Per la prima delle~\eqref{p03:eq:traslazioni} un ritardo $t_0$ aggiunge a ogni componente la fase $-2\pi f t_0$, quindi se la fase del filtro è una retta che passa per l'origine tutte le componenti escono con lo stesso ritardo e si ricompongono come prima. È l'amplificatore ideale della~\eqref{p03:eq:ideale}. Se la fase non è una retta alcune armoniche arrivano più tardi di altre, e un impulso si deforma anche quando le loro ampiezze sono rimaste le stesse.
+\end{notabreve}
+
+\section{I diagrammi di Bode e i decibel}
+\label{p04:sec:bode}
+% ==================================================================
+
+Il modulo e la fase di $H(f)$, disegnati uno sopra l'altro in funzione di $\log f$, sono i \emph{diagrammi di Bode}. Sono sempre una coppia, perché per sapere come esce una sinusoide servono sia la sua ampiezza sia il suo ritardo. Quelli del filtro RC si erano già incontrati nelle figure~\ref{p04:fig:modulo}\,(a) e~\ref{p04:fig:fase}. Nella figura~\ref{p04:fig:bode} sono riuniti, e il modulo è misurato in \emph{decibel}.
+
+Il decibel è nato per confrontare due potenze, $P_1$ e $P_2$,
+\begin{equation}
+  \left(\frac{P_2}{P_1}\right)_{\!\mathrm{dB}} = 10\log_{10}\frac{P_2}{P_1} .
+  \label{p04:eq:dBpotenze}
+\end{equation}
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=8.6cm, height=3.7cm, xmin=-1.1, xmax=4.7, ymin=-50, ymax=13, xlabel={$\log f$}, ylabel={$|H(f)|_{\mathrm{dB}}$},
+      ylabel style={at={(axis cs:0,13)}}, xlabel style={at={(axis cs:4.7,0)}}]
+      \addplot[thick, rosso, dashed, no marks] coordinates {(-1,0) (2,0) (4.25,-45)};
+      \addplot[segnale, very thick, domain=-1:4.25] {20*modRC(x-2)};
+      \draw[guida] (axis cs:3,0) -- (axis cs:3,-20) -- (axis cs:0,-20) node[left, font=\scriptsize, black]{$-20$};
+      \draw[guida] (axis cs:4,0) -- (axis cs:4,-40) -- (axis cs:0,-40) node[left, font=\scriptsize, black]{$-40$};
+      \draw[guida, thick] (axis cs:2,0) -- (axis cs:2,-91.3);
+      \draw[thin] (axis cs:2,-1) -- (axis cs:2,1) node[above, font=\scriptsize, inner sep=2pt]{$f_1$};
+      \draw[thin] (axis cs:3,-1) -- (axis cs:3,1) node[above, font=\scriptsize, inner sep=2pt]{$10f_1$};
+      \draw[thin] (axis cs:4,-1) -- (axis cs:4,1) node[above, font=\scriptsize, inner sep=2pt]{$100f_1$};
+      \fill[blu] (axis cs:2,-3.01) circle (1.6pt);
+      \node[font=\scriptsize, below left, inner sep=3pt] at (axis cs:2,-3) {\SI{-3}{dB}};
+      \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {0};
+      \node[font=\scriptsize, anchor=west] at (axis cs:4.08,-30) {\SI{-20}{dB} per decade};
+    \end{axis}
+    \begin{axis}[onda, yshift=-3.6cm, width=8.6cm, height=2.6cm, xmin=-1.1, xmax=4.7, ymin=-105, ymax=28, xlabel={$\log f$}, ylabel={$\varphi$},
+      ylabel style={at={(axis cs:0,28)}}, xlabel style={at={(axis cs:4.7,0)}}]
+      \addplot[segnale, very thick, domain=-1:4.4] {-atan(10^(x-2))};
+      \draw[guida] (axis cs:2,-45) -- (axis cs:0,-45) node[left, font=\scriptsize, black]{$-45^\circ$};
+      \draw[guida] (axis cs:4.4,-90) -- (axis cs:0,-90) node[left, font=\scriptsize, black]{$-90^\circ$};
+      \fill[blu] (axis cs:2,-45) circle (1.6pt);
+      \node[font=\scriptsize, above left, inner sep=2pt] at (axis cs:0,0) {0};
+    \end{axis}
+    \legenda{\voce{very thick, blu}{modulo e fase del filtro}\quad \voce{thick, rosso, dashed}{asintoti del modulo}}
+  \end{tikzpicture}
+  \caption{I diagrammi di Bode del filtro RC. In rosso gli asintoti del modulo.}
+  \label{p04:fig:bode}
+\end{figure}
+
+\needspace{7\baselineskip}
+Si usa anche per le tensioni e per le correnti. Su una stessa resistenza la potenza è proporzionale al quadrato della tensione, e nel logaritmo il quadrato diventa un fattore 2,%
+\footnote{Se le due tensioni sono ai capi di resistenze diverse la~\eqref{p04:eq:dBtensioni} si usa lo stesso, ma non dà più il guadagno di potenza.}
+\begin{equation}
+  \left(\frac{V_2}{V_1}\right)_{\!\mathrm{dB}} = 10\log_{10}\frac{V_2^2}{V_1^2} = 20\log_{10}\frac{V_2}{V_1} .
+  \label{p04:eq:dBtensioni}
+\end{equation}
+
+Un modulo pari a 1 corrisponde a \SI{0}{dB}, e sotto l'asse si trovano i moduli minori di 1. Nella frequenza di taglio $20\log_{10}(1/\sqrt2)$ vale circa \SI{-3}{dB}, e la potenza in uscita è la metà di quella che si avrebbe in piena banda.%
+\footnote{Negli appunti i \SI{-3}{dB} sono scritti accanto allo spigolo degli asintoti, che però sta a \SI{0}{dB}. È la curva a passare \SI{3}{dB} più in basso. Nello schizzo, inoltre, la fase in $f_1$ comincia appena a scendere, mentre è già a $-45^\circ$.}
+Oltre il taglio il modulo si divide per dieci ogni volta che la frequenza si moltiplica per dieci, per cui la retta scende di \SI{20}{dB} per decade. Ragionando sulle potenze il numero non cambia. In una decade la potenza si divide per cento, e $10\log_{10}(1/100)$ fa ancora \SI{-20}{dB}.%
+\footnote{Negli appunti la pendenza è «\num{20}~dB/decade», senza il segno, «se parlo di tensioni».}
+Il filtro LC, che scende come $1/f^2$, perde \SI{40}{dB} per decade.
+
+\subsection{Una catena di amplificazione}
+
+Con i decibel i prodotti diventano somme, e questo è comodo quando più stadi sono in cascata. I tre amplificatori della figura~\ref{p04:fig:catena} hanno guadagni 10, 100 e 2, e la catena guadagna $10\cdot100\cdot2 = 2000$. Se sono guadagni di potenza, in decibel valgono 10, 20 e 3, e il totale è \SI{33}{dB}. Se sono guadagni di tensione valgono il doppio, 20, 40 e 6, e il totale è \SI{66}{dB}.%
+\footnote{Negli appunti le due righe sono una sotto l'altra, ma sono due letture alternative dello stesso schema. I valori sono arrotondati. Un fattore 2 vale \SI{3.01}{dB} in potenza e \SI{6.02}{dB} in tensione.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \draw[thick] (-0.3,0) -- (1.2,0);
+    \foreach \x in {1.2,3.5,5.8}{\draw[thick] (\x,-0.4) -- (\x,0.4) -- (\x+0.75,0) -- cycle;}
+    \draw[thick] (1.95,0) -- (3.5,0) (4.25,0) -- (5.8,0) (6.55,0) -- (7.7,0);
+    \foreach \x/\g/\p/\v in {1.5/10/10/20, 3.8/100/20/40, 6.1/2/3/6, 8.5/2000/33/66}{%
+      \node[anchor=base] at (\x,-0.9) {\g};
+      \node[anchor=base] at (\x,-1.55) {\SI{\p}{dB}};
+      \node[anchor=base] at (\x,-2.1) {\SI{\v}{dB}};}
+    \node[anchor=base east] at (0.4,-1.55) {potenze};
+    \node[anchor=base east] at (0.4,-2.1) {tensioni};
+    \draw[thin, grigio] (-1.1,-1.12) -- (9.2,-1.12);
+    \draw[thin, grigio] (7.35,-0.55) -- (7.35,-2.25);
+  \end{tikzpicture}
+  \caption{Una catena di tre amplificatori. I guadagni si moltiplicano, i decibel si sommano.}
+  \label{p04:fig:catena}
+\end{figure}
+
+\section{Il campionamento}
+\label{p04:sec:campionamento}
+% ==================================================================
+
+La delta di Dirac ha uno spettro costante, detto anche \emph{spettro bianco}, come mostra la~\eqref{p03:eq:Fdelta}. Una successione di delta a distanza $T_s$ l'una dall'altra è un \emph{pettine di Dirac} (figura~\ref{p04:fig:pettine}). È un segnale periodico, quindi il suo spettro è a righe, con le righe in $n/T_s$. In ogni periodo c'è una sola delta di area 1, e la~\eqref{p03:eq:coefficienti} dà per tutte le righe lo stesso valore, $1/T_s$. Lo spettro è allora
+\begin{equation}
+  \mathcal{F}\Bigl\{\sum_n\delta(t-nT_s)\Bigr\} = \frac{1}{T_s}\sum_n\delta\!\left(f-\frac{n}{T_s}\right) ,
+  \label{p04:eq:pettine}
+\end{equation}
+un altro pettine. Nel tempo e in frequenza si vede la stessa figura, ma i due passi sono uno l'inverso dell'altro. Più le delta sono fitte nel tempo, più le righe sono lontane.%
+\footnote{Negli appunti le righe non hanno un valore e sono disegnate con altezze diverse, mentre sono tutte uguali.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=4.4cm, height=2.7cm, xmin=-1.1, xmax=2.3, ymin=0, ymax=3, ylabel={$\delta(t)$},
+        ylabel style={at={(axis cs:0,3)}}, xlabel style={at={(axis cs:2.3,0)}}]
+        \draw[freccia, blu] (axis cs:0,0) -- (axis cs:0,2);
+        \node[font=\scriptsize, left] at (axis cs:0,1.9) {1};
+      \end{axis}
+      \begin{axis}[onda, yshift=-3.1cm, width=4.4cm, height=1.7cm, xmin=-1.1, xmax=2.3, ymin=0, ymax=1.9, xlabel={$f$}, ylabel={},
+        ylabel style={at={(axis cs:0,1.9)}}, xlabel style={at={(axis cs:2.3,0)}}]
+        \addplot[segnale, very thick] coordinates {(-1.1,1) (2.1,1)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+        \node[font=\scriptsize, below] at (axis cs:0,0) {$\vphantom{\frac{1}{T_s}}0$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Una delta e il suo spettro.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.62\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=7.8cm, height=2.7cm, xmin=0, xmax=7.3, ymin=0, ymax=3, axis y line=none,
+        xlabel style={at={(axis cs:7.3,0)}}]
+        \addplot[thin, grigio, no marks, smooth] coordinates {(0.15,0.75) (0.5,0.8) (1,1.2) (2,1.75) (3,2.6) (4,2.2) (5,1.45) (6,2.15) (6.6,1.5) (7,1.35)};
+        \foreach \k/\v in {1/1.2,2/1.75,3/2.6,4/2.2,5/1.45,6/2.15}{%
+          \edef\freccie{\noexpand\draw[freccia, thick, rosso] (axis cs:\k,0) -- (axis cs:\k,\v);
+            \noexpand\draw[freccia, blu] (axis cs:\k,0) -- (axis cs:\k,1);}\freccie}
+        \node[font=\scriptsize] at (axis cs:6.95,1.65) {$x(t)$};
+        \node[font=\scriptsize, rosso, anchor=west] at (axis cs:3.05,2.75) {$x(nT_s)$};
+        \draw[quota] (axis cs:1,-0.3) -- node[below, font=\scriptsize]{$T_s$} (axis cs:2,-0.3);
+      \end{axis}
+      \begin{axis}[onda, yshift=-3.1cm, width=7.8cm, height=1.7cm, xmin=-3.2, xmax=3.6, ymin=0, ymax=1.9, xlabel={$f$}, axis y line=none,
+        xtick={-2,-1,0,1,2}, xticklabels={$-\frac{2}{T_s}$,$-\frac{1}{T_s}$,$\vphantom{\frac{1}{T_s}}0$,$\frac{1}{T_s}$,$\frac{2}{T_s}$},
+        xlabel style={at={(axis cs:3.6,0)}}]
+        \foreach \k in {-2,-1,0,1,2}{\edef\riga{\noexpand\draw[freccia, blu] (axis cs:\k,0) -- (axis cs:\k,1.1);}\riga}
+        \node[font=\scriptsize, anchor=west] at (axis cs:0.05,1.2) {$\frac{1}{T_s}$};
+      \end{axis}
+      \legenda{\voce{thin, grigio}{segnale $x(t)$}\quad \voce{-{Stealth[length=1.5mm]}, thick, blu}{pettine}\quad \voce{-{Stealth[length=1.5mm]}, thick, rosso}{campioni $x(nT_s)$}}
+    \end{tikzpicture}
+    \caption{Il pettine, in blu, e il suo spettro. In rosso i campioni.}
+  \end{subfigure}
+  \caption{La delta e il pettine di Dirac, nel tempo e in frequenza. L'altezza di una freccia indica l'area della delta.}
+  \label{p04:fig:pettine}
+\end{figure}
+
+Il pettine serve per \emph{campionare} un segnale, cioè per prenderne soltanto i valori a istanti regolari. Moltiplicando $x(t)$ per una delta posta in $t_0$ il prodotto è nullo ovunque, tranne in $t_0$, dove resta una delta di area $x(t_0)$,%
+\footnote{Negli appunti il risultato è $x(t)$. La delta però cancella tutto ciò che sta fuori da $t_0$. Integrando i due membri della~\eqref{p04:eq:prodottodelta} si ritrova la~\eqref{p03:eq:campionamento}.}
+\begin{equation}
+  x(t)\,\delta(t-t_0) = x(t_0)\,\delta(t-t_0) .
+  \label{p04:eq:prodottodelta}
+\end{equation}
+Con tutto il pettine si ottiene il segnale campionato,%
+\footnote{Negli appunti il risultato è $\sum_n x(t-t_n)$, una somma di copie intere del segnale. È ciò che dà la convoluzione con il pettine, non il prodotto. Nel seguito quella somma compare davvero, ma in frequenza.}
+\begin{equation}
+  x_s(t) = x(t)\sum_n\delta(t-nT_s) = \sum_n x(nT_s)\,\delta(t-nT_s) .
+  \label{p04:eq:campioni}
+\end{equation}
+Di $x(t)$ restano solo i campioni $x(nT_s)$. Più sono fitti, più la rappresentazione è fedele, e un teorema dice quanto devono esserlo.
+
+\subsection{Lo spettro del segnale campionato}
+
+Il segnale sia \emph{limitato in banda}, cioè con uno spettro nullo per $|f| > f_1$. Qui $f_1$ è la massima frequenza contenuta in $x(t)$, e non più il taglio di un filtro. Per la seconda delle~\eqref{p03:eq:teoremi}, al prodotto con il pettine nel tempo corrisponde in frequenza una convoluzione fra uno spettro continuo e uno fatto di impulsi. La convoluzione con una delta sposta la curva nel punto in cui si trova la delta, quindi%
+\footnote{Negli appunti c'è solo il primo passaggio, senza il risultato, e nello schizzo le repliche hanno larghezze e altezze diverse. Le frecce al centro di ciascuna indicano le righe del pettine, e nello spettro campionato non ci sono.}
+\begin{equation}
+  X_s(f) = \mathcal{F}\Bigl\{\sum_n\delta(t-nT_s)\Bigr\} * X(f) = \frac{1}{T_s}\sum_n X\!\left(f-\frac{n}{T_s}\right) .
+  \label{p04:eq:repliche}
+\end{equation}
+Lo spettro del segnale campionato è formato da infinite \emph{repliche} dello spettro di partenza, tutte uguali, centrate nei multipli di $1/T_s$ (figura~\ref{p04:fig:repliche}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=13.4cm, height=2cm, xmin=-4.5, xmax=4.6, ymin=0, ymax=1.6, xlabel={$f$}, ylabel={$X(f)$},
+        xtick={-1,1}, xticklabels={$-f_1$,$f_1$},
+        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:4.6,0)}}]
+        \addplot[segnale, very thick, domain=-1:1, samples=121] {spettro(x)};
+        \node[font=\scriptsize, below right, inner sep=2pt] at (axis cs:0,1) {$X(0)$};
+        \node[font=\small, opacity=0] at (axis cs:-4.42,0.35) {\dots};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Lo spettro del segnale.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=13.4cm, height=2.4cm, xmin=-4.5, xmax=4.6, ymin=0, ymax=1.9, xlabel={$f$}, ylabel={$X_s(f)$},
+        xtick={-3.2,-2.2,-1,1,2.2,3.2,4.2},
+        xticklabels={$-\frac{1}{T_s}$,$-\frac{1}{T_s}+f_1$,$\vphantom{\frac{1}{T_s}}-f_1$,$\vphantom{\frac{1}{T_s}}f_1$,$\frac{1}{T_s}-f_1$,$\frac{1}{T_s}$,$\frac{1}{T_s}+f_1$},
+        ylabel style={at={(axis cs:0,1.9)}}, xlabel style={at={(axis cs:4.6,0)}}]
+        \addplot[segnale, very thick, domain=-4.2:-2.2, samples=121] {spettro(x+3.2)};
+        \addplot[segnale, very thick, domain=-1:1, samples=121] {spettro(x)};
+        \addplot[segnale, very thick, domain=2.2:4.2, samples=121] {spettro(x-3.2)};
+        \addplot[thick, rosso, no marks] coordinates {(-1.5,0) (-1.5,1.4) (1.5,1.4) (1.5,0)};
+        \node[font=\scriptsize, rosso, anchor=west] at (axis cs:1.5,1.4) {passa-basso, guadagno $T_s$};
+        \node[font=\scriptsize, below right, inner sep=2pt] at (axis cs:0,1) {$\frac{X(0)}{T_s}$};
+        \node[font=\small] at (axis cs:-4.42,0.35) {\dots};
+        \node[font=\small] at (axis cs:4.42,0.35) {\dots};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{spettro del segnale campionato}\quad \voce{thick, rosso}{filtro passa-basso}}
+    \end{tikzpicture}
+    \caption{Lo spettro del segnale campionato.}
+  \end{subfigure}
+  \caption{Le repliche dello spettro. In rosso il passa-basso che isola quella centrale.}
+  \label{p04:fig:repliche}
+\end{figure}
+
+La replica centrale è lo spettro di $x(t)$, moltiplicato per $1/T_s$. Per riavere il segnale basta quindi un passa-basso che la lasci passare e fermi tutte le altre, con il taglio fra $f_1$ e $1/T_s-f_1$ e un guadagno $T_s$.%
+\footnote{Guadagno e intervallo del taglio non sono indicati negli appunti.}
+Campionando sembra di buttare via quasi tutto il segnale, e invece dai soli campioni lo si ricostruisce per intero, purché le repliche siano separate.
+
+\subsection{L'aliasing e la frequenza di campionamento}
+
+Se i campioni sono troppo radi le repliche si avvicinano, e quando $1/T_s < 2f_1$ si sovrappongono (figura~\ref{p04:fig:aliasing}\,(a)). Nelle zone comuni i loro valori si sommano, e nessun filtro può più separarli. Nel segnale filtrato si trovano così frequenze indesiderate, che appartengono alle repliche vicine. Questo disturbo si chiama \emph{aliasing}.%
+\footnote{Nello schizzo anche la replica di sinistra è centrata in $1/T_s$, senza il segno meno, e la somma delle parti sovrapposte non è disegnata.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=6.7cm, height=2.5cm, xmin=-2.75, xmax=2.95, ymin=0, ymax=1.75, xlabel={$f$}, ylabel={$X_s(f)$},
+        xtick={-1.6,1.6}, xticklabels={$-\frac{1}{T_s}$,$\frac{1}{T_s}$},
+        ylabel style={at={(axis cs:0,1.75)}}, xlabel style={at={(axis cs:2.95,0)}}]
+        \fill[rosso!14] plot[domain=-1:-0.8, samples=12] (axis cs:\x,{spettro(\x)}) -- plot[domain=-0.8:-0.6, samples=12] (axis cs:\x,{spettro(\x+1.6)}) -- cycle;
+        \fill[rosso!14] plot[domain=0.6:0.8, samples=12] (axis cs:\x,{spettro(\x-1.6)}) -- plot[domain=0.8:1, samples=12] (axis cs:\x,{spettro(\x)}) -- cycle;
+        \addplot[inviluppo, blu, domain=-2.6:-0.6, samples=101] {spettro(x+1.6)};
+        \addplot[inviluppo, blu, domain=-1:1, samples=101] {spettro(x)};
+        \addplot[inviluppo, blu, domain=0.6:2.6, samples=101] {spettro(x-1.6)};
+        \addplot[segnale, very thick, domain=-2.6:2.6, samples=301] {spettro(x+1.6)+spettro(x)+spettro(x-1.6)};
+        \addplot[thick, rosso, no marks] coordinates {(-1.15,0) (-1.15,1.4) (1.15,1.4) (1.15,0)};
+        \node[font=\scriptsize, below] at (axis cs:0,0) {$\vphantom{\frac{1}{T_s}}0$};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{spettro campionato (somma)}\\
+        \voce{thin, blu, dashed}{singole repliche}\\
+        \voce{thick, rosso}{passa-basso}\quad \vocea{fill=rosso!14}{sovrapposizione}}
+    \end{tikzpicture}
+    \caption{Repliche sovrapposte, $1/T_s < 2f_1$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=6.7cm, height=2.5cm, xmin=-3.15, xmax=3.4, ymin=0, ymax=1.75, xlabel={$f$}, ylabel={$X_s(f)$},
+        xtick={-1,1,2}, xticklabels={$\vphantom{\frac{1}{T_s}}-f_1$,$\vphantom{\frac{1}{T_s}}f_1$,$\frac{1}{T_s}=2f_1$},
+        ylabel style={at={(axis cs:0,1.75)}}, xlabel style={at={(axis cs:3.4,0)}}]
+        \addplot[segnale, very thick, domain=-3:-1, samples=121] {spettro(x+2)};
+        \addplot[segnale, very thick, domain=-1:1, samples=121] {spettro(x)};
+        \addplot[segnale, very thick, domain=1:3, samples=121] {spettro(x-2)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Repliche che si toccano, $1/T_s = 2f_1$.}
+  \end{subfigure}
+  \caption{Due casi in cui il segnale non si ricostruisce. Nel primo le singole repliche sono tratteggiate, la loro somma è a tratto pieno e le zone comuni sono colorate.}
+  \label{p04:fig:aliasing}
+\end{figure}
+
+\begin{notabreve}
+Una componente a frequenza $f$ compresa fra la metà di $1/T_s$ e $1/T_s$ ricompare a $1/T_s-f$, ed è la replica centrata in $1/T_s$ a portarcela. Campionando a \SI{80}{kHz}, per esempio, una sinusoide a \SI{42}{kHz} dà gli stessi campioni di una a \SI{38}{kHz}. Dai campioni non si può sapere quale delle due fosse all'ingresso.
+\end{notabreve}
+
+Il caso limite è $1/T_s = 2f_1$, in cui le repliche si toccano senza sovrapporsi (figura~\ref{p04:fig:aliasing}\,(b)). Un filtro reale, che ha sempre una discesa graduale, non riesce a separarle. L'uguaglianza però non basta neanche in teoria. Una sinusoide di frequenza $f_1$, campionata due volte per periodo proprio dove si annulla, dà campioni tutti nulli.%
+\footnote{Negli appunti la frequenza è prima «2 volte $f_1$», poi corretta perché «non basta nella realtà». La disuguaglianza stretta serve anche con un filtro ideale.}
+La \emph{frequenza di campionamento} $f_s = 1/T_s$ deve quindi superare il doppio della massima frequenza del segnale.
+
+\begin{risultato}[Il teorema del campionamento]
+  Un segnale limitato in banda, con frequenza massima $f_1$, si ricostruisce esattamente dai suoi campioni se
+  \[
+    f_s = \frac{1}{T_s} > 2f_1 .
+  \]
+\end{risultato}
+
+Il teorema fissa dunque un minimo, che va superato.%
+\footnote{Negli appunti è il «valore ottimale». La condizione torna nel capitolo del 14 dicembre, la~\eqref{l1214:eq:nyquist}, dove $f_s$ e $f_1$ si chiamano $f_c$ e $B$.}
+
+\textbf{Esempio.} Un segnale è limitato in banda, con $f_1 = \SI{45}{kHz}$. Fra 90, 91, 99 e \SI{100}{kHz}, quali valori di $f_s$ sono accettabili? Il doppio di $f_1$ è \SI{90}{kHz}, quindi 90 è da scartare e gli altri tre vanno bene.
+
+\begin{notabreve}
+I tre valori ammessi non sono ugualmente comodi. La prima replica comincia in $f_s-f_1$, e il filtro deve passare da aperto a chiuso fra $f_1$ e quella frequenza. Ha a disposizione \SI{1}{kHz} se $f_s$ è \SI{91}{kHz}, \SI{9}{kHz} se è 99 e \SI{10}{kHz} se è 100. Per attenuare di \SI{40}{dB} la prima replica, perdendo in banda non più di \SI{1}{dB}, un Butterworth dovrebbe essere di ordine 241 nel primo caso e di ordine 27 nell'ultimo. A un filtro ellittico basterebbero gli ordini 8 e 5.
+\end{notabreve}
+
+\section{Un impulso attraverso filtri di larghezza diversa}
+\label{p04:sec:impulso}
+% ==================================================================
+
+Cosa succede a un segnale quando cambiano le caratteristiche del filtro? Si prenda un solo impulso di altezza $A$ e durata $\tau$ (figura~\ref{p04:fig:impulso}). Il suo spettro è quello del rettangolo, la~\eqref{p03:eq:rect}, con modulo $A\tau\,|\sinc(f\tau)|$. Il lobo centrale va da $-1/\tau$ a $1/\tau$, e i primi lobi laterali sono alti circa un quinto.%
+\footnote{Negli appunti la curva è riempita di righe, che ci sarebbero se l'impulso si ripetesse con un certo periodo. Con un solo impulso lo spettro è continuo. I lobi laterali dello schizzo sono alti più di un terzo di quello centrale.}
+Il filtro è un RC con frequenza di taglio $f_1$.%
+\footnote{Negli appunti il filtro è disegnato ideale, ma le uscite hanno salite e code esponenziali, che sono quelle di un RC. Con un filtro ideale sarebbero simmetriche e comincerebbero prima dell'impulso. Qui si sono tenute le uscite, e le bande sono scelte in modo da ottenerle. Rispetto allo schizzo quelle dei due filtri più lenti sono più strette.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.6cm, height=3cm, xmin=-0.35, xmax=3.7, ymin=0, ymax=1.45, ylabel={$y(t)$},
+        ylabel style={at={(axis cs:0,1.45)}}, xlabel style={at={(axis cs:3.7,0)}}]
+        \addplot[inviluppo, thick, black] coordinates {(-0.3,0) (0,0) (0,1) (1,1) (1,0)};
+        \addplot[very thick, grigio, no marks, domain=0:1, samples=41] {1-exp(-0.314159*x)};
+        \addplot[very thick, grigio, no marks, domain=1:3.5, samples=61] {0.269597*exp(-0.314159*(x-1))};
+        \addplot[very thick, rosso, no marks, domain=0:1, samples=61] {1-exp(-3.14159*x)};
+        \addplot[very thick, rosso, no marks, domain=1:3.5, samples=101] {0.956786*exp(-3.14159*(x-1))};
+        \addplot[very thick, blu, no marks, domain=0:1, samples=121] {1-exp(-12.56637*x)};
+        \addplot[very thick, blu, no marks, domain=1:1.7, samples=101] {exp(-12.56637*(x-1))};
+        \node[font=\scriptsize, left] at (axis cs:0,1) {$A$};
+        \draw[quota] (axis cs:0,-0.17) -- node[below, font=\small]{$\tau$} (axis cs:1,-0.17);
+      \end{axis}
+      \legenda{\voce{thick, black, dashed}{impulso}\quad \voce{very thick, blu}{$f_1=2/\tau$}\\
+        \voce{very thick, rosso}{$f_1=1/(2\tau)$}\quad \voce{very thick, grigio}{$f_1=1/(20\tau)$}}
+    \end{tikzpicture}
+    \caption{L'impulso, tratteggiato, e le tre uscite.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.22\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,0) rectangle (1.7,1.9);
+      \draw[asse] (-0.72,0.95) -- node[above, font=\scriptsize, pos=0.42]{$X(f)$} (0,0.95);
+      \draw[asse] (1.7,0.95) -- node[above, font=\scriptsize, pos=0.55]{$Y(f)$} (2.42,0.95);
+      \begin{axis}[onda, at={(0.12cm,0.55cm)}, width=1.4cm, height=1cm, xmin=-3.3, xmax=3.6, ymin=0, ymax=1.5, xlabel={}, ylabel={},
+        axis line style={-{Stealth[length=1.2mm]}}]
+        \addplot[segnale, domain=-3.1:3.1, samples=61] {1/sqrt(1+x^2)};
+        \draw[thin] (axis cs:1,-0.1) -- (axis cs:1,0.1);
+        \node[font=\scriptsize, below, inner sep=2pt] at (axis cs:1,-0.05) {$f_1$};
+      \end{axis}
+      \path (0,-1.35);
+    \end{tikzpicture}
+    \caption{Il filtro.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.1cm, height=2.5cm, xmin=-2.35, xmax=2.55, ymin=0, ymax=1.35, xlabel={$f$}, ylabel={$|X(f)|$},
+        xtick={-2,-1,1,2}, xticklabels={$-\frac{2}{\tau}$,$-\frac{1}{\tau}$,$\frac{1}{\tau}$,$\frac{2}{\tau}$},
+        ylabel style={at={(axis cs:0,1.35)}}, xlabel style={at={(axis cs:2.55,0)}}]
+        \addplot[thick, black, no marks, domain=-2.25:2.25, samples=301] {abs(seincard(x))};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0.03,0.97) {$A\tau$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-1.55cm, width=5.1cm, height=0.75cm, xmin=-2.35, xmax=2.55, ymin=0, ymax=1, axis y line=none, axis x line=none]
+        \draw[thin] (axis cs:-2.25,0) -- (axis cs:2.25,0);
+        \draw[very thick, blu] (axis cs:-2,0) -- (axis cs:-2,1) -- (axis cs:2,1) -- (axis cs:2,0);
+        \draw[very thick, rosso] (axis cs:-0.5,0) -- (axis cs:-0.5,0.78) -- (axis cs:0.5,0.78) -- (axis cs:0.5,0);
+        \draw[very thick, grigio] (axis cs:-0.05,0) -- (axis cs:-0.05,0.56) -- (axis cs:0.05,0.56) -- (axis cs:0.05,0);
+      \end{axis}
+      \legenda{\voce{thick, black}{spettro}\quad \voce{very thick, blu}{$f_1=2/\tau$}\\
+        \voce{very thick, rosso}{$f_1=1/(2\tau)$}\quad \voce{very thick, grigio}{$f_1=1/(20\tau)$}}
+    \end{tikzpicture}
+    \caption{Lo spettro dell'impulso.}
+  \end{subfigure}
+  \caption{Lo stesso impulso in tre filtri RC, con frequenza di taglio $2/\tau$ in blu, $1/(2\tau)$ in rosso e $1/(20\tau)$ in grigio. Sotto lo spettro le tre bande, fino a $f_1$.}
+  \label{p04:fig:impulso}
+\end{figure}
+
+La costante di tempo del circuito è $RC = 1/(2\pi f_1)$. Durante l'impulso il condensatore si carica verso $A$, dopo l'impulso si scarica verso zero,
+\begin{equation}
+  y(t) =
+  \begin{cases}
+    A\left(1-\e^{-2\pi f_1 t}\right) & \text{per } 0\le t\le\tau ,\\[1mm]
+    y(\tau)\,\e^{-2\pi f_1(t-\tau)} & \text{per } t>\tau .
+  \end{cases}
+  \label{p04:eq:impulso}
+\end{equation}
+Con $f_1 = 2/\tau$ il filtro lascia passare il lobo centrale e i primi laterali, e l'uscita è quasi uguale all'ingresso, con i fronti appena smussati. Con $f_1 = 1/(2\tau)$ resta metà del lobo centrale. L'uscita sale lentamente, raggiunge \num{0.96}$\,A$ solo alla fine e poi si allunga in una coda. Con $f_1 = 1/(20\tau)$ passa una fetta sottile dello spettro. Il condensatore arriva appena a \num{0.27}$\,A$, e per scaricarsi impiega un tempo molto più lungo dell'impulso.
+
+La larghezza del filtro decide quindi se il segnale viene riprodotto o no, e il confronto da fare è fra $f_1$ e $1/\tau$. Un impulso breve ha uno spettro largo e chiede un filtro altrettanto largo.

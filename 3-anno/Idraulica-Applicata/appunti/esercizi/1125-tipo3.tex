@@ -1,0 +1,28 @@
+% Consegna dell'esempio l1125:es:tipo3 (lezione del 25/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Si deve dimensionare una condotta in tubo trafilato (\emph{drawn tubing}) che porti acqua con una perdita di carico limitata.
+\begin{itemize}[nosep]
+  \item lunghezza $L=\qty{400}{\metre}$;
+  \item portata $Q=\qty{0.002}{\cubic\metre\per\second}$;
+  \item perdita di carico non superiore a \qty{30}{\metre};
+  \item acqua a \qty{20}{\celsius}: $\nu=\qty{1e-6}{\square\metre\per\second}$;
+  \item scabrezza del tubo trafilato $\eps=\qty{0.0015}{\milli\metre}$ (tabella del diagramma di Moody).
+\end{itemize}
+
+\richiesta Il diametro $D$ della condotta, usando il diagramma di Moody, e il diametro commerciale da adottare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={4}{0.4}};
+  \draw[quota] (-0.45,-0.4) -- node[left, etichetta] {$D=\,?$} (-0.45,0.4);
+  \draw[quota] (0,0.75) -- node[above, etichetta] {$L=\qty{400}{\metre}$,\quad $\hL\le\qty{30}{\metre}$} (4,0.75);
+  \draw[flusso] (1.2,0) -- (2.2,0) node[right, etichetta] {$Q$};
+  \node[etichetta, anchor=west] at (4.3,0) {tubo trafilato, acqua};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. La condotta da dimensionare (negli appunti non c'è uno schizzo).}
+\conslabel{l1125:fig:tipo3-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$D^5=\num{4.42e-6}\,f$, $\Rey=2550/D$; tentativi su $f$: $\num{0.03}\to\num{0.02}$; $D\simeq\qty{0.0388}{\metre}$, diametro commerciale $D=\qty{0.04}{\metre}$.}

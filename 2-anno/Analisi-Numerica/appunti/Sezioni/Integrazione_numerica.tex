@@ -1,0 +1,388 @@
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Integrazione Numerica}
+% ══════════════════════════════════════════════════════════════════════════════
+% NOTA: Assicurati di avere nel preambolo del documento le seguenti righe:
+% \usepackage{tikz}
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+% ══════════════════════════════════════════════════════════════════════════════
+
+Immagina di trovarti davanti a un problema tanto classico quanto affascinante: misurare l'area racchiusa sotto una curva. In un mondo ideale, avresti a disposizione la primitiva della funzione e risolveresti tutto analiticamente. Ma la realtà è spesso meno compiacente. A volte la funzione è troppo complessa, altre volte non esiste nemmeno un'espressione matematica, ma solo una serie di punti misurati in laboratorio.
+
+Il problema dell'integrazione numerica consiste proprio nell'approssimare il valore di
+\begin{equation}
+    I = \int_a^b f(x)\,dx
+\end{equation}
+quando la strada del calcolo analitico è chiusa. L'intuizione di base è meravigliosamente semplice: sostituiamo la nostra funzione "ribelle" con una forma geometrica più docile, come una retta o una parabola, e ne calcoliamo l'area. Le formule che nascono da questo approccio prendono il nome di \textbf{formule di quadratura}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Formula del Trapezio}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Qual è il modo più istintivo per collegare due punti? Una linea retta. La \textbf{formula del trapezio} prende il punto di partenza $(a, f(a))$ e quello di arrivo $(b, f(b))$, unendoli con un segmento. L'area sotto la curva viene così approssimata dall'area del trapezio che si forma, ignorando temporaneamente le curve o le gobbe della funzione originale.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=left, xlabel=$x$, ylabel=$y$,
+        xmin=0.5, xmax=4.5, ymin=0, ymax=5,
+        xtick={1, 4}, xticklabels={$a$, $b$},
+        ytick=\empty, width=8cm, height=5cm, enlargelimits=true,
+        axis on top
+    ]
+    % Trapezio evidenziato
+    \addplot[fill=cyan!20, draw=cyan!80!black, thick] coordinates {(1,0) (1,1.9) (4,4) (4,0)} -- cycle;
+    % Funzione reale
+    \addplot[domain=0.5:4.5, samples=50, thick, blue] {0.2*x^2 - 0.3*x + 2} node[above left] {$f(x)$};
+    \draw[dashed, blue] (1,0) -- (1,1.9) node[pos=0.5, left] {$f(a)$};
+    \draw[dashed, blue] (4,0) -- (4,4) node[pos=0.5, right] {$f(b)$};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{La formula del trapezio semplice approssima l'integrale con una singola linea retta, "tagliando" la curvatura.}
+\end{figure}
+
+Il calcolo dell'area si riduce alla classica formula (somma delle basi per altezza diviso due):
+\begin{equation}\label{eq:trapezio}
+    I \approx T = \frac{b-a}{2}\bigl[f(a) + f(b)\bigr].
+\end{equation}
+La formulazione teorica dell'errore globale per il metodo dei trapezi è espressa dalla relazione:$$E_T = -\frac{b - a}{12} h^2 \cdot f''(\xi)$$\noindent ove $h = b-a$ e $\xi$ rappresenta un punto incognito appartenente all'intervallo aperto $(a, b)$.Poiché la determinazione analitica della coordinata $\xi$ risulta impraticabile, si procede alla rimozione della dipendenza puntuale tramite l'applicazione del principio di \textbf{maggiorazione dell'errore}. Si definisce pertanto il \textbf{massimo del modulo} della derivata seconda della funzione nell'intervallo chiuso e limitato $[a, b]$, identificando l'estremo superiore della curvatura della funzione:$$M_2 = \max_{x \in [a, b]} \left| f''(x) \right|$$\noindent Introducendo l'operatore di valore assoluto e sostituendo il valore massimo della derivata seconda, si ricava il limite superiore rigoroso (\textit{upper bound}) dello scostamento numerico:$$\left| E_T \right| \le \frac{b - a}{12} h^2 \cdot \max_{x \in [a, b]} \left| f''(x) \right|$$\noindent In questo contesto, l'impiego del modulo e la ricerca del massimo consentono di prescindere dal segno algebrico dell'errore. Il progettista ottiene così la certezza analitica che l'errore effettivo commesso dall'algoritmo di quadratura non supererà, in modulo, la soglia limitata superiormente dal fattore geometrico e computazionale così calcolato.
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Formula di Cavalieri-Simpson: abbracciare la curva}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Una retta è rigida. Se vogliamo fare un salto di qualità, ci serve uno strumento più flessibile. La \textbf{formula di Cavalieri-Simpson} (CS) fa proprio questo: invece di usare un segmento dritto, fa passare una parabola per tre punti chiave: l'inizio $a$, il punto medio $m = (a+b)/2$, e la fine $b$.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=left, xlabel=$x$, ylabel=$y$,
+        xmin=0.5, xmax=4.5, ymin=0, ymax=4,
+        xtick={1, 2.5, 4}, xticklabels={$a$, $m$, $b$},
+        ytick=\empty, width=8cm, height=5cm, enlargelimits=true
+    ]
+    % Area sotto la parabola
+    \addplot[fill=orange!20, draw=orange!80!black, thick, domain=1:4, samples=50] {sin(deg(x)) + 2.5} \closedcycle;
+    % Funzione (coincide quasi con la parabola per dare l'idea del buon fit)
+    \addplot[domain=0.5:4.5, samples=50, thick, blue] {sin(deg(x)) + 2.5} node[above right] {$f(x)$};
+    % Punti di interpolazione
+    \addplot[only marks, mark=*, blue] coordinates {(1,3.34) (2.5,3.10) (4,1.74)};
+    \draw[dashed, blue] (1,0) -- (1,3.34);
+    \draw[dashed, blue] (2.5,0) -- (2.5,3.10);
+    \draw[dashed, blue] (4,0) -- (4,1.74);
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Cavalieri-Simpson utilizza un arco di parabola appoggiato su tre punti per seguire molto più fedelmente il profilo della funzione.}
+\end{figure}
+
+È come dare alla nostra approssimazione un'articolazione in più, permettendole di aderire meglio alla funzione. La formula che ne risulta integra esattamente la parabola:
+\begin{equation}\label{eq:CS}
+    I \approx S = \frac{h}{3}\bigl[f(a) + 4f(m) + f(b)\bigr],
+    \qquad h = \frac{b-a}{2}.
+\end{equation}
+La formulazione analitica standard dell'errore globale è definita dalla seguente relazione:$$E_S = -\frac{b - a}{180} h^4 \cdot f^{(4)}(\xi)$$\noindent ove $\xi$ rappresenta un punto interno all'intervallo aperto $(a, b)$.
+Al fine di stimare quantitativamente l'accuratezza del calcolo, si rende pertanto necessario ricorrere al principio di \textbf{maggiorazione dell'errore}.A tale scopo, si valuta il comportamento della derivata quarta in termini di valore assoluto, determinando il \textbf{massimo del modulo} della stessa all'interno dell'intervallo di integrazione chiuso e limitato $[a, b]$:$$M_4 = \max_{x \in [a, b]} \left| f^{(4)}(x) \right|$$\noindent Sostituendo tale estremo superiore nella relazione originaria, si perviene alla definizione di un limite superiore rigoroso (\textit{upper bound}) per lo scostamento complessivo:$$\left| E_S \right| \le \frac{b - a}{180} h^4 \cdot M_4$$\noindent Sotto il profilo analitico, l'introduzione del modulo e del massimo consente di prescindere dal segno algebrico dell'errore e dalla conoscenza puntuale di $\xi$, garantendo che lo scostamento massimo della soluzione numerica rispetto al valore esatto dell'integrale sia vincolato superiormente dalla tolleranza così determinata.
+\begin{osservazione}
+I pesi $1, 4, 1$ non sono casuali. Compaiono sistematicamente quando si cerca di integrare esattamente polinomi di grado elevato. Li ritroverai, ad esempio, nei pesi $1{:}2{:}2{:}1$ della celebre formula di Runge-Kutta 4 per le equazioni differenziali.
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% ▶▶▶  NUOVA SEZIONE 1: Formula dei Trapezi Composita  ◀◀◀
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Formula dei Trapezi Composita}
+% ─────────────────────────────────────────────────────────────────────────────
+ 
+Un singolo trapezio funziona bene soltanto se la funzione si comporta in modo quasi lineare sull'intero intervallo. Quando invece la curva oscilla o cambia pendenza bruscamente, l'approssimazione con un unico segmento retto diventa inaccettabile. La risposta naturale è il classico principio del \textit{divide et impera}: si suddivide $[a, b]$ in $n-1$ sottointervalli di ampiezza uniforme
+$$h = \frac{b-a}{n-1},$$
+si fissano i nodi equispaziati $x_k = a + (k-1)\,h$ per $k = 1, \ldots, n$ e si applica la formula del trapezio semplice su ciascuno dei sottointervalli. Poiché ogni nodo interno $x_k$ (con $2 \le k \le n-1$) è contemporaneamente l'estremo destro del trapezio $(k-1)$ e l'estremo sinistro del trapezio $k$, il suo contributo viene conteggiato due volte, dando origine alla \textbf{formula dei trapezi composita}:
+ 
+\begin{equation}\label{eq:trapezi_comp_teoria}
+    I \approx T_n = \frac{h}{2}\!\left[f(x_1) + 2\sum_{k=2}^{n-1}f(x_k) + f(x_n)\right].
+\end{equation}
+
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=left, xlabel=$x$, ylabel=$y$,
+        xmin=0.5, xmax=4.5, ymin=0, ymax=4,
+        xtick={1, 1.75, 2.5, 3.25, 4}, xticklabels={$x_1$, $x_2$, $x_3$, $x_4$, $x_5$},
+        ytick=\empty, width=8cm, height=5cm, enlargelimits=true
+    ]
+    \addplot[fill=cyan!20, draw=cyan!80!black, thick] coordinates {(1,0) (1,3.49) (1.75,2.98) (1.75,0)} -- cycle;
+    \addplot[fill=cyan!20, draw=cyan!80!black, thick] coordinates {(1.75,0) (1.75,2.98) (2.5,1.92) (2.5,0)} -- cycle;
+    \addplot[fill=cyan!20, draw=cyan!80!black, thick] coordinates {(2.5,0) (2.5,1.92) (3.25,1.51) (3.25,0)} -- cycle;
+    \addplot[fill=cyan!20, draw=cyan!80!black, thick] coordinates {(3.25,0) (3.25,1.51) (4,2.22) (4,0)} -- cycle;
+    \addplot[domain=0.5:4.5, samples=100, thick, blue] {sin(deg(x*1.5)) + 2.5} node[above right] {$f(x)$};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Dividendo l'area in tante strisce sottili, l'insieme dei trapezi ricrea il profilo della curva con un margine d'errore estremamente ridotto.}
+\end{figure}
+ 
+\paragraph{Stima dell'errore.}
+L'errore globale si ottiene sommando i contributi di errore su ciascuno degli $n-1$ sottointervalli. Per ogni sottointervallo di ampiezza $h$, l'errore locale della formula del trapezio semplice vale $-h^3 f''(\xi_k)/12$; sommando su tutti gli $n-1$ intervalli e applicando il teorema del valor medio per le funzioni continue, si perviene alla stima:
+$$E_{T_n} = -\frac{b-a}{12}\,h^2\,f''(\xi), \qquad \xi \in (a,b).$$
+Poiché la posizione esatta di $\xi$ è incognita, si ricorre alla \textbf{maggiorazione dell'errore}: si definisce
+$$M_2 = \max_{x \in [a,b]}\left|f''(x)\right|,$$
+ottenendo il limite superiore rigoroso
+$$\left|E_{T_n}\right| \le \frac{b-a}{12}\,h^2\cdot M_2.$$
+L'errore decade con ordine $\mathcal{O}(h^2)$: dimezzare il passo — ovvero raddoppiare il numero di nodi — riduce l'errore di un fattore quattro.
+ 
+\begin{osservazione}
+La formula dei trapezi composita è di \textbf{ordine 2}: integra esattamente i polinomi di grado $\le 1$. Nonostante l'ordine di convergenza inferiore rispetto a Cavalieri-Simpson, rimane lo strumento d'elezione ogni volta che la funzione non è nota in forma analitica ma soltanto come tabella di valori misurati o sperimentali, poiché non richiede valutazioni fuori dai punti campionati.
+\end{osservazione}
+
+\textbf{In MATLAB, tutto questo si riduce a un solo comando:}
+\begin{center}
+    \texttt{I = trapz(x, y)}
+\end{center}
+È il tuo migliore alleato quando $f$ è data da una serie di misure sperimentali. Passi le coordinate \texttt{x} e i valori registrati \texttt{y}, e \texttt{trapz} cuce l'area sottesa per te.
+
+ 
+% ─────────────────────────────────────────────────────────────────────────────
+% ▶▶▶  NUOVA SEZIONE 2: Formula di Cavalieri-Simpson Composita  ◀◀◀
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Formula di Cavalieri-Simpson Composita}
+% ─────────────────────────────────────────────────────────────────────────────
+ 
+Così come abbiamo esteso la formula del trapezio al caso composito, possiamo applicare il medesimo principio del \textit{divide et impera} alla formula di Cavalieri-Simpson. La differenza cruciale sta nel fatto che ogni applicazione di Simpson richiede tre punti: l'estremo sinistro, il punto medio e l'estremo destro. Questo significa che i sottointervalli devono essere raggruppati a \textbf{coppie}, il che impone un vincolo preciso: il numero totale di sottointervalli $n-1$ deve essere \textbf{pari}, ovvero $n$ deve essere \textbf{dispari}.
+ 
+Si suddivide quindi $[a, b]$ in $n-1$ sottointervalli di ampiezza uniforme
+$$h = \frac{b-a}{n-1}, \qquad n \text{ dispari},$$
+si fissano i nodi equispaziati $x_k = a + (k-1)\,h$ e si applica la formula di Cavalieri-Simpson semplice su ciascuna coppia di sottointervalli $[x_{2j-1},\, x_{2j+1}]$, con punto medio $x_{2j}$, per $j = 1, \ldots, (n-1)/2$. Raccogliendo tutti i contributi si ottiene la \textbf{formula di Cavalieri-Simpson composita}:
+ 
+\begin{equation}\label{eq:CS_composita}
+    I \approx S_n = \frac{h}{3}\bigl[f(x_1) + 4f(x_2) + 2f(x_3) + 4f(x_4) + \cdots + 2f(x_{n-2}) + 4f(x_{n-1}) + f(x_n)\bigr].
+\end{equation}
+ 
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=left, xlabel=$x$, ylabel=$y$,
+        xmin=0.5, xmax=4.5, ymin=0, ymax=4,
+        xtick={1, 1.75, 2.5, 3.25, 4},
+        xticklabels={$x_1$, $x_2$, $x_3$, $x_4$, $x_5$},
+        ytick=\empty, width=8cm, height=5cm, enlargelimits=true
+    ]
+    % Prima parabola su [x1, x3]
+    \addplot[fill=orange!20, draw=orange!80!black, thick, domain=1:2.5, samples=50]
+        {sin(deg(x)) + 2.5} \closedcycle;
+    % Seconda parabola su [x3, x5]
+    \addplot[fill=violet!20, draw=violet!80!black, thick, domain=2.5:4, samples=50]
+        {sin(deg(x)) + 2.5} \closedcycle;
+    % Funzione reale
+    \addplot[domain=0.5:4.5, samples=100, thick, blue]
+        {sin(deg(x)) + 2.5} node[above right] {$f(x)$};
+    % Cinque nodi di interpolazione
+    \addplot[only marks, mark=*, blue]
+        coordinates {(1,3.34) (1.75,3.48) (2.5,3.10) (3.25,2.39) (4,1.74)};
+    \draw[dashed, blue] (1,0)    -- (1,3.34);
+    \draw[dashed, blue] (1.75,0) -- (1.75,3.48);
+    \draw[dashed, blue] (2.5,0)  -- (2.5,3.10);
+    \draw[dashed, blue] (3.25,0) -- (3.25,2.39);
+    \draw[dashed, blue] (4,0)    -- (4,1.74);
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Formula di Cavalieri-Simpson composita con $n = 5$ nodi: il pannello arancione copre la prima parabola, interpolata su $(x_1, x_2, x_3)$; quello viola la seconda, interpolata su $(x_3, x_4, x_5)$. Il nodo $x_3$ è condiviso tra le due parabole.}
+\end{figure}
+ 
+\paragraph{Schema dei pesi.}
+Il vettore dei pesi, per $n$ nodi dispari, segue lo schema ciclico $1,\,4,\,2,\,4,\,2,\,\ldots,\,2,\,4,\,1$. I nodi estremi $x_1$ e $x_n$ hanno peso $1$; i nodi medi di ogni coppia (indici pari: $x_2, x_4, \ldots$) hanno peso $4$; i nodi interni condivisi tra due coppie adiacenti (indici dispari interni: $x_3, x_5, \ldots$) hanno peso $2$, poiché compaiono come estremo destro di una parabola e al contempo come estremo sinistro di quella successiva, contribuendo due volte alla somma.
+ 
+\paragraph{Stima dell'errore.}
+Sommando gli errori locali di Cavalieri-Simpson semplice su ciascuna delle $(n-1)/2$ coppie di sottointervalli e applicando il teorema del valor medio, si ottiene l'errore globale:
+$$E_{S_n} = -\frac{b-a}{180}\,h^4\,f^{(4)}(\xi), \qquad \xi \in (a,b).$$
+Poiché $\xi$ non è determinabile analiticamente, si introduce il massimo del modulo della derivata quarta:
+$$M_4 = \max_{x \in [a,b]}\left|f^{(4)}(x)\right|,$$
+da cui il limite superiore rigoroso:
+$$\left|E_{S_n}\right| \le \frac{b-a}{180}\,h^4\cdot M_4.$$
+L'errore decade con ordine $\mathcal{O}(h^4)$: dimezzando il passo si riduce l'errore di un fattore \textbf{sedici}, contro il fattore quattro del metodo dei trapezi composito. La formula composita di Cavalieri-Simpson è quindi significativamente più efficiente ogniqualvolta la funzione sia almeno quattro volte differenziabile con $f^{(4)}$ limitata.
+ 
+\begin{osservazione}
+La condizione $n$ dispari non è una comodità bensì un \textbf{vincolo strutturale}: la formula raggruppa obbligatoriamente i sottointervalli a coppie, pertanto il loro numero $n-1$ deve essere pari. Utilizzare un $n$ pari produce una formula sbilanciata che non si riconduce alla somma di contributi di Simpson semplice. In MATLAB, se i dati sono tabulati con $n$ dispari, la formula composita può essere implementata manualmente pesando i valori $f(x_k)$ con i coefficienti $1,4,2,4,\ldots,4,1$ e moltiplicando per $h/3$.
+\end{osservazione}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{La funzione \texttt{integral}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Se possediamo la formula esatta della funzione (un \textit{function handle}), MATLAB ci mette a disposizione uno strumento eccezionale, \texttt{integral}, che si usa così:
+\begin{center}
+    \texttt{I = integral(f, a, b)}
+\end{center}
+Più che un calcolatore, è un algoritmo esplorativo. Funziona in modo \textbf{adattivo}: scansiona la funzione e posiziona automaticamente un gran numero di strisce dove la curva oscilla in modo brusco o ripido, lasciando i punti di calcolo più distanziati dove il grafico è piatto e tranquillo. È il metodo definitivo quando cerchi precisione chirurgica senza doverti preoccupare di scegliere il passo $h$.
+
+\begin{osservazione}
+Non teme gli infiniti! \texttt{integral} può gestire agilmente intervalli con estremi illimitati o singolarità integrabili, permettendoti di calibrare la precisione tramite le tolleranze \texttt{'AbsTol'} e \texttt{'RelTol'}.
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Mettiamo in pratica: calcolo di $\ln(1.5)$}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Per toccare con mano le differenze di accuratezza, risolviamo $\displaystyle\int_0^{0.5}\frac{1}{1+x}\,dx$. Sappiamo in partenza che il valore esatto è $\ln(1.5)$, il che ci fornisce la bussola perfetta per smascherare gli errori di ogni metodo.
+
+\begin{lstlisting}[style=matlab,
+    caption={Confronto diretto tra le varie formule calcolando $\ln(1.5)$.},
+    label={lst:ln15}]
+clc; clear; close all;
+
+f = @(x) 1./(1+x);
+a = 0;  b = 0.5;
+
+%% 1. Formula del trapezio semplice: il colpo d'occhio
+Int_trap = (f(a) + f(b)) * (b-a) / 2;
+err_trap = log(1.5) - Int_trap;
+fprintf("Trapezio semplice:  %.8f  (errore %.2e)\n", Int_trap, err_trap);
+
+%% 2. Formula di Cavalieri-Simpson semplice: abbracciamo la curva
+h       = (b-a) / 2;
+Int_CS  = (h/3) * (f(a) + 4*f(a+h) + f(b));
+err_CS  = log(1.5) - Int_CS;
+fprintf("Cavalieri-Simpson:  %.8f  (errore %.2e)\n", Int_CS, err_CS);
+
+%% 3. Formula dei trapezi composita: divide et impera
+Nodi        = 3;
+toll        = 0.5e-6;
+Int_trapz0  = (f(a) + f(b)) * (b-a) / 2;
+err         = 10*toll;
+
+fprintf("\nRaffinamento progressivo con trapz:\n");
+while err > toll
+    Xnodi     = linspace(a, b, Nodi);
+    Fnodi     = f(Xnodi);
+    Int_trapz = trapz(Xnodi, Fnodi);
+    err       = abs(Int_trapz - Int_trapz0);
+    fprintf("  Nodi: %3d | Approx: %.8f | Delta: %.2e\n", Nodi, Int_trapz, err);
+    Nodi       = Nodi + 1;
+    Int_trapz0 = Int_trapz;
+end
+
+%% 4. Quadratura adattiva: il pilota automatico
+Int_integral  = integral(f, a, b);
+err_integral  = log(1.5) - Int_integral;
+fprintf("\nIntegral adattivo:  %.8f  (errore %.2e)\n", Int_integral, err_integral);
+
+%% 5. Calcolo simbolico esatto (la verita')
+syms x
+Int_simbolico = int(1/(1+x), 0, 0.5);
+fprintf("Valore esatto:      %s = %.8f\n", char(Int_simbolico), double(Int_simbolico));
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Dai laboratori alla teoria: Profilo di Velocità}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Cosa accade quando lavoriamo con i crudi dati reali? Supponiamo di aver registrato la velocità di un prototipo ogni 6 secondi. Non abbiamo un'equazione elegante, ma vogliamo conoscere lo spazio totale percorso. L'integrale della velocità nel tempo ci restituisce proprio la distanza, ed è qui che la formula dei trapezi dà il meglio di sé.
+
+\begin{equation}
+    L = \int_0^{84} V(t)\,dt \approx \frac{h}{2}
+    \bigl[V_1 + 2V_2 + \cdots + 2V_{14} + V_{15}\bigr],
+    \quad h = 6\,\text{s}.
+\end{equation}
+
+\begin{lstlisting}[style=matlab,
+    caption={Calcolo dello spazio percorso integrando la velocità acquisita in modo discreto.},
+    label={lst:trapezi_vel}]
+clear; clc; close all;
+
+%% Profilo misurato: un dato ogni 6 secondi
+t = 0:6:84;
+V = [124 134 148 156 147 133 121 109 99 85 78 89 104 116 123];
+
+h = 6;   % La "larghezza" costante delle nostre strisce
+
+%% Calcolo esplicito (sotto il cofano)
+L_trap = (h/2) * (V(1) + 2*sum(V(2:end-1)) + V(end));
+fprintf("Distanza percorsa (formula manuale): %.2f m\n", L_trap);
+
+%% Calcolo con la funzione ottimizzata di MATLAB
+L_trapz = trapz(t, V);
+fprintf("Distanza percorsa (funzione trapz):  %.2f m\n", L_trapz);
+\end{lstlisting}
+
+\begin{osservazione}
+Entrambi i calcoli restituiscono un risultato perfettamente identico. Tuttavia, nella pratica quotidiana affiderai sempre il compito a \texttt{trapz(t, V)}: non richiede di estrarre manualmente il passo di campionamento e, dettaglio fondamentale, restituisce risultati robusti anche quando le misurazioni temporali non sono perfettamente equidistanti.
+\end{osservazione}
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Tabella riepilogativa: Integrazione Numerica}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{} p{2.4cm} p{4.9cm} p{5.2cm} p{2.5cm} @{}}
+\toprule
+\textbf{Metodo}
+  & \textbf{Formula da ricordare}
+  & \textbf{Specifiche essenziali}
+  & \textbf{Errore di troncamento} \\
+\midrule
+
+\textbf{Trapezio semplice}
+  & $\displaystyle T = \frac{b-a}{2}\bigl[f(a) + f(b)\bigr]$
+  & \begin{itemize}[nosep, leftmargin=*]
+      \item Pesi: $1,\,1$
+      \item Un solo intervallo $[a,b]$: accurato solo se $f$ è quasi lineare
+    \end{itemize}
+  & $E_T = -\dfrac{(b-a)^3}{12}\,f''(\xi)$\newline\vspace{2pt}
+    $\xi \in (a,b)$ \\
+
+\midrule
+
+\textbf{Cavalieri-Simpson}
+  & $\displaystyle S = \frac{h}{3}\bigl[f(a) + 4f(m) + f(b)\bigr]$\newline\vspace{2pt}
+    con $h = \dfrac{b-a}{2}$,\quad $m = \dfrac{a+b}{2}$
+  & \begin{itemize}[nosep, leftmargin=*]
+      \item $h = \tfrac{b-a}{2}$: è la \textbf{metà} dell'intervallo, non $b-a$
+      \item Pesi: $1,\,4,\,1$ (il punto medio conta quadruplo)
+      \item Terzo nodo obbligatorio: il punto medio $m$
+    \end{itemize}
+  & $E_S = -\dfrac{(b-a)^5}{90\cdot32}\,f^{(4)}(\xi)$\newline\vspace{2pt}
+    $\xi \in (a,b)$ \\
+
+\midrule
+
+\textbf{Trapezi composita}\newline
+{\itshape \texttt{trapz}}
+  & $T_n = \dfrac{h}{2}\!\left[f(x_1) + 2\!\sum_{k=2}^{n-1}\!f(x_k) + f(x_n)\right]$\newline\vspace{2pt}
+    MATLAB:\quad \texttt{I = trapz(x, y)}
+  & \begin{itemize}[nosep, leftmargin=*]
+      \item Nodi \textbf{interni} pesati $\times 2$; estremi $\times 1$
+      \item \texttt{trapz} accetta nodi \textbf{non equidistanti}
+      \item Ideale quando $f$ è nota solo come dati tabulati
+    \end{itemize}
+  & $E = -\dfrac{(b-a)\,h^2}{12}\,f''(\xi)$\newline\vspace{2pt}
+    $h = \dfrac{b-a}{n-1}$,\quad $\xi\in(a,b)$ \\
+
+\midrule
+
+\textbf{Quadratura adattiva}\newline
+{\itshape \texttt{integral}}
+  & \texttt{I = integral(f, a, b)}\newline\vspace{2pt}
+    Con tolleranze:\newline
+    \texttt{integral(f, a, b,}\newline
+    \texttt{'AbsTol', tol,}\newline
+    \texttt{'RelTol', tol)}
+  & \begin{itemize}[nosep, leftmargin=*]
+      \item Richiede un \textbf{function handle}, non dati tabulati
+      \item Infittisce la griglia automaticamente dove $f$ oscilla
+      \item Gestisce singolarità e estremi $\pm\infty$
+      \item \texttt{AbsTol} default \texttt{1e-10};\quad \texttt{RelTol} default \texttt{1e-6}
+    \end{itemize}
+  & Adattivo: controllato dalle tolleranze \texttt{AbsTol} e \texttt{RelTol} \\
+
+\bottomrule
+\end{tabular}
+\caption{Riepilogo dei metodi di integrazione numerica.
+  $\xi$ è un punto incognito nell'intervallo $(a,b)$;
+  $n$ è il numero totale di nodi nella formula composita;
+  $h$ è l'ampiezza del sottointervallo.}
+\label{tab:riepilogo_integrazione}
+\end{table}

@@ -1,0 +1,44 @@
+% Consegna dell'esempio l0930:es:viscosimetro (lezione del 30/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un viscosimetro rotazionale è formato da due cilindri coassiali: quello interno ruota, quello esterno è fermo, e il fluido da misurare riempie l'intercapedine. Si misura la coppia necessaria a far ruotare il cilindro interno a velocità costante, a temperatura costante.
+\begin{itemize}[nosep]
+  \item altezza dei cilindri $L=\qty{30}{\centi\metre}$;
+  \item diametro del cilindro interno $D_1=\qty{20.0}{\centi\metre}$, del cilindro esterno $D_2=\qty{20.2}{\centi\metre}$ (negli appunti $\phi_1$, $\phi_2$);
+  \item velocità di rotazione $\omega=\qty{400}{rpm}$;
+  \item coppia misurata $T=\qty{0.13}{\newton\metre}$.
+\end{itemize}
+
+\richiesta La viscosità dinamica $\mu$ del fluido.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % vista in prospettiva
+  \draw[thick] (0,0) ellipse (0.9 and 0.22);
+  \draw[thick] (-0.9,0) -- (-0.9,-2.6) (0.9,0) -- (0.9,-2.6);
+  \draw[thick] (-0.9,-2.6) arc (180:360:0.9 and 0.22);
+  \draw[thick, dashed] (-0.9,-2.6) arc (180:0:0.9 and 0.22);
+  \draw[thick, fill=gray!20] (0,0) ellipse (0.78 and 0.18);
+  \draw[thin] (-0.78,0) -- (-0.78,-2.45) (0.78,0) -- (0.78,-2.45);
+  \draw[-{Stealth[length=2mm]}, thick] (-0.1,0.05) .. controls (0.4,0.7) and (1.1,0.6) .. (1.5,0.25);
+  \node[font=\small] at (1.6,0.55) {$\omega$};
+  \draw[quota] (1.3,0) -- node[right, etichetta] {$L$} (1.3,-2.6);
+  % vista in pianta
+  \begin{scope}[xshift=5cm, yshift=-1.2cm]
+    \draw[thick] (0,0) circle (1.2);
+    \draw[thick, fill=gray!20] (0,0) circle (1.0);
+    \draw[-{Stealth[length=1.6mm]}] (0.35,-0.15) arc (-30:210:0.38);
+    \node[font=\small] at (0,0.05) {$T$};
+    \node[font=\small] at (0,-0.55) {$\omega$};
+    \draw[quota] (-1.0,-1.55) -- node[below, etichetta] {$D_1$} (1.0,-1.55);
+    \draw[quota] (-1.2,1.5) -- node[above, etichetta] {$D_2$} (1.2,1.5);
+    \draw[richiamo] (-1.0,-1.6) -- (-1.0,-0.1) (1.0,-1.6) -- (1.0,-0.1);
+    \draw[richiamo] (-1.2,1.55) -- (-1.2,0.1) (1.2,1.55) -- (1.2,0.1);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Il viscosimetro rotazionale in prospettiva e in pianta, come negli schizzi degli appunti (l'intercapedine è esagerata).}
+\conslabel{l0930:fig:viscosimetro-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\omega=\qty{41.89}{\radian\per\second}$; $\mu=\dfrac{4\,T\,h}{\pi\,\omega\,D_1^{3}L}$ con $h=(D_2-D_1)/2=\qty{0.1}{\centi\metre}$: $\mu=\qty{1.65e-3}{\pascal\second}$.}

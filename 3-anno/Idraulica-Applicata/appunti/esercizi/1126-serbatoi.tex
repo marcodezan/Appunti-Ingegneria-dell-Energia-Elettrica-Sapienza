@@ -1,0 +1,46 @@
+% Consegna dell'esempio l1126:es:serbatoi (lezione del 26/11).
+% Caricata nel capitolo 2026-11-26.tex e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio d'acqua alimenta una condotta di ferro battuto (\emph{wrought iron}) a diametro costante, che sbocca in un secondo serbatoio più in basso. La condotta è formata da un tratto orizzontale con una valvola, un gomito, un tratto verticale, un secondo gomito e un altro tratto orizzontale.
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{10}{\centi\metre}$; lunghezze dei tre tratti \qty{20}{\metre}, \qty{10}{\metre} e \qty{20}{\metre};
+  \item portata $Q=\qty{0.04}{\cubic\metre\per\second}$;
+  \item acqua a \qty{20}{\celsius}: $\nu=\qty{1.0e-6}{\square\metre\per\second}$;
+  \item scabrezza del ferro battuto $\eps=\qty{0.046}{\milli\metre}$ (tabella del diagramma di Moody);
+  \item coefficienti delle perdite concentrate: imbocco a spigolo vivo $k_{\mathrm{entrata}}=\num{0.5}$, sbocco $k_{\mathrm{uscita}}=1$, ciascun gomito $k_{\mathrm{gomito}}=\num{0.64}$, valvola $k_{\mathrm{valvola}}=\num{5.7}$.
+\end{itemize}
+
+\richiesta Il dislivello $H$ tra i peli liberi dei due serbatoi necessario perché nella condotta fluisca la portata $Q$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[acqua] (0,0) rectangle (3,3);
+  \draw[serbatoio] (0,3.5) -- (0,0) -- (3,0) -- (3,0.1);
+  \draw[serbatoio] (3,0.5) -- (3,3.5);
+  \draw[pelolibero] (0,3) -- (3,3); \pic at (1.5,3) {pelo};
+  \node[font=\small, text=acquascura!80!black] at (1.5,1.5) {acqua a \qty{20}{\celsius}};
+  \fill[acqua] (3,0.1) rectangle (6.2,0.5);
+  \fill[acqua] (5.8,0.5) rectangle (6.2,-3.1);
+  \fill[acqua] (5.8,-3.1) rectangle (9,-2.7);
+  \draw[condotta] (3,0.5) -- (6.2,0.5) -- (6.2,-2.7) -- (9,-2.7);
+  \draw[condotta] (3,0.1) -- (5.8,0.1) -- (5.8,-3.1) -- (9,-3.1);
+  \pic at (4.2,0.3) {valvola};
+  \node[etichetta, anchor=south] at (4.2,0.65) {valvola};
+  \fill[acqua] (9,-3.5) rectangle (12,-1.6);
+  \draw[serbatoio] (9,-1.2) -- (9,-2.7);
+  \draw[serbatoio] (9,-3.1) -- (9,-3.5) -- (12,-3.5) -- (12,-1.2);
+  \draw[pelolibero] (9,-1.6) -- (12,-1.6); \pic at (10.5,-1.6) {pelo};
+  \draw[richiamo] (3,3) -- (13,3); \draw[richiamo] (12,-1.6) -- (13,-1.6);
+  \draw[quota] (12.8,3) -- node[right, etichetta] {$H$} (12.8,-1.6);
+  \draw[quota] (3,-0.4) -- node[below, etichetta] {\qty{20}{\metre}} (6,-0.4);
+  \draw[quota] (6.7,0.3) -- node[right, etichetta] {\qty{10}{\metre}} (6.7,-2.9);
+  \draw[quota] (6,-3.6) -- node[below, etichetta] {\qty{20}{\metre}} (9,-3.6);
+  \draw[flusso] (7.2,-2.9) -- (8.2,-2.9);
+  \node[etichetta, anchor=west, align=left] at (0,-1.4) {ferro battuto\\$D=\qty{10}{\centi\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Impianto con due serbatoi.}
+\conslabel{l1126:fig:serbatoi-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$H\simeq\qty{22.6}{\metre}$, di cui \qty{11.4}{\metre} di perdite distribuite ($f=\num{0.0173}$, $\Rey\simeq\num{5.1e5}$) e \qty{11.2}{\metre} di perdite concentrate.}

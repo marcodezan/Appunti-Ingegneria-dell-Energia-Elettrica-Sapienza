@@ -1,0 +1,828 @@
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Strumenti MATLAB: Funzioni Predefinite, Calcolo Simbolico, Grafici e Approssimazione}
+% ══════════════════════════════════════════════════════════════════════════════
+
+Questa sezione raccoglie gli strumenti MATLAB di uso più frequente nello studio
+del calcolo numerico: la ricerca di zeri di funzioni, il calcolo simbolico, le
+funzioni predefinite, la generazione di grafici, le operazioni su array e
+matrici, l'algebra lineare, la risoluzione di sistemi lineari e di problemi di
+Cauchy, l'approssimazione ai minimi quadrati e l'interpolazione, e il calcolo
+approssimato di integrali.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Elementi di calcolo simbolico}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Il \emph{Symbolic Math Toolbox} permette di lavorare con espressioni
+matematiche in forma esatta (simbolica) invece che numerica, utile per
+verificare calcoli analitici, derivare formule di errore o costruire funzioni
+da valutare successivamente.
+
+\textbf{Definizione di variabili e funzioni simboliche.} Si usa il comando
+\texttt{syms}.
+
+\begin{lstlisting}[style=matlab, caption={Definizione di variabili e funzioni simboliche.}]
+	% Variabili simboliche
+	syms x y a b
+	
+	% Espressione simbolica
+	f = x^2 + sin(x) - a;
+	
+	% Funzione simbolica (con dipendenza esplicita dalle variabili)
+	g(x, y) = x^2 + y^2 - 2*x*y;
+	
+	% Assunzioni sulle variabili (es. x reale e positivo)
+	syms t positive
+	syms n integer
+\end{lstlisting}
+
+\textbf{Sostituzione di valori in un'espressione simbolica.} Si utilizza
+\texttt{subs}, che può sostituire una o più variabili contemporaneamente.
+
+\begin{lstlisting}[style=matlab, caption={Sostituzione di uno o più valori con \texttt{subs}.}]
+	syms x y
+	f = x^2 + y^2 - 2*x*y;
+	
+	% Sostituzione di una sola variabile
+	f1 = subs(f, x, 3);            % restituisce 9 + y^2 - 6*y
+	
+	% Sostituzione di più variabili contemporaneamente
+	f2 = subs(f, [x, y], [3, 2]);  % restituisce 1
+	
+	% Sostituzione con un vettore di valori (valutazione su più punti)
+	f3 = subs(f, x, [0 1 2 3]);
+\end{lstlisting}
+
+\textbf{Conversione tra espressioni simboliche e numeriche.} Per passare da
+un'espressione simbolica a un valore numerico in doppia precisione si usa
+\texttt{double} (oppure \texttt{vpa} per la valutazione numerica ad alta
+precisione arbitraria); l'operazione inversa, da numero a espressione
+simbolica esatta, si effettua con \texttt{sym}.
+
+\begin{lstlisting}[style=matlab, caption={Conversione simbolico $\leftrightarrow$ numerico.}]
+	syms x
+	f = sqrt(2) + pi/3;
+	
+	% Da simbolico a numerico (double precision)
+	val_double = double(f);          % 2.4614...
+	
+	% Valutazione numerica ad alta precisione (32 cifre significative)
+	val_vpa = vpa(f, 32);
+	
+	% Da numerico a simbolico (forma esatta, non approssimata)
+	a_sym = sym(1/3);                % 1/3 esatto, non 0.3333...
+	pi_sym = sym(pi);                % pi simbolico esatto
+	
+	% Conversione di una funzione simbolica in handle numerico
+	h = matlabFunction(x^2 + sin(x));  % h e' una @(x) utilizzabile come funzione
+	h(2)
+\end{lstlisting}
+
+\textbf{Operazioni elementari su espressioni simboliche.} Le espressioni
+simboliche possono essere semplificate, espanse, fattorizzate o riorganizzate
+con le funzioni seguenti.
+
+\begin{lstlisting}[style=matlab, caption={Operazioni elementari su espressioni simboliche.}]
+	syms x y
+	
+	f = (x + 1)^2;
+	g = expand(f);          % x^2 + 2*x + 1
+	h = factor(x^2 - 1);    % [x-1, x+1]
+	
+	expr = x^2 + 2*x + 1;
+	s = simplify(expr / (x+1));   % x + 1
+	
+	% Raccoglimento rispetto a una variabile
+	expr2 = x*y + x^2 + y;
+	c = collect(expr2, x);        % x^2 + x*y + y
+	
+	% Somma, prodotto e composizione tra funzioni simboliche
+	syms f(x) g(x)
+	f(x) = x^2;
+	g(x) = sin(x);
+	
+	somma       = f(x) + g(x);
+	prodotto    = f(x) * g(x);
+	composizione = f(g(x));      % sin(x)^2
+\end{lstlisting}
+
+\textbf{Derivate e integrali simbolici.} Le funzioni \texttt{diff} e
+\texttt{int} calcolano rispettivamente la derivata e l'integrale (indefinito o
+definito) di un'espressione simbolica.
+
+\begin{lstlisting}[style=matlab, caption={Derivata e integrale simbolici con \texttt{diff} e \texttt{int}.}]
+	syms x
+	f = x^3 - 2*x^2 + sin(x);
+	
+	% Derivata prima
+	df = diff(f, x);            % 3*x^2 - 4*x + cos(x)
+	
+	% Derivate di ordine superiore
+	d2f = diff(f, x, 2);        % derivata seconda
+	
+	% Integrale indefinito (primitiva)
+	F = int(f, x);
+	
+	% Integrale definito su [a, b]
+	I = int(f, x, 0, pi);
+	
+	% Valore numerico dell'integrale definito
+	I_num = double(I);
+	
+	% Esempio: verifica della formula dell'errore di interpolazione
+	% (derivata n-esima della funzione da interpolare)
+	syms t
+	phi = exp(t);
+	d3phi = diff(phi, t, 3);
+\end{lstlisting}
+
+\begin{osservazione}
+	Il calcolo simbolico è particolarmente utile per \textbf{derivare
+	espressioni analitiche dell'errore} (es. il termine $f^{(n+1)}(\xi)$ nella
+	formula dell'errore di interpolazione di Lagrange) e per \textbf{verificare
+	a posteriori} i risultati ottenuti con metodi numerici, ma è
+	computazionalmente molto più costoso del calcolo numerico: nelle
+	implementazioni dei metodi iterativi si utilizzano sempre funzioni
+	anonime numeriche (\texttt{@(x) ...}), non espressioni simboliche.
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Funzioni predefinite di MATLAB}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MATLAB fornisce un ampio insieme di funzioni matematiche elementari, applicabili
+sia a scalari che, elemento per elemento, ad array e matrici.
+
+\begin{table}[h!]
+	\centering
+	\begin{tabularx}{\textwidth}{l X}
+		\toprule
+		\textbf{Categoria} & \textbf{Funzioni} \\
+		\midrule
+		Esponenziali e logaritmi & \texttt{exp}, \texttt{log} (naturale), \texttt{log10}, \texttt{log2}, \texttt{sqrt}, \texttt{nthroot} \\
+		Trigonometriche          & \texttt{sin}, \texttt{cos}, \texttt{tan}, \texttt{asin}, \texttt{acos}, \texttt{atan}, \texttt{atan2} \\
+		Iperboliche               & \texttt{sinh}, \texttt{cosh}, \texttt{tanh} \\
+		Valore assoluto e segno   & \texttt{abs}, \texttt{sign} \\
+		Costanti predefinite     & \texttt{pi}, \texttt{eps}, \texttt{Inf}, \texttt{NaN}, \texttt{i}/\texttt{1i} \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Principali funzioni matematiche predefinite.}
+\end{table}
+
+\begin{lstlisting}[style=matlab, caption={Esempi di funzioni predefinite applicate a scalari e vettori.}]
+	x = [0, pi/6, pi/4, pi/3, pi/2];
+	
+	y1 = sin(x);          % applicazione elemento per elemento
+	y2 = exp(x) - 1;
+	y3 = sqrt(abs(-x));
+	
+	% Confronto numerico tra valori
+	tol_machine = eps;     % precisione di macchina (~2.22e-16)
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Grafici 2D in MATLAB}
+% ─────────────────────────────────────────────────────────────────────────────
+
+La rappresentazione grafica è essenziale per visualizzare funzioni, dati
+campionati e risultati di approssimazione. Le funzioni principali sono
+\texttt{plot} (dati discreti già campionati) e \texttt{fplot} (funzioni
+definite tramite handle, campionate automaticamente da MATLAB).
+
+\begin{lstlisting}[style=matlab, caption={\texttt{plot} e \texttt{fplot}: grafico di una funzione.}]
+	% --- fplot: MATLAB scelglie automaticamente i punti di campionamento ---
+	figure;
+	fplot(@(x) sin(x).*exp(-x/4), [0, 4*pi]);
+	title('Grafico con fplot');
+	xlabel('x');
+	ylabel('f(x)');
+	grid on;
+	
+	% --- plot: dati campionati manualmente ---
+	x = linspace(0, 4*pi, 200);
+	y = sin(x) .* exp(-x/4);
+	
+	figure;
+	plot(x, y, 'b-', 'LineWidth', 1.5);
+	title('Grafico con plot');
+	xlabel('x');
+	ylabel('y = sin(x) e^{-x/4}');
+	grid on;
+\end{lstlisting}
+
+\textbf{Titolo, etichette degli assi, griglia e legenda.} Sono impostati
+rispettivamente con \texttt{title}, \texttt{xlabel}/\texttt{ylabel},
+\texttt{grid on/off} e \texttt{legend}.
+
+\begin{lstlisting}[style=matlab, caption={Titolo, etichette, griglia e legenda.}]
+	x = linspace(-2, 2, 100);
+	
+	figure;
+	plot(x, x.^2, 'r-', 'LineWidth', 1.5);
+	
+	title('Parabola y = x^2', 'FontSize', 13, 'FontWeight', 'bold');
+	xlabel('x', 'FontSize', 12);
+	ylabel('y', 'FontSize', 12);
+	grid on;
+	legend('y = x^2', 'Location', 'north');
+\end{lstlisting}
+
+\textbf{Grafici sovrapposti e \texttt{subplot}.} Per confrontare più curve si
+sovrappongono i grafici con \texttt{hold on}; per disporre più assi
+indipendenti nella stessa figura si usa \texttt{subplot}.
+
+\begin{lstlisting}[style=matlab, caption={Grafici sovrapposti e uso di \texttt{subplot}.}]
+	x = linspace(0, 2*pi, 200);
+	
+	% --- Grafici sovrapposti sullo stesso asse ---
+	figure;
+	hold on;
+	plot(x, sin(x), 'b-',  'LineWidth', 1.5, 'DisplayName', 'sin(x)');
+	plot(x, cos(x), 'r--', 'LineWidth', 1.5, 'DisplayName', 'cos(x)');
+	hold off;
+	
+	title('Funzioni trigonometriche');
+	xlabel('x'); ylabel('y');
+	grid on;
+	legend('show', 'Location', 'best');
+	
+	% --- subplot: piu' assi nella stessa figura ---
+	figure;
+	
+	subplot(2, 1, 1);              % 2 righe, 1 colonna, primo riquadro
+	plot(x, sin(x), 'b-');
+	title('sin(x)');
+	grid on;
+	
+	subplot(2, 1, 2);              % secondo riquadro
+	plot(x, cos(x), 'r-');
+	title('cos(x)');
+	grid on;
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Arrotondamento e operazione di modulo}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MATLAB fornisce quattro funzioni di arrotondamento, che differiscono per la
+direzione dell'arrotondamento, e la funzione \texttt{mod} per il resto della
+divisione.
+
+\begin{table}[h!]
+	\centering
+	\begin{tabularx}{\textwidth}{l X}
+		\toprule
+		\textbf{Funzione} & \textbf{Comportamento} \\
+		\midrule
+		\texttt{round(x)} & Arrotonda all'intero più vicino (\texttt{round(2.5)} = 3) \\
+		\texttt{ceil(x)}  & Arrotonda all'intero superiore (verso $+\infty$) \\
+		\texttt{floor(x)} & Arrotonda all'intero inferiore (verso $-\infty$) \\
+		\texttt{fix(x)}   & Arrotonda verso lo zero (troncamento della parte decimale) \\
+		\texttt{mod(a,b)} & Resto della divisione di $a$ per $b$, con segno di $b$ \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Funzioni di arrotondamento e modulo.}
+\end{table}
+
+\begin{lstlisting}[style=matlab, caption={Confronto tra le funzioni di arrotondamento e \texttt{mod}.}]
+	x = [2.3, 2.7, -2.3, -2.7];
+	
+	r = round(x);   % [2, 3, -2, -3]
+	c = ceil(x);    % [3, 3, -2, -2]
+	f = floor(x);   % [2, 2, -3, -3]
+	t = fix(x);     % [2, 2, -2, -2]
+	
+	% Funzione modulo: utile per indici periodici, parita', ecc.
+	mod(7, 3)    % 1
+	mod(-7, 3)   % 2  (segno del divisore)
+	mod(7, -3)   % -2
+	
+	% Esempio: verifica se un indice e' pari o dispari
+	for k = 1:5
+	if mod(k, 2) == 0
+	fprintf('%d e'' pari\n', k);
+	else
+	fprintf('%d e'' dispari\n', k);
+	end
+	end
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Generazione di numeri casuali}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Le funzioni \texttt{rand}, \texttt{randn} e \texttt{randi} generano numeri
+pseudo-casuali secondo diverse distribuzioni, utili per test, simulazioni Monte
+Carlo e generazione di dati sintetici per l'interpolazione/approssimazione.
+
+\begin{lstlisting}[style=matlab, caption={Generazione di numeri casuali con \texttt{rand}, \texttt{randn}, \texttt{randi}.}]
+	% rand: distribuzione uniforme in (0,1)
+	a = rand;            % scalare in (0,1)
+	A = rand(3, 3);      % matrice 3x3 di valori uniformi in (0,1)
+	
+	% Scalare l'intervallo a (a_min, a_max)
+	a_min = 2; a_max = 5;
+	v = a_min + (a_max - a_min) * rand(1, 10);
+	
+	% randn: distribuzione normale (gaussiana) standard N(0,1)
+	g = randn(1, 1000);
+	
+	% randi: interi casuali uniformi
+	i1 = randi(10);            % singolo intero in [1, 10]
+	I  = randi([1, 100], 1, 5); % vettore di 5 interi in [1, 100]
+	
+	% Riproducibilita': fissare il seme del generatore
+	rng(42);
+	x1 = rand(1, 3);
+	rng(42);
+	x2 = rand(1, 3);   % x1 e x2 sono identici
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Array multidimensionali: vettori e matrici}
+% ─────────────────────────────────────────────────────────────────────────────
+
+In MATLAB tutto è, sostanzialmente, un array. La manipolazione efficiente di
+vettori e matrici è alla base di ogni algoritmo numerico.
+
+\begin{lstlisting}[style=matlab, caption={Costruzione e manipolazione di vettori e matrici.}]
+	% --- Costruzione di vettori ---
+	v1 = [1 2 3 4 5];                 % vettore riga
+	v2 = (1:5)';                      % vettore colonna (trasposto)
+	v3 = linspace(0, 1, 11);          % 11 punti equispaziati in [0,1]
+	v4 = 0:0.5:2;                     % vettore con passo costante
+	
+	% --- Costruzione di matrici ---
+	A = [1 2 3; 4 5 6; 7 8 9];        % matrice 3x3
+	I = eye(3);                       % matrice identita'
+	Z = zeros(2, 4);                  % matrice di zeri
+	O = ones(3, 1);                   % vettore colonna di 1
+	D = diag([1 2 3]);                % matrice diagonale
+	d = diag(A);                      % estrazione della diagonale di A
+	
+	% --- Indicizzazione e slicing ---
+	A(2, 3)        % elemento riga 2, colonna 3
+	A(:, 1)        % prima colonna (tutte le righe)
+	A(1, :)        % prima riga (tutte le colonne)
+	A(2:3, 1:2)    % sottomatrice
+	A(end, end)    % ultimo elemento
+	A(:)           % vettorizzazione per colonne
+	
+	% --- Operazioni dimensionali ---
+	[m, n] = size(A);  % numero di righe e colonne
+	n_el   = numel(A); % numero totale di elementi
+	len    = length(v1);
+	
+	% --- Concatenazione e ridimensionamento ---
+	B = [A; [10 11 12]];     % concatenazione verticale
+	C = [A, [0;0;0]];         % concatenazione orizzontale
+	R = reshape(A, 1, 9);     % ridimensionamento
+	T = A';                   % trasposta
+	
+	% --- Operazioni elemento per elemento vs matriciali ---
+	A .* A     % prodotto elemento per elemento (Hadamard)
+	A * A      % prodotto matriciale
+	A .^ 2     % potenza elemento per elemento
+	A ./ 2     % divisione elemento per elemento
+\end{lstlisting}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Ricerca di zeri: \texttt{fzero} e \texttt{roots}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MATLAB fornisce funzioni native per il calcolo degli zeri di un'equazione non
+lineare, da utilizzare come riferimento per validare i metodi implementati a
+mano (bisezione, Newton, secanti, punto fisso).
+
+\textbf{\texttt{fzero}.} Cerca uno zero di una funzione generica $f(x)$ in un
+intorno di un punto iniziale oppure all'interno di un intervallo $[a,b]$ in cui
+$f$ cambia segno. Internamente combina bisezione, secanti e interpolazione
+quadratica inversa.
+
+\begin{lstlisting}[style=matlab, caption={Uso di \texttt{fzero} per la ricerca di uno zero.}]
+	f = @(x) x.^3 - 2*x - 5;
+	
+	% Ricerca a partire da un intervallo che contiene il cambio di segno
+	x0 = fzero(f, [1, 3]);
+	
+	% Ricerca a partire da un singolo punto iniziale (ricerca locale)
+	x1 = fzero(f, 2);
+	
+	% Opzioni: tolleranza e numero massimo di iterazioni
+	opts = optimset('TolX', 1e-12, 'MaxIter', 100);
+	x2   = fzero(f, 2, opts);
+	
+	fprintf('Zero trovato: x = %.10f, f(x) = %.2e\n', x0, f(x0));
+\end{lstlisting}
+
+\begin{osservazione}
+	\texttt{fzero} richiede, nel caso dell'intervallo $[a,b]$, che $f(a)$ e
+	$f(b)$ abbiano \textbf{segno opposto} (analogamente al metodo di
+	bisezione); se invece si fornisce un solo punto iniziale, la convergenza
+	non è garantita e dipende dalla vicinanza dello zero.
+\end{osservazione}
+
+\textbf{\texttt{roots}.} Calcola \emph{tutte} le radici (anche complesse) di un
+polinomio, a partire dal vettore dei suoi coefficienti in ordine decrescente di
+grado.
+
+\begin{lstlisting}[style=matlab, caption={Calcolo delle radici di un polinomio con \texttt{roots}.}]
+	% p(x) = x^3 - 6x^2 + 11x - 6  ->  coefficienti [1 -6 11 -6]
+	p = [1 -6 11 -6];
+	
+	r = roots(p);     % vettore colonna con le 3 radici (qui: 1, 2, 3)
+	disp(r);
+	
+	% Operazione inversa: dalle radici al polinomio
+	p_ric = poly(r);
+	
+	% Valutazione del polinomio in un punto (cfr. polyval, sez. successiva)
+	val = polyval(p, 2);
+\end{lstlisting}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Funzioni per l'algebra lineare}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MATLAB fornisce funzioni native, basate su librerie LAPACK/BLAS altamente
+ottimizzate, per le operazioni di algebra lineare più comuni.
+
+\begin{table}[h!]
+	\centering
+	\begin{tabularx}{\textwidth}{l X}
+		\toprule
+		\textbf{Funzione} & \textbf{Descrizione} \\
+		\midrule
+		\texttt{det(A)}     & Determinante di $A$ \\
+		\texttt{inv(A)}     & Matrice inversa $A^{-1}$ \\
+		\texttt{rank(A)}    & Rango della matrice \\
+		\texttt{trace(A)}   & Traccia (somma degli elementi diagonali) \\
+		\texttt{eig(A)}     & Autovalori (e, in forma estesa, autovettori) \\
+		\texttt{norm(A)}    & Norma di un vettore o di una matrice (default: norma 2) \\
+		\texttt{cond(A)}    & Numero di condizionamento \\
+		\texttt{transpose(A)} / \texttt{A'} & Trasposta (o trasposta coniugata) \\
+		\texttt{dot(u,v)}, \texttt{cross(u,v)} & Prodotto scalare e prodotto vettoriale \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Principali funzioni per l'algebra lineare.}
+\end{table}
+
+\begin{lstlisting}[style=matlab, caption={Esempi di funzioni di algebra lineare.}]
+	A = [4 -2; 1  1];
+	
+	d  = det(A);          % determinante
+	Ai = inv(A);           % inversa
+	r  = rank(A);          % rango
+	tr = trace(A);         % traccia
+	
+	% Autovalori e autovettori
+	lambda          = eig(A);          % solo autovalori
+	[V, D]          = eig(A);          % V: autovettori, D: matrice diagonale degli autovalori
+	
+	% Norme
+	n1 = norm([3, 4]);          % norma euclidea: 5
+	n2 = norm(A, 1);             % norma 1 (massimo della somma per colonne)
+	ninf = norm(A, Inf);         % norma infinito (massimo della somma per righe)
+	
+	% Numero di condizionamento
+	k = cond(A);
+	
+	% Prodotto scalare e vettoriale
+	u = [1 0 0]; v = [0 1 0];
+	ps  = dot(u, v);
+	pv  = cross(u, v);
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Risoluzione di sistemi lineari}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Per la soluzione di un sistema $Ax = b$, MATLAB offre diversi strumenti, dal
+semplice operatore \texttt{\textbackslash} a oggetti più strutturati pensati
+per il riutilizzo di una fattorizzazione su più termini noti.
+
+\begin{lstlisting}[style=matlab, caption={Operatore backslash, \texttt{linsolve}, \texttt{decomposition} e \texttt{lu}.}]
+	A = [4 3 0; 3 4 -1; 0 -1 4];
+	b = [24; 30; -24];
+	
+	% --- Operatore backslash (metodo raccomandato per uso generale) ---
+	x1 = A \ b;
+	
+	% --- linsolve: come backslash, ma permette di specificare proprieta'
+	%     note della matrice per scegliere l'algoritmo piu' efficiente ---
+	opts = struct('SYM', true, 'POSDEF', true);  % es. matrice SDP
+	x2   = linsolve(A, b, opts);
+	
+	% --- decomposition: calcola UNA VOLTA la fattorizzazione e la
+	%     riutilizza per risolvere efficientemente con piu' vettori b ---
+	dA = decomposition(A, 'lu');
+	x3 = dA \ b;
+	
+	b2 = [1; 2; 3];
+	x4 = dA \ b2;     % riutilizza la fattorizzazione gia' calcolata
+	
+	% --- lu: fattorizzazione esplicita PA = LU (controllo completo) ---
+	[L, U, P] = lu(A);
+	y  = L \ (P * b);   % sostituzione in avanti
+	x5 = U \ y;          % sostituzione all'indietro
+\end{lstlisting}
+
+\begin{osservazione}
+	\texttt{decomposition} è preferibile quando lo stesso sistema $Ax=b$ deve
+	essere risolto per molti vettori $b$ diversi (ad esempio in un metodo
+	iterativo per equazioni non lineari basato sul Jacobiano), perché la
+	fattorizzazione costosa ($O(n^3)$) viene eseguita una sola volta, mentre
+	ogni risoluzione costa solo $O(n^2)$.
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Soluzione del problema di Cauchy: \texttt{ode23} e \texttt{ode45}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+I solver \texttt{ode23} e \texttt{ode45} risolvono numericamente problemi ai
+valori iniziali (problemi di Cauchy) della forma
+\[
+y'(t) = f(t, y(t)), \qquad y(t_0) = y_0,
+\]
+utilizzando metodi Runge--Kutta espliciti a passo variabile (rispettivamente di
+ordine 2/3 e 4/5), con controllo automatico dell'errore locale.
+
+\begin{lstlisting}[style=matlab, caption={Soluzione di un problema di Cauchy con \texttt{ode45}.}]
+	% Problema: y' = -2y + sin(t),  y(0) = 1,  t in [0, 10]
+	f = @(t, y) -2*y + sin(t);
+	
+	tspan = [0, 10];
+	y0    = 1;
+	
+	% ode45: metodo Runge-Kutta (4,5), adatto alla maggior parte dei problemi
+	[t, y] = ode45(f, tspan, y0);
+	
+	% ode23: metodo Runge-Kutta (2,3), piu' efficiente per problemi
+	%        meno accurati o con tolleranze rilassate
+	[t2, y2] = ode23(f, tspan, y0);
+	
+	% Richiesta di soluzione su istanti specifici
+	t_richiesti = linspace(0, 10, 50);
+	[t3, y3]    = ode45(f, t_richiesti, y0);
+	
+	% Opzioni: tolleranze relative e assolute
+	opts = odeset('RelTol', 1e-8, 'AbsTol', 1e-10);
+	[t4, y4] = ode45(f, tspan, y0, opts);
+	
+	% Grafico della soluzione
+	figure;
+	plot(t, y, 'b-', 'LineWidth', 1.5);
+	xlabel('t'); ylabel('y(t)');
+	title('Soluzione del problema di Cauchy');
+	grid on;
+\end{lstlisting}
+
+\begin{lstlisting}[style=matlab, caption={Sistemi di ODE: il caso vettoriale.}]
+	% Sistema: x' = y,  y' = -x   (oscillatore armonico)
+	% Stato y = [x; y_dot]
+	f_sys = @(t, z) [z(2); -z(1)];
+	
+	z0 = [1; 0];   % condizioni iniziali: x(0)=1, x'(0)=0
+	
+	[t, Z] = ode45(f_sys, [0, 20], z0);
+	
+	figure;
+	plot(t, Z(:,1), 'b-', t, Z(:,2), 'r--', 'LineWidth', 1.5);
+	xlabel('t'); ylabel('Stato');
+	legend('x(t)', 'x''(t)');
+	grid on;
+\end{lstlisting}
+
+\begin{osservazione}
+	\texttt{ode23} e \texttt{ode45} sono metodi a passo \textbf{variabile}: il
+	passo $h$ viene adattato automaticamente in base a una stima dell'errore
+	locale, confrontando due approssimazioni di ordine diverso ottenute dallo
+	stesso schema (coppie di Runge--Kutta annidate). Per problemi
+	\textbf{stiff} sono invece più adatti i solver \texttt{ode15s},
+	\texttt{ode23s} (metodi implicit).
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Approssimazione ai minimi quadrati e interpolazione}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Per costruire un modello a partire da dati campionati $(x_i, y_i)$, MATLAB
+distingue tra \textbf{approssimazione} (un solo polinomio di grado basso che
+minimizza l'errore complessivo, senza passare necessariamente per i dati) e
+\textbf{interpolazione} (una funzione, eventualmente a tratti, che passa
+esattamente per i punti dati).
+
+\textbf{\texttt{polyfit} e \texttt{polyval}.} \texttt{polyfit} calcola i
+coefficienti del polinomio di grado $n$ che approssima i dati nel senso dei
+minimi quadrati; \texttt{polyval} valuta un polinomio (dati i coefficienti) in
+uno o più punti.
+
+\begin{lstlisting}[style=matlab, caption={Approssimazione ai minimi quadrati con \texttt{polyfit} e \texttt{polyval}.}]
+	x = [0 1 2 3 4 5];
+	y = [1.0 2.1 3.9 9.2 16.1 25.3];
+	
+	% Approssimazione con un polinomio di grado 2 (parabola ai minimi quadrati)
+	p = polyfit(x, y, 2);     % p = [a2 a1 a0]
+	
+	% Valutazione del polinomio approssimante su una griglia fine
+	xx = linspace(min(x), max(x), 100);
+	yy = polyval(p, xx);
+	
+	figure;
+	plot(x, y, 'ko', 'MarkerFaceColor', 'k');   % dati
+	hold on;
+	plot(xx, yy, 'b-', 'LineWidth', 1.5);        % polinomio approssimante
+	hold off;
+	legend('Dati', 'Approssimazione (grado 2)', 'Location', 'best');
+	grid on;
+	
+	% Errore quadratico medio dell'approssimazione
+	err_rms = sqrt(mean((y - polyval(p, x)).^2));
+\end{lstlisting}
+
+\textbf{\texttt{fit}.} Funzione del Curve Fitting Toolbox, più generale di
+\texttt{polyfit}: permette di adattare ai dati modelli non polinomiali
+(esponenziali, razionali, definiti dall'utente) oltre a polinomi.
+
+\begin{lstlisting}[style=matlab, caption={Adattamento di un modello generico con \texttt{fit}.}]
+	x = (1:10)';
+	y = 2*exp(0.3*x) + 0.5*randn(10,1);
+	
+	% Adattamento di un modello esponenziale a 2 parametri: a*exp(b*x)
+	modello = fit(x, y, 'exp1');
+	
+	% Coefficienti stimati
+	a = modello.a;
+	b = modello.b;
+	
+	figure;
+	plot(modello, x, y);
+	xlabel('x'); ylabel('y');
+	title('Fit esponenziale');
+	grid on;
+\end{lstlisting}
+
+\textbf{\texttt{interp1}.} Realizza l'interpolazione a tratti (lineare,
+\texttt{spline}, \texttt{pchip}, ecc.) di dati discreti, restituendo il valore
+interpolato in punti arbitrari interni al dominio dei dati.
+
+\begin{lstlisting}[style=matlab, caption={Interpolazione a tratti con \texttt{interp1}.}]
+	x = 0:5;
+	y = [0 0.8 0.9 0.1 -0.8 -1];
+	
+	xx = linspace(0, 5, 100);
+	
+	y_lin    = interp1(x, y, xx, 'linear');    % interpolazione lineare a tratti
+	y_spline = interp1(x, y, xx, 'spline');    % spline cubica
+	y_pchip  = interp1(x, y, xx, 'pchip');     % polinomi cubici a tratti monotoni
+	
+	figure;
+	plot(x, y, 'ko', 'MarkerFaceColor', 'k');
+	hold on;
+	plot(xx, y_lin,    'b-',  'LineWidth', 1.2, 'DisplayName', 'Lineare');
+	plot(xx, y_spline, 'r--', 'LineWidth', 1.2, 'DisplayName', 'Spline');
+	plot(xx, y_pchip,  'g-.', 'LineWidth', 1.2, 'DisplayName', 'PCHIP');
+	hold off;
+	legend('show', 'Location', 'best');
+	grid on;
+\end{lstlisting}
+
+\begin{osservazione}
+	\texttt{polyfit} con grado $n$ pari al numero di punti meno uno produce un
+	polinomio \textbf{interpolante} (errore nullo nei nodi), ma per gradi
+	elevati può manifestare il fenomeno di \textbf{Runge} (oscillazioni
+	spurie); per questo l'interpolazione a tratti (\texttt{interp1}) è
+	generalmente preferibile su molti dati.
+\end{osservazione}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Approssimazione di integrali: \texttt{trapz} e \texttt{integral}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Per il calcolo approssimato di $\displaystyle \int_a^b f(x)\,dx$, MATLAB offre
+due strumenti complementari: \texttt{trapz}, che integra dati già campionati
+con la formula dei trapezi composita, e \texttt{integral}, che applica una
+quadratura adattiva ad alta precisione a una funzione data come handle.
+
+\begin{lstlisting}[style=matlab, caption={Integrazione numerica con \texttt{trapz} e \texttt{integral}.}]
+	% --- trapz: integrazione di dati campionati (formula dei trapezi) ---
+	x = linspace(0, pi, 100);
+	y = sin(x);
+	
+	I_trapz = trapz(x, y);     % approssima int_0^pi sin(x) dx  (~2)
+	
+	% Variante con passo costante: trapz(y) * h
+	h = x(2) - x(1);
+	I_trapz2 = trapz(y) * h;
+	
+	% --- integral: quadratura adattiva di alta precisione su una funzione ---
+	f = @(x) sin(x);
+	I_exact = integral(f, 0, pi);     % molto vicino a 2 (errore ~1e-15)
+	
+	% Funzioni con singolarita' integrabili o intervalli infiniti
+	g = @(x) exp(-x.^2);
+	I_gauss = integral(g, -Inf, Inf);  % ~ sqrt(pi)
+	
+	% Opzioni di tolleranza
+	I_tol = integral(f, 0, pi, 'AbsTol', 1e-12, 'RelTol', 1e-10);
+	
+	fprintf('Errore trapz vs integral: %.2e\n', abs(I_trapz - I_exact));
+\end{lstlisting}
+
+\begin{osservazione}
+	\texttt{trapz} è indicata quando si dispone solo di \textbf{dati
+	campionati} (ad esempio misure sperimentali o output di un altro
+	algoritmo) e non si ha accesso alla funzione analitica: l'accuratezza è
+	limitata dall'ordine 2 della formula dei trapezi e dal numero/distribuzione
+	dei nodi. \texttt{integral}, potendo valutare $f$ in punti scelti
+	adattivamente, raggiunge tipicamente la precisione di macchina con un
+	numero di valutazioni molto inferiore.
+\end{osservazione}
+\newpage
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Salvataggio e caricamento: \texttt{save}, \texttt{load}, \texttt{print} e \texttt{exportgraphics}}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MATLAB permette di rendere persistenti sia le variabili del workspace, tramite
+il formato nativo \texttt{.mat}, sia i grafici prodotti, esportandoli in
+formati raster o vettoriali pronti per documenti e pubblicazioni.
+
+\textbf{Salvataggio e caricamento di variabili.} Il formato \texttt{.mat}
+conserva matrici, vettori e struct esattamente come appaiono nel workspace, e
+può essere scritto e riletto con \texttt{save} e \texttt{load}.
+
+\begin{lstlisting}[style=matlab, caption={Salvataggio e caricamento di variabili con \texttt{save} e \texttt{load}.}]
+    % --- Salvataggio nel formato .mat ---
+    A = magic(4);
+    v = linspace(0, 1, 100);
+    save('dati.mat', 'A', 'v');      % salva solo le variabili specificate
+    save('workspace.mat');           % salva l'intero workspace corrente
+
+    % --- Caricamento: tutte le variabili nel workspace ---
+    load('dati.mat');                % A e v compaiono direttamente nel workspace
+
+    % --- Caricamento in una struct (evita conflitti di nomi) ---
+    S = load('dati.mat');
+    S.A                              % accesso tramite campo della struct
+    S.v
+
+    % --- Caricamento di un sottoinsieme di variabili ---
+    load('dati.mat', 'A');           % carica solo A, ignora v
+\end{lstlisting}
+
+\begin{osservazione}
+    Caricare con \texttt{load('dati.mat')} senza catturare il risultato in una
+    struct introduce le variabili \emph{direttamente} nel workspace corrente,
+    sovrascrivendo silenziosamente eventuali variabili con lo stesso nome già
+    presenti. La forma \texttt{S = load('dati.mat')} è quindi preferibile
+    all'interno di funzioni e script complessi, dove il controllo del namespace
+    è importante.
+\end{osservazione}
+
+\textbf{Esportazione dei grafici.} MATLAB offre due strumenti per salvare una
+figura su file: \texttt{exportgraphics} (introdotto dalla versione R2020a,
+raccomandato) e \texttt{print} (disponibile in tutte le versioni).
+\texttt{exportgraphics} è più preciso nel ritaglio dei margini e nel rispetto
+della risoluzione impostata; \texttt{print} è preferibile quando si deve
+esportare una figura in EPS o si lavora con versioni di MATLAB antecedenti al
+2020.
+
+\begin{lstlisting}[style=matlab, caption={Esportazione di grafici con \texttt{exportgraphics} e \texttt{print}.}]
+    x = linspace(0, 2*pi, 200);
+    fig = figure;
+    plot(x, sin(x), 'b-', 'LineWidth', 1.5);
+    title('sin(x)'); xlabel('x'); ylabel('y'); grid on;
+
+    % --- exportgraphics (R2020a+): metodo raccomandato ---
+    % PNG raster a 300 dpi (relazioni, presentazioni)
+    exportgraphics(fig, 'grafico_sin.png', 'Resolution', 300);
+
+    % PDF vettoriale (qualita' ottima per documenti LaTeX)
+    exportgraphics(fig, 'grafico_sin.pdf', 'ContentType', 'vector');
+
+    % Sfondo trasparente (utile per inserire il grafico su sfondi colorati)
+    exportgraphics(fig, 'grafico_sin_tr.png', ...
+        'Resolution', 300, 'BackgroundColor', 'none');
+
+    % --- print: compatibile con tutte le versioni di MATLAB ---
+    % PNG a 300 dpi
+    print('grafico_sin', '-dpng', '-r300');
+
+    % PDF vettoriale
+    print('grafico_sin', '-dpdf');
+
+    % EPS (formato vettoriale per pubblicazioni scientifiche)
+    print('grafico_sin', '-depsc');
+\end{lstlisting}
+
+\begin{osservazione}
+    Per includere un grafico in un documento \LaTeX{} la scelta migliore è il
+    formato \textbf{PDF vettoriale}: testo e curve restano nitidi a qualunque
+    ingrandimento e il file è generalmente più leggero di un PNG ad alta
+    risoluzione. Il PNG a 300\,dpi è invece preferibile quando il grafico
+    contiene molti elementi (es.\ scatter plot con migliaia di punti), perché
+    la resa vettoriale potrebbe produrre file PDF di dimensioni eccessive.
+\end{osservazione}

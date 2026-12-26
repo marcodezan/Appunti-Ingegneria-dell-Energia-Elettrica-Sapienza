@@ -1,0 +1,542 @@
+% =====================================================================
+%  Lezione del 2 dicembre 2026
+%  Fonti: "2 Dic.pdf" (appunti, una pagina), "2 Dicembre .m4a" trascritta con
+%         Faster Whisper e corretta (Lezione_2_Dicembre/), verifica_2_dicembre.md
+%  Etichette con prefisso l1202:
+% =====================================================================
+\lezione{2 dicembre}{Linee dei carichi}
+\label{l1202:cap}
+
+Le perdite di carico si possono anche disegnare: la linea dei carichi totali mostra come l'energia della corrente cambia lungo l'impianto, e la linea piezometrica come cambia la pressione. La lezione procede così:
+\begin{enumerate}
+\item le due linee in un impianto con due serbatoi, prima per un fluido ideale e poi nel caso reale (\cref{l1202:sec:linee});
+\item il dislivello tra due serbatoi, con le linee disegnate sui numeri (\cref{l1202:sec:dislivello});
+\item due condotte in serie con un allargamento brusco (\cref{l1202:sec:allargamento});
+\item una differenza di pressione in un tubo liscio, con la formula di Blasius (\cref{l1202:sec:liscio});
+\item una portata di nafta calcolata per iterazioni sul diagramma di Moody (\cref{l1202:sec:nafta}).
+\end{enumerate}
+
+\begin{nota}
+La trascrizione è stata ottenuta con Faster Whisper e corretta a mano. In testa agli appunti la data è scritta ``9.12.2026'', ma la lezione è quella del 2 dicembre (nome del file, registrazione, data del PDF): è una svista (N1). Sotto la data c'è l'annotazione ``Lab.\ Idraulica RM 037'', che a lezione non viene commentata.
+\end{nota}
+
+% =====================================================================
+\section{Linea dei carichi totali e linea piezometrica}
+\label{l1202:sec:linee}
+
+Negli esercizi delle lezioni precedenti, in un impianto con due serbatoi collegati da una condotta, abbiamo calcolato la portata noto il dislivello, oppure il diametro nota la portata, mettendo in conto prima le sole perdite di carico distribuite e poi anche quelle concentrate. Le due perdite si scrivono
+\begin{equation}
+h_{\mathrm{L,dist}}=f\,\frac{L}{D}\,\frac{V^{2}}{2g}=J\,L,
+\qquad\qquad
+h_{\mathrm{L,conc}}=k\,\frac{V^{2}}{2g},
+\label{l1202:eq:perdite}
+\end{equation}
+con $J$ cadente~\eqref{l1126:eq:cadente} e $k$ coefficiente della singola perdita concentrata~\eqref{l1126:eq:concentrate}; $f$ si legge sul diagramma di Moody, sintesi delle molte formule disponibili in letteratura.
+
+\textbf{Le due linee.} Oltre alle grandezze cercate (portata, diametro, dislivello), in un esercizio di questo tipo interessa disegnare la linea dei carichi totali e la linea dei carichi piezometrici. Il carico totale e il carico piezometrico sono legati dal carico cinetico:
+\begin{equation}
+H=h+\frac{V^{2}}{2g},
+\qquad
+h=z+\frac{p}{\gamma}.
+\label{l1202:eq:H-h}
+\end{equation}
+Nota la linea dei carichi totali, quella piezometrica si ottiene togliendo $V^2/2g$ punto per punto.
+
+\subsection{Fluido ideale}
+\label{l1202:sec:ideale}
+
+Se il fluido è ideale non ci sono perdite di carico. $H$ rappresenta il contenuto energetico della corrente, che non cambia: la linea dei carichi totali è orizzontale, alla quota del pelo libero del serbatoio di monte (\cref{l1202:fig:ideale}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.2) rectangle (9,0.7);
+  \fill[acqua] (9,0) rectangle (11.5,2.8);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.2) -- (9,0.2) -- (9,0) -- (11.5,0) -- (11.5,3.3);
+  \draw[serbatoio] (2,4.2) -- (2,0.7) -- (9,0.7) -- (9,3.3);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.6,3.6) {pelo};
+  \draw[pelolibero] (9,2.8) -- (11.5,2.8); \pic at (10.9,2.8) {pelo};
+  % come alla lavagna: H orizzontale e h staccata di V^2/2g, disegnate lungo la condotta
+  \draw[colTur, thick] (0,3.6) -- (9,3.6);
+  \draw[piezometrica] (0,3.6) -- (1.3,3.6) .. controls (1.75,3.6) and (1.85,2.8) .. (2.1,2.8) -- (9,2.8);
+  \node[font=\small, text=colTur, anchor=south] at (3.6,3.62) {$H$};
+  \node[font=\small, text=colLam, anchor=north] at (3.6,2.78) {$h$};
+  \draw[quota] (5.5,3.6) -- node[right, etichetta] {$V^2/2g$} (5.5,2.8);
+  \draw[flusso] (4.8,0.45) -- (6.2,0.45);
+\end{tikzpicture}
+\captionof{figure}{Fluido ideale, come nello schizzo degli appunti: la linea dei carichi totali $H$ (rossa) è orizzontale, alla quota del pelo libero di monte; la piezometrica $h$ (blu) si stacca dal pelo libero poco prima dell'imbocco e corre $V^2/2g$ più in basso lungo la condotta. Altezze non in scala.}
+\label{l1202:fig:ideale}
+\end{minipage}
+\end{center}
+
+\textbf{La piezometrica.} Nella condotta la velocità è costante e diversa da zero, quindi la linea piezometrica corre più in basso, staccata da quella dei carichi totali di $V^2/2g$. Nel serbatoio la velocità si considera nulla e le due linee coincidono con il pelo libero.
+
+\textbf{Dove si stacca.} In realtà la velocità non si annulla proprio all'imbocco: vicino alla bocca della condotta il fluido è già in movimento, e solo a una certa distanza dall'imbocco la si può ritenere nulla; per questo, nella figura, la piezometrica si stacca dal pelo libero un po' prima dell'imbocco. Negli esercizi della lezione precedente il carico cinetico all'imbocco era confrontabile con l'altezza geometrica del pelo libero, e non lo si poteva trascurare.
+
+\textbf{Un'ipotesi implicita.} Lo schema suppone anche che la lunghezza d'ingresso $\LE$ sia molto piccola rispetto alla lunghezza della condotta, così che il profilo di velocità sia pienamente sviluppato subito dopo l'imbocco.
+
+\subsection{Caso reale}
+\label{l1202:sec:reale}
+
+Nel caso reale entra in gioco la viscosità e il carico totale non è più costante. La \cref{l1202:fig:reale} mostra le due linee che costruiamo nei passi seguenti.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.2) rectangle (9,0.7);
+  \fill[acqua] (9,0) rectangle (11.5,1.4);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.2) -- (9,0.2) -- (9,0) -- (11.5,0) -- (11.5,2.6);
+  \draw[serbatoio] (2,4.2) -- (2,0.7) -- (9,0.7) -- (9,2.6);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.6,3.6) {pelo};
+  \draw[pelolibero] (9,1.4) -- (11.5,1.4); \pic at (10.9,1.4) {pelo};
+  % linea dei carichi totali: salto all'imbocco, retta di pendenza J, salto allo sbocco
+  \draw[colTur, thick] (0,3.6) -- (2,3.6) -- (2,3.15) -- (9,2.3) -- (9,1.4) -- (11.5,1.4);
+  % piezometrica: V^2/2g sotto H, arriva al pelo libero di valle
+  \draw[piezometrica] (0,3.6) -- (1.3,3.6) .. controls (1.75,3.6) and (1.85,2.24) .. (2.1,2.238) -- (9,1.4);
+  \node[font=\small, text=colTur, anchor=south] at (6.4,2.66) {$H$};
+  \node[font=\small, text=colLam, anchor=north] at (4.5,1.9) {$h$};
+  \node[etichetta, anchor=north, rotate=-6.9] at (4.2,2.84) {pendenza $J$};
+  % salti e distanza tra le linee
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (2.12,3.6) -- (2.12,3.15);
+  \node[etichetta, anchor=west] at (2.3,3.4) {$k_{\mathrm{entrata}}\,V^2/2g$};
+  \draw[quota] (7.5,2.482) -- node[right, etichetta] {$V^2/2g$} (7.5,1.582);
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (9.12,2.3) -- (9.12,1.4);
+  \node[etichetta, anchor=west] at (9.3,1.85) {$k_{\mathrm{uscita}}\,V^2/2g$};
+  \draw[flusso] (4.8,0.45) -- (6.2,0.45);
+\end{tikzpicture}
+\captionof{figure}{Caso reale: la linea dei carichi totali $H$ (rossa) scende di $k_{\mathrm{entrata}}V^2/2g$ all'imbocco, lungo la condotta con pendenza $J$ e di $k_{\mathrm{uscita}}V^2/2g$ allo sbocco; la piezometrica $h$ (blu) le corre parallela, $V^2/2g$ più in basso, e arriva al pelo libero di valle. Altezze non in scala.}
+\label{l1202:fig:reale}
+\end{minipage}
+\end{center}
+
+\obiettivo{disegnare la linea dei carichi totali e la piezometrica tra i due serbatoi.}
+
+\passo{il punto di partenza} Nel serbatoio di monte il fluido è praticamente fermo, salvo vicino all'imbocco, e il carico totale coincide con la quota del pelo libero.
+
+\passo{la linea dei carichi totali} Partendo dal pelo libero di monte e seguendo il verso del moto, sottraiamo una dopo l'altra le perdite che la corrente incontra:
+\begin{itemize}
+\item all'imbocco nella condotta c'è una prima perdita concentrata, $k_{\mathrm{entrata}}\,V^2/2g$, che nel disegno è un salto verticale della linea dei carichi totali;
+\item lungo la condotta il carico diminuisce per le perdite distribuite, $J\,L$: la linea è una retta di pendenza $J$;
+\item allo sbocco nel secondo serbatoio c'è la perdita concentrata $k_{\mathrm{uscita}}\,V^2/2g$ con $k_{\mathrm{uscita}}=1$, e la linea scende fino al pelo libero di valle.
+\end{itemize}
+Con l'imbocco a spigolo vivo il salto allo sbocco è il doppio di quello all'imbocco.
+
+\passo{la piezometrica} La linea piezometrica sta sotto quella dei carichi totali di $V^2/2g$ per tutta la condotta, quindi è parallela alla linea dei carichi totali; nei due serbatoi coincide con il pelo libero. Allo sbocco, dove la perdita vale proprio $V^2/2g$, la piezometrica arriva esattamente alla quota del pelo libero di valle.
+
+\textbf{La forma dell'imbocco.} Il coefficiente dell'imbocco dipende dalla forma dell'imbocco (\cref{l1202:fig:imbocchi}): vale \num{0.5} per l'imbocco a spigolo vivo, a \ang{90} con la parete del serbatoio; \num{0.8} se il tubo sporge dentro il serbatoio; \num{0.3} se la parete si raccorda al tubo e accompagna il fluido verso la condotta.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % (a) spigolo vivo
+  \begin{scope}
+    \fill[acqua] (-1.2,-1) rectangle (0,1);
+    \fill[acqua] (0,-0.25) rectangle (1.6,0.25);
+    \draw[serbatoio] (0,1) -- (0,0.25) -- (1.6,0.25);
+    \draw[serbatoio] (0,-1) -- (0,-0.25) -- (1.6,-0.25);
+    \node[etichetta, align=center] at (0.2,-1.5) {(a) spigolo vivo\\$k_{\mathrm{entrata}}=\num{0.5}$};
+  \end{scope}
+  % (b) tubo sporgente
+  \begin{scope}[xshift=4.3cm]
+    \fill[acqua] (-1.2,-1) rectangle (0,1);
+    \fill[acqua] (-0.7,-0.25) rectangle (1.6,0.25);
+    \draw[serbatoio] (0,1) -- (0,0.25) (0,-1) -- (0,-0.25);
+    \draw[serbatoio] (-0.7,0.25) -- (1.6,0.25) (-0.7,-0.25) -- (1.6,-0.25);
+    \draw[thick, fill=acqua!60!gray!40] (-0.7,0) ellipse (0.08 and 0.25);
+    \node[etichetta, align=center] at (0.2,-1.5) {(b) tubo sporgente\\$k_{\mathrm{entrata}}=\num{0.8}$};
+  \end{scope}
+  % (c) imbocco raccordato
+  \begin{scope}[xshift=8.6cm]
+    \fill[acqua] (-1.2,-1) rectangle (0,1) (0,-0.25) rectangle (1.6,0.25);
+    \fill[acqua] (0,1) .. controls (0,0.4) and (0.3,0.25) .. (0.8,0.25) -- (0.8,-0.25) .. controls (0.3,-0.25) and (0,-0.4) .. (0,-1) -- cycle;
+    \draw[serbatoio] (0,1) .. controls (0,0.4) and (0.3,0.25) .. (0.8,0.25) -- (1.6,0.25);
+    \draw[serbatoio] (0,-1) .. controls (0,-0.4) and (0.3,-0.25) .. (0.8,-0.25) -- (1.6,-0.25);
+    \node[etichetta, align=center] at (0.2,-1.5) {(c) imbocco raccordato\\$k_{\mathrm{entrata}}=\num{0.3}$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Forme dell'imbocco da un serbatoio e coefficienti di perdita detti a lezione. Gli schizzi (b) e (c) sono quelli degli appunti; l'imbocco a spigolo vivo (a) è quello degli esercizi precedenti.}
+\label{l1202:fig:imbocchi}
+\end{minipage}
+\end{center}
+
+\begin{osservazione}
+I numeri non vanno ricordati: il coefficiente è tanto più alto quanto più l'imbocco dissipa energia. Il tubo sporgente è l'imbocco che dissipa di più, quello raccordato il meno.
+\end{osservazione}
+
+\begin{esame}
+Calcolare una grandezza dell'impianto e disegnare l'andamento della linea dei carichi totali e di quella piezometrica è una possibile domanda del compito. Più dei calcoli conta capire che la linea dei carichi totali mostra come cambia l'energia della corrente lungo il suo percorso nell'impianto.
+\end{esame}
+
+% =====================================================================
+\section{Dislivello tra due serbatoi e linee dei carichi}
+\label{l1202:sec:dislivello}
+
+Il primo esercizio applica ai numeri lo schema della \cref{l1202:fig:reale}.
+
+\begin{esempio}[label=l1202:es:dislivello]{dislivello tra due serbatoi}
+\consegna{1202-dislivello}
+
+\svolgimento
+\textbf{Strategia.} Il bilancio dell'energia tra i due peli liberi dice che il dislivello è la somma di tutte le perdite. Le perdite dipendono solo dalla velocità nella condotta, che viene da portata e diametro. Con le singole perdite in mano disegniamo poi le linee, seguendo i passi della \cref{l1202:sec:reale}.
+
+\textbf{Velocità.} Noti la portata e il diametro:
+\begin{equation}
+V=\frac{Q}{\pi D^{2}/4}=\frac{\num{0.2}}{\pi\cdot\num{0.3}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{2.83}{\metre\per\second}.
+\end{equation}
+
+\textbf{Bilancio dell'energia.} Applichiamo l'equazione dell'energia in forma integrale~\eqref{l1125:eq:energia} al volume di controllo che ha come sezione d'ingresso la superficie libera 1, come sezione d'uscita la superficie libera 2 e per il resto è limitato dalle pareti:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}+\hL .
+\end{equation}
+Le pressioni sono nulle perché siamo sulle superfici libere, a contatto con l'atmosfera, e le velocità dei peli liberi si considerano nulle. Resta $B=z_1-z_2=\hL$.
+
+\begin{osservazione}
+In altri esercizi si erano presi i punti 1 e 2 dentro una condotta di diametro costante: lì le velocità non erano nulle, ma si semplificavano perché $V_1=V_2$. Qui le velocità sui peli liberi sono proprio nulle. La velocità che compare nelle perdite di carico non è né $V_1$ né $V_2$, ma quella nella condotta, responsabile delle perdite.
+\end{osservazione}
+
+\textbf{Perdite di carico.} La perdita è la somma della distribuita e delle due concentrate, all'imbocco a spigolo vivo ($k_{\mathrm{entrata}}=\num{0.5}$) e allo sbocco ($k_{\mathrm{uscita}}=1$), tutte con la velocità $V$ nella condotta. Mettendo in evidenza $V^2/2g$:
+\begin{equation}
+\begin{split}
+B=\hL&=\frac{V^{2}}{2g}\left(f\,\frac{L}{D}+k_{\mathrm{entrata}}+k_{\mathrm{uscita}}\right)\\
+&=\frac{\num{2.83}^{2}}{2\cdot\num{9.81}}\left(\num{0.02}\cdot\frac{2000}{\num{0.3}}+\num{0.5}+1\right)\unit{\metre}\simeq\qty{55.3}{\metre}.
+\end{split}
+\label{l1202:eq:B}
+\end{equation}
+Il materiale della condotta non è dato, per questo il valore di $f$ è fornito: se il tubo fosse liscio si potrebbe usare la formula di Blasius~\eqref{l1126:eq:blasius}, che dipende solo da $\Rey$.
+
+\textbf{Linee dei carichi.} Il carico cinetico nella condotta è $V^2/2g\simeq\qty{0.41}{\metre}$. All'imbocco la linea dei carichi totali scende di $\num{0.5}\cdot\num{0.41}\simeq\qty{0.20}{\metre}$, lungo la condotta scende linearmente per la perdita distribuita, allo sbocco scende ancora di $1\cdot\num{0.41}=\qty{0.41}{\metre}$ e arriva al pelo libero di valle. Le perdite concentrate valgono in tutto circa \qty{0.6}{\metre}, quella distribuita circa \qty{54.5}{\metre}. La piezometrica corre \qty{0.41}{\metre} sotto la linea dei carichi totali per tutta la condotta e allo sbocco arriva al pelo libero di valle (\cref{l1202:fig:dislivello}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.2) rectangle (9,0.7);
+  \fill[acqua] (9,0) rectangle (11.5,1.4);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.2) -- (9,0.2) -- (9,0) -- (11.5,0) -- (11.5,2.6);
+  \draw[serbatoio] (2,4.2) -- (2,0.7) -- (9,0.7) -- (9,2.6);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.5,3.6) {pelo};
+  \draw[pelolibero] (9,1.4) -- (11.5,1.4); \pic at (9.7,1.4) {pelo};
+  \node[sezione, label={[font=\small]above:1}] at (1.1,3.6) {};
+  \node[sezione, label={[font=\small]above:2}] at (10.9,1.4) {};
+  \draw[colTur, thick] (0,3.6) -- (2,3.6) -- (2,3.15) -- (9,2.3) -- (9,1.4) -- (11.5,1.4);
+  \draw[piezometrica] (0,3.6) -- (1.4,3.6) .. controls (1.75,3.6) and (1.85,2.24) .. (2.1,2.238) -- (9,1.4);
+  \node[font=\small, text=colTur, anchor=south] at (6.4,2.66) {$H$};
+  \node[font=\small, text=colLam, anchor=north] at (4.5,1.9) {$h$};
+  \node[etichetta, anchor=north, rotate=-6.9] at (4.4,2.82) {$J\,L\simeq\qty{54.5}{\metre}$};
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (2.12,3.6) -- (2.12,3.15);
+  \node[etichetta, anchor=west] at (2.3,3.36) {\qty{0.20}{\metre}};
+  \draw[quota] (7.5,2.482) -- node[right, etichetta] {\qty{0.41}{\metre}} (7.5,1.582);
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (9.12,2.3) -- (9.12,1.4);
+  \node[etichetta, anchor=west] at (9.3,1.9) {\qty{0.41}{\metre}};
+  \draw[richiamo] (2,3.6) -- (12.4,3.6) (11.5,1.4) -- (12.4,1.4);
+  \draw[quota] (12.2,3.6) -- node[right, etichetta] {$B$} (12.2,1.4);
+  \draw[flusso] (4.8,0.45) -- (6.2,0.45);
+\end{tikzpicture}
+\captionof{figure}{Le linee dei carichi calcolate, ridisegnate dallo schizzo degli appunti: in rosso la linea dei carichi totali, in blu la piezometrica; 1 e 2 sono le superfici libere del bilancio. Altezze non in scala: la perdita distribuita, circa \qty{54.5}{\metre}, è molto più grande dei due salti.}
+\label{l1202:fig:dislivello}
+\end{minipage}
+\end{center}
+\end{esempio}
+
+\begin{osservazione}
+Conviene mettere in evidenza $V^2/2g$ e calcolare un unico coefficiente moltiplicativo invece dei singoli termini: si rischiano meno errori di calcolo. Il coefficiente mostra anche, prima di fare il conto, il peso relativo delle perdite. Le concentrate contano per $\num{0.5}+1=\num{1.5}$, la distribuita per $\num{0.02}\cdot2000/\num{0.3}\simeq133$: in una condotta così lunga le perdite concentrate sono molto più piccole di quelle distribuite.
+\end{osservazione}
+
+\begin{nota}
+Il risultato \qty{55.3}{\metre} si ottiene con $V^2/2g$ arrotondato a \qty{0.41}{\metre}; con il valore non arrotondato, $V^2/2g=\qty{0.408}{\metre}$, si ha $B\simeq\qty{55.0}{\metre}$, di cui \qty{54.4}{\metre} di perdita distribuita. La differenza è solo di arrotondamento.
+\end{nota}
+
+\begin{correzione}{N2}
+Negli appunti, nella seconda uguaglianza della~\eqref{l1202:eq:B}, il primo termine tra parentesi è scritto $\num{0.02}+2000/\num{0.3}$: manca il segno di moltiplicazione tra $f$ e $L/D$. Il risultato è calcolato con il prodotto.
+\end{correzione}
+
+% =====================================================================
+\section{Due condotte in serie con allargamento brusco}
+\label{l1202:sec:allargamento}
+
+Il secondo esercizio aggiunge un cambio di diametro. Il coefficiente di frizione è ancora dato e uguale nei due tratti: è una semplificazione, perché $f$ dipende dalla scabrezza relativa e dal numero di Reynolds, e anche a parità di materiale cambia con il diametro e con la velocità. Questi esercizi sono centrati sul disegno delle linee; il calcolo di $f$ verrà aggiunto dopo.
+
+\begin{esempio}[label=l1202:es:allargamento]{portata in due condotte in serie}
+\consegna{1202-allargamento}
+
+\svolgimento
+\textbf{Strategia.} Come prima, il dislivello è la somma delle perdite; ora però le velocità sono due, una per tratto. La continuità le lega, e il bilancio diventa un'equazione in una sola velocità. L'allargamento brusco porta una perdita nuova, che va calcolata con la velocità di monte.
+
+\textbf{Bilancio dell'energia.} Ragioniamo come nell'esempio precedente, con il volume di controllo tra le superfici libere A e B: pressioni nulle, velocità dei peli liberi nulle, quindi
+\begin{equation}
+z_A-z_B=B=\hL=h_{\mathrm{L,dist}}+h_{\mathrm{L,conc}} .
+\end{equation}
+
+\textbf{Perdite di carico.} Ognuno dei due tratti ha la sua velocità e la sua perdita distribuita. Le perdite concentrate sono tre: l'imbocco, con $k_{\mathrm{entrata}}=\num{0.8}$, il valore del tubo sporgente (\cref{l1202:fig:imbocchi}b), che la professoressa attribuisce alla forma con cui l'imbocco è disegnato alla lavagna; l'allargamento brusco; lo sbocco nel serbatoio B. Ogni perdita concentrata si calcola con la velocità a monte della discontinuità, quella della corrente che la investe: $V_1$ per l'imbocco e per l'allargamento, $V_2$ per lo sbocco. Quindi
+\begin{equation}
+\hL=f_1\,\frac{L_1}{D_1}\,\frac{V_1^{2}}{2g}+f_2\,\frac{L_2}{D_2}\,\frac{V_2^{2}}{2g}+k_{\mathrm{entrata}}\,\frac{V_1^{2}}{2g}+k_{\mathrm{allargamento}}\,\frac{V_1^{2}}{2g}+k_{\mathrm{uscita}}\,\frac{V_2^{2}}{2g}.
+\label{l1202:eq:hL-serie}
+\end{equation}
+
+\begin{risultato}[label=l1202:ris:allargamento]{perdita per allargamento brusco}
+Il coefficiente di un allargamento brusco dipende dal rapporto tra l'area di monte e quella di valle e va moltiplicato per il carico cinetico di monte:
+\begin{equation}
+h_{\mathrm{L,all}}=k_{\mathrm{allargamento}}\,\frac{V_1^{2}}{2g},
+\qquad
+k_{\mathrm{allargamento}}=\left(1-\frac{A_1}{A_2}\right)^{2}.
+\label{l1202:eq:k-allargamento}
+\end{equation}
+La stessa perdita si può calcolare con la \emph{formula di Borda}, che dà direttamente la perdita di carico e contiene sia la velocità di monte sia quella di valle:
+\begin{equation}
+\Delta H_{\mathrm{all}}=\frac{(V_1-V_2)^{2}}{2g}.
+\label{l1202:eq:borda}
+\end{equation}
+\end{risultato}
+
+La~\eqref{l1202:eq:k-allargamento} è una relazione sperimentale, ricavata misurando il carico a monte e a valle di allargamenti con rapporti tra le aree diversi.
+
+\begin{esame}
+Nel compito, quando c'è un allargamento, verrà indicato se usare la formula di Borda, che sarà riportata, oppure il coefficiente con il rapporto delle aree. Non verrà detto, invece, che la formula di Borda fornisce direttamente la perdita di carico mentre il coefficiente va moltiplicato per $V_1^2/2g$: questo va saputo.
+\end{esame}
+
+\begin{nota}
+Le due forme coincidono. Per la continuità $V_2=V_1A_1/A_2$, quindi
+\[
+\frac{(V_1-V_2)^{2}}{2g}=\left(1-\frac{A_1}{A_2}\right)^{2}\frac{V_1^{2}}{2g}.
+\]
+\end{nota}
+
+\textbf{Continuità.} Le incognite sono le due velocità; la continuità, $V_1A_1=V_2A_2$, ne lascia una sola. Esprimiamo $V_1$ in funzione di $V_2$:
+\begin{equation}
+V_1=V_2\,\frac{A_2}{A_1}=V_2\left(\frac{D_2}{D_1}\right)^{2}=\left(\frac{50}{20}\right)^{2}V_2=\frac{25}{4}\,V_2,
+\qquad
+\frac{V_1^{2}}{2g}=\frac{625}{16}\,\frac{V_2^{2}}{2g}.
+\end{equation}
+Sostituendo nella~\eqref{l1202:eq:hL-serie} e mettendo in evidenza $V_2^2/2g$:
+\begin{equation}
+\frac{V_2^{2}}{2g}\left(\frac{625}{16}\,f_1\,\frac{L_1}{D_1}+f_2\,\frac{L_2}{D_2}+\frac{625}{16}\,k_{\mathrm{entrata}}+\frac{625}{16}\,k_{\mathrm{allargamento}}+k_{\mathrm{uscita}}\right)=B .
+\label{l1202:eq:serie-V2}
+\end{equation}
+
+\textbf{Risultato.} Le aree stanno nel rapporto dei quadrati dei diametri, che si possono lasciare in centimetri:
+\begin{equation}
+k_{\mathrm{allargamento}}=\left(1-\frac{20^{2}}{50^{2}}\right)^{2}=\num{0.84}^{2}\simeq\num{0.71}.
+\end{equation}
+Il coefficiente tra parentesi nella~\eqref{l1202:eq:serie-V2} vale
+\begin{equation}
+\frac{625}{16}\left(\num{0.02}\cdot\frac{2}{\num{0.2}}+\num{0.8}+\num{0.71}\right)+\num{0.02}\cdot\frac{2}{\num{0.5}}+1\simeq\num{67.7},
+\end{equation}
+e quindi
+\begin{gather}
+V_2=\sqrt{\frac{2\cdot\num{9.81}\cdot3}{\num{67.7}}}\,\unit{\metre\per\second}\simeq\qty{0.93}{\metre\per\second},
+\qquad
+V_1=\frac{25}{4}\,V_2\simeq\qty{5.83}{\metre\per\second},
+\\
+Q=V_1\,\frac{\pi D_1^{2}}{4}\simeq\qty{0.183}{\cubic\metre\per\second},
+\qquad
+\frac{V_1^{2}}{2g}\simeq\qty{1.73}{\metre},
+\qquad
+\frac{V_2^{2}}{2g}\simeq\qty{0.04}{\metre}.
+\end{gather}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.8cm, y=1.8cm]
+  \fill[acqua] (-1.2,-1.4) rectangle (0,3);
+  \fill[acqua] (0,-1.1) rectangle (2,-0.9);
+  \fill[acqua] (2,-1.25) rectangle (4,-0.75);
+  \fill[acqua] (4,-1.6) rectangle (5.2,0);
+  \draw[serbatoio] (-1.2,3.4) -- (-1.2,-1.4) -- (0,-1.4) -- (0,-1.1) -- (2,-1.1) -- (2,-1.25) -- (4,-1.25) -- (4,-1.6) -- (5.2,-1.6) -- (5.2,0.6);
+  \draw[serbatoio] (0,3.4) -- (0,-0.9) -- (2,-0.9) -- (2,-0.75) -- (4,-0.75) -- (4,0.6);
+  \draw[pelolibero] (-1.2,3) -- (0,3); \pic at (-0.9,3) {pelo};
+  \draw[pelolibero] (4,0) -- (5.2,0); \pic at (4.95,0) {pelo};
+  \node[font=\small] at (-0.45,3.22) {A};
+  \node[font=\small] at (4.45,0.24) {B};
+  \draw[richiamo] (0,3) -- (5.9,3) (5.2,0) -- (5.9,0);
+  \draw[quota] (5.7,3) -- node[right, etichetta] {$B=\qty{3}{\metre}$} (5.7,0);
+  \node[etichetta, align=center, anchor=north] at (1,-1.17) {$D_1=\qty{20}{\centi\metre}$\\$L_1=\qty{2}{\metre}$};
+  \node[etichetta, align=center, anchor=north] at (3,-1.32) {$D_2=\qty{50}{\centi\metre}$\\$L_2=\qty{2}{\metre}$};
+  % scala grafica
+  \draw[colQuota] (-1.2,-2.2) -- (-0.2,-2.2) (-1.2,-2.15) -- (-1.2,-2.25) (-0.2,-2.15) -- (-0.2,-2.25);
+  \node[etichetta, anchor=west] at (-0.15,-2.2) {\qty{1}{\metre}};
+  % linea dei carichi totali (quote calcolate nell'esempio)
+  \draw[colTur, thick] (-1.2,3) -- (0,3) -- (0,1.615) -- (2,1.269) -- (2,0.048) -- (4,0.044) -- (4,0) -- (5.2,0);
+  % piezometrica: V1^2/2g = 1,73 m sotto H nel primo tratto, V2^2/2g = 0,04 m nel secondo
+  \draw[piezometrica] (-1.2,3) -- (-0.45,3) .. controls (-0.12,3) and (-0.05,-0.12) .. (0.05,-0.124) -- (2,-0.462) -- (2,0.004) -- (4,0);
+  \node[font=\small, text=colTur, anchor=south] at (0.75,1.51) {$H$};
+  \node[font=\small, text=colTur, anchor=south] at (1.45,1.39) {$J_1$};
+  \node[font=\small, text=colTur, anchor=south] at (3.0,0.07) {$J_2$};
+  \node[font=\small, text=colLam, anchor=north] at (1.0,-0.31) {$h$};
+  % imbocco
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (0.06,3) -- (0.06,1.615);
+  \node[etichetta, anchor=west, align=left] at (0.25,2.45) {$k_{\mathrm{entrata}}\,V_1^2/2g$\\$\simeq\qty{1.38}{\metre}$};
+  % carico cinetico nel primo tratto
+  \draw[quota] (0.35,1.555) -- node[right, etichetta] {$V_1^2/2g\simeq\qty{1.73}{\metre}$} (0.35,-0.176);
+  % allargamento: H scende, h sale
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (2.06,1.269) -- (2.06,0.048);
+  \node[etichetta, anchor=west, align=left] at (2.25,0.95) {$k_{\mathrm{allargamento}}\,V_1^2/2g$\\$\simeq\qty{1.22}{\metre}$};
+  \draw[decorate, decoration={brace, amplitude=3pt}, colLam] (1.94,-0.462) -- (1.94,0.004);
+  \node[etichetta, anchor=east, text=colLam] at (1.85,-0.2) {$+\qty{0.47}{\metre}$};
+  % correnti
+  \draw[flusso] (0.3,-1) -- (0.9,-1);
+  \node[font=\small, anchor=south] at (0.6,-0.88) {$V_1$};
+  \draw[flusso] (2.4,-1) -- (3.1,-1) node[right, font=\small] {$V_2$};
+\end{tikzpicture}
+\captionof{figure}{Le linee dei carichi calcolate, ridisegnate dallo schizzo degli appunti, \emph{in scala}: quote, lunghezze e diametri hanno la stessa scala (\qty{1}{\metre} come la barra in basso). In rosso la linea dei carichi totali ($J_1>J_2$, come negli appunti), in blu la piezometrica, che all'allargamento sale di \qty{0.47}{\metre}. La profondità della condotta e la forma dei serbatoi non sono date e sono scelte per il disegno; il salto allo sbocco (\qty{0.04}{\metre}) e la perdita nel secondo tratto (\qty{3.5}{\milli\metre}) sono troppo piccoli per vedersi.}
+\label{l1202:fig:allargamento}
+\end{minipage}
+\end{center}
+
+\textbf{Linea dei carichi totali.} La seguiamo nella \cref{l1202:fig:allargamento}, da A verso B. All'uscita dal serbatoio A c'è la perdita d'imbocco, $\num{0.8}\,V_1^2/2g\simeq\qty{1.38}{\metre}$. Nel primo tratto la linea scende con pendenza $J_1$; all'allargamento c'è un salto quasi verticale, $\num{0.71}\,V_1^2/2g\simeq\qty{1.22}{\metre}$; nel secondo tratto la linea scende con pendenza $J_2$; allo sbocco serve un carico di soli \qty{0.04}{\metre}, e la linea dei carichi totali praticamente coincide con il pelo libero di B. La cadente è proporzionale a $V^2$: più alta è la velocità, più alte sono le perdite, quindi $J_1>J_2$. Nel secondo tratto la velocità è così bassa che la perdita è quasi nulla e la linea è quasi orizzontale. In ogni caso la linea dei carichi totali è costante o decrescente, mai crescente: il carico si può solo perdere.
+
+\textbf{Linea piezometrica.} Nel primo tratto la piezometrica sta sotto la linea dei carichi totali di $V_1^2/2g\simeq\qty{1.73}{\metre}$, nel secondo di $V_2^2/2g\simeq\qty{0.04}{\metre}$; allo sbocco passa per il pelo libero di B. Dove la velocità diminuisce il carico cinetico si trasforma in pressione: all'allargamento la piezometrica \emph{sale}. A differenza di $H$, quindi, $h$ può crescere o decrescere a seconda dell'andamento della velocità.
+\end{esempio}
+
+\begin{osservazione}
+L'asse della condotta è orizzontale, quindi la quota è la stessa in ogni sezione e la piezometrica descrive direttamente l'andamento della pressione nella condotta: dove la piezometrica sale, la pressione aumenta. La prossima lezione si vedrà un esercizio in cui la pressione nella condotta scende molto e ci si chiede se si possa evitare la \emph{cavitazione}, il fenomeno che si ha quando la pressione scende fino alla tensione di vapore del liquido.
+\end{osservazione}
+
+\begin{esame}
+Esercizi come questo capiteranno di sicuro. Sono semplici, perché $f$ è dato e non serve il diagramma di Moody, ma richiedono attenzione nei calcoli.
+\end{esame}
+
+\begin{correzione}{V1}
+Negli appunti i risultati sono $V_1=\qty{5.53}{\metre\per\second}$, $V_2=\qty{0.88}{\metre\per\second}$, $Q=\qty{0.174}{\cubic\metre\per\second}$, $V_1^2/2g=\qty{1.55}{\metre}$ e, nella linea dei carichi, la perdita d'imbocco $\num{0.8}\cdot\num{1.55}$. Con i dati dettati ($B=\qty{3}{\metre}$) la~\eqref{l1202:eq:serie-V2} dà invece $V_2=\qty{0.93}{\metre\per\second}$, $V_1=\qty{5.83}{\metre\per\second}$ e $Q=\qty{0.183}{\cubic\metre\per\second}$: la somma delle perdite calcolate con questi valori è proprio \qty{3.00}{\metre}. I valori degli appunti corrispondono a un dislivello di circa \qty{2.7}{\metre}. In aula, subito dopo il calcolo, c'è stato un momento di incertezza sul rapporto $25/4$; il dislivello di \qty{3}{\metre} è solo nella registrazione.
+\end{correzione}
+
+% =====================================================================
+\section{Differenza di pressione in un tubo liscio}
+\label{l1202:sec:liscio}
+
+Il terzo esercizio serve a introdurre l'uso della formula di Blasius~\eqref{l1126:eq:blasius}. Un tubo è \emph{liscio} quando le asperità della parete, che ci sono sempre, sono completamente sommerse nella porzione di corrente influenzata dalla viscosità (\cref{l1126:sec:sforzi}). Questo non vuol dire che il moto non sia turbolento: vuol dire che la turbolenza non è causata dalle asperità ma dalla turbolenza stessa, che genera gli sforzi turbolenti che ostacolano lo scorrimento relativo delle porzioni di fluido.
+
+\begin{esempio}[label=l1202:es:liscio]{differenza di pressione tra due serbatoi}
+\consegna{1202-liscio}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2.4,2.1);
+  \fill[acqua] (2.4,0.3) rectangle (5.6,0.7);
+  \fill[acqua] (5.6,0) rectangle (8,1.7);
+  \draw[serbatoio, rounded corners=4pt] (2.4,0.7) -- (2.4,2.4) -- (0,2.4) -- (0,0) -- (2.4,0) -- (2.4,0.3);
+  \draw[condotta] (2.4,0.7) -- (5.6,0.7) (2.4,0.3) -- (5.6,0.3);
+  \draw[serbatoio] (5.6,0.7) -- (5.6,2.4) (5.6,0.3) -- (5.6,0) -- (8,0) -- (8,2.4);
+  \draw[pelolibero] (0,2.1) -- (2.4,2.1);
+  \draw[pelolibero] (5.6,1.7) -- (8,1.7); \pic at (7.2,1.7) {pelo};
+  \node[sezione, label={[font=\small]below:A}] at (1.2,2.1) {};
+  \node[sezione, label={[font=\small]below:B}] at (6.6,1.7) {};
+  \draw[asse] (-1.0,0.5) -- (9.0,0.5);
+  \draw[richiamo] (0,2.1) -- (-0.9,2.1) (8,1.7) -- (8.9,1.7);
+  \draw[quota] (-0.7,0.5) -- node[left, etichetta] {\qty{1.2}{\metre}} (-0.7,2.1);
+  \draw[quota] (8.7,0.5) -- node[right, etichetta] {\qty{0.8}{\metre}} (8.7,1.7);
+  \draw[flusso] (3.6,0.5) -- (4.4,0.5);
+  \node[etichetta, align=center, anchor=north] at (4,0.15) {$L=\qty{10}{\metre}$\\$D=\qty{50}{\milli\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: A e B sulle superfici libere. Le quote delle superfici libere sono misurate dall'asse della tubazione. Lunghezze non in scala.}
+\label{l1202:fig:liscio}
+\end{minipage}
+\end{center}
+
+
+\textbf{Strategia.} Il bilancio dell'energia tra le due superfici libere contiene, oltre a quote e perdite, le due pressioni, che qui non sono nulle. Le perdite si calcolano come negli esempi precedenti, con una differenza: $f$ non viene dal diagramma ma dalla formula di Blasius, perché il tubo è liscio.
+
+\textbf{Bilancio dell'energia.} Tra le superfici libere A e B:
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^{2}}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^{2}}{2g}+\hL .
+\end{equation}
+Le pressioni questa volta non si cancellano: non è detto che sulle due superfici ci sia la pressione atmosferica (quella di B potrebbe esserlo, quella di A, nel serbatoio chiuso, no). Volendo $p_A-p_B$, le portiamo da una parte; le velocità dei peli liberi le poniamo nulle:
+\begin{equation}
+p_A-p_B=(z_B-z_A)\,\gamma+\hL\,\gamma .
+\label{l1202:eq:pA-pB}
+\end{equation}
+
+\textbf{Perdite di carico.} Con $V$ velocità nella tubazione, l'imbocco a spigolo vivo e lo sbocco nel serbatoio B:
+\begin{equation}
+\hL=k_{\mathrm{entrata}}\,\frac{V^{2}}{2g}+f\,\frac{L}{D}\,\frac{V^{2}}{2g}+k_{\mathrm{uscita}}\,\frac{V^{2}}{2g}
+=\frac{V^{2}}{2g}\left(k_{\mathrm{entrata}}+f\,\frac{L}{D}+k_{\mathrm{uscita}}\right),
+\end{equation}
+con $k_{\mathrm{entrata}}=\num{0.5}$ e $k_{\mathrm{uscita}}=1$.
+
+\textbf{Coefficiente di frizione.} Il tubo è liscio, quindi $f$ si calcola con la formula di Blasius, che richiede solo il numero di Reynolds:
+\begin{gather}
+V=\frac{Q}{\pi D^{2}/4}=\frac{\num{5e-3}}{\pi\cdot\num{0.05}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{2.55}{\metre\per\second},
+\qquad
+\Rey=\frac{VD}{\nu}=\frac{\num{2.55}\cdot\num{0.05}}{\num{1.3e-6}}\simeq\num{98000},
+\\
+f=\num{0.316}\,\Rey^{-\num{0.25}}=\num{0.316}\cdot\num{98000}^{-\num{0.25}}\simeq\num{0.018}.
+\end{gather}
+Con $\Rey=\num{98000}$ il moto è senz'altro turbolento.
+
+\textbf{Risultato.}
+\begin{gather}
+\hL=\frac{\num{2.55}^{2}}{2\cdot\num{9.81}}\left(\num{0.5}+\num{0.018}\cdot\frac{10}{\num{0.05}}+1\right)\unit{\metre}\simeq\qty{1.69}{\metre},
+\\
+p_A-p_B=(-\num{0.4}+\num{1.69})\cdot\num{9810}\,\unit{\pascal}\simeq\qty{12.7}{\kilo\pascal},
+\end{gather}
+con $z_B-z_A=\num{0.8}-\num{1.2}=-\qty{0.4}{\metre}$.
+\end{esempio}
+
+\begin{osservazione}
+La formula di Blasius non va ricordata a memoria (nemmeno la professoressa la ricorda): basta sapere che esiste e che vale per i tubi lisci.
+\end{osservazione}
+
+\begin{nota}
+Il valore finale di $p_A-p_B$ non è negli appunti, che si fermano alla~\eqref{l1202:eq:pA-pB} e a $\hL=\qty{1.69}{\metre}$, e nella registrazione il numero detto è incomprensibile (\verb|5.660|): $(-\num{0.4}+\num{1.69})\cdot\num{9810}\simeq\qty{12650}{\pascal}$. Con Colebrook per tubo liscio si ha $f=\num{0.0181}$ e $\hL=\qty{1.69}{\metre}$: la formula di Blasius qui è ottima.
+\end{nota}
+
+% =====================================================================
+\section{Portata di nafta tra due serbatoi}
+\label{l1202:sec:nafta}
+
+L'ultimo esercizio torna al diagramma di Moody, con un fluido diverso dall'acqua: è un problema del secondo tipo (\cref{l1125:sec:tipo2}), in cui la portata è incognita e il coefficiente di frizione si trova per iterazioni.
+
+\begin{esempio}[label=l1202:es:nafta]{portata di nafta}
+\consegna{1202-nafta}
+
+\svolgimento
+
+\textbf{Strategia.} Il dislivello è la perdita di carico; la condotta è così lunga che contano solo le perdite distribuite. Darcy--Weisbach dà allora la velocità in funzione di $f$, e $f$ dipende dalla velocità attraverso il numero di Reynolds: si itera, partendo dal moto pienamente turbolento.
+
+\textbf{Bilancio dell'energia.} Con gli stessi passaggi dei serbatoi d'acqua, $z_A-z_B=Y=\hL$. La condotta è lunga \qty{4000}{\metre}, quindi trascuriamo le perdite concentrate (le quantifichiamo alla fine) e resta la sola perdita distribuita:
+\begin{equation}
+Y=f\,\frac{L}{D}\,\frac{V^{2}}{2g}
+\quad\Longrightarrow\quad
+V=\sqrt{\frac{2g\,Y\,D}{f\,L}} .
+\label{l1202:eq:nafta-V}
+\end{equation}
+
+\textbf{Primo tentativo.} La velocità non è nota, perché non lo è la portata, e quindi non lo è nemmeno il numero di Reynolds. Della curva di Moody si conosce la scabrezza relativa,
+\begin{equation}
+\frac{\eps}{D}=\frac{\num{e-4}}{\num{0.25}}=\num{0.0004},
+\end{equation}
+e facciamo l'ipotesi di moto pienamente turbolento: prendiamo il tratto della curva in cui $f$ non dipende più da $\Rey$, e leggiamo $f=\num{0.016}$. L'ipotesi è plausibile, ma va verificata. Con la~\eqref{l1202:eq:nafta-V}:
+\begin{equation}
+V=\sqrt{\frac{2\cdot\num{9.81}\cdot30\cdot\num{0.25}}{\num{0.016}\cdot4000}}\,\unit{\metre\per\second}\simeq\qty{1.51}{\metre\per\second}.
+\end{equation}
+
+\textbf{Verifica.} Il fluido non è acqua: nel numero di Reynolds serve la densità della nafta, che si ricava dal suo peso specifico, $\rho=\gamma/g$, con $g=\qty{9.81}{\metre\per\second\squared}$ e non con il peso specifico dell'acqua:
+\begin{equation}
+\Rey=\frac{\rho\,V\,D}{\mu}=\frac{\num{1.51}\cdot\num{0.25}}{\num{0.0039}}\cdot\frac{8335}{\num{9.81}}\simeq\num{8e4}.
+\end{equation}
+Con $\Rey=\num{8e4}$ e $\eps/D=\num{0.0004}$ il diagramma dà $f=\num{0.021}$: il moto non è pienamente turbolento e ripetiamo il calcolo.
+
+\textbf{Secondo tentativo.} Nella~\eqref{l1202:eq:nafta-V} cambia solo $f$, che passa da \num{0.016} a \num{0.021}: si ottiene $V=\qty{1.32}{\metre\per\second}$ e $\Rey\simeq\num{72000}\simeq\num{7e4}$, a cui corrisponde ancora $f=\num{0.021}$. Il valore è corretto e l'iterazione si ferma.
+
+\textbf{Risultato.}
+\begin{equation}
+Q=V\,\frac{\pi D^{2}}{4}=\num{1.32}\cdot\frac{\pi\cdot\num{0.25}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.065}{\cubic\metre\per\second}.
+\end{equation}
+
+\textbf{Perdite concentrate e linea dei carichi.} Il carico cinetico è $V^2/2g=\num{1.32}^2/\num{19.62}\simeq\qty{0.088}{\metre}$: all'imbocco si perderebbe la metà di questo valore, allo sbocco il valore intero, contro \qty{30}{\metre} di perdite distribuite. Quando la condotta è molto lunga le perdite concentrate sono trascurabili. Per lo stesso motivo la linea dei carichi totali è la retta che collega i due peli liberi, e la piezometrica coincide praticamente con essa, perché il carico cinetico è trascurabile.
+\end{esempio}
+
+\begin{osservazione}
+Conviene ragionare con il numero di Reynolds scritto in forma esponenziale, $\num{7e4}$ invece di \num{72000}: così è più facile trovarlo sull'asse delle ascisse del diagramma di Moody, che è logaritmico.
+\end{osservazione}
+
+\begin{nota}
+Con Colebrook~\eqref{l1126:eq:colebrook} l'iterazione converge a $f=\num{0.0209}$, $V=\qty{1.33}{\metre\per\second}$, $\Rey=\num{7.2e4}$ e $Q=\qty{0.065}{\cubic\metre\per\second}$, come a lezione; il valore di primo tentativo è $\fPT=\num{0.0159}$. Il risultato $Q$ non è negli appunti, che si fermano a $f=\num{0.021}$: è nella registrazione.
+\end{nota}
+
+\begin{correzione}{N3}
+Negli appunti la scabrezza è scritta ``e'': nel testo uso $\eps$, come nelle lezioni precedenti.
+\end{correzione}

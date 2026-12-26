@@ -1,0 +1,28 @@
+% Consegna dell'esempio l0924:es:quota (lezione del 24/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio chiuso pieno d'aria si trova a \qty{2000}{\metre} di quota; un manometro collegato al serbatoio misura la pressione relativa dell'aria.
+\begin{itemize}[nosep]
+  \item pressione atmosferica standard a \qty{2000}{\metre} di quota: $p_{\mathrm{atm}}=\qty{79.48}{\kilo\pascal}$;
+  \item lettura del manometro (pressione relativa): $p_{\mathrm R}=\qty{-42}{\kilo\pascal}$.
+\end{itemize}
+
+\richiesta La pressione assoluta $p_{\mathrm A}$ dell'aria nel serbatoio.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[gray!10] (0,0) rectangle (3,1.6);
+  \draw[serbatoio] (0,0) rectangle (3,1.6);
+  \node[font=\small] at (1.5,0.8) {aria};
+  \draw[thick] (3,0.8) -- (3.5,0.8);
+  \draw[thick, fill=white] (3.75,0.8) circle (0.25);
+  \draw[-{Stealth[length=1mm]}] (3.75,0.8) -- (3.88,0.95);
+  \node[etichetta, right] at (4.05,0.8) {manometro};
+  \node[etichetta] at (1.5,-0.35) {quota \qty{2000}{\metre}};
+\end{tikzpicture}
+\captionof{figure}{Il serbatoio d'aria con il manometro, come nello schizzo degli appunti.}
+\conslabel{l0924:fig:quota-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$p_{\mathrm A}=p_{\mathrm{atm}}+p_{\mathrm R}=\qty{37.48}{\kilo\pascal}$.}

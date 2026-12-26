@@ -1,0 +1,859 @@
+% ══════════════════════════════════════════════════════════════════════════════
+	\chapter{Approssimazione di Funzioni e Regressione}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\section{Funzioni MATLAB di riferimento: \texttt{polyfit}, \texttt{polyval} e \texttt{fit}}
+	
+	Prima di affrontare gli esercizi, è utile richiamare le principali funzioni
+	MATLAB per l'approssimazione polinomiale e la regressione ai minimi quadrati.
+	
+	% ── polyfit ──────────────────────────────────────────────────────────────────
+	\subsubsection{\texttt{polyfit} — Regressione polinomiale}
+	
+	\begin{lstlisting}[style=matlab, caption={\texttt{polyfit}: sintassi e uso.}]
+		p = polyfit(x, y, n);
+	\end{lstlisting}
+	
+	\texttt{polyfit} calcola i coefficienti del polinomio di grado $n$ che
+	minimizza la somma dei quadrati degli scarti tra i dati $(x_i, y_i)$ e il
+	polinomio stesso (criterio dei \textbf{minimi quadrati}):
+	\[
+	\min_{p_0,\dots,p_n} \sum_{i=1}^{N}
+	\bigl(y_i - p(x_i)\bigr)^2, \qquad
+	p(x) = p_1\,x^n + p_2\,x^{n-1} + \cdots + p_{n+1}.
+	\]
+	Il vettore restituito \texttt{p} contiene $n+1$ coefficienti in ordine
+	decrescente di potenza: \texttt{p(1)} è il coefficiente di $x^n$,
+	\texttt{p(end)} è il termine costante.
+	
+	\begin{osservazione}[Scelta del grado]
+		Per $n = 1$ si ottiene la classica \textbf{retta di regressione}.
+		Aumentare $n$ riduce il residuo sul campione, ma può portare a
+		\emph{overfitting}: il polinomio oscilla tra i punti dati senza
+		descrivere correttamente la tendenza sottostante (fenomeno di Runge).
+	\end{osservazione}
+	
+	% ── polyval ──────────────────────────────────────────────────────────────────
+	\subsubsection{\texttt{polyval} — Valutazione di un polinomio}
+	
+	\begin{lstlisting}[style=matlab, caption={\texttt{polyval}: sintassi e uso.}]
+		y = polyval(p, x);
+	\end{lstlisting}
+	
+	\texttt{polyval} valuta il polinomio con coefficienti \texttt{p} (nel formato
+	restituito da \texttt{polyfit}) nel punto o nel vettore di punti \texttt{x},
+	applicando lo \textbf{schema di Horner} per efficienza numerica:
+	\[
+	p(x) = \bigl(\cdots\bigl((p_1\,x + p_2)\,x + p_3\bigr)\,x
+	+ \cdots\bigr)\,x + p_{n+1}.
+	\]
+	È la funzione naturale da accoppiare a \texttt{polyfit}: si usa prima
+	\texttt{polyfit} per trovare i coefficienti, poi \texttt{polyval} per
+	tracciare la curva su una griglia fitta o per stimare valori in nuovi punti.
+	
+	% ── fit ──────────────────────────────────────────────────────────────────────
+	\subsubsection{\texttt{fit} — Regressione con modelli generali}
+	
+	\begin{lstlisting}[style=matlab, caption={\texttt{fit}: sintassi e uso.}]
+		f = fit(x, y, fitType);
+		f = fit(x, y, fitType, 'option1', val1, ...);
+	\end{lstlisting}
+	
+	\texttt{fit} (della \emph{Curve Fitting Toolbox}) è più flessibile di
+	\texttt{polyfit}: permette di adattare ai dati modelli non solo polinomiali,
+	ma anche esponenziali, sinusoidali, gaussiani e modelli personalizzati
+	definiti dall'utente. Alcuni \texttt{fitType} predefiniti comuni:
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{ll}
+			\toprule
+			\textbf{Stringa} & \textbf{Modello} \\
+			\midrule
+			\texttt{'poly1'}, \texttt{'poly2'}, \dots & Polinomio di grado 1, 2, \dots \\
+			\texttt{'exp1'}, \texttt{'exp2'}           & $a\,e^{bx}$, $a\,e^{bx}+c\,e^{dx}$ \\
+			\texttt{'sin1'}, \texttt{'sin2'}, \dots    & Somma di $k$ sinusoidi \\
+			\texttt{'gauss1'}, \texttt{'gauss2'}, \dots& Somma di $k$ gaussiane \\
+			\texttt{'power1'}, \texttt{'power2'}       & $a\,x^b$, $a\,x^b + c$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	L'oggetto restituito \texttt{f} può essere valutato direttamente come una
+	funzione (\texttt{f(xnew)}) e interrogato con \texttt{coeffvalues(f)} per
+	estrarre i coefficienti stimati.
+	
+	\begin{osservazione}[Quando usare \texttt{fit} invece di \texttt{polyfit}]
+		\texttt{polyfit} è sufficiente per modelli polinomiali e ha il vantaggio
+		di non richiedere toolbox aggiuntivi. \texttt{fit} diventa necessario
+		quando il modello fisico del fenomeno è intrinsecamente non polinomiale
+		(es. decadimento esponenziale, risposta sinusoidale).
+	\end{osservazione}
+	
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Approssimazione e Interpolazione Trigonometrica}
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ── Impostazione generale ─────────────────────────────────────────────────────
+\subsection{Impostazione generale}
+
+Dati $N$ campioni $\{(t_j, y_j)\}_{j=0}^{N-1}$ su nodi equispaziati
+\[
+	t_j = \frac{2\pi\,j}{N}, \qquad j = 0, 1, \ldots, N-1,
+\]
+nell'intervallo $[0,2\pi)$, si cerca la \textbf{funzione approssimante
+trigonometrica di ordine $M$}:
+\begin{equation}\label{eq:TM}
+	T_M(t) = \frac{a_0}{2}
+	+ \sum_{k=1}^{M}\bigl(a_k\cos(kt) + b_k\sin(kt)\bigr),
+\end{equation}
+appartenente a uno spazio di dimensione $2M+1$.
+In funzione del rapporto tra $N$ e $M$ si distinguono due regimi:
+\begin{itemize}
+	\item \textbf{Approssimazione} ($N > 2M+1$): i coefficienti minimizzano
+	$\sum_{j=0}^{N-1}(T_M(t_j)-y_j)^2$; in generale $T_M(t_j)\neq y_j$.
+	\item \textbf{Interpolazione} ($N = 2M+1$ o $N = 2M$): esiste un unico
+	$T_M$ tale che $T_M(t_j) = y_j$ per ogni $j = 0,\ldots,N-1$.
+\end{itemize}
+
+% ── Coefficienti discreti ─────────────────────────────────────────────────────
+\subsection{Coefficienti discreti}\label{ssec:coeffs}
+
+Sfruttando l'ortogonalità discreta delle funzioni trigonometriche sui nodi
+$\{t_j\}_{j=0}^{N-1}$, la minimizzazione ai minimi quadrati si riduce a
+proiezioni ortogonali indipendenti:
+\begin{align}
+	a_0 &= \frac{2}{N}\sum_{j=0}^{N-1} y_j,                                    \label{eq:a0}\\[4pt]
+	a_k &= \frac{2}{N}\sum_{j=0}^{N-1} y_j\cos(k\,t_j), \quad k = 1,\ldots,M, \label{eq:ak}\\[4pt]
+	b_k &= \frac{2}{N}\sum_{j=0}^{N-1} y_j\sin(k\,t_j), \quad k = 1,\ldots,M. \label{eq:bk}
+\end{align}
+Queste formule sono valide per qualsiasi $M \leq \lfloor N/2 \rfloor$ e
+\emph{non cambiano al variare del regime}: approssimazione e interpolazione
+condividono gli stessi coefficienti; è la struttura di $T_M$ a differire
+nel caso $N$ pari (§\ref{ssec:interpolation}).
+
+\begin{osservazione}[Convenzione sugli indici MATLAB]
+	Il vettore \texttt{ak} ha $M+1$ elementi: \texttt{ak(1)} $= a_0$ e
+	\texttt{ak(k+1)} $= a_k$ per $k = 1,\ldots,M$.
+	Il vettore \texttt{bk} ha $M$ elementi: \texttt{bk(k)} $= b_k$ per $k = 1,\ldots,M$.
+\end{osservazione}
+
+% ── Implementazione MATLAB ────────────────────────────────────────────────────
+\subsection{Implementazione MATLAB}
+
+\begin{lstlisting}[style=matlab,
+	caption={Calcolo dei coefficienti della serie trigonometrica discreta.},
+	label={lst:coeff_trig}]
+function [ak, bk] = coeff_trig(t, y, M)
+% [ak, bk] = coeff_trig(t, y, M)
+%
+% Coefficienti di Fourier discreti per l'approssimazione o l'interpolazione
+% trigonometrica di ordine M su N nodi equispaziati in [0, 2*pi).
+%
+% Input:
+%   t  vettore nodi (N elementi),  t(j+1) = 2*pi*j/N,  j = 0,...,N-1
+%   y  vettore dei valori campionati
+%   M  ordine  (deve soddisfare M <= floor(N/2))
+%
+% Output:
+%   ak  (M+1 elementi):  ak(1)   = a0,   ak(k+1) = a_k,  k = 1,...,M
+%   bk  (M   elementi):  bk(k)   = b_k,                   k = 1,...,M
+%
+% Attenzione: nel caso interpolante N pari (N = 2*M), il coefficiente
+%   ak(M+1) va usato come a_M/2 nella valutazione di T_M (v. testo).
+
+N = length(t);
+
+ak(1) = (2/N) * sum(y);                       % a0
+
+for k = 1:M
+    ak(k+1) = (2/N) * sum(y .* cos(k*t));     % a_k
+    bk(k)   = (2/N) * sum(y .* sin(k*t));     % b_k
+end
+end
+\end{lstlisting}
+
+\textbf{Costo computazionale.} Ogni iterazione esegue due prodotti scalari
+di lunghezza $N$: complessità totale $\mathcal{O}(MN)$.
+Per $M = \lfloor N/2 \rfloor$ e $N$ grande conviene la FFT
+($\mathcal{O}(N\log N)$).
+
+% ── Caso interpolante ─────────────────────────────────────────────────────────
+\subsection{Caso interpolante}\label{ssec:interpolation}
+
+Per $M = \lfloor N/2 \rfloor$, i coefficienti~\eqref{eq:a0}--\eqref{eq:bk}
+individuano il \textbf{polinomio trigonometrico interpolante}, cioè l'unico
+$T_M$ che soddisfa $T_M(t_j) = y_j$ per ogni $j = 0,\ldots,N-1$.
+La struttura di $T_M$ dipende dalla parità di $N$.
+
+\medskip
+\noindent\textbf{$N$ dispari ($N = 2M+1$).}
+Lo spazio~\eqref{eq:TM} ha dimensione $2M+1 = N$: il sistema interpolante
+è quadrato e nonsingolare per i nodi in questione. Il polinomio interpolante
+coincide con~\eqref{eq:TM}:
+\begin{equation}\label{eq:TN_odd}
+	T_M(t) = \frac{a_0}{2}
+	+ \sum_{k=1}^{M}\bigl(a_k\cos(kt) + b_k\sin(kt)\bigr).
+\end{equation}
+
+\medskip
+\noindent\textbf{$N$ pari ($N = 2M$).}
+All'ordine $k = M$ (frequenza di Nyquist), il termine sinusoidale si annulla
+identicamente su tutti i nodi:
+\[
+	\sin(M\,t_j) = \sin\!\Bigl(\frac{2\pi Mj}{2M}\Bigr) = \sin(\pi j) = 0
+	\qquad \forall\, j \in \mathbb{Z};
+\]
+il coefficiente $b_M$ non è determinabile dai dati e si pone $b_M = 0$,
+riducendo le incognite a $2M = N$.
+
+Il polinomio interpolante è quindi:
+\begin{equation}\label{eq:TN_even}
+	T_M(t) = \frac{a_0}{2}
+	+ \sum_{k=1}^{M-1}\bigl(a_k\cos(kt)+b_k\sin(kt)\bigr)
+	+ \frac{a_M}{2}\cos(Mt).
+\end{equation}
+In entrambi i casi si ha $T_M(t_j) = y_j$ per ogni $j = 0,\ldots,N-1$.
+
+\begin{osservazione}[Sintesi del trattamento dell'armonica di Nyquist]
+	La distinzione tra caso pari e dispari riguarda esclusivamente il termine
+	$k = M = \lfloor N/2 \rfloor$:
+	\[
+		\text{contributo di } k = M \;=\;
+		\begin{cases}
+			a_M\cos(Mt) + b_M\sin(Mt) & N = 2M+1 \;\text{(dispari)}, \\[6pt]
+			\dfrac{a_M}{2}\cos(Mt)    & N = 2M   \;\text{(pari)}.
+		\end{cases}
+	\]
+	Le formule dei coefficienti~\eqref{eq:a0}--\eqref{eq:bk} restano identiche
+	in entrambi i casi; la differenza emerge solo nella valutazione di $T_M$.
+\end{osservazione}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Esercizio: Regressione Lineare sull'Injury Severity Score}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Descrizione del problema}
+	
+	L'\textbf{Injury Severity Score} (ISS) è un indice medico che quantifica la
+	gravità di un trauma su scala numerica. Si vuole studiare la correlazione tra
+	l'ISS e la durata dell'ospedalizzazione (in giorni) su un campione di
+	9 pazienti, e stimare i giorni di degenza attesi per un paziente con
+	$\text{ISS} = 55$ assumendo un modello lineare.
+	
+	I dati del campione sono riportati nella tabella seguente.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{ccc}
+			\toprule
+			\textbf{Paziente} & \textbf{ISS} & \textbf{Giorni di degenza} \\
+			\midrule
+			1 & 27 & 1 \\
+			2 & 35 & 2 \\
+			3 & 39 & 4 \\
+			4 & 41 & 3 \\
+			5 & 46 & 5 \\
+			6 & 50 & 5 \\
+			7 & 59 & 4 \\
+			8 & 64 & 8 \\
+			9 & 66 & 6 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\subsection{Modello di regressione}
+	
+	Si assume un modello lineare
+	\begin{equation}\label{eq:iss_modello}
+		\hat{d} = m \cdot \text{ISS} + q,
+	\end{equation}
+	dove $m$ e $q$ sono i coefficienti da stimare minimizzando la somma dei
+	quadrati degli scarti tra i giorni osservati $d_i$ e quelli previsti
+	$\hat{d}_i$:
+	\[
+	\min_{m,\,q} \sum_{i=1}^{9}\bigl(d_i - m\cdot\text{ISS}_i - q\bigr)^2.
+	\]
+	In MATLAB questo problema viene risolto con \texttt{polyfit(ISS, days, 1)}.
+	
+	\subsection{Implementazione MATLAB}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Regressione lineare sull'ISS e analisi dei residui.},
+		label={lst:iss}]
+		clc; clear; close all;
+		
+		% Dati del campione
+		days = [1, 2, 4, 3, 5, 5, 4, 8, 6];          % Giorni di degenza
+		ISS  = [27, 35, 39, 41, 46, 50, 59, 64, 66]; % Injury Severity Score
+		
+		% Regressione lineare ai minimi quadrati (polinomio di grado 1)
+		r_c = polyfit(ISS, days, 1);
+		fprintf('\nCoefficienti retta di regressione: m = %f, q = %f', ...
+		r_c(1), r_c(2));
+		
+		% Stima per ISS = 55
+		estimatedDays = polyval(r_c, 55);
+		fprintf('\nStima giorni di degenza per ISS = 55: %.4f giorni\n', ...
+		estimatedDays);
+		
+		% Griglia fitta per tracciare la retta
+		xx = linspace(ISS(1), ISS(end), 200);
+		p  = polyval(r_c, xx);
+		
+		% Figura 1: dati + retta di regressione
+		figure(1);
+		plot(ISS, days, 'or', 'MarkerFaceColor','r');
+		hold on;
+		plot(xx, p, 'k-', 'LineWidth', 1.5);
+		xlabel('ISS');
+		ylabel('Giorni di degenza');
+		title('Dati e retta di regressione lineare');
+		legend('Dati osservati', 'Retta di regressione', 'Location', 'best');
+		grid on;
+		exportgraphics(gcf, 'Dati_+_regressione.png', 'Resolution', 300);
+		
+		% Calcolo dei residui (scarti tra modello e dati)
+		residui = polyval(r_c, ISS) - days;
+		
+		% Statistiche sui residui
+		media = mean(residui);
+		[max_res, indice] = max(abs(residui));
+		fprintf('\nMedia dei residui:   %e', media);
+		fprintf('\nMassimo residuo:     %f  (paziente n. %d)\n', max_res, indice);
+		
+		% Figura 2: grafico dei residui
+		figure(2);
+		plot(ISS, residui, 'sb', 'MarkerFaceColor','b');
+		yline(0, 'k--', 'LineWidth', 1);        % Linea di riferimento a zero
+		xlabel('ISS');
+		ylabel('Scarto (giorni)');
+		title('Residui della regressione lineare');
+		grid on;
+		exportgraphics(gcf, 'ISS_residui.png', 'Resolution', 300);
+	\end{lstlisting}
+	
+	\subsection{Risultati}
+	
+	\subsubsection{Retta di regressione e stima}
+	
+	La Figura~\ref{fig:iss_regressione} mostra i dati osservati sovrapposti alla
+	retta di regressione ottenuta con \texttt{polyfit}.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.85\textwidth]{Dati_+_regressione.png}
+		\caption{Dati ISS vs.\ giorni di degenza e retta di regressione lineare
+			$\hat{d} = m\cdot\text{ISS} + q$.}
+		\label{fig:iss_regressione}
+	\end{figure}
+	
+	\subsubsection{Analisi dei residui}
+	
+	La Figura~\ref{fig:iss_residui} mostra gli scarti $r_i = \hat{d}_i - d_i$
+	tra i valori predetti dal modello e quelli osservati. Un buon modello
+	lineare produce residui distribuiti casualmente attorno allo zero, senza
+	strutture sistematiche.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.85\textwidth]{ISS_residui.png}
+		\caption{Residui $r_i = \hat{d}_i - d_i$ della regressione lineare
+			in funzione dell'ISS. La linea tratteggiata indica il riferimento
+			$r = 0$.}
+		\label{fig:iss_residui}
+	\end{figure}
+	
+	
+	
+	
+	
+	
+	\subsection{Osservazioni}
+	
+	\begin{osservazione}[Media dei residui]
+		La media dei residui è teoricamente nulla per qualsiasi regressione
+		lineare stimata ai minimi quadrati che includa il termine costante $q$:
+		è una proprietà algebrica delle equazioni normali, non una caratteristica
+		dei dati. Un valore numerico vicino a zero (ma non esattamente nullo per
+		errori di arrotondamento) è quindi atteso.
+	\end{osservazione}
+	
+	\begin{osservazione}[Limiti del modello lineare]
+		La regressione lineare assume una relazione lineare (affine) tra ISS e
+		giorni di degenza. Su campioni ridotti questa assunzione può essere
+		fuorviante: la presenza di un singolo dato anomalo (outlier) altera
+		significativamente la pendenza $m$. Per campioni più grandi si potrebbe
+		verificare la linearità tramite il coefficiente di determinazione
+		$R^2$ o un test sui residui.
+	\end{osservazione}
+	
+	\newpage
+	
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Interpolazione Polinomiale di Lagrange}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Idea del metodo}
+
+Dato un insieme di $n+1$ coppie di dati $(t_0, y_0), (t_1, y_1), \dots,
+(t_n, y_n)$ con nodi distinti $t_i$, il \textbf{problema di interpolazione
+	polinomiale} consiste nel trovare un polinomio $p(t)$ di grado al più $n$ tale
+che
+\begin{equation}
+	p(t_i) = y_i, \qquad i = 0, 1, \dots, n.
+\end{equation}
+Il \textbf{polinomio interpolatore di Lagrange} fornisce la soluzione in forma
+esplicita. Si definiscono i \textbf{polinomi base di Lagrange}:
+\begin{equation}\label{eq:base_lagrange}
+	\ell_i(t) = \prod_{\substack{j=0 \\ j \neq i}}^{n}
+	\frac{t - t_j}{t_i - t_j}, \qquad i = 0, 1, \dots, n,
+\end{equation}
+ciascuno dei quali soddisfa $\ell_i(t_j) = \delta_{ij}$ (vale 1 nel nodo
+$t_i$ e 0 in tutti gli altri). Il polinomio interpolatore è quindi:
+\begin{equation}\label{eq:lagrange}
+	p(t) = \sum_{i=0}^{n} y_i \,\ell_i(t).
+\end{equation}
+\subsection{Errore di troncamento}
+
+L'\textbf{errore di troncamento} nel punto $t$ è definito come
+\begin{equation}\label{eq:errore_troncamento}
+	E_n(t) = f(t) - p(t) = \pi(t)\cdot\frac{f^{(n+1)}(\xi(t))}{(n+1)!},
+	\qquad \xi(t)\in[a,b],
+\end{equation}
+dove $\pi(t)=\prod_{j=0}^{n}(t-t_j)$ è il \textbf{polinomio nodale}
+e il punto $\xi(t)$ dipende da $t$ ma \textbf{non è noto} in generale.
+La formula~\eqref{eq:errore_troncamento} non è quindi direttamente
+calcolabile, ma permette di ricavare delle \textbf{limitazioni}.
+
+\paragraph{Limitazioni per eccesso e per difetto.}
+Posto
+\begin{equation}
+	m = \min_{t\in[a,b]} f^{(n+1)}(t), \qquad
+	M = \max_{t\in[a,b]} f^{(n+1)}(t),
+\end{equation}
+si ha $m \leq f^{(n+1)}(\xi(t)) \leq M$ per ogni $t$, quindi:
+\begin{itemize}
+	\item se $\pi(t) > 0$:
+	\begin{equation}
+		\frac{m\,\pi(t)}{(n+1)!} \;\leq\; E_n(t) \;\leq\;
+		\frac{M\,\pi(t)}{(n+1)!};
+	\end{equation}
+	\item se $\pi(t) < 0$:
+	\begin{equation}
+		\frac{m\,\pi(t)}{(n+1)!} \;\geq\; E_n(t) \;\geq\;
+		\frac{M\,\pi(t)}{(n+1)!}.
+	\end{equation}
+\end{itemize}
+In entrambi i casi si ricava la stima unificata in valore assoluto:
+\begin{equation}\label{eq:stima_troncamento}
+	\frac{|\pi(t)|}{(n+1)!}\cdot\min_{t\in[a,b]}\bigl|f^{(n+1)}(t)\bigr|
+	\;\leq\;
+	\bigl|E_n(t)\bigr|
+	\;\leq\;
+	\frac{|\pi(t)|}{(n+1)!}\cdot\max_{t\in[a,b]}\bigl|f^{(n+1)}(t)\bigr|.
+\end{equation}
+Il termine destro fornisce la \textbf{maggiorazione} usata in pratica.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Errore di propagazione}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Nella pratica i valori $y_i$ possono essere affetti da errori di misura o di
+arrotondamento. Supponiamo che al posto dei dati esatti $y_i$ siano disponibili
+i valori perturbati $\tilde{y}_i = y_i + \varepsilon_i$, con
+$|\varepsilon_i| \leq \varepsilon$ per ogni $i$. Il polinomio interpolatore
+perturbato è
+\begin{equation}
+	\tilde{f}(t) = \sum_{i=0}^{n} \tilde{y}_i\,\ell_i(t),
+\end{equation}
+e l'\textbf{errore di propagazione} risulta
+\begin{equation}
+	\tilde{f}(t) - f(t) = \sum_{i=0}^{n} \varepsilon_i\,\ell_i(t).
+\end{equation}
+Prendendo il valore assoluto e maggiorando si ottiene
+\begin{equation}\label{eq:errore_propagazione}
+	\bigl|\tilde{f}(t) - f(t)\bigr|
+	\;\leq\; \varepsilon \sum_{i=0}^{n} |\ell_i(t)|
+	\;=\; \varepsilon\,\Lambda_n(t),
+\end{equation}
+dove
+\begin{equation}
+	\Lambda_n(t) = \sum_{i=0}^{n} |\ell_i(t)|
+\end{equation}
+è la \textbf{funzione di Lebesgue}. La sua norma uniforme
+\begin{equation}
+	\Lambda_n = \max_{t \in [a,b]} \Lambda_n(t)
+\end{equation}
+è detta \textbf{costante di Lebesgue} e quantifica l'amplificazione massima
+degli errori sui dati: dalla~\eqref{eq:errore_propagazione} segue
+\begin{equation}
+	\|\tilde{f} - f\|_{\infty} \leq \varepsilon\,\Lambda_n.
+\end{equation}
+La costante di Lebesgue dipende esclusivamente dalla distribuzione dei nodi
+$t_0, \dots, t_n$ e cresce (spesso rapidamente) all'aumentare di $n$ per
+nodi equidistanti. La scelta dei \textbf{nodi di Chebyshev} rende
+$\Lambda_n$ quasi minima (cresce solo come $\log n$) e garantisce al contempo la miglior stima per l'errore di
+troncamento~\eqref{eq:stima_troncamento}.
+\subsection{Esercizio 5.1--5.2: Interpolazione di $g(t) = \frac{1}{2}\cos(2t)$}
+\label{sec:lagrange_esercizio}
+
+\textbf{Dati del problema.} Le tre misure campionate nell'intervallo $[-1, 1]$
+sono :
+\\
+$\{-0.208073,\; 0.50001,\; -0.208073\}$, acquisite nei nodi equidistanti
+$t_0 = -1$, $t_1 = 0$, $t_2 = 1$ (generati da \texttt{linspace(-1,1,3)}).
+La funzione vera è nota essere $g(t) = \frac{1}{2}\cos(2t)$.
+
+\textbf{Punto 5.1.} I tre polinomi base di Lagrange per $n = 2$ sono:
+\begin{align}
+	\ell_0(t) &= \frac{(t-t_1)(t-t_2)}{(t_0-t_1)(t_0-t_2)}
+	= \frac{(t-0)(t-1)}{(-1)(- 2)} = \frac{t(t-1)}{2}, \\[4pt]
+	\ell_1(t) &= \frac{(t-t_0)(t-t_2)}{(t_1-t_0)(t_1-t_2)}
+	= \frac{(t+1)(t-1)}{(1)(-1)} = -(t^2-1) = 1-t^2, \\[4pt]
+	\ell_2(t) &= \frac{(t-t_0)(t-t_1)}{(t_2-t_0)(t_2-t_1)}
+	= \frac{(t+1)(t-0)}{(2)(1)} = \frac{t(t+1)}{2}.
+\end{align}
+Il polinomio interpolatore è quindi:
+\begin{equation}\label{eq:p_esercizio}
+	p(t) = -0.208073\cdot\frac{t(t-1)}{2}
+	+ 0.50001\cdot(1-t^2)
+	- 0.208073\cdot\frac{t(t+1)}{2}.
+\end{equation}
+
+\textbf{Punto 5.2 — Maggiorazione dell'errore in $t = -0.5$.}
+Per la formula~\eqref{eq:stima_troncamento} con $n = 2$:
+\begin{itemize}
+	\item $f^{(3)}(t) = 4\sin(2t)$, quindi
+	$M_3 = \max_{[-1,1]}|f'''(t)| = 4$ (raggiunto in $t = \pi/4$, poiché $2t \in [-2,2]$ contiene $\pi/2$);
+	\item $\pi(-0.5) = (-0.5-(-1))\cdot(-0.5-0)\cdot(-0.5-1)
+	= (0.5)(-0.5)(-1.5) = 0.375$.
+\end{itemize}
+La maggiorazione vale:
+\begin{equation}
+	|f(-0.5) - p(-0.5)| \leq \frac{4}{6}\cdot 0.375 = 0.25.
+\end{equation}
+Il codice MATLAB al Listing~\ref{lst:lagrange} calcola e confronta l'errore
+effettivo con questa stima.
+
+\subsection{Implementazione MATLAB}
+\label{sec:lagrange_codice}
+
+\begin{lstlisting}[style=matlab,
+	caption={Interpolazione di Lagrange e stima dell'errore.},
+	label={lst:lagrange}]
+	clc; clear; close all;
+	
+	%% Dati del problema
+	t  = linspace(-1, 1, 3);           % Nodi: t0=-1, t1=0, t2=1
+	y  = [-0.208073, 0.50001, -0.208073]; % Valori campionati
+	
+	y0 = y(1); y1 = y(2); y2 = y(3);
+	x0 = t(1); x1 = t(2); x2 = t(3);
+	
+	%% Polinomi base di Lagrange (grado 2, tre nodi)
+	l0 = @(x) ((x-x1).*(x-x2)) / ((x0-x1)*(x0-x2));
+	l1 = @(x) ((x-x0).*(x-x2)) / ((x1-x0)*(x1-x2));
+	l2 = @(x) ((x-x0).*(x-x1)) / ((x2-x0)*(x2-x1));
+	
+	%% Polinomio interpolatore di Lagrange
+	p = @(x) y0*l0(x) + y1*l1(x) + y2*l2(x);
+	
+	%% Figura 1: punti + polinomio interpolatore
+	figure;
+	plot(t, y, 'ob--', 'LineWidth', 1.75);
+	hold on;
+	fplot(p, [x0, x2], 'r', 'LineWidth', 1.75);
+	hold off;
+	grid on;
+	title('Polinomio interpolatore di Lagrange');
+	legend('Punti', 'Polinomio interpolatore', 'Location', 'best');
+	
+	%% Funzione vera g(t) = (1/2)*cos(2t)
+	g = @(t) (1/2)*cos(2*t);
+	
+	%% Figura 2: punti + polinomio + funzione vera
+	figure;
+	plot(t, y, 'ob', 'LineWidth', 1.75);
+	hold on;
+	fplot(p, [x0, x2], 'r',  'LineWidth', 1.75);
+	fplot(g, [x0, x2], 'b-', 'LineWidth', 1.50);
+	hold off;
+	grid on;
+	title('Funzione vera e polinomio interpolatore di Lagrange');
+	legend('Punti','Polinomio interpolatore','Funzione vera','Location','best');
+	
+	%% Figura 3: errore puntuale e(t) = f(t) - p(t)
+	err = @(x) g(x) - p(x);
+	figure;
+	fplot(err, [x0, x2], 'r-', 'LineWidth', 2);
+	grid on;
+	title('Errore puntuale $e(t) = f(t) - p(t)$', 'Interpreter', 'latex');
+	xlabel('$t$', 'Interpreter', 'latex');
+	ylabel('$e(t)$', 'Interpreter', 'latex');
+	
+	%% Punto 5.2: errore effettivo in t = -0.5
+	fprintf('\nErrore effettivo in t=-0.5: |f(-0.5)-p(-0.5)| = %g\n', ...
+	abs(err(-0.5)));
+	fprintf('Maggiorazione teorica: <= %.4f\n', 4/6 * 0.375);
+\end{lstlisting}
+
+\begin{osservazione}
+	Le Figure~\ref{fig:lagrange_interp1}, \ref{fig:lagrange_interp2}
+	e~\ref{fig:lagrange_errore} mostrano i tre grafici prodotti dal codice:
+	i punti dati con il polinomio interpolatore (prima figura), il confronto con la
+	funzione vera $f(t) = \frac{1}{2}\cos(2t)$ (seconda) e l'errore puntuale
+	$e(t) = f(t) - p(t)$ sull'intero intervallo (terza). Si noti come l'errore
+	si annulli nei tre nodi di interpolazione (a meno dello scarto di $10^{-5}$ del dato $0.50001$ in $t_1$), in accordo con la
+	definizione stessa di polinomio interpolatore.
+\end{osservazione}
+\vspace{-2em}
+\begin{figure}[H]
+	\centering
+	\fbox{\begin{minipage}{0.88\linewidth}
+			\centering\vspace{8pt}
+			\includegraphics[width=\linewidth]{Polinomio_interpolatore_di_Lagrange.png}\\[4pt]
+			\textit{\footnotesize Punti campionati e polinomio interpolatore $p(t)$}
+			\vspace{8pt}
+	\end{minipage}}
+	\caption{Esercizio 5.1 --- Polinomio interpolatore di Lagrange sui tre punti
+		campionati nell'intervallo $[-1,\,1]$.}
+	\label{fig:lagrange_interp1}
+\end{figure}
+
+
+\begin{figure}[H]
+	\centering
+	\fbox{\begin{minipage}{0.88\linewidth}
+			\centering\vspace{8pt}
+			\includegraphics[width=\linewidth]{Funzione_e_polinomio_interpolatore_di_Lagrange_5_Approx.png}\\[4pt]
+			\textit{\footnotesize Confronto tra $p(t)$ (rosso) e la funzione vera
+				$f(t)=\frac{1}{2}\cos(2t)$ (blu)}
+			\vspace{8pt}
+	\end{minipage}}
+	\caption{Esercizio 5 --- Confronto tra il polinomio interpolatore $p(t)$
+		e la funzione vera $f(t) = \frac{1}{2}\cos(2t)$.}
+	\label{fig:lagrange_interp2}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\fbox{\begin{minipage}{0.88\linewidth}
+			\centering\vspace{8pt}
+			\includegraphics[width=\linewidth]{Errore_5_Approx.png}\\[4pt]
+			\textit{\footnotesize Errore puntuale $e(t) = f(t) - p(t)$, che si
+				annulla nei tre nodi di interpolazione (a meno di $10^{-5}$ in $t_1$)}
+			\vspace{8pt}
+	\end{minipage}}
+	\caption{Esercizio 5.2 --- Errore puntuale di interpolazione $e(t) = f(t)-p(t)$.
+		L'errore si annulla in $t_0,t_1,t_2$ e raggiunge il massimo tra un nodo
+		e l'altro.}
+	\label{fig:lagrange_errore}
+\end{figure}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	\section{Interpolazione con \texttt{interp1}: Metodi a Confronto}
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Idea del metodo}
+	
+	La funzione \texttt{interp1} di MATLAB calcola valori interpolati di una
+	funzione campionata in un insieme di nodi, restituendo una curva che passa
+	per tutti i punti dati. A differenza del polinomio interpolatore globale di
+	Lagrange, \texttt{interp1} offre diversi \textbf{schemi locali} che evitano
+	il fenomeno di Runge — l'oscillazione selvaggia che affligge i polinomi di
+	alto grado su nodi equidistanti.
+	
+	La sintassi generale è:
+	\begin{center}
+		\texttt{yi = interp1(Xnodi, Fnodi, xx, 'metodo')}
+	\end{center}
+	dove \texttt{Xnodi}, \texttt{Fnodi} sono i nodi e i valori campionati,
+	\texttt{xx} è il vettore dei punti in cui si valuta l'interpolante e
+	\texttt{'metodo'} specifica lo schema adottato. I quattro metodi principali
+	sono descritti nella tabella seguente.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{llcc}
+			\toprule
+			\textbf{Metodo} & \textbf{Descrizione} & \textbf{Continuità} & \textbf{Costo} \\
+			\midrule
+			\texttt{'linear'}  & Raccordo lineare tra nodi adiacenti
+			& $C^0$ & $\mathcal{O}(n)$ \\
+			\texttt{'spline'}  & Spline cubica con condizioni \emph{not-a-knot}
+			& $C^2$ & $\mathcal{O}(n)$ \\
+			\texttt{'pchip'}   & Cubica monotona (preserva monotonia locale)
+			& $C^1$ & $\mathcal{O}(n)$ \\
+			\texttt{polyfit}   & Polinomio globale di grado $N-1$
+			& $C^\infty$ & $\mathcal{O}(n^3)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\begin{osservazione}
+		La funzione campionata nell'esercizio è
+		$f(x) = \dfrac{1}{1+x^2}$, nota come \textbf{funzione di Runge},
+		scelta appositamente per illustrare le differenze tra i metodi. Con soli
+		$N = 5$ nodi equidistanti su $[-5, 5]$, il polinomio globale di grado 4
+		(\texttt{polyfit}) produce oscillazioni visibili agli estremi, mentre la
+		spline e la \texttt{pchip} rimangono molto più vicine alla funzione vera.
+		La \texttt{pchip} (Piecewise Cubic Hermite Interpolating Polynomial)
+		sacrifica un grado di regolarità rispetto alla spline ($C^1$ anziché $C^2$)
+		per garantire la \textbf{monotonia locale} tra i nodi.
+	\end{osservazione}
+	
+	\subsection{Implementazione MATLAB}
+	\label{sec:interp1_codice}
+	
+	\begin{lstlisting}[style=matlab,
+		caption={Confronto tra metodi di interpolazione con \texttt{interp1}.},
+		label={lst:interp1}]
+		clc; clear; close all;
+		
+		%% Funzione e nodi di campionamento
+		f = @(x) 1./(1 + x.^2);   % Funzione di Runge
+		
+		N = 5;
+		a = -5;  b = 5;
+		Xnodi = linspace(a, b, N);
+		Fnodi = f(Xnodi);
+		
+		%% Griglia fine per la valutazione delle funzioni approssimanti
+		xx = linspace(a, b);   % 100 punti equidistanti (default di linspace)
+		
+		%% Quattro schemi di interpolazione a confronto
+		% --- Raccordo lineare: raccorda i nodi con segmenti di retta ---
+		linear_f = interp1(Xnodi, Fnodi, xx, 'linear');
+		
+		% --- Spline cubica: massima regolarita' (C^2), condizioni not-a-knot ---
+		spline_f = interp1(Xnodi, Fnodi, xx, 'spline');
+		
+		% --- pchip: cubica monotona per tratti (C^1), preserva la forma locale ---
+		pchip_f  = interp1(Xnodi, Fnodi, xx, 'pchip');
+		
+		% --- Polinomio globale: polyfit restituisce i coefficienti del polinomio
+		%     di grado N-1 che passa per tutti gli N nodi (Lagrange numerico) ---
+		a_coeff   = polyfit(Xnodi, Fnodi, N-1);
+		polyfit_f = polyval(a_coeff, xx);
+		
+		%% Grafico comparativo
+		figure;
+		plot(Xnodi, Fnodi, 'ok', 'LineWidth', 3.5, 'DisplayName', 'Dati');
+		hold on;
+		fplot(f, [a, b], 'LineWidth', 1.5, 'DisplayName', 'f(x)');
+		plot(xx, linear_f,  'LineWidth', 1.5, 'DisplayName', 'Linear');
+		plot(xx, spline_f,  'LineWidth', 1.5, 'DisplayName', 'Spline');
+		plot(xx, pchip_f,   'LineWidth', 1.5, 'DisplayName', 'pchip');
+		plot(xx, polyfit_f, 'LineWidth', 1.5, 'DisplayName', 'Polyfit');
+		hold off;
+		legend('Location', 'best');
+		title('Metodi di interpolazione a confronto');
+		xlabel('Asse X');  ylabel('Asse Y');
+		grid on;
+		
+		exportgraphics(gcf, ...
+		'Grafico_function_di_interpolazione_a_confronto.png', ...
+		'Resolution', 600);
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\begin{minipage}{0.92\linewidth}
+				\centering\vspace{10pt}
+				\includegraphics[width=\linewidth]{Grafico_function_di_interpolazione_a_confronto.png}\\[5pt]
+				\textit{\footnotesize Nodi campionati (cerchi neri), $f(x)$ vera,
+					raccordo lineare, spline cubica, pchip e polinomio globale (polyfit)}
+				\vspace{10pt}
+		\end{minipage}}
+		\caption{Confronto tra i quattro metodi di interpolazione sulla funzione
+			di Runge $f(x)=1/(1+x^2)$ con $N=5$ nodi equidistanti su $[-5,5]$.
+			La spline e la \texttt{pchip} restano più vicine a $f$; il polinomio
+			globale (\texttt{polyfit}) mostra oscillazioni agli estremi
+			dell'intervallo.}
+		\label{fig:interp1_confronto}
+	\end{figure}
+	
+	% Preambolo richiesto:
+%   \usepackage{booktabs, tabularx, array, enumitem, float, xcolor}
+\section{Tabella riepilogativa: Approssimazione e Interpolazione}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{2.1}
+\setlength{\aboverulesep}{5pt}
+\setlength{\belowrulesep}{5pt}
+\setlength{\extrarowheight}{4pt}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash}p{2.1cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{4.4cm}
+  >{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+\rowcolor{gray!15}
+\textbf{Metodo} & \textbf{Sintassi MATLAB / Formula} & \textbf{Da ricordare} & \textbf{Errore} \\
+\midrule
+
+\textbf{polyfit}\newline \textit{+ polyval}
+  & \texttt{p = polyfit(x, y, n)}\newline\smallskip
+    \texttt{y = polyval(p, x)}\newline\smallskip
+    Minimizza $\displaystyle\sum_i\bigl(y_i - p(x_i)\bigr)^2$
+  & \begin{itemize}[nosep, leftmargin=*, itemsep=3pt]
+      \item $n{+}1$ coeff.\ ordine decrescente:\newline
+            \texttt{p(1)}$\;\to\; x^n$,\quad \texttt{p(end)}$\;\to\;$costante
+      \item $n=1$: retta di regressione
+      \item $n$ grande: rischio \textbf{fenomeno di Runge}
+    \end{itemize}
+  & Minimi quadrati;\newline\smallskip
+    non passa per\newline i punti \\
+\midrule
+
+\textbf{Interp.\ trig.}
+  & Nodi: $x_i = \dfrac{2\pi i}{n+1}$,\quad $i=0,\ldots,n$\newline\smallskip
+    $a_k = \dfrac{2}{n+1}\displaystyle\sum_i y_i\cos(kx_i)$\newline\smallskip
+    $b_k = \dfrac{2}{n+1}\displaystyle\sum_i y_i\sin(kx_i)$\newline\smallskip
+    $T_n = \tfrac{a_0}{2}+\displaystyle\sum_{k=1}^{M-1}(a_k\cos kx+b_k\sin kx)+c_M\cos Mx$
+  & \begin{itemize}[nosep, leftmargin=*, itemsep=3pt]
+      \item Dispari $n{+}1=2M{+}1$:\newline $c_M = a_M$, più il termine $b_M\sin Mx$
+      \item Pari $n{+}1=2M$:\newline $c_M = a_M/2$ \quad(Nyquist)
+    \end{itemize}
+  & Interpolazione\newline esatta:\newline\smallskip
+    $T_n(x_i)=y_i$\newline $\forall\,i$ \\
+\midrule
+
+\textbf{Lagrange}
+  & $p(t)=\displaystyle\sum_{i=0}^{n} y_i\,\ell_i(t)$\newline\smallskip
+    $\ell_i(t)=\displaystyle\prod_{j\neq i}\dfrac{t-t_j}{t_i-t_j}$
+  & \begin{itemize}[nosep, leftmargin=*, itemsep=3pt]
+      \item $\ell_i(t_i)=1$,\quad $\ell_i(t_j)=0$ per $j\neq i$
+      \item Unico polinomio di grado $\leq n$\newline per $n{+}1$ nodi distinti
+      \item Nodi equidistanti + $n$ grande:\newline \textbf{fenomeno di Runge}
+    \end{itemize}
+  & $\dfrac{M_{n+1}}{(n+1)!}\,|\omega(t)|$\newline\smallskip
+    con\newline
+    $M_{n+1}=\max|g^{(n+1)}|$ \\
+\midrule
+
+\textbf{interp1}\newline \textit{4 metodi}
+  & \texttt{yi = interp1(Xn, Fn, xx, 'met')}\newline\smallskip
+    \texttt{'linear'}\;$C^0$ \;/\;
+    \texttt{'spline'}\;$C^2$ \;/\;
+    \texttt{'pchip'}\;$C^1$
+  & \begin{itemize}[nosep, leftmargin=*, itemsep=3pt]
+      \item \texttt{linear}: semplice, no Runge
+      \item \texttt{spline}: massima regolarità
+      \item \texttt{pchip}: preserva monotonia locale;\newline
+            più robusto di \texttt{spline} sulle oscillazioni
+    \end{itemize}
+  & \texttt{linear}: $\mathcal{O}(h^2)$\newline\smallskip
+    \texttt{spline}: $\mathcal{O}(h^4)$\newline\smallskip
+    \texttt{pchip}: $\mathcal{O}(h^2)$--$\mathcal{O}(h^3)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Riepilogo approssimazione e interpolazione.
+  $\omega(t)=\prod_{j}(t-t_j)$: polinomio nodale;\;
+  $h$: ampiezza massima del sottointervallo per i metodi \texttt{interp1}.}
+\label{tab:riepilogo_appross}
+\end{table}

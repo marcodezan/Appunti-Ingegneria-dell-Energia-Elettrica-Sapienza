@@ -1,0 +1,34 @@
+% Consegna dell'esempio l1111:es:ugello (lezione dell'11/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Acqua fluisce in un ugello che riduce il diametro.
+\begin{itemize}[nosep]
+  \item velocità all'ingresso $V_1=\qty{3}{\metre\per\second}$, uniforme sulla sezione;
+  \item diametro d'ingresso $D_1=\qty{10}{\centi\metre}$, d'uscita $D_2=\qty{2}{\centi\metre}$;
+  \item moto stazionario.
+\end{itemize}
+
+\richiesta La velocità $V_2$ con cui l'acqua esce dall'ugello e la portata $Q$, ricavate dal bilancio della massa in forma integrale.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \path[fill=acqua] (0,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25) -- (5.6,0.25) -- (4.8,0.25) .. controls (3.6,0.25) and (3.2,1) .. (2,1) -- (0,1) -- cycle;
+  \path[fill=acqua] (-0.6,-1) rectangle (0,1);
+  \draw[parete] (-0.6,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25);
+  \draw[parete] (-0.6,1) -- (2,1) .. controls (3.2,1) and (3.6,0.25) .. (4.8,0.25) -- (5.6,0.25);
+  \draw[asse] (-0.8,0) -- (6.6,0);
+  \foreach \y in {-0.55,-0.2,0.2,0.55}
+    \draw[flusso, colLam] (-1.35,\y) -- (-0.7,\y);
+  \node[etichetta, text=colLam, left] at (-1.4,0.375) {$V_1$};
+  \draw[flusso, colLam] (5.7,0.12) -- (6.5,0.12) node[above, etichetta, text=colLam] {$V_2$};
+  \draw[quota] (1.1,-1) -- node[right, etichetta, pos=0.25] {$D_1$} (1.1,1);
+  \draw[quota] (5.05,-0.25) -- (5.05,0.25);
+  \node[etichetta, right] at (4.95,0.75) {$D_2$};
+  \draw[richiamo] (5.05,0.25) -- (5.0,0.6);
+\end{tikzpicture}
+\captionof{figure}{Ugello con velocità uniforme all'ingresso.}
+\conslabel{l1111:fig:ugello-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_2=V_1(D_1/D_2)^2=\qty{75}{\metre\per\second}$; $Q\simeq\qty{0.0236}{\cubic\metre\per\second}$.}

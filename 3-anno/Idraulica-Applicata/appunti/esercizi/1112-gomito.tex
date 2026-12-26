@@ -1,0 +1,31 @@
+% Consegna dell'esempio l1112:es:gomito (lezione del 12/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un gomito a mezza circonferenza giace in un piano verticale. L'acqua entra orizzontalmente in basso ed esce in atmosfera in alto, con velocità di verso opposto.
+\begin{itemize}[nosep]
+  \item raggio dell'asse del gomito $r_0=\qty{35}{\centi\metre}$; diametro $\phi=\qty{100}{\milli\metre}$;
+  \item portata $Q=\qty{25}{\litre\per\second}$ (non scritta negli appunti: è quella dell'esercizio dell'11 novembre);
+  \item fluido inviscido, moto stazionario, profilo di velocità uniforme sulle sezioni.
+\end{itemize}
+
+\richiesta La forza $\vec F$ che la corrente esercita sul gomito: componenti, modulo e direzione.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (C) at (0,1.75);
+  \path[fill=acqua] (-2.6,-0.25) -- (0,-0.25) arc[start angle=-90, end angle=90, radius=2.0] -- (0,3.25) arc[start angle=90, end angle=-90, radius=1.5] -- (-2.6,0.25) -- cycle;
+  \fill[acqua!80] (-1.4,3.28) rectangle (0,3.72);
+  \draw[acquascura] (-1.4,3.28) -- (0,3.28) (-1.4,3.72) -- (0,3.72);
+  \draw[parete] (-2.6,-0.25) -- (0,-0.25) arc[start angle=-90, end angle=90, radius=2.0];
+  \draw[parete] (-2.6,0.25) -- (0,0.25) arc[start angle=-90, end angle=90, radius=1.5];
+  \draw[asse] (-2.6,0) -- (0,0) arc[start angle=-90, end angle=90, radius=1.75] -- (-1.4,3.5);
+  \draw[colQuota, dashed] (0,0) -- (C) -- (0,3.5);
+  \draw[quota] (C) -- node[above, etichetta, sloped] {$r_0$} ($(C)+(25:1.75)$);
+  \draw[flusso] (-3.5,0) -- (-2.75,0) node[pos=0, left, etichetta] {$Q$};
+  \draw[flusso] (-1.5,3.5) -- (-2.3,3.5) node[left, etichetta] {atmosfera};
+  \draw[quota] (-1.6,-0.25) -- node[left, etichetta] {$\phi$} (-1.6,0.25);
+\end{tikzpicture}
+\captionof{figure}{Gomito a \ang{180} in un piano verticale che scarica in atmosfera.}
+\conslabel{l1112:fig:gomito-consegna}
+\end{minipage}\end{center}
+
+\risultati{$p_1=2r_0\gamma$, $p_1A\simeq\qty{53.9}{\newton}$, $\rho V^2A\simeq\qty{79.6}{\newton}$, $G\simeq\qty{84.7}{\newton}$; $F_x\simeq\qty{213}{\newton}$ (verso l'esterno della curva), $F_z\simeq\qty{-84.7}{\newton}$, $\lvert\vec F\rvert\simeq\qty{229}{\newton}$, circa \ang{22} sotto l'orizzontale.}

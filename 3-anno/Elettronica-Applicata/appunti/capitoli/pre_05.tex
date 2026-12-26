@@ -1,0 +1,874 @@
+% Il diodo e lo Zener (lezioni precedenti al 29 ottobre 2026).
+% Fonte: Lezioni/Prima_del_29_ottobre/Lezione.pdf, p. 9, 10, 11 fino all'esempio con Thévenin, circuito con diodo di p. 4.
+% Verifica e risposte di Marco in verifica_pre_05.md e stato_pre_05.json.
+% Le macro definite qui restano locali al capitolo.
+
+\lezione{Prima del 29 ottobre 2026}{Il diodo e lo Zener}
+
+\ctikzset{bipoles/length=1.1cm}
+\tikzset{
+  tens/.style={-{Stealth[length=2mm]}, thin},
+  nodo/.style={font=\small, blu},
+  guida/.style={thin, grigio, dashed},
+  asse/.style={-{Stealth[length=2mm]}, semithick},
+  car/.style={very thick, verde},
+  carico/.style={thick, blu},
+  corr/.style={very thick, rosso},
+  tacca/.style={font=\scriptsize},
+  nome/.style={font=\small},
+}
+% aggiunte del redattore: in corsivo nel testo, senza riquadro
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+
+% Caratteristica, onda triangolare con l'asse dei tempi verso il basso, corrente nel tempo.
+% Tensioni in unità di V_P, correnti in unità di V_P/R, tempi in quarti di periodo.
+% [#1] posizione delle etichette sull'asse, #2 soglia positiva, #3 soglia negativa in modulo (2 se non c'è),
+% #4 e #5 etichette delle due soglie, #6 segno della prima semionda (1 o -1)
+\newcommand{\altopiano}{0.95}  % altezza del disegno sopra l'asse
+\newcommand{\sotto}{0.15}      % altezza del disegno sotto l'asse
+\newcommand{\unI}{2.05cm}      % unità delle correnti
+\newcommand{\unT}{0.62cm}      % unità dei tempi sull'onda verticale
+% estremo superiore delle linee tratteggiate dell'onda, fino all'asse V o fino alla fine della caratteristica
+\newcommand{\finoV}{-scalar((\sotto*\unI+0.45cm)/\unT)}
+\newcommand{\finoC}{-scalar(0.45cm/\unT)}
+\newcommand{\proiezione}[6][below right]{%
+  \begin{scope}[x=1.9cm, y=\unI]
+    \draw[asse] (-1.3,0) -- (1.5,0) node[nome, right]{$V$};
+    \draw[asse] (0,-\sotto) -- (0,\altopiano+0.1) node[nome, right]{$I$};
+    \ifdim #3pt<1pt
+      \draw[car] (-#3,-\sotto) -- (-#3,0) -- (#2,0) -- (#2,\altopiano);
+      \node[tacca, above, verde] at (-#3,0.01) {#5};
+    \else
+      \draw[car] (-1.2,0) -- (#2,0) -- (#2,\altopiano);
+    \fi
+    \draw (1,0.03) -- (1,-0.03);
+    \node[tacca, #1, inner sep=1.5pt] at (1,-0.03) {$V_P$};
+    \node[tacca, #1, inner sep=1.5pt, verde] at (#2,-0.03) {#4};
+  \end{scope}
+  \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+    \draw[asse] (0,0) -- (0,4.6) node[nome, right]{$t$};
+    \draw[carico] (0,0) -- (#6,1) -- (0,2) -- (-#6,3) -- (0,4);
+  \end{scope}
+  \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+    \draw[asse] (-0.3,0) -- (4.7,0) node[nome, right]{$t$};
+    \draw[asse] (0,-\sotto) -- (0,\altopiano+0.1) node[nome, right]{$I$};
+  \end{scope}}
+
+Fra gli elementi in retroazione usati per calcolare il logaritmo di una tensione c'era un bipolo con la corrente esponenziale (sezione~\ref{p01:sec:logexp}). Quel bipolo è il \emph{diodo}. In generale lo si usa per un motivo più semplice, cioè perché lascia passare la corrente in un verso e la ferma nell'altro. È un dispositivo non lineare, quindi la sovrapposizione degli effetti non vale più, e il primo problema è trovarne un modello con cui i circuiti si risolvano a mano.
+
+\section{Il diodo e i suoi modelli}
+\label{p05:sec:modelli}
+% ==================================================================
+
+I due terminali del diodo si chiamano \emph{anodo} e \emph{catodo}. La freccia del simbolo va dal primo al secondo e indica il verso in cui la corrente può scorrere. La tensione $V_D$ si prende positiva sull'anodo (figura~\ref{p05:fig:modelli}\,(a)). Il diodo \emph{ideale} è un interruttore comandato dal segno della tensione,
+\begin{equation}
+  \begin{cases}
+    V_D = 0 & \text{se } I > 0 ,\\
+    I = 0 & \text{se } V_D < 0 .
+  \end{cases}
+  \label{p05:eq:ideale}
+\end{equation}
+Quando conduce è un cortocircuito, quando è spento è un circuito aperto, e la sua caratteristica è formata da due semirette (figura~\ref{p05:fig:modelli}\,(b)).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[Do, i>^=$I$] (2.6,0);
+      \node[tacca, below] at (0.35,-0.1) {anodo};
+      \node[tacca, below] at (2.3,-0.1) {catodo};
+      \draw[tens] (2.1,-0.75) -- node[below, nome]{$V_D$} (0.5,-0.75);
+      \path (0,-1.5);
+    \end{circuitikz}
+    \caption{Il simbolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[asse] (-1.1,0) -- (1.7,0) node[nome, below]{$V_D$};
+      \draw[asse] (0,-0.5) -- (0,2.2) node[nome, right]{$I$};
+      \draw[car] (-1,0) -- (0,0) -- (0,1.85);
+    \end{tikzpicture}
+    \caption{Diodo ideale.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[asse] (-1.1,0) -- (1.7,0) node[nome, below]{$V_D$};
+      \draw[asse] (0,-0.5) -- (0,2.2) node[nome, right]{$I$};
+      \draw[car] plot[domain=-1:1.03, samples=60] (\x,{0.065*(exp(3.3*\x)-1)});
+    \end{tikzpicture}
+    \caption{Diodo reale.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[asse] (-1.1,0) -- (1.7,0) node[nome, below]{$V_D$};
+      \draw[asse] (0,-0.5) -- (0,2.2) node[nome, right]{$I$};
+      \draw[car] (-1,0) -- (0.7,0) -- (0.7,1.85);
+      \node[tacca, below, verde] at (0.7,0) {$V_\gamma$};
+    \end{tikzpicture}
+    \caption{Modello con soglia.}
+  \end{subfigure}
+  \caption{Il diodo, la sua caratteristica e le due approssimazioni a tratti.}
+  \label{p05:fig:modelli}
+\end{figure}
+
+Nel diodo reale la corrente cresce con gradualità, seguendo la curva della figura~\ref{p05:fig:modelli}\,(c). Il modello che useremo sta a metà fra i due. Si tiene la forma ad angolo del diodo ideale, ma la semiretta verticale si sposta dall'origine alla tensione di soglia $V_\gamma$, che per il silicio vale circa \SI{0.6}{\volt} (figura~\ref{p05:fig:modelli}\,(d)),
+\begin{equation}
+  \begin{cases}
+    V_D = V_\gamma & \text{se } I > 0 ,\\
+    I = 0 & \text{se } V_D < V_\gamma .
+  \end{cases}
+  \label{p05:eq:soglia}
+\end{equation}
+Per ogni corrente positiva il diodo si comporta quindi come un generatore di tensione che vale $V_\gamma$, e sotto la soglia come un circuito aperto. In entrambi i casi il circuito che resta è lineare.
+
+\section{La retta di carico}
+\label{p05:sec:carico}
+% ==================================================================
+
+\subsection{Il diodo in serie a una resistenza}
+
+Nel circuito della figura~\ref{p05:fig:carico}\,(a) il generatore, la resistenza e il diodo formano una sola maglia, percorsa dalla corrente $I$. L'equazione della maglia è $V_{IN} - RI = V_D$, da cui
+\begin{equation}
+  I = \frac{V_{IN}-V_D}{R} .
+  \label{p05:eq:carico}
+\end{equation}
+Sul piano della caratteristica questa è una retta, che si chiama \emph{retta di carico}. Contiene tutte le coppie $(V_D, I)$ permesse dal generatore e dalla resistenza, mentre la caratteristica contiene quelle permesse dal diodo. La soluzione è il loro punto d'incontro. La retta taglia l'asse delle tensioni in $V_{IN}$, dove la corrente è nulla, e quello delle correnti in $V_{IN}/R$, dove tutta la tensione cade sulla resistenza.%
+\footnote{Negli appunti questa retta è disegnata in salita. La~\eqref{p05:eq:carico} ha pendenza $-1/R$, quindi scende. L'etichetta della tensione d'ingresso è segnata nel punto giusto, a destra della soglia, dove la retta taglia l'asse. Sotto il tratto verticale è scritto $V_D$ al posto di $V_\gamma$.}
+Se $V_{IN}$ supera la soglia l'incontro avviene sul tratto verticale e
+\begin{equation}
+  I = \frac{V_{IN}-V_\gamma}{R} ,
+  \label{p05:eq:corrente}
+\end{equation}
+altrimenti avviene su quello orizzontale e la corrente è zero.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \path (0,-0.15) (0,3.0);
+      \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.3) to[R, l=$R$] (2.4,2.3) to[Do] (2.4,0) -- (0,0);
+      \node[nome] at (2.15,1.65) {$+$};
+      \node[nome] at (2.15,0.65) {$-$};
+      \draw[tens] (2.95,0.5) -- node[right]{$V_D$} (2.95,1.8);
+    \end{circuitikz}
+
+    \medskip
+    \begin{tikzpicture}
+      \draw[asse] (-0.9,0) -- (3.0,0) node[nome, below]{$V_D$};
+      \path (0,-1.45) (0,2.45);
+      \draw[asse] (0,-1.3) -- (0,2.2) node[nome, right]{$I$};
+      \draw[car] (-0.8,0) -- (0.7,0) -- (0.7,2.0);
+      \draw[carico] (-0.14,1.915) -- (2.42,-0.18);
+      \fill[rosso] (0.7,1.2273) circle (2pt);
+      \draw[guida] (0,1.2273) -- (0.7,1.2273);
+      \node[tacca, left] at (-0.02,1.12) {$\dfrac{V_{IN}-V_\gamma}{R}$};
+      \node[tacca, left] at (-0.12,1.85) {$V_{IN}/R$};
+      \node[tacca, below, verde] at (0.7,0) {$V_\gamma$};
+      \node[tacca, above right, inner sep=2pt] at (2.2,0) {$V_{IN}$};
+      \legenda{\voce{very thick, verde}{diodo}\quad \voce{thick, blu}{retta di carico}\\
+        \vocep{rosso}{soluzione}}
+    \end{tikzpicture}
+    \caption{Diodo diretto.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \path (0,-0.15) (0,3.0);
+      \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.3) to[R, l=$R$] (2.4,2.3);
+      \draw (0,0) -- (2.4,0) to[Do] (2.4,2.3);
+      \draw[tens] (2.95,0.5) -- node[right]{$V$} (2.95,1.8);
+    \end{circuitikz}
+
+    \medskip
+    \begin{tikzpicture}
+      \draw[asse] (-1.9,0) -- (2.1,0) node[nome, below]{$V$};
+      \path (0,-1.45) (0,2.45);
+      \draw[asse] (0,-1.3) -- (0,2.2) node[nome, right]{$I$};
+      \draw[car] (1.75,0) -- (-0.7,0) -- (-0.7,-1.25);
+      \draw[carico] (-0.8,1.5) node[tacca, above]{$V_{IN}>0$} -- (1.36,-0.12);
+      \draw[carico] (-1.8,0.075) -- (-0.1,-1.2) node[tacca, above right, inner sep=1.5pt, xshift=5pt]{$V_{IN}<-V_\gamma$};
+      \fill[rosso] (-0.7,-0.75) circle (2pt) (1.2,0) circle (2pt);
+      \node[tacca, above, verde] at (-0.7,0) {$-V_\gamma$};
+      \legenda{\voce{very thick, verde}{diodo}\quad \voce{thick, blu}{rette di carico}\\
+        \vocep{rosso}{soluzione}}
+    \end{tikzpicture}
+    \caption{Diodo rovesciato.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \path (0,-0.15) (0,3.0);
+      \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.3) to[Do] (2.4,2.3) to[R, l=$R$] (2.4,0) -- (0,0);
+    \end{circuitikz}
+
+    \medskip
+    \begin{tikzpicture}
+      \draw[asse] (-0.7,0) -- (3.2,0) node[nome, below]{$V$};
+      \path (0,-1.45) (0,2.45);
+      \draw[asse] (0,-1.3) -- (0,2.2) node[nome, right]{$I$};
+      \draw[carico] (-0.5,-0.4) -- (2.45,1.96) node[tacca, above left, inner sep=1pt]{$I=\frac{V}{R}$};
+      \draw[car] (2.9,0) -- (1.5,0) -- (1.5,1.95);
+      \fill[rosso] (1.5,1.2) circle (2pt);
+      \node[tacca, below, verde] at (1.35,0) {$V_{IN}-V_\gamma$};
+      \draw (2.4,0.07) -- (2.4,-0.07) node[tacca, below]{$V_{IN}$};
+      \legenda{\voce{very thick, verde}{diodo}\quad \voce{thick, blu}{legge di Ohm}\\
+        \vocep{rosso}{soluzione}}
+    \end{tikzpicture}
+    \caption{Resistenza dopo il diodo.}
+  \end{subfigure}
+  \caption{Tre circuiti con un diodo e la loro soluzione grafica. In verde la caratteristica del diodo, in blu quella della parte lineare, in rosso la soluzione.}
+  \label{p05:fig:carico}
+\end{figure}
+
+\subsection{Il diodo rovesciato}
+
+Se il diodo viene girato (figura~\ref{p05:fig:carico}\,(b)) l'anodo sta in basso, e la maglia diventa
+\begin{equation}
+  V_{IN} - RI = -V_D .
+\end{equation}
+Conviene lasciare sull'asse la tensione del nodo in alto, che vale $V = -V_D$. In queste coordinate la retta di carico è la stessa di prima, mentre la caratteristica risulta ruotata di mezzo giro. Con $V_{IN}$ positiva la retta incontra il tratto orizzontale e non scorre corrente. Perché il diodo si accenda bisogna che $V_{IN}$ scenda sotto $-V_\gamma$, e allora%
+\footnote{Negli appunti la retta con $V_{IN}<0$ taglia l'asse poco a destra di $-V_\gamma$, dove il diodo è ancora spento. Qui è spostata più a sinistra, in modo che mostri il caso in cui conduce. La formula degli appunti è $(V_{IN}+V_D)/R$, e coincide con questa perché in conduzione $V_D = V_\gamma$.}
+\begin{equation}
+  I = \frac{V_{IN}+V_\gamma}{R} < 0 .
+  \label{p05:eq:rovesciato}
+\end{equation}
+La corrente è negativa perché attraversa la resistenza nel verso opposto a quello scelto.
+
+\subsection{La resistenza a valle del diodo}
+
+Lo stesso metodo funziona se interessa la tensione sulla resistenza (figura~\ref{p05:fig:carico}\,(c)). Dalla maglia $V_{IN} - V_D - RI = 0$ si ricava
+\begin{equation}
+  RI = V_{IN} - V_D .
+\end{equation}
+Ora sull'asse c'è la tensione $V$ ai capi di $R$, e la retta che passa per l'origine è semplicemente la legge di Ohm, $I = V/R$. Il generatore e il diodo, visti insieme dalla resistenza, danno il tratto verticale in $V_{IN}-V_\gamma$, dove il diodo conduce, e quello orizzontale alla sua destra, dove è spento.%
+\footnote{Negli appunti è disegnato solo il tratto verticale. Quello orizzontale corrisponde a $V > V_{IN}-V_\gamma$, cioè a $V_D < V_\gamma$.}
+La resistenza riceve la tensione del generatore diminuita della soglia.
+
+\section{Dalla legge esponenziale alla soglia}
+\label{p05:sec:esponenziale}
+% ==================================================================
+
+La curva del diodo reale ha un'espressione semplice,
+\begin{equation}
+  I = I_0\left(e^{V/V_T}-1\right) ,
+  \qquad
+  V_T = \frac{kT}{q} ,
+  \label{p05:eq:diodo}
+\end{equation}
+dove $V_T$ dipende solo dalla temperatura, e a \SI{300}{\kelvin} vale circa \SI{26}{\milli\volt}. Quando $V$ supera $3V_T$ l'esponenziale è già molto più grande di 1, e si può scrivere $I \simeq I_0\,e^{V/V_T}$. Quando invece $V$ è negativa, di nuovo di qualche $V_T$ almeno, l'esponenziale diventa trascurabile e resta $I \simeq -I_0$. Il diodo spento lascia quindi passare una piccola corrente di dispersione (figura~\ref{p05:fig:esponenziale}\,(a)), che è di circa 9 ordini di grandezza più piccola della corrente massima $I_{max}$ che il diodo può portare.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.28\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[asse] (-1.8,0) -- (1.9,0) node[nome, below]{$V$};
+      \draw[asse] (0,-1.2) -- (0,3.2) node[nome, right]{$I$};
+      \draw[carico, very thick] plot[domain=-1.7:1.45, samples=70] (\x,{0.28*(exp(1.65*\x)-1)});
+      \draw[guida] (-1.7,-0.28) -- (0,-0.28);
+      \draw[tens] (-1.3,0.45) -- (-1.3,0.03);
+      \draw[tens] (-1.3,-0.72) -- (-1.3,-0.31);
+      \node[tacca, below] at (-1.3,-0.7) {$I_0$};
+    \end{tikzpicture}
+    \caption{La legge del diodo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.34\textwidth}
+    \centering
+    % I_0 = 1 nA: log10|I| = -9 + log10|exp(V/V_T)-1|, V in decimi di volt
+    \begin{tikzpicture}[x=0.42cm, y=0.33cm]
+      \draw[asse] (-3.2,0) -- (7.4,0) node[nome, below]{$V$};
+      \draw[asse] (0,-11.6) -- (0,2.4) node[nome, right]{$\log|I|$};
+      \draw[carico, very thick] plot[domain=-3:-0.02, samples=160] (\x,{-9+ln(1-exp(3.868*\x))/2.302585});
+      \draw[carico, very thick] plot[domain=0.02:5.7, samples=220] (\x,{-9+(3.868*\x+ln(1-exp(-3.868*\x)))/2.302585});
+      \draw[guida] (0,-9) -- (1.2,-6.98);
+      \foreach \d in {-1,...,-9} \draw (-0.12,\d) -- (0.12,\d);
+      \node[tacca, above left, inner sep=1.5pt] at (0,0) {\SI{1}{\ampere}};
+      \node[tacca, left] at (-0.1,-1.2) {\SI{0.1}{\ampere}};
+      \node[tacca, above] at (-2,-9) {$\log I_0$};
+      \path (0,-12.2);
+    \end{tikzpicture}
+    \caption{Scala logaritmica, $I_0 = \SI{1}{\nano\ampere}$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.34\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.42cm, y=1.75cm]
+      \draw[asse] (-3.3,0) -- (7.4,0) node[nome, below]{$V$};
+      \draw[asse] (0,-0.95) -- (0,1.45) node[nome, right]{$I$};
+      \draw[car] (-1.5,0) -- (4.2,0);
+      \draw[car] (-1.9,0) -- (-2.6,0) .. controls (-2.75,0) and (-2.8,-0.02) .. (-2.8,-0.12) -- (-2.8,-0.9);
+      \draw[thin] (-1.8,-0.07) -- (-1.6,0.07) (-1.6,-0.07) -- (-1.4,0.07);
+      \draw[carico, very thick] plot[domain=4.0:5.42, samples=60] (\x,{exp(3.868*\x-20.723)});
+      \draw[corr] (5.0,0) -- (5.0,1.3);
+      \fill[blu] (4.762,0.1) circle (1.6pt) (5.357,1) circle (1.6pt);
+      \draw[guida] (0,1) -- (5.357,1) (0,0.1) -- (4.762,0.1);
+      \node[tacca, left] at (0,1) {\SI{1}{\ampere}};
+      \node[tacca, above left, inner sep=1pt] at (0,0.08) {\SI{0.1}{\ampere}};
+      \node[tacca, below, rosso] at (5.0,0) {$V_\gamma$};
+      \node[tacca, below, verde] at (-2.4,-0.92) {breakdown};
+      \legenda{\voce{very thick, blu}{legge esponenziale}\\
+        \voce{very thick, rosso}{soglia $V_\gamma$}\\
+        \voce{very thick, verde}{spento e breakdown}}
+    \end{tikzpicture}
+    \caption{Correnti di lavoro.}
+  \end{subfigure}
+  \caption{La stessa legge guardata a tre scale diverse. In~(a) la corrente $I_0$ è molto ingrandita, altrimenti non si vedrebbe.}
+  \label{p05:fig:esponenziale}
+\end{figure}
+
+In scala logaritmica si vede tutto l'intervallo delle correnti (figura~\ref{p05:fig:esponenziale}\,(b)). Per $V>0$ il grafico diventa presto una retta, che prolungata fino a $V=0$ incontra l'asse in $\log I_0$. Per $V<0$ si assesta su quello stesso valore. Vicino a $V=0$ la corrente si annulla e il suo logaritmo scende senza limite, e per questo le due parti si separano.%
+\footnote{Negli appunti l'asse è $\log(I)$ e la tacca di \SI{1}{\ampere} sta sotto l'asse orizzontale. Per $V<0$ la corrente è negativa, quindi serve il modulo, e poiché $\log 1 = 0$ la tacca di \SI{1}{\ampere} sta proprio sull'asse.}
+
+Se le correnti che interessano sono dell'ordine dell'ampere, sul grafico in scala lineare tutto ciò che è molto più piccolo si confonde con lo zero (figura~\ref{p05:fig:esponenziale}\,(c)). La curva sembra partire all'improvviso da una certa tensione, e lì si mette la soglia. Il valore di $V_\gamma$ dipende quindi dalla corrente a cui lavora il circuito, sotto la quale si accetta di considerarla nulla. Nella stessa figura, in verde, c'è l'altro limite del diodo. Se la tensione inversa diventa troppo grande la corrente cresce di colpo anche in quel verso, e si dice che il diodo è in \emph{breakdown}.%
+\footnote{Nello schizzo degli appunti il breakdown è distante dall'origine quanto la soglia. In un diodo comune avviene a decine o centinaia di volt, perciò qui l'asse è interrotto.}
+
+\begin{notabreve}
+Che un solo numero basti per correnti molto diverse si capisce dalla~\eqref{p05:eq:diodo}. Per moltiplicare la corrente per 10 la tensione deve aumentare di $V_T\ln 10$, cioè di soli \SI{60}{\milli\volt}. Il diodo della figura, con $I_0 = \SI{1}{\nano\ampere}$, porta \SI{0.1}{\ampere} a \SI{0.48}{\volt} e \SI{1}{\ampere} a \SI{0.54}{\volt}. Se la corrente di lavoro cambia di dieci volte, la soglia si sposta di pochi centesimi di volt.
+\end{notabreve}
+
+\section{Un secondo generatore in serie al diodo}
+\label{p05:sec:secondo}
+% ==================================================================
+
+In certi problemi c'è un altro generatore in serie al diodo, e da lui dipende se il diodo si accende. Per il circuito della figura~\ref{p05:fig:secondo}\,(a) si ha
+\begin{equation}
+  V_1 - RI = V_D + V_2 .
+  \label{p05:eq:secondo}
+\end{equation}
+Finché il diodo è spento $I=0$, e ai suoi capi si trova tutta la differenza $V_D = V_1 - V_2$. Per averlo in conduzione occorre che questa differenza arrivi alla soglia, cioè
+\begin{equation}
+  V_1 \ge V_2 + V_\gamma .
+  \label{p05:eq:condizione}
+\end{equation}
+
+\textbf{Esempio.} Siano $V_1 = \SI{3}{\volt}$, $V_2 = \SI{1.2}{\volt}$, $V_\gamma = \SI{0.6}{\volt}$ e $R = \SI{10}{\kilo\ohm}$. La condizione è soddisfatta, perché \SI{3}{\volt} è maggiore di \SI{1.8}{\volt}, e la corrente vale%
+\footnote{Negli appunti il risultato è \SI{1.2e-5}{\ampere}, perché al denominatore dell'ultimo passaggio c'è uno zero in più, 100000 al posto di 10000.}
+\begin{equation}
+  I = \frac{V_1-V_2-V_\gamma}{R} = \frac{\SI{3}{\volt}-\SI{1.2}{\volt}-\SI{0.6}{\volt}}{\SI{10}{\kilo\ohm}} = \SI{1.2e-4}{\ampere} = \SI{0.12}{\milli\ampere} .
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[V, l=$V_1$, invert] (0,2.8) to[R, l=$R$] (2.6,2.8) to[Do] (2.6,1.4);
+      \draw (0,0) -- (2.6,0) to[V, l_=$V_2$, invert] (2.6,1.4);
+      \node[nome, right] at (2.85,2.45) {$+$};
+      \node[nome, right] at (2.9,2.1) {$V_D$};
+      \node[nome, right] at (2.85,1.75) {$-$};
+      \draw[tens] (0.95,1.0) arc[start angle=200, end angle=-20, radius=0.42];
+      \node[nome] at (1.35,1.05) {$I$};
+      \path (0,-0.5);
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1.05cm, y=1.05cm]
+      \draw[asse] (-2.6,0) -- (4.2,0) node[nome, below]{$V$};
+      \draw[asse] (0,-0.5) -- (0,2.75) node[nome, right]{$I$};
+      \draw[carico] (-1.6,2.3) -- (3.6,-0.3);
+      \draw[very thick, azzurro] (-2.4,0.045) -- (-1.2,0.045) -- (-1.2,2.6);
+      \draw[very thick, rosso] (-1.2,0) -- (0.6,0) -- (0.6,2.6);
+      \draw[very thick, verde] (0.6,-0.045) -- (1.8,-0.045) -- (1.8,2.6);
+      \fill (-1.2,2.1) circle (1.8pt) (0.6,1.2) circle (1.8pt) (1.8,0.6) circle (1.8pt);
+      \node[tacca, above right, inner sep=1.5pt] at (0,1.5) {$\frac{V_1}{R}$};
+      \node[tacca, above right, inner sep=2pt] at (3,0) {$V_1$};
+      \node[tacca, below, azzurro] at (-1.2,0) {$V_2+V_\gamma$};
+      \node[tacca, below, rosso] at (0.6,0) {$V_\gamma$};
+      \draw (1.2,0.07) -- (1.2,-0.07) node[tacca, below, verde]{$V_2$};
+      \node[tacca, below, verde] at (1.95,-0.02) {$V_2+V_\gamma$};
+      \node[tacca, above, azzurro] at (-1.2,2.6) {$V_2<0$};
+      \node[tacca, above, rosso] at (0.75,2.6) {$V_2=0$};
+      \node[tacca, above, verde] at (1.95,2.6) {$V_2>0$};
+      \legenda{\voce{thick, blu}{retta di carico}\quad \vocep{black}{soluzioni}\\
+        diodo e $V_2$ in serie:\\
+        \voce{very thick, azzurro}{$V_2<0$}\quad \voce{very thick, rosso}{$V_2=0$}\quad \voce{very thick, verde}{$V_2>0$}}
+    \end{tikzpicture}
+    \caption{La soluzione grafica per tre valori di $V_2$.}
+  \end{subfigure}
+  \caption{Il generatore $V_2$ sposta la soglia del diodo.}
+  \label{p05:fig:secondo}
+\end{figure}
+
+Il grafico mostra che cosa fa $V_2$ (figura~\ref{p05:fig:secondo}\,(b)). Mettendo sull'asse la tensione $V = V_D + V_2$, la retta di carico rimane quella che va da $V_1/R$ a $V_1$, mentre la caratteristica si sposta di $V_2$. Una $V_2$ positiva porta la soglia verso destra e riduce la corrente. Una $V_2$ negativa la porta verso sinistra e la corrente aumenta. Se fosse $V_2 + V_\gamma > V_1$, il diodo resterebbe spento.
+
+\begin{notabreve}
+Con un solo diodo la condizione~\eqref{p05:eq:condizione} si scrive a vista. Quando non è evidente si procede per ipotesi. Si suppone il diodo spento, lo si toglie dal circuito e si calcola la tensione fra i punti in cui era collegato. Se è minore di $V_\gamma$ l'ipotesi era giusta. Se è maggiore il diodo conduce, lo si sostituisce con un generatore da $V_\gamma$ e si rifà il conto. Allo stesso modo, se lo si suppone acceso e la corrente risulta negativa, l'ipotesi era sbagliata.
+\end{notabreve}
+
+\section{Il diodo con una tensione variabile}
+\label{p05:sec:alternata}
+% ==================================================================
+
+\subsection{Un solo diodo}
+
+Se la tensione del generatore varia nel tempo, la pendenza della retta di carico resta $-1/R$ e cambia solo il punto in cui taglia l'asse, che è $v(t)$. La retta si sposta quindi parallelamente a sé stessa. Disegnando l'onda sotto la caratteristica, con l'asse dei tempi verso il basso, le due figure hanno in comune l'asse delle tensioni e la corrente si legge istante per istante (figura~\ref{p05:fig:onda}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \proiezione[below left]{0.4}{2}{$V_\gamma$}{}{1}
+    \begin{scope}[x=1.9cm, y=\unI]
+      \draw[carico, azzurro!60] (-0.55,0.55) -- (0.06,-0.06);
+      \draw[carico, azzurro] (-0.3,0.7) -- (0.46,-0.06);
+      \draw[carico] (0.15,0.85) -- (1.06,-0.06);
+      \node[tacca, left, azzurro!80] at (-0.5,0.5) {$t=0$};
+      \node[tacca, left, azzurro] at (-0.27,0.72) {$t_1$};
+      \node[tacca, right, blu] at (0.8,0.24) {$t_2$};
+      \fill[rosso] (0.4,0.6) circle (2pt);
+    \end{scope}
+    \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+      \draw[guida] (0.4,{\finoV}) -- (0.4,1.6) (0,0.4) -- (0.4,0.4) (0,1) -- (1,1) (0,1.6) -- (0.4,1.6) (1,{\finoV}) -- (1,1);
+      \foreach \t/\n in {0.4/1,1/2,1.6/3} \node[tacca, left] at (0,\t) {$t_\n$};
+      \node[tacca, right] at (0.55,1.55) {$v(t)$};
+    \end{scope}
+    \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+      \draw[corr] (0,0) -- (0.4,0) -- (1,0.6) -- (1.6,0) -- (4,0);
+      \draw[guida] (0,0.6) -- (1,0.6) -- (1,0);
+      \node[tacca, right] at (1.15,0.62) {$\dfrac{V_P-V_\gamma}{R}$};
+      \foreach \t/\n in {0.4/1,1/2,1.6/3} \node[tacca, below] at (\t,0) {$t_\n$};
+    \end{scope}
+    \begin{scope}[shift={(6.3cm,-3.25cm)}]
+      \draw (0,0) to[V, l=$v(t)$, invert] (0,1.9) to[R, l=$R$] (2.3,1.9) to[Do] (2.3,0) -- (0,0);
+    \end{scope}
+  \end{circuitikz}
+  \caption{Un'onda triangolare applicata a un diodo. A sinistra la caratteristica, con la retta di carico in tre istanti, e sotto l'onda d'ingresso. A destra la corrente.}
+  \label{p05:fig:onda}
+\end{figure}
+
+A $t=0$ la retta passa per l'origine e la corrente è nulla. In $t_1$ l'onda arriva a $V_\gamma$ e il diodo si accende. Da lì in poi
+\begin{equation}
+  I = \frac{v(t)-V_\gamma}{R} ,
+  \label{p05:eq:onda}
+\end{equation}
+quindi la corrente riproduce la parte dell'onda che sta sopra la soglia, con il massimo in $t_2$, quando $v = V_P$. In $t_3$ si torna a $V_\gamma$ e il diodo si spegne. Per tutta la semionda negativa la corrente resta nulla.%
+\footnote{Negli appunti gli istanti hanno numeri diversi in ogni figura, qui seguono l'ordine e $t_1$ è l'inizio della conduzione. Inoltre il picco dell'onda è disegnato sotto $V_\gamma$, mentre qui i due grafici hanno la stessa scala.}
+
+\subsection{L'aggiunta di un generatore continuo}
+
+Con un generatore continuo $V_2$ in serie al diodo l'equazione diventa
+\begin{equation}
+  v(t) - R\,i(t) = v_D(t) + V_2 ,
+\end{equation}
+e come nella sezione precedente il generatore trasla soltanto la soglia, che passa da $V_\gamma$ a $V_2 + V_\gamma$ (figura~\ref{p05:fig:continuo}). Il diodo si accende più tardi, si spegne prima e porta una corrente di picco più bassa, $(V_P - V_2 - V_\gamma)/R$.%
+\footnote{Negli appunti la corrente comincia dall'istante del massimo dell'onda. Comincia invece quando l'onda arriva a $V_2+V_\gamma$, che nella figura è $t_1$, e in $t_2$ raggiunge il picco.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \proiezione{0.7}{2}{}{}{1}
+    \begin{scope}[x=1.9cm, y=\unI]
+      \draw (0.3,0.03) -- (0.3,-0.03) node[tacca, below, verde]{$V_2$};
+      \node[tacca, above left, verde, inner sep=2pt] at (0.7,0.02) {$V_2+V_\gamma$};
+    \end{scope}
+    \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+      \draw[guida] (0.7,{\finoV}) -- (0.7,1.3) (0,0.7) -- (0.7,0.7) (0,1.3) -- (0.7,1.3) (0,1) -- (1,1) (1,{\finoV}) -- (1,1);
+      \foreach \t/\n in {0.56/1,1/2,1.44/3} \node[tacca, left] at (0,\t) {$t_\n$};
+      \node[tacca, right] at (0.55,1.65) {$v(t)$};
+    \end{scope}
+    \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+      \draw[corr] (0,0) -- (0.7,0) -- (1,0.3) -- (1.3,0) -- (4,0);
+      \draw[guida] (1,0.3) -- (1,0);
+      \node[tacca, right] at (1.15,0.42) {$\dfrac{V_P-V_2-V_\gamma}{R}$};
+      \foreach \t/\n in {0.6/1,1/2,1.4/3} \node[tacca, below] at (\t,0) {$t_\n$};
+    \end{scope}
+    \begin{scope}[shift={(6.3cm,-3.55cm)}]
+      \draw (0,0) to[V, l=$v(t)$, invert] (0,2.3) to[R, l=$R$] (2.3,2.3) to[Do] (2.3,1.1);
+      \draw (0,0) -- (2.3,0) to[battery1, l_=$V_2$, invert] (2.3,1.1);
+    \end{scope}
+  \end{circuitikz}
+  \caption{Lo stesso circuito con un generatore continuo in serie al diodo.}
+  \label{p05:fig:continuo}
+\end{figure}
+
+\subsection{Due diodi in antiparallelo}
+
+Se in parallelo al diodo se ne mette un secondo, girato nel verso opposto,%
+\footnote{Negli appunti il titolo è «caso 2 diodi in parallelo». Poiché sono rivolti in versi opposti si dice che sono in \emph{antiparallelo}.}
+la caratteristica dell'insieme ha due tratti verticali, uno in $V_\gamma$ e uno in $-V_\gamma$ (figura~\ref{p05:fig:antiparallelo}). Nella semionda positiva conduce il primo diodo, in quella negativa il secondo. La corrente è nulla solo mentre l'onda attraversa l'intervallo fra $-V_\gamma$ e $V_\gamma$, e il picco vale $(V_P-V_\gamma)/R$ in entrambi i versi.
+
+\begin{figure}[!t]
+  \centering
+  \begin{circuitikz}
+    \renewcommand{\sotto}{0.75}\renewcommand{\altopiano}{0.75}
+    \proiezione{0.4}{0.4}{$V_\gamma$}{$-V_\gamma$}{1}
+    \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+      \draw[guida] (0.4,{\finoV}) -- (0.4,1.6) (0,0.4) -- (0.4,0.4) (0,1) -- (1,1) (0,1.6) -- (0.4,1.6)
+        (-0.4,{\finoC}) -- (-0.4,3.6) (0,2.4) -- (-0.4,2.4) (0,3) -- (-1,3) (0,3.6) -- (-0.4,3.6);
+      \foreach \t/\n in {0.4/1,1/2,1.6/3} \node[tacca, left] at (0,\t) {$t_\n$};
+      \foreach \t/\n in {2.4/4,3/5,3.6/6} \node[tacca, right] at (0,\t) {$t_\n$};
+      \node[tacca, right] at (0.55,1.55) {$v(t)$};
+    \end{scope}
+    \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+      \draw[corr] (0,0) -- (0.4,0) -- (1,0.6) -- (1.6,0) -- (2.4,0) -- (3,-0.6) -- (3.6,0) -- (4,0);
+      \draw[guida] (0,0.6) -- (1,0.6) -- (1,0) (3,0) -- (3,-0.6);
+      \node[tacca, right] at (1.15,0.6) {$\dfrac{V_P-V_\gamma}{R}$};
+      \foreach \t/\n in {0.4/1,1/2,1.6/3} \node[tacca, below] at (\t,0) {$t_\n$};
+      \foreach \t/\n in {2.4/4,3/5,3.6/6} \node[tacca, above] at (\t,0) {$t_\n$};
+    \end{scope}
+    \begin{scope}[shift={(6.3cm,-4.4cm)}]
+      \draw (0,0) to[V, l=$v(t)$, invert] (0,1.9) to[R, l=$R$] (2.0,1.9) -- (3.0,1.9);
+      \draw (2.0,1.9) to[Do] (2.0,0) (3.0,0) to[Do] (3.0,1.9) (0,0) -- (3.0,0);
+      \fill (2.0,1.9) circle (1.5pt) (2.0,0) circle (1.5pt);
+    \end{scope}
+  \end{circuitikz}
+  \caption{Due diodi in antiparallelo conducono uno per semionda.}
+  \label{p05:fig:antiparallelo}
+\end{figure}
+
+\section{Il diodo Zener}
+\label{p05:sec:zener}
+% ==================================================================
+
+In un diodo comune il breakdown è una condizione da evitare. Il diodo \emph{Zener} è costruito apposta per lavorarci, con una tensione di breakdown $V_Z$ nota. Il simbolo ha la barra del catodo piegata alle estremità. In breakdown il catodo è positivo rispetto all'anodo e la corrente entra dal catodo, al contrario di quanto accade in un diodo che conduce in diretta (figura~\ref{p05:fig:zener}\,(a)).%
+\footnote{Negli appunti la freccia sotto il simbolo è chiamata $V_Z$. Nelle altre figure però la punta di una freccia di tensione sta dalla parte del $+$, e qui il $+$ è a sinistra. I segni sono giusti e sono rimasti quelli, mentre la freccia, che ha il verso della corrente in breakdown, è diventata $I_Z$.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (3.2,0) to[zzDo] (0,0);
+      \node[nome] at (0.9,0.55) {$+$};
+      \node[nome] at (1.6,0.6) {$V_Z$};
+      \node[nome] at (2.3,0.55) {$-$};
+      \draw[tens] (0.6,-0.65) -- node[below]{$I_Z$} (2.6,-0.65);
+      \path (0,-1.6);
+    \end{circuitikz}
+    \caption{Il simbolo e i versi in breakdown.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[V, l=$V_1$, invert] (0,2.1) to[R, l=$R$] (2.6,2.1) -- (3.8,2.1) node[ocirc]{};
+      \draw (0,0) -- (3.8,0) node[ocirc]{};
+      \draw (2.6,0) to[zzDo] (2.6,2.1);
+      \fill (2.6,2.1) circle (1.5pt) (2.6,0) circle (1.5pt);
+      \draw[tens] (3.8,0.25) -- node[right]{$V_Z$} (3.8,1.85);
+      \draw[tens] (0.9,0.75) arc[start angle=200, end angle=-20, radius=0.42];
+      \node[nome] at (1.3,0.8) {$I$};
+    \end{circuitikz}
+    \caption{Un generatore di tensione nota.}
+  \end{subfigure}
+  \caption{Il diodo Zener.}
+  \label{p05:fig:zener}
+\end{figure}
+
+Per questo si usa rovesciato, con il catodo in alto (figura~\ref{p05:fig:zener}\,(b)). Se $V_1$ è abbastanza grande lo Zener conduce, e la maglia
+\begin{equation}
+  V_1 - RI = V_Z
+  \label{p05:eq:zener}
+\end{equation}
+fissa la corrente, mentre fra i terminali d'uscita c'è una tensione nota che non dipende da $V_1$.
+
+Nei grafici lo Zener si tratta come i due diodi in antiparallelo, con la differenza che le due soglie non sono uguali. Nel circuito della figura~\ref{p05:fig:zeneronda} l'anodo è in alto, quindi la soglia positiva è $V_\gamma$ e quella negativa $-V_Z$.%
+\footnote{Il circuito con l'anodo in alto non c'è negli appunti, dove accanto alla caratteristica è disegnato quello della figura~\ref{p05:fig:zener}\,(b). È quello che corrisponde alle due soglie segnate, $-V_Z$ e $V_\gamma$.}
+L'onda comincia con la semionda negativa. In $t_1$ arriva a $-V_Z$ e lo Zener entra in breakdown, in $t_3$ ne esce, e da $t_4$ a $t_6$ conduce in diretta. Poiché $V_\gamma$ è minore di $V_Z$, la corrente diretta ha un picco più alto e dura di più. La linea verde sovrapposta all'onda è la tensione ai capi dello Zener, che segue l'ingresso finché non incontra una soglia e lì si ferma.
+
+\begin{figure}[!t]
+  \centering
+  \begin{circuitikz}
+    \renewcommand{\sotto}{0.65}\renewcommand{\altopiano}{0.9}
+    \proiezione{0.25}{0.6}{$V_\gamma$}{$-V_Z$}{-1}
+    \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+      \draw[car] (0,0) -- (-0.6,0.6) -- (-0.6,1.4) -- (0,2) -- (0.25,2.25) -- (0.25,3.75) -- (0,4);
+      \draw[guida] (-0.6,{\finoC}) -- (-0.6,0.6) (0,0.6) -- (-0.6,0.6) (0,1) -- (-1,1) (0,1.4) -- (-0.6,1.4)
+        (0.25,{\finoV}) -- (0.25,2.25) (0,2.25) -- (0.25,2.25) (0,3) -- (1,3) (0,3.75) -- (0.25,3.75);
+      \foreach \t/\n in {0.52/1,1/2,1.48/3} \node[tacca, right] at (0,\t) {$t_\n$};
+      \foreach \t/\n in {2.35/4,3/5,3.65/6} \node[tacca, left] at (0,\t) {$t_\n$};
+      \node[tacca, right] at (0.7,3.5) {$v(t)$};
+    \end{scope}
+    \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+      \draw[corr] (0,0) -- (0.6,0) -- (1,-0.4) -- (1.4,0) -- (2.25,0) -- (3,0.75) -- (3.75,0) -- (4,0);
+      \draw[guida] (1,0) -- (1,-0.4) (3,0) -- (3,0.75);
+      \node[tacca, left] at (2.75,0.75) {$\dfrac{V_P-V_\gamma}{R}$};
+      \node[tacca, right] at (1.15,-0.42) {$-\dfrac{V_P-V_Z}{R}$};
+      \foreach \t/\n in {0.6/1,1/2,1.4/3} \node[tacca, above] at (\t,0) {$t_\n$};
+      \foreach \t/\n in {2.25/4,3/5,3.75/6} \node[tacca, below] at (\t,0) {$t_\n$};
+    \end{scope}
+    \begin{scope}[shift={(6.3cm,-4.2cm)}]
+      \draw (0,0) to[V, l=$v(t)$, invert] (0,1.9) to[R, l=$R$] (2.3,1.9) to[zzDo] (2.3,0) -- (0,0);
+    \end{scope}
+  \end{circuitikz}
+  \caption{Uno Zener con l'anodo in alto e un'onda triangolare.}
+  \label{p05:fig:zeneronda}
+\end{figure}
+
+Per casa è stato lasciato lo stesso esercizio con lo Zener al contrario.
+
+\begin{notabreve}
+Girando lo Zener la caratteristica ruota di mezzo giro, e le soglie diventano $-V_\gamma$ e $V_Z$ (figura~\ref{p05:fig:zenercasa}). Con la stessa onda la semionda negativa accende lo Zener in diretta, con una corrente che arriva a $-(V_P-V_\gamma)/R$. Quella positiva lo porta in breakdown, e il picco è $(V_P-V_Z)/R$. La tensione ai suoi capi resta compresa fra $-V_\gamma$ e $V_Z$, quindi il circuito taglia l'onda a due livelli diversi. Questa è la disposizione usata nello stabilizzatore della sezione~\ref{p05:sec:stabilizzatore}.
+\end{notabreve}
+
+\begin{figure}[!t]
+  \centering
+  \begin{circuitikz}
+    \renewcommand{\sotto}{0.85}\renewcommand{\altopiano}{0.6}
+    \proiezione{0.6}{0.25}{$V_Z$}{$-V_\gamma$}{-1}
+    \begin{scope}[shift={(0,-\sotto*\unI-0.45cm)}, x=1.9cm, y=-\unT]
+      \draw[car] (0,0) -- (-0.25,0.25) -- (-0.25,1.75) -- (0,2) -- (0.6,2.6) -- (0.6,3.4) -- (0,4);
+      \draw[guida] (-0.25,{\finoC}) -- (-0.25,0.25) (0,0.25) -- (-0.25,0.25) (0,1) -- (-1,1) (0,1.75) -- (-0.25,1.75)
+        (0.6,{\finoV}) -- (0.6,2.6) (0,2.6) -- (0.6,2.6) (0,3) -- (1,3) (0,3.4) -- (0.6,3.4);
+      \foreach \t/\n in {0.35/1,1/2,1.65/3} \node[tacca, right] at (0,\t) {$t_\n$};
+      \foreach \t/\n in {2.52/4,3/5,3.48/6} \node[tacca, left] at (0,\t) {$t_\n$};
+      \node[tacca, right] at (0.7,3.55) {$v(t)$};
+    \end{scope}
+    \begin{scope}[shift={(5.2cm,0)}, x=1.1cm, y=\unI]
+      \draw[corr] (0,0) -- (0.25,0) -- (1,-0.75) -- (1.75,0) -- (2.6,0) -- (3,0.4) -- (3.4,0) -- (4,0);
+      \draw[guida] (1,0) -- (1,-0.75) (3,0) -- (3,0.4);
+      \node[tacca, left] at (2.75,0.4) {$\dfrac{V_P-V_Z}{R}$};
+      \node[tacca, right] at (1.2,-0.7) {$-\dfrac{V_P-V_\gamma}{R}$};
+      \foreach \t/\n in {0.25/1,1/2,1.75/3} \node[tacca, above] at (\t,0) {$t_\n$};
+      \foreach \t/\n in {2.6/4,3/5,3.4/6} \node[tacca, below] at (\t,0) {$t_\n$};
+    \end{scope}
+    \begin{scope}[shift={(6.3cm,-4.6cm)}]
+      \draw (0,0) to[V, l=$v(t)$, invert] (0,1.9) to[R, l=$R$] (2.3,1.9);
+      \draw (0,0) -- (2.3,0) to[zzDo] (2.3,1.9);
+    \end{scope}
+  \end{circuitikz}
+  \caption{L'esercizio per casa, con il catodo in alto.}
+  \label{p05:fig:zenercasa}
+\end{figure}
+
+\section{Lo stabilizzatore con lo Zener}
+\label{p05:sec:stabilizzatore}
+% ==================================================================
+
+Lo Zener si usa per alimentare circuiti che non sopportano tensioni troppo alte, oppure quando la tensione disponibile non è costante. Il carico, rappresentato da una resistenza $R_L$, si mette in parallelo allo Zener, e fra questi e l'ingresso c'è una resistenza $R_1$ (figura~\ref{p05:fig:stabilizzatore}). In $R_1$ passano la corrente dello Zener e quella del carico, quindi%
+\footnote{Negli appunti lo stesso circuito compare due volte, con nomi diversi. La tensione d'ingresso è $V_1$ o $V_{IN}$, la resistenza in serie $R_1$, $R$ o $R_{IN}$, il carico $R_L$ o $R_2$. Qui si usano sempre $V_{IN}$, $R_1$ e $R_L$.}
+\begin{equation}
+  V_o = V_{IN} - R_1 I_1 , \qquad I_1 = I_Z + I_L .
+  \label{p05:eq:stab}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.6) to[R, l=$R_1$] (2.6,2.6) to[short, i=$I_1$] (3.6,2.6) -- (5.8,2.6);
+    \draw (3.6,2.6) to[short, i>_=$I_Z$] (3.6,1.8) (3.6,0) to[zzDo] (3.6,1.8);
+    \draw (5.8,2.6) to[short, i>_=$I_L$] (5.8,1.9) to[R, l=$R_L$] (5.8,0.3) -- (5.8,0) -- (0,0);
+    \draw[thin] (5.4,0.25) rectangle (6.65,1.9);
+    \fill (3.6,2.6) circle (1.5pt) (3.6,0) circle (1.5pt);
+    \draw[tens] (7.0,0.2) -- node[right]{$V_o$} (7.0,2.4);
+  \end{circuitikz}
+  \caption{Lo stabilizzatore. Il riquadro indica il circuito da alimentare.}
+  \label{p05:fig:stabilizzatore}
+\end{figure}
+
+\subsection{La condizione sulla tensione d'ingresso}
+
+La caratteristica dello Zener dice che%
+\footnote{Negli appunti la corrente è nulla «per $V_\gamma < V < V_Z$» e variabile per $V > V_Z$ e per $V < V_\gamma$. Manca il segno meno davanti a $V_\gamma$, che nel grafico accanto c'è. Inoltre in questo modello la tensione non oltrepassa le due soglie, e la corrente scorre quando ne raggiunge una.}
+\begin{equation}
+  I_Z = 0 \quad \text{se } {-V_\gamma} < V_o < V_Z ,
+\end{equation}
+e che quando $V_o = V_Z$ la corrente $I_Z$ può avere qualunque valore positivo, deciso dal resto del circuito. Se lo Zener conduce, l'uscita vale $V_Z$ indipendentemente dall'ingresso. Se non conduce, vale $V_{IN}-R_1I_1$ e sta sotto $V_Z$. Resta da capire per quali ingressi ci si trova nel primo caso.
+
+Si supponga che lo Zener sia spento. Rimane una sola maglia, percorsa dalla corrente $I_1 = V_{IN}/(R_1+R_L)$, e l'uscita è quella di un partitore. L'ipotesi è sbagliata, e lo Zener conduce, se questa tensione supera $V_Z$,
+\begin{equation}
+  V_{IN} - R_1\,\frac{V_{IN}}{R_1+R_L} > V_Z
+  \quad\Longrightarrow\quad
+  V_{IN}\,\frac{R_L}{R_1+R_L} > V_Z .
+  \label{p05:eq:ipotesi}
+\end{equation}
+Risolvendo rispetto a $V_{IN}$ si ottiene la condizione cercata.%
+\footnote{Questa è la dimostrazione della seconda versione degli appunti, dove il risultato è cerchiato. Nella prima la soglia è scritta $V_Z(1+R_2/R_1)$, con il rapporto rovesciato, e l'uscita prima della soglia $V_1 - \frac{R_L}{R_L+R_1}$, con un meno al posto del prodotto.}
+
+\begin{risultato}[Lo stabilizzatore con lo Zener]
+  \[
+    V_{IN} > V_Z\,\frac{R_1+R_L}{R_L} = V_Z\left(1+\frac{R_1}{R_L}\right)
+    \quad\Longrightarrow\quad
+    V_o = V_Z ,\qquad I_L = \frac{V_Z}{R_L} .
+  \]
+  Sotto questo valore lo Zener è spento, e $V_o = V_{IN}\,\dfrac{R_L}{R_1+R_L}$.
+\end{risultato}
+
+\subsection{Le tre correnti}
+
+Si immagini di far crescere $V_{IN}$ a rampa, partendo da zero (figura~\ref{p05:fig:rampa}). All'inizio lo Zener è spento, l'uscita cresce in proporzione all'ingresso e le correnti $I_1$ e $I_L$ coincidono, perché non c'è un altro ramo in cui la corrente possa andare. In $t_2$ l'uscita arriva a $V_Z$ e si ferma. Da quel momento
+\begin{equation}
+  I_1 = \frac{V_{IN}-V_Z}{R_1} ,
+  \qquad
+  I_L = \frac{V_Z}{R_L} ,
+  \qquad
+  I_Z = I_1 - I_L = \frac{V_{IN}-V_Z}{R_1} - \frac{V_Z}{R_L} .
+  \label{p05:eq:correnti}
+\end{equation}
+La corrente nel carico diventa stabile, perché in parallelo al carico c'è una tensione costante, quella dello Zener.%
+\footnote{Negli appunti la frase si interrompe a «diventa stabile perché in parallelo ha una». La conclusione è ricavata dalle formule.}
+Tutto l'aumento di $I_1$ finisce nello Zener. La sua corrente ha lo stesso andamento di $I_1$, traslato verso il basso della parte costante che scorre in $R_L$, e parte da zero proprio quando $I_1$ raggiunge $V_Z/R_L$.%
+\footnote{Negli appunti $I_1$ è una sola retta che parte dall'origine, indicata con $(V_{IN}-V_Z)/R$ e più alta della corrente nel carico già prima della soglia, e $I_Z$ comincia un po' dopo il ginocchio di $I_L$. Quella formula vale però solo quando lo Zener conduce, perché per $V_{IN}=0$ darebbe una corrente negativa. Prima della soglia $I_1$ e $I_L$ sono la stessa corrente. L'asse verticale, che negli appunti è $V_{IN}$, qui è quello delle correnti.}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[x=2.3cm]
+    % unità: V_Z per le tensioni, V_Z/R per le correnti, con R_1 = R_L = R. Rampa V_IN = t
+    \begin{scope}[y=0.72cm]
+      \draw[asse] (-0.15,0) -- (3.6,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.2) -- (0,3.5) node[nome, right]{$V_{IN}$};
+      \draw[carico] (0,0) -- (3.2,3.2);
+      \draw[guida] (0,1) -- (1,1) -- (1,-7.2) (0,2) -- (2,2) -- (2,-7.2);
+      \node[tacca, left] at (0,1) {$V_Z$};
+      \node[tacca, left] at (0,2) {$V_Z\left(1+\dfrac{R_1}{R_L}\right)$};
+    \end{scope}
+    \begin{scope}[yshift=-2.4cm, y=1.15cm]
+      \draw[asse] (-0.15,0) -- (3.6,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.2) -- (0,1.5) node[nome, right]{$V_o$};
+      \draw[car] (0,0) -- (2,1) -- (3.2,1);
+      \draw[guida] (0,1) -- (2,1);
+      \node[tacca, left] at (0,1) {$V_Z$};
+      \node[tacca] at (0.45,0.68) {$V_{IN}\,\frac{R_L}{R_1+R_L}$};
+    \end{scope}
+    \begin{scope}[yshift=-5.18cm, y=0.95cm]
+      \draw[asse] (-0.15,0) -- (3.6,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.2) -- (0,2.5) node[nome, right]{$I$};
+      \draw[carico, very thick] (0,0) -- (2,1) -- (3.2,2.2) node[tacca, right]{$I_1=\dfrac{V_{IN}-V_Z}{R_1}$};
+      \draw[corr] (0,0.0) -- (2,1) -- (3.2,1);
+      \draw[carico, very thick, dash pattern=on 5pt off 5pt] (0,0) -- (2,1);
+      \draw[very thick, arancio] (0,0) -- (2,0) -- (3.2,1.2) node[tacca, above right, inner sep=2pt]{$I_Z$};
+      \node[tacca, right, rosso] at (3.2,0.85) {$I_L=V_Z/R_L$};
+      \draw[guida] (0,1) -- (2,1);
+      \node[tacca, left] at (0,1) {$V_Z/R_L$};
+      \node[tacca] at (0.45,0.66) {$\frac{V_{IN}}{R_1+R_L}$};
+      \node[tacca, below] at (1,0) {$t_1$};
+      \node[tacca, below] at (2,0) {$t_2$};
+    \end{scope}
+    \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+      \voce{very thick, blu}{$I_1$ (in $R_1$)}\quad \voce{very thick, rosso}{$I_L$ (nel carico)}\quad \voce{very thick, arancio}{$I_Z$ (nello Zener)}}
+  \end{tikzpicture}
+  \caption{Lo stabilizzatore con un ingresso a rampa, disegnato per $R_1 = R_L$. Fino a $t_2$ le correnti $I_1$ (blu) e $I_L$ (rosso) sono uguali.}
+  \label{p05:fig:rampa}
+\end{figure}
+
+\begin{notabreve}
+Si potrebbe pensare che lo Zener si accenda appena l'ingresso arriva a $V_Z$, cioè in $t_1$. In quell'istante però una parte della tensione cade su $R_1$ e l'uscita è ancora più bassa. Con $R_1 = R_L$ è la metà. Quanto più $R_1$ è grande rispetto al carico, tanto più alto deve essere l'ingresso.
+\end{notabreve}
+
+\subsection{Un ingresso che non è costante}
+
+Se $V_{IN}$ oscilla fra un minimo e un massimo, l'uscita resta costante purché anche il minimo stia sopra la soglia (figura~\ref{p05:fig:ondulazione}\,(a)). Le oscillazioni cadono tutte su $R_1$. Se invece $V_{IN}$ scende troppo, lo Zener si spegne, e da quel momento la tensione e la corrente del carico diminuiscono insieme all'ingresso (figura~\ref{p05:fig:ondulazione}\,(b)).%
+\footnote{Negli appunti ci sono solo i grafici della corrente nel carico e di $V_Z$, costanti e poi in discesa, senza l'ingresso che li provoca. L'andamento di $V_{IN}$ è un'interpretazione.}
+
+\begin{figure}[!t]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[y=0.95cm]
+      \draw[asse] (-0.2,0) -- (5.0,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.2) -- (0,3.6) node[nome, right]{$V$};
+      \draw[guida] (0,2) -- (4.7,2);
+      \draw[carico] plot[domain=0:4.6, samples=140] (\x,{2.7+0.25*sin(560*\x)});
+      \draw[car] (0,1) -- (4.6,1);
+      \node[tacca, left] at (0,3.02) {$V_{IN,max}$};
+      \node[tacca, left] at (0,2.42) {$V_{IN,min}$};
+      \node[tacca, left] at (0,1.98) {soglia};
+      \node[tacca, left] at (0,1) {$V_o=V_Z$};
+      \path (0,-0.6);
+      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+        \voce{thin, grigio, dashed}{soglia}}
+    \end{tikzpicture}
+    \caption{Ingresso sempre sopra la soglia.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[y=0.95cm]
+      \draw[asse] (-0.2,0) -- (5.0,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.2) -- (0,3.6) node[nome, right]{$V$};
+      \draw[guida] (0,2) -- (3,2) -- (3,0);
+      \draw[carico] (0,2.7) -- (2.3,2.7) -- (4.6,0.4);
+      \draw[car] (0,1) -- (3,1) -- (4.6,0.2);
+      \node[tacca, left] at (0,2.7) {$V_{IN}$};
+      \node[tacca, left] at (0,1.98) {soglia};
+      \node[tacca, left] at (0,1) {$V_o=R_LI_L$};
+      \node[tacca, below, align=center] at (3,0) {lo Zener si spegne};
+      \path (0,-0.6);
+      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+        \voce{thin, grigio, dashed}{soglia}}
+    \end{tikzpicture}
+    \caption{Ingresso che scende sotto la soglia.}
+  \end{subfigure}
+  \caption{L'uscita dello stabilizzatore quando l'ingresso varia. La soglia è $V_Z(1+R_1/R_L)$, e la corrente $I_L$ ha lo stesso andamento di $V_o$.}
+  \label{p05:fig:ondulazione}
+\end{figure}
+
+\section{Circuiti da ridurre con Thévenin}
+\label{p05:sec:thevenin}
+% ==================================================================
+
+Quando il diodo è collegato a una rete con più resistenze e più generatori conviene staccarlo e sostituire tutto il resto, che è lineare, con il suo equivalente di Thévenin. Rimane così il circuito a una maglia della sezione~\ref{p05:sec:carico}.
+
+\textbf{Esempio.} Nel circuito della figura~\ref{p05:fig:thevenin}\,(a) si ha $V_1 = \SI{2}{\volt}$, $R_1 = R_2 = \SI{1}{\kilo\ohm}$, e la soglia è $V_\gamma = \SI{0.6}{\volt}$. Tagliando ai lati del diodo si trova
+\begin{equation}
+  E_{TH} = V_1\,\frac{R_2}{R_1+R_2} = \SI{1}{\volt} ,
+  \qquad
+  R_{TH} = \frac{R_1R_2}{R_1+R_2} = \SI{500}{\ohm} .
+  \label{p05:eq:thevenin}
+\end{equation}
+La tensione a vuoto supera la soglia, quindi il diodo conduce, l'uscita è $V_o = V_\gamma$ e la corrente vale
+\begin{equation}
+  I = \frac{E_{TH}-V_\gamma}{R_{TH}} = \frac{\SI{0.4}{\volt}}{\SI{500}{\ohm}} = \SI{0.8}{\milli\ampere} .
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.55\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[V, l=$V_1$, invert] (0,2.2) to[R, l=$R_1$] (2.3,2.2) -- (5.0,2.2) node[ocirc]{};
+      \draw (0,0) -- (5.0,0) node[ocirc]{};
+      \draw (2.3,2.2) to[R, l_=$R_2$] (2.3,0);
+      \draw (4.0,2.2) to[Do] (4.0,0);
+      \fill (2.3,2.2) circle (1.5pt) (2.3,0) circle (1.5pt) (4.0,2.2) circle (1.5pt) (4.0,0) circle (1.5pt);
+      \draw[thick, arancio] (3.15,2.4) -- (3.15,2.0) (3.15,0.2) -- (3.15,-0.2);
+      \draw[tens] (5.0,0.25) -- node[right]{$V_o$} (5.0,1.95);
+    \end{circuitikz}
+    \caption{Il circuito, tagliato nei punti segnati in arancio.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.41\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[V, l=$E_{TH}$, invert] (0,2.2) to[R, l=$R_{TH}$] (2.6,2.2) to[Do] (2.6,0) -- (0,0);
+      \path (0,-0.2);
+    \end{circuitikz}
+    \caption{L'equivalente.}
+  \end{subfigure}
+  \caption{Un diodo alimentato da un partitore.}
+  \label{p05:fig:thevenin}
+\end{figure}
+
+Se si riduce $R_2$ a \SI{0.5}{\kilo\ohm} la tensione a vuoto scende, ma non abbastanza da spegnere il diodo. Si ottiene%
+\footnote{Negli appunti il conto è $E_{TH} = \frac14\cdot 2 = \SI{0.5}{\volt}$, e la conclusione non è scritta. Con $R_1 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{0.5}{\kilo\ohm}$ il partitore vale però $\frac13$. Il valore di \SI{0.5}{\volt}, con cui il diodo sarebbe spento, si avrebbe con $R_2 = \SI{333}{\ohm}$.}
+\begin{equation}
+  E_{TH} = \SI{2}{\volt}\cdot\frac{\num{0.5}}{\num{1.5}} = \SI{0.67}{\volt} ,
+  \qquad
+  R_{TH} = \SI{333}{\ohm} ,
+  \qquad
+  I = \SI{0.2}{\milli\ampere} .
+\end{equation}
+Il diodo si spegne quando $E_{TH}$ arriva a \SI{0.6}{\volt}, cioè per $R_2 \simeq \SI{429}{\ohm}$. Per valori più piccoli non scorre corrente, e l'uscita è semplicemente $E_{TH}$.
+
+Un secondo circuito da ridurre allo stesso modo è quello della figura~\ref{p05:fig:duegen}, con due generatori in fila e la massa nel punto fra i due. Negli appunti è solo disegnato.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[V, l_=\SI{7}{\volt}, invert] (0,1.6) to[V, l_=\SI{3}{\volt}, invert] (0,3.2);
+    \draw (0,3.2) to[R, l=\SI{10}{\kilo\ohm}] (2.8,3.2) -- (2.8,1.6);
+    \draw (0,0) to[R, l_=\SI{10}{\kilo\ohm}] (2.8,0) -- (2.8,1.6) to[Do] (5.2,1.6) -- (5.2,-0.9) coordinate(m);
+    \draw (0,1.6) -- (-1.5,1.6) -- (-1.5,-0.9) -- (m) node[ground]{};
+    \fill (0,1.6) circle (1.5pt) (2.8,1.6) circle (1.5pt) (m) circle (1.5pt);
+    \node[nodo, above right] at (2.8,1.6) {$N$};
+  \end{circuitikz}
+  \caption{Un diodo collegato a due generatori.}
+  \label{p05:fig:duegen}
+\end{figure}
+
+\begin{notabreve}
+La soluzione è del redattore. Con la massa fra i due generatori, il polo superiore del primo è a \SI{3}{\volt} e quello inferiore del secondo a \SI{-7}{\volt}. Staccando il diodo, le due resistenze uguali portano il nodo $N$ alla media dei due valori, quindi $E_{TH} = \SI{-2}{\volt}$, con $R_{TH} = \SI{5}{\kilo\ohm}$. Il catodo è a massa e l'anodo è negativo, perciò il diodo è spento. La sua tensione è $V_D = \SI{-2}{\volt}$, e nelle due resistenze scorre la stessa corrente, $\SI{10}{\volt}/\SI{20}{\kilo\ohm} = \SI{0.5}{\milli\ampere}$. L'ipotesi opposta non regge. Con il nodo a \SI{0.6}{\volt} dal generatore di sopra arriverebbero \SI{0.24}{\milli\ampere} e quello di sotto ne assorbirebbe \num{0.76}, quindi nel diodo dovrebbero scorrere \SI{-0.52}{\milli\ampere}.
+\end{notabreve}

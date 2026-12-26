@@ -1,0 +1,545 @@
+% =====================================================================
+%  Lezione del 1 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", da "1/10/2026" (pagina 3, poco sopra la meta')
+%         a pagina 4 al 70% circa (fino a "a) F_p = 2*3*2/2*sen40*9810"; da
+%         "dp = -rho a_x dx ..." comincia il riepilogo del 7/10); a pagina 4
+%         una foto della lavagna (manometro multiplo), ridisegnata.
+%         "1 Ott.mp4" trascritta su Colab (faster-whisper large-v3) e
+%         corretta, con 8 recuperi locali senza VAD (Lezione_1_Ottobre/);
+%         verifica_1_ottobre.md
+%  Etichette con prefisso l1001:
+% =====================================================================
+\lezione{1 ottobre}{Statica dei fluidi e spinte}
+\label{l1001:cap}
+
+La lezione precedente ha mostrato che in un fluido in condizioni statiche la pressione in un punto è uno scalare (\cref{l0930:ris:scalare}). Questa lezione si chiede come la pressione cambi da un punto all'altro, e ne ricava le applicazioni più importanti della statica:
+\begin{enumerate}
+\item l'equazione fondamentale della statica, valida anche per un fluido accelerato come un corpo rigido (\cref{l1001:sec:equazione});
+\item per i liquidi, la legge di Stevino e il suo uso nella misura delle pressioni (\cref{l1001:sec:stevino});
+\item i manometri, con tre esercizi (\cref{l1001:sec:manometri});
+\item la spinta di un liquido su una superficie piana e il suo punto di applicazione, con l'esercizio di una paratoia (\cref{l1001:sec:spinte}).
+\end{enumerate}
+
+La lezione si apre con un riepilogo. Nel moto di Couette (\cref{l0930:fig:piastre}) le particelle di fluido si deformano di continuo; i fluidi ideali, o inviscidi, non hanno viscosità, quelli reali sì. In statica non ci sono sforzi di taglio, e le situazioni statiche sono tre: fluido in quiete, contenitore che trasla con accelerazione costante, contenitore che ruota (\cref{l0930:sec:statica}).
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; alcuni tratti con parlato debole sono stati ritrascritti senza filtro delle pause. L'esercizio del manometro multiplo è negli appunti come foto della lavagna, qui ridisegnata.
+\end{nota}
+
+% =====================================================================
+\section{L'equazione fondamentale della statica}
+\label{l1001:sec:equazione}
+
+\obiettivo{trovare come varia la pressione da un punto all'altro di un fluido in condizioni statiche, cioè fermo oppure accelerato come un corpo rigido con accelerazione $\vec a=(a_x,a_y,a_z)$.}
+
+Consideriamo un cubetto di fluido con gli spigoli $\dif x$, $\dif y$, $\dif z$ paralleli agli assi, con $z$ verticale verso l'alto (\cref{l1001:fig:cubetto}). Chiamiamo $p$ la pressione nel suo centro.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.05]
+  % assi
+  \begin{scope}[shift={(-4.3,-0.4)}]
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (0,1.2) node[above] {$z$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (1.2,0) node[right] {$y$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (-0.75,-0.6) node[below left] {$x$};
+  \end{scope}
+  % cubetto: faccia frontale (x+) e profondita'
+  \coordinate (d) at (0.9,0.7);
+  \fill[acqua!70] (0,0) rectangle (2,2);
+  \fill[acqua!45] (0,2) -- ($(0,2)+(d)$) -- ($(2,2)+(d)$) -- (2,2) -- cycle;
+  \fill[acqua!55] (2,0) -- ($(2,0)+(d)$) -- ($(2,2)+(d)$) -- (2,2) -- cycle;
+  \draw[thick] (0,0) rectangle (2,2);
+  \draw[thick] (0,2) -- ($(0,2)+(d)$) -- ($(2,2)+(d)$) -- ($(2,0)+(d)$) -- (2,0);
+  \draw[thick] (2,2) -- ($(2,2)+(d)$);
+  \draw[thin, dashed] (0,0) -- (d) -- ($(2,0)+(d)$) (d) -- ($(0,2)+(d)$);
+  \node[etichetta] at (1,-0.22) {$\dif y$};
+  \node[etichetta] at (-0.25,0.55) {$\dif z$};
+  \node[etichetta] at (2.65,0.2) {$\dif x$};
+  % pressioni (forze compressive, entranti nelle facce)
+  \draw[forza] (1.45,3.55) -- (1.45,2.45);
+  \node[font=\footnotesize, above] at (1.45,3.55) {$p+\dfrac{\partial p}{\partial z}\dfrac{\dif z}{2}$};
+  \draw[forza] (1.45,-1.15) -- (1.45,-0.05);
+  \node[font=\footnotesize, below] at (1.45,-1.15) {$p-\dfrac{\partial p}{\partial z}\dfrac{\dif z}{2}$};
+  \draw[forza] (4.1,1.35) -- (2.55,1.35);
+  \node[font=\footnotesize, right] at (4.1,1.35) {$p+\dfrac{\partial p}{\partial y}\dfrac{\dif y}{2}$};
+  \draw[forza] (-1.0,1.5) -- (-0.05,1.5);
+  \node[font=\footnotesize, left] at (-1.0,1.5) {$p-\dfrac{\partial p}{\partial y}\dfrac{\dif y}{2}$};
+  \draw[forza] (-0.25,-0.05) -- (0.75,0.72);
+  \node[font=\footnotesize, below left] at (-0.25,-0.05) {$p+\dfrac{\partial p}{\partial x}\dfrac{\dif x}{2}$};
+\end{tikzpicture}
+\captionof{figure}{Il cubetto di fluido con le pressioni sulle facce, che spingono verso l'interno (schizzo degli appunti). Sulla faccia posteriore, nascosta, agisce $p-\frac{\partial p}{\partial x}\frac{\dif x}{2}$.}
+\label{l1001:fig:cubetto}
+\end{minipage}
+\end{center}
+
+\passo{pressione sulle facce} La pressione varia con continuità; sulla faccia che sta a $\dif x/2$ dal centro, nel verso positivo di $x$, la ricaviamo con lo sviluppo di Taylor arrestato al primo ordine, $f(x_0+h)\simeq f(x_0)+f'(x_0)\,h$:
+\begin{equation}
+p\Big|_{x+\frac{\dif x}{2}}=p+\frac{\partial p}{\partial x}\,\frac{\dif x}{2},
+\qquad
+p\Big|_{x-\frac{\dif x}{2}}=p-\frac{\partial p}{\partial x}\,\frac{\dif x}{2},
+\end{equation}
+e allo stesso modo lungo $y$ e $z$.
+
+\passo{forze sulle facce} La forza su una faccia è la pressione per l'area della faccia, ed è normale alla faccia e diretta verso l'interno del cubetto: le forze di pressione sono compressive. Sforzi di taglio non ce ne sono, perché siamo in statica. Lungo $x$ agiscono solo le forze sulle due facce di area $\dif y\,\dif z$ perpendicolari a $x$. A queste si aggiunge il peso, diretto lungo $-z$:
+\begin{equation}
+\lvert\vec W\rvert=m\,g=\rho\,\dif x\,\dif y\,\dif z\,g .
+\end{equation}
+
+\passo{seconda legge di Newton lungo i tre assi} La massa del cubetto è $\rho\,\dif x\,\dif y\,\dif z$ e la sua accelerazione è quella del corpo rigido:
+\begin{align}
+\sum F_x&=-\Bigl(p+\frac{\partial p}{\partial x}\frac{\dif x}{2}\Bigr)\dif y\,\dif z+\Bigl(p-\frac{\partial p}{\partial x}\frac{\dif x}{2}\Bigr)\dif y\,\dif z=\rho\,\dif x\,\dif y\,\dif z\,a_x,\\
+\sum F_y&=-\Bigl(p+\frac{\partial p}{\partial y}\frac{\dif y}{2}\Bigr)\dif x\,\dif z+\Bigl(p-\frac{\partial p}{\partial y}\frac{\dif y}{2}\Bigr)\dif x\,\dif z=\rho\,\dif x\,\dif y\,\dif z\,a_y,\\
+\sum F_z&=-\Bigl(p+\frac{\partial p}{\partial z}\frac{\dif z}{2}\Bigr)\dif x\,\dif y+\Bigl(p-\frac{\partial p}{\partial z}\frac{\dif z}{2}\Bigr)\dif x\,\dif y-\rho\,\dif x\,\dif y\,\dif z\,g=\rho\,\dif x\,\dif y\,\dif z\,a_z .
+\end{align}
+
+\passo{semplificazione} In ciascuna equazione i termini $p$ si elidono, e restano $-\frac{\partial p}{\partial x}\dif x\,\dif y\,\dif z$ e simili. Dividendo per il volume $\dif x\,\dif y\,\dif z$:
+\begin{equation}
+-\frac{\partial p}{\partial x}=\rho\,a_x,
+\qquad
+-\frac{\partial p}{\partial y}=\rho\,a_y,
+\qquad
+-\frac{\partial p}{\partial z}=\rho\,(a_z+g).
+\label{l1001:eq:gradiente}
+\end{equation}
+
+\passo{il differenziale della pressione} Spostandoci di $(\dif x,\dif y,\dif z)$ la pressione cambia di $\dif p=\frac{\partial p}{\partial x}\dif x+\frac{\partial p}{\partial y}\dif y+\frac{\partial p}{\partial z}\dif z$. Sostituendo le~\eqref{l1001:eq:gradiente}:
+
+\begin{risultato}[label=l1001:ris:statica]{equazione fondamentale della statica}
+\begin{equation}
+\dif p=-\rho\,a_x\,\dif x-\rho\,a_y\,\dif y-\rho\,(g+a_z)\,\dif z .
+\label{l1001:eq:statica}
+\end{equation}
+Per un fluido in quiete, $a_x=a_y=a_z=0$, si riduce a
+\begin{equation}
+\dif p=-\rho\,g\,\dif z .
+\label{l1001:eq:quiete}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dice.} In un fluido in quiete la pressione cambia solo con la quota, e diminuisce salendo: ogni strato sostiene il peso del fluido che gli sta sopra. Sullo stesso piano orizzontale la pressione è la stessa. Se il contenitore accelera, le superfici a pressione costante non sono più orizzontali: si inclinano in modo da restare perpendicolari al vettore $\vec g-\vec a$.
+
+\begin{esame}
+La professoressa ha detto che questa derivazione ``è una delle domande di esame più frequenti''.
+\end{esame}
+
+% =====================================================================
+\section{Liquidi: la legge di Stevino}
+\label{l1001:sec:stevino}
+
+Per integrare la~\eqref{l1001:eq:quiete} bisogna sapere come varia la densità. Qui il corso distingue due categorie, i liquidi e gli aeriformi. Nei liquidi la densità si può ritenere costante: dipende debolmente dalla temperatura e quasi per nulla dalla pressione (per far variare dell'1\% la densità dell'acqua servono circa \qty{210}{atm}, \cref{l0930:sec:comprimibilita}).
+
+\obiettivo{la distribuzione delle pressioni in un liquido in quiete.}
+\passo{densità costante} Con $\rho$ costante, $\rho g=\gamma$ esce dall'integrale:
+\begin{equation}
+\dif p=-\rho g\,\dif z=-\gamma\,\dif z
+\quad\Longrightarrow\quad
+\int_{p_0}^{p}\dif p=\int_{z_0}^{z}-\gamma\,\dif z
+\quad\Longrightarrow\quad
+p-p_0=-\gamma\,(z-z_0),
+\end{equation}
+tra un punto di riferimento $(z_0,p_0)$ e un punto qualsiasi $(z,p)$.
+\passo{integrale indefinito} Risolvendo l'integrale indefinito, $p=-\gamma z+\text{cost}$, e dividendo per $\gamma$:
+
+\begin{risultato}[label=l1001:ris:stevino]{legge di Stevino}
+In un liquido in quiete, in tutti i punti dello stesso liquido,
+\begin{equation}
+\frac{p}{\gamma}+z=\text{cost}.
+\label{l1001:eq:stevino}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dice.} La somma $z+p/\gamma$ è l'altezza piezometrica: in un liquido fermo è la stessa in tutti i punti. Quando si scende, la quota $z$ diminuisce e l'altezza di pressione $p/\gamma$ aumenta della stessa quantità. La relazione vale in un \emph{unico} liquido continuo: se tra due punti c'è una superficie di separazione con un altro fluido, bisogna applicarla tratto per tratto, come si fa con i manometri.
+
+\textbf{La pressione relativa in un liquido.} Mettiamo l'origine dell'asse $z$ sul pelo libero, dove la pressione è quella atmosferica (\cref{l1001:fig:pelo}). Tra il pelo libero ($z_0=0$, $p_0=p_{\mathrm{atm}}$) e un punto alla quota $z$, che sotto il pelo libero è negativa:
+\begin{equation}
+p-p_{\mathrm{atm}}=-\gamma z
+\quad\Longrightarrow\quad
+p_{\text{relativa}}=-\gamma z=\gamma\,d ,
+\label{l1001:eq:gd}
+\end{equation}
+dove $d=-z$ è la profondità del punto sotto il pelo libero. La pressione relativa cresce linearmente con la profondità.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,-1.6) rectangle (4,0);
+  \draw[pelolibero] (0,0) -- (4,0);
+  \pic at (0.6,0) {pelo};
+  \draw[-{Stealth[length=2mm]}] (2,0) -- (2,0.9) node[above] {$z$};
+  \node[font=\small, anchor=north east] at (2,0) {0};
+  \node[sezione] at (3,-1.1) {};
+  \draw[quota] (3.4,-1.1) -- node[right, etichetta] {$d=-z$} (3.4,0);
+  \node[etichetta, anchor=west] at (4.1,0.15) {$p=p_{\mathrm{atm}}$};
+\end{tikzpicture}
+\captionof{figure}{Asse $z$ con l'origine sul pelo libero (schizzo degli appunti) e profondità $d$ di un punto del liquido (aggiunta).}
+\label{l1001:fig:pelo}
+\end{minipage}
+\end{center}
+
+Per gli aeriformi la densità non è costante, e l'integrazione della~\eqref{l1001:eq:quiete} richiede una legge che leghi $\rho$ a pressione e temperatura: negli appunti c'è solo il titolo, l'argomento è svolto nella lezione del 7 ottobre.
+
+\begin{esempio}[label=l1001:es:mmhg]{pressione in millimetri di mercurio}
+\consegna{1001-mmhg}
+
+\svolgimento
+\textbf{Strategia.} Dire che una pressione vale \qty{680}{\milli\metre} di mercurio vuol dire che è quella che si trova a \qty{680}{\milli\metre} di profondità sotto il pelo libero di una colonna di mercurio: per la~\eqref{l1001:eq:gd}, $p=\gamma_{\mathrm{Hg}}h_{\mathrm{Hg}}$.
+
+\obiettivo{la pressione in kilopascal e in metri d'acqua.}
+\passo{peso specifico del mercurio} $\gamma_{\mathrm{Hg}}=S_{\mathrm{Hg}}\,\gamma_{\mathrm{H_2O}}=\num{13.6}\cdot\num{9810}\,\unit{\newton\per\cubic\metre}$.
+\passo{pressione}
+\begin{equation}
+p=\gamma_{\mathrm{Hg}}\,h_{\mathrm{Hg}}=\num{13.6}\cdot\num{9810}\cdot\num{0.680}\,\unit{\pascal}=\qty{90700}{\pascal}=\qty{90.7}{\kilo\pascal}.
+\end{equation}
+\passo{altezza d'acqua equivalente}
+\begin{equation}
+h_{\mathrm{H_2O}}=\frac{p}{\gamma_{\mathrm{H_2O}}}=\frac{\num{90700}}{\num{9810}}\,\unit{\metre}=\qty{9.25}{\metre}.
+\end{equation}
+
+\textbf{Perché il mercurio.} La stessa pressione, che con il mercurio si legge su una colonna di \qty{68}{\centi\metre}, con l'acqua richiederebbe una colonna di oltre nove metri. Il mercurio è tredici volte e mezzo più pesante, e la colonna è tredici volte e mezzo più corta.
+\end{esempio}
+
+\begin{daverificare}
+Dopo l'esercizio uno studente ha chiesto se all'esame i valori come $S_{\mathrm{Hg}}$ verranno dati in una tabella o nel testo dell'esercizio. La risposta in registrazione è poco comprensibile (sembra che per il mercurio il valore venga dato).
+\end{daverificare}
+
+% =====================================================================
+\section{I manometri}
+\label{l1001:sec:manometri}
+
+Un manometro è un tubo, di solito a forma di U, collegato al punto di cui si vuole misurare la pressione; il liquido nel tubo è fermo, quindi si può applicare la legge di Stevino tratto per tratto, fino al menisco a contatto con l'atmosfera.
+
+\subsection{Manometro semplice}
+
+Per pressioni piccole si usa un manometro semplice, riempito dello stesso fluido della tubazione (\cref{l1001:fig:semplice}). Il punto 1 è il centro della tubazione, il punto 2 il menisco nel ramo aperto.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) circle (0.7);
+  \draw[parete] (0,0) circle (0.7);
+  \fill[acqua] (0.65,-0.12) rectangle (1.45,0.12);
+  \fill[acqua] (1.2,0.12) rectangle (1.45,-1.6);
+  \fill[acqua] (1.2,-1.6) rectangle (2.65,-1.35);
+  \fill[acqua] (2.4,-1.35) rectangle (2.65,1.1);
+  \draw[thick] (0.68,0.12) -- (1.45,0.12) -- (1.45,-1.35) -- (2.4,-1.35) -- (2.4,1.6);
+  \draw[thick] (0.68,-0.12) -- (1.2,-0.12) -- (1.2,-1.6) -- (2.65,-1.6) -- (2.65,1.6);
+  \draw[acquascura, thick] (2.4,1.1) -- (2.65,1.1);
+  \node[sezione, label={[font=\small]left:1}] at (0,0) {};
+  \node[font=\small] at (2.15,1.25) {2};
+  \node[font=\small] at (-0.15,-0.35) {$\gamma$};
+  \draw[richiamo, dashed] (0,0) -- (3.3,0);
+  \draw[richiamo] (2.7,1.1) -- (3.3,1.1);
+  \draw[quota] (3.2,0) -- node[right, etichetta] {$h$} (3.2,1.1);
+\end{tikzpicture}
+\captionof{figure}{Manometro semplice: lo stesso fluido, di peso specifico $\gamma$, riempie la tubazione e il manometro (schizzo degli appunti).}
+\label{l1001:fig:semplice}
+\end{minipage}
+\end{center}
+
+Tra 1 e 2 c'è un unico fluido fermo, e per la~\eqref{l1001:eq:stevino}
+\begin{equation}
+\frac{p_1}{\gamma}+z_1=\frac{p_2}{\gamma}+z_2 .
+\end{equation}
+Nel menisco la pressione relativa è nulla, $p_2=0$, quindi
+\begin{equation}
+p_1=(z_2-z_1)\,\gamma=\gamma\,h .
+\label{l1001:eq:semplice}
+\end{equation}
+
+\textbf{Attenzione alla capillarità.} Il ramo del manometro è un tubicino: se è troppo sottile, la risalita capillare (\cref{l0930:sec:capillarita}) altera la lettura. Il diametro va scelto abbastanza grande da renderla trascurabile; altrimenti la risalita va calcolata e sottratta.
+
+\begin{esempio}[label=l1001:es:fluido]{fluido incognito in una tubazione}
+\consegna{1001-fluido}
+
+\svolgimento
+\textbf{Strategia.} Il manometro è semplice, quindi vale la~\eqref{l1001:eq:semplice}: nota la pressione e letta l'altezza, il peso specifico del fluido è il loro rapporto.
+
+\obiettivo{la densità del fluido nelle quattro prove.}
+\passo{formula} Da $p_1=\gamma h=g\,\rho_x h$:
+\begin{equation}
+\rho_x=\frac{p_1}{g\,h}.
+\end{equation}
+\passo{numeri}
+\begin{align}
+h=\qty{36.0}{\centi\metre}:&\quad \rho_x=\frac{2400}{\num{9.81}\cdot\num{0.360}}\,\unit{\kilo\gram\per\cubic\metre}=\qty{679.6}{\kilo\gram\per\cubic\metre}\ \ \text{(benzina)},\\
+h=\qty{27.2}{\centi\metre}:&\quad \rho_x=\frac{2400}{\num{9.81}\cdot\num{0.272}}\,\unit{\kilo\gram\per\cubic\metre}=\qty{899.4}{\kilo\gram\per\cubic\metre}\ \ \text{(benzene)}.
+\end{align}
+Gli altri due valori sono stati lasciati per casa: con $h=\qty{24.5}{\centi\metre}$ si ottiene \qty{998.6}{\kilo\gram\per\cubic\metre}, cioè acqua; con $h=\qty{15.4}{\centi\metre}$, \qty{1588.6}{\kilo\gram\per\cubic\metre}.
+\end{esempio}
+
+\begin{nota}
+I due valori ``per casa'' li ho calcolati io. \qty{1588.6}{\kilo\gram\per\cubic\metre} è vicino alla densità del tetracloruro di carbonio (circa \qty{1590}{\kilo\gram\per\cubic\metre} a \qty{20}{\celsius}), che compare nelle tabelle delle proprietà dei fluidi dei libri di testo.
+\end{nota}
+
+\subsection{Pressioni elevate: manometro con due liquidi}
+
+Con pressioni elevate il manometro semplice richiederebbe una colonna troppo alta. Si riempie allora il tubo a U con un secondo liquido, più pesante e non miscibile con il primo (\cref{l1001:fig:elevate}). Il punto 2 è la superficie di separazione tra i due liquidi, il punto 3 il menisco.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) circle (0.7);
+  \draw[parete] (0,0) circle (0.7);
+  \fill[acqua] (0.65,-0.12) rectangle (1.45,0.12);
+  \fill[acqua] (1.2,0.12) rectangle (1.45,-0.7);
+  \fill[gray!50] (1.2,-0.7) rectangle (1.45,-1.6);
+  \fill[gray!50] (1.2,-1.6) rectangle (2.65,-1.35);
+  \fill[gray!50] (2.4,-1.35) rectangle (2.65,1.1);
+  \draw[thick] (0.68,0.12) -- (1.45,0.12) -- (1.45,-1.35) -- (2.4,-1.35) -- (2.4,1.6);
+  \draw[thick] (0.68,-0.12) -- (1.2,-0.12) -- (1.2,-1.6) -- (2.65,-1.6) -- (2.65,1.6);
+  \draw[acquascura, thick] (2.4,1.1) -- (2.65,1.1);
+  \node[sezione, label={[font=\small]left:1}] at (0,0) {};
+  \node[sezione, label={[font=\small]right:2}] at (1.325,-0.7) {};
+  \node[font=\small] at (2.15,1.25) {3};
+  \node[font=\small] at (-0.15,-0.35) {$\gamma_1$};
+  \node[font=\small] at (3.05,-1.5) {$\gamma_2$};
+  \draw[richiamo, dashed] (-0.9,-0.7) -- (1.1,-0.7);
+  \draw[richiamo, dashed] (-0.9,0) -- (-0.7,0);
+  \draw[quota] (-0.8,-0.7) -- node[left, etichetta] {$d_1$} (-0.8,0);
+  \draw[richiamo, dashed] (1.55,-0.7) -- (3.3,-0.7);
+  \draw[richiamo] (2.7,1.1) -- (3.3,1.1);
+  \draw[quota] (3.2,-0.7) -- node[right, etichetta] {$d_2$} (3.2,1.1);
+\end{tikzpicture}
+\captionof{figure}{Manometro con due liquidi per pressioni elevate: il fluido della tubazione, $\gamma_1$, arriva fino alla superficie di separazione 2; il liquido più pesante, $\gamma_2$, riempie il resto del tubo a U fino al menisco 3 (schizzo degli appunti; quote $d_1$, $d_2$ aggiunte).}
+\label{l1001:fig:elevate}
+\end{minipage}
+\end{center}
+
+\obiettivo{la pressione $p_1$ dalle letture $d_1$ e $d_2$.}
+\passo{Stevino nel primo liquido} Tra 1 e 2 c'è il liquido $\gamma_1$:
+\begin{equation}
+\frac{p_1}{\gamma_1}+z_1=\frac{p_2}{\gamma_1}+z_2
+\quad\Longrightarrow\quad
+p_1=p_2+(z_2-z_1)\,\gamma_1 .
+\end{equation}
+\passo{Stevino nel secondo liquido} Tra 2 e 3 c'è il liquido $\gamma_2$, e in 3 la pressione relativa è nulla:
+\begin{equation}
+\frac{p_2}{\gamma_2}+z_2=z_3
+\quad\Longrightarrow\quad
+p_2=(z_3-z_2)\,\gamma_2 .
+\end{equation}
+\passo{composizione} Sostituendo, e chiamando $d_1=z_1-z_2$ (il punto 2 è più in basso di 1) e $d_2=z_3-z_2$:
+\begin{equation}
+p_1=(z_2-z_1)\,\gamma_1+(z_3-z_2)\,\gamma_2=\gamma_2\,d_2-\gamma_1\,d_1 .
+\label{l1001:eq:elevate}
+\end{equation}
+
+\textbf{La regola pratica.} Si parte da un punto di pressione nota e si percorre il manometro fino all'altro: ogni volta che si scende di un tratto in un liquido si aggiunge $\gamma\cdot$dislivello, ogni volta che si sale lo si toglie. È la stessa regola che si applica a un manometro con più liquidi. I manometri differenziali, che misurano la differenza di pressione tra due punti, sono l'argomento della lezione successiva.
+
+\begin{esempio}[label=l1001:es:multiplo]{manometro multiplo tra due tubazioni}
+\consegna{1001-multiplo}
+
+\svolgimento
+\textbf{Strategia.} Applichiamo la legge di Stevino a ogni coppia di punti consecutivi, nel fluido che li separa, dal punto 1 al punto 5, e sommiamo. Le pressioni intermedie $p_2$, $p_3$, $p_4$ si eliminano e resta la differenza cercata.
+
+\obiettivo{$p_1-p_5$.}
+\passo{Stevino tratto per tratto} I pesi specifici sono $\gamma_{\mathrm{H_2O}}$, $\gamma_{\mathrm{Hg}}=S\gamma_{\mathrm{H_2O}}$, $\gamma_1=S_1\gamma_{\mathrm{H_2O}}$ e $\gamma_2=S_2\gamma_{\mathrm{H_2O}}$:
+\begin{align}
+\text{acqua, 1--2:}&\quad p_2=p_1+\gamma_{\mathrm{H_2O}}\,(z_1-z_2),\\
+\text{mercurio, 2--3:}&\quad p_3=p_2-\gamma_{\mathrm{Hg}}\,(z_3-z_2),\\
+\text{fluido }S_1\text{, 3--4:}&\quad p_4=p_3-\gamma_1\,(z_4-z_3),\\
+\text{olio, 4--5:}&\quad p_5=p_4+\gamma_2\,(z_4-z_5).
+\end{align}
+Da 1 a 2 si scende, e la pressione aumenta; da 2 a 3 e da 3 a 4 si sale, e diminuisce; da 4 a 5 si scende di nuovo.
+\passo{somma} Sommando le quattro relazioni le pressioni intermedie si elidono:
+\begin{equation}
+p_1-p_5=\gamma_{\mathrm{Hg}}\,(z_3-z_2)+\gamma_1\,(z_4-z_3)-\gamma_2\,(z_4-z_5)-\gamma_{\mathrm{H_2O}}\,(z_1-z_2).
+\end{equation}
+\passo{numeri} Raccogliendo $\gamma_{\mathrm{H_2O}}$:
+\begin{equation}
+p_1-p_5=\num{9810}\,\bigl(\num{13.6}\cdot\num{0.10}+\num{0.68}\cdot\num{0.20}-\num{0.86}\cdot\num{0.15}-\num{0.15}\bigr)\,\unit{\pascal}=\qty{11.9e3}{\pascal}.
+\end{equation}
+
+\textbf{Il segno dei dislivelli.} Il punto delicato è decidere, per ogni tratto, se si sale o si scende. In aula la professoressa ha ragionato sui segni uno per uno: per esempio $z_5-z_4=\qty{-15}{\centi\metre}$, perché il centro della tubazione d'olio è sotto la superficie di separazione 4. Conviene scrivere prima tutte le relazioni con le differenze di quota in simboli, e sostituire i numeri solo alla fine.
+\end{esempio}
+
+% =====================================================================
+\section{Spinte statiche}
+\label{l1001:sec:spinte}
+
+\begin{definizione}[label=l1001:def:spinta]{spinta}
+La \textbf{spinta}, o forza di pressione, è la forza che un fluido esercita su una superficie solida. Si indica con $\vec F_p$ (o $\vec S$).
+\end{definizione}
+
+La spinta è una forza, cioè un vettore: per conoscerla servono il modulo, la direzione, il verso e il punto di applicazione. In statica sul solido agiscono solo sforzi normali, quindi la spinta su una superficie piana è perpendicolare alla superficie e diretta verso il solido.
+
+\begin{professore}
+Distinguete sempre il modulo $\lvert\vec F_p\rvert$ dal vettore $\vec F_p$: nelle formule il modulo si scrive con le barre, il vettore con la freccia.
+\end{professore}
+
+\subsection{Il modulo della spinta su una superficie piana}
+
+\obiettivo{la spinta di un liquido in quiete su una superficie piana di area $A$, inclinata dell'angolo $\alpha$ sull'orizzontale.}
+
+Prendiamo il piano che contiene la superficie e chiamiamo O il punto in cui il piano interseca il pelo libero (\cref{l1001:fig:spinta}). L'asse $y$ corre lungo il piano, verso il basso a partire da O; l'asse $x$ è nel piano, perpendicolare a $y$, cioè orizzontale. Per vedere la superficie in vera forma la ribaltiamo sul piano del foglio, ruotandola attorno all'asse $y$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (-3.2,-1.6) -- (-0.82,-1.6) -- (0.53,0) -- (-3.2,0) -- cycle;
+  \draw[pelolibero] (-3.2,0) -- (0.53,0);
+  \pic at (-2.6,0) {pelo};
+  \draw[thick] (-3.2,-1.6) -- (-0.82,-1.6);
+  \draw[parete] (-1.7,-2.65) -- (1.2,0.8);
+  \fill (0.53,0) circle (1.6pt) node[above left] {O};
+  \draw[-{Stealth[length=2mm]}] (0.76,-0.19) -- ($(0.76,-0.19)+(-0.42,-0.5)$) node[below right, font=\small] {$y$};
+  \foreach \t/\l in {0.25/0.35,0.5/0.6,0.75/0.85} {
+    \coordinate (Q) at ($(0.53,0)!\t!(-0.82,-1.6)$);
+    \draw[-{Latex[length=1.5mm]}] ($(Q)+(-0.77*\l,0.64*\l)$) -- (Q);
+  }
+  \draw[freccia] (-0.4,-1.6) arc (0:50:0.42);
+  \node[font=\small] at (-0.05,-1.4) {$\alpha$};
+  \draw[richiamo, dashed] (-0.82,-1.6) -- (-0.2,-1.6);
+  % superficie ribaltata
+  \begin{scope}[shift={(3.6,-0.6)}]
+    \draw[thick, fill=gray!15] plot[smooth cycle, tension=0.8] coordinates {(-0.9,0.1) (-0.3,0.75) (0.6,0.6) (0.9,-0.2) (0.3,-0.95) (-0.7,-0.7)};
+    \draw[thin] (-0.85,-0.1) -- (0.85,-0.15) (-0.85,-0.25) -- (0.8,-0.3);
+    \fill (1.6,1.1) circle (1.4pt) node[above right, font=\small] {O};
+    \draw[-{Stealth[length=2mm]}] (1.6,1.1) -- (0.95,1.1) node[left, font=\small] {$x$};
+    \draw[-{Stealth[length=2mm]}] (1.6,1.1) -- (1.6,0.2) node[right, font=\small] {$y$};
+    \draw[richiamo] (0.4,-0.27) -- (1.3,-1.2) node[below right, font=\small, text=black] {$\dif A$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{A sinistra, il piano inclinato con il pelo libero, l'origine O e l'asse $y$ lungo il piano, e le pressioni che crescono con la profondità (schizzo degli appunti). A destra, la superficie ribaltata sul piano del foglio, con la striscia di area $\dif A$ alla distanza $y$ da O.}
+\label{l1001:fig:spinta}
+\end{minipage}
+\end{center}
+
+\passo{la forza su un elemento d'area} Su una striscia di area $\dif A$, alla distanza $y$ da O lungo il piano, la pressione è uniforme e vale $p=\gamma d$, con $d$ la profondità della striscia sotto il pelo libero (\cref{l1001:eq:gd}). La forza sulla striscia è $\dif F=p\,\dif A$, normale al piano.
+\passo{profondità e coordinata $y$} La striscia è alla profondità $d=y\sin\alpha$.
+\passo{somma delle forze} Tutte le forze elementari sono parallele (normali al piano), quindi il modulo della spinta è la somma dei moduli:
+\begin{equation}
+\lvert\vec F_p\rvert=\int_A p\,\dif A=\int_A\gamma\,d\,\dif A=\int_A\gamma\,y\sin\alpha\,\dif A=\gamma\sin\alpha\int_A y\,\dif A .
+\end{equation}
+\passo{il baricentro} L'integrale $\int_Ay\,\dif A$ è il momento statico della superficie rispetto all'asse $x$, e vale $A\,\bar y$, dove
+\begin{equation}
+\bar y=\frac1A\int_A y\,\dif A
+\end{equation}
+è la coordinata del baricentro della superficie. Quindi $\lvert\vec F_p\rvert=\gamma A\sin\alpha\,\bar y$, e poiché $\bar y\sin\alpha=\bar d$ è la profondità del baricentro:
+
+\begin{risultato}[label=l1001:ris:spinta]{spinta su una superficie piana}
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\,A\,\sin\alpha\,\bar y=\gamma\,\bar d\,A ,
+\label{l1001:eq:spinta}
+\end{equation}
+cioè la pressione nel baricentro della superficie per l'area. La spinta è normale alla superficie.
+\end{risultato}
+
+\subsection{Il centro di spinta}
+
+Il \textbf{centro di pressione}, o centro di spinta, è il punto di applicazione della forza di pressione. Non coincide con il baricentro: la pressione cresce con la profondità, quindi le strisce più profonde spingono di più e la risultante si sposta verso il basso.
+
+\obiettivo{la coordinata $y_p$ del centro di spinta lungo il piano.}
+\passo{equivalenza dei momenti} La spinta applicata in $y_p$ deve avere, rispetto all'asse $x$ per O, lo stesso momento delle forze elementari:
+\begin{equation}
+\lvert\vec F_p\rvert\,y_p=\int_A y\,p\,\dif A=\int_A y\,\gamma\,y\sin\alpha\,\dif A=\gamma\sin\alpha\int_A y^{2}\,\dif A=\gamma\sin\alpha\,I_x .
+\end{equation}
+\passo{momento d'inerzia} $I_x=\int_Ay^2\,\dif A$ è il momento secondo d'inerzia della superficie rispetto all'asse $x$. Per il teorema del trasporto (di Huygens--Steiner) si scrive come il momento d'inerzia $I$ rispetto all'asse baricentrico parallelo a $x$ più $A\bar y^2$:
+\begin{equation}
+I_x=I+A\,\bar y^{2}.
+\end{equation}
+\passo{risultato} Con $\lvert\vec F_p\rvert=\gamma A\sin\alpha\,\bar y$ si ha $\gamma A\sin\alpha\,\bar y\,y_p=\gamma\sin\alpha\,(I+A\bar y^2)$; semplificando $\gamma\sin\alpha$ e dividendo per $A\bar y$:
+
+\begin{risultato}[label=l1001:ris:centro]{centro di spinta}
+\begin{equation}
+y_p=\bar y+\frac{I}{A\,\bar y},
+\label{l1001:eq:centro}
+\end{equation}
+con $y_p$ e $\bar y$ misurati lungo il piano a partire dal pelo libero, e $I$ momento d'inerzia della superficie rispetto all'asse orizzontale baricentrico. Poiché $I/(A\bar y)>0$, il centro di spinta è sempre più in basso del baricentro.
+\end{risultato}
+
+\begin{esame}
+La formula di $y_p$ ``potrebbe essere una delle domande'': la professoressa ha sottolineato che negli esercizi non basta il modulo della spinta, va calcolato anche il punto di applicazione.
+\end{esame}
+
+\textbf{Due forme ricorrenti.} Per un rettangolo di base $b$ e altezza $h$ (misurata lungo $y$) e per un cerchio di raggio $r$ e diametro $D$ (\cref{l1001:fig:forme}):
+\begin{equation}
+\text{rettangolo: }\ I=\frac{b\,h^{3}}{12},
+\qquad
+\text{cerchio: }\ I=\frac{\pi D^{4}}{64}.
+\label{l1001:eq:inerzie}
+\end{equation}
+Negli appunti accanto ai disegni c'è anche $\bar y$: $h/2$ per il rettangolo e $r$ per il cerchio. Questi valori sono la distanza del baricentro dal bordo superiore della figura, e coincidono con il $\bar y$ della~\eqref{l1001:eq:centro} solo se il bordo superiore sta sul pelo libero; in generale $\bar y$ è la distanza del baricentro da O.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick, fill=gray!15] (0,0) rectangle (1.6,1.4);
+  \draw[quota] (0,-0.3) -- node[below, etichetta] {$b$} (1.6,-0.3);
+  \draw[quota] (-0.3,0) -- node[left, etichetta] {$h$} (-0.3,1.4);
+  \draw[asse] (-0.1,0.7) -- (1.7,0.7);
+  \begin{scope}[xshift=4cm, yshift=0.7cm]
+    \draw[thick, fill=gray!15] (0,0) circle (0.75);
+    \draw[-{Latex[length=1.5mm]}] (0,0) -- (-0.53,0.53) node[pos=0.55, above right, font=\small] {$r$};
+    \fill (0,0) circle (1.2pt);
+    \draw[asse] (-0.95,0) -- (0.95,0);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Rettangolo e cerchio, con l'asse baricentrico orizzontale rispetto a cui si calcola $I$ (schizzi degli appunti; assi aggiunti).}
+\label{l1001:fig:forme}
+\end{minipage}
+\end{center}
+
+\begin{correzione}{N1, N3}
+Negli appunti $\bar y=\frac1A\int_Ay\,\dif A$ è chiamata ``coordinata centro di massa'': è la coordinata del baricentro della superficie, il nome usato nel testo (N1). Accanto al cerchio gli appunti scrivono $\bar y=r$: vale solo se il cerchio tocca il pelo libero con il suo punto più alto, come nel disegno; in generale $\bar y$ è la distanza del centro da O (N3).
+\end{correzione}
+
+\begin{esempio}[label=l1001:es:paratoia]{paratoia inclinata incernierata al fondo}
+\consegna{1001-paratoia}
+
+\svolgimento
+\textbf{Strategia.} La paratoia è in equilibrio alla rotazione attorno alla cerniera: il momento della spinta dell'acqua deve essere bilanciato da quello della forza $P$. Serve quindi la spinta con il suo punto di applicazione, cioè la~\eqref{l1001:eq:spinta} e la~\eqref{l1001:eq:centro}, poi l'equilibrio dei momenti rispetto alla cerniera. Svolgiamo il caso a), $\ell=\qty{2}{\metre}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[acqua] (-3,0) -- (0,0) -- (1.532,1.286) -- (-3,1.286) -- cycle;
+  \fill[pattern=north east lines, pattern color=gray!70] (-3,0) rectangle (0,-0.18);
+  \draw[thick] (-3,0) -- (0,0);
+  \draw[pelolibero] (-3,1.286) -- (1.532,1.286);
+  \draw[parete] (0,0) -- (3.064,2.571);
+  \draw[thick, fill=white] (0,0) circle (0.09);
+  \node[font=\small] at (-0.35,-0.35) {C};
+  \fill (1.532,1.286) circle (1.4pt) node[above left, font=\small] {O};
+  \draw[forza] (3.95,2.571) -- (3.12,2.571) node[pos=0, right] {$P$};
+  % baricentro e centro di spinta
+  \coordinate (G) at (0.766,0.643);
+  \coordinate (Cp) at (0.511,0.429);
+  \fill (G) circle (1.3pt);
+  \draw[richiamo] (G) -- (1.2,0.3) node[right, etichetta] {baricentro};
+  \draw[spinta] ($(Cp)+(-0.77,0.92)$) -- (Cp);
+  \node[font=\small, colTur] at (-0.6,1.75) {$\vec F_p$};
+  % bracci rispetto alla cerniera
+  \draw[quota] ($(0,0)+(0.38,-0.45)$) -- node[below right, etichetta] {$\ell/3$} ($(Cp)+(0.38,-0.45)$);
+  \draw[richiamo, dashed] (3.064,2.571) -- (3.064,0) (0,0) -- (3.3,0);
+  \draw[quota] (3.35,0) -- node[right, etichetta] {$(\ell+2)\sin\ang{40}$} (3.35,2.571);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: la spinta $\vec F_p$ applicata nel centro di spinta, a $\ell/3$ dalla cerniera C, e il braccio della forza orizzontale $P$ (aggiunti allo schizzo degli appunti).}
+\label{l1001:fig:paratoia}
+\end{minipage}
+\end{center}
+
+\obiettivo{spinta, centro di spinta e forza $P$ per $\ell=\qty{2}{\metre}$.}
+\passo{spinta} La parte bagnata è un rettangolo di area $A=\ell w$. Il suo bordo superiore è sul pelo libero, quindi il baricentro è a metà, $\bar y=\ell/2$, alla profondità $\bar d=\frac{\ell}{2}\sin\ang{40}$:
+\begin{equation}
+F_p=\gamma\,\bar d\,A=\ell w\,\frac{\ell}{2}\sin\ang{40}\,\gamma=2\cdot3\cdot\frac22\cdot\sin\ang{40}\cdot\num{9810}\,\unit{\newton}=\qty{37.8}{\kilo\newton}.
+\end{equation}
+\passo{centro di spinta} Il rettangolo ha $I=w\ell^3/12$:
+\begin{equation}
+y_p=\bar y+\frac{I}{A\bar y}=\frac{\ell}{2}+\frac{w\ell^{3}/12}{\ell w\cdot\ell/2}=\frac{\ell}{2}+\frac{\ell}{6}=\frac23\,\ell=\qty{1.33}{\metre},
+\end{equation}
+misurato lungo la paratoia a partire da O. Dalla cerniera, che sta a distanza $\ell$ da O, il centro di spinta dista $\ell-\frac23\ell=\ell/3$.
+\passo{equilibrio alla rotazione} Rispetto alla cerniera, la spinta ha braccio $\ell/3$ (è perpendicolare alla paratoia); la forza $P$ è orizzontale e la sua retta d'azione passa a un'altezza $(\ell+2)\sin\ang{40}$ sopra la cerniera, che è il suo braccio. I due momenti devono essere uguali:
+\begin{equation}
+P\,(\ell+2)\sin\ang{40}=F_p\,\frac{\ell}{3}
+\quad\Longrightarrow\quad
+P=\frac{F_p\,\ell}{3(\ell+2)\sin\ang{40}}=\frac{\gamma w\ell^{3}}{6(\ell+2)} .
+\end{equation}
+\passo{numeri} $P=\num{9810}\cdot3\cdot2^{3}/(6\cdot4)\,\unit{\newton}=\qty{9810}{\newton}\simeq\qty{9.81}{\kilo\newton}$.
+
+\textbf{Una semplificazione utile.} Nella formula finale di $P$ l'angolo è sparito: il $\sin\ang{40}$ della spinta e quello del braccio di $P$ si elidono. Il caso b), con $\ell=\qty{4}{\metre}$, è stato lasciato per casa.
+\end{esempio}
+
+\begin{nota}
+Negli appunti l'esercizio si ferma all'espressione ``a) $F_p=2\cdot3\cdot\frac22\cdot\sin40\cdot9810$''; i passi successivi seguono la registrazione, e i numeri sono miei. In aula si sente un valore che finisce per ``…96'': con $\sin\ang{40}\simeq\num{0.642}$ la spinta viene \qty{37796}{\newton} e $P=\qty{9805}{\newton}$, con $\sin\ang{40}=\num{0.6428}$ vengono \qty{37834}{\newton} e \qty{9810}{\newton} (N4). Caso b), $\ell=\qty{4}{\metre}$: $F_p=\gamma w\ell^2\sin\ang{40}/2=\qty{151.3}{\kilo\newton}$, $y_p=\tfrac23\ell=\qty{2.67}{\metre}$, $P=\gamma w\ell^3/[6(\ell+2)]=\qty{52.3}{\kilo\newton}$.
+\end{nota}

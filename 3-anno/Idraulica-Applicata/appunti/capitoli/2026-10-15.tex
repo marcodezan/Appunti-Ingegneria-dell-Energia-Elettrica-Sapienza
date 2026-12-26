@@ -1,0 +1,411 @@
+% =====================================================================
+%  Lezione del 15 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", pagina 8 dalla data "15/10/2026" e pagina 9
+%         fino all'idrometro escluso (che e' del 22/10).
+%         "15 Ott.mp4" trascritta su Colab (faster-whisper large-v3) e
+%         corretta, con 2 recuperi locali senza VAD (Lezione_15_Ottobre/);
+%         verifica_15_ottobre.md
+%  Etichette con prefisso l1015:
+% =====================================================================
+\lezione{15 ottobre}{Descrizione del moto e derivata sostanziale}
+\label{l1015:cap}
+
+È la prima lezione di cinematica, cioè sul modo di descrivere il moto di un fluido prima di occuparsi delle forze che lo causano:
+\begin{enumerate}
+\item le descrizioni lagrangiana ed euleriana, il moto stazionario e il moto uniforme (\cref{l1015:sec:descrizioni});
+\item i modi di rappresentare il moto: istantanee, traiettorie, linee di corrente e linee di fumo, con un esercizio sulle linee di corrente (\cref{l1015:sec:rappresentazione});
+\item la derivata sostanziale e l'accelerazione di una particella (\cref{l1015:sec:sostanziale});
+\item un esercizio su un campo di velocità: accelerazione, vorticità e tensore delle velocità di deformazione (\cref{l1015:sec:campo}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; due tratti con parlato debole sono stati ritrascritti senza filtro delle pause. Comincia a metà del riepilogo sulle descrizioni del moto, già introdotte il giorno prima (\cref{l1014:sec:moto}), e finisce mentre la professoressa introduce la particella rettangolare che serve a spiegare il tensore delle deformazioni.
+\end{nota}
+
+% =====================================================================
+\section{Descrizione lagrangiana ed euleriana}
+\label{l1015:sec:descrizioni}
+
+Del moto di un fluido ci interessano il campo di velocità e il campo delle accelerazioni. Per descriverli ci sono due possibilità, già nominate nella lezione precedente.
+
+\textbf{Descrizione lagrangiana.} Si dà un nome a una particella, cioè a un insieme di molecole, e se ne segue l'evoluzione nel tempo. Il nome più comodo è la posizione che la particella occupa all'istante iniziale, $(x_0,y_0,z_0)$: la sua posizione in ogni altro istante è
+\begin{equation}
+\vec X=\vec X(x_0,y_0,z_0,t),
+\end{equation}
+e velocità e accelerazione si ottengono derivando nel tempo. Un'altra particella ha un'altra terna di coordinate iniziali. Per caratterizzare un fluido in questo modo bisogna seguire un numero enorme di particelle per tutta la durata del fenomeno, e per sapere che cosa succede in un punto si dovrebbero raccogliere le particelle che ci passano e farne una statistica, con medie e varianze degli spostamenti e delle velocità. Per questo in meccanica dei fluidi la descrizione lagrangiana si usa poco. Si usa invece per la dispersione: quando in un fluido si muovono particelle contaminanti, sono proprio quelle le particelle da seguire.
+
+\textbf{Descrizione euleriana.} Si fissano dei punti nello spazio, su una griglia regolare o sparsi, ci si ferma in ciascuno e si registra la velocità delle particelle che vi passano, in funzione del tempo:
+\begin{equation}
+\vec V=\vec V(x,y,z,t).
+\end{equation}
+È la descrizione che si usa in meccanica dei fluidi. La velocità resta però una grandezza lagrangiana per definizione, perché è lo spostamento di una particella nel tempo: la nozione di particella è implicita nel concetto stesso di velocità, anche quando la si misura in un punto fisso.
+
+\begin{definizione}[label=l1015:def:stazionario]{moto stazionario e moto uniforme}
+Un moto è \textbf{stazionario} se in ogni punto le grandezze, per esempio le tre componenti della velocità, non cambiano nel tempo; possono essere diverse da un punto all'altro. Allora la dipendenza da $t$ sparisce: $\vec V=\vec V(x,y,z)$.
+
+Un moto è \textbf{uniforme} se il campo di velocità è lo stesso in tutti i punti.
+\end{definizione}
+
+L'uniformità riguarda lo spazio, la stazionarietà il tempo.
+
+% =====================================================================
+\section{Rappresentazione del moto}
+\label{l1015:sec:rappresentazione}
+
+Descrivere un moto vuol dire scrivere le equazioni che lo governano; rappresentarlo vuol dire mostrarne i risultati in un'immagine che faccia capire il fenomeno.
+
+\subsection{Istantanee}
+
+Supponiamo di conoscere la velocità in tutti i punti di una griglia regolare, in un caso bidimensionale per semplicità, a un istante fissato. La rappresentazione più diretta è disegnare in ogni punto una freccia (\cref{l1015:fig:istantanee}, a sinistra): la funzione \texttt{quiver} di MATLAB fa proprio questo. Se il fenomeno varia nel tempo, si ripete il disegno per molti istanti. Allo stesso modo si rappresentano grandezze scalari come la pressione: con una superficie che sopra ogni punto del piano $x,y$ ha per quota il valore della pressione, oppure con le curve di livello, che uniscono i punti alla stessa pressione (\cref{l1015:fig:istantanee}, a destra). Sono però sempre istantanee, e non sempre bastano a capire la natura del fenomeno.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \draw[-{Stealth[length=2mm]}] (-0.2,0) -- (3.2,0) node[right, font=\small] {$x$};
+    \draw[-{Stealth[length=2mm]}] (0,-0.2) -- (0,2.4) node[above, font=\small] {$y$};
+    \foreach \i in {0,1,2,3} \foreach \j in {0,1,2} {
+      \pgfmathsetmacro{\px}{0.5+0.75*\i}
+      \pgfmathsetmacro{\py}{0.45+0.7*\j}
+      \pgfmathsetmacro{\vx}{0.35+0.05*\j}
+      \pgfmathsetmacro{\vy}{0.12*(\j-1)+0.06*(\i-1.5)}
+      \fill (\px,\py) circle (0.8pt);
+      \draw[-{Latex[length=1.3mm]}] (\px,\py) -- ++(\vx,\vy);
+    }
+  \end{scope}
+  \begin{scope}[shift={(5,0)}]
+    \draw[-{Stealth[length=2mm]}] (-0.2,0) -- (3.2,0) node[right, font=\small] {$x$};
+    \draw[-{Stealth[length=2mm]}] (0,-0.2) -- (0,2.4) node[above, font=\small] {$y$};
+    \foreach \r in {0.25,0.5,0.75} \draw[colLam, thick] (1.5,1.15) ellipse ({\r*1.15} and \r);
+    \fill[colLam] (1.5,1.15) circle (1pt);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Due istantanee dello stesso istante: i vettori velocità sui punti di una griglia e le curve di livello della pressione (schizzi degli appunti).}
+\label{l1015:fig:istantanee}
+\end{minipage}
+\end{center}
+
+Per capire il moto si usano allora tre famiglie di linee: le traiettorie, le linee di corrente e le linee di fumo. Sono rappresentazioni soprattutto qualitative, ma possono essere anche quantitative; le immagini su Moodle aiutano a capirle.
+
+\subsection{Traiettorie}
+
+Negli esperimenti di meccanica dei fluidi si inseriscono nel fluido delle particelle traccianti, con la stessa densità del fluido e molto riflettenti, così da distinguerle. Se si collegano le posizioni che le stesse particelle occupano nel tempo si ottengono le traiettorie.
+
+\begin{definizione}[label=l1015:def:traiettoria]{traiettoria}
+La traiettoria di una particella è la curva descritta dalla sua posizione nel tempo, $\vec x(t)$.
+\end{definizione}
+
+Con le traiettorie si recupera, solo per visualizzare il fenomeno, la descrizione lagrangiana che non si usa per scrivere le equazioni.
+
+\textbf{Un esempio: il canale.} In un canale a superficie libera mettiamo particelle traccianti a varie quote e fotografiamo la corrente a intervalli di tempo uguali (\cref{l1015:fig:canale}). Le particelle in alto si spostano molto a ogni intervallo, quelle vicino al fondo sempre meno. Collegando le posizioni di ciascuna disegniamo le traiettorie: dicono che il moto va da sinistra a destra e, anche senza conoscere il profilo di velocità, che la velocità è molto più alta in superficie che sul fondo. Il fluido, per la viscosità, aderisce al fondo fermo e lì ha velocità nulla; salendo di quota la velocità cresce. Le correnti a superficie libera, con l'equazione del profilo di velocità, saranno studiate più avanti nel corso.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (8.6,2);
+  \fill[pattern=north east lines, pattern color=gray] (0,0) rectangle (8.6,-0.25);
+  \draw[thick] (0,0) -- (8.6,0);
+  \draw[pelolibero] (0,2) -- (8.6,2);
+  \pic at (8.1,2) {pelo};
+  \foreach \z/\s in {0.3/0.25, 0.7/0.52, 1.1/0.72, 1.5/0.84, 1.85/0.89} {
+    \draw[traiettoria, thin] (0.5,\z) -- ({0.5+4*\s+0.25},\z);
+    \foreach \k in {0,1,2,3,4} \fill ({0.5+\k*\s},\z) circle (1.4pt);
+  }
+  \draw[thin] (5.2,0) -- (5.2,2);
+  \draw[colLam, thick] plot[smooth] coordinates {(5.2,0) (5.533,0.3) (5.893,0.7) (6.157,1.1) (6.325,1.5) (6.4,2)};
+  \foreach \z/\u in {0.3/0.333, 0.7/0.693, 1.1/0.957, 1.5/1.125}
+    \draw[-{Latex[length=1.2mm]}, colLam, thin] (5.2,\z) -- (5.2+\u,\z);
+  \node[etichetta, anchor=west] at (6.5,1.0) {profilo};
+  \node[etichetta, anchor=west] at (6.5,0.7) {di velocità};
+\end{tikzpicture}
+\captionof{figure}{Le posizioni di cinque particelle traccianti, poste a quote diverse in un canale, a intervalli di tempo uguali, e le loro traiettorie; a destra il profilo di velocità (schizzo degli appunti, completato con la spiegazione in aula).}
+\label{l1015:fig:canale}
+\end{minipage}
+\end{center}
+
+\subsection{Linee di corrente}
+
+\begin{definizione}[label=l1015:def:corrente]{linea di corrente}
+Una linea di corrente è una linea immaginaria che in ogni suo punto è parallela al vettore velocità, cioè tangente al campo di velocità in un istante fissato. Se $\dif\vec r$ è il suo elemento,
+\begin{equation}
+\vec V\times\dif\vec r=0 .
+\label{l1015:eq:corrente}
+\end{equation}
+\end{definizione}
+
+Il prodotto vettoriale di due vettori paralleli è nullo, ed è questa la traduzione matematica di ``parallela al vettore velocità''. La \cref{l1015:fig:tangente} mostra come la si costruisce: in ogni punto si guarda la direzione della velocità e si traccia la linea localmente parallela a essa.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick, postaction={decorate}, decoration={markings,
+      mark=at position 0.12 with {\fill (0,0) circle (1.4pt); \draw[-{Latex[length=2mm]}, colTur, thick] (0,0) -- (1.0,0);},
+      mark=at position 0.5 with {\fill (0,0) circle (1.4pt); \draw[-{Latex[length=2mm]}, colTur, thick] (0,0) -- (1.0,0);},
+      mark=at position 0.86 with {\fill (0,0) circle (1.4pt); \draw[-{Latex[length=2mm]}, colTur, thick] (0,0) -- (1.0,0);}}]
+    (0,0) .. controls (1.8,1.6) and (3.6,1.6) .. (5.4,0.3);
+  \node[font=\small, text=colTur] at (1.1,1.25) {$\vec V_1$};
+  \node[font=\small, text=colTur] at (3.2,1.6) {$\vec V_2$};
+  \node[font=\small, text=colTur] at (5.6,1.0) {$\vec V_3$};
+\end{tikzpicture}
+\captionof{figure}{Una linea di corrente: in ciascuno dei suoi punti è tangente al vettore velocità (figura ricostruita dalla spiegazione in aula).}
+\label{l1015:fig:tangente}
+\end{minipage}
+\end{center}
+
+\begin{esempio}[label=l1015:es:corrente]{linea di corrente e normale in un campo non stazionario}
+\consegna{1015-corrente}
+
+\svolgimento
+\textbf{Strategia.} Il tipo di moto si legge dall'espressione di $\vec V$. Per la linea di corrente si scrive la~\eqref{l1015:eq:corrente} con il campo dato all'istante fissato, si separano le variabili e si integra; la costante d'integrazione si ricava imponendo il passaggio per il punto. La normale alla linea di corrente è ortogonale anche alla velocità: da qui, e dal fatto che è un versore, le sue due componenti.
+
+\obiettivo{il tipo di moto, la linea di corrente per $(2,-1)$ a $t=\qty{4}{\second}$ e la sua normale.}
+\passo{il tipo di moto} $\vec V$ ha solo le componenti $u$ e $v$, che dipendono solo da $x$ e $y$: il campo è bidimensionale e il moto si dice piano. Non vuol dire che il fluido non occupi un volume: le sue caratteristiche si ripetono uguali su tutti i piani paralleli a quello di $\vec i$ e $\vec j$. Il moto non è stazionario, perché $\vec V$ contiene il tempo.
+\passo{le unità} Ogni termine di $\vec V$ è in \unit{\metre\per\second}. Nel primo, $2x$, $x$ è in metri, quindi 2 è in \unit[per-mode=power]{\second\tothe{-1}}; nel secondo, $-y\,t$, $y$ è in metri e $t$ in secondi, quindi $-1$ è in \unit[per-mode=power]{\second\tothe{-2}}.
+\passo{la condizione di parallelismo} Scomponiamo $\dif\vec r=\dif x\,\vec i+\dif y\,\vec j$ e sviluppiamo il prodotto vettoriale termine per termine. $\vec i\times\vec i$ e $\vec j\times\vec j$ sono nulli, $\vec i\times\vec j=\vec k$ e $\vec j\times\vec i=-\vec k$ (regola della mano destra):
+\begin{equation}
+(2x\,\vec i-y\,t\,\vec j)\times(\dif x\,\vec i+\dif y\,\vec j)
+=2x\,\dif y\,\vec k+y\,t\,\dif x\,\vec k=0 .
+\end{equation}
+Tutto è nella direzione $\vec k$, che possiamo togliere:
+\begin{equation}
+2x\,\dif y=-y\,t\,\dif x .
+\end{equation}
+\passo{separazione delle variabili} All'istante $t=\qty{4}{\second}$:
+\begin{equation}
+\frac{\dif y}{y}=-\frac{4}{2}\,\frac{\dif x}{x}=-2\,\frac{\dif x}{x}.
+\end{equation}
+\passo{integrazione} Con un integrale indefinito di entrambi i membri, scrivendo la costante come logaritmo di un'altra costante $C$:
+\begin{equation}
+\ln\lvert y\rvert=-2\ln\lvert x\rvert+\ln\lvert C\rvert
+\quad\Longrightarrow\quad
+y=C\,x^{-2}.
+\end{equation}
+Al variare di $C$ si ottengono tutte le linee di corrente all'istante $t=\qty{4}{\second}$.
+\passo{la linea per il punto} Imponiamo il passaggio per $(2,-1)$: $-1=C\cdot2^{-2}$, quindi $C=-4$ e
+\begin{equation}
+y=-\frac{4}{x^{2}},
+\qquad\text{cioè}\qquad
+x^2\,y=-4 .
+\label{l1015:eq:linea}
+\end{equation}
+\passo{la velocità nel punto} In $(2,-1)$ a $t=\qty{4}{\second}$: $u=2\cdot2=\qty{4}{\metre\per\second}$, $v=-(-1)\cdot4=\qty{4}{\metre\per\second}$.
+\passo{la normale} Il versore $\vec n=n_x\,\vec i+n_y\,\vec j$ normale alla linea di corrente è ortogonale anche alla velocità, quindi $\vec V\cdot\vec n=0$; ed essendo un versore ha modulo 1. Con $\vec i\cdot\vec i=\vec j\cdot\vec j=1$ e $\vec i\cdot\vec j=0$:
+\begin{equation}
+4\,n_x+4\,n_y=0,
+\qquad
+n_x^2+n_y^2=1 .
+\end{equation}
+Dalla prima $n_x=-n_y$; sostituendo nella seconda, $2n_y^2=1$, $n_y=\pm\sqrt2/2$:
+\begin{equation}
+\vec n=\pm\left(-\frac{\sqrt2}{2}\,\vec i+\frac{\sqrt2}{2}\,\vec j\right).
+\end{equation}
+Le soluzioni sono due perché da una linea si può uscire da tutte e due le parti.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[grafico, width=10cm, axis equal image, xmin=0, xmax=3.6, ymin=-3, ymax=2,
+    xlabel={$x$ (m)}, ylabel={$y$ (m)}, xtick={0,1,2,3}, ytick={-3,-2,-1,0,1,2}]
+  \addplot[colQuota, thin, dashed, domain=0:3.6] {0};
+  \foreach \c in {-8,-2,2,8} {
+    \addplot[colQuota, thin, domain=0.3:3.6, samples=80, restrict y to domain=-3.2:3.2] {\c/x^2};
+  }
+  \addplot[colTur, thick, domain=1.15:3.6, samples=80] {-4/x^2};
+  \fill (axis cs:2,-1) circle (1.6pt);
+  \draw[-{Latex[length=2mm]}, thick] (axis cs:2,-1) -- (axis cs:2.5,-0.5) node[above left, font=\small] {$\vec V$};
+  \draw[-{Latex[length=2mm]}, colLam, thick] (axis cs:2,-1) -- (axis cs:1.6,-0.6) node[left, font=\small] {$\vec n$};
+  \draw[-{Latex[length=2mm]}, colLam, thick] (axis cs:2,-1) -- (axis cs:2.4,-1.4) node[below right, font=\small] {$-\vec n$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Le linee di corrente $x^2y=\text{cost}$ all'istante $t=\qty{4}{\second}$ (calcolate da me); in rosso quella che passa per $(2,-1)$, con la velocità e le due normali nel punto. Per $x>0$ il moto va verso destra, perché $u=2x>0$.}
+\label{l1015:fig:linee}
+\end{minipage}
+\end{center}
+\end{esempio}
+
+\begin{correzione}{V1}
+Negli appunti la linea di corrente è scritta $y=4x^{-2}$, cioè $x^2y=4$. A voce la costante risulta proprio $C=-4$, ma il segno si perde nel trascriverla. Con $C=4$ la curva passerebbe per $(2,1)$, non per $(2,-1)$; la linea giusta è $y=-4/x^2$. La normale non cambia: la tangente a $y=-4/x^2$ in $x=2$ ha pendenza $8/x^3=1$, parallela a $\vec V=(4,4)$.
+\end{correzione}
+
+\subsection{Linee di fumo}
+
+\begin{definizione}[label=l1015:def:fumo]{linea di fumo}
+Una linea di fumo è il luogo dei punti occupati, in un istante, dalle particelle immesse nel tempo da uno stesso punto.
+\end{definizione}
+
+La differenza con le traiettorie sta nelle particelle che si guardano: per le traiettorie sono particelle distribuite in tutto il fluido, ciascuna seguita nel tempo; per una linea di fumo sono quelle che partono tutte dalla stessa posizione, fotografate insieme. Spesso si usano coloranti di colori diversi immessi in punti diversi, così che dal colore si capisca da dove viene ogni filetto. Anche di queste c'è un'immagine su Moodle.
+
+\begin{risultato}[label=l1015:ris:coincidono]{moto stazionario}
+Nel moto stazionario traiettorie, linee di corrente e linee di fumo coincidono.
+\end{risultato}
+
+\textbf{Perché.} Se il moto è stazionario, la velocità in ogni punto è sempre la stessa. Una particella che passa per un punto si muove lungo la linea di corrente che passa di lì, perché la sua velocità è tangente a quella linea, e la linea non cambia nel tempo: la traiettoria è la linea di corrente. Ogni particella successiva che passa per lo stesso punto ripercorre la stessa traiettoria, e quindi anche la linea di fumo è la stessa.
+
+% =====================================================================
+\section{La derivata sostanziale}
+\label{l1015:sec:sostanziale}
+
+Abbiamo visto come descrivere e come rappresentare il moto. Prima di scrivere le equazioni della meccanica dei fluidi (il bilancio della massa, quello della quantità di moto e quello dell'energia, con la stessa impostazione di tutta la fisica) serve un ultimo strumento: la derivata sostanziale. Il problema è questo: nella descrizione euleriana la velocità è nota in punti fissi, ma l'accelerazione è quella di una particella che si muove.
+
+\obiettivo{l'accelerazione di una particella quando il campo di velocità è dato in forma euleriana, $\vec V=\vec V(x,y,z,t)$.}
+\passo{la particella in due istanti} All'istante $t$ la particella è nella posizione $\vec x(t)$ e ha velocità $\vec V(t)$; all'istante $t+\Delta t$ si è spostata in $\vec x(t+\Delta t)=\vec x+\Delta\vec x$ e ha velocità $\vec V(t+\Delta t)$ (\cref{l1015:fig:sostanziale}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[-{Stealth[length=2mm]}] (-0.3,0) -- (4.2,0);
+  \draw[-{Stealth[length=2mm]}] (0,-0.3) -- (0,2.4);
+  \draw[-{Latex[length=2mm]}] (0,0) -- (0.3,1.4) node[pos=0.5, right, font=\small] {$\vec x(t)$};
+  \draw[-{Latex[length=2mm]}] (0,0) -- (2.6,1.5) node[pos=0.6, below right, font=\small] {$\vec x(t+\Delta t)$};
+  \draw[-{Latex[length=2mm]}, colTur, thick] (0.3,1.4) -- (1.4,1.65) node[above, font=\small] {$\vec V(t)$};
+  \draw[-{Latex[length=2mm]}, colTur, thick] (2.6,1.5) -- (3.5,1.95) node[right, font=\small] {$\vec V(t+\Delta t)$};
+  \fill (0.3,1.4) circle (1.4pt);
+  \fill (2.6,1.5) circle (1.4pt);
+\end{tikzpicture}
+\captionof{figure}{La stessa particella agli istanti $t$ e $t+\Delta t$: posizione e velocità (schizzo degli appunti).}
+\label{l1015:fig:sostanziale}
+\end{minipage}
+\end{center}
+
+\passo{la variazione della velocità} La velocità dipende dalla posizione e dal tempo. Passando da un istante all'altro cambiano tutte e quattro le variabili, e la variazione della velocità della particella è
+\begin{equation}
+\dif\vec V=\frac{\partial\vec V}{\partial x}\dif x+\frac{\partial\vec V}{\partial y}\dif y+\frac{\partial\vec V}{\partial z}\dif z+\frac{\partial\vec V}{\partial t}\dif t .
+\end{equation}
+\passo{divisione per il tempo} L'accelerazione è la variazione della velocità nel tempo; dividiamo per $\dif t$:
+\begin{equation}
+\frac{\dif\vec V}{\dif t}=\frac{\partial\vec V}{\partial x}\frac{\dif x}{\dif t}+\frac{\partial\vec V}{\partial y}\frac{\dif y}{\dif t}+\frac{\partial\vec V}{\partial z}\frac{\dif z}{\dif t}+\frac{\partial\vec V}{\partial t}.
+\end{equation}
+\passo{gli spostamenti della particella} $\dif x$, $\dif y$, $\dif z$ sono le componenti dello spostamento della particella che stiamo seguendo, nel tempo $\dif t$. Quindi $\dif x/\dif t$, $\dif y/\dif t$, $\dif z/\dif t$ sono le componenti della sua velocità, $u$, $v$, $w$. È qui che torna la natura lagrangiana della velocità: stiamo inseguendo la particella.
+\passo{risultato} Sostituendo:
+
+\begin{risultato}[label=l1015:ris:sostanziale]{derivata sostanziale e accelerazione}
+\begin{equation}
+\vec a=\frac{\mathrm D\vec V}{\mathrm Dt}=\frac{\partial\vec V}{\partial t}+u\,\frac{\partial\vec V}{\partial x}+v\,\frac{\partial\vec V}{\partial y}+w\,\frac{\partial\vec V}{\partial z}.
+\label{l1015:eq:sostanziale}
+\end{equation}
+Il primo termine è l'accelerazione \emph{locale}, gli altri tre formano l'accelerazione \emph{convettiva}.
+\end{risultato}
+
+\textbf{Che cosa dice.} La derivata si chiama \emph{sostanziale} o \emph{materiale}, perché segue una particella di materia, e si scrive con la D maiuscola per ricordare che non è una semplice derivata nel tempo. La velocità di una particella cambia per due ragioni: perché nel punto in cui si trova la velocità cambia nel tempo (termine locale), e perché la particella si sposta in punti dove la velocità è diversa (termine convettivo, che contiene le componenti della velocità). Anche in un moto stazionario, dove il termine locale è nullo, le particelle possono accelerare.
+
+\textbf{Definizione e fisica.} Le prime due righe della derivazione sono definizioni: l'accelerazione è la variazione della velocità nel tempo, e la variazione della velocità si scrive con il differenziale totale. La fisica sta nell'ultimo passo, dove $\dif x/\dif t$, $\dif y/\dif t$, $\dif z/\dif t$ diventano $u$, $v$, $w$ perché si segue la particella.
+
+\textbf{Per componenti.} Proiettando la~\eqref{l1015:eq:sostanziale} sui tre assi:
+\begin{equation}
+\begin{aligned}
+a_x&=u\,\frac{\partial u}{\partial x}+v\,\frac{\partial u}{\partial y}+w\,\frac{\partial u}{\partial z}+\frac{\partial u}{\partial t},\\
+a_y&=u\,\frac{\partial v}{\partial x}+v\,\frac{\partial v}{\partial y}+w\,\frac{\partial v}{\partial z}+\frac{\partial v}{\partial t},\\
+a_z&=u\,\frac{\partial w}{\partial x}+v\,\frac{\partial w}{\partial y}+w\,\frac{\partial w}{\partial z}+\frac{\partial w}{\partial t}.
+\end{aligned}
+\label{l1015:eq:componenti}
+\end{equation}
+
+\textbf{Anche per uno scalare.} La derivata sostanziale vale per qualunque grandezza che caratterizza una particella. Per esempio la temperatura di una particella che si muove nel campo di moto varia nel tempo come
+\begin{equation}
+\frac{\mathrm DT}{\mathrm Dt}=\frac{\partial T}{\partial t}+u\,\frac{\partial T}{\partial x}+v\,\frac{\partial T}{\partial y}+w\,\frac{\partial T}{\partial z}:
+\end{equation}
+non solo per la variazione nel tempo nel punto in cui si trova, ma anche per l'effetto di trascinamento del campo di velocità.
+
+\begin{professore}
+La derivata sostanziale è una grandezza che richiede un po' di tempo di digestione. Se avete delle perplessità lo capisco: ripensate alla modalità con cui l'abbiamo derivata.
+\end{professore}
+
+% =====================================================================
+\section{Accelerazione, vorticità e deformazione di un campo di velocità}
+\label{l1015:sec:campo}
+
+L'ultimo esercizio usa la derivata sostanziale e introduce altre due grandezze che descrivono il moto di una particella: il rotore della velocità, o vorticità, e il tensore delle velocità di deformazione.
+
+\begin{definizione}[label=l1015:def:vorticita]{vorticità e velocità angolare}
+La vorticità è il rotore della velocità,
+\begin{equation}
+\nabla\times\vec V=\left(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\right)\vec i+\left(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\right)\vec j+\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\vec k .
+\label{l1015:eq:rotore}
+\end{equation}
+La velocità angolare della particella è metà della vorticità: $\vec\omega=\tfrac12\,\nabla\times\vec V$. Un moto in cui la vorticità è nulla ovunque si dice irrotazionale.
+\end{definizione}
+
+\begin{definizione}[label=l1015:def:deformazione]{tensore delle velocità di deformazione}
+\begin{equation}
+\mathbf E=
+\begin{bmatrix}
+\dfrac{\partial u}{\partial x} & \dfrac12\left(\dfrac{\partial u}{\partial y}+\dfrac{\partial v}{\partial x}\right) & \dfrac12\left(\dfrac{\partial u}{\partial z}+\dfrac{\partial w}{\partial x}\right)\\[2.2ex]
+\dfrac12\left(\dfrac{\partial v}{\partial x}+\dfrac{\partial u}{\partial y}\right) & \dfrac{\partial v}{\partial y} & \dfrac12\left(\dfrac{\partial v}{\partial z}+\dfrac{\partial w}{\partial y}\right)\\[2.2ex]
+\dfrac12\left(\dfrac{\partial w}{\partial x}+\dfrac{\partial u}{\partial z}\right) & \dfrac12\left(\dfrac{\partial w}{\partial y}+\dfrac{\partial v}{\partial z}\right) & \dfrac{\partial w}{\partial z}
+\end{bmatrix}.
+\label{l1015:eq:E}
+\end{equation}
+Sulla diagonale ci sono le derivate di ciascuna componente della velocità nella propria direzione, $\varepsilon_{xx}$, $\varepsilon_{yy}$, $\varepsilon_{zz}$; fuori diagonale le semisomme delle derivate incrociate, $\varepsilon_{xy}=\varepsilon_{yx}$ e così via. Il tensore è simmetrico.
+\end{definizione}
+
+La lezione dà $\mathbf E$ come risultato, senza ricavarlo: la sua origine, guardando come si deforma una particella rettangolare $\dif x\,\dif y$, è l'argomento con cui si chiude la registrazione, ripreso e svolto il 4 novembre (\cref{l1104:sec:particella}).
+
+\begin{correzione}{N2}
+Negli appunti tre elementi fuori diagonale di $\mathbf E$ sono scritti male: in prima riga e terza colonna $\tfrac12(\partial u/\partial x+\partial w/\partial y)$, in seconda riga e terza colonna $\tfrac12(\partial v/\partial t+\partial w/\partial y)$, e l'elemento in terza riga e seconda colonna manca. Per la simmetria, ogni elemento fuori diagonale è $\tfrac12(\partial u_i/\partial x_j+\partial u_j/\partial x_i)$, come nella~\eqref{l1015:eq:E}.
+\end{correzione}
+
+\textbf{Perché un tensore.} A una domanda in aula la professoressa ha ricordato la differenza con la pressione. La pressione in un punto non dipende dalla giacitura della superficie su cui agisce, e basta un numero per descriverla. Lo sforzo su una superficie dentro il fluido, invece, si scompone in una parte normale e una tangenziale che cambiano con l'orientazione della superficie (\cref{l0924:def:sforzi}): per descriverlo serve un tensore, e lo stesso vale per le deformazioni. Se il fluido è incomprimibile la particella cambia solo forma, perché il numero di molecole e quindi il volume restano gli stessi; se è comprimibile può cambiare anche volume. Il tensore delle deformazioni tiene conto di tutte e due le cose.
+
+\begin{esempio}[label=l1015:es:campo]{accelerazione, vorticità e deformazione in un punto}
+\consegna{1015-campo}
+
+\svolgimento
+\textbf{Strategia.} Calcoliamo una volta per tutte le derivate parziali di $u$ e $v$; con quelle si scrivono l'accelerazione con la~\eqref{l1015:eq:componenti}, la vorticità con la~\eqref{l1015:eq:rotore} e il tensore con la~\eqref{l1015:eq:E}, e alla fine si sostituisce il punto.
+
+\obiettivo{accelerazione, vorticità, velocità angolare e tensore delle velocità di deformazione in $(1,-1,2)$.}
+\passo{il campo} $u=20y^2$, $v=-20xy$, $w=0$. Nessuna componente dipende da $z$ né da $t$: il moto è piano e stazionario, e il termine locale dell'accelerazione è nullo. Perché $20y^2$ sia una velocità con $y$ in metri, il coefficiente 20 è in \unit[per-mode=power]{\metre\tothe{-1}\second\tothe{-1}}.
+\passo{le derivate}
+\begin{equation}
+\frac{\partial u}{\partial x}=0,\qquad
+\frac{\partial u}{\partial y}=40y,\qquad
+\frac{\partial v}{\partial x}=-20y,\qquad
+\frac{\partial v}{\partial y}=-20x .
+\end{equation}
+Nel punto $(1,-1,2)$: $u=\qty{20}{\metre\per\second}$, $v=\qty{20}{\metre\per\second}$, $\partial u/\partial y=\qty[per-mode=power]{-40}{\second\tothe{-1}}$, $\partial v/\partial x=\qty[per-mode=power]{20}{\second\tothe{-1}}$, $\partial v/\partial y=\qty[per-mode=power]{-20}{\second\tothe{-1}}$.
+\passo{accelerazione} Dalla~\eqref{l1015:eq:componenti}, con $w=0$ e il moto stazionario:
+\begin{equation}
+\begin{aligned}
+a_x&=u\,\frac{\partial u}{\partial x}+v\,\frac{\partial u}{\partial y}=20y^2\cdot0+(-20xy)(40y)=-800\,x\,y^2,\\
+a_y&=u\,\frac{\partial v}{\partial x}+v\,\frac{\partial v}{\partial y}=20y^2\,(-20y)+(-20xy)(-20x)=400\,y\,(x^2-y^2).
+\end{aligned}
+\end{equation}
+Nel punto $a_x=-800\cdot1\cdot1=\qty{-800}{\metre\per\second\squared}$ e $a_y=400\cdot(-1)\cdot(1-1)=0$:
+\begin{equation}
+\vec a=-800\,\vec i\ \unit{\metre\per\second\squared}.
+\end{equation}
+\passo{vorticità} Con $w=0$ e niente che dipende da $z$, nella~\eqref{l1015:eq:rotore} resta solo la componente lungo $\vec k$:
+\begin{equation}
+\nabla\times\vec V=\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\vec k=(-20y-40y)\,\vec k=-60\,y\,\vec k ,
+\end{equation}
+che nel punto vale $60\,\vec k$ \unit[per-mode=power]{\second\tothe{-1}}.
+\passo{velocità angolare} È metà della vorticità:
+\begin{equation}
+\vec\omega=\frac12\,\nabla\times\vec V=30\,\vec k\ \unit{\radian\per\second}:
+\end{equation}
+la particella ruota in verso antiorario nel piano $x,y$, a \qty{30}{\radian\per\second}. È la stessa velocità di rotazione $\omega=\tfrac12(\partial v/\partial x-\partial u/\partial y)$ che si ricava il 4 novembre dal moto della particella (\cref{l1104:eq:rotazione}).
+\passo{il tensore delle velocità di deformazione} Sulla diagonale:
+\begin{equation}
+\varepsilon_{xx}=\frac{\partial u}{\partial x}=0,\qquad
+\varepsilon_{yy}=\frac{\partial v}{\partial y}=-20x=\qty[per-mode=power]{-20}{\second\tothe{-1}},\qquad
+\varepsilon_{zz}=\frac{\partial w}{\partial z}=0 .
+\end{equation}
+Fuori diagonale l'unico termine non nullo è
+\begin{equation}
+\varepsilon_{xy}=\varepsilon_{yx}=\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)=\frac12\,(40y-20y)=10\,y=\qty[per-mode=power]{-10}{\second\tothe{-1}}.
+\end{equation}
+I termini con $z$ e con $w$ sono tutti nulli.
+\end{esempio}
+
+\begin{correzione}{V2}
+Negli appunti il rotore, $60\,\vec k$, è chiamato ``velocità di rotazione della particella fluida''. Il rotore è la vorticità; la velocità angolare della particella è metà, $30\,\vec k$ \unit{\radian\per\second}, come dice la~\eqref{l1104:eq:rotazione}. Il testo dell'esercizio chiedeva in effetti tutte e due le grandezze.
+\end{correzione}
+
+\begin{correzione}{N1, N3}
+Negli appunti $a_y$ è scritta $400y^3+400x^2y$: il primo termine è $u\,\partial v/\partial x=20y^2(-20y)=-400y^3$. Il risultato nel punto, $a_y=0$, è quello giusto, quindi il conto è stato fatto con il segno corretto. Negli appunti e a voce le componenti di $\mathbf E$ sono date in \unit{\radian\per\second}: sono velocità di deformazione, e la loro unità è \unit[per-mode=power]{\second\tothe{-1}}; il radiante resta per la velocità angolare.
+\end{correzione}
+
+\textbf{Un segno corretto in aula.} Alla lavagna $\varepsilon_{xy}$ è stato scritto prima con la differenza, $\tfrac12(\partial u/\partial y-\partial v/\partial x)=30y$, cioè $-30$ nel punto; dall'aula è arrivata un'obiezione sui segni. Con la semisomma, come nella~\eqref{l1015:eq:E} e negli appunti, il valore è $10y$, cioè $\qty[per-mode=power]{-10}{\second\tothe{-1}}$. La semidifferenza, cambiata di segno, è proprio la velocità angolare: $\tfrac12(\partial v/\partial x-\partial u/\partial y)=-30y$, che nel punto vale \qty{30}{\radian\per\second}.
+
+\begin{nota}
+La traccia di $\mathbf E$, cioè la divergenza della velocità, è $\varepsilon_{xx}+\varepsilon_{yy}+\varepsilon_{zz}=\nabla\cdot\vec V=-20x$, che nel punto vale \qty[per-mode=power]{-20}{\second\tothe{-1}}: la particella cambia volume. Questo campo non può quindi descrivere il moto di un fluido incomprimibile, per il quale la divergenza è nulla (\cref{l1028:sec:continuita}). L'esercizio chiedeva solo di calcolare le grandezze, e a lezione la cosa non è stata commentata.
+\end{nota}

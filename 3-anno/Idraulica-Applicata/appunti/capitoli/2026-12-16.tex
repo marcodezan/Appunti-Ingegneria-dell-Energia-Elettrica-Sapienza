@@ -1,0 +1,554 @@
+% =====================================================================
+%  Lezione del 16 dicembre 2026
+%  Fonti: "Lezione_16_Dicembre/16 Dic.pdf" (appunti, 2 pagine a sfondo scuro),
+%         "16 Dicembre .m4a" trascritta su Colab (faster-whisper large-v3),
+%         corretta in Lezione_16_Dicembre/, verifica_16_dicembre.md
+%  Ultima lezione del corso, alla vigilia dell'esonero: quattro esercizi.
+%  Etichette con prefisso l1216:
+% =====================================================================
+\lezione{16 dicembre}{Esercitazione prima dell'esonero}
+\label{l1216:cap}
+
+È l'ultima lezione del corso, il giorno prima dell'esonero, ed è dedicata a quattro esercizi che riprendono gli argomenti delle ultime settimane:
+\begin{enumerate}
+\item il diametro minimo di un restringimento perché non avvenga la cavitazione, con il disegno delle linee dei carichi (\cref{l1216:sec:cavitazione});
+\item un impianto idroelettrico, di cui si calcolano la potenza della turbina e la pressione nella condotta subito prima della turbina (\cref{l1216:sec:turbina});
+\item il tirante di moto uniforme in un canale trapezio, nota la portata (\cref{l1216:sec:trapezio});
+\item la portata di olio in moto laminare in una condotta orizzontale e inclinata (\cref{l1216:sec:laminare}).
+\end{enumerate}
+
+\begin{nota}
+La lezione è in una sola registrazione di \num{91} minuti, trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano. La registrazione comincia a metà dell'enunciato del primo esercizio: la geometria delle condotte e le lunghezze vengono dallo schizzo degli appunti. Gli appunti sono due pagine: la prima contiene i primi tre esercizi, la seconda il moto laminare.
+\end{nota}
+
+\begin{esame}
+L'esonero è il giorno dopo, 17 dicembre, dalle 13 alle 17, in due turni di due ore come la volta precedente, divisi per ordine alfabetico dei cognomi: chi era al primo turno, dalle 13 alle 15, resta al primo, gli altri vanno dalle 15 alle 17. Il diagramma di Moody viene dato stampato con il compito. La viscosità cinematica dell'acqua va saputa ($\nu=\qty{e-6}{\square\metre\per\second}$ a \qty{20}{\degreeCelsius}), quella di altri fluidi, come l'olio, viene data.
+\end{esame}
+
+% =====================================================================
+\section{Cavitazione in un restringimento}
+\label{l1216:sec:cavitazione}
+
+Con questo esercizio la professoressa introduce un fenomeno annunciato il 2 dicembre e mai trattato, la cavitazione, e ne approfitta per ridisegnare le linee dei carichi totali e piezometrici in una condotta con un restringimento (\cref{l1202:sec:linee}).
+
+\begin{definizione}[label=l1216:def:cavitazione]{cavitazione}
+Si ha \emph{cavitazione} quando in un punto della corrente la pressione scende al di sotto della \emph{tensione di vapore} $p_{\mathrm v}$ del liquido, che dipende dalla temperatura. Per l'acqua a \qty{20}{\degreeCelsius}
+\begin{equation}
+p_{\mathrm v}=\qty{2450}{\pascal}\quad\text{(pressione assoluta)}.
+\label{l1216:eq:pv}
+\end{equation}
+La condizione da rispettare in ogni punto è quindi $p_{\mathrm{ass}}\geq p_{\mathrm v}$.
+\end{definizione}
+
+La tensione di vapore è una pressione assoluta, mentre nei bilanci usiamo di solito pressioni relative. Per confrontarle serve la pressione atmosferica, che a lezione si prende pari a $p_{\mathrm{atm}}=\qty{101000}{\pascal}$: si può scrivere tutto in pressioni assolute, oppure lasciare relative le pressioni del bilancio e scrivere la condizione come $p\geq p_{\mathrm v}-p_{\mathrm{atm}}$.
+
+\begin{esempio}[label=l1216:es:cavitazione]{diametro minimo contro la cavitazione}
+\consegna{1216-cavitazione}
+
+\svolgimento
+\textbf{Strategia.} Prima bisogna capire dove la pressione è minima, e lo dicono le linee dei carichi. In quel punto, che chiamiamo B, la pressione dipende dal diametro incognito $D_2$ attraverso la velocità, il coefficiente di frizione e la perdita nel restringimento. Il bilancio dell'energia tra il pelo libero del serbatoio A e il punto B, con $p_B=p_{\mathrm v}$, dà il diametro limite. Poiché $f_2$ dipende da $D_2$, si procede per tentativi.
+
+\obiettivo{Trovare il punto in cui la pressione è minima.}
+
+\passo{Quale velocità nelle perdite concentrate}
+Le perdite concentrate sono quattro: all'imbocco, nel restringimento, nell'allargamento e allo sbocco nel serbatoio di valle. Ognuna è $k\,V^2/2g$, e bisogna sapere con quale velocità.
+
+\begin{risultato}[label=l1216:ris:velocita]{velocità nelle perdite concentrate}
+Nel restringimento brusco la perdita si calcola con la velocità di valle, cioè quella del tratto stretto:
+\begin{equation}
+h_{\mathrm{L,restr}}=k_{\mathrm{restringimento}}\,\frac{V_2^2}{2g},
+\qquad
+k_{\mathrm{restringimento}}=\num{0.25},\ \num{0.41},\ \num{0.46}\ \text{per}\ A_1/A_2=2,\ 4,\ 10.
+\label{l1216:eq:restringimento}
+\end{equation}
+In tutti gli altri casi, allargamento compreso (\cref{l1202:eq:k-allargamento}), si usa la velocità di monte.
+\end{risultato}
+
+La regola generale è usare la velocità con cui la corrente affronta la discontinuità. All'imbocco, dove a monte la velocità è nulla, si usa quella della condotta. I valori di $k_{\mathrm{restringimento}}$ dipendono dal rapporto tra le aree e sono nella tabella caricata su Moodle. All'esame li dà la professoressa.
+
+\passo{Linea dei carichi totali}
+Partiamo dal pelo libero del serbatoio A, dove $H=z_A$. All'imbocco $H$ scende di $k_{\mathrm{entrata}}V_1^2/2g$, poi lungo la prima condotta cala con la pendenza costante $J_1$. Al restringimento scende di $k_{\mathrm{restringimento}}V_2^2/2g$, e nel tratto stretto cala con una pendenza $J_2$ maggiore di $J_1$, perché la velocità è più grande. All'allargamento scende di $k_{\mathrm{allargamento}}V_2^2/2g$, nella terza condotta, che ha di nuovo il diametro $D_1$, riprende la pendenza $J_1$, e allo sbocco perde l'intero carico cinetico $V_1^2/2g$ arrivando al pelo libero del serbatoio di valle (\cref{l1216:fig:cavitazione-linee}).
+
+\passo{Piezometrica e punto di minimo}
+La piezometrica $h=z+p/\gamma$ corre parallela alla linea dei carichi totali, più in basso del carico cinetico: $V_1^2/2g$ nella prima e nella terza condotta, $V_2^2/2g$ nel tratto stretto, dove la distanza è più grande perché la velocità è più grande. Abbiamo messo $z=0$ sull'asse, che è orizzontale, quindi lungo la condotta $h=p/\gamma$: la piezometrica dice direttamente come varia la pressione. Il valore più basso si ha alla fine del tratto stretto, subito prima dell'allargamento, dove la piezometrica risale perché la velocità torna piccola. Questo è il punto B in cui va controllata la cavitazione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % Livelli qualitativi ma coerenti tra loro: V1^2/2g = 0,30, V2^2/2g = 1,35;
+  % imbocco 0,5 V1^2/2g; restringimento 0,50; allargamento con Borda
+  % (V1 - V2)^2/2g = 0,38; sbocco V1^2/2g; J2 = 0,25 > J1 = 0,06 per unita' di lunghezza.
+  % serbatoio A
+  \fill[acqua] (0,-0.9) rectangle (1.6,3.2);
+  \draw[serbatoio] (0,3.6) -- (0,-0.9) -- (1.6,-0.9) -- (1.6,-0.25);
+  \draw[serbatoio] (1.6,0.25) -- (1.6,3.6);
+  \draw[pelolibero] (0,3.2) -- (1.6,3.2);
+  \pic at (0.5,3.2) {pelo};
+  \node[font=\small] at (0.8,1.2) {A};
+  % condotte
+  \fill[acqua] (1.6,-0.25) rectangle (4.6,0.25);
+  \fill[acqua] (4.6,-0.13) rectangle (6.6,0.13);
+  \fill[acqua] (6.6,-0.25) rectangle (8.6,0.25);
+  \draw[condotta] (1.6,0.25) -- (4.6,0.25) -- (4.6,0.13) -- (6.6,0.13) -- (6.6,0.25) -- (8.6,0.25);
+  \draw[condotta] (1.6,-0.25) -- (4.6,-0.25) -- (4.6,-0.13) -- (6.6,-0.13) -- (6.6,-0.25) -- (8.6,-0.25);
+  % serbatoio di valle
+  \fill[acqua] (8.6,-0.9) rectangle (10.0,1.073);
+  \draw[serbatoio] (8.6,0.25) -- (8.6,1.6);
+  \draw[serbatoio] (8.6,-0.25) -- (8.6,-0.9) -- (10.0,-0.9) -- (10.0,1.6);
+  \draw[pelolibero] (8.6,1.073) -- (10.0,1.073);
+  \pic at (9.5,1.073) {pelo};
+  \draw[asse] (1.3,0) -- (10.3,0);
+  \node[etichetta, anchor=west] at (10.3,0) {$z=0$};
+  % linea dei carichi totali
+  \draw[lineacarichi] (1.6,3.2) -- (1.6,3.05) -- (4.6,2.87) -- (4.6,2.37) -- (6.6,1.87)
+    -- (6.6,1.493) -- (8.6,1.373) -- (8.6,1.073);
+  % piezometrica
+  \draw[piezometrica] (1.6,3.2) -- (1.6,2.75) -- (4.6,2.57) -- (4.6,1.02) -- (6.6,0.52)
+    -- (6.6,1.193) -- (8.6,1.073);
+  % perdite concentrate (salti della linea dei carichi totali)
+  \draw[freccia] (2.25,3.55) node[above, etichetta] {$k_{\mathrm{entrata}}\dfrac{V_1^2}{2g}$} -- (1.68,3.14);
+  \draw[freccia] (4.85,3.55) node[above, etichetta] {$k_{\mathrm{restringimento}}\dfrac{V_2^2}{2g}$} -- (4.68,2.66);
+  \draw[freccia] (7.45,2.75) node[above, etichetta] {$k_{\mathrm{allargamento}}\dfrac{V_2^2}{2g}$} -- (6.68,1.71);
+  \draw[freccia] (9.75,2.0) node[above, etichetta] {sbocco: $\dfrac{V_1^2}{2g}$} -- (8.68,1.24);
+  % pendenze
+  \node[etichetta, text=colTur, anchor=south] at (3.4,3.0) {$J_1$};
+  \node[etichetta, text=colTur, anchor=south west] at (5.55,2.17) {$J_2>J_1$};
+  \node[etichetta, text=colTur, anchor=south] at (7.9,1.44) {$J_1$};
+  % distanza tra le due linee: il carico cinetico
+  \draw[quota] (2.5,2.996) -- (2.5,2.696);
+  \draw[richiamo] (2.5,2.62) -- (2.75,2.25);
+  \node[etichetta, anchor=north west] at (2.65,2.3) {$V_1^2/2g$};
+  \draw[quota] (5.9,2.045) -- (5.9,0.695);
+  \node[etichetta, anchor=east] at (5.85,1.4) {$V_2^2/2g$};
+  % punto B: minimo della piezometrica, alla fine del tratto stretto
+  \draw[richiamo, densely dotted] (6.6,0) -- (6.6,0.52);
+  \draw[colLam, thick, fill=white] (6.6,0.52) circle (0.07);
+  \node[sezione, fill=colTur] at (6.6,0) {};
+  \draw[freccia] (6.0,-0.62) node[anchor=east, etichetta] {B: pressione minima} -- (6.55,-0.06);
+  % legenda
+  \draw[lineacarichi] (0.2,-1.45) -- (0.8,-1.45);
+  \node[etichetta, anchor=west] at (0.85,-1.45) {carichi totali $H$};
+  \draw[piezometrica] (3.6,-1.45) -- (4.2,-1.45);
+  \node[etichetta, anchor=west] at (4.25,-1.45) {piezometrica $h$};
+\end{tikzpicture}
+\captionof{figure}{Andamento qualitativo delle linee dei carichi totali e piezometrici. I salti della linea dei carichi totali sono le perdite concentrate; la distanza tra le due linee è il carico cinetico, molto più grande nel tratto stretto. Il minimo della piezometrica (cerchietto) cade alla fine del tratto stretto, sopra il punto B della condotta: con $z=0$ sull'asse, quella quota è $p_B/\gamma$. Come nello schizzo fatto in aula, le linee restano sopra l'asse; le altezze non sono in scala, ma i salti e le pendenze sono proporzionati tra loro (allargamento con la formula di Borda).}
+\label{l1216:fig:cavitazione-linee}
+\end{minipage}
+\end{center}
+
+\obiettivo{Scrivere la pressione in B in funzione del diametro $D_2$.}
+
+\passo{Bilancio dell'energia tra A e B}
+Sul pelo libero del serbatoio la velocità è nulla e la quota è $z_A=\qty{20}{\metre}$; in B la quota è nulla e la velocità è $V_2$. Le perdite tra A e B sono l'imbocco, la prima condotta, il restringimento e il tratto stretto. Scriviamo il bilancio in pressioni assolute, perché in B dobbiamo confrontare la pressione con $p_{\mathrm v}$:
+\begin{equation}
+z_A+\frac{p_{\mathrm{atm}}}{\gamma}=\frac{p_{B,\mathrm{ass}}}{\gamma}+\frac{V_2^2}{2g}
++k_{\mathrm{entrata}}\frac{V_1^2}{2g}+f_1\frac{L_1}{D_1}\frac{V_1^2}{2g}
++k_{\mathrm{restringimento}}\frac{V_2^2}{2g}+f_2\frac{L_2}{D_2}\frac{V_2^2}{2g}.
+\label{l1216:eq:bilancio-AB}
+\end{equation}
+Il bilancio si ferma in B: l'allargamento e la terza condotta sono a valle e non entrano.
+
+\passo{Pressione in B}
+Raccogliendo i termini con la stessa velocità:
+\begin{equation}
+p_{B,\mathrm{ass}}=p_{\mathrm{atm}}+\gamma\left[z_A-\Bigl(k_{\mathrm{entrata}}+f_1\frac{L_1}{D_1}\Bigr)\frac{V_1^2}{2g}-\Bigl(1+k_{\mathrm{restringimento}}+f_2\frac{L_2}{D_2}\Bigr)\frac{V_2^2}{2g}\right].
+\label{l1216:eq:pB}
+\end{equation}
+Il primo gruppo di perdite non dipende da $D_2$; il secondo sì, attraverso $V_2=4Q/(\pi D_2^2)$, $f_2$ e $k_{\mathrm{restringimento}}$.
+
+\passo{Termini della prima condotta}
+\begin{equation}
+V_1=\frac{4Q}{\pi D_1^2}=\frac{4\cdot\num{0.06}}{\pi\cdot\num{0.2}^2}\,\unit{\metre\per\second}\simeq\qty{1.91}{\metre\per\second},
+\qquad
+\Rey_1=\frac{V_1D_1}{\nu}=\frac{\num{1.91}\cdot\num{0.2}}{\num{e-6}}\simeq\num{3.8e5}.
+\end{equation}
+Con $\eps/D_1=\num{0.26}/200=\num{0.0013}$ il diagramma di Moody (\cref{l1125:fig:moody}) dà $f_1\simeq\num{0.022}$, e
+\begin{equation}
+\Bigl(k_{\mathrm{entrata}}+f_1\frac{L_1}{D_1}\Bigr)\frac{V_1^2}{2g}=\Bigl(\num{0.5}+\num{0.022}\cdot\frac{30}{\num{0.2}}\Bigr)\frac{\num{1.91}^2}{2\cdot\num{9.81}}\,\unit{\metre}=(\num{0.5}+\num{3.3})\cdot\num{0.186}\,\unit{\metre}\simeq\qty{0.71}{\metre}.
+\end{equation}
+
+\obiettivo{Trovare per tentativi il diametro $D_2$ per cui $p_{B,\mathrm{ass}}=p_{\mathrm v}$.}
+
+\passo{Primo tentativo, $D_2=\qty{10}{\centi\metre}$}
+Si parte da un valore di tentativo. Con $D_2=\qty{10}{\centi\metre}$:
+\begin{equation}
+V_2=\frac{4\cdot\num{0.06}}{\pi\cdot\num{0.1}^2}\,\unit{\metre\per\second}\simeq\qty{7.64}{\metre\per\second},
+\qquad
+\Rey_2=\frac{\num{7.64}\cdot\num{0.1}}{\num{e-6}}\simeq\num{7.6e5},
+\qquad
+\frac{\eps}{D_2}=\num{0.0026},
+\end{equation}
+e dal diagramma di Moody $f_2\simeq\num{0.026}$. Il rapporto tra le aree è $(D_1/D_2)^2=4$, quindi $k_{\mathrm{restringimento}}=\num{0.41}$. Il carico cinetico vale $V_2^2/2g=\qty{2.97}{\metre}$ e la~\eqref{l1216:eq:pB} dà
+\begin{equation}
+p_{B,\mathrm{ass}}=\num{101000}+9810\,\bigl[20-\num{0.71}-(1+\num{0.41}+\num{0.026}\cdot200)\cdot\num{2.97}\bigr]\,\unit{\pascal}
+\simeq\qty{97.4}{\kilo\pascal}.
+\end{equation}
+È molto più della tensione di vapore: con \qty{10}{\centi\metre} la cavitazione non c'è, e il diametro si può ancora ridurre.
+
+\passo{Secondo tentativo, $D_2=\qty{9}{\centi\metre}$}
+Con $D_2=\qty{9}{\centi\metre}$ si ha $V_2\simeq\qty{9.43}{\metre\per\second}$, $V_2^2/2g\simeq\qty{4.53}{\metre}$, $\Rey_2\simeq\num{8.5e5}$, $\eps/D_2\simeq\num{0.0029}$, ancora $f_2\simeq\num{0.026}$, e
+\begin{equation}
+p_{B,\mathrm{ass}}=\num{101000}+9810\,\bigl[20-\num{0.71}-(1+\num{0.41}+\num{0.026}\cdot\num{222})\cdot\num{4.53}\bigr]\,\unit{\pascal}
+\simeq\qty{-29}{\kilo\pascal}.
+\end{equation}
+Una pressione assoluta negativa non esiste: vuol dire che molto prima di arrivare in B la pressione raggiunge $p_{\mathrm v}$ e l'acqua vaporizza. Con \qty{9}{\centi\metre} la cavitazione c'è, quindi il diametro minimo sta tra 9 e \qty{10}{\centi\metre}.
+
+\passo{Diametro limite}
+Invece di provare diametri uno dopo l'altro, si può porre $p_{B,\mathrm{ass}}=p_{\mathrm v}$ nella~\eqref{l1216:eq:pB} e isolare i termini che dipendono da $D_2$:
+\begin{equation}
+\Bigl(1+k_{\mathrm{restringimento}}+f_2\frac{L_2}{D_2}\Bigr)\frac{V_2^2}{2g}
+=z_A+\frac{p_{\mathrm{atm}}-p_{\mathrm v}}{\gamma}-\qty{0.71}{\metre}
+=\Bigl(20+\frac{\num{98550}}{9810}-\num{0.71}\Bigr)\,\unit{\metre}\simeq\qty{29.3}{\metre}.
+\label{l1216:eq:Dmin}
+\end{equation}
+Il primo membro cresce quando $D_2$ diminuisce, quindi il diametro che rende uguali i due membri è il minimo ammissibile. A lezione il calcolo è stato lasciato da finire a casa.
+\end{esempio}
+
+\begin{nota}
+Risolvendo la~\eqref{l1216:eq:Dmin} con $f_2$ dalla formula di Colebrook--White si ottiene $D_2\simeq\qty{9.2}{\centi\metre}$, con $V_2\simeq\qty{9.0}{\metre\per\second}$ e $f_2\simeq\num{0.026}$. Il rapporto tra le aree è allora $(20/\num{9.2})^2\simeq\num{4.7}$, tra 4\,:\,1 e 10\,:\,1, e il risultato quasi non cambia tra $k_{\mathrm{restringimento}}=\num{0.41}$ e \num{0.46} (\qty{9.19}{} e \qty{9.21}{\centi\metre}). Con $k_{\mathrm{restringimento}}=\num{0.25}$ si avrebbe \qty{9.15}{\centi\metre}. Con Colebrook anche $f_1=\num{0.0216}$, invece di \num{0.022}: la differenza sulla pressione in B è di qualche centinaio di pascal.
+\end{nota}
+
+\begin{correzione}{V1, N1, N2, N3}
+Negli appunti il primo tentativo è fatto con $k_{\mathrm{restringimento}}=\num{0.25}$, cioè per un rapporto tra le aree di 2\,:\,1, e il confronto è scritto ``$\num{98600}\neq\num{12500}+\num{5200}$''. Il primo numero è $p_{\mathrm{atm}}-p_{\mathrm v}=\qty{98550}{\pascal}$, ma i due addendi a destra non si ritrovano con nessuna combinazione dei dati, né con quella detta a voce (``\num{12500} più \num{52000}''). Con $k=\num{0.25}$ la~\eqref{l1216:eq:pB} dà $p_{B,\mathrm{ass}}\simeq\qty{102}{\kilo\pascal}$, con $k=\num{0.41}$ (rapporto 4\,:\,1, come osservato in aula da uno studente) \qty{97.4}{\kilo\pascal}: in tutti e due i casi la conclusione degli appunti, ``diametro troppo grande, provo \qty{9}{\centi\metre}'', è giusta (V1). Il coefficiente di frizione della prima condotta è \num{0.022} negli appunti e ``\num{0.021} circa'' a voce; Colebrook dà \num{0.0216} (N1). Negli appunti il termine cinetico $V_B^2/2g$ del bilancio è scritto in fondo all'espressione di $\hL$, ma non è una perdita (N2). Il diametro incognito, $D_B$ negli appunti, qui è $D_2$, come le altre grandezze del tratto stretto (N3).
+\end{correzione}
+
+\begin{daverificare}
+Nella registrazione la conclusione del primo tentativo è detta in due modi opposti: a 0:30:57 ``il nostro diametro è troppo grande'', a 0:31:39 ``con il diametro pari a \qty{10}{\centi\metre} andiamo al di sotto della pressione di cavitazione, quindi dobbiamo scendere di diametro''. Il calcolo dà ragione alla prima frase. Anche la risposta alla domanda di uno studente (0:33:40) è poco comprensibile.
+\end{daverificare}
+
+\textbf{Quale $k$ scegliere.} Il coefficiente del restringimento dipende dal rapporto tra le aree, che non si conosce finché non si conosce $D_2$, quindi anche $k$ va scelto per tentativi insieme al diametro. A lezione si è partiti da \num{0.25} (2\,:\,1), e uno studente ha fatto notare che con \qty{10}{\centi\metre} il rapporto è 4\,:\,1. La professoressa gli ha dato ragione e ha precisato che l'esercizio serviva soprattutto a ragionare, e che in condotte lunghe le perdite concentrate pesano poco rispetto a quelle distribuite. Scegliere il $k$ più piccolo non è una scelta prudente: sottostima la perdita, quindi sovrastima la pressione in B e porta a un diametro un po' troppo piccolo.
+
+\textbf{Perché le linee sull'asse.} A una domanda sul perché le linee siano disegnate lungo l'asse la professoressa ha risposto che il disegno è indicativo: serviva a mostrare che il minimo della pressione è in B. Con $z=0$ sull'asse, la piezometrica letta sull'asse è proprio $p/\gamma$.
+
+\begin{nota}
+La piezometrica che scende sotto l'asse indica una pressione relativa negativa, cioè sotto quella atmosferica, ma non ancora la cavitazione. Questa comincia quando $p_{\mathrm{ass}}=p_{\mathrm v}$, cioè per $p/\gamma=(p_{\mathrm v}-p_{\mathrm{atm}})/\gamma\simeq\qty{-10.0}{\metre}$: al diametro limite la piezometrica passa circa \qty{10}{\metre} sotto l'asse nel punto B. In aula è stato detto che ``se entra in cavitazione la linea piezometrica va sotto la mezzeria'': è vero, ma non basta che vada sotto l'asse.
+\end{nota}
+
+\begin{esame}
+All'esonero non ci sarà un esercizio di questo tipo, che richiede troppi tentativi. Va però capito, insieme alla regola delle velocità nelle perdite concentrate (\cref{l1216:ris:velocita}): con la velocità di valle nel restringimento, con quella di monte in tutti gli altri casi.
+\end{esame}
+
+% =====================================================================
+\section{Impianto idroelettrico: potenza e pressione prima della turbina}
+\label{l1216:sec:turbina}
+
+Il secondo esercizio, fatto in due parti, riprende la turbina con il divergente del 3 dicembre (\cref{l1203:es:turbina}) in un impianto idroelettrico vero e proprio, con una condotta forzata lunga e un salto di \qty{320}{\metre}.
+
+\begin{esempio}[label=l1216:es:turbina]{potenza di una turbina e pressione nella condotta forzata}
+\consegna{1216-turbina}
+
+\svolgimento
+\textbf{Strategia.} Per la potenza serve il salto utile $H_T$, il carico che la turbina sottrae alla corrente, e lo dà il bilancio dell'energia tra i peli liberi di A e di B: il dislivello meno tutte le perdite dell'impianto. Per la pressione al manometro scriviamo un secondo bilancio, tra A e un punto C sull'asse della condotta, nella sezione del manometro e a monte della turbina, poi passiamo da C al manometro con la distribuzione idrostatica della pressione sulla sezione.
+
+\obiettivo{Calcolare la potenza della turbina.}
+
+\passo{Bilancio dell'energia tra A e B}
+Prendiamo A sul pelo libero del serbatoio e B su quello del bacino di valle, abbastanza lontano dallo sbocco del diffusore perché la velocità sia nulla. Tra i due punti c'è la turbina, che toglie alla corrente il carico $H_T$:
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^2}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^2}{2g}+\hL+H_T.
+\end{equation}
+Sui peli liberi $p_A=p_B=0$ e $V_A=V_B=0$, e $z_A-z_B=Y$, quindi
+\begin{equation}
+H_T=Y-\hL.
+\label{l1216:eq:HT}
+\end{equation}
+
+\passo{Perdite dell'impianto}
+Le perdite sono quattro: l'imbocco a spigolo vivo, la condotta forzata, il diffusore con la formula di Gibson (\cref{l1203:eq:gibson}) e lo sbocco nel bacino di valle:
+\begin{equation}
+\hL=k_{\mathrm{entrata}}\frac{V_1^2}{2g}+f\frac{L_1}{D_1}\frac{V_1^2}{2g}+m\,\frac{(V_2-V_3)^2}{2g}+k_{\mathrm{uscita}}\frac{V_3^2}{2g}.
+\label{l1216:eq:turbina-hL}
+\end{equation}
+Il coefficiente $f$ vale in teoria per tutti i tubi, ma i tratti tra la condotta, la turbina e il diffusore sono corti e le loro perdite distribuite si trascurano. Lo sbocco ha $k_{\mathrm{uscita}}=1$ perché il diffusore sfocia in un altro fluido, l'acqua del bacino, che si oppone al getto e ne dissipa tutta l'energia cinetica.
+
+\passo{Velocità}
+\begin{gather}
+V_1=\frac{4Q}{\pi D_1^2}=\frac{4\cdot5}{\pi\cdot\num{1.2}^2}\,\unit{\metre\per\second}\simeq\qty{4.42}{\metre\per\second},
+\notag\\
+V_2=\frac{4\cdot5}{\pi\cdot1^2}\,\unit{\metre\per\second}\simeq\qty{6.37}{\metre\per\second},
+\qquad
+V_3=\frac{4\cdot5}{\pi\cdot\num{1.5}^2}\,\unit{\metre\per\second}\simeq\qty{2.83}{\metre\per\second}.
+\end{gather}
+
+\passo{Valore delle perdite}
+Con $V_1^2/2g=\qty{0.996}{\metre}$:
+\begin{equation}
+\begin{split}
+\hL&=\num{0.021}\cdot\frac{650}{\num{1.2}}\cdot\num{0.996}+\num{0.5}\cdot\num{0.996}+\num{0.4}\cdot\frac{(\num{6.37}-\num{2.83})^2}{2\cdot\num{9.81}}+\frac{\num{2.83}^2}{2\cdot\num{9.81}}\\
+&=\bigl[\num{11.33}+(\num{0.50}+\num{0.26}+\num{0.41})\bigr]\,\unit{\metre}=(\num{11.33}+\num{1.16})\,\unit{\metre}=\qty{12.49}{\metre}.
+\end{split}
+\end{equation}
+Le perdite concentrate valgono circa il \qty{10}{\percent} di quelle distribuite.
+
+\passo{Salto utile e potenza}
+Dalla~\eqref{l1216:eq:HT}, $H_T=(320-\num{12.49})\,\unit{\metre}\simeq\qty{307.5}{\metre}$. La potenza erogata dalla turbina è quella sottratta alla corrente, $\gamma QH_T$, moltiplicata per il rendimento (\cref{l1203:eq:potenza}):
+\begin{equation}
+P=\eta_T\,\gamma\,Q\,H_T=\num{0.8}\cdot9810\cdot5\cdot\num{307.5}\,\unit{\watt}\simeq\qty{12066}{\kilo\watt}\simeq\qty{12}{\mega\watt}.
+\end{equation}
+
+\obiettivo{Calcolare la pressione letta dal manometro N.}
+
+\passo{Bilancio dell'energia tra A e C}
+Il punto C sta sull'asse della condotta forzata, nella sezione del manometro, prima della turbina, quindi nel bilancio non compare $H_T$. Le perdite tra A e C sono l'imbocco e la condotta forzata, e in C la velocità è $V_1$:
+\begin{equation}
+z_A=z_C+\frac{p_C}{\gamma}+\frac{V_1^2}{2g}+\num{0.5}\,\frac{V_1^2}{2g}+f\frac{L_1}{D_1}\frac{V_1^2}{2g}.
+\label{l1216:eq:bilancio-AC}
+\end{equation}
+
+\passo{Dall'asse al manometro}
+Nella sezione del manometro le traiettorie sono rettilinee e parallele, quindi il carico piezometrico è lo stesso in tutti i punti della sezione (\cref{l1028:cap}): nel punto C sull'asse, nel punto C$'$ all'imbocco del tubicino del manometro, e nel manometro N, dove il liquido è fermo e vale Stevino. Quindi
+\begin{equation}
+z_C+\frac{p_C}{\gamma}=z_{C'}+\frac{p_{C'}}{\gamma}=z_N+\frac{p_N}{\gamma}.
+\end{equation}
+
+\passo{Pressione al manometro}
+Sostituendo nella~\eqref{l1216:eq:bilancio-AC} e raccogliendo $V_1^2/2g$, il carico cinetico e l'imbocco danno insieme $\tfrac32\,V_1^2/2g$:
+\begin{equation}
+\begin{split}
+p_N&=\gamma\left[(z_A-z_N)-\Bigl(\frac32+f\frac{L_1}{D_1}\Bigr)\frac{V_1^2}{2g}\right]\\
+&=9810\,\bigl[300-\num{1.49}-\num{11.33}\bigr]\,\unit{\pascal}\simeq\qty{2.82e6}{\pascal}=\qty{28.2}{bar},
+\end{split}
+\label{l1216:eq:pN}
+\end{equation}
+con $1\,\unit{bar}=\qty{e5}{\pascal}$.
+\end{esempio}
+
+\begin{correzione}{N4}
+Negli appunti il risultato è scritto ``$\qty{2817000}{\pascal}=\num{28.71}$ bar'': le cifre del pascal sono giuste, quelle dei bar sono invertite, ed è \qty{28.17}{bar}.
+\end{correzione}
+
+\textbf{Lontani dalla cavitazione.} Il valore trovato è una pressione relativa; quella assoluta è circa \qty{29}{bar}, migliaia di volte la tensione di vapore. All'ingresso della turbina non c'è nessun rischio di cavitazione: l'acqua arriva con una pressione molto alta, ed è proprio questa che la turbina trasforma in energia.
+
+\textbf{A che cosa serve il diffusore.} Allargando la sezione dopo la turbina, il diffusore abbassa la velocità, e con essa l'energia cinetica che allo sbocco andrebbe comunque persa. In questo modo l'acqua entra nel bacino senza un forte rimescolamento, lo stesso scopo dei dissipatori visti in laboratorio, come pietre e sferette messe sul fondo per ridurre l'energia della corrente.
+
+\textbf{Le linee non servono.} In questo esercizio le linee dei carichi non sono state disegnate. A una domanda la professoressa ha risposto che si potrebbero fare, e che il tubo diffusore è verticale.
+
+\textbf{La velocità come costante sulla sezione.} Nei bilanci abbiamo sempre trattato la velocità come uniforme sulla sezione. Negli esercizi caricati su Moodle compare un coefficiente, che la professoressa chiama $\beta$, pari a \num{1.03}, che moltiplica il carico cinetico e tiene conto del fatto che in un fluido viscoso la velocità non è uniforme. Il suo contributo è piccolissimo, ed è per questo che finora non l'abbiamo considerato. Invece la costanza del carico piezometrico sulla sezione, usata nel passo 2 della seconda parte, vale sia in moto laminare sia in moto turbolento (per il moto medio), e dipende solo dalla forma della corrente: non vale dove le traiettorie sono curve.
+
+\begin{nota}
+Nei testi il coefficiente che corregge il carico cinetico $V^2/2g$ per la non uniformità della velocità si indica di solito con $\alpha$ (coefficiente di Coriolis), mentre $\beta$ è il corrispondente coefficiente della quantità di moto. In moto turbolento tutti e due valgono poco più di 1.
+\end{nota}
+
+\begin{esame}
+Nel bilancio vanno messe tutte le perdite presenti, giustificandole. Se il testo dice che l'imbocco è a spigolo vivo, la perdita d'imbocco va considerata anche quando pesa poco, come qui. Lo sbocco in un serbatoio o in un bacino vale $1\cdot V^2/2g$; un'uscita in atmosfera invece non ha perdita, e il carico cinetico resta nel bilancio (\cref{l1203:es:atmosfera}). Al primo esonero molti hanno messo $+1\cdot V^2/2g$ come perdita su un'uscita in atmosfera: il risultato numerico era quasi lo stesso, ma è un errore concettuale.
+\end{esame}
+
+% =====================================================================
+\section{Tirante di moto uniforme in un canale trapezio}
+\label{l1216:sec:trapezio}
+
+Il 10 dicembre, dati la geometria del canale e il tirante, abbiamo calcolato la portata di moto uniforme (\cref{l1210:es:trapezio}). Qui il problema è l'inverso: è data la portata e si cerca il tirante $y_0$ che si stabilisce in moto uniforme. Il pedice 0 indica proprio il moto uniforme.
+
+\begin{esempio}[label=l1216:es:trapezio]{tirante di moto uniforme in un canale trapezio}
+\consegna{1216-trapezio}
+
+\svolgimento
+\textbf{Strategia.} Uniamo la formula di Chézy e quella di Manning in un'unica relazione tra la portata e il raggio idraulico. Area e perimetro bagnato, e quindi il raggio idraulico, dipendono solo da $y_0$, che diventa l'unica incognita. L'equazione che si ottiene non si risolve in forma chiusa: si trova $y_0$ per tentativi o con un risolutore numerico.
+
+\obiettivo{Scrivere un'equazione nella sola incognita $y_0$.}
+
+\passo{Portata di moto uniforme}
+Con la formula di Chézy (\cref{l1210:eq:chezy}) e $C=\Rh^{1/6}/n$ (\cref{l1210:eq:manning}) la portata è
+\begin{equation}
+Q=A\,C\sqrt{\Rh\,i_0}=\frac{A}{n}\,\Rh^{1/6}\,\Rh^{1/2}\sqrt{i_0}=\frac{A}{n}\,\Rh^{2/3}\sqrt{i_0},
+\label{l1216:eq:Q-manning}
+\end{equation}
+perché $\tfrac16+\tfrac12=\tfrac23$.
+
+\passo{Geometria della sezione}
+Chiamiamo $x$ la proiezione orizzontale di ciascuna sponda e $c$ la sua lunghezza (\cref{l1216:fig:trapezio}). La pendenza 1\,:\,2 dà la proporzione
+\begin{equation}
+1:y_0=2:x\quad\Longrightarrow\quad x=2y_0,
+\end{equation}
+quindi la larghezza del pelo libero è $B=b+2x=b+4y_0$ e l'area
+\begin{equation}
+A=\frac{(b+B)\,y_0}{2}=\frac{(2b+4y_0)\,y_0}{2}=(b+2y_0)\,y_0.
+\end{equation}
+La sponda è l'ipotenusa del triangolo di cateti $y_0$ e $x$, quindi $c=\sqrt{y_0^2+4y_0^2}=\sqrt5\,y_0$, e il perimetro bagnato è
+\begin{equation}
+P_{\mathrm{bagnato}}=b+2c=b+2\sqrt5\,y_0.
+\end{equation}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[acqua] (0,0) -- (2.4,0) -- (4.96,1.28) -- (-2.56,1.28) -- cycle;
+  \draw[parete] (-3.36,1.68) -- (0,0) -- (2.4,0) -- (5.76,1.68);
+  \draw[pelolibero] (-2.56,1.28) -- (4.96,1.28);
+  \draw[colQuota, dashed] (2.4,0) -- (2.4,1.28);
+  \draw[quota] (2.4,1.6) -- node[above, etichetta] {$x=2y_0$} (4.96,1.6);
+  \draw[richiamo] (2.4,1.28) -- (2.4,1.75) (4.96,1.28) -- (4.96,1.75);
+  \draw[quota] (2.15,0) -- node[left, etichetta] {$y_0$} (2.15,1.28);
+  \node[etichetta, anchor=north west] at (3.75,0.5) {$c=\sqrt5\,y_0$};
+  \draw[quota] (0,-0.4) -- node[below, etichetta] {$b$} (2.4,-0.4);
+  \draw[quota] (-2.56,2.25) -- node[above, etichetta] {$B=b+4y_0$} (4.96,2.25);
+  \draw[richiamo] (-2.56,1.28) -- (-2.56,2.4) (4.96,1.28) -- (4.96,2.4);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: proiezione $x$ e lunghezza $c$ della sponda in funzione del tirante.}
+\label{l1216:fig:trapezio}
+\end{minipage}
+\end{center}
+
+\passo{Equazione nel tirante}
+Portiamo da una parte tutto ciò che contiene $y_0$ e dall'altra i dati. Con $\Rh=A/P_{\mathrm{bagnato}}$ la~\eqref{l1216:eq:Q-manning} diventa
+\begin{equation}
+\frac{n\,Q}{\sqrt{i_0}}=A\,\Rh^{2/3}=\frac{A^{5/3}}{P_{\mathrm{bagnato}}^{2/3}}
+=\frac{\bigl[(b+2y_0)\,y_0\bigr]^{5/3}}{\bigl(b+2\sqrt5\,y_0\bigr)^{2/3}}.
+\label{l1216:eq:y0}
+\end{equation}
+Il primo membro è un numero, il secondo una funzione della sola $y_0$.
+
+\obiettivo{Risolvere l'equazione.}
+
+\passo{Valore dei dati}
+\begin{equation}
+\frac{n\,Q}{\sqrt{i_0}}=\frac{\num{0.012}\cdot\num{4.5}}{\sqrt{\num{0.0001}}}\,\mathrm{m}^{8/3}=\num{5.40}\,\mathrm{m}^{8/3}.
+\end{equation}
+
+\passo{Soluzione per tentativi}
+Si procede come per il diametro delle condotte: si prova un valore di $y_0$, si calcola il secondo membro e si corregge.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$y_0$ (\unit{\metre}) & $A$ (\unit{\square\metre}) & $P_{\mathrm{bagnato}}$ (\unit{\metre}) & $A^{5/3}/P_{\mathrm{bagnato}}^{2/3}$ \\
+\midrule
+\num{1.00} & \num{4.40} & \num{6.87} & \num{3.27} \\
+\num{1.20} & \num{5.76} & \num{7.77} & \num{4.72} \\
+\num{1.30} & \num{6.50} & \num{8.21} & \num{5.56} \\
+\num{1.28} & \num{6.35} & \num{8.12} & \num{5.39} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Il tirante di moto uniforme è $y_0\simeq\qty{1.28}{\metre}$. Lo stesso risultato si ottiene subito con un risolutore, per esempio quello di Excel. La velocità è $V=Q/A\simeq\qty{0.71}{\metre\per\second}$.
+\end{esempio}
+
+\begin{correzione}{V2, N5}
+Negli appunti, e a voce, la pendenza del fondo è $S_0=\num{0.001}$. Con questo valore la~\eqref{l1216:eq:y0} dà $y_0\simeq\qty{0.72}{\metre}$, e con $y_0=\qty{1.28}{\metre}$ la portata sarebbe \qty{14.2}{\cubic\metre\per\second} invece di \num{4.5}. Il risultato della lezione, \qty{1.28}{\metre}, torna esattamente con $i_0=\num{0.0001}$, che è quindi con ogni probabilità il dato del testo; nella trascrizione il numero è incomprensibile. La professoressa chiama la pendenza $S_0$: qui è $i_0$, come il 10 dicembre (N5).
+\end{correzione}
+
+\textbf{A che cosa serve.} Conoscere il tirante di moto uniforme serve a dimensionare il canale: se deve far passare una certa portata, si controlla che l'altezza delle sponde basti a contenere l'acqua, cioè che il tirante non superi la massima altezza del canale. Altrimenti l'acqua esonda.
+
+\textbf{Sezione bagnata e perimetro bagnato.} Uno studente ha chiesto perché si parli di area ``bagnata''. Nelle correnti a superficie libera l'acqua occupa il canale solo fino a una certa altezza, sopra c'è l'aria: l'area che conta è quella occupata dal fluido. Il perimetro bagnato, invece, non è il contorno del fluido, ma la parte del contorno in cui il fluido è a contatto con la parete. È lì che agisce la scabrezza ed è lì che nasce la resistenza che determina la velocità.
+
+\begin{nota}
+Il numero di Froude non è stato calcolato a lezione. Con $A/B=\num{6.36}/\num{7.52}=\qty{0.846}{\metre}$ si ha $\mathrm{Fr}=\num{0.71}/\sqrt{\num{9.81}\cdot\num{0.846}}\simeq\num{0.25}$: corrente lenta.
+\end{nota}
+
+\begin{daverificare}
+Subito dopo l'esercizio la professoressa dice ``questo esercizio di questo tipo non capiterà'' (1:12:14), e alla domanda se valga per tutti gli esercizi a superficie libera risponde ``no no, sicuramente\ldots'', in un tratto poco comprensibile. Sembra che all'esonero non capiti il calcolo del tirante, mentre resta possibile quello della portata (\cref{l1210:es:trapezio}). Anche la risposta alla domanda se la formula~\eqref{l1216:eq:Q-manning} vada ricordata (1:13:11) non si capisce bene: sembra che si possa scrivere direttamente, purché si ricordi da dove viene.
+\end{daverificare}
+
+% =====================================================================
+\section{Moto laminare in una condotta inclinata}
+\label{l1216:sec:laminare}
+
+L'ultimo esercizio è sul moto laminare (\cref{l1119:sec:poiseuille}), e mostra come cambia la portata quando la stessa condotta, con la stessa differenza di pressione tra le estremità, viene inclinata.
+
+\begin{esempio}[label=l1216:es:laminare]{olio in moto laminare in una condotta inclinata}
+\consegna{1216-laminare}
+
+\svolgimento
+\textbf{Strategia.} Scriviamo il bilancio dell'energia tra le estremità 1 e 2 in un caso generico, con la condotta inclinata dell'angolo $\alpha$, e solo alla fine sostituiamo il dislivello dei tre casi. In moto laminare $f=64/\Rey$, e la perdita di carico risulta proporzionale alla velocità: il bilancio dà la velocità, e da questa la portata.
+
+\obiettivo{Ricavare la portata in funzione del dislivello $z_1-z_2$.}
+
+\passo{Bilancio dell'energia tra 1 e 2}
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^2}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^2}{2g}+f\frac{L}{D}\frac{V^2}{2g}.
+\end{equation}
+Il diametro è costante, quindi $V_1=V_2=V$ e i carichi cinetici si semplificano:
+\begin{equation}
+z_1-z_2+\frac{p_1-p_2}{\gamma}=f\frac{L}{D}\frac{V^2}{2g}.
+\label{l1216:eq:laminare-bilancio}
+\end{equation}
+
+\passo{Perdita in moto laminare}
+Con $f=64/\Rey=64\,\mu/(\rho VD)$ una velocità si semplifica, e con $\rho g=\gamma$
+\begin{equation}
+f\frac{L}{D}\frac{V^2}{2g}=\frac{64\,\mu}{\rho VD}\,\frac{L}{D}\,\frac{V^2}{2g}=\frac{32\,\mu\,L}{\gamma\,D^2}\,V,
+\end{equation}
+che è la legge di Hagen--Poiseuille (\cref{l1119:eq:hagen}) divisa per $\gamma$.
+
+\passo{Velocità e portata}
+Dalla~\eqref{l1216:eq:laminare-bilancio}
+\begin{equation}
+V=\frac{\gamma\,D^2}{32\,\mu\,L}\Bigl(z_1-z_2+\frac{p_1-p_2}{\gamma}\Bigr),
+\qquad
+Q=V\,\frac{\pi D^2}{4}=\frac{\pi\,\gamma\,D^4}{128\,\mu\,L}\Bigl(z_1-z_2+\frac{p_1-p_2}{\gamma}\Bigr).
+\label{l1216:eq:Q-laminare}
+\end{equation}
+La portata è proporzionale alla differenza di carico piezometrico tra le estremità, e il dislivello entra solo attraverso $z_1-z_2$.
+
+\obiettivo{Calcolare la portata nei tre casi.}
+
+\passo{Grandezze comuni}
+Il peso specifico dell'olio è $\gamma=\rho g=910\cdot\num{9.81}\,\unit{\newton\per\cubic\metre}\simeq\qty{8927}{\newton\per\cubic\metre}$, quindi
+\begin{equation}
+\frac{p_1-p_2}{\gamma}=\frac{\num{730000}}{8927}\,\unit{\metre}\simeq\qty{81.8}{\metre},
+\qquad
+\frac{\pi\,\gamma\,D^4}{128\,\mu\,L}=\frac{\pi\cdot8927\cdot\num{0.015}^4}{128\cdot\num{0.042}\cdot40}\,\unit{\square\metre\per\second}\simeq\qty{6.60e-6}{\square\metre\per\second}.
+\end{equation}
+
+\passo{Il dislivello nei tre casi}
+Il dislivello tra le estremità vale in modulo $L\sin\alpha=40\sin\ang{20}\,\unit{\metre}\simeq\qty{13.7}{\metre}$; il segno dipende dal verso dell'inclinazione (\cref{l1216:fig:laminare-casi}). Nella condotta orizzontale $z_1-z_2=0$; se la condotta sale nel verso del moto, 2 è più in alto di 1 e $z_1-z_2=-L\sin\alpha$; se scende, $z_1-z_2=+L\sin\alpha$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % (a) orizzontale
+  \draw[line width=1.2pt, double=olio, double distance=4pt] (0,0) -- (2.6,0);
+  \node[sezione, label={[font=\small]above:1}] at (0,0) {};
+  \node[sezione, label={[font=\small]above:2}] at (2.6,0) {};
+  \draw[flusso] (0.9,-0.35) -- (1.7,-0.35);
+  \node[etichetta, align=center] at (1.3,-1.2) {(a) $z_1-z_2=0$};
+  % (b) verso l'alto
+  \begin{scope}[xshift=3.8cm, yshift=-0.45cm]
+    \draw[line width=1.2pt, double=olio, double distance=4pt] (0,0) -- (20:2.6);
+    \node[sezione, label={[font=\small]above:1}] at (0,0) {};
+    \node[sezione, label={[font=\small]above:2}] at (20:2.6) {};
+    \draw[richiamo, dashed] (0,0) -- (2.6,0);
+    \draw[quota] (2.75,0) -- (2.75,0.89);
+    \node[etichetta, anchor=west] at (2.75,0.45) {$L\sin\alpha$};
+    \node[etichetta, align=center] at (1.3,-0.75) {(b) $z_1-z_2=-L\sin\alpha$};
+  \end{scope}
+  % (c) verso il basso
+  \begin{scope}[xshift=8.4cm, yshift=0.45cm]
+    \draw[line width=1.2pt, double=olio, double distance=4pt] (0,0) -- (-20:2.6);
+    \node[sezione, label={[font=\small]above:1}] at (0,0) {};
+    \node[sezione, label={[font=\small]above:2}] at (-20:2.6) {};
+    \draw[richiamo, dashed] (0,0) -- (2.6,0);
+    \draw[quota] (2.75,0) -- (2.75,-0.89);
+    \node[etichetta, anchor=west] at (2.75,-0.45) {$L\sin\alpha$};
+    \node[etichetta, align=center] at (1.3,-1.65) {(c) $z_1-z_2=+L\sin\alpha$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il dislivello tra le estremità nei tre casi, con il moto da 1 a 2.}
+\label{l1216:fig:laminare-casi}
+\end{minipage}
+\end{center}
+
+\passo{Portate}
+Con la~\eqref{l1216:eq:Q-laminare}:
+\begin{align}
+&\text{(a) orizzontale:} && Q=\num{6.60e-6}\cdot\num{81.8}\,\unit{\cubic\metre\per\second}\simeq\qty{5.40e-4}{\cubic\metre\per\second}=\qty{0.540}{\litre\per\second};\\
+&\text{(b) \ang{20} verso l'alto:} && Q=\num{6.60e-6}\cdot(\num{81.8}-\num{13.7})\,\unit{\cubic\metre\per\second}\simeq\qty{0.450}{\litre\per\second};\\
+&\text{(c) \ang{20} verso il basso:} && Q=\num{6.60e-6}\cdot(\num{81.8}+\num{13.7})\,\unit{\cubic\metre\per\second}\simeq\qty{0.630}{\litre\per\second}.
+\end{align}
+Portate così piccole conviene scriverle in litri al secondo invece che in metri cubi al secondo.
+\end{esempio}
+
+\begin{nota}
+A lezione il regime non è stato controllato. Le velocità sono $V=4Q/(\pi D^2)\simeq\num{3.06}$, \num{2.54} e \qty{3.57}{\metre\per\second}, e $\Rey=\rho VD/\mu\simeq\num{990}$, \num{830} e \num{1160}: il moto è laminare in tutti e tre i casi, come dice il testo.
+\end{nota}
+
+\textbf{Che cosa cambia con l'inclinazione.} La differenza di pressione è la stessa nei tre casi. Quando la condotta scende, il peso dell'olio aiuta il moto e la portata cresce; quando sale, il peso si oppone e la portata cala. La professoressa ha riassunto il risultato dicendo che il tubo inclinato verso il basso ``consente una minore perdita di carico'' a parità di portata: il dislivello si aggiunge alla differenza di pressione nel vincere le perdite.
+
+\begin{nota}
+A parità di portata la perdita di carico è la stessa nei tre casi: dipende solo da $Q$, perché $\hL=32\,\mu LV/(\gamma D^2)$. Quello che cambia è il carico disponibile, $z_1-z_2+(p_1-p_2)/\gamma$, che vale \num{81.8}, \num{68.1} e \qty{95.5}{\metre}, ed è tutto speso in perdite. Con la stessa differenza di pressione, quindi, nel caso (c) la perdita è la più grande, perché è la più grande la portata.
+\end{nota}
+
+\textbf{Le linee dei carichi in un tratto verticale.} Alla fine della lezione la professoressa è tornata su una domanda fatta prima: come si disegnano le linee dei carichi in un tubo verticale. Le linee si disegnano sempre lungo l'asse. In un tubo verticale percorso verso il basso il dislivello tra le estremità è la lunghezza stessa del tubo, $z_1-z_2=L$, e nella~\eqref{l1216:eq:Q-laminare} si aggiunge come carico disponibile. La linea dei carichi totali scende lungo il tubo solo della perdita di carico, con una pendenza costante. Quello che la corrente perde in quota, infatti, lo riguadagna in parte in pressione. Quanto valga la perdita non si può dire a priori: dipende dalla portata, attraverso il numero di Reynolds e il coefficiente di frizione.
+
+\begin{daverificare}
+La discussione finale sul tubo verticale (1:26--1:31) è poco comprensibile nella registrazione, con più studenti che parlano insieme. Qui sono riportati solo i punti chiari: le linee sull'asse, il dislivello pari a $L$, la perdita che dipende dalla portata. Non è chiaro se la professoressa abbia detto che, in un disegno, il salto della linea dei carichi lungo il tratto verticale è maggiore o minore di $L$. In un tratto precedente (1:15:54) uno studente chiede degli esercizi sulle spinte in cui per trovare le pressioni servono anche le perdite di carico, e la risposta non si sente.
+\end{daverificare}

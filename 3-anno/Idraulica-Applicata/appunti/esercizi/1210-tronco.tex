@@ -1,0 +1,67 @@
+% Consegna dell'esempio l1210:es:tronco (lezione del 10/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un tronco a T sta in un piano verticale. L'olio entra dal ramo orizzontale ed esce in parte dal ramo verticale superiore, in parte da quello inferiore. Un manometro misura la pressione nel punto N, sotto l'asse del ramo orizzontale.
+\begin{itemize}[nosep]
+  \item diametri: ramo orizzontale $D_1=\qty{0.4}{\metre}$, ramo superiore $D_2=\qty{0.3}{\metre}$, ramo inferiore $D_3=\qty{0.2}{\metre}$;
+  \item portata entrante $Q_1=\qty{150}{\litre\per\second}$, portata uscente dal ramo superiore $Q_2=\qty{100}{\litre\per\second}$;
+  \item olio con peso specifico $\gamma=\qty{8335}{\newton\per\cubic\metre}$;
+  \item pressione relativa letta dal manometro $p_N=\qty{1.7}{bar}$; il punto N è $a=\qty{2}{\metre}$ sotto l'asse del ramo orizzontale;
+  \item distanza orizzontale tra la sezione AA$'$ e l'asse dei rami verticali $b=\qty{1.8}{\metre}$;
+  \item la sezione BB$'$ è $c=\qty{1.6}{\metre}$ sopra l'asse del ramo orizzontale, la sezione CC$'$ è $e=\qty{1.2}{\metre}$ sotto;
+  \item perdite di carico trascurabili; $g=\qty{9.81}{\metre\per\square\second}$.
+\end{itemize}
+
+\richiesta Le componenti orizzontale e verticale della spinta esercitata dal liquido sul tronco compreso tra le sezioni AA$'$, BB$'$ e CC$'$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % olio nel tronco
+  \fill[olio] (-2.0,-0.3) rectangle (2.925,0.3);
+  \fill[olio] (2.475,0.3) rectangle (2.925,2.9);
+  \fill[olio] (2.55,-2.3) rectangle (2.85,-0.3);
+  % pareti
+  \draw[condotta] (-2.0,0.3) -- (2.475,0.3) -- (2.475,2.9);
+  \draw[condotta] (2.925,2.9) -- (2.925,-0.3) -- (2.85,-0.3) -- (2.85,-2.3);
+  \draw[condotta] (-2.0,-0.3) -- (-0.85,-0.3) (-0.75,-0.3) -- (2.55,-0.3) -- (2.55,-2.3);
+  \draw[asse] (-2.3,0) -- (3.9,0);
+  \draw[asse] (2.7,-2.5) -- (2.7,3.1);
+  % sezioni
+  \draw[colTur, thick] (0,-0.45) -- (0,0.45);
+  \node[font=\small, text=colTur, anchor=south] at (0,0.45) {A};
+  \node[font=\small, text=colTur, anchor=north] at (0,-0.45) {A$'$};
+  \draw[colTur, thick] (2.33,2.4) -- (3.07,2.4);
+  \node[font=\small, text=colTur, anchor=east] at (2.33,2.4) {B};
+  \node[font=\small, text=colTur, anchor=west] at (3.07,2.4) {B$'$};
+  \draw[colTur, thick] (2.4,-1.8) -- (3.0,-1.8);
+  \node[font=\small, text=colTur, anchor=east] at (2.4,-1.8) {C};
+  \node[font=\small, text=colTur, anchor=west] at (3.0,-1.8) {C$'$};
+  % manometro in N
+  \draw[thick] (-0.8,-0.3) -- (-0.8,-2.75);
+  \draw[thick, fill=white] (-0.8,-3.0) circle (0.25);
+  \draw[-{Stealth[length=1mm]}] (-0.8,-3.0) -- (-0.66,-2.84);
+  \node[font=\small, anchor=west] at (-0.55,-3.0) {N};
+  \node[etichetta, anchor=west] at (-0.55,-3.45) {$p_N=\qty{1.7}{bar}$};
+  % quote
+  \draw[richiamo] (-1.75,-3.0) -- (-1.05,-3.0);
+  \draw[quota] (-1.6,0) -- node[left, etichetta] {$a=\qty{2}{\metre}$} (-1.6,-3.0);
+  \draw[richiamo] (0,0.45) -- (0,1.55);
+  \draw[quota] (0,1.4) -- node[above, etichetta] {$b=\qty{1.8}{\metre}$} (2.7,1.4);
+  \draw[richiamo] (3.07,2.4) -- (3.95,2.4) (3.0,-1.8) -- (3.95,-1.8);
+  \draw[quota] (3.75,0) -- node[right, etichetta] {$c=\qty{1.6}{\metre}$} (3.75,2.4);
+  \draw[quota] (3.75,0) -- node[right, etichetta] {$e=\qty{1.2}{\metre}$} (3.75,-1.8);
+  \node[etichetta, anchor=south] at (-1.2,0.7) {$D_1$};
+  \draw[richiamo] (-1.2,0.72) -- (-1.2,0.3);
+  \node[etichetta, anchor=east] at (2.35,2.85) {$D_2$};
+  \node[etichetta, anchor=east] at (2.45,-2.25) {$D_3$};
+  % portate
+  \draw[flusso] (-3.2,0) -- (-2.2,0) node[midway, above, etichetta] {$Q_1$};
+  \draw[flusso] (2.7,3.0) -- (2.7,3.7) node[right, etichetta] {$Q_2$};
+  \draw[flusso] (2.7,-2.4) -- (2.7,-3.1);
+\end{tikzpicture}
+\captionof{figure}{Tronco a T nel piano verticale, con le sezioni AA$'$, BB$'$, CC$'$ e il manometro nel punto N (disegno in scala, salvo il manometro).}
+\conslabel{l1210:fig:tronco-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$Q_3=\qty{50}{\litre\per\second}$; $V_1\simeq\qty{1.194}{\metre\per\second}$, $V_2\simeq\qty{1.415}{\metre\per\second}$, $V_3\simeq\qty{1.592}{\metre\per\second}$; $p_1\simeq\qty{153.3}{\kilo\pascal}$, $p_2\simeq\qty{139.7}{\kilo\pascal}$, $p_3\simeq\qty{162.9}{\kilo\pascal}$; volume del tronco $\simeq\qty{0.377}{\cubic\metre}$, peso $G\simeq\qty{3.14}{\kilo\newton}$; $S_x\simeq\qty{19.4}{\kilo\newton}$ nel verso della corrente in ingresso, $S_z\simeq\qty{-7.96}{\kilo\newton}$ (verso il basso); $\lvert\vec S\rvert\simeq\qty{21.0}{\kilo\newton}$ a \ang{22.3} sotto l'orizzontale. Negli appunti $S_z=\qty{7685}{\newton}$, valore che il ricalcolo non ritrova.}

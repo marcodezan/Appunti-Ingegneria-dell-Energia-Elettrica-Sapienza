@@ -1,0 +1,57 @@
+% Consegna dell'esempio l1014:es:stratificato (lezione del 14/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio chiuso contiene, dal basso verso l'alto, due liquidi non miscibili e uno strato d'aria in pressione. Sul fondo è collegato un piezometro, in cui il liquido più basso sale fino al punto C. Nella parete verticale di destra c'è un portellone rettangolare MN.
+\begin{itemize}[nosep]
+  \item liquido 1 (sul fondo): $\gamma_1=\qty{1300}{\newton\per\cubic\metre}$, spessore $h_1=\qty{4.0}{\metre}$;
+  \item liquido 2: $\gamma_2=\qty{900}{\newton\per\cubic\metre}$, spessore $h_2=\qty{3.0}{\metre}$;
+  \item aria: spessore $h_3=\qty{3.5}{\metre}$, peso trascurabile;
+  \item livello nel piezometro: \qty{9.1}{\metre} sopra il fondo;
+  \item portellone: altezza $a=\qty{2.5}{\metre}$, larghezza (perpendicolare al foglio) $L=\qty{4}{\metre}$, bordo inferiore N a $h_0=\qty{1}{\metre}$ dal fondo.
+\end{itemize}
+
+\richiesta
+\begin{enumerate}[nosep]
+  \item la distribuzione delle pressioni lungo la parete verticale;
+  \item il modulo della spinta sul portellone;
+  \item il suo punto di applicazione.
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  % fluidi
+  \fill[colLam!22] (0,0) rectangle (7,4);
+  \fill[olio] (0,4) rectangle (7,7);
+  \fill[colLam!22] (-2,0) rectangle (0,0.5);
+  \fill[colLam!22] (-2,0) rectangle (-1.5,9.1);
+  % pareti
+  \draw[parete] (0,0.5) -- (0,10.5) -- (7,10.5) -- (7,0) -- (-2,0) -- (-2,11.3);
+  \draw[parete] (0,0.5) -- (-1.5,0.5) -- (-1.5,11.3);
+  \draw[line width=2.8pt] (7,1) -- (7,3.5);
+  % superfici di separazione e menisco
+  \draw[thin] (0,4) -- (7,4);
+  \draw[thin] (0,7) -- (7,7);
+  \draw[pelolibero] (-2,9.1) -- (-1.5,9.1);
+  \node[font=\small] at (-0.9,9.1) {C};
+  \node[font=\small] at (3.5,8.75) {aria};
+  \node[font=\small] at (3.5,5.5) {$\gamma_2$};
+  \node[font=\small] at (3.5,2) {$\gamma_1$};
+  \node[font=\small] at (6.4,3.5) {M};
+  \node[font=\small] at (6.4,1) {N};
+  % quote
+  \draw[richiamo] (7.2,4) -- (10.7,4) (7.2,7) -- (10.7,7) (7.2,10.5) -- (10.7,10.5) (7.2,0) -- (10.7,0);
+  \draw[quota] (10.3,0) -- node[right, etichetta] {$h_1$} (10.3,4);
+  \draw[quota] (10.3,4) -- node[right, etichetta] {$h_2$} (10.3,7);
+  \draw[quota] (10.3,7) -- node[right, etichetta] {$h_3$} (10.3,10.5);
+  \draw[richiamo] (7.2,1) -- (8.4,1) (7.2,3.5) -- (8.4,3.5);
+  \draw[quota] (8.1,0) -- node[right, etichetta] {$h_0$} (8.1,1);
+  \draw[quota] (8.1,1) -- node[right, etichetta] {$a$} (8.1,3.5);
+  \draw[richiamo] (-2.2,9.1) -- (-3.6,9.1) (-2.2,0) -- (-3.6,0);
+  \draw[quota] (-3.3,0) -- node[left, etichetta] {\qty{9.1}{\metre}} (-3.3,9.1);
+\end{tikzpicture}
+\captionof{figure}{Il serbatoio con i tre strati, il piezometro e il portellone MN (in scala; la larghezza del serbatoio non è data).}
+\conslabel{l1014:fig:stratificato-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{pressioni sulla parete: \qty{3930}{\pascal} nell'aria, \qty{6630}{\pascal} sulla superficie di separazione tra i liquidi, \qty{11830}{\pascal} sul fondo, variazione lineare in ciascun liquido; $\lvert\vec S\rvert=\qty{89.05}{\kilo\newton}$; $y_p=\qty{6.93}{\metre}$ sotto il punto in cui la pressione del liquido 1 si annullerebbe (\qty{9.1}{\metre} sopra il fondo), cioè \qty{2.17}{\metre} sopra il fondo.}

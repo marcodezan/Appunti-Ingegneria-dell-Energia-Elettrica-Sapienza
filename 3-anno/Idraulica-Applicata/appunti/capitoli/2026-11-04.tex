@@ -1,0 +1,610 @@
+% =====================================================================
+%  Lezione del 4 novembre 2026
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: pagina 3 da "4 nov" in poi e
+%         pagina 4), "4 novembre.mp4" trascritta su Colab (faster-whisper
+%         large-v3) e corretta (Lezione_4_Novembre/), verifica_4_novembre.md
+%  Riscritto il 4/12 nello stile del 28/10 (obiettivo e passi, voce "noi",
+%  digressioni dopo il risultato); copia della versione precedente nella
+%  cartella temporanea della sessione.
+%  Etichette con prefisso l1104:
+% =====================================================================
+\lezione{4 novembre}{Equazioni di Navier--Stokes}
+\label{l1104:cap}
+
+Le equazioni di Eulero (\cref{l1028:sec:eulero}) valgono solo per un flusso inviscido. Questa lezione toglie quell'ipotesi e arriva alle equazioni che descrivono il moto di un fluido reale. Il percorso ha quattro tappe:
+\begin{enumerate}
+\item un breve riepilogo, dalle equazioni del moto dell'elemento fino a Eulero e Bernoulli (\cref{l1104:sec:riepilogo});
+\item le \textbf{relazioni costitutive} dei fluidi newtoniani, che dicono quanto valgono gli sforzi in un fluido viscoso (\cref{l1104:sec:costitutive});
+\item le \textbf{equazioni di Navier--Stokes}, che si ottengono sostituendo le relazioni costitutive nelle equazioni del moto (\cref{l1104:sec:ns});
+\item il moto di una particella fluida, scomposto in traslazione, rotazione e deformazione, che spiega la forma delle relazioni costitutive (\cref{l1104:sec:particella}).
+\end{enumerate}
+Chiudono la lezione due esercizi sul venturimetro con manometro differenziale (\cref{l1104:sec:esercizi}).
+
+\begin{nota}
+La registrazione comincia a lezione già avviata, durante il riepilogo della lezione del 28 ottobre (\cref{l1028:cap}); dal confronto con gli appunti non sembra mancare niente di nuovo. Gli appunti della lezione cominciano a pagina 3, sotto l'annotazione ``4 nov'', e finiscono a pagina 4.
+\end{nota}
+
+% =====================================================================
+\section{Riepilogo: dalle equazioni di Eulero al teorema di Bernoulli}
+\label{l1104:sec:riepilogo}
+
+La lezione si apre riprendendo i risultati del 28 ottobre. Li riassumo nell'ordine in cui la professoressa li richiama.
+
+\textbf{Le equazioni del moto.} Sull'elemento di volume di lati $\dif x$, $\dif y$, $\dif z$ (\cref{l1104:fig:cubo}) abbiamo scritto la seconda legge di Newton nelle tre direzioni:
+\begin{equation}
+\sum F_x=m\,\frac{\mathrm Du}{\mathrm Dt},\qquad
+\sum F_y=m\,\frac{\mathrm Dv}{\mathrm Dt},\qquad
+\sum F_z=m\,\frac{\mathrm Dw}{\mathrm Dt},\qquad m=\rho\dif x\dif y\dif z .
+\end{equation}
+L'accelerazione è la derivata sostanziale, perché seguiamo la particella nel suo moto.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(-0.45cm,-0.55cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\a{1.8} \def\b{2.2} \def\c{1.6}
+  \draw[->] (0,0,0) -- (4.4,0,0) node[left] {$x$};
+  \draw[->] (0,0,0) -- (0,5.4,0) node[right] {$y$};
+  \draw[->] (0,0,0) -- (0,0,4.0) node[above] {$z$};
+  \begin{scope}[shift={(0,1.8,1.6)}]
+    \fill[acqua!70] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+    \fill[acqua!40] (0,0,\c) -- (\a,0,\c) -- (\a,\b,\c) -- (0,\b,\c) -- cycle;
+    \fill[acqua!55] (0,\b,0) -- (\a,\b,0) -- (\a,\b,\c) -- (0,\b,\c) -- cycle;
+    \draw[thick] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+    \draw[thick] (\a,0,\c) -- (0,0,\c) -- (0,\b,\c) -- (\a,\b,\c);
+    \draw[thick] (\a,\b,0) -- (0,\b,0) -- (0,\b,\c);
+    \draw[thin, dashed] (0,0,0) -- (\a,0,0) (0,0,0) -- (0,\b,0) (0,0,0) -- (0,0,\c);
+    \node[font=\small, below] at (\a,\b/2,0) {$\dif y$};
+    \node[font=\small, below right] at (\a/2,\b,0) {$\dif x$};
+    \node[font=\small, right] at (0,\b,\c/2+0.3) {$\dif z$};
+    \coordinate (F) at (\a,\b/2,\c/2);
+    \draw[forza, colLam] (F) -- ++(2.0,0,0) node[left, font=\small] {$\sigma_{xx}$};
+    \draw[forza, colLam] (F) -- ++(0,0.8,0) node[below, font=\small] {$\tau_{xy}$};
+    \draw[forza, colLam] (F) -- ++(0,0,0.85) node[above, font=\small] {$\tau_{xz}$};
+    \fill (F) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Elemento di volume di lati $\dif x$, $\dif y$, $\dif z$, con gli sforzi sulla faccia con normale $x$ positiva. Ridisegnata dallo schizzo degli appunti.}
+\label{l1104:fig:cubo}
+\end{figure}
+
+\textbf{Il tensore degli sforzi.} Le forze di superficie si scrivono con il tensore degli sforzi (\cref{l1028:sec:sforzi}):
+\begin{equation}
+\boldsymbol{\tau}=
+\begin{bmatrix}
+\sigma_{xx} & \tau_{xy} & \tau_{xz}\\
+\tau_{xy} & \sigma_{yy} & \tau_{yz}\\
+\tau_{xz} & \tau_{yz} & \sigma_{zz}
+\end{bmatrix}.
+\label{l1104:eq:tensore}
+\end{equation}
+Servono nove componenti, e non tre come per un vettore, perché uno sforzo è una forza applicata a un'area: per individuarlo bisogna dire anche quale area, cioè la sua normale. Le nove componenti però sono a due a due uguali, $\tau_{xy}=\tau_{yx}$, $\tau_{xz}=\tau_{zx}$, $\tau_{yz}=\tau_{zy}$: il tensore è simmetrico e le componenti indipendenti sono sei.
+
+\textbf{Il caso inviscido: Eulero.} Senza viscosità gli sforzi tangenziali sono nulli, e l'unico sforzo normale è la pressione, che comprime l'elemento e non dipende dalla giacitura:
+\begin{equation}
+\boldsymbol{\tau}_{\text{inviscido}}=
+\begin{bmatrix}
+\sigma_{xx} & 0 & 0\\ 0 & \sigma_{yy} & 0\\ 0 & 0 & \sigma_{zz}
+\end{bmatrix}
+=
+\begin{bmatrix}
+-p & 0 & 0\\ 0 & -p & 0\\ 0 & 0 & -p
+\end{bmatrix}.
+\end{equation}
+Oltre che simmetrico, questo tensore è isotropo: sulla diagonale c'è sempre lo stesso valore. Sostituito nelle equazioni del moto dà l'equazione di Eulero. Scritta con il vettore $\vec g$, che può avere una direzione qualsiasi rispetto agli assi, è
+\begin{equation}
+\rho\,\frac{\mathrm D\vec V}{\mathrm Dt}=-\nabla p+\rho\,\vec g.
+\label{l1104:eq:eulero}
+\end{equation}
+Se l'asse $z$ è verticale e rivolto verso l'alto, $\rho\vec g=-\rho g\nabla z$ e si ritrova la~\eqref{l1028:eq:eulero-vett}.
+
+\textbf{Eulero e Bernoulli.} Le due relazioni hanno portata molto diversa. L'equazione di Eulero vale in ogni punto del dominio e in ogni istante, e in linea di principio restituisce la velocità in qualunque punto. Il teorema di Bernoulli lega quota, pressione e velocità in due punti della stessa traiettoria, sotto tre ipotesi: flusso inviscido, incomprimibile e stazionario (che fa coincidere linea di corrente e traiettoria); non dà il campo di velocità. Le due devono essere coerenti, e infatti proiettando la~\eqref{l1104:eq:eulero} lungo la traiettoria si ritrova Bernoulli. Nella direzione normale si ottiene invece la~\eqref{l1028:eq:normale},
+\begin{equation}
+\frac{\partial h}{\partial n}=-\frac{V^2}{g\,r},
+\end{equation}
+con $r$ raggio della circonferenza osculatrice: nei tratti curvi di un condotto due piezometri sulla stessa sezione segnano livelli diversi, più alto quello sul lato esterno della curva (\cref{l1028:fig:tre-casi}).
+
+\begin{correzione}{N1}
+Negli appunti il raggio della circonferenza osculatrice è indicato con $R$; qui resta $r$, come nella lezione del 28 ottobre, perché $R$ è il raggio idraulico.
+\end{correzione}
+
+\begin{esame}
+La derivazione del teorema di Bernoulli dalle equazioni di Eulero, proiettandole sulla terna intrinseca, è una possibile domanda all'orale.
+\end{esame}
+
+% =====================================================================
+\section{Fluidi newtoniani e relazioni costitutive}
+\label{l1104:sec:costitutive}
+
+Da qui togliamo l'ipotesi di flusso inviscido. Ripartiamo dalle equazioni del moto dell'elemento (\cref{l1028:ris:moto}), con il peso scritto tramite la componente $g_x$; per la direzione $x$
+\begin{equation}
+\rho\,\frac{\mathrm Du}{\mathrm Dt}=\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+\rho\,g_x .
+\label{l1104:eq:moto-x}
+\end{equation}
+
+\textbf{Perché servono altre relazioni.} Contiamo incognite ed equazioni. Le incognite sono le tre componenti della velocità e le sei componenti indipendenti del tensore degli sforzi: nove in tutto. Le equazioni sono quattro, le tre del moto e quella di continuità. Mancano cinque relazioni, e le equazioni del moto non possono darle: servono leggi che dicano quanto valgono gli sforzi in funzione del moto del fluido. Si chiamano \emph{relazioni costitutive} e dipendono dal materiale.
+
+\begin{definizione}[label=l1104:def:newtoniano]{fluido newtoniano}
+Un fluido è newtoniano se, sottoposto a uno sforzo, si deforma, se non c'è sforzo non c'è deformazione, e il legame tra lo sforzo applicato e la velocità di deformazione è lineare.
+\end{definizione}
+
+L'acqua, l'olio e l'aria sono fluidi newtoniani, cioè tutti i fluidi che interessano questo corso. Il sangue invece non lo è, e per questo in biofluidodinamica le relazioni che seguono non si possono usare.
+
+\begin{risultato}[label=l1104:ris:costitutive]{relazioni costitutive dei fluidi newtoniani}
+\begin{equation}
+\begin{aligned}
+\sigma_{xx}&=-p+2\mu\,\frac{\partial u}{\partial x}+\lambda\,\nabla\cdot\vec V, &
+\tau_{xy}&=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right),\\
+\sigma_{yy}&=-p+2\mu\,\frac{\partial v}{\partial y}+\lambda\,\nabla\cdot\vec V, &
+\tau_{xz}&=\mu\left(\frac{\partial u}{\partial z}+\frac{\partial w}{\partial x}\right),\\
+\sigma_{zz}&=-p+2\mu\,\frac{\partial w}{\partial z}+\lambda\,\nabla\cdot\vec V, &
+\tau_{yz}&=\mu\left(\frac{\partial v}{\partial z}+\frac{\partial w}{\partial y}\right),
+\end{aligned}
+\label{l1104:eq:costitutive}
+\end{equation}
+dove $\mu$ è la viscosità dinamica e $\lambda$ il secondo coefficiente di viscosità.
+\end{risultato}
+
+\textbf{Che cosa dicono.} Gli sforzi normali sono la pressione più un contributo viscoso; gli sforzi tangenziali sono solo viscosi. Con viscosità nulla si torna a $\sigma_{xx}=\sigma_{yy}=\sigma_{zz}=-p$ e a sforzi tangenziali nulli, cioè al tensore di Eulero. La velocità compare solo attraverso le sue derivate: per gli sforzi conta come cambia la velocità da un punto all'altro, non quanto vale. Un fluido che trasla in blocco, con la stessa velocità ovunque, non ha sforzi viscosi.
+
+\textbf{Il coefficiente $\lambda$.} Il termine $\lambda\,\nabla\cdot\vec V$ conta solo nei gas comprimibili, e in quel caso si pone $\lambda=-\tfrac23\mu$. Negli altri casi sparisce, perché $\nabla\cdot\vec V=0$. Lo si vede dall'equazione di continuità (\cref{l1028:ris:continuita}),
+\begin{equation}
+\frac{\mathrm D\rho}{\mathrm Dt}+\rho\,\nabla\cdot\vec V=0 ,
+\label{l1104:eq:continuita}
+\end{equation}
+in due situazioni:
+\begin{itemize}
+\item \emph{liquidi}: $\rho$ è costante, quindi $\mathrm D\rho/\mathrm Dt=0$ e resta $\nabla\cdot\vec V=0$;
+\item \emph{gas con $\mathrm D\rho/\mathrm Dt=0$}: la densità non è costante, ma ogni particella conserva la propria lungo il moto, e si arriva alla stessa conclusione.
+\end{itemize}
+Le due condizioni sono diverse. $\rho$ costante vuol dire che la densità è la stessa in tutti i punti e in ogni istante; $\mathrm D\rho/\mathrm Dt=0$ vuol dire soltanto che ogni particella, muovendosi, conserva la propria densità. In atmosfera, per esempio, la densità cambia con la quota, quindi non è costante, eppure la sua derivata sostanziale può essere nulla. In entrambi i casi il flusso è incomprimibile e il termine con $\lambda$ scompare.
+
+\begin{osservazione}
+L'aria, come visto nelle lezioni precedenti, si può trattare come un flusso incomprimibile finché la velocità resta sotto i \qty{100}{\metre\per\second} circa; è il caso, per esempio, del vento che investe una turbina eolica.
+\end{osservazione}
+
+\begin{nota}
+La relazione $\lambda=-\tfrac23\mu$ è l'ipotesi di Stokes: annulla la differenza tra la pressione $p$ e la media cambiata di segno degli sforzi normali, $-(\sigma_{xx}+\sigma_{yy}+\sigma_{zz})/3=p-(\lambda+\tfrac23\mu)\nabla\cdot\vec V$. Il limite dei \qty{100}{\metre\per\second} corrisponde a un numero di Mach di circa 0,3, sotto il quale le variazioni di densità dell'aria dovute al moto restano intorno al \qty{5}{\percent}. Nella trascrizione la frase dice ``fluido comprimibile'', ma il senso del discorso è l'opposto.
+\end{nota}
+
+% =====================================================================
+\section{Equazioni di Navier--Stokes}
+\label{l1104:sec:ns}
+
+\obiettivo{sostituire le relazioni costitutive nelle equazioni del moto, per avere equazioni che contengano solo velocità e pressione. La professoressa scrive direttamente il risultato, perché i passaggi sono solo calcoli; li riporto per la direzione $x$.}
+
+\passo{le derivate degli sforzi} Nella~\eqref{l1104:eq:moto-x} compaiono le derivate di $\sigma_{xx}$, $\tau_{xy}$ e $\tau_{xz}$. Dalle~\eqref{l1104:eq:costitutive}, derivando ciascuno sforzo rispetto alla variabile richiesta:
+\begin{equation}
+\begin{aligned}
+\frac{\partial\sigma_{xx}}{\partial x}&=-\frac{\partial p}{\partial x}+2\mu\,\frac{\partial^2u}{\partial x^2}+\lambda\,\frac{\partial}{\partial x}\left(\nabla\cdot\vec V\right),\\
+\frac{\partial\tau_{xy}}{\partial y}&=\mu\,\frac{\partial^2u}{\partial y^2}+\mu\,\frac{\partial^2v}{\partial x\,\partial y},\\
+\frac{\partial\tau_{xz}}{\partial z}&=\mu\,\frac{\partial^2u}{\partial z^2}+\mu\,\frac{\partial^2w}{\partial x\,\partial z}.
+\end{aligned}
+\end{equation}
+
+\passo{il riordino} Sommiamo le tre righe. Il termine $2\mu\,\partial^2u/\partial x^2$ lo dividiamo in due metà uguali. Una metà, con $\mu\,\partial^2u/\partial y^2$ e $\mu\,\partial^2u/\partial z^2$, forma il \emph{laplaciano} di $u$, cioè la somma delle sue derivate seconde:
+\begin{equation*}
+\mu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}\right)=\mu\,\nabla^2u .
+\end{equation*}
+L'altra metà, con le due derivate miste, è la derivata rispetto a $x$ della divergenza, perché le derivate si possono scambiare:
+\begin{equation*}
+\mu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2v}{\partial x\,\partial y}+\frac{\partial^2w}{\partial x\,\partial z}\right)=\mu\,\frac{\partial}{\partial x}\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}\right)=\mu\,\frac{\partial}{\partial x}\left(\nabla\cdot\vec V\right).
+\end{equation*}
+In tutto
+\begin{equation}
+\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}
+=-\frac{\partial p}{\partial x}+\mu\,\nabla^2u+(\lambda+\mu)\,\frac{\partial}{\partial x}\left(\nabla\cdot\vec V\right).
+\end{equation}
+
+\passo{il valore di $\lambda$} Con $\lambda=-\tfrac23\mu$ il coefficiente dell'ultimo termine diventa $\lambda+\mu=\mu/3$. Sostituendo nella~\eqref{l1104:eq:moto-x} otteniamo la prima delle equazioni di Navier--Stokes; le altre due seguono allo stesso modo.
+
+\begin{risultato}[label=l1104:ris:ns]{equazioni di Navier--Stokes}
+\begin{equation}
+\rho\,\frac{\mathrm Du}{\mathrm Dt}=-\frac{\partial p}{\partial x}+\rho\,g_x+\mu\,\nabla^2u+\frac{\mu}{3}\,\frac{\partial}{\partial x}\left(\nabla\cdot\vec V\right),
+\qquad
+\nabla^2u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2},
+\label{l1104:eq:ns-x}
+\end{equation}
+e analoghe per $v$ e $w$. Per un flusso incomprimibile l'ultimo termine è nullo e resta
+\begin{equation}
+\left\{
+\begin{aligned}
+\rho\,\frac{\mathrm Du}{\mathrm Dt}&=-\frac{\partial p}{\partial x}+\rho\,g_x+\mu\,\nabla^2u,\\
+\rho\,\frac{\mathrm Dv}{\mathrm Dt}&=-\frac{\partial p}{\partial y}+\rho\,g_y+\mu\,\nabla^2v,\\
+\rho\,\frac{\mathrm Dw}{\mathrm Dt}&=-\frac{\partial p}{\partial z}+\rho\,g_z+\mu\,\nabla^2w.
+\end{aligned}
+\right.
+\label{l1104:eq:ns}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa aggiungono a Eulero.} Il confronto con la~\eqref{l1104:eq:eulero} è immediato: l'unico termine nuovo è quello viscoso, $\mu\nabla^2\vec V$. La gravità resta scritta con le sue componenti $g_x$, $g_y$, $g_z$, per non legarsi a un particolare asse verticale.
+
+\textbf{Il conto torna.} Le incognite ora sono quattro, $u$, $v$, $w$ e $p$, e le equazioni anche: le tre di Navier--Stokes più la condizione di incomprimibilità $\nabla\cdot\vec V=0$ (oppure $\mathrm D\rho/\mathrm Dt=0$, o $\rho$ costante). Con le condizioni al contorno, e con quelle iniziali, perché in generale il problema non è stazionario, il sistema si può risolvere.
+
+\begin{esame}
+All'esame non verrà chiesto di derivare le equazioni di Navier--Stokes; il risultato e il suo significato vanno conosciuti.
+\end{esame}
+
+\subsection{Flussi interni ed esterni}
+Le equazioni di Navier--Stokes verranno risolte in due casi, entrambi di flusso interno. La distinzione è questa:
+\begin{itemize}
+\item un \emph{flusso interno} avviene dentro dei confini: la superficie solida che contiene il fluido influenza il campo di moto, e la viscosità è importante;
+\item un \emph{flusso esterno} avviene lontano dai confini, e spesso la viscosità si può trascurare.
+\end{itemize}
+I due casi, in moto laminare, sono il flusso in un tubo circolare, detto di Poiseuille, e il flusso tra due superfici, detto di Couette. Verranno ricavati dalle equazioni di Navier--Stokes, con le opportune condizioni al contorno, nella lezione successiva all'esonero.
+
+% =====================================================================
+\section{Moto di una particella: traslazione, rotazione e deformazione}
+\label{l1104:sec:particella}
+
+Le relazioni costitutive legano gli sforzi a certe combinazioni di derivate della velocità. Questa sezione spiega perché proprio quelle: riprende un argomento lasciato a metà, il moto di una particella fluida, e mostra che è la somma di una traslazione, di una rotazione e di una deformazione. Gli sforzi viscosi dipendono solo dalla deformazione.
+
+\obiettivo{scrivere la velocità di un punto qualunque della particella e riconoscere nei suoi termini la traslazione, la rotazione e la deformazione.}
+
+\passo{la velocità di un punto della particella} Mettiamo l'origine nel baricentro G della particella. La velocità di un altro suo punto P, a distanza $\vec x$ da G, si scrive
+\begin{equation}
+\vec V_P=\vec V_G+\mathbf E\cdot\vec x+\boldsymbol\Omega\cdot\vec x,
+\label{l1104:eq:vp}
+\end{equation}
+dove $\mathbf E$ e $\boldsymbol\Omega$ sono la parte simmetrica e la parte antisimmetrica del tensore gradiente della velocità. Il primo termine è la velocità del baricentro, uguale per tutti i punti: è la traslazione. Gli altri due dicono come la velocità cambia spostandosi da G a P.
+
+\passo{il gradiente della velocità} Nel caso piano, che basta per capire il concetto, il gradiente della velocità è la matrice delle derivate di $u$ e $v$. Come ogni matrice, si scompone in una parte simmetrica, la media tra la matrice e la sua trasposta, e in una antisimmetrica, la loro semidifferenza:
+\begin{equation}
+\nabla\vec V=
+\begin{bmatrix}
+\dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y}\\[2ex]
+\dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y}
+\end{bmatrix}
+=
+\underbrace{\begin{bmatrix}
+\dfrac{\partial u}{\partial x} & \dfrac12\left(\dfrac{\partial u}{\partial y}+\dfrac{\partial v}{\partial x}\right)\\[2ex]
+\dfrac12\left(\dfrac{\partial u}{\partial y}+\dfrac{\partial v}{\partial x}\right) & \dfrac{\partial v}{\partial y}
+\end{bmatrix}}_{\mathbf E}
++
+\underbrace{\begin{bmatrix}
+0 & \dfrac12\left(\dfrac{\partial u}{\partial y}-\dfrac{\partial v}{\partial x}\right)\\[2ex]
+\dfrac12\left(\dfrac{\partial v}{\partial x}-\dfrac{\partial u}{\partial y}\right) & 0
+\end{bmatrix}}_{\boldsymbol\Omega}.
+\label{l1104:eq:gradiente}
+\end{equation}
+$\mathbf E$ ha sulla diagonale gli stessi termini di $\nabla\vec V$ e fuori diagonale due termini uguali; $\boldsymbol\Omega$ ha la diagonale nulla e i termini fuori diagonale opposti. Tra $\nabla$ e $\vec V$ non c'è né il prodotto scalare, che darebbe la divergenza, né quello vettoriale: è un prodotto semplice, e il risultato è un tensore.
+
+\passo{il significato dei due termini} La~\eqref{l1104:eq:vp} dice quindi che il moto della particella è la somma di tre moti (\cref{l1104:fig:tre-moti}): una traslazione rigida, data da $\vec V_G$; una rotazione rigida, data da $\boldsymbol\Omega$; una deformazione, data da $\mathbf E$. Le due sottosezioni seguenti lo dimostrano guardando come si muovono due segmenti dentro la particella.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % (a) traslazione
+  \begin{scope}
+    \draw[dashed, gray] (0,0) rectangle (1.2,1.2);
+    \fill[gray!20] (0.9,0.45) rectangle (2.1,1.65);
+    \draw[thick] (0.9,0.45) rectangle (2.1,1.65);
+    \draw[freccia] (0.6,0.6) -- (1.45,1.0);
+    \node[font=\small] at (1.05,-0.45) {(a) traslazione};
+  \end{scope}
+  % (b) rotazione rigida
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[dashed, gray] (0,0) rectangle (1.2,1.2);
+    \fill[gray!20, rotate around={22:(0.6,0.6)}] (0,0) rectangle (1.2,1.2);
+    \draw[thick, rotate around={22:(0.6,0.6)}] (0,0) rectangle (1.2,1.2);
+    \draw[->, colTur, thick] ($(0.6,0.6)+(-5:1.05)$) arc[start angle=-5, end angle=40, radius=1.05];
+    \fill (0.6,0.6) circle (1.2pt);
+    \node[font=\small] at (0.6,-0.45) {(b) rotazione rigida};
+  \end{scope}
+  % (c) deformazione
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[dashed, gray] (0,0) rectangle (1.2,1.2);
+    \fill[gray!20] (0,0) -- (1.45,0.22) -- (1.67,1.37) -- (0.22,1.15) -- cycle;
+    \draw[thick] (0,0) -- (1.45,0.22) -- (1.67,1.37) -- (0.22,1.15) -- cycle;
+    \node[font=\small] at (0.75,-0.45) {(c) deformazione};
+  \end{scope}
+\end{tikzpicture}
+\caption{Figura aggiunta. I tre moti della~\eqref{l1104:eq:vp}; in tratteggio la particella all'istante iniziale. (a) Traslazione: la particella si sposta senza ruotare né cambiare forma. (b) Rotazione rigida: gira attorno al suo centro senza deformarsi; è descritta da $\boldsymbol\Omega$. (c) Deformazione: i lati si allungano e l'angolo tra loro cambia; è descritta da $\mathbf E$.}
+\label{l1104:fig:tre-moti}
+\end{figure}
+
+\subsection{Rotazione rigida}
+
+\obiettivo{mostrare che la velocità di rotazione della particella è il termine di $\boldsymbol\Omega$.}
+
+\passo{due segmenti nella particella} Prendiamo un elemento piano di lati $\dif x$, $\dif y$ e, al suo interno, due segmenti per il centro O, inizialmente ad angolo retto: AB parallelo a $x$ e CD parallelo a $y$ (\cref{l1104:fig:rotazione}). Seguiamo come ruotano OB e OD in un intervallo $\Delta t$ piccolo.
+
+\passo{la rotazione di OB} Conosciamo $u$ e $v$ in O. Nel punto B, a distanza $\dif x/2$, la componente verticale della velocità è $v+\frac{\partial v}{\partial x}\frac{\dif x}{2}$. Allo spostamento di B togliamo quello di O, $v\,\Delta t$, perché è comune a tutto l'elemento e non lo fa ruotare. Resta lo spostamento verticale di B rispetto a O, $\frac{\partial v}{\partial x}\frac{\dif x}{2}\Delta t$. Per $\Delta t$ piccolo l'angolo è piccolo e si confonde con la sua tangente:
+\begin{equation}
+\alpha\simeq\tan\alpha=\frac{BB'}{OB}=\frac{\dfrac{\partial v}{\partial x}\,\dfrac{\dif x}{2}\,\Delta t}{\dfrac{\dif x}{2}}=\frac{\partial v}{\partial x}\,\Delta t .
+\end{equation}
+
+\passo{la rotazione di OD} Allo stesso modo, nel punto D la componente orizzontale è $u+\frac{\partial u}{\partial y}\frac{\dif y}{2}$, e il segmento OD ruota verso l'asse $x$ dell'angolo
+\begin{equation}
+\beta\simeq\tan\beta=\frac{DD'}{OD}=\frac{\dfrac{\partial u}{\partial y}\,\dfrac{\dif y}{2}\,\Delta t}{\dfrac{\dif y}{2}}=\frac{\partial u}{\partial y}\,\Delta t .
+\end{equation}
+
+\passo{la condizione di rotazione rigida} Una rotazione è rigida se i due segmenti girano dello stesso angolo nello stesso verso, così che l'angolo retto tra loro resta retto. $\alpha$ è contato in verso antiorario, $\beta$ in verso orario: la rotazione di OD in verso antiorario è quindi $-\beta$, e la condizione è $\alpha=-\beta$. Nel caso generale la rotazione dell'elemento è la media delle rotazioni dei due segmenti, contate nello stesso verso:
+\begin{equation}
+\omega\,\Delta t=\frac{\alpha-\beta}{2}=\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\Delta t,
+\qquad
+\omega=\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right).
+\label{l1104:eq:rotazione}
+\end{equation}
+
+La velocità di rotazione $\omega$ è proprio il termine in basso a sinistra di $\boldsymbol\Omega$ nella~\eqref{l1104:eq:gradiente}: la parte antisimmetrica del gradiente di velocità descrive la rotazione rigida della particella.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[->] (-2.6,-1.8) -- (3.2,-1.8) node[right] {$x$};
+  \draw[->] (-2.6,-1.8) -- (-2.6,2.3) node[above] {$y$};
+  \fill[gray!15] (-1.2,-1.2) rectangle (1.2,1.2);
+  \draw[thick] (-1.2,-1.2) rectangle (1.2,1.2);
+  \draw[thick] (-1.2,0) -- (1.2,0);
+  \draw[thick] (0,-1.2) -- (0,1.2);
+  \fill (0,0) circle (1.5pt) node[below left, font=\small] {O};
+  \node[font=\small, left] at (-1.2,0) {A};
+  \node[font=\small, below left] at (1.2,0) {B};
+  \node[font=\small, below] at (0,-1.2) {C};
+  \node[font=\small, left] at (0,1.2) {D};
+  \draw[colTur, thick] (0,0) -- (1.75,0.55) node[right, font=\small] {B$'$};
+  \draw[colTur, thick] (0,0) -- (0.5,1.6) node[above, font=\small] {D$'$};
+  \draw[richiamo, dashed] (1.2,0) -- (1.75,0) -- (1.75,0.55);
+  \draw[richiamo, dashed] (0,1.2) -- (0.5,1.6);
+  \node[etichetta, below] at (1.5,0) {$\delta x_B$};
+  \node[etichetta, right] at (1.75,0.22) {$\delta y_B$};
+  \draw[colTur] (0.8,0) arc[start angle=0, end angle=17.5, radius=0.8];
+  \node[colTur, font=\small] at (8:1.02) {$\alpha$};
+  \draw[colTur] (0,0.8) arc[start angle=90, end angle=72.6, radius=0.8];
+  \node[colTur, font=\small] at (82:1.02) {$\beta$};
+  \draw[colLam] (17.5:0.42) arc[start angle=17.5, end angle=72.6, radius=0.42];
+  \node[colLam, font=\small] at (45:0.6) {$\gamma$};
+\end{tikzpicture}
+\caption{Rotazione dei segmenti OB e OD in un intervallo $\Delta t$: $\alpha$ è contato in verso antiorario, $\beta$ in verso orario. La rotazione è rigida se OD gira come OB, cioè se $\alpha=-\beta$. Ridisegnata dallo schizzo degli appunti; gli angoli sono esagerati.}
+\label{l1104:fig:rotazione}
+\end{figure}
+
+\begin{correzione}{V1}
+Negli appunti, e anche alla lavagna, la rotazione è scritta $\frac{\alpha-\beta}{2}=\frac12\left(\frac{\partial u}{\partial y}-\frac{\partial v}{\partial x}\right)\Delta t$. Con $\alpha=\frac{\partial v}{\partial x}\Delta t$ e $\beta=\frac{\partial u}{\partial y}\Delta t$, come negli stessi appunti, la differenza vale $\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\Delta t$. Il modulo non cambia: il risultato corretto è il termine in basso a sinistra di $\boldsymbol\Omega$ nella~\eqref{l1104:eq:gradiente}, quello degli appunti è il termine in alto a destra, uguale e di segno opposto.
+\end{correzione}
+
+\subsection{Deformazione}
+
+\obiettivo{mostrare che allungamenti e variazioni d'angolo della particella sono i termini di $\mathbf E$.}
+
+\passo{lo spostamento di B} Nel caso generale il punto B non si limita a ruotare: si sposta in B$'$, con uno spostamento orizzontale $\delta x_B$ e uno verticale $\delta y_B$ rispetto al centro (\cref{l1104:fig:deformazione}). Lo spostamento orizzontale lo produce la componente $u$, che in B vale $u+\frac{\partial u}{\partial x}\frac{\dif x}{2}$; quello verticale la componente $v$, che in B vale $v+\frac{\partial v}{\partial x}\frac{\dif x}{2}$. Togliendo lo spostamento del centro,
+\begin{equation}
+\delta x_B=\frac{\partial u}{\partial x}\,\frac{\dif x}{2}\,\Delta t,\qquad
+\delta y_B=\frac{\partial v}{\partial x}\,\frac{\dif x}{2}\,\Delta t .
+\end{equation}
+
+\passo{l'allungamento} Lo spostamento $\delta x_B$ allunga la particella lungo $x$. Riferito alla lunghezza iniziale $OB=\dif x/2$ e diviso per $\Delta t$, dà la velocità di allungamento:
+\begin{equation}
+\frac{1}{\Delta t}\,\frac{\delta x_B}{OB}=\frac{\partial u}{\partial x},
+\end{equation}
+che è il primo termine sulla diagonale di $\mathbf E$. Con lo stesso ragionamento sul punto D, la velocità di allungamento lungo $y$ è $\partial v/\partial y$. I termini sulla diagonale di $\mathbf E$ descrivono quindi allungamenti e accorciamenti lungo gli assi.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[->] (-2.6,-1.8) -- (2.9,-1.8) node[right] {$x$};
+  \draw[->] (-2.6,-1.8) -- (-2.6,2.2) node[above] {$y$};
+  \fill[gray!15] (-1.2,-1.2) rectangle (1.2,1.2);
+  \draw[thick] (-1.2,-1.2) rectangle (1.2,1.2);
+  \draw[thick] (-1.2,0) -- (1.2,0);
+  \draw[thick] (0,-1.2) -- (0,1.2);
+  \fill (0,0) circle (1.5pt) node[below left, font=\small] {O};
+  \node[font=\small, left] at (-1.2,0) {A};
+  \node[font=\small, below left] at (1.2,0) {B};
+  \node[font=\small, below] at (0,-1.2) {C};
+  \node[font=\small, above left] at (0,1.2) {D};
+  \draw[colTur, thick] (0,0) -- (1.55,0.36) node[right, font=\small] {B$'$};
+  \draw[colTur, thick] (0,0) -- (0.32,1.3) node[above, font=\small] {D$'$};
+  \draw[richiamo, dashed] (1.2,0) -- (1.55,0) -- (1.55,0.36);
+  \node[etichetta, below] at (1.5,-0.06) {$\delta x_B$};
+  \node[etichetta, right] at (1.6,0.12) {$\delta y_B$};
+  \draw[colTur] (0.7,0) arc[start angle=0, end angle=13, radius=0.7];
+  \node[colTur, font=\small] at (0.88,0.1) {$\alpha$};
+  \draw[colTur] (0,0.62) arc[start angle=90, end angle=76, radius=0.62];
+  \node[colTur, font=\small] at (0.13,0.82) {$\beta$};
+  \draw[colLam] (0.31,0.07) arc[start angle=13, end angle=76, radius=0.32];
+  \node[colLam, font=\small] at (0.5,0.5) {$\gamma$};
+\end{tikzpicture}
+\caption{Deformazione dell'elemento: B si sposta in B$'$ e D in D$'$; i due segmenti, inizialmente ortogonali, formano l'angolo $\gamma$. Ridisegnata dallo schizzo degli appunti; spostamenti e angoli sono esagerati.}
+\label{l1104:fig:deformazione}
+\end{figure}
+
+\passo{la variazione dell'angolo} La particella cambia anche forma: i due segmenti, che formavano un angolo retto, ne formano ora uno $\gamma$. Con le stesse approssimazioni di prima,
+\begin{equation}
+\alpha\simeq\tan\alpha=\frac{\delta y_B}{OB}=\frac{\partial v}{\partial x}\,\Delta t,\qquad
+\beta\simeq\tan\beta=\frac{DD'}{OD}=\frac{\partial u}{\partial y}\,\Delta t,
+\end{equation}
+e quindi
+\begin{equation}
+\gamma=\frac{\pi}{2}-\alpha-\beta=\frac{\pi}{2}-\left(\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}\right)\Delta t
+\quad\Longrightarrow\quad
+\frac{\dfrac{\pi}{2}-\gamma}{\Delta t}=\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}.
+\label{l1104:eq:angolo}
+\end{equation}
+La velocità con cui si chiude l'angolo retto è la somma $\partial v/\partial x+\partial u/\partial y$, cioè il doppio del termine fuori diagonale di $\mathbf E$.
+
+\textbf{Il legame con le relazioni costitutive.} Ora la forma delle~\eqref{l1104:eq:costitutive} si spiega. Gli sforzi normali, sulla diagonale del tensore degli sforzi, contengono i termini che allungano o accorciano la particella, $\partial u/\partial x$, $\partial v/\partial y$, $\partial w/\partial z$, cioè la diagonale di $\mathbf E$. Gli sforzi tangenziali, fuori diagonale, contengono le combinazioni che cambiano gli angoli, come $\partial u/\partial y+\partial v/\partial x$ nella~\eqref{l1104:eq:angolo}. La rotazione, cioè $\boldsymbol\Omega$, non compare da nessuna parte.
+
+\begin{correzione}{N2}
+Negli appunti $\delta y_B$ è scritto $\frac{\partial v}{\partial x}\frac{\dif x}{2}$, senza il fattore $\Delta t$, che compare invece nel calcolo di $\tan\alpha$ subito dopo.
+\end{correzione}
+
+\begin{nota}
+Il fattore $\tfrac12$ di $\mathbf E$ spiega la forma degli sforzi tangenziali: $\tau_{xy}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)=2\mu E_{xy}$, come $\sigma_{xx}+p=2\mu E_{xx}$ a meno del termine con $\lambda$. Lo sforzo è quindi proporzionale alla velocità di deformazione e non dipende da $\boldsymbol\Omega$: una rotazione rigida non deforma il fluido e non genera sforzi viscosi.
+\end{nota}
+
+\begin{professore}
+Questo argomento non era previsto, l'ho inserito dopo la domanda di uno studente. Non è facilissimo; vi metterò un documento con figure più chiare, ma se ci ragionate vedete che le cose tornano. Studiatelo, e se avete dubbi venite a chiedere.
+\end{professore}
+
+% =====================================================================
+\section{Esercizi: venturimetro con manometro differenziale}
+\label{l1104:sec:esercizi}
+
+Il venturimetro è lo strumento classico per misurare la portata: si legge il dislivello nel manometro differenziale e se ne ricava la portata. Nel primo esercizio si fa il contrario, cioè si tara lo strumento: data la portata, si cerca il dislivello che il manometro deve segnare.
+
+\begin{esempio}[label=l1104:es:543]{esercizio 5.43: taratura di un venturimetro}
+\consegna{1104-543}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5) -- (8,-0.5) -- (4.2,-0.5) -- (3,-1) -- (0,-1) -- cycle;
+  \draw[parete] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5);
+  \draw[parete] (0,-1) -- (1.42,-1) (1.58,-1) -- (3,-1) -- (4.2,-0.5) -- (5.92,-0.5) (6.08,-0.5) -- (8,-0.5);
+  \draw[asse] (-0.3,0) -- (8.3,0);
+  \draw[flusso] (0.2,0.5) -- (1.0,0.5) node[above, font=\small] {$Q$};
+  % rami del manometro
+  \fill[acqua] (1.42,-1) rectangle (1.58,-2.35);
+  \fill[acqua] (5.92,-0.5) rectangle (6.08,-1.75);
+  \fill[gray!55] (1.42,-2.35) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-1.75) -- (5.92,-1.75) -- (5.92,-2.6) -- (1.58,-2.6) -- (1.58,-2.35) -- cycle;
+  \draw[thin] (1.42,-1) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-0.5);
+  \draw[thin] (1.58,-1) -- (1.58,-2.6) -- (5.92,-2.6) -- (5.92,-0.5);
+  \node[sezione, label={[font=\small]above:1}] at (1.5,0) {};
+  \node[sezione, label={[font=\small]above:2}] at (6,0) {};
+  \node[sezione, label={[font=\small]left:$1'$}] at (1.5,-1) {};
+  \node[sezione, label={[font=\small]right:$2'$}] at (6,-0.5) {};
+  \node[font=\small, left] at (1.42,-2.35) {A};
+  \node[font=\small, left] at (5.92,-1.75) {B};
+  \draw[richiamo, dashed] (1.58,-2.35) -- (7.0,-2.35);
+  \draw[richiamo, dashed] (6.08,-1.75) -- (7.0,-1.75);
+  \draw[quota] (6.85,-2.35) -- node[right, etichetta] {$L$} (6.85,-1.75);
+  \node[etichetta] at (3.75,-3.05) {mercurio};
+  \draw[quota] (-0.25,-1) -- node[left, etichetta] {$D_1$} (-0.25,1);
+  \draw[quota] (8.25,-0.5) -- node[right, etichetta] {$D_2$} (8.25,0.5);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: 1 e 2 sull'asse, dove si applica Bernoulli. A e B sono le superfici di separazione tra acqua e mercurio nei due rami; $1'$ e $2'$ le prese sulla parete. Ridisegnata dallo schizzo degli appunti.}
+\label{l1104:fig:venturi}
+\end{minipage}\end{center}
+
+\textbf{Strategia.} Il dislivello $L$ dipende dalla differenza di altezza piezometrica tra le due sezioni, e questa differenza dipende dalle velocità, che conosciamo dalla portata. Quindi: (1) Bernoulli sull'asse lega altezze piezometriche e velocità; (2) dall'asse si passa alla parete e poi, con Stevino, ai menischi del manometro; (3) la continuità dà il rapporto tra le velocità.
+
+\textbf{Ipotesi.} Flusso inviscido; moto stazionario, perché la portata è costante; densità costante, perché il fluido è acqua. Il moto è stazionario per come è posto il problema: se la portata oscillasse, per esempio tra 5 e \qty{10}{\litre\per\second}, ci sarebbe una dipendenza dal tempo.
+
+\textbf{Bernoulli lungo l'asse.} Scegliamo la traiettoria sull'asse e su di essa i punti 1 e 2:
+\begin{equation}
+\carico{1}=\carico{2}.
+\label{l1104:eq:bern-543}
+\end{equation}
+
+\textbf{Dall'asse al manometro.} Il collegamento ha due tratti:
+\begin{itemize}
+\item \emph{dall'asse alla presa}: nei tratti a diametro costante le traiettorie sono rettilinee, quindi l'altezza piezometrica è la stessa su tutta la sezione, $h_1=h_{1'}$ e $h_2=h_{2'}$. Qui il fluido è in moto: il motivo non è la legge di Stevino ma la~\eqref{l1028:eq:normale} con $r\to\infty$;
+\item \emph{dalla presa ai menischi}: nei rami del manometro il fluido è fermo e vale Stevino, nell'acqua tra $1'$ e A e tra $2'$ e B, nel mercurio tra A e B.
+\end{itemize}
+In formule:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}=z_A+\frac{p_A}{\gamma},\qquad
+z_2+\frac{p_2}{\gamma}=z_B+\frac{p_B}{\gamma},\qquad
+z_A+\frac{p_A}{\gamma_{\mathrm{Hg}}}=z_B+\frac{p_B}{\gamma_{\mathrm{Hg}}}.
+\end{equation}
+
+\textbf{Continuità.} La portata è la stessa nelle due sezioni, $V_1A_1=V_2A_2=Q$, cioè $V_1D_1^2=V_2D_2^2$:
+\begin{equation}
+V_2=V_1\left(\frac{D_1}{D_2}\right)^2=4\,V_1 .
+\end{equation}
+
+\textbf{Dislivello.} Sostituiamo nella~\eqref{l1104:eq:bern-543} le altezze piezometriche dei menischi e $V_2=4V_1$, e portiamo quote e pressioni a sinistra:
+\begin{equation}
+z_B-z_A+\frac{p_B-p_A}{\gamma}=\frac{V_1^2}{2g}-\frac{16\,V_1^2}{2g}=-\frac{15\,V_1^2}{2g}.
+\end{equation}
+Il dislivello è $z_B-z_A=L$, e dalla legge di Stevino nel mercurio $p_B-p_A=\gamma_{\mathrm{Hg}}(z_A-z_B)=-\gamma_{\mathrm{Hg}}L$. Quindi
+\begin{equation}
+L\,\frac{\gamma-\gamma_{\mathrm{Hg}}}{\gamma}=-\frac{15\,V_1^2}{2g}
+\quad\Longrightarrow\quad
+L=\frac{15\,V_1^2}{2g\,(S-1)}.
+\label{l1104:eq:L}
+\end{equation}
+Il segno meno a destra è coerente: $L$ dev'essere positivo, e infatti $\gamma-\gamma_{\mathrm{Hg}}$ è negativo.
+
+\textbf{Risultato.} $V_1=Q/A_1=\qty{0.64}{\metre\per\second}$, $V_2=\qty{2.55}{\metre\per\second}$, e
+\begin{equation}
+L=\frac{15\cdot0{,}64^2}{2\cdot9{,}81\cdot(13{,}6-1)}\,\unit{\metre}\simeq\qty{0.0246}{\metre}.
+\end{equation}
+\end{esempio}
+
+\textbf{Due osservazioni della professoressa sull'esercizio.}
+
+\begin{osservazione}
+Nell'esempio si è scritto ``densità costante'', non ``flusso incomprimibile'', e la distinzione conta. Il fluido è il materiale che si muove, il flusso è il suo campo di moto. Per l'acqua le due ipotesi coincidono. L'aria può avere una stratificazione termica, e quindi un gradiente di densità, pur con un flusso incomprimibile; nella troposfera la temperatura parte da circa \qty{15}{\celsius} al suolo e scende con la quota, e con lei cambia la densità. Il teorema di Bernoulli è stato ricavato con l'ipotesi di densità costante: se il testo dice ``aria isoterma'', la densità è costante e il teorema si può applicare.
+\end{osservazione}
+
+\begin{osservazione}
+Conviene portarsi dietro i simboli il più a lungo possibile e sostituire i numeri una volta sola, alla fine: si evitano gli arrotondamenti dei calcoli intermedi. Qui si è espresso tutto in funzione di $V_1$ perché di solito l'esercizio chiede la portata a partire da $L$, e allora il passaggio per una delle due velocità è obbligato.
+\end{osservazione}
+
+Il secondo esercizio è quello svolto nella lezione precedente, ripreso alla lavagna perché simile: lo schema è lo stesso, ma si chiede la portata a partire dal dislivello.
+
+\begin{esempio}[label=l1104:es:portata]{portata da un venturimetro con due manometri}
+\consegna{1104-portata}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5) -- (8,-0.5) -- (4.2,-0.5) -- (3,-1) -- (0,-1) -- cycle;
+  \draw[parete] (0,1) -- (1.42,1) (1.58,1) -- (3,1) -- (4.2,0.5) -- (5.92,0.5) (6.08,0.5) -- (8,0.5);
+  \draw[parete] (0,-1) -- (1.42,-1) (1.58,-1) -- (3,-1) -- (4.2,-0.5) -- (5.92,-0.5) (6.08,-0.5) -- (8,-0.5);
+  \draw[asse] (-0.3,0) -- (8.3,0);
+  \draw[thick] (1.5,1) -- (1.5,1.4);
+  \pic at (1.5,1.4) {manometro};
+  \draw[thick] (6,0.5) -- (6,1.3);
+  \pic at (6,1.3) {manometro};
+  \node[font=\small, right] at (1.75,1.95) {$p_{\mathrm M1}$};
+  \node[font=\small, right] at (6.25,1.85) {$p_{\mathrm M2}$};
+  \draw[quota] (1.05,1) -- node[left, etichetta] {\qty{0.4}{\metre}} (1.05,1.95);
+  \draw[quota] (5.55,0.5) -- node[left, etichetta] {\qty{0.8}{\metre}} (5.55,1.85);
+  \node[sezione, label={[font=\small]above left:1}] at (1.5,0) {};
+  \node[sezione, label={[font=\small]above left:2}] at (6,0) {};
+  \fill[acqua] (1.42,-1) rectangle (1.58,-2.35);
+  \fill[acqua] (5.92,-0.5) rectangle (6.08,-1.85);
+  \fill[gray!55] (1.42,-2.35) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-1.85) -- (5.92,-1.85) -- (5.92,-2.6) -- (1.58,-2.6) -- (1.58,-2.35) -- cycle;
+  \draw[thin] (1.42,-1) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-0.5);
+  \draw[thin] (1.58,-1) -- (1.58,-2.6) -- (5.92,-2.6) -- (5.92,-0.5);
+  \draw[richiamo, dashed] (1.58,-2.35) -- (7.0,-2.35);
+  \draw[richiamo, dashed] (6.08,-1.85) -- (7.0,-1.85);
+  \draw[quota] (6.85,-2.35) -- node[right, etichetta] {$\Delta$} (6.85,-1.85);
+  \node[etichetta] at (3.75,-3.05) {mercurio};
+  \draw[quota] (-0.25,-1) -- node[left, etichetta] {$D_1$} (-0.25,1);
+  \draw[quota] (8.25,-0.5) -- node[right, etichetta] {$D_2$} (8.25,0.5);
+  \draw[flusso] (0.2,0.5) -- (1.0,0.5);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: 1 e 2 sull'asse, dove si applica Bernoulli. Ridisegnata dallo schizzo degli appunti; le quote dei manometri sono misurate dalla parete superiore e non sono in scala.}
+\label{l1104:fig:due-manometri}
+\end{minipage}\end{center}
+
+\textbf{Portata.} Lo schema è lo stesso dell'esercizio precedente, con $D_1/D_2=2$, quindi vale la stessa~\eqref{l1104:eq:L}. Questa volta il dato è il dislivello e la risolviamo rispetto a $V_1$:
+\begin{equation}
+V_1=\sqrt{\frac{2g\,\Delta\,(S-1)}{15}},\qquad Q=V_1\,\frac{\pi D_1^2}{4}.
+\end{equation}
+
+\textbf{Lettura del secondo manometro.} L'idea è scrivere Bernoulli tra 1 e 2 e collegare ciascun punto al suo manometro. Il collegamento è lo stesso di prima: tra il punto sull'asse e il punto sotto il manometro, sulla stessa sezione, l'altezza piezometrica non cambia (traiettorie rettilinee); dentro il manometro il fluido è fermo e vale Stevino. Con il riferimento $z=0$ sull'asse,
+\begin{equation}
+z_1+\frac{p_1}{\gamma}=\frac{p_{\mathrm M1}}{\gamma}+z_{\mathrm M1},\qquad z_{\mathrm M1}=0{,}4+\frac{D_1}{2}=\qty{0.9}{\metre},
+\end{equation}
+e allo stesso modo nella sezione 2, con $z_{\mathrm M2}=0{,}8+D_2/2=\qty{1.05}{\metre}$:
+\begin{equation}
+z_2+\frac{p_2}{\gamma}=\frac{p_{\mathrm M2}}{\gamma}+z_{\mathrm M2}.
+\end{equation}
+In Bernoulli tra 1 e 2 le velocità sono note dalla portata e l'altezza piezometrica in 1 è nota da $p_{\mathrm M1}$: l'unica incognita rimasta è $p_{\mathrm M2}$.
+\end{esempio}
+
+\begin{daverificare}
+Nella registrazione il richiamo di questo esercizio è frammentario: il fluido non viene detto e i risultati numerici non vengono dati (il testo completo era stato dato nella lezione precedente, che non è registrata). Nel testo resta la sola procedura; i numeri della nota seguente valgono se il fluido è acqua.
+\end{daverificare}
+
+\begin{nota}
+Con acqua, $S=13{,}6$ e $\Delta=\qty{0.02}{\metre}$: $V_1=\qty{0.574}{\metre\per\second}$, $V_2=4V_1=\qty{2.30}{\metre\per\second}$, $Q=\qty{0.451}{\metre\cubed\per\second}$. In 1, $h_1=\num{2e5}/9810+0{,}9=\qty{21.29}{\metre}$; dal teorema di Bernoulli $h_2=h_1+(V_1^2-V_2^2)/2g=\qty{21.04}{\metre}$, e quindi $p_{\mathrm M2}=\gamma\,(h_2-z_{\mathrm M2})\simeq\qty{1.96e5}{\pascal}$, circa \qty{1.96}{bar}. Il calo $h_1-h_2=\qty{0.252}{\metre}$ è proprio $\Delta\,(S-1)$, come deve essere.
+\end{nota}
+
+\begin{correzione}{N3}
+Negli appunti le letture dei due manometri sono $n_1$ e $n_2$; qui sono $p_{\mathrm M1}$ e $p_{\mathrm M2}$, per non confonderle con l'asse normale $n$.
+\end{correzione}
+
+\begin{osservazione}
+A una domanda sulla scelta dei punti la professoressa risponde che, siccome non ci sono perdite di carico, il carico totale $H$ è lo stesso in tutti i punti della traiettoria, e che tra il punto sull'asse e quello sulla parete della stessa sezione, dove la velocità è la stessa, si conserva anche l'altezza piezometrica. Il passaggio dal manometro all'asse va però sempre dichiarato: è la condizione $\partial h/\partial n=0$ delle traiettorie rettilinee, non la legge di Stevino.
+\end{osservazione}
+
+\begin{esame}
+Sulle cifre decimali: se il testo dà le lunghezze con tre cifre decimali, ci si aspetta le lunghezze con tre cifre decimali in tutto l'esercizio. Pressioni e forze, che sono numeri grandi (le pressioni sono dell'ordine di \qty{e5}{\pascal}), si scrivono senza decimali; le accelerazioni, compresa quella di gravità, di solito con due.
+\end{esame}

@@ -1,0 +1,40 @@
+% Consegna dell'esempio l1202:es:allargamento (lezione del 2/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Due serbatoi d'acqua A e B sono collegati da due condotte orizzontali in serie: la prima esce da A, la seconda, dopo un allargamento brusco, sbocca in B.
+\begin{itemize}[nosep]
+  \item prima condotta: $D_1=\qty{20}{\centi\metre}$, $L_1=\qty{2}{\metre}$, $f_1=\num{0.02}$;
+  \item seconda condotta: $D_2=\qty{50}{\centi\metre}$, $L_2=\qty{2}{\metre}$, $f_2=\num{0.02}$;
+  \item differenza di quota tra i peli liberi $B=\qty{3}{\metre}$;
+  \item coefficienti delle perdite concentrate: imbocco $k_{\mathrm{entrata}}=\num{0.8}$, sbocco $k_{\mathrm{uscita}}=1$, allargamento brusco $k_{\mathrm{allargamento}}=(1-A_1/A_2)^2$, da moltiplicare per il carico cinetico di monte.
+\end{itemize}
+
+\richiesta La portata $Q$; l'andamento della linea dei carichi totali e di quella piezometrica.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.8cm, y=1.8cm]
+  \fill[acqua] (-1.2,-1.4) rectangle (0,3);
+  \fill[acqua] (0,-1.1) rectangle (2,-0.9);
+  \fill[acqua] (2,-1.25) rectangle (4,-0.75);
+  \fill[acqua] (4,-1.6) rectangle (5.2,0);
+  \draw[serbatoio] (-1.2,3.4) -- (-1.2,-1.4) -- (0,-1.4) -- (0,-1.1) -- (2,-1.1) -- (2,-1.25) -- (4,-1.25) -- (4,-1.6) -- (5.2,-1.6) -- (5.2,0.6);
+  \draw[serbatoio] (0,3.4) -- (0,-0.9) -- (2,-0.9) -- (2,-0.75) -- (4,-0.75) -- (4,0.6);
+  \draw[pelolibero] (-1.2,3) -- (0,3); \pic at (-0.9,3) {pelo};
+  \draw[pelolibero] (4,0) -- (5.2,0); \pic at (4.95,0) {pelo};
+  \node[font=\small] at (-0.45,3.22) {A};
+  \node[font=\small] at (4.45,0.24) {B};
+  \draw[richiamo] (0,3) -- (5.9,3) (5.2,0) -- (5.9,0);
+  \draw[quota] (5.7,3) -- node[right, etichetta] {$B=\qty{3}{\metre}$} (5.7,0);
+  \node[etichetta, align=center, anchor=north] at (1,-1.17) {$D_1=\qty{20}{\centi\metre}$\\$L_1=\qty{2}{\metre}$};
+  \node[etichetta, align=center, anchor=north] at (3,-1.32) {$D_2=\qty{50}{\centi\metre}$\\$L_2=\qty{2}{\metre}$};
+  % scala grafica
+  \draw[colQuota] (-1.2,-2.2) -- (-0.2,-2.2) (-1.2,-2.15) -- (-1.2,-2.25) (-0.2,-2.15) -- (-0.2,-2.25);
+  \node[etichetta, anchor=west] at (-0.15,-2.2) {\qty{1}{\metre}};
+  \draw[flusso] (0.3,-1) -- (0.9,-1);
+\end{tikzpicture}
+\captionof{figure}{Due condotte in serie con allargamento brusco, disegnate in scala. La profondità della condotta e la forma dei serbatoi non sono date.}
+\conslabel{l1202:fig:allargamento-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$k_{\mathrm{allargamento}}\simeq\num{0.71}$; $V_1\simeq\qty{5.83}{\metre\per\second}$, $V_2\simeq\qty{0.93}{\metre\per\second}$; $Q\simeq\qty{0.183}{\cubic\metre\per\second}$. Linea dei carichi totali: salto di \qty{1.38}{\metre} all'imbocco, pendenza $J_1$, salto di \qty{1.22}{\metre} all'allargamento, pendenza $J_2<J_1$ quasi nulla, \qty{0.04}{\metre} allo sbocco. Piezometrica $V_1^2/2g\simeq\qty{1.73}{\metre}$ sotto nel primo tratto, $V_2^2/2g\simeq\qty{0.04}{\metre}$ nel secondo: all'allargamento sale.}

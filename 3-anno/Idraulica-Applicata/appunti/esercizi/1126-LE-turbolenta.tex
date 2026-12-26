@@ -1,0 +1,33 @@
+% Consegna dell'esempio l1126:es:LE-turbolenta (lezione del 26/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un tubo esce da un serbatoio e porta acqua a un altro serbatoio.
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{6}{\centi\metre}$, distanza tra i serbatoi $L=\qty{50}{\metre}$;
+  \item portata $Q=\qty{0.025}{\cubic\metre\per\second}$;
+  \item acqua a \qty{20}{\celsius}: $\nu=\qty{1e-6}{\square\metre\per\second}$.
+\end{itemize}
+
+\richiesta Su quale tratto della condotta il moto è pienamente sviluppato.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (1.6,2.2);
+  \draw[serbatoio] (0,2.6) -- (0,0) -- (1.6,0) -- (1.6,0.3);
+  \draw[serbatoio] (1.6,0.7) -- (1.6,2.6);
+  \draw[pelolibero] (0,2.2) -- (1.6,2.2); \pic at (0.8,2.2) {pelo};
+  \fill[acqua] (1.6,0.3) rectangle (7,0.7);
+  \draw[condotta] (1.6,0.7) -- (7,0.7) (1.6,0.3) -- (7,0.3);
+  \fill[acqua] (7,0) rectangle (8.6,1.5);
+  \draw[serbatoio] (7,2.0) -- (7,0.7) (7,0.3) -- (7,0) -- (8.6,0) -- (8.6,2.0);
+  \draw[pelolibero] (7,1.5) -- (8.6,1.5); \pic at (7.8,1.5) {pelo};
+  \draw[flusso] (3.4,0.5) -- (4.4,0.5) node[right, etichetta] {$Q$};
+  \draw[quota] (1.6,1.1) -- node[above, etichetta] {$L=\qty{50}{\metre}$} (7,1.1);
+  \draw[freccia] (5.9,-0.5) node[below, etichetta] {$D=\qty{6}{\centi\metre}$} -- (5.9,0.25);
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Condotta tra due serbatoi (negli appunti non c'è uno schizzo; lunghezze non in scala).}
+\conslabel{l1126:fig:LE-turbolenta-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V\simeq\qty{8.84}{\metre\per\second}$, $\Rey\simeq\num{5.3e5}$ (turbolento); $L_{\mathrm{E},T}=120\,D=\qty{7.2}{\metre}$: il moto è pienamente sviluppato negli ultimi \qty{42.8}{\metre} circa.}

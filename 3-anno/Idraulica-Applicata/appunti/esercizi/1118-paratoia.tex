@@ -1,0 +1,33 @@
+% Consegna dell'esempio l1118:es:paratoia (lezione del 18/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un canale rettangolare scorre una portata d'acqua in moto permanente. Il canale è chiuso in parte da una paratoia verticale a spigolo vivo; l'apertura tra il bordo inferiore della paratoia e il fondo si chiama \emph{luce della paratoia}.
+\begin{itemize}[nosep]
+  \item larghezza del canale $w=\qty{2}{\metre}$; portata $Q=\qty{1}{\cubic\metre\per\second}$;
+  \item luce della paratoia $a=\qty{0.2}{\metre}$;
+  \item coefficiente di contrazione della corrente sotto la paratoia $C_c=\num{0.6}$;
+  \item perdite di carico trascurabili; velocità uniforme sulle sezioni a monte e a valle.
+\end{itemize}
+
+\richiesta La spinta orizzontale $F_{\mathrm p}$ che la corrente esercita sulla paratoia, cioè la forza da applicare alla paratoia perché non si sposti.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) -- (0,3.0) -- (4.0,3.0) -- (4.0,0.9) .. controls (4.6,0.9) and (5.0,0.55) .. (5.8,0.55) -- (9.0,0.55) -- (9.0,0) -- cycle;
+  \draw[parete] (-0.6,0) -- (9.6,0);
+  \fill[pattern=north east lines, pattern color=colQuota] (-0.6,-0.22) rectangle (9.6,0);
+  \draw[pelolibero] (0,3.0) -- (4.0,3.0);
+  \draw[pelolibero] (4.0,0.9) .. controls (4.6,0.9) and (5.0,0.55) .. (5.8,0.55) -- (9.0,0.55);
+  \pic at (0.7,3.0) {pelo};
+  \pic at (8.88,0.55) {pelo};
+  \fill[colQuota!60] (4.0,0.9) -- (4.0,4.1) -- (4.16,4.1) -- (4.16,1.12) -- cycle;
+  \draw[thick] (4.0,0.9) -- (4.0,4.1) -- (4.16,4.1) -- (4.16,1.12) -- cycle;
+  \node[etichetta, above] at (4.08,4.1) {paratoia};
+  \draw[quota] (3.6,0) -- node[left, etichetta] {$a$} (3.6,0.9);
+  \draw[richiamo] (3.45,0.9) -- (4.0,0.9);
+  \draw[flusso] (-0.5,4.3) -- (1.3,4.3) node[midway, above, etichetta] {verso del moto};
+\end{tikzpicture}
+\captionof{figure}{Paratoia a spigolo vivo in un canale rettangolare, vista laterale (altezze non in scala).}
+\conslabel{l1118:fig:paratoia-consegna}
+\end{minipage}\end{center}
+
+\risultati{$d_2=C_ca=\qty{0.12}{\metre}$, $d_1\simeq\qty{0.992}{\metre}$; $V_1\simeq\qty{0.504}{\metre\per\second}$, $V_2\simeq\qty{4.17}{\metre\per\second}$; $F_{\mathrm p}\simeq\qty{5.85}{\kilo\newton}$, verso valle.}

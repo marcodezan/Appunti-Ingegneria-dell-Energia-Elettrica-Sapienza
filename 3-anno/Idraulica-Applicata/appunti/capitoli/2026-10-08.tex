@@ -1,0 +1,448 @@
+% =====================================================================
+%  Lezione dell'8 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", pagina 6 per intero (da "Spinte statiche"
+%         all'esercizio della paratoia con il cilindro); la pagina non porta
+%         la data, l'attribuzione viene dalla registrazione.
+%         "8 Ott.mp4" trascritta su Colab (faster-whisper large-v3) e
+%         corretta, con 6 recuperi locali senza VAD (Lezione_8_Ottobre/);
+%         verifica_8_ottobre.md
+%  Etichette con prefisso l1008:
+% =====================================================================
+\lezione{8 ottobre}{Spinte e galleggiamento}
+\label{l1008:cap}
+
+La lezione riprende la spinta di un liquido su una superficie piana e la applica a una serie di esercizi, poi introduce la spinta di galleggiamento:
+\begin{enumerate}
+\item la dimostrazione del modulo della spinta e del centro di spinta, rifatta dall'inizio (\cref{l1008:sec:spinta});
+\item tre esercizi: un portellone su una parete inclinata, un oblò circolare, una saracinesca risolta con il diagramma delle pressioni (\cref{l1008:sec:esercizi});
+\item il galleggiamento e la legge di Archimede (\cref{l1008:sec:galleggiamento}), con un esercizio d'esonero che combina spinta e galleggiamento.
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; alcuni tratti con parlato debole sono stati ritrascritti senza filtro delle pause. La registrazione comincia a dimostrazione già iniziata e si ferma alla pausa, dopo l'ultimo esercizio.
+\end{nota}
+
+% =====================================================================
+\section{La spinta su una superficie piana}
+\label{l1008:sec:spinta}
+
+La dimostrazione è la stessa della lezione del 1 ottobre (\cref{l1001:sec:spinte}); la professoressa l'ha rifatta per intero, e qui la riportiamo nella forma degli appunti di questa lezione. Prendiamo il piano che contiene la superficie, inclinato dell'angolo $\alpha$, e il punto O in cui il piano incontra il pelo libero; l'asse $y$ parte da O e scende lungo il piano, l'asse $x$ è orizzontale nel piano (\cref{l1008:fig:piano}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (-3,-1.6) -- (-0.92,-1.6) -- (0.4,0) -- (-3,0) -- cycle;
+  \draw[pelolibero] (-3,0) -- (0.4,0);
+  \pic at (-2.5,0) {pelo};
+  \draw[parete] (-1.5,-2.3) -- (1.0,0.73);
+  \fill (0.4,0) circle (1.6pt) node[above left] {O};
+  \draw[-{Stealth[length=2mm]}] (0.62,-0.18) -- ($(0.62,-0.18)+(-0.48,-0.58)$) node[below right, font=\small] {$y$};
+  \draw[freccia] (0.95,0) arc (0:50:0.55);
+  \draw[richiamo, dashed] (0.4,0) -- (1.2,0);
+  \node[font=\small] at (1.3,0.3) {$\alpha$};
+  % punto generico a profondita' h
+  \coordinate (Q) at ($(0.4,0)!0.62!(-0.92,-1.6)$);
+  \fill (Q) circle (1.3pt);
+  \draw[richiamo, dashed] (Q) -- (-1.82,-0.992);
+  \draw[quota] (-1.72,-0.992) -- node[left, etichetta] {$h$} (-1.72,0);
+  \begin{scope}[shift={(3.4,-0.8)}]
+    \draw[thick, fill=gray!15] plot[smooth cycle, tension=0.8] coordinates {(-0.9,0.1) (-0.3,0.75) (0.6,0.6) (0.9,-0.2) (0.3,-0.95) (-0.7,-0.7)};
+    \draw[thin] (-0.85,-0.1) -- (0.85,-0.1) (-0.85,-0.25) -- (0.85,-0.25);
+    \draw[richiamo] (0.5,-0.18) -- (1.3,-0.9) node[below right, font=\small, text=black] {$\dif A$};
+    \fill (1.5,1.05) circle (1.4pt) node[above right, font=\small] {O};
+    \draw[-{Stealth[length=2mm]}] (1.5,1.05) -- (0.9,1.05) node[left, font=\small] {$x$};
+    \draw[-{Stealth[length=2mm]}] (1.5,1.05) -- (1.5,0.15) node[right, font=\small] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Il piano inclinato con l'origine O sul pelo libero e l'asse $y$ lungo il piano; a destra la superficie vista in vera forma, con una striscia orizzontale di area $\dif A$ (schizzi degli appunti).}
+\label{l1008:fig:piano}
+\end{minipage}
+\end{center}
+
+\subsection{Il modulo}
+
+\obiettivo{il modulo della spinta $\vec F_p$ su una superficie piana di area $A$.}
+
+\passo{la pressione nel punto generico} Nel liquido in quiete vale $\dif p=-\gamma\dif z$: la pressione dipende solo dalla quota, e le superfici orizzontali sono isobare. Un punto generico della superficie, alla profondità $h$ sotto il pelo libero, ha quindi pressione
+\begin{equation}
+p=\gamma\,h ,
+\end{equation}
+la stessa di tutta la striscia orizzontale che lo contiene. La profondità è la $d$ della lezione del 1 ottobre: qui la chiamiamo $h$, come negli appunti di questa lezione.
+\passo{profondità e coordinata lungo il piano} Il punto sta alla distanza $y$ da O lungo il piano, quindi $h=y\sin\alpha$.
+\passo{somma delle forze elementari} Le forze $p\,\dif A$ sono tutte normali al piano, quindi parallele, e il modulo della risultante è la somma dei moduli. $\gamma$ e $\sin\alpha$ sono costanti ed escono dall'integrale:
+\begin{equation}
+\lvert\vec F_p\rvert=\int_A p\,\dif A=\int_A\gamma\,h\,\dif A=\gamma\sin\alpha\int_A y\,\dif A=\gamma\sin\alpha\,A\,\frac1A\int_A y\,\dif A .
+\end{equation}
+\passo{il baricentro} L'ultima frazione è la coordinata del baricentro, $\bar y=\frac1A\int_Ay\,\dif A$, e $\bar y\sin\alpha=\bar h$ è la profondità del baricentro:
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\sin\alpha\,\bar y\,A=\gamma\,\bar h\,A ,
+\label{l1008:eq:spinta}
+\end{equation}
+la stessa~\eqref{l1001:eq:spinta}.
+
+\textbf{$\bar y$ e $\bar h$.} A una domanda in aula la professoressa ha chiarito la differenza: $\bar y$ è la distanza del baricentro da O misurata lungo il piano, $\bar h$ la sua profondità misurata in verticale. Coincidono solo se la parete è verticale.
+
+\subsection{Il centro di spinta}
+
+\obiettivo{la posizione $y_p$ del punto di applicazione della spinta.}
+
+\passo{equivalenza dei momenti} Il momento della spinta rispetto all'asse $x$ deve essere uguale alla somma dei momenti delle forze elementari, ciascuna con braccio $y$:
+\begin{equation}
+\lvert\vec F_p\rvert\,y_p=\int_A h\,\gamma\,y\,\dif A=\gamma\sin\alpha\int_A y^{2}\dif A=\gamma\sin\alpha\,I_x .
+\end{equation}
+\passo{teorema del trasporto} $I_x$ è il momento d'inerzia della superficie rispetto all'asse $x$, che passa per O. Per il teorema del trasporto (di Huygens--Steiner) è il momento d'inerzia $I$ rispetto all'asse baricentrico parallelo più $A\bar y^2$:
+\begin{equation}
+\gamma\sin\alpha\,I_x=\gamma\sin\alpha\,(I+A\bar y^{2}) .
+\end{equation}
+$I$ dipende solo dalla forma della superficie ed è tabellato.
+\passo{risultato} Al primo membro mettiamo $\lvert\vec F_p\rvert=\gamma\sin\alpha\,\bar yA$, semplifichiamo $\gamma\sin\alpha$ e dividiamo per $\bar yA$:
+\begin{equation}
+y_p=\bar y+\frac{I}{\bar y\,A},
+\label{l1008:eq:centro}
+\end{equation}
+che è la~\eqref{l1001:eq:centro}.
+
+\begin{correzione}{N1}
+Negli appunti la catena del passo 2 è scritta $\dots=\sin\alpha\int y^2\dif A=I_x\sin\alpha=I+A\bar y^2=\sin\alpha\,\gamma\,(I+A\bar y^2)$: mette uguali grandezze diverse e perde $\gamma$ nei primi termini. L'uguaglianza giusta è $\gamma\sin\alpha\int y^2\dif A=\gamma\sin\alpha\,I_x$ con $I_x=I+A\bar y^2$.
+\end{correzione}
+
+\textbf{Un controllo da fare sempre.} Il termine $I/(\bar yA)$ è positivo, quindi il centro di spinta sta sempre più in basso del baricentro. Il motivo fisico è che la pressione cresce con la profondità: la distribuzione delle forze sulla superficie non è uniforme ma triangolare, e non c'è ragione che la risultante cada nel centro della figura. Se in un esercizio si ottiene $y_p<\bar y$, c'è un errore.
+
+\begin{professore}
+Attenzione negli esercizi che fate: verificate sempre che la $y_p$ sia maggiore della $\bar y$.
+\end{professore}
+
+\begin{esame}
+Le spinte sono un argomento che capiterà sicuramente all'esonero. L'esonero si svolge in due gruppi e dura un'ora e mezza; gli esercizi sono 3 o 4, ``sono quelli che stiamo facendo in classe''.
+\end{esame}
+
+% =====================================================================
+\section{Esercizi sulle spinte}
+\label{l1008:sec:esercizi}
+
+La procedura è sempre la stessa: si individua O, si calcolano $\bar y$, $\bar h$ e $I$ della superficie, poi il modulo con la~\eqref{l1008:eq:spinta} e la posizione con la~\eqref{l1008:eq:centro}; infine l'equilibrio alla rotazione attorno alla cerniera dà la forza richiesta. La larghezza $w$ è sempre la dimensione perpendicolare al foglio.
+
+\begin{esempio}[label=l1008:es:portellone]{portellone su una parete inclinata}
+\consegna{1008-portellone}
+
+\svolgimento
+\textbf{Strategia.} Il portellone ruota attorno alla cerniera A: la forza $F$ in B lo tiene chiuso se il suo momento rispetto ad A bilancia quello della spinta dell'acqua. Servono quindi la spinta e il suo punto di applicazione, misurato da O lungo la parete.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[acqua] (-6.5,0) -- (0,0) -- (-4.2,-5.6) -- (-6.5,-5.6) -- cycle;
+  \draw[thick] (-6.5,-5.6) -- (-4.2,-5.6);
+  \draw[pelolibero] (-6.5,0) -- (0,0);
+  \pic at (-5.8,0) {pelo};
+  \draw[parete] (0.45,0.6) -- (-4.2,-5.6);
+  \draw[line width=2.6pt] (-2.25,-3.0) -- (-3.75,-5.0);
+  \draw[thick, fill=white] (-2.25,-3.0) circle (0.12);
+  \node[font=\small] at (-1.75,-3.15) {A};
+  \fill (-3.75,-5.0) circle (2pt);
+  \node[font=\small] at (-3.25,-5.2) {B};
+  \fill (0,0) circle (2pt) node[above right, font=\small] {O};
+  \draw[-{Stealth[length=2mm]}] (0.4,-0.3) -- (-0.8,-1.9) node[right, font=\small] {$y$};
+  % baricentro e centro di spinta
+  \fill (-3.0,-4.0) circle (1.6pt);
+  \draw[richiamo] (-3.0,-4.0) -- (-1.4,-4.6) node[right, etichetta] {baricentro};
+  \draw[spinta] (-4.24,-3.15) -- (-3.06,-4.08);
+  \node[font=\small, colTur] at (-4.5,-3.65) {$\vec F_p$};
+  \draw[forza] (-2.79,-5.72) -- (-3.67,-5.06);
+  \node[font=\small] at (-2.3,-5.95) {$\vec F$};
+  % quota y_p
+  \draw[richiamo, dashed] (0,0) -- (-1.7,1.275) (-3.06,-4.08) -- (-4.76,-2.805);
+  \draw[quota] (-1.6,1.2) -- node[above left, etichetta] {$y_p$} (-4.66,-2.88);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: l'origine O, l'asse $y$ lungo la parete, la spinta $\vec F_p$ applicata a $y_p$ da O, sotto il baricentro, e la forza $\vec F$ in B, perpendicolare al portellone (in scala).}
+\label{l1008:fig:portellone}
+\end{minipage}
+\end{center}
+
+\obiettivo{la spinta, il suo punto di applicazione e la forza $F$.}
+\passo{angolo e posizione di A} $\alpha=\arctan(4/3)=\ang{53.13}$. A sta a \qty{3}{\metre} di profondità, quindi lungo la parete dista da O
+\begin{equation}
+OA=\frac{3}{\sin\alpha}\,\unit{\metre}=\frac{3}{\num{0.8}}\,\unit{\metre}=\qty{3.75}{\metre}.
+\end{equation}
+\passo{baricentro} Il portellone è un quadrato di lato $a=\qty{2.5}{\metre}$, quindi il baricentro dista da O $\bar y=OA+a/2=\qty{5}{\metre}$ e sta alla profondità
+\begin{equation}
+\bar h=\left(\frac{\num{2.5}}{2}+\num{3.75}\right)\sin\alpha\ \unit{\metre}=5\cdot\num{0.8}\,\unit{\metre}=\qty{4}{\metre}.
+\end{equation}
+\passo{modulo della spinta}
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\,\bar h\,A=9810\cdot4\cdot\num{2.5}^2\,\unit{\newton}=\qty{245.3}{\kilo\newton}.
+\end{equation}
+\passo{centro di spinta} Per il quadrato $I=b\,h^3/12=a^4/12$:
+\begin{equation}
+y_p=\bar y+\frac{I}{\bar yA}=5\,\unit{\metre}+\frac{\num{2.5}^4/12}{5\cdot\num{2.5}^2}\,\unit{\metre}=\qty{5.104}{\metre}.
+\end{equation}
+Come deve essere, $y_p>\bar y$.
+\passo{equilibrio attorno ad A} $F$ è perpendicolare al portellone e agisce in B, con braccio $AB=a=\qty{2.5}{\metre}$; la spinta ha braccio $y_p-OA$:
+\begin{equation}
+\lvert\vec F\rvert\cdot\num{2.5}=\lvert\vec F_p\rvert\,(y_p-OA)
+\quad\Longrightarrow\quad
+\lvert\vec F\rvert=\frac{\num{245250}\cdot(\num{5.104}-\num{3.75})}{\num{2.5}}\,\unit{\newton}=\qty{132.8}{\kilo\newton}.
+\end{equation}
+
+\textbf{Il momento.} A una domanda la professoressa ha risposto che il momento che tiene chiuso il portellone è uno dei due prodotti dell'equilibrio, $\lvert\vec F\rvert\cdot\num{2.5}$ oppure $\lvert\vec F_p\rvert(y_p-OA)$: vale circa \qty{332}{\kilo\newton\metre} (numero calcolato da me). È ``uno degli esercizi più semplici su questo tema''.
+\end{esempio}
+
+\begin{correzione}{N3}
+Negli appunti il calcolo di $F$ usa $\lvert\vec F_p\rvert=\num{245200}$ N; con $\gamma\bar hA=9810\cdot4\cdot\num{6.25}$ si ottiene \qty{245250}{\newton}. Il risultato, \qty{132.8}{\kilo\newton}, non cambia.
+\end{correzione}
+
+\begin{esempio}[label=l1008:es:oblo]{oblò circolare su una parete verticale}
+\consegna{1008-oblo}
+
+\svolgimento
+\textbf{Strategia.} La parete è verticale, quindi $\alpha=\ang{90}$, O è sul pelo libero e $y$ coincide con la profondità: $\bar y=\bar h$. Il centro del cerchio è il baricentro.
+
+\obiettivo{modulo e punto di applicazione della spinta sull'oblò.}
+\passo{baricentro} Il centro sta sotto il bordo superiore di un raggio: $\bar h=\bar y=(4+2)\,\unit{\metre}=\qty{6}{\metre}$.
+\passo{modulo}
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\,\bar h\,A=9810\cdot6\cdot\pi\cdot2^2\,\unit{\newton}=\qty{739.7}{\kilo\newton}.
+\end{equation}
+\passo{centro di spinta} Per il cerchio $I=\pi D^4/64$, con $D=\qty{4}{\metre}$:
+\begin{equation}
+y_p=\bar y+\frac{I}{\bar yA}=6\,\unit{\metre}+\frac{\pi\cdot4^4/64}{6\cdot\pi\cdot2^2}\,\unit{\metre}=\qty{6.17}{\metre}.
+\end{equation}
+La spinta è orizzontale e agisce \qty{0.17}{\metre} sotto il centro dell'oblò.
+\end{esempio}
+
+\begin{correzione}{N2}
+Negli appunti $\bar h$ è chiamato ``centro di massa'': è la profondità del baricentro della superficie, non il baricentro stesso.
+\end{correzione}
+
+\begin{esame}
+Il momento d'inerzia del cerchio non va ricordato: ``ovviamente ve lo do io'', così come quello di altre superfici meno comuni. Quello del rettangolo, $bh^3/12$, rende l'esercizio più facile; l'importante è capire chi è $b$ e chi è $h$.
+\end{esame}
+
+\begin{esempio}[label=l1008:es:saracinesca]{saracinesca inclinata incernierata al fondo}
+\consegna{1008-saracinesca}
+
+\svolgimento
+\textbf{Strategia.} La professoressa ha risolto l'esercizio con un metodo diverso per il modulo: il diagramma delle pressioni. Per la posizione della spinta servono comunque l'origine O sul pelo libero e la~\eqref{l1008:eq:centro}. Poi, come sempre, l'equilibrio attorno alla cerniera.
+
+\obiettivo{la spinta sulla saracinesca e la forza $P$ che la tiene in posizione.}
+\passo{il diagramma delle pressioni} La pressione cresce linearmente con la profondità. In B, che è \qty{4}{\metre} sotto il pelo libero, la pressione non è nulla: B non è sul pelo libero, quindi la distribuzione lungo AB non è un triangolo ma un trapezio (\cref{l1008:fig:saracinesca}). A sta \qty{4}{\metre} più in basso di B, perché $AB=\qty{5}{\metre}$ e $AC=\qty{3}{\metre}$ formano un triangolo 3--4--5:
+\begin{equation}
+p_B=4\cdot9810\,\unit{\pascal}=\qty{39240}{\pascal},
+\qquad
+p_A=(4+4)\cdot9810\,\unit{\pascal}=\qty{78480}{\pascal}.
+\end{equation}
+Le frecce del diagramma rappresentano le forze elementari $p\,\dif A$: la pressione è uno scalare, la forza un vettore.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \fill[acqua] (-7.5,0) -- (0,0) -- (0,-4) -- (-3,-8) -- (-7.5,-8) -- cycle;
+  \fill[pattern=north east lines, pattern color=gray!70] (-7.5,-8) rectangle (2,-8.3);
+  \draw[thick] (-7.5,-8) -- (2,-8);
+  \fill[pattern=north east lines, pattern color=gray!70] (0,-4) rectangle (0.35,0.6);
+  \draw[thick] (0,-4) rectangle (0.35,0.6);
+  \draw[pelolibero] (-7.5,0) -- (0,0);
+  \pic at (-6.8,0) {pelo};
+  \draw[richiamo, dashed] (0.35,0) -- (3.6,0);
+  \draw[richiamo, dashed] (0,-4) -- (3,0);
+  \draw[parete] (0,-4) -- (-3,-8);
+  \draw[thick, fill=white] (-3,-8) circle (0.16);
+  \node[font=\small] at (-3.1,-8.75) {A};
+  \node[font=\small] at (0.75,-3.7) {B};
+  \fill (3,0) circle (3pt) node[above, font=\small] {O};
+  % diagramma delle pressioni (scala 1 cm = 65 kPa), normale verso l'acqua (-0.8,0.6)
+  \fill[colLam!20] (0,-4) -- ($(0,-4)+(-0.48,0.36)$) -- ($(-3,-8)+(-0.96,0.72)$) -- (-3,-8) -- cycle;
+  \draw[colLam] ($(0,-4)+(-0.48,0.36)$) -- ($(-3,-8)+(-0.96,0.72)$);
+  \foreach \t in {0.15,0.4,0.65,0.9} {
+    \coordinate (Q) at ($(0,-4)!\t!(-3,-8)$);
+    \draw[colLam, -{Latex[length=1.3mm]}] ($(Q)+({-0.8*(0.6+0.6*\t)},{0.6*(0.6+0.6*\t)})$) -- (Q);
+  }
+  \node[font=\small, colLam] at (-1.6,-3.0) {$p_B$};
+  \node[font=\small, colLam] at (-5.0,-6.6) {$p_A$};
+  % spinta e forza P
+  \draw[spinta] (-1.667,-6.222) -- ++(1.6,-1.2);
+  \node[font=\small, colTur] at (0.4,-7.1) {$\vec F_p$};
+  \draw[forza] ($(0,-4)+(1.3,-0.975)$) -- ($(0,-4)+(0.12,-0.09)$);
+  \node[font=\small] at (1.75,-5.2) {$\vec P$};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il diagramma delle pressioni sulla saracinesca (un trapezio, da $p_B$ a $p_A$), la spinta $\vec F_p$ che l'acqua esercita sulla saracinesca, applicata nel centro di spinta e diretta verso il lato asciutto, e la forza $\vec P$ in B; O è sul prolungamento di AB, al livello del pelo libero (in scala; diagramma delle pressioni descritto a voce).}
+\label{l1008:fig:saracinesca}
+\end{minipage}
+\end{center}
+
+\passo{modulo dal diagramma} La spinta è il volume del diagramma: la pressione media sulla saracinesca per l'area, con $A=AB\cdot w=\qty{20}{\square\metre}$:
+\begin{equation}
+\lvert\vec F_p\rvert=\frac{p_B+p_A}{2}\,A=\frac{\num{39240}+\num{78480}}{2}\cdot5\cdot4\,\unit{\newton}=\qty{1177}{\kilo\newton}.
+\end{equation}
+Deve coincidere con $\gamma\bar hA$: il baricentro di AB è a metà, alla profondità $\bar h=4+2=\qty{6}{\metre}$, e infatti $9810\cdot6\cdot20=\qty{1177}{\kilo\newton}$.
+\passo{l'origine sul pelo libero} Per il centro di spinta non possiamo misurare $y$ da B: la~\eqref{l1008:eq:centro} vale solo con l'origine nel punto in cui il piano della saracinesca incontra il pelo libero. Prolunghiamo AB oltre B fino al livello del pelo libero: il punto O dista da B ancora \qty{5}{\metre}, perché B è \qty{4}{\metre} sotto il pelo libero e la pendenza è la stessa del tratto AB. Quindi $OB=\qty{5}{\metre}$, $OA=\qty{10}{\metre}$ e $\bar y=OB+AB/2=\qty{7.5}{\metre}$.
+\passo{centro di spinta} Il rettangolo ha base $b=w=\qty{4}{\metre}$ e altezza $h=AB=\qty{5}{\metre}$ lungo $y$:
+\begin{equation}
+y_p=\bar y+\frac{I}{\bar yA}=\num{7.5}\,\unit{\metre}+\frac{4\cdot5^3/12}{\num{7.5}\cdot5\cdot4}\,\unit{\metre}=\qty{7.778}{\metre}.
+\end{equation}
+\passo{equilibrio attorno ad A} $\vec P$ agisce in B, perpendicolare alla saracinesca, con braccio $AB=\qty{5}{\metre}$; la spinta ha braccio $OA-y_p=10-y_p$:
+\begin{equation}
+\lvert\vec P\rvert\cdot5=\lvert\vec F_p\rvert\,(10-y_p)
+\quad\Longrightarrow\quad
+\lvert\vec P\rvert=\frac{\num{1177200}\cdot(10-\num{7.778})}{5}\,\unit{\newton}=\qty{523}{\kilo\newton}.
+\end{equation}
+
+\textbf{Perché O e non B.} Negli appunti la regola è scritta in maiuscolo: ``\textsc{necessariamente} come sistema di riferimento devo usare il punto a pelo libero''. La~\eqref{l1008:eq:centro} viene dall'aver scritto la pressione come $\gamma y\sin\alpha$, che è vera solo se $y$ si misura dal punto in cui la pressione è nulla, anche quando la parete non arriva fin lì.
+\end{esempio}
+
+\begin{correzione}{N4, N5}
+Negli appunti $p_B=4\cdot9810$ è scritto \qty{39200}{\pascal} e $p_A=\qty{78400}{\pascal}$, con $\lvert\vec F_p\rvert=\qty{1176}{\kilo\newton}$: sono i valori con $\gamma=\qty{9800}{\newton\per\cubic\metre}$. Con 9810 si hanno \qty{39240}{\pascal}, \qty{78480}{\pascal} e \qty{1177}{\kilo\newton}; $\lvert\vec P\rvert=\qty{523}{\kilo\newton}$ in tutti e due i casi (N4). Il braccio $10-y_p$ è $OA-y_p$, con $OA=OB+AB$ (N5). A voce la distanza ``AC'' è detta di \qty{4}{\metre}: è il dislivello verticale tra A e B; negli appunti $AC=\qty{3}{\metre}$ è la distanza orizzontale.
+\end{correzione}
+
+% =====================================================================
+\section{Il galleggiamento}
+\label{l1008:sec:galleggiamento}
+
+Consideriamo un corpo di forma qualunque, di volume $V_c$ e peso specifico $\gamma_c$, immerso e fermo in un liquido di peso specifico $\gamma$. Isoliamo una colonna verticale di sezione $A$ che contiene il corpo, tra le profondità $h_1$ e $h_2$ (\cref{l1008:fig:archimede}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.1]
+  \fill[acqua] (-2.4,-4.1) rectangle (2.8,0);
+  \draw[pelolibero] (-2.4,0) -- (2.8,0);
+  \pic at (2.3,0) {pelo};
+  \draw[thick, dashed] (-1,-0.9) rectangle (1,-2.9);
+  \draw[thick, fill=gray!45] plot[smooth cycle, tension=0.8] coordinates {(-0.6,-1.4) (0.05,-1.15) (0.55,-1.5) (0.5,-2.3) (-0.1,-2.55) (-0.65,-2.05)};
+  \draw[richiamo] (-0.45,-1.55) -- (-1.6,-1.25) node[left, font=\small, text=black] {$V_c$};
+  \draw[forza] (-0.5,-0.25) -- (-0.5,-0.85);
+  \node[font=\small] at (-0.22,-0.45) {$F_1$};
+  \draw[forza] (-0.5,-3.55) -- (-0.5,-2.95);
+  \node[font=\small] at (-0.22,-3.3) {$F_2$};
+  \draw[forza] (0.05,-1.8) -- (0.05,-2.4);
+  \node[font=\small] at (0.3,-1.95) {$W_c$};
+  \draw[forza] (0.78,-2.1) -- (0.78,-2.7);
+  \node[font=\small] at (1.25,-2.4) {$W$};
+  \draw[quota] (-1.5,0) -- node[left=2pt, etichetta] {$h_1$} (-1.5,-0.9);
+  \draw[quota] (-2.05,0) -- node[left=2pt, etichetta] {$h_2$} (-2.05,-2.9);
+  \draw[richiamo, dashed] (-2.15,-2.9) -- (-1,-2.9) (-1.6,-0.9) -- (-1,-0.9);
+  \draw[richiamo] (-1,-2.95) -- (-1,-3.85) (1,-2.95) -- (1,-3.85);
+  \draw[quota] (-1,-3.75) -- node[below, etichetta] {$A$} (1,-3.75);
+\end{tikzpicture}
+\captionof{figure}{La colonna di sezione $A$ tra le profondità $h_1$ e $h_2$, con il corpo di volume $V_c$ al suo interno e le forze verticali sulla colonna. Ridisegnato dallo schizzo degli appunti, dove il corpo è un parallelepipedo.}
+\label{l1008:fig:archimede}
+\end{minipage}
+\end{center}
+
+\obiettivo{la forza che il liquido esercita su un corpo immerso.}
+
+\passo{le forze sulla colonna} Le forze orizzontali sulle pareti laterali si fanno equilibrio. In verticale agiscono:
+\begin{itemize}[nosep]
+\item sulla faccia superiore, verso il basso, $F_1=p_1A=\gamma h_1A$;
+\item sulla faccia inferiore, verso l'alto, $F_2=p_2A=\gamma h_2A$;
+\item il peso del corpo, $W_c=\gamma_cV_c$;
+\item il peso del liquido contenuto nella colonna attorno al corpo, $W=\gamma V_f$, con $V_f=(h_2-h_1)A-V_c$.
+\end{itemize}
+\passo{un equilibrio che non torna} Se queste fossero tutte le forze, l'equilibrio verticale darebbe
+\begin{equation}
+-F_1+F_2-W_c-W=0
+\quad\Longrightarrow\quad
+-\gamma h_1A+\gamma h_2A-\gamma_cV_c-\gamma\left[(h_2-h_1)A-V_c\right]=0 .
+\end{equation}
+I termini in $(h_2-h_1)A$ si cancellano e resta $-\gamma_cV_c+\gamma V_c=0$, cioè $\gamma=\gamma_c$: il corpo dovrebbe pesare quanto il liquido. È un assurdo, perché nessuna ipotesi lo imponeva.
+\passo{la forza mancante} L'assurdo nasce, dice la professoressa, dal non aver considerato tutte le forze in gioco: manca la spinta che il liquido esercita sul corpo verso l'alto, la \textbf{spinta di galleggiamento} (in inglese \emph{buoyancy force}), uguale al peso del liquido spostato. È la legge di Archimede, dimostrata proprio in questo modo:
+
+\begin{risultato}[label=l1008:ris:archimede]{legge di Archimede}
+Un corpo immerso in un liquido in quiete riceve una spinta verticale, diretta verso l'alto, uguale al peso del liquido che sposta:
+\begin{equation}
+F_{\mathrm B}=\gamma\,V_c ,
+\label{l1008:eq:archimede}
+\end{equation}
+con $V_c$ volume immerso del corpo e $\gamma$ peso specifico del liquido.
+\end{risultato}
+
+\textbf{Che cosa dice.} Il liquido ``respinge'' il corpo: la spinta si oppone alla sua presenza, ed è la risultante delle pressioni sulla sua superficie, più forti sotto che sopra. Conta sia per i corpi completamente sommersi sia per quelli \textbf{galleggianti}, in parte sotto e in parte sopra il pelo libero: in questi ultimi il peso è bilanciato esattamente dalla spinta di galleggiamento, e $V_c$ è la sola parte immersa.
+
+\begin{nota}
+Un modo diretto di ottenere la~\eqref{l1008:eq:archimede} dalle forze del passo 1: la risultante delle pressioni sulla colonna è $F_2-F_1$; togliendo il peso $W$ del liquido attorno al corpo resta la forza che il liquido trasmette al corpo,
+\[
+F_2-F_1-W=\gamma(h_2-h_1)A-\gamma\left[(h_2-h_1)A-V_c\right]=\gamma V_c=F_{\mathrm B}.
+\]
+L'equilibrio del corpo da solo è allora $F_{\mathrm B}-W_c+R=0$, dove $R$ raccoglie le eventuali altre forze (una corda, un appoggio). Con $R=0$ il corpo sta fermo dentro il liquido solo se $\gamma_c=\gamma$, che è il risultato del passo 2: se è più pesante affonda finché qualcosa lo regge, se è più leggero sale e galleggia con una parte fuori dal liquido.
+\end{nota}
+
+\begin{correzione}{N6, N7}
+Negli appunti la spinta di galleggiamento è $F_b$; nel documento i pedici sono dritti, $F_{\mathrm B}$ (N6). $W$ è il peso del liquido contenuto nella colonna attorno al corpo, con il volume $V_f$ (N7).
+\end{correzione}
+
+\begin{esempio}[label=l1008:es:cilindro]{paratoia trattenuta da un cilindro galleggiante}
+\consegna{1008-cilindro}
+
+\svolgimento
+\textbf{Strategia.} L'esercizio combina spinte e galleggiamento. La paratoia è in equilibrio alla rotazione attorno alla cerniera sotto la spinta dell'acqua e la tensione della corda; il cilindro è in equilibrio verticale sotto il suo peso, la tensione della corda e la spinta di galleggiamento. La tensione è la stessa nei due tratti della corda, perché la carrucola cambia solo la direzione della forza.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+  % paratoia
+  \fill[acqua] (-1.2,0) rectangle (0,3);
+  \draw[pelolibero] (-1.2,3) -- (0,3);
+  \draw[parete] (0,0) -- (0,3.5);
+  \draw[thick, fill=white] (0,0) circle (0.1);
+  \draw[thick] (-1.2,0) -- (0.8,0);
+  \draw[forza] (0,3.5) -- (-1.1,3.5) node[left, font=\small] {$T_1$};
+  \draw[spinta] (-1.3,1) -- (-0.05,1);
+  \node[font=\small, colTur] at (-1.0,1.35) {$\vec F_p$};
+  \draw[richiamo] (0.1,1) -- (0.6,1);
+  \draw[quota] (0.4,0) -- node[right, etichetta] {$d/3$} (0.4,1);
+  \draw[quota] (1.35,0) -- node[right, etichetta] {\qty{3.5}{\metre}} (1.35,3.5);
+  \draw[richiamo] (0.1,3.5) -- (1.45,3.5);
+  \node[font=\small] at (0,-0.45) {cerniera};
+  % cilindro
+  \begin{scope}[xshift=-5cm]
+  \fill[gray!35] (-0.6,0) rectangle (0.6,1.6);
+  \draw[thick] (-0.6,0) rectangle (0.6,1.6);
+  \draw[forza] (0,1.6) -- (0,2.5) node[above, font=\small] {$T_1$};
+  \draw[forza] (0,-0.9) -- (0,-0.05);
+  \node[font=\small] at (-0.45,-0.6) {$F_{\mathrm B}$};
+  \draw[forza] (0.3,0.8) -- (0.3,-0.4);
+  \node[font=\small] at (0.75,-0.4) {$W_p$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: a destra la paratoia con la tensione $T_1$ in cima e la spinta $\vec F_p$ a un terzo della profondità dalla cerniera; a sinistra il cilindro con il peso $W_p$, la tensione $T_1$ e la spinta di galleggiamento $F_{\mathrm B}$ (schizzi degli appunti).}
+\label{l1008:fig:cilindro}
+\end{minipage}
+\end{center}
+
+\obiettivo{l'altezza $H$ della base del cilindro sopra il fondo.}
+\passo{spinta sulla paratoia} La parte bagnata è un rettangolo di altezza $d=\qty{3}{\metre}$ e larghezza \qty{2}{\metre}, con il bordo superiore sul pelo libero, quindi $\bar h=d/2=\qty{1.5}{\metre}$:
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\,\bar h\,A=9810\cdot\num{1.5}\cdot3\cdot2\,\unit{\newton}=\qty{88290}{\newton}.
+\end{equation}
+\passo{centro di spinta} La parete è verticale, $y$ coincide con la profondità e, con $I=w\,d^3/12$,
+\begin{equation}
+y_p=\frac d2+\frac{\frac1{12}d^3w}{\frac d2\,d\,w}=\frac d2+\frac d6=\frac23\,d=\qty{2}{\metre}.
+\end{equation}
+La spinta è a \qty{2}{\metre} dal pelo libero, cioè a $d/3=\qty{1}{\metre}$ dalla cerniera.
+\passo{equilibrio della paratoia} La corda è attaccata \qty{0.5}{\metre} sopra il pelo libero, quindi a $0{,}5+3=\qty{3.5}{\metre}$ dalla cerniera; tira in orizzontale. I momenti rispetto alla cerniera:
+\begin{equation}
+T_1\,(\num{0.5}+3)=\lvert\vec F_p\rvert\cdot1
+\quad\Longrightarrow\quad
+T_1=\frac{88290}{\num{3.5}}\,\unit{\newton}=\qty{25226}{\newton}.
+\end{equation}
+\passo{equilibrio del cilindro} In verticale $T_1+F_{\mathrm B}-W_p=0$, quindi la spinta di galleggiamento deve valere
+\begin{equation}
+F_{\mathrm B}=W_p-T_1=(70000-25226)\,\unit{\newton}=\qty{44774}{\newton}.
+\end{equation}
+\passo{volume immerso e altezza} Il cilindro è immerso per $3-H$, quindi $V_c=\frac{\pi D^2}{4}(3-H)$ e, per la~\eqref{l1008:eq:archimede},
+\begin{equation}
+\left[W_p-\gamma\,\frac{\pi D^{2}}{4}\,(3-H)\right]\cdot\num{3.5}=88290 ,
+\qquad
+3-H=\frac{44774}{9810\cdot\pi}\,\unit{\metre}=\qty{1.453}{\metre},
+\end{equation}
+da cui $H=\qty{1.55}{\metre}$.
+
+\textbf{La regola dei due terzi.} Il risultato del passo 2 non dipende dai numeri: su una superficie rettangolare con il bordo superiore sul pelo libero la spinta è sempre a due terzi della profondità dal pelo libero, cioè a un terzo dalla base. Vale anche per il piano inclinato, misurando lungo il piano, come nella paratoia della lezione del 1 ottobre (\cref{l1001:es:paratoia}).
+\end{esempio}
+
+\begin{esame}
+L'esercizio del cilindro era uno dei due dati all'esonero di uno degli anni scorsi: ``questi sono i tipi di esercizi che capitano all'esonero'', in cui le spinte si combinano con gli altri argomenti. Sul galleggiamento la professoressa ha annunciato ``tutta una serie di esercizi''.
+\end{esame}
+
+\begin{daverificare}
+A metà lezione (0:28:59) uno studente chiede se all'esame il valore di $\gamma$ sarà dato nel testo o andrà preso dalle tabelle: la risposta nella registrazione non si sente.
+\end{daverificare}

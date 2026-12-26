@@ -1,0 +1,33 @@
+% Consegna dell'esempio l0930:es:nastro (lezione del 30/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un nastro trasportatore scorre su un sottile strato d'acqua, che lo separa da una superficie piana fissa. Il profilo di velocità nello strato si può considerare lineare.
+\begin{itemize}[nosep]
+  \item larghezza del nastro $w=\qty{60}{\centi\metre}$, lunghezza a contatto con l'acqua $L=\qty{4}{\metre}$;
+  \item spessore dello strato d'acqua $\qty{2}{\milli\metre}$;
+  \item temperatura dell'acqua \qty{10}{\celsius}, viscosità dinamica $\mu=\qty{1.31e-3}{\pascal\second}$;
+  \item velocità del nastro $V=\qty{10}{\metre\per\second}$.
+\end{itemize}
+
+\richiesta Lo sforzo tangenziale sul nastro, la forza necessaria a trascinarlo e la potenza richiesta.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (6,0.3);
+  \fill[pattern=north east lines, pattern color=gray!70] (0,0) rectangle (6,-0.18);
+  \draw[thick] (0,0) -- (6,0);
+  \draw[thick, fill=gray!25] (0.3,0.3) rectangle (5.7,0.42);
+  \draw[thick, fill=white] (0.3,0.36) circle (0.16);
+  \draw[thick, fill=white] (5.7,0.36) circle (0.16);
+  \draw[flusso] (2.6,0.75) -- (3.6,0.75) node[right] {$V$};
+  \draw[quota] (0.3,1.05) -- node[above, etichetta] {$L=\qty{4}{\metre}$} (5.7,1.05);
+  \draw[richiamo] (6.0,0.3) -- (6.8,0.3);
+  \draw[quota] (6.6,0) -- node[right, etichetta] {\qty{2}{\milli\metre}} (6.6,0.3);
+  \node[etichetta] at (3,-0.5) {acqua a \qty{10}{\celsius} su superficie fissa};
+\end{tikzpicture}
+\captionof{figure}{Il nastro trasportatore sullo strato d'acqua, come nello schizzo degli appunti (spessore dello strato esagerato).}
+\conslabel{l0930:fig:nastro-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\tau=\qty{6.55}{\pascal}$; $F=\tau\,wL=\qty{15.7}{\newton}$; $P=FV=\qty{157}{\watt}\simeq\qty{0.21}{HP}$.}

@@ -1,0 +1,39 @@
+% Consegna dell'esempio l1028:es:piezometri (lezione del 28/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un condotto orizzontale in cui scorre acqua il diametro si riduce gradualmente; su ciascuno dei due tratti a diametro costante è montato un piezometro.
+\begin{itemize}[nosep]
+  \item velocità nel tratto largo $V_1=\qty{50}{\centi\metre\per\second}$, nel tratto stretto $V_2=\qty{111.5}{\centi\metre\per\second}$;
+  \item nel primo piezometro l'acqua sale fino ad $\ell=\qty{25}{\centi\metre}$ sopra l'asse del condotto;
+  \item fluido perfetto, moto stazionario.
+\end{itemize}
+
+\richiesta La quota $z_B$ a cui sale l'acqua nel secondo piezometro, misurata dall'asse.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1.0) -- (2.8,1.0) .. controls (3.6,1.0) and (3.8,0.45) .. (4.6,0.45) -- (7,0.45) -- (7,-0.45) -- (4.6,-0.45) .. controls (3.8,-0.45) and (3.6,-1.0) .. (2.8,-1.0) -- (0,-1.0) -- cycle;
+  \draw[parete] (0,1.0) -- (1.2,1.0) (1.4,1.0) -- (2.8,1.0) .. controls (3.6,1.0) and (3.8,0.45) .. (4.6,0.45) -- (5.6,0.45) (5.8,0.45) -- (7,0.45);
+  \draw[parete] (0,-1.0) -- (2.8,-1.0) .. controls (3.6,-1.0) and (3.8,-0.45) .. (4.6,-0.45) -- (7,-0.45);
+  \draw[asse] (-0.3,0) -- (7.6,0);
+  \fill[acqua] (1.2,1.0) rectangle (1.4,3.0);
+  \draw[thin] (1.2,1.0) -- (1.2,3.4) (1.4,1.0) -- (1.4,3.4);
+  \draw[acquascura, thick] (1.2,3.0) -- (1.4,3.0);
+  \fill[acqua] (5.6,0.45) rectangle (5.8,2.4);
+  \draw[thin] (5.6,0.45) -- (5.6,3.4) (5.8,0.45) -- (5.8,3.4);
+  \draw[acquascura, thick] (5.6,2.4) -- (5.8,2.4);
+  \node[font=\small, left] at (1.2,3.0) {A};
+  \node[font=\small, left] at (5.6,2.4) {B};
+  \draw[quota] (0.6,0) -- node[left, etichetta] {$\ell=\qty{25}{\centi\metre}$} (0.6,3.0);
+  \draw[richiamo] (0.5,3.0) -- (1.2,3.0);
+  \draw[quota] (6.4,0) -- node[right, etichetta] {$z_B=\,?$} (6.4,2.4);
+  \draw[richiamo] (5.8,2.4) -- (6.5,2.4);
+  \draw[flusso] (-0.2,-0.5) -- (0.8,-0.5);
+  \node[font=\small] at (0.3,-0.25) {$V_1$};
+  \draw[flusso] (6.2,-0.25) -- (7.2,-0.25);
+  \node[font=\small] at (6.7,-0.03) {$V_2$};
+\end{tikzpicture}
+\captionof{figure}{Condotto convergente con due piezometri.}
+\conslabel{l1028:fig:piezometri-consegna}
+\end{minipage}\end{center}
+
+\risultati{$z_B\simeq\qty{0.20}{\metre}$: il menisco del secondo piezometro sta circa \qty{5}{\centi\metre} più in basso del primo.}

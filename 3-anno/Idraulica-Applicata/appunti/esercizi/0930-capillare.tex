@@ -1,0 +1,30 @@
+% Consegna dell'esempio l0930:es:capillare (lezione del 30/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un tubicino di vetro pulito, aperto alle due estremità, è immerso verticalmente in un recipiente d'acqua.
+\begin{itemize}[nosep]
+  \item diametro interno del tubicino $D=\qty{2}{\milli\metre}$ (negli appunti $\phi$);
+  \item acqua a \qty{15}{\celsius}: tensione superficiale $\sigma=\qty{0.0741}{\newton\per\metre}$, peso specifico $\gamma=\qty{9800}{\newton\per\cubic\metre}$ (valori dalle tabelle, detti a lezione);
+  \item angolo di contatto acqua--vetro $\theta=\ang{0}$.
+\end{itemize}
+
+\richiesta L'altezza $h$ di cui l'acqua risale nel tubicino.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (4,0.9);
+  \draw[serbatoio] (0,1.5) -- (0,0) -- (4,0) -- (4,1.5);
+  \draw[pelolibero] (0,0.9) -- (1.87,0.9) (2.13,0.9) -- (4,0.9);
+  \pic at (0.8,0.9) {pelo};
+  \fill[acqua] (1.9,0.3) rectangle (2.1,1.7);
+  \draw[thick] (1.87,0.3) -- (1.87,2.4) (2.13,0.3) -- (2.13,2.4);
+  \draw[acquascura, thick] (1.9,1.7) -- (2.1,1.7);
+  \draw[richiamo] (2.2,1.7) -- (2.9,1.7);
+  \draw[quota] (2.8,0.9) -- node[right, etichetta] {$h$} (2.8,1.7);
+\end{tikzpicture}
+\captionof{figure}{Il tubicino nel recipiente, come nello schizzo degli appunti.}
+\conslabel{l0930:fig:capillare-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$h=\dfrac{4\sigma\cos\theta}{\gamma D}=\qty{15.12}{\milli\metre}$.}

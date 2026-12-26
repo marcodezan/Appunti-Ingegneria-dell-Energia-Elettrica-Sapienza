@@ -1,0 +1,1108 @@
+% =====================================================================
+%  Lezione del 28 ottobre 2026
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: pagina 1, dalla data in poi,
+%         pagina 2 e prima metà della pagina 3; la parte alta della pagina 1,
+%         prima della data, è della lezione precedente), "28 ottobre.mp4"
+%         trascritta su Colab (faster-whisper large-v3) e corretta
+%         (Lezione_28_Ottobre/), verifica_28_ottobre.md
+%  Capitolo pilota della riscrittura discorsiva (4/12): spiegazioni mie
+%  nel testo, figure degli appunti tutte ridisegnate più figure aggiunte.
+%  Etichette con prefisso l1028:
+% =====================================================================
+\lezione{28 ottobre}{Continuità ed equazioni di Eulero}
+\label{l1028:cap}
+
+Finora il corso ha trattato la statica, cioè il fluido fermo, e la cinematica, cioè la descrizione del moto senza chiedersi che cosa lo provochi. Da qui comincia la dinamica: il legame tra il moto e le forze.
+
+La domanda di questa lezione è una sola. In cinematica abbiamo visto che un moto è descritto dal suo campo di velocità, il vettore velocità in ogni punto e in ogni istante. \emph{Come si calcola questo campo?} Per rispondere ci servono equazioni, e la lezione ne costruisce due:
+\begin{enumerate}
+\item l'\textbf{equazione di continuità}, che esprime la conservazione della massa (\cref{l1028:sec:continuita});
+\item le \textbf{equazioni del moto} di un cubetto di fluido, cioè la seconda legge di Newton scritta per un fluido (\cref{l1028:sec:sforzi}). Senza viscosità diventano le \textbf{equazioni di Eulero} (\cref{l1028:sec:eulero}).
+\end{enumerate}
+Infine proiettiamo le equazioni di Eulero lungo la traiettoria e perpendicolarmente a essa (\cref{l1028:sec:intrinseche}). Lungo la traiettoria ritroviamo il teorema di Bernoulli. Nella direzione perpendicolare otteniamo un risultato nuovo, che negli esercizi useremo di continuo: come varia l'altezza piezometrica attraverso una corrente.
+
+\begin{nota}
+La registrazione della lezione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano. Negli appunti la lezione comincia a metà della prima pagina, sotto la data ``28/10/2026''; quello che sta sopra la data (\cref{l1028:sec:precedente}) non compare nella registrazione e appartiene alla lezione precedente, che non è disponibile.
+\end{nota}
+
+% =====================================================================
+\section{Dalla lezione precedente}
+\label{l1028:sec:precedente}
+
+In cima alla prima pagina degli appunti, prima della data, ci sono quattro argomenti della lezione precedente: altezza piezometrica e carico totale, spinta su una superficie piana, bilancio della massa e un esercizio su un ugello. La lezione del 28 ottobre li dà per acquisiti, quindi li riporto qui. La registrazione non li tratta: le spiegazioni sono mie.
+
+\subsection{Altezza piezometrica e carico totale}
+
+\begin{definizione}[label=l1028:def:carichi]{altezza piezometrica e carico totale}
+L'altezza piezometrica, o carico piezometrico, è
+\begin{equation}
+h=z+\frac{p}{\gamma},
+\label{l1028:eq:h}
+\end{equation}
+cioè l'energia potenziale (di posizione e di pressione) per unità di peso del fluido. Aggiungendo il carico cinetico si ottiene l'altezza totale, o carico totale,
+\begin{equation}
+H=h+\frac{V^{2}}{2g}.
+\label{l1028:eq:H}
+\end{equation}
+Entrambe sono lunghezze e si misurano in metri.
+\end{definizione}
+
+\textbf{Perché ``piezometrica''.} Il nome viene dallo strumento che la misura, il piezometro: un tubicino verticale, aperto in alto, collegato a un forellino nella parete della condotta. L'acqua risale nel tubicino e si ferma. Nel tubicino l'acqua è ferma, quindi vale la legge di Stevino: $z+p/\gamma$ è lo stesso nel punto della condotta e nel menisco. Nel menisco la pressione relativa è nulla, quindi lì $z+p/\gamma$ si riduce alla quota. Conclusione: \emph{la quota del menisco è l'altezza piezometrica $h$ del punto della condotta}.
+
+\textbf{Che cosa aggiunge $H$.} Il termine $V^2/2g$ è l'altezza da cui il fluido dovrebbe cadere, partendo da fermo, per raggiungere la velocità $V$. Con $h$ e $H$ posizione, pressione e velocità diventano tre altezze in metri, che si possono sommare e disegnare sulla stessa figura.
+
+\begin{correzione}{V1}
+Negli appunti $h$ è detta ``energia potenziale per unità di massa''. I termini di~\eqref{l1028:eq:h} sono lunghezze: l'energia per unità di massa sarebbe $gz+p/\rho$, in \unit{\joule\per\kilo\gram}. Dividendo per $g$ si passa all'energia per unità di peso, che è $h$.
+\end{correzione}
+
+\subsection{Spinta su una superficie piana}
+
+\obiettivo{calcolare la forza totale che un liquido in quiete esercita su una superficie piana di area $A$.}
+
+La \cref{l1028:fig:spinta} riproduce lo schizzo degli appunti. Il piano che contiene la superficie è inclinato e incontra il pelo libero nel punto O. Lungo il piano prendiamo un asse $y$ con origine in O, diretto verso il basso. Il piano è visto di taglio, quindi appare come una retta; per vedere la forma della superficie la disegniamo anche ``ribaltata'' nel piano del foglio, cioè ruotata attorno all'asse $y$. Il baricentro G della superficie sta a profondità $\bar h$ sotto il pelo libero.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.45]
+  % direzione del piano (verso il basso) e normale verso il lato senza liquido
+  \coordinate (O) at (2.4,3.0);
+  \coordinate (d) at (-0.574,-0.819);
+  \coordinate (n) at (0.819,-0.574);
+  % liquido a sinistra del piano
+  \fill[acqua] (-1.2,3.0) -- (O) -- ($(O)+3.6*(d)$) -- (-1.2,0.05) -- cycle;
+  \draw[pelolibero] (-1.2,3.0) -- (O);
+  \pic at (-0.6,3.0) {pelo};
+  \draw[parete] ($(O)-0.6*(d)$) -- ($(O)+3.6*(d)$);
+  % la superficie vera, vista di taglio
+  \draw[gray!60, line width=3.2pt] ($(O)+1.3*(d)$) -- ($(O)+2.3*(d)$);
+  % pressione che cresce con la profondità
+  \foreach \t in {0.5,1.0,...,3.5} {
+    \draw[-{Latex[length=1.3mm]}, colLam, thin]
+      ($(O)+\t*(d)-0.2*\t*(n)$) -- ($(O)+\t*(d)$);
+  }
+  % asse y lungo il piano, sul lato asciutto
+  \draw[->, thin] ($(O)+0.25*(n)+0.15*(d)$) -- ($(O)+0.25*(n)+0.95*(d)$) node[right, font=\small] {$y$};
+  \node[font=\small, above right] at (O) {O};
+  % baricentro e profondità
+  \coordinate (G) at ($(O)+1.8*(d)$);
+  \fill (G) circle (1.3pt);
+  \node[font=\small] at ($(G)+0.25*(n)+(0.05,0.05)$) {G};
+  \draw[richiamo, dashed] (G) -- (G |- O);
+  \draw[quota] ($(G)+(-1.75,0)$) -- node[left, etichetta] {$\bar h$} ($(G |- O)+(-1.75,0)$);
+  \draw[richiamo] ($(G)+(-1.85,0)$) -- (G);
+  % spinta
+  \draw[spinta] ($(G)-0.9*(n)$) -- (G);
+  \node[font=\small, text=colTur, anchor=south] at ($(G)-0.9*(n)+(0,0.03)$) {$\vec F_p$};
+  % superficie ribaltata
+  \coordinate (A1) at ($(O)+1.3*(d)+0.7*(n)$);
+  \coordinate (A2) at ($(O)+2.3*(d)+0.7*(n)$);
+  \coordinate (A3) at ($(O)+2.3*(d)+1.7*(n)$);
+  \coordinate (A4) at ($(O)+1.3*(d)+1.7*(n)$);
+  \fill[gray!30] (A1) -- (A2) -- (A3) -- (A4) -- cycle;
+  \draw[thick] (A1) -- (A2) -- (A3) -- (A4) -- cycle;
+  \draw[richiamo, dashed] ($(O)+1.3*(d)$) -- (A1) ($(O)+2.3*(d)$) -- (A2);
+  \fill ($(O)+1.8*(d)+1.2*(n)$) circle (1.3pt);
+  \node[font=\small] at ($(O)+1.8*(d)+1.2*(n)+(0.2,0.12)$) {G};
+  \node[font=\small] at ($(O)+2.05*(d)+1.45*(n)$) {$A$};
+  \node[etichetta, align=left, anchor=west] at ($(A3)+(0.15,-0.05)$) {superficie ribaltata\\nel piano del foglio};
+\end{tikzpicture}
+\caption{Superficie piana di area $A$ immersa in un liquido. Il piano che la contiene è visto di taglio (retta spessa) e incontra il pelo libero in O; la superficie, che di taglio è il tratto grigio, è disegnata anche ribaltata nel piano del foglio, per vederne la forma. Le frecce blu sono le pressioni, che crescono con la profondità; $\vec F_p$ è la loro risultante. Ridisegnata dallo schizzo degli appunti; le frecce delle pressioni sono aggiunte.}
+\label{l1028:fig:spinta}
+\end{figure}
+
+\passo{la forza su un pezzetto} Su un elemento $\dif A$ della superficie, a profondità $\eta$, la pressione vale $p=\gamma\eta$ e agisce perpendicolarmente alla superficie. La forza sull'elemento è $p\,\dif A=\gamma\eta\,\dif A$, sempre perpendicolare alla superficie.
+
+\passo{la somma} Tutte le forze elementari hanno la stessa direzione, quindi si sommano come numeri: $\lvert\vec F_p\rvert=\gamma\int_A\eta\,\dif A$. L'integrale è, per definizione di baricentro, $\bar h\,A$: la profondità media della superficie è la profondità del baricentro. Quindi
+\begin{equation}
+\lvert\vec F_p\rvert=\gamma\,\bar h\,A,
+\label{l1028:eq:spinta}
+\end{equation}
+cioè la pressione nel baricentro moltiplicata per l'area. La spinta è perpendicolare alla superficie e diretta dal liquido verso la superficie.
+
+\begin{correzione}{V2}
+Gli appunti scrivono $|\vec F_p|=\gamma\bar h$, che è la pressione nel baricentro. La spinta su una superficie piana di area $A$ è $|\vec F_p|=\gamma\,\bar h\,A$: manca il fattore $A$.
+\end{correzione}
+
+\begin{daverificare}
+Sotto la formula della spinta c'è un piccolo grafico, riprodotto qui sotto come è negli appunti: l'asse verticale è indicato ``$z, h, f$'', c'è una curva e, appoggiato sulla curva, un elemento rettangolare su cui è segnato ``$\dif f$''. Non sono riuscito a capire a che cosa si riferisca.
+\par\smallskip\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (-0.3,0) -- (3.2,0);
+  \draw[->] (0,-0.8) -- (0,2.2) node[above, font=\small] {$z,h,f$};
+  \draw[thick] (0.3,0.3) .. controls (1.0,1.3) and (1.8,1.7) .. (3.0,1.8);
+  \draw[thick, fill=white, rotate around={32:(1.25,1.25)}] (0.95,1.13) rectangle (1.55,1.37);
+  \draw[quota] (1.85,1.55) -- node[right, font=\small, text=black] {$\dif f$} (1.85,1.05);
+\end{tikzpicture}
+\end{daverificare}
+
+\subsection{Bilancio della massa}
+
+Sopra la data c'è anche il bilancio della massa su un cubetto di fluido fermo nello spazio. La professoressa lo rifà per esteso in questa lezione, quindi la derivazione completa è nella \cref{l1028:sec:continuita}; qui riporto solo quello che c'è negli appunti. Per ogni faccia si scrive la massa che la attraversa nell'unità di tempo; per esempio, dalla faccia con normale $x$ positiva esce $\left(\rho u+\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z$, da quella con normale $y$ positiva $\left(\rho v+\frac{\partial(\rho v)}{\partial y}\frac{\dif y}{2}\right)\dif x\,\dif z$. Il bilancio dice che la massa entrata meno quella uscita è l'aumento della massa contenuta:
+\begin{equation}
+\dot m_{\mathrm{ingresso}}-\dot m_{\mathrm{uscita}}=\frac{\partial m_{\mathrm{elemento}}}{\partial t},
+\end{equation}
+e sviluppandolo si arriva a
+\begin{equation}
+\frac{\mathrm{D}\rho}{\mathrm{D}t}+\rho\,\nabla\cdot\vec V=0 .
+\end{equation}
+
+\subsection{Un esercizio sull'ugello}
+
+L'ultimo argomento della lezione precedente è un esercizio che usa questa equazione per ricavare una componente della velocità che non è stata misurata.
+
+\begin{esempio}[label=l1028:es:ugello]{accelerazione e velocità trasversale in un ugello}
+\consegna{1028-ugello}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1.5) .. controls (3.6,1.5) and (5.4,0.95) .. (9.4,0.95) -- (9.4,-0.95) .. controls (5.4,-0.95) and (3.6,-1.5) .. (0,-1.5) -- cycle;
+  \draw[parete] (0,1.5) .. controls (3.6,1.5) and (5.4,0.95) .. (9.4,0.95);
+  \draw[parete] (0,-1.5) .. controls (3.6,-1.5) and (5.4,-0.95) .. (9.4,-0.95);
+  \draw[asse] (-0.3,0) -- (9.8,0);
+  % linee di corrente che convergono verso l'asse
+  \draw[thin, gray] (0,0.85) .. controls (3.6,0.85) and (5.4,0.54) .. (9.4,0.54);
+  \draw[thin, gray] (0,-0.85) .. controls (3.6,-0.85) and (5.4,-0.54) .. (9.4,-0.54);
+  \foreach \x/\n/\w in {2.2/A/above left, 4.0/B/above right, 5.8/C/above right, 7.6/D/above right} {\node[sezione, label={[font=\small]\w:\n}] at (\x,0) {};}
+  \node[sezione, label={[font=\small]above:E}] at (4.0,0.7) {};
+  \draw[-{Latex[length=1.6mm]}, colTur, thick] (4.0,0.7) -- (4.55,0.62);
+  \draw[richiamo, dashed] (4.0,0) -- (4.0,0.7);
+  \draw[quota] (3.7,0) -- node[left, etichetta] {\qty{6}{\milli\metre}} (3.7,0.7);
+  \draw[richiamo] (2.2,0) -- (2.2,-0.65) (4.0,0) -- (4.0,-0.65) (5.8,0) -- (5.8,-0.65) (7.6,0) -- (7.6,-0.65);
+  \draw[quota] (2.2,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (4.0,-0.55);
+  \draw[quota] (4.0,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (5.8,-0.55);
+  \draw[quota] (5.8,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (7.6,-0.55);
+  \draw[flusso] (0.2,-1.15) -- (1.2,-1.15);
+  \draw[->, thin] (0.3,0.4) -- (0.9,0.4) node[right, font=\small] {$x$};
+  \draw[->, thin] (0.3,0.4) -- (0.3,1.0) node[above, font=\small] {$y$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, dallo schizzo degli appunti. Le linee grigie (aggiunte) sono linee di corrente: si stringono verso l'asse, e per questo in E la velocità (freccia rossa) è inclinata verso il basso. Distanze non in scala.}
+\label{l1028:fig:ugello}
+\end{minipage}\end{center}
+
+\textbf{Accelerazione in C.} L'accelerazione di una particella è la derivata sostanziale della sua velocità. Il moto è stazionario, quindi il termine locale $\partial u/\partial t$ è nullo, ed è piano, quindi è nullo anche il termine in $z$:
+\begin{equation}
+a_x=\frac{\mathrm{D}u}{\mathrm{D}t}=\underbrace{\frac{\partial u}{\partial t}}_{0}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}+\underbrace{w\frac{\partial u}{\partial z}}_{0}.
+\end{equation}
+C sta sull'asse, dove per simmetria $v=0$ e $\partial u/\partial y=0$: resta $a_x=u\,\partial u/\partial x$. La derivata non la conosciamo come funzione, ma abbiamo le velocità misurate in punti vicini, quindi la approssimiamo con una differenza finita. Usiamo la differenza centrata, tra B e D, perché tiene conto in modo uguale di quello che succede prima e dopo C:
+\begin{equation}
+a_x\big|_C=u_C\,\frac{\partial u}{\partial x}\bigg|_C\simeq u_C\,\frac{u_D-u_B}{\overline{BD}}=\num{7.61}\cdot\frac{\num{8.47}-\num{6.72}}{\num{0.02}}\,\unit{\metre\per\square\second}\simeq\qty{666}{\metre\per\square\second}.
+\end{equation}
+Il moto è stazionario, eppure la particella accelera: in ogni punto la velocità è sempre la stessa, ma la particella si sposta verso punti dove la velocità è più alta. È l'accelerazione convettiva. Il valore è enorme, quasi settanta volte $g$, ma dura solo il tempo di attraversare pochi centimetri, cioè pochi millisecondi.
+
+\textbf{Velocità in E.} Per $v$ non abbiamo misure: la ricaviamo dall'equazione di continuità, che lega le derivate di $u$ e di $v$. Il flusso è incomprimibile e piano, quindi
+\begin{equation}
+\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+\quad\Longrightarrow\quad
+\frac{\partial v}{\partial y}=-\frac{\partial u}{\partial x}.
+\end{equation}
+Calcoliamo $\partial u/\partial x$ in B con la differenza centrata tra A e C:
+\begin{equation}
+\frac{\partial v}{\partial y}\bigg|_B=-\frac{\partial u}{\partial x}\bigg|_B\simeq-\frac{u_C-u_A}{\overline{AC}}=-\frac{\num{7.61}-\num{5.76}}{\num{0.02}}\,\unit{\per\second}=\qty{-92.5}{\per\second}.
+\end{equation}
+Ora conosciamo quanto cambia $v$ salendo da B. In B, sull'asse, $v_B=0$ per simmetria; E sta \qty{6}{\milli\metre} più in alto. Approssimando di nuovo la derivata con un rapporto incrementale, tra B ed E,
+\begin{equation}
+\frac{v_E-v_B}{\overline{EB}}\simeq\qty{-92.5}{\per\second}
+\quad\Longrightarrow\quad
+v_E\simeq\num{-92.5}\cdot\num{0.006}\,\unit{\metre\per\second}\simeq\qty{-0.555}{\metre\per\second}.
+\end{equation}
+Il segno meno dice che in E il fluido scende verso l'asse. È quello che ci si aspetta: $u$ aumenta lungo l'ugello, la sezione si stringe e il fluido ai lati deve spostarsi verso il centro, come mostrano le linee di corrente della \cref{l1028:fig:ugello}.
+\end{esempio}
+
+\begin{correzione}{N1, N2}
+Negli appunti le velocità sull'asse sono indicate con $v_A,\dots,v_D$ e la componente trasversale con $v$: qui le prime sono $u$, perché sono componenti lungo $x$. L'accelerazione è scritta ``\num{666} m/s'' e $v_B$ ``\num{6.72} m'': le unità sono \unit{\metre\per\square\second} e \unit{\metre\per\second}.
+\end{correzione}
+
+% =====================================================================
+\section{Il problema del campo di velocità}
+\label{l1028:sec:obiettivo}
+
+Il moto di un fluido è descritto dal suo campo di velocità: se lo conosciamo, sappiamo tutto del moto. In cinematica abbiamo imparato a \emph{visualizzarlo}, con le traiettorie e le linee di corrente, che danno un'immagine del moto più chiara di una selva di vettori. Ma visualizzare non è calcolare. Questa sezione riassume che cosa sappiamo già fare e perché non basta.
+
+\textbf{Che cosa sappiamo fare: Bernoulli.} Finora l'unico strumento di calcolo è stato il teorema di Bernoulli. Presi due punti 1 e 2 sulla stessa traiettoria (\cref{l1028:fig:bernoulli}), la somma di quota, altezza di pressione e altezza cinetica è la stessa:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}.
+\label{l1028:eq:bernoulli}
+\end{equation}
+È un bilancio di energia per unità di peso. Lungo la traiettoria la particella trasforma energia di posizione, di pressione e cinetica l'una nell'altra, ma il totale non cambia, perché senza viscosità non c'è nulla che la dissipi.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % assi
+  \draw[->] (0,0) -- (0,3.6) node[above, font=\small] {$z$};
+  \draw[->] (0,0) -- (2.2,0) node[right, font=\small] {$y$};
+  \draw[->] (0,0) -- (-0.9,-0.75) node[below left, font=\small] {$x$};
+  % riferimento e traiettoria
+  \pic at (3.0,0) {riferimento=6.2};
+  \node[etichetta, anchor=west] at (9.3,0.05) {$z=0$};
+  \draw[traiettoria] (3.6,0.5) .. controls (5.0,0.9) and (6.0,2.9) .. (8.9,3.2);
+  \coordinate (P1) at (4.6,0.86);
+  \coordinate (P2) at (7.4,3.02);
+  \node[sezione, label={[font=\small]below right:1}] at (P1) {};
+  \node[sezione, label={[font=\small]below right:2}] at (P2) {};
+  \draw[forza] (P1) -- ++(25:1.1) node[above left, font=\small] {$\vec V_1$};
+  \draw[forza] (P2) -- ++(9:0.75) node[above, font=\small] {$\vec V_2$};
+  \node[font=\small, anchor=east] at ($(P1)+(-0.15,0.35)$) {$p_1$};
+  \node[font=\small, anchor=east] at ($(P2)+(-0.15,0.3)$) {$p_2$};
+  \draw[quota] (4.6,0) -- node[left, etichetta] {$z_1$} (P1);
+  \draw[quota] (7.4,0) -- node[left, etichetta] {$z_2$} (P2);
+\end{tikzpicture}
+\caption{Due punti 1 e 2 sulla stessa traiettoria (in rosso), con le quote, le pressioni e le velocità che compaiono nella~\eqref{l1028:eq:bernoulli}. Negli appunti ci sono solo gli assi e la traiettoria con i due punti; quote e velocità sono aggiunte.}
+\label{l1028:fig:bernoulli}
+\end{figure}
+
+\textbf{Un'applicazione: misurare la velocità.} Il tubo di Pitot (\cref{l1028:fig:pitot}) usa Bernoulli per misurare la velocità in un punto. Servono due prese di pressione:
+\begin{itemize}
+\item una \emph{presa statica} sulla parete, un forellino che legge la pressione $p_1$ del fluido in moto (punto 1);
+\item una \emph{presa dinamica} poco più avanti, un tubicino piegato con l'apertura rivolta contro corrente. Davanti all'apertura il fluido si ferma, quindi il manometro legge la pressione $p_2$ di un punto in cui $V_2=0$ (punto 2).
+\end{itemize}
+I due punti stanno sulla stessa traiettoria e alla stessa quota, quindi la~\eqref{l1028:eq:bernoulli} si riduce a $p_1/\gamma+V_1^2/2g=p_2/\gamma$: nel punto 2 tutta l'energia cinetica del punto 1 è diventata pressione. Ricavando la velocità,
+\begin{equation}
+V_1=\sqrt{\frac{2\,(p_2-p_1)}{\rho}}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (7,1.4);
+  \draw[parete] (0,0) -- (7,0);
+  \draw[parete] (0,1.4) -- (2.3,1.4) (2.5,1.4) -- (4.3,1.4) (4.5,1.4) -- (7,1.4);
+  % presa statica
+  \fill[acqua] (2.3,1.4) rectangle (2.5,1.9);
+  \draw[thick] (2.3,1.4) -- (2.3,1.9) (2.5,1.4) -- (2.5,1.9);
+  \pic at (2.4,1.55) {manometro};
+  \node[font=\small] at (2.85,2.45) {$p_1$};
+  % presa dinamica (Pitot)
+  \fill[acqua] (4.3,0.6) rectangle (4.5,1.9);
+  \fill[acqua] (3.8,0.6) rectangle (4.5,0.8);
+  \draw[thick] (4.3,1.4) -- (4.3,0.8) -- (3.8,0.8) (4.5,1.4) -- (4.5,0.6) -- (3.8,0.6);
+  \draw[thick] (4.3,1.4) -- (4.3,1.9) (4.5,1.4) -- (4.5,1.9);
+  \pic at (4.4,1.55) {manometro};
+  \node[font=\small] at (4.85,2.45) {$p_2$};
+  \node[sezione, label={[font=\small]below:1}] at (2.4,0.7) {};
+  \node[sezione, label={[font=\small]below:2}] at (3.8,0.7) {};
+  \draw[richiamo, dashed] (2.4,0.7) -- (3.8,0.7);
+  \draw[flusso] (0.4,0.7) -- (1.5,0.7);
+  \node[font=\small] at (1.0,1.0) {$V_1$};
+  \node[etichetta, anchor=west] at (4.7,0.45) {$V_2=0$};
+\end{tikzpicture}
+\caption{Misura della velocità con una presa statica (punto 1) e una presa dinamica rivolta contro corrente (punto 2), come nello schizzo degli appunti. Il tratteggio indica la traiettoria che unisce i due punti.}
+\label{l1028:fig:pitot}
+\end{figure}
+
+\textbf{Perché non basta.} Bernoulli ha due limiti. Il primo: lega le grandezze di \emph{due punti} della stessa traiettoria, ma non dice quale sia la velocità in un punto qualunque, cioè non dà il campo. Il secondo: vale solo con molte ipotesi, flusso inviscido, stazionario e incomprimibile, e punti scelti sulla stessa traiettoria. Come dice la professoressa, sono ``un sacco di ipotesi per avere una relazione operativa''. Per calcolare il campo di velocità servono equazioni più generali, che valgano punto per punto: le costruiamo nelle prossime sezioni.
+
+% =====================================================================
+\section{Equazione di continuità}
+\label{l1028:sec:continuita}
+
+\subsection{Flusso incomprimibile e fluido incomprimibile}
+
+Prima di scrivere l'equazione la professoressa chiarisce una distinzione rimasta in sospeso dalla lezione precedente: \emph{fluido} incomprimibile e \emph{flusso} incomprimibile non sono la stessa cosa. Il primo è una proprietà del materiale, il secondo del moto.
+
+\begin{definizione}[label=l1028:def:incomprimibile]{flusso incomprimibile}
+Un flusso è incomprimibile se la derivata sostanziale della densità è nulla:
+\begin{equation}
+\frac{\mathrm{D}\rho}{\mathrm{D}t}=\frac{\partial\rho}{\partial t}+u\frac{\partial\rho}{\partial x}+v\frac{\partial\rho}{\partial y}+w\frac{\partial\rho}{\partial z}=0,
+\end{equation}
+cioè se, seguendo una particella nel suo moto, la sua densità non cambia.
+\end{definizione}
+
+La derivata sostanziale è la variazione vista da chi viaggia insieme alla particella. Quindi il flusso è incomprimibile se ogni particella conserva la propria densità lungo il moto. Non serve che la densità sia la stessa in tutti i punti: particelle diverse possono avere densità diverse.
+
+Da qui la differenza tra i due casi:
+\begin{itemize}
+\item \textbf{liquido} (fluido incomprimibile): $\rho$ è costante nel tempo e nello spazio, quindi ogni termine della derivata sostanziale è nullo. Il flusso di un liquido è sempre incomprimibile;
+\item \textbf{aeriforme}: $\rho$ in generale varia, quindi i singoli termini non sono nulli. Ma la loro somma può esserlo, e in quel caso il flusso è incomprimibile anche se il fluido non lo è.
+\end{itemize}
+In breve: un fluido incomprimibile dà sempre un flusso incomprimibile, ma un flusso incomprimibile non richiede un fluido incomprimibile. Nel corso si ragiona sempre sul flusso. Un esempio pratico è l'aria che esce lentamente da una bocchetta di ventilazione: a velocità basse si comprime così poco che, seguendo una particella, la sua densità resta in pratica la stessa, e il flusso si tratta come incomprimibile.
+
+\subsection{Bilancio della massa su un elemento fisso}
+
+\obiettivo{tradurre in un'equazione, valida in ogni punto del fluido, il fatto che la massa non si crea e non si distrugge.}
+
+\passo{il bilancio a parole} Consideriamo un elemento di volume a forma di parallelepipedo, di lati $\dif x$, $\dif y$, $\dif z$, fermo nello spazio (\cref{l1028:fig:cubo-massa}). Il fluido lo attraversa, entrando da alcune facce e uscendo da altre. Poiché la massa si conserva, in ogni istante
+\begin{equation}
+\dot m_{\mathrm{ingresso}}-\dot m_{\mathrm{uscita}}=\frac{\partial m}{\partial t},
+\label{l1028:eq:bilancio-massa}
+\end{equation}
+dove $\dot m$ è la portata massica, cioè la massa che attraversa una superficie nell'unità di tempo (in \unit{\kilo\gram\per\second}), e $m$ è la massa contenuta nell'elemento. A destra la derivata è parziale perché l'elemento è fermo: guardiamo sempre la stessa regione di spazio, e la massa che contiene cambia solo con il tempo. Resta da esprimere ciascun termine con la densità e la velocità.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(-0.5cm,-0.4cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\a{1.6} \def\b{2.4} \def\c{1.5}
+  \draw[->] (0,0,0) -- (4,0,0) node[below left] {$x$};
+  \draw[->] (0,0,0) -- (0,5.2,0) node[right] {$y$};
+  \draw[->] (0,0,0) -- (0,0,3.2) node[above] {$z$};
+  \begin{scope}[shift={(0,1.4,0.5)}]
+    \fill[acqua!70] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+    \fill[acqua!40] (0,0,\c) -- (\a,0,\c) -- (\a,\b,\c) -- (0,\b,\c) -- cycle;
+    \fill[acqua!55] (0,\b,0) -- (\a,\b,0) -- (\a,\b,\c) -- (0,\b,\c) -- cycle;
+    \draw[thick] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+    \draw[thick] (\a,0,\c) -- (0,0,\c) -- (0,\b,\c) -- (\a,\b,\c);
+    \draw[thick] (\a,\b,0) -- (0,\b,0) -- (0,\b,\c);
+    \draw[thin, dashed] (0,0,0) -- (\a,0,0) (0,0,0) -- (0,\b,0) (0,0,0) -- (0,0,\c);
+    \fill (\a/2,\b/2,\c/2) circle (1.2pt);
+    \node[font=\small, below] at (\a,\b/2,0) {$\dif y$};
+    \node[font=\small, left] at (\a/2,0,\c) {$\dif x$};
+    \node[font=\small, right] at (0,\b,\c/2) {$\dif z$};
+    % flussi lungo x
+    \draw[flusso, colLam] (-1.6,\b/2,\c/2) -- (-0.05,\b/2,\c/2);
+    \draw[flusso, colLam] (\a+0.05,\b/2,\c/2) -- (\a+1.7,\b/2,\c/2);
+  \end{scope}
+  \node[font=\small, text=colLam, anchor=west] (entra) at (4.4cm,2.6cm) {$\left(\rho u-\dfrac{\partial(\rho u)}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \node[font=\small, text=colLam, anchor=north west] (esce) at (0.2cm,-1.1cm) {$\left(\rho u+\dfrac{\partial(\rho u)}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \draw[richiamo] (3.45cm,1.95cm) -- (entra.west);
+  \draw[richiamo] (0.9cm,-0.15cm) -- (esce.north west);
+\end{tikzpicture}
+\caption{Elemento di volume fermo con le portate massiche attraverso le due facce normali all'asse $x$: entra quella della faccia posteriore (in alto a destra), esce quella della faccia anteriore. Lo stesso si scrive per le facce normali a $y$ e a $z$. Ridisegnata dallo schizzo degli appunti.}
+\label{l1028:fig:cubo-massa}
+\end{figure}
+
+\passo{la massa che attraversa una faccia} Prendiamo la faccia con normale $x$ positiva, di area $\dif y\,\dif z$. La attraversa solo la componente $u$ della velocità: $v$ e $w$ sono parallele alla faccia e scivolano lungo di essa. In un tempo $\dif t$ passa per la faccia il fluido contenuto in un prisma di base $\dif y\,\dif z$ e altezza $u\,\dif t$, cioè la massa $\rho\,u\,\dif t\,\dif y\,\dif z$. Dividendo per $\dif t$, la portata massica attraverso la faccia è
+\begin{equation*}
+\dot m=\rho u\,\dif y\,\dif z .
+\end{equation*}
+Il prodotto $\rho u$ è quindi la massa che attraversa l'unità di area nell'unità di tempo.
+
+\passo{il valore sulle due facce opposte} Conosciamo $\rho$ e $u$ nel centro dell'elemento, ma ci servono sulle facce, che stanno a distanza $\dif x/2$ dal centro, una prima e una dopo. Se $\rho u$ cambia lungo $x$, sulle due facce ha valori diversi, ed è proprio questa differenza che farà variare la massa nell'elemento. Su un tratto piccolo come $\dif x$ la funzione $\rho u$ si confonde con la sua retta tangente (\cref{l1028:fig:taylor}), quindi il valore sulla faccia è il valore nel centro più la pendenza per la distanza:
+\begin{equation}
+\left(\rho u+\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z\ \text{(esce)},
+\qquad
+\left(\rho u-\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z\ \text{(entra)}.
+\end{equation}
+È lo sviluppo in serie di Taylor fermato al primo ordine. I termini successivi contengono $\dif x^2$, $\dif x^3$ e così via, e diventano trascurabili quando l'elemento si rimpicciolisce.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % elemento visto di lato
+  \fill[acqua!60] (2,3.3) rectangle (4,4.5);
+  \draw[thick] (2,3.3) rectangle (4,4.5);
+  \fill (3,3.9) circle (1.4pt);
+  \draw[flusso, colLam] (0.9,3.9) -- (1.95,3.9);
+  \draw[flusso, colLam] (4.05,3.9) -- (5.3,3.9);
+  \node[font=\small, text=colLam, above] at (1.1,3.95) {entra};
+  \node[font=\small, text=colLam, above] at (5.0,3.95) {esce};
+  \draw[quota] (2,4.75) -- node[above, etichetta] {$\dif x$} (4,4.75);
+  % grafico di rho u lungo x
+  \draw[->] (-1.4,0) -- (6.6,0) node[right, font=\small] {$x$};
+  \draw[->] (-1.4,0) -- (-1.4,3.0) node[above, font=\small] {$\rho u$};
+  \draw[thick, gray] plot[domain=-0.6:5.9, samples=50] (\x, {0.8*(0.8+0.25*\x+0.03*\x*\x)});
+  \draw[colLam, thick] (1.3,{0.8*(1.82-0.43*1.7)}) -- (4.7,{0.8*(1.82+0.43*1.7)});
+  \foreach \x/\l in {2/{x-\frac{\dif x}{2}}, 3/{x}, 4/{x+\frac{\dif x}{2}}} {
+    \draw[richiamo, dashed] (\x,0) -- (\x,3.25);
+    \node[below, font=\small] at (\x,0) {$\l$};
+  }
+  \fill[colLam] (2,{0.8*1.39}) circle (1.7pt);
+  \fill (3,{0.8*1.82}) circle (1.7pt);
+  \fill[colLam] (4,{0.8*2.25}) circle (1.7pt);
+  \node[font=\small, text=colLam, anchor=north west] at (4.1,{0.8*2.25-0.12}) {$\rho u+\dfrac{\partial(\rho u)}{\partial x}\dfrac{\dif x}{2}$};
+  \node[font=\small, text=colLam, anchor=south east] at (1.9,{0.8*1.39+0.1}) {$\rho u-\dfrac{\partial(\rho u)}{\partial x}\dfrac{\dif x}{2}$};
+  \node[font=\small, anchor=north west] at (3.05,{0.8*1.82-0.08}) {$\rho u$};
+\end{tikzpicture}
+\caption{Figura aggiunta. Sopra, l'elemento visto di lato: il fluido entra dalla faccia di sinistra ed esce da quella di destra. Sotto, l'andamento di $\rho u$ lungo $x$ (in grigio). Sul tratto $\dif x$ la curva si confonde con la retta tangente nel centro (in blu): i valori sulle facce sono il valore nel centro più o meno la pendenza per $\dif x/2$.}
+\label{l1028:fig:taylor}
+\end{figure}
+
+\passo{il saldo lungo $x$} La massa che entra dalla faccia posteriore meno quella che esce dalla faccia anteriore, nell'unità di tempo, è
+\begin{equation}
+\left(\rho u-\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z-\left(\rho u+\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z=-\frac{\partial(\rho u)}{\partial x}\,\dif x\,\dif y\,\dif z .
+\end{equation}
+I termini $\rho u$ si elidono e i due mezzi si sommano. Il segno meno ha un senso preciso: se $\rho u$ cresce lungo $x$, dalla faccia anteriore esce più massa di quanta ne entri da quella posteriore, e il saldo è negativo. Lungo $y$ e lungo $z$ il ragionamento è identico, con $\rho v$ e $\rho w$.
+
+\passo{la variazione della massa contenuta} La massa nell'elemento è $\rho\,\dif x\,\dif y\,\dif z$. Il volume non cambia, perché l'elemento è fermo, quindi cambia solo $\rho$:
+\begin{equation*}
+\frac{\partial m}{\partial t}=\frac{\partial\rho}{\partial t}\,\dif x\,\dif y\,\dif z .
+\end{equation*}
+
+\passo{l'equazione} Sostituiamo nella~\eqref{l1028:eq:bilancio-massa} i saldi delle tre direzioni a sinistra e la variazione della massa a destra. Il volume $\dif x\,\dif y\,\dif z$ compare in tutti i termini e si semplifica; portando tutto a primo membro:
+\begin{equation}
+\frac{\partial\rho}{\partial t}+\frac{\partial(\rho u)}{\partial x}+\frac{\partial(\rho v)}{\partial y}+\frac{\partial(\rho w)}{\partial z}=0 .
+\label{l1028:eq:continuita-estesa}
+\end{equation}
+
+\passo{la forma compatta} Sviluppiamo le derivate dei prodotti, per esempio $\frac{\partial(\rho u)}{\partial x}=u\frac{\partial\rho}{\partial x}+\rho\frac{\partial u}{\partial x}$, e raccogliamo i termini in due gruppi:
+\begin{equation*}
+\underbrace{\frac{\partial\rho}{\partial t}+u\frac{\partial\rho}{\partial x}+v\frac{\partial\rho}{\partial y}+w\frac{\partial\rho}{\partial z}}_{\mathrm{D}\rho/\mathrm{D}t}
++\rho\,\underbrace{\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}\right)}_{\nabla\cdot\vec V}=0 .
+\end{equation*}
+Il primo gruppo è la derivata sostanziale di $\rho$, il secondo è $\rho$ per la divergenza della velocità.
+
+\begin{risultato}[label=l1028:ris:continuita]{equazione di continuità}
+\begin{equation}
+\frac{\mathrm{D}\rho}{\mathrm{D}t}+\rho\,\nabla\cdot\vec V=0 .
+\label{l1028:eq:continuita}
+\end{equation}
+Per un flusso incomprimibile il primo termine è nullo e resta
+\begin{equation}
+\nabla\cdot\vec V=\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}=0 .
+\label{l1028:eq:divergenza}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dice la~\eqref{l1028:eq:divergenza}.} La divergenza della velocità è il volume netto che esce dall'unità di volume nell'unità di tempo. Se il flusso è incomprimibile, il volume che entra in un volumetto deve uscirne, e la divergenza è nulla. In pratica: se la velocità aumenta lungo una direzione, deve diminuire lungo un'altra. È quello che abbiamo usato nell'ugello (\cref{l1028:es:ugello}), dove l'aumento di $u$ lungo l'asse ci ha dato $v$.
+
+\textbf{Due osservazioni sul bilancio.} La prima è l'analogia con un contenitore qualunque, per esempio una vasca da bagno con il rubinetto aperto e il tappo tolto: l'acqua che entra in un secondo, meno quella che esce, è quanto aumenta l'acqua nella vasca in quel secondo. La~\eqref{l1028:eq:bilancio-massa} è la stessa cosa, scritta per un cubetto infinitesimo. La seconda riguarda la domanda che la professoressa fa in aula: perché a destra c'è la derivata \emph{parziale} e non quella sostanziale? Perché il cubetto è fermo e il fluido gli passa attraverso. È il punto di vista euleriano, di chi sta su un ponte e guarda il fiume scorrere sotto di sé; seguire una particella, come chi viaggia su una barchetta trascinata dalla corrente, sarebbe il punto di vista lagrangiano, e lì servirebbe la derivata sostanziale.
+
+Accanto alla portata massica $\dot m$, in \unit{\kilo\gram\per\second} (dimensioni $[M\,T^{-1}]$), la professoressa ricorda la portata volumetrica $Q$, il volume che attraversa una superficie nell'unità di tempo, in \unit{\cubic\metre\per\second} ($[L^3\,T^{-1}]$).
+
+\textbf{A che cosa serve.} La~\eqref{l1028:eq:divergenza} è la prima equazione per il campo di velocità. Ha tre incognite, $u$, $v$, $w$, quindi da sola non basta a trovarle; ma se una componente è nota permette di ricavarne un'altra, come nell'esempio che segue.
+
+\begin{correzione}{N3}
+Negli appunti il flusso uscente dalla faccia con normale $x$ positiva è scritto $\rho\left(u+\frac{\partial u}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z$, mentre quello entrante è $\left(\rho u-\frac{\partial(\rho u)}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z$. Le due forme coincidono solo se $\rho$ è costante; nel testo uso per entrambe la seconda, che è quella generale.
+\end{correzione}
+
+\begin{esempio}[label=l1028:es:campo]{componente mancante di un campo di velocità}
+\consegna{1028-campo}
+
+\svolgimento
+\textbf{Dimensioni delle costanti.} Prima di calcolare conviene controllare le dimensioni, perché ogni termine di una somma deve avere le dimensioni della somma. $u$ è una velocità, $[L\,T^{-1}]$, e $x^2$ è una lunghezza al quadrato, quindi $a$ ha dimensioni $[L\,T^{-1}]/[L^2]=[L^{-1}T^{-1}]$. Lo stesso vale per $b$, che moltiplica $xy$, anch'essa una lunghezza al quadrato.
+
+\textbf{Componente $v$.} L'idea è usare la continuità per passare da $u$, nota, a $v$. Il flusso è incomprimibile e piano, quindi dalla~\eqref{l1028:eq:divergenza}
+\begin{equation}
+\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+\quad\Longrightarrow\quad
+\frac{\partial v}{\partial y}=-\frac{\partial u}{\partial x}=-(2ax-by).
+\end{equation}
+Abbiamo la derivata di $v$ rispetto a $y$; per avere $v$ integriamo in $y$, tenendo $x$ fisso:
+\begin{equation}
+v=-\int(2ax-by)\,\dif y=-2axy+\frac{b}{2}\,y^{2}+f(x).
+\end{equation}
+La ``costante'' d'integrazione è costante rispetto a $y$, ma può dipendere da $x$: per questo è una funzione $f(x)$, che la continuità da sola non determina.
+
+\textbf{Verifica.} Derivando la $v$ trovata rispetto a $y$ si torna a $-2ax+by$; sommando $\partial u/\partial x=2ax-by$ si ottiene zero, quindi il campo rispetta la continuità.
+
+Nel testo dell'esercizio la professoressa ricorda che ``moto'', ``campo di moto'' e ``flusso'' sono sinonimi.
+\end{esempio}
+
+\textbf{Il limite della continuità.} In questo esempio la continuità basta a trovare $v$, a meno di $f(x)$, perché $u$ era data. In generale non basta: è una sola equazione per tre incognite. Per trovare il campo di velocità serve chiedersi \emph{perché} il fluido si muove, cioè quali forze agiscono su di esso. È il passo successivo.
+
+% =====================================================================
+\section{Sforzi su un elemento di fluido}
+\label{l1028:sec:sforzi}
+
+Le forze che agiscono su un elemento di fluido sono di due tipi: il peso e le forze che il fluido circostante esercita sulle sue facce. Le seconde sono quelle nuove, e questa sezione serve a descriverle.
+
+Finora abbiamo considerato solo la pressione. In statica era giusto: il fluido era fermo, o si muoveva in blocco, e le particelle non scorrevano l'una sull'altra. In Bernoulli il flusso era inviscido, e gli sforzi tangenziali erano trascurati per ipotesi. Ma in un fluido che si muove davvero le particelle scorrono, e dallo scorrimento nascono sforzi tangenziali. Da qui in poi li teniamo in conto.
+
+\textbf{Sforzo normale e tangenziale.} Consideriamo una superficie di area $\Delta A$ con normale $\vec n$, su cui agisce una forza $\vec F$ (\cref{l1028:fig:forza-superficie}). La scomponiamo in due parti: la componente normale $F_n$, lungo $\vec n$, e la componente tangenziale $F_t$, parallela alla superficie.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \draw[thin, gray] (-0.5,0) .. controls (1.5,0.25) and (4.0,-0.25) .. (6.0,0.1);
+  \draw[colLam, line width=2.2pt] (1.9,0.07) -- (3.9,-0.02);
+  \node[font=\small, text=colLam, below] at (2.9,-0.05) {$\Delta A$};
+  \coordinate (P) at (2.9,0.02);
+  \fill (P) circle (1.4pt);
+  \draw[freccia, black] (P) -- ++(0,1.6) node[above, font=\small] {$\vec n$};
+  \draw[forza, colTur] (P) -- ++(1.6,1.9) node[above right, font=\small] {$\vec F$};
+  \draw[richiamo, dashed] ($(P)+(1.6,1.9)$) -- ($(P)+(0,1.9)$);
+  \draw[richiamo, dashed] ($(P)+(1.6,1.9)$) -- ($(P)+(1.6,0)$);
+  \draw[forza] ($(P)+(-0.12,0)$) -- ++(0,1.9) node[left, pos=0.6, font=\small] {$F_n$};
+  \draw[forza] ($(P)+(0,-0.6)$) -- ++(1.6,0) node[below, font=\small] {$F_t$};
+\end{tikzpicture}
+\caption{Figura aggiunta. Su un pezzetto di superficie di area $\Delta A$, con normale $\vec n$, agisce la forza $\vec F$, che si scompone in una componente normale $F_n$ e una tangenziale $F_t$.}
+\label{l1028:fig:forza-superficie}
+\end{figure}
+
+Dividendo per l'area e passando al limite per un'area infinitesima si ottengono la pressione e lo sforzo tangenziale, cioè le forze per unità di area:
+\begin{equation}
+p=\lim_{\Delta A\to0}\frac{F_n}{\Delta A},
+\qquad
+\tau=\lim_{\Delta A\to0}\frac{F_t}{\Delta A}.
+\end{equation}
+
+\textbf{Perché serve un tensore.} La pressione in un punto non dipende dalla giacitura della superficie, cioè dalla direzione di $\vec n$: lo abbiamo dimostrato nelle prime lezioni. Basta quindi un numero per descriverla. Lo sforzo tangenziale invece cambia se cambia $\vec n$: su superfici diverse passanti per lo stesso punto agiscono sforzi diversi. Per descrivere tutti questi sforzi basta conoscerli su tre superfici, le tre facce di un cubetto orientate come gli assi. Su ciascuna faccia lo sforzo ha tre componenti, quindi in tutto servono nove numeri. Questo insieme di nove numeri è il tensore degli sforzi.
+
+\subsection{Convenzioni}
+
+Per scrivere un bilancio di forze senza ambiguità dobbiamo fissare due cose: come si chiamano gli sforzi e quale verso è positivo.
+
+\textbf{Nomi.} Ogni sforzo ha due pedici: il primo è la direzione della normale alla faccia, il secondo la direzione dello sforzo. Sulla faccia con normale $x$ agiscono quindi lo sforzo normale $\sigma_{xx}$ e gli sforzi tangenziali $\tau_{xy}$ e $\tau_{xz}$ (\cref{l1028:fig:convenzioni}b).
+
+\textbf{Versi positivi.} La regola è una sola e vale per tutti gli sforzi: \emph{su una faccia con normale esterna positiva, uno sforzo è positivo se punta nel verso positivo dell'asse; su una faccia con normale esterna negativa, se punta nel verso negativo}. Per gli sforzi normali questo vuol dire che sono positivi quando sono uscenti, cioè di trazione. Nei fluidi lo sforzo normale è quasi sempre una compressione, ma conviene scrivere il caso generale: se alla fine il valore risulta negativo, lo sforzo è entrante. La \cref{l1028:fig:convenzioni}a mostra la regola nel piano $xy$, come l'ha disegnata la professoressa.
+
+In aula uno studente chiede con che criterio si scelga il verso. La professoressa risponde che è una convenzione: lo sforzo è un vettore, quindi un verso va fissato, e conviene fissarlo guardando la normale della faccia.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.44\linewidth}\centering
+\begin{tikzpicture}
+  \draw[->] (-0.6,-0.6) -- (4.2,-0.6) node[right] {$x$};
+  \draw[->] (-0.6,-0.6) -- (-0.6,3.6) node[above] {$y$};
+  \fill[gray!25] (1,0.6) rectangle (2.6,2.2);
+  \draw[thick] (1,0.6) rectangle (2.6,2.2);
+  \draw[forza] (2.6,1.4) -- (3.4,1.4) node[right, font=\small] {$\sigma_{xx}$};
+  \draw[forza] (1,1.4) -- (0.2,1.4) node[left, font=\small] {$\sigma_{xx}$};
+  \draw[forza] (1.8,2.2) -- (1.8,3.0) node[above, font=\small] {$\sigma_{yy}$};
+  \draw[forza] (1.8,0.6) -- (1.8,-0.2) node[below, font=\small] {$\sigma_{yy}$};
+  \draw[forza, colTur] (2.75,1.0) -- (2.75,1.9) node[right, font=\small] {$\tau_{xy}$};
+  \draw[forza, colTur] (0.85,1.8) -- (0.85,0.9) node[left, font=\small] {$\tau_{xy}$};
+  \draw[forza, colTur] (1.2,2.35) -- (2.1,2.35) node[above right, font=\small] {$\tau_{yx}$};
+  \draw[forza, colTur] (2.4,0.45) -- (1.5,0.45) node[below left, font=\small] {$\tau_{yx}$};
+\end{tikzpicture}
+
+(a)
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\linewidth}\centering
+\begin{tikzpicture}[scale=0.8, x={(-0.42cm,-0.62cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\a{2.0} \def\b{3.0} \def\c{2.0}
+  \draw[->] (0,0,0) -- (5.2,0,0) node[left] {$x$};
+  \draw[->] (0,0,0) -- (0,5.0,0) node[right] {$y$};
+  \draw[->] (0,0,0) -- (0,0,3.6) node[above] {$z$};
+  \draw[thick] (\a,0,\c) -- (0,0,\c) -- (0,\b,\c) -- (\a,\b,\c);
+  \draw[thick] (\a,\b,0) -- (0,\b,0) -- (0,\b,\c);
+  \fill[gray!15] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+  \draw[thick] (\a,0,0) -- (\a,\b,0) -- (\a,\b,\c) -- (\a,0,\c) -- cycle;
+  \coordinate (F) at (\a,1.5,1.0);
+  \draw[forza] (F) -- ++(2.6,0,0) node[below right, font=\small] {$\sigma_{xx}$};
+  \draw[forza, colTur] (F) -- ++(0,2.3,0) node[right, font=\small] {$\tau_{xy}$};
+  \draw[forza, colTur] (F) -- ++(0,0,1.9) node[right, font=\small] {$\tau_{xz}$};
+  \fill (F) circle (1.4pt);
+\end{tikzpicture}
+
+(b)
+\end{minipage}
+\caption{(a) Convenzioni sui segni degli sforzi nel piano $xy$: sforzi normali (neri) uscenti, sforzi tangenziali (rossi) nel verso positivo dell'asse sulle facce con normale positiva e nel verso negativo sulle facce con normale negativa. (b) Sforzi sulla faccia con normale $x$ positiva dell'elemento di volume, $\sigma_{xx}$, $\tau_{xy}$ e $\tau_{xz}$; sulla faccia opposta agiscono gli stessi sforzi con verso contrario. La (a) è ridisegnata dallo schizzo degli appunti, la (b) dalla foto della lavagna inserita negli appunti.}
+\label{l1028:fig:convenzioni}
+\end{figure}
+
+\subsection{Equilibrio dinamico dell'elemento}
+
+Con le convenzioni fissate possiamo contare tutte le forze che agiscono sul cubetto e scrivere per esso la seconda legge di Newton. Lo schema è quello del bilancio della massa (\cref{l1028:sec:continuita}): là contavamo la massa che attraversa le facce, qui contiamo le forze che il fluido circostante esercita sulle facce.
+
+\obiettivo{scrivere, per un cubetto di fluido di lati $\dif x$, $\dif y$, $\dif z$, la seconda legge di Newton nelle tre direzioni,
+\begin{equation}
+\sum F_x=m\,a_x,\qquad \sum F_y=m\,a_y,\qquad \sum F_z=m\,a_z ,
+\end{equation}
+e ricavarne tre equazioni che legano l'accelerazione del fluido agli sforzi.}
+
+\passo{le forze in gioco} Dopo aver disegnato gli sforzi sulle facce, la professoressa chiede quale forza manchi ancora: è il peso. Sul cubetto agiscono quindi due tipi di forze.
+\begin{itemize}
+\item Le \emph{forze di superficie}: l'azione del fluido circostante, che il cubetto sente attraverso le sue sei facce. Sono sforzi normali e tangenziali. Quelli tangenziali ci sono perché non trascuriamo la viscosità: è il caso più generale possibile.
+\item La \emph{forza di massa}: il peso, $m g=\rho g\,\dif x\,\dif y\,\dif z$, applicato nel baricentro. Agisce su tutto il volume e non su una faccia, quindi non c'è bisogno di spostarlo da nessuna parte con uno sviluppo in serie. Con l'asse $z$ verticale verso l'alto il peso è diretto come $-z$ e compare solo nell'equazione lungo $z$; con assi orientati diversamente avrebbe componenti anche lungo $x$ e $y$.
+\end{itemize}
+
+\passo{il valore degli sforzi sulle facce} Gli sforzi, come la densità e la velocità, cambiano da punto a punto. Li supponiamo noti nel centro del cubetto e li portiamo sulle facce con lo sviluppo al primo ordine, esattamente come abbiamo fatto per $\rho u$ nella \cref{l1028:fig:taylor}. Una faccia con normale $x$ dista $\dif x/2$ dal centro, quindi lo sforzo su di essa è il valore nel centro più (faccia verso le $x$ crescenti) o meno (faccia verso le $x$ decrescenti) la derivata per $\dif x/2$. Per $\sigma_{xx}$:
+\begin{equation}
+\text{faccia con normale $+x$:}\quad \sigma_{xx}+\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2},
+\qquad
+\text{faccia con normale $-x$:}\quad \sigma_{xx}-\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}.
+\end{equation}
+Il valore così trovato è quello nel centro della faccia. Lo prendiamo come valore su tutta la faccia, perché la faccia è infinitesima e lo sforzo su di essa cambia di quantità trascurabili. Sulle facce con normale $y$ e $z$ si usano allo stesso modo $\dif y/2$ e $\dif z/2$.
+
+\passo{dallo sforzo alla forza} Uno sforzo è una forza per unità di area: per avere la forza lo moltiplichiamo per l'area della faccia su cui agisce. L'area dipende dalla faccia e non dalla direzione dello sforzo: la faccia con normale $x$ ha area $\dif y\,\dif z$, quella con normale $y$ ha area $\dif x\,\dif z$, quella con normale $z$ ha area $\dif x\,\dif y$. Sulla faccia con normale $x$ positiva agiscono così le tre forze (\cref{l1028:fig:convenzioni}b)
+\begin{equation}
+\left(\sigma_{xx}+\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z,
+\quad
+\left(\tau_{xy}+\frac{\partial\tau_{xy}}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z,
+\quad
+\left(\tau_{xz}+\frac{\partial\tau_{xz}}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z,
+\end{equation}
+dirette come $x$, $y$ e $z$; sulla faccia opposta agiscono le stesse forze con $-\dif x/2$ al posto di $+\dif x/2$.
+
+\passo{il segno di ogni forza} Resta da decidere con quale segno ciascuna forza entra nella somma. Lo dice la convenzione sui versi (\cref{l1028:fig:convenzioni}a): uno sforzo positivo punta nel verso positivo dell'asse sulla faccia con normale esterna positiva, e nel verso negativo sulla faccia con normale esterna negativa. In ogni coppia di facce opposte, quindi, la forza sulla faccia rivolta verso le coordinate crescenti entra con il più e quella sulla faccia opposta con il meno. Non serve sapere in anticipo se uno sforzo sia di trazione o di compressione: se alla fine il suo valore risulta negativo, la forza ha verso contrario a quello disegnato, ma l'equazione resta corretta, perché il segno è già nel valore.
+
+\passo{quali forze agiscono lungo $x$} Scriviamo l'equazione lungo $x$; le altre due seguiranno per analogia. Per sapere se uno sforzo spinge lungo $x$ basta guardare il \emph{secondo} pedice, che è la direzione dello sforzo (\cref{l1028:fig:forze-x}). Contribuiscono quindi:
+\begin{itemize}
+\item $\sigma_{xx}$, sulle due facce con normale $x$;
+\item $\tau_{yx}$, sulle due facce con normale $y$;
+\item $\tau_{zx}$, sulle due facce con normale $z$.
+\end{itemize}
+Gli sforzi $\tau_{xy}$ e $\tau_{xz}$ agiscono anch'essi sulle facce con normale $x$, ma sono diretti come $y$ e come $z$, quindi lungo $x$ non contano. Il peso, diretto come $-z$, nemmeno.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[gray!20] (-1.2,-1.0) rectangle (1.2,1.0);
+  \draw[thick] (-1.2,-1.0) rectangle (1.2,1.0);
+  \fill (0,0) circle (1.3pt);
+  \draw[forza] (1.2,0) -- (2.2,0) node[right, font=\small] {$\left(\sigma_{xx}+\dfrac{\partial\sigma_{xx}}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \draw[forza] (-1.2,0) -- (-2.2,0) node[left, font=\small] {$\left(\sigma_{xx}-\dfrac{\partial\sigma_{xx}}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \draw[forza, colTur] (-0.6,1.15) -- (0.6,1.15) node[above, pos=0.5, font=\small] {$\left(\tau_{yx}+\dfrac{\partial\tau_{yx}}{\partial y}\dfrac{\dif y}{2}\right)\dif x\,\dif z$};
+  \draw[forza, colTur] (0.6,-1.15) -- (-0.6,-1.15) node[below, pos=0.5, font=\small] {$\left(\tau_{yx}-\dfrac{\partial\tau_{yx}}{\partial y}\dfrac{\dif y}{2}\right)\dif x\,\dif z$};
+  \node[etichetta] at (0.75,-0.75) {$\dif x$};
+  \node[etichetta] at (-0.85,0.7) {$\dif y$};
+  \draw[->, thin] (-5.6,-2.2) -- (-4.9,-2.2) node[right, font=\small] {$x$};
+  \draw[->, thin] (-5.6,-2.2) -- (-5.6,-1.5) node[above, font=\small] {$y$};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. L'elemento visto lungo $z$, con le sole forze dirette come $x$: gli sforzi normali $\sigma_{xx}$ sulle facce con normale $x$ (neri) e gli sforzi tangenziali $\tau_{yx}$ sulle facce con normale $y$ (rossi). Allo stesso modo agiscono gli sforzi $\tau_{zx}$ sulle facce con normale $z$, che qui non si vedono.}
+\label{l1028:fig:forze-x}
+\end{minipage}
+\end{center}
+
+\passo{massa e accelerazione} La massa del cubetto è $\rho\,\dif x\,\dif y\,\dif z$. La sua accelerazione lungo $x$ è la variazione di $u$ nel tempo vista da chi segue il cubetto nel suo moto, cioè la derivata sostanziale:
+\begin{equation}
+a_x=\frac{\mathrm{D}u}{\mathrm{D}t}=\frac{\partial u}{\partial t}+u\,\frac{\partial u}{\partial x}+v\,\frac{\partial u}{\partial y}+w\,\frac{\partial u}{\partial z}.
+\end{equation}
+Nel bilancio della massa la derivata era parziale, perché il cubetto era una scatola ferma attraversata dal fluido. Qui è sostanziale perché la seconda legge di Newton vale per un corpo, cioè per un insieme fissato di particelle: il cubetto va pensato come una particella di fluido che si muove con la corrente. Il primo termine dice come cambia $u$ nel punto in cui la particella si trova, gli altri tre come cambia perché la particella si sposta in punti dove $u$ è diversa. È per questo che nell'ugello (\cref{l1028:es:ugello}) le particelle accelerano anche se il moto è stazionario.
+
+\passo{Newton lungo $x$} A sinistra mettiamo la somma delle forze lungo $x$, coppia di facce per coppia di facce e con i segni del passo 4; a destra la massa per l'accelerazione. In ogni riga l'area, uguale per le due facce, è messa in evidenza:
+\begin{equation}
+\begin{alignedat}{2}
+&\biggl[\biggl(\sigma_{xx}+\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}\biggr)-\biggl(\sigma_{xx}-\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}\biggr)\biggr]\dif y\,\dif z &\qquad& \text{(facce con normale $x$)}\\
+{}+{}&\biggl[\biggl(\tau_{yx}+\frac{\partial\tau_{yx}}{\partial y}\frac{\dif y}{2}\biggr)-\biggl(\tau_{yx}-\frac{\partial\tau_{yx}}{\partial y}\frac{\dif y}{2}\biggr)\biggr]\dif x\,\dif z && \text{(facce con normale $y$)}\\
+{}+{}&\biggl[\biggl(\tau_{zx}+\frac{\partial\tau_{zx}}{\partial z}\frac{\dif z}{2}\biggr)-\biggl(\tau_{zx}-\frac{\partial\tau_{zx}}{\partial z}\frac{\dif z}{2}\biggr)\biggr]\dif x\,\dif y && \text{(facce con normale $z$)}\\
+{}={}&\rho\,\dif x\,\dif y\,\dif z\,\frac{\mathrm{D}u}{\mathrm{D}t}. &&
+\end{alignedat}
+\label{l1028:eq:newton-x}
+\end{equation}
+
+\passo{la forza netta di ogni coppia di facce} Semplifichiamo una parentesi quadra alla volta. In quella delle facce con normale $x$ il valore nel centro $\sigma_{xx}$ compare una volta con il più e una con il meno, e si elide. I due mezzi della derivata, invece, hanno lo stesso segno (il secondo è un meno per meno) e si sommano in una derivata intera. Le altre due parentesi si trattano allo stesso modo:
+\begin{equation}
+\begin{aligned}
+\biggl[\biggl(\sigma_{xx}+\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}\biggr)-\biggl(\sigma_{xx}-\frac{\partial\sigma_{xx}}{\partial x}\frac{\dif x}{2}\biggr)\biggr]\dif y\,\dif z&=\frac{\partial\sigma_{xx}}{\partial x}\,\dif x\,\dif y\,\dif z,\\
+\biggl[\biggl(\tau_{yx}+\frac{\partial\tau_{yx}}{\partial y}\frac{\dif y}{2}\biggr)-\biggl(\tau_{yx}-\frac{\partial\tau_{yx}}{\partial y}\frac{\dif y}{2}\biggr)\biggr]\dif x\,\dif z&=\frac{\partial\tau_{yx}}{\partial y}\,\dif x\,\dif y\,\dif z,\\
+\biggl[\biggl(\tau_{zx}+\frac{\partial\tau_{zx}}{\partial z}\frac{\dif z}{2}\biggr)-\biggl(\tau_{zx}-\frac{\partial\tau_{zx}}{\partial z}\frac{\dif z}{2}\biggr)\biggr]\dif x\,\dif y&=\frac{\partial\tau_{zx}}{\partial z}\,\dif x\,\dif y\,\dif z.
+\end{aligned}
+\end{equation}
+In tutti e tre i casi il lato che moltiplica la derivata ($\dif x$, $\dif y$ o $\dif z$) completa l'area della faccia e dà il volume del cubetto. La forza netta di una coppia di facce è quindi la derivata dello sforzo nella direzione normale alle facce, per il volume.
+
+\passo{divisione per il volume} Sostituendo i tre risultati nella~\eqref{l1028:eq:newton-x} otteniamo
+\begin{equation}
+\left(\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+\frac{\partial\tau_{zx}}{\partial z}\right)\dif x\,\dif y\,\dif z=\rho\,\dif x\,\dif y\,\dif z\,\frac{\mathrm{D}u}{\mathrm{D}t}.
+\end{equation}
+Il volume $\dif x\,\dif y\,\dif z$ compare a sinistra e a destra e si semplifica:
+\begin{equation}
+\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+\frac{\partial\tau_{zx}}{\partial z}=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t}.
+\label{l1028:eq:moto-x}
+\end{equation}
+Dividere per il volume rende anche esatta l'equazione. Nello sviluppo in serie abbiamo tenuto solo il primo ordine: i termini trascurati contengono potenze più alte dei lati, e dopo la divisione restano moltiplicati per $\dif x$, $\dif y$ o $\dif z$, quindi si annullano quando il cubetto si riduce a un punto. La~\eqref{l1028:eq:moto-x} vale perciò in ogni punto del fluido.
+
+\passo{la direzione $y$} Lungo $y$ contano gli sforzi con secondo pedice $y$: $\tau_{xy}$ sulle facce con normale $x$, $\sigma_{yy}$ su quelle con normale $y$, $\tau_{zy}$ su quelle con normale $z$. I passi da 2 a 9 si ripetono identici. Il risultato si può anche scrivere subito con una regola mnemonica, mostrata dalla professoressa alla lavagna: nella~\eqref{l1028:eq:moto-x} si ruotano gli indici, scrivendo $y$ dove c'era $x$, $z$ dove c'era $y$ e $x$ dove c'era $z$, e allo stesso modo $v$ al posto di $u$:
+\begin{gather*}
+\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+\frac{\partial\tau_{zx}}{\partial z}=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t}\\
+\Big\downarrow\quad x\to y,\ \ y\to z,\ \ z\to x,\ \ u\to v\\
+\frac{\partial\sigma_{yy}}{\partial y}+\frac{\partial\tau_{zy}}{\partial z}+\frac{\partial\tau_{xy}}{\partial x}=\rho\,\frac{\mathrm{D}v}{\mathrm{D}t}.
+\end{gather*}
+I tre termini a sinistra sono proprio i tre sforzi diretti come $y$, ciascuno derivato rispetto alla normale della sua faccia. Compaiono in un ordine diverso da quello dell'equazione lungo $x$ solo per effetto della rotazione.
+
+\passo{la direzione $z$ e il peso} Ruotando ancora gli indici ($y\to z$, $z\to x$, $x\to y$, $v\to w$) si ottengono gli sforzi diretti come $z$: $\sigma_{zz}$, $\tau_{xz}$ e $\tau_{yz}$ (\cref{l1028:fig:forze-z}). Questa volta però la rotazione non basta, perché lungo $z$ agisce anche il peso. È una forza $\rho g\,\dif x\,\dif y\,\dif z$ diretta verso le $z$ negative, quindi nella somma delle forze entra con il meno:
+\begin{equation}
+\left(\frac{\partial\sigma_{zz}}{\partial z}+\frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}\right)\dif x\,\dif y\,\dif z-\rho g\,\dif x\,\dif y\,\dif z=\rho\,\dif x\,\dif y\,\dif z\,\frac{\mathrm{D}w}{\mathrm{D}t}.
+\end{equation}
+Dividendo per il volume, il peso diventa il termine $-\rho g$, il peso per unità di volume.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[gray!20] (-2.4,-1.0) rectangle (2.4,1.0);
+  \draw[thick] (-2.4,-1.0) rectangle (2.4,1.0);
+  \fill (0,0) circle (1.3pt);
+  \draw[forza] (0,1.0) -- (0,1.8) node[above, font=\small] {$\left(\sigma_{zz}+\dfrac{\partial\sigma_{zz}}{\partial z}\dfrac{\dif z}{2}\right)\dif x\,\dif y$};
+  \draw[forza] (0,-1.0) -- (0,-1.8) node[below, font=\small] {$\left(\sigma_{zz}-\dfrac{\partial\sigma_{zz}}{\partial z}\dfrac{\dif z}{2}\right)\dif x\,\dif y$};
+  \draw[forza, colTur] (2.55,-0.5) -- (2.55,0.5) node[right, pos=0.5, font=\small] {$\left(\tau_{xz}+\dfrac{\partial\tau_{xz}}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \draw[forza, colTur] (-2.55,0.5) -- (-2.55,-0.5) node[left, pos=0.5, font=\small] {$\left(\tau_{xz}-\dfrac{\partial\tau_{xz}}{\partial x}\dfrac{\dif x}{2}\right)\dif y\,\dif z$};
+  \draw[forza, colLam] (0,0) -- (0,-0.75) node[right, pos=0.6, font=\footnotesize, text=colLam] {$\rho g\,\dif x\,\dif y\,\dif z$};
+  \node[etichetta] at (-1.95,0.7) {$\dif x$};
+  \node[etichetta] at (-2.0,-0.7) {$\dif z$};
+  \draw[->, thin] (-7.0,-2.2) -- (-6.3,-2.2) node[right, font=\small] {$x$};
+  \draw[->, thin] (-7.0,-2.2) -- (-7.0,-1.5) node[above, font=\small] {$z$};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. L'elemento visto lungo $y$, con le sole forze dirette come $z$: gli sforzi normali $\sigma_{zz}$ sulle facce con normale $z$ (neri), gli sforzi tangenziali $\tau_{xz}$ sulle facce con normale $x$ (rossi) e il peso, applicato nel baricentro (blu). Gli sforzi $\tau_{yz}$ agiscono sulle facce con normale $y$, che qui non si vedono.}
+\label{l1028:fig:forze-z}
+\end{minipage}
+\end{center}
+
+Mettendo insieme le tre direzioni otteniamo le equazioni del moto.
+
+\begin{risultato}[label=l1028:ris:moto]{equazioni del moto di un elemento di fluido}
+\begin{equation}
+\left\{
+\begin{aligned}
+&\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+\frac{\partial\tau_{zx}}{\partial z}=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t},\\
+&\frac{\partial\sigma_{yy}}{\partial y}+\frac{\partial\tau_{zy}}{\partial z}+\frac{\partial\tau_{xy}}{\partial x}=\rho\,\frac{\mathrm{D}v}{\mathrm{D}t},\\
+&\frac{\partial\sigma_{zz}}{\partial z}+\frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}-\rho g=\rho\,\frac{\mathrm{D}w}{\mathrm{D}t}.
+\end{aligned}
+\right.
+\label{l1028:eq:moto}
+\end{equation}
+\end{risultato}
+
+\textbf{Perché restano solo le derivate.} Uno sforzo uguale su due facce opposte schiaccia o stira il cubetto, ma non lo sposta: le due forze sono uguali e opposte e si annullano. Il cubetto accelera solo se lo sforzo \emph{cambia} da una faccia all'altra, e infatti nelle~\eqref{l1028:eq:moto} compaiono solo derivate degli sforzi. Con la pressione è lo stesso: un corpo in un fluido a pressione uniforme resta fermo, mentre una differenza di pressione lo spinge.
+
+\textbf{Il tensore degli sforzi.} I nove sforzi si dispongono in una matrice $3\times3$, con gli sforzi normali sulla diagonale e quelli tangenziali fuori. Ogni riga contiene gli sforzi su una faccia, ogni colonna gli sforzi diretti come un asse:
+\begin{equation}
+\boldsymbol{\tau}=
+\begin{bmatrix}
+\sigma_{xx} & \tau_{xy} & \tau_{xz}\\
+\tau_{yx} & \sigma_{yy} & \tau_{yz}\\
+\tau_{zx} & \tau_{zy} & \sigma_{zz}
+\end{bmatrix}.
+\label{l1028:eq:tensore}
+\end{equation}
+La prima delle~\eqref{l1028:eq:moto} contiene la prima colonna, cioè tutti gli sforzi diretti come $x$, ciascuno derivato rispetto alla direzione normale della sua faccia; la seconda e la terza contengono la seconda e la terza colonna.
+
+% =====================================================================
+\section{Equazioni di Eulero}
+\label{l1028:sec:eulero}
+
+Le~\eqref{l1028:eq:moto} valgono per qualunque fluido, ma contengono nove sforzi che non sappiamo ancora calcolare. Prima di affrontarli, la professoressa le applica al caso che conosciamo già, il flusso inviscido. È una verifica: un insieme di equazioni nuovo deve ritrovare, come caso particolare, quello che si era ottenuto prima per altre strade.
+
+\obiettivo{scrivere le equazioni del moto per un flusso inviscido, in cui l'unico sforzo è la pressione.}
+
+\passo{il tensore senza viscosità} Se la viscosità è trascurabile, gli sforzi tangenziali sono nulli e del tensore resta solo la diagonale. Lo sforzo normale è la pressione, che non dipende dalla giacitura, quindi è la stessa sulle tre facce:
+\begin{equation}
+\boldsymbol{\tau}_{\mathrm{inviscido}}=
+\begin{bmatrix}
+\sigma_{xx} & 0 & 0\\
+0 & \sigma_{yy} & 0\\
+0 & 0 & \sigma_{zz}
+\end{bmatrix}
+=
+\begin{bmatrix}
+-p & 0 & 0\\
+0 & -p & 0\\
+0 & 0 & -p
+\end{bmatrix}.
+\label{l1028:eq:tensore-inviscido}
+\end{equation}
+Il segno meno viene dalla convenzione. Gli sforzi normali sono positivi quando tirano la faccia verso l'esterno; la pressione invece spinge la faccia verso l'interno. Uno sforzo che vale $p$ e punta verso l'interno è quindi, con la nostra convenzione, $\sigma=-p$.
+
+\passo{sostituzione} Nelle~\eqref{l1028:eq:moto} mettiamo al posto di ogni sforzo il suo valore della~\eqref{l1028:eq:tensore-inviscido}: $\sigma_{xx}=\sigma_{yy}=\sigma_{zz}=-p$ e tutti i $\tau$ nulli. In ogni equazione resta solo la derivata dello sforzo normale, che diventa la derivata di $-p$:
+\begin{equation}
+\begin{aligned}
+\frac{\partial(-p)}{\partial x}+\underbrace{\frac{\partial\,0}{\partial y}}_{\tau_{yx}=0}+\underbrace{\frac{\partial\,0}{\partial z}}_{\tau_{zx}=0}&=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t}
+&&\Longrightarrow\quad -\frac{\partial p}{\partial x}=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t},\\
+\frac{\partial(-p)}{\partial y}+\underbrace{\frac{\partial\,0}{\partial z}}_{\tau_{zy}=0}+\underbrace{\frac{\partial\,0}{\partial x}}_{\tau_{xy}=0}&=\rho\,\frac{\mathrm{D}v}{\mathrm{D}t}
+&&\Longrightarrow\quad -\frac{\partial p}{\partial y}=\rho\,\frac{\mathrm{D}v}{\mathrm{D}t},\\
+\frac{\partial(-p)}{\partial z}+\underbrace{\frac{\partial\,0}{\partial x}}_{\tau_{xz}=0}+\underbrace{\frac{\partial\,0}{\partial y}}_{\tau_{yz}=0}-\rho g&=\rho\,\frac{\mathrm{D}w}{\mathrm{D}t}
+&&\Longrightarrow\quad -\frac{\partial p}{\partial z}-\rho g=\rho\,\frac{\mathrm{D}w}{\mathrm{D}t}.
+\end{aligned}
+\end{equation}
+Il meno esce dalla derivata, perché la derivata di $-p$ è l'opposto della derivata di $p$. Il peso non è uno sforzo e resta com'era nella terza equazione.
+
+\passo{verifica diretta} Lo stesso risultato si ottiene senza il tensore, contando le forze di pressione sul cubetto lungo $x$. Sulla faccia con normale $x$ positiva la pressione vale $p+\frac{\partial p}{\partial x}\frac{\dif x}{2}$ e spinge verso le $x$ negative; sulla faccia opposta vale $p-\frac{\partial p}{\partial x}\frac{\dif x}{2}$ e spinge verso le $x$ positive. La risultante è
+\begin{equation}
+\left(p-\frac{\partial p}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z-\left(p+\frac{\partial p}{\partial x}\frac{\dif x}{2}\right)\dif y\,\dif z=-\frac{\partial p}{\partial x}\,\dif x\,\dif y\,\dif z .
+\end{equation}
+Uguagliandola a $\rho\,\dif x\,\dif y\,\dif z\;\mathrm{D}u/\mathrm{D}t$ e dividendo per il volume si ritrova la prima equazione. Il risultato sono le equazioni di Eulero.
+
+\begin{risultato}[label=l1028:ris:eulero]{equazioni di Eulero}
+\begin{equation}
+-\frac{\partial p}{\partial x}=\rho\,\frac{\mathrm{D}u}{\mathrm{D}t},
+\qquad
+-\frac{\partial p}{\partial y}=\rho\,\frac{\mathrm{D}v}{\mathrm{D}t},
+\qquad
+-\frac{\partial p}{\partial z}-\rho g=\rho\,\frac{\mathrm{D}w}{\mathrm{D}t}.
+\label{l1028:eq:eulero}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dicono.} Il fluido accelera verso dove la pressione diminuisce: è il significato del segno meno. Se la pressione cresce lungo $x$, sulla faccia anteriore del cubetto è più alta che su quella posteriore, il cubetto è spinto più forte da davanti che da dietro e accelera verso le $x$ decrescenti. Lungo la verticale alla pressione si aggiunge il peso.
+
+\textbf{Che cosa abbiamo in mano.} Le tre equazioni di Eulero e l'equazione di continuità~\eqref{l1028:eq:divergenza} formano un sistema di quattro equazioni in quattro incognite: $u$, $v$, $w$ e $p$. È la prima ``impalcatura teorica'', come la chiama la professoressa: in linea di principio permette di calcolare il campo di velocità e il campo di pressione in tutto il dominio. Restano due ipotesi, flusso inviscido e incomprimibile. Le equazioni di Navier--Stokes toglieranno la prima, tenendo tutti i termini del tensore.
+
+\obiettivo{riscrivere le equazioni di Eulero in forma vettoriale, raccogliendo pressione e peso in un unico termine. Questa forma ci serve nella \cref{l1028:sec:intrinseche}.}
+
+\passo{forma vettoriale} Le tre equazioni sono le componenti di un'unica equazione vettoriale:
+\begin{equation}
+\rho\,\frac{\mathrm{D}\vec V}{\mathrm{D}t}=-\nabla p-\rho g\,\hat k,
+\qquad
+\nabla p=\frac{\partial p}{\partial x}\,\hat\imath+\frac{\partial p}{\partial y}\,\hat\jmath+\frac{\partial p}{\partial z}\,\hat k .
+\end{equation}
+Per controllare, prendiamo la componente $x$: a sinistra c'è $\rho\,\mathrm{D}u/\mathrm{D}t$, a destra $-\partial p/\partial x$, perché $\hat k$ non ha componente lungo $x$. È la prima delle~\eqref{l1028:eq:eulero}, e allo stesso modo si ritrovano le altre due.
+
+\passo{il peso come gradiente} Vogliamo scrivere anche il peso come un gradiente, per raccoglierlo con $\nabla p$. Il versore $\hat k$ è il gradiente della quota:
+\begin{equation}
+\nabla z=\underbrace{\frac{\partial z}{\partial x}}_{0}\hat\imath+\underbrace{\frac{\partial z}{\partial y}}_{0}\hat\jmath+\underbrace{\frac{\partial z}{\partial z}}_{1}\hat k=\hat k ,
+\end{equation}
+perché la quota non cambia spostandosi in orizzontale e cresce di uno per ogni unità percorsa in verticale.
+
+\passo{un solo gradiente} Il flusso è incomprimibile, quindi $\rho g=\gamma$ è costante e può entrare nel gradiente: $\rho g\,\nabla z=\nabla(\gamma z)$. I due gradienti si raccolgono in uno solo:
+
+\begin{risultato}[label=l1028:ris:eulero-vett]{equazione di Eulero in forma vettoriale}
+\begin{equation}
+\rho\,\frac{\mathrm{D}\vec V}{\mathrm{D}t}=-\nabla p-\rho g\,\nabla z=-\nabla\left(p+\gamma z\right).
+\label{l1028:eq:eulero-vett}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dice.} Dividendo per $\gamma$, a destra compare $-\nabla(z+p/\gamma)=-\nabla h$: la particella accelera nel verso in cui l'altezza piezometrica diminuisce. Se il fluido è fermo l'accelerazione è nulla, quindi $\nabla h=0$ e $h$ è la stessa in tutti i punti: è la legge di Stevino. La statica è dunque il caso particolare dell'equazione di Eulero con velocità nulla.
+
+\begin{correzione}{N4}
+Negli appunti il gradiente della quota è scritto con $\frac{\partial y}{\partial x}\,\hat\jmath$ come secondo termine: è $\frac{\partial z}{\partial y}\,\hat\jmath$, comunque nullo.
+\end{correzione}
+
+% =====================================================================
+\section{Le equazioni di Eulero lungo la traiettoria e nella direzione normale}
+\label{l1028:sec:intrinseche}
+
+Finora abbiamo proiettato l'equazione di Eulero sugli assi $x$, $y$, $z$. Un'equazione vettoriale però si può proiettare su qualunque terna, e conviene sceglierne una che segua il moto: la terna intrinseca, legata alla traiettoria di una particella. In questa terna l'equazione di Eulero dà due risultati, uno lungo la traiettoria e uno perpendicolare a essa.
+
+\textbf{La terna intrinseca.} In un punto P della traiettoria (\cref{l1028:fig:osculatrice}) definiamo tre assi:
+\begin{itemize}
+\item $s$, tangente alla traiettoria e orientato nel verso del moto;
+\item $n$, diretto verso il centro della \emph{circonferenza osculatrice}, cioè la circonferenza che meglio approssima la traiettoria in P: ha in comune con la curva il punto, la tangente e la curvatura;
+\item $b$, la binormale, perpendicolare al piano di $s$ e $n$.
+\end{itemize}
+La terna è ortonormale come $x$, $y$, $z$, ma cambia orientamento da un punto all'altro della traiettoria. Il raggio $r$ della circonferenza osculatrice misura quanto è curva la traiettoria: è piccolo in una curva stretta e grande in una curva ampia. Su un tratto rettilineo la ``circonferenza'' ha raggio infinito, $r\to\infty$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \coordinate (C) at (3,0);
+  \draw[colLam, thin] (C) circle (2.5);
+  \fill[colLam] (C) circle (1.2pt);
+  % traiettoria: arco della circonferenza osculatrice vicino a P, poi si raddrizza
+  \draw[thick] (-0.2,-1.0) .. controls (-0.1,-0.5) and (0.377,0.103) .. ($(C)+(160:2.5)$)
+     arc[start angle=160, end angle=105, radius=2.5]
+     .. controls ($(C)+(95:2.55)+(0.6,0.05)$) and (5.6,2.9) .. (7,3.0) node[right] {$s$};
+  \coordinate (P) at ($(C)+(130:2.5)$);
+  \fill (P) circle (1.6pt);
+  \draw[colLam, thin] (P) -- node[pos=0.6, below left, font=\small] {$r$} (C);
+  \draw[forza] (P) -- ++(40:0.9) node[above, font=\small] {$s$};
+  \draw[forza] (P) -- ++(-50:0.9) node[right, font=\small] {$n$};
+  \draw[thick] (P) circle (0.14);
+  \node[font=\small] at ($(P)+(-0.4,0.25)$) {$b$};
+  \node[font=\small] at ($(P)+(-0.15,-0.35)$) {P};
+  \node[etichetta, anchor=west] at (5.6,0.3) {circonferenza osculatrice};
+\end{tikzpicture}
+\caption{Terna intrinseca $s$, $n$, $b$ in un punto P della traiettoria. L'asse $b$ esce dal foglio. Ridisegnata dallo schizzo degli appunti.}
+\label{l1028:fig:osculatrice}
+\end{figure}
+
+\textbf{Eulero nella terna intrinseca.} In questa terna la velocità ha la sola componente $V_s$, perché è tangente alla traiettoria per definizione; da qui in poi la indichiamo semplicemente con $V$. Proiettiamo la~\eqref{l1028:eq:eulero-vett} sui tre assi: a sinistra compaiono le tre componenti dell'accelerazione, a destra le derivate di $p+\gamma z$ lungo $s$, $n$ e $b$:
+\begin{equation}
+\left\{
+\begin{aligned}
+&\rho\,a_s=\rho\,\frac{\mathrm{D}V_s}{\mathrm{D}t}=-\frac{\partial}{\partial s}\left(p+\gamma z\right),\\
+&\rho\,a_n=\rho\,\frac{V^{2}}{r}=-\frac{\partial}{\partial n}\left(p+\gamma z\right),\\
+&\rho\,a_b=-\frac{\partial}{\partial b}\left(p+\gamma z\right)=0 .
+\end{aligned}
+\right.
+\label{l1028:eq:intrinseche}
+\end{equation}
+Le tre accelerazioni hanno un significato preciso:
+\begin{itemize}
+\item lungo $s$ c'è l'accelerazione che cambia il modulo della velocità;
+\item lungo $n$ c'è l'accelerazione centripeta $V^2/r$, diretta verso il centro della curva, la stessa di un'auto che percorre una rotonda;
+\item lungo $b$ l'accelerazione è nulla, perché la velocità cambia, in modulo e in direzione, solo nel piano di $s$ e $n$.
+\end{itemize}
+
+\subsection{Lungo la traiettoria: il teorema di Bernoulli}
+
+\obiettivo{mostrare che la prima delle~\eqref{l1028:eq:intrinseche}, quella lungo $s$, è il teorema di Bernoulli.}
+
+\passo{l'accelerazione lungo $s$} La derivata sostanziale di $V_s$ ha un termine locale e tre convettivi:
+\begin{equation}
+\frac{\mathrm{D}V_s}{\mathrm{D}t}=\frac{\partial V_s}{\partial t}+V_s\,\frac{\partial V_s}{\partial s}+V_n\,\frac{\partial V_s}{\partial n}+V_b\,\frac{\partial V_s}{\partial b}.
+\end{equation}
+Gli ultimi due sono nulli perché $V_n=V_b=0$. Il primo è nullo se il moto è stazionario, e questa è un'ipotesi che aggiungiamo. Resta $V\,\partial V/\partial s$.
+
+\passo{riscrittura} Il termine rimasto è la derivata di $V^2/2$:
+\begin{equation}
+V\,\frac{\partial V}{\partial s}=\frac{\partial}{\partial s}\left(\frac{V^{2}}{2}\right),
+\end{equation}
+perché la derivata di $V^2$ è $2V\,\partial V/\partial s$ e il 2 si semplifica con il $\tfrac12$.
+
+\passo{integrazione lungo la traiettoria} La prima delle~\eqref{l1028:eq:intrinseche} diventa $\rho\,\partial(V^2/2)/\partial s=-\partial(p+\gamma z)/\partial s$. Portiamo tutto a primo membro e, poiché $\rho$ è costante, mettiamolo dentro la derivata:
+\begin{equation}
+\frac{\partial}{\partial s}\left(\rho\,\frac{V^{2}}{2}+p+\gamma z\right)=0
+\quad\Longrightarrow\quad
+\rho\,\frac{V^{2}}{2}+p+\gamma z=\text{costante lungo la traiettoria}.
+\end{equation}
+Dividendo per $\gamma$ si ritrova la~\eqref{l1028:eq:bernoulli}.
+
+\textbf{Da dove vengono le ipotesi di Bernoulli.} Questa derivazione, diversa dal bilancio sull'elemento delle lezioni precedenti, mostra dove entra ciascuna ipotesi: flusso inviscido, perché siamo partiti da Eulero; stazionario, perché abbiamo eliminato il termine locale; incomprimibile, perché $\rho$ è entrata nella derivata; lungo una traiettoria, perché abbiamo proiettato su $s$.
+
+\subsection{Nella direzione normale}
+
+La seconda delle~\eqref{l1028:eq:intrinseche}, quella lungo $n$, è la parte nuova: dà una relazione che con Bernoulli non era emersa e che negli esercizi avevamo usato senza dimostrarla. Basta dividerla per $\gamma=\rho g$, che è costante e può entrare nella derivata:
+
+\begin{risultato}[label=l1028:ris:normale]{variazione dell'altezza piezometrica nella direzione normale}
+\begin{equation}
+-\frac{\partial}{\partial n}\left(z+\frac{p}{\gamma}\right)=-\frac{\partial h}{\partial n}=\frac{V^{2}}{g\,r}.
+\label{l1028:eq:normale}
+\end{equation}
+La variazione dell'altezza piezometrica $h$ nella direzione normale alla traiettoria è legata alla velocità e alla curvatura della traiettoria.
+\end{risultato}
+
+\textbf{Che cosa dice.} Il secondo membro non è mai negativo: la velocità compare al quadrato e il raggio è una lunghezza. Quindi $-\partial h/\partial n\ge0$: \emph{andando verso il centro di curvatura, $h$ non cresce mai}. Diminuisce tanto più quanto più la corrente è veloce e la curva stretta.
+
+\textbf{Perché.} Una particella che percorre una curva ha bisogno di una forza diretta verso il centro, altrimenti proseguirebbe dritta. In un fluido inviscido questa forza può venire solo dalla pressione e dal peso, cioè da $h$: la particella dev'essere spinta più forte dal lato esterno della curva che da quello interno. Per questo $h$ è più alta all'esterno.
+
+\textbf{Tre casi.} La professoressa distingue un tubo rettilineo e due tubi curvi, con la curvatura in versi opposti (\cref{l1028:fig:tre-casi}). In ciascuno colleghiamo due piezometri a due punti opposti della stessa sezione.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % (a) traiettorie rettilinee: piezometri sulle due pareti della stessa sezione
+  \begin{scope}
+    \fill[acqua] (0,0) rectangle (2.2,1.0);
+    \draw[parete] (0,1.0) -- (0.92,1.0) (1.08,1.0) -- (2.2,1.0);
+    \draw[parete] (0,0) -- (0.92,0) (1.08,0) -- (2.2,0);
+    \foreach \y in {0.25,0.5,0.75} {\draw[thin, gray] (0.1,\y) -- (2.1,\y);}
+    \fill[acqua] (0.92,1.0) rectangle (1.08,2.0);
+    \draw[thin] (0.92,1.0) -- (0.92,2.4) (1.08,1.0) -- (1.08,2.4);
+    \fill[acqua] (0.92,0) -- (0.92,-0.56) -- (2.76,-0.56) -- (2.76,2.0) -- (2.6,2.0) -- (2.6,-0.4) -- (1.08,-0.4) -- (1.08,0) -- cycle;
+    \draw[thin] (0.92,0) -- (0.92,-0.56) -- (2.76,-0.56) -- (2.76,2.4);
+    \draw[thin] (1.08,0) -- (1.08,-0.4) -- (2.6,-0.4) -- (2.6,2.4);
+    \draw[acquascura, thick] (0.92,2.0) -- (1.08,2.0) (2.6,2.0) -- (2.76,2.0);
+    \draw[richiamo, dashed] (0.7,2.0) -- (3.0,2.0);
+    \node[font=\small] at (1.0,0.0) [below left] {A};
+    \node[font=\small] at (1.0,1.0) [above left] {B};
+    \draw[flusso] (0.2,0.5) -- (0.8,0.5);
+    \node[font=\small] at (-0.4,1.4) {(a)};
+    \node[etichetta, align=center] at (1.4,-1.1) {$r\to\infty$: stessa quota};
+  \end{scope}
+  % (b) curva con il centro in basso: parete esterna in alto
+  \begin{scope}[shift={(5.6,0)}]
+    \coordinate (c) at (1.5,-1.9);
+    \fill[acqua] ($(c)+(35:2.6)$) arc[start angle=35, end angle=145, radius=2.6] -- ($(c)+(145:1.7)$) arc[start angle=145, end angle=35, radius=1.7] -- cycle;
+    \draw[thin, gray] ($(c)+(40:2.15)$) arc[start angle=40, end angle=140, radius=2.15];
+    \draw[thin, gray] ($(c)+(40:1.92)$) arc[start angle=40, end angle=140, radius=1.92];
+    \draw[thin, gray] ($(c)+(40:2.38)$) arc[start angle=40, end angle=140, radius=2.38];
+    % piezometro esterno (parete in alto)
+    \fill[acqua] (1.42,0.69) rectangle (1.58,2.3);
+    \draw[thin] (1.42,0.69) -- (1.42,2.7) (1.58,0.69) -- (1.58,2.7);
+    \draw[acquascura, thick] (1.42,2.3) -- (1.58,2.3);
+    % piezometro interno (parete in basso), tubicino che gira sotto
+    \fill[acqua] (1.42,-0.2) -- (1.42,-1.38) -- (-1.08,-1.38) -- (-1.08,1.75) -- (-0.92,1.75) -- (-0.92,-1.22) -- (1.58,-1.22) -- (1.58,-0.2) -- cycle;
+    \draw[thin] (1.42,-0.2) -- (1.42,-1.38) -- (-1.08,-1.38) -- (-1.08,2.7);
+    \draw[thin] (1.58,-0.2) -- (1.58,-1.22) -- (-0.92,-1.22) -- (-0.92,2.7);
+    \draw[acquascura, thick] (-1.08,1.75) -- (-0.92,1.75);
+    \draw[parete] ($(c)+(35:2.6)$) arc[start angle=35, end angle=88.2, radius=2.6] ($(c)+(91.8:2.6)$) arc[start angle=91.8, end angle=145, radius=2.6];
+    \draw[parete] ($(c)+(35:1.7)$) arc[start angle=35, end angle=87.3, radius=1.7] ($(c)+(92.7:1.7)$) arc[start angle=92.7, end angle=145, radius=1.7];
+    \draw[richiamo, dashed] (-1.3,2.3) -- (1.9,2.3);
+    \draw[flusso] ($(c)+(128:2.15)$) arc[start angle=128, end angle=112, radius=2.15];
+    \draw[forza, colLam] ($(c)+(62:2.5)$) -- ($(c)+(62:1.85)$) node[pos=0.4, right, font=\small] {$n$};
+    \fill[colQuota] (c) circle (1.2pt);
+    \node[etichetta, anchor=west] at (1.7,2.3) {$h$ maggiore};
+    \node[etichetta, anchor=west] at (-0.85,1.75) {$h$ minore};
+    \node[font=\small] at (-1.6,0.6) {(b)};
+  \end{scope}
+  % (c) curva con il centro in alto: parete esterna in basso
+  \begin{scope}[shift={(11.4,0)}]
+    \coordinate (c) at (1.5,2.9);
+    \fill[acqua] ($(c)+(215:2.6)$) arc[start angle=215, end angle=325, radius=2.6] -- ($(c)+(325:1.7)$) arc[start angle=325, end angle=215, radius=1.7] -- cycle;
+    \draw[thin, gray] ($(c)+(220:2.15)$) arc[start angle=220, end angle=320, radius=2.15];
+    \draw[thin, gray] ($(c)+(220:1.92)$) arc[start angle=220, end angle=320, radius=1.92];
+    \draw[thin, gray] ($(c)+(220:2.38)$) arc[start angle=220, end angle=320, radius=2.38];
+    % piezometro interno (parete in alto)
+    \fill[acqua] (1.42,1.2) rectangle (1.58,2.45);
+    \draw[thin] (1.42,1.2) -- (1.42,3.4) (1.58,1.2) -- (1.58,3.4);
+    \draw[acquascura, thick] (1.42,2.45) -- (1.58,2.45);
+    % piezometro esterno (parete in basso), tubicino che gira sotto
+    \fill[acqua] (1.42,0.3) -- (1.42,-0.18) -- (-1.08,-0.18) -- (-1.08,2.95) -- (-0.92,2.95) -- (-0.92,-0.02) -- (1.58,-0.02) -- (1.58,0.3) -- cycle;
+    \draw[thin] (1.42,0.3) -- (1.42,-0.18) -- (-1.08,-0.18) -- (-1.08,3.4);
+    \draw[thin] (1.58,0.3) -- (1.58,-0.02) -- (-0.92,-0.02) -- (-0.92,3.4);
+    \draw[acquascura, thick] (-1.08,2.95) -- (-0.92,2.95);
+    \draw[parete] ($(c)+(215:2.6)$) arc[start angle=215, end angle=268.2, radius=2.6] ($(c)+(271.8:2.6)$) arc[start angle=271.8, end angle=325, radius=2.6];
+    \draw[parete] ($(c)+(215:1.7)$) arc[start angle=215, end angle=267.3, radius=1.7] ($(c)+(272.7:1.7)$) arc[start angle=272.7, end angle=325, radius=1.7];
+    \draw[richiamo, dashed] (-1.3,2.95) -- (1.9,2.95);
+    \draw[flusso] ($(c)+(232:2.15)$) arc[start angle=232, end angle=248, radius=2.15];
+    \draw[forza, colLam] ($(c)+(298:2.5)$) -- ($(c)+(298:1.85)$) node[pos=0.4, right, font=\small] {$n$};
+    \fill[colQuota] (c) circle (1.2pt);
+    \node[etichetta, anchor=south west] at (-0.9,3.05) {$h$ maggiore};
+    \node[etichetta, anchor=west] at (1.65,2.45) {$h$ minore};
+    \node[font=\small] at (-1.6,1.4) {(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{I tre casi della~\eqref{l1028:eq:normale}, con due piezometri collegati a due punti opposti della stessa sezione. (a) Traiettorie rettilinee: i due piezometri segnano la stessa quota. (b), (c) Traiettorie curve, con il centro di curvatura (punto grigio) da parti opposte: $n$ è diretto verso il centro, e il piezometro collegato alla parete esterna della curva segna una quota più alta. Ridisegnata dallo schizzo degli appunti; i tubicini che girano sotto la condotta servono solo a portare la presa della parete in basso fino a un tubo verticale.}
+\label{l1028:fig:tre-casi}
+\end{figure}
+
+\textbf{(a) Traiettorie rettilinee.} Il raggio $r$ è infinito e sta al denominatore, quindi $\partial h/\partial n=0$: l'altezza piezometrica è la stessa in tutti i punti della sezione, e i due piezometri, collegati in A e in B, segnano la stessa quota. In una condotta questo accade nei tratti rettilinei a diametro costante, ed è l'unico caso in cui $h$ è costante sulla sezione. È la proprietà che avevamo già usato, senza dimostrarla, nell'esercizio del convergente con il manometro della lezione precedente, estendendo a tutta la sezione la pressione misurata in un punto.
+
+\textbf{(b) e (c) Traiettorie curve.} Il secondo membro della~\eqref{l1028:eq:normale} è positivo, quindi $\partial h/\partial n<0$: $h$ diminuisce lungo $n$, cioè verso il centro di curvatura. Il piezometro collegato alla parete esterna della curva segna una quota più alta di quello collegato alla parete interna. Il verso della curva non cambia il ragionamento, perché $n$ punta sempre verso il centro: in (b) la parete esterna è quella in alto, in (c) quella in basso.
+
+La professoressa dà anche una lettura fisica: la corrente ha inerzia a cambiare direzione e spinge verso l'esterno della curva. Il risultato, però, viene dalla~\eqref{l1028:eq:normale}.
+
+La professoressa propone subito un esercizio in cui il caso (a) è indispensabile: Bernoulli si applica sull'asse della condotta, ma i piezometri sono sulla parete, e la~\eqref{l1028:eq:normale} è ciò che collega i due punti.
+
+\begin{esempio}[label=l1028:es:piezometri]{piezometri su un condotto convergente}
+\consegna{1028-piezometri}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1.0) -- (2.8,1.0) .. controls (3.6,1.0) and (3.8,0.45) .. (4.6,0.45) -- (7,0.45) -- (7,-0.45) -- (4.6,-0.45) .. controls (3.8,-0.45) and (3.6,-1.0) .. (2.8,-1.0) -- (0,-1.0) -- cycle;
+  \draw[parete] (0,1.0) -- (1.2,1.0) (1.4,1.0) -- (2.8,1.0) .. controls (3.6,1.0) and (3.8,0.45) .. (4.6,0.45) -- (5.6,0.45) (5.8,0.45) -- (7,0.45);
+  \draw[parete] (0,-1.0) -- (2.8,-1.0) .. controls (3.6,-1.0) and (3.8,-0.45) .. (4.6,-0.45) -- (7,-0.45);
+  \draw[asse] (-0.3,0) -- (7.6,0);
+  % piezometri
+  \fill[acqua] (1.2,1.0) rectangle (1.4,3.0);
+  \draw[thin] (1.2,1.0) -- (1.2,3.4) (1.4,1.0) -- (1.4,3.4);
+  \draw[acquascura, thick] (1.2,3.0) -- (1.4,3.0);
+  \fill[acqua] (5.6,0.45) rectangle (5.8,2.4);
+  \draw[thin] (5.6,0.45) -- (5.6,3.4) (5.8,0.45) -- (5.8,3.4);
+  \draw[acquascura, thick] (5.6,2.4) -- (5.8,2.4);
+  \node[font=\small, left] at (1.2,3.0) {A};
+  \node[font=\small, left] at (5.6,2.4) {B};
+  \node[sezione, label={[font=\small]below:1}] at (1.3,0) {};
+  \node[sezione, label={[font=\small]right:$1'$}] at (1.3,1.0) {};
+  \node[sezione, label={[font=\small]below:2}] at (5.7,0) {};
+  \node[sezione, label={[font=\small]right:$2'$}] at (5.7,0.45) {};
+  \draw[richiamo, dashed] (1.3,0) -- (1.3,1.0) (5.7,0) -- (5.7,0.45);
+  \draw[quota] (0.6,0) -- node[left, etichetta] {$\ell=\qty{25}{\centi\metre}$} (0.6,3.0);
+  \draw[richiamo] (0.5,3.0) -- (1.2,3.0);
+  \draw[quota] (6.4,0) -- node[right, etichetta] {$z_B=\,?$} (6.4,2.4);
+  \draw[richiamo] (5.8,2.4) -- (6.5,2.4);
+  \draw[richiamo, dashed] (1.4,3.0) -- (5.6,3.0);
+  \draw[quota] (5.15,2.4) -- (5.15,3.0);
+  \node[etichetta, left] at (5.15,2.7) {$\simeq\qty{5}{\centi\metre}$};
+  \draw[flusso] (-0.2,-0.5) -- (0.8,-0.5);
+  \node[font=\small] at (0.3,-0.25) {$V_1$};
+  \draw[flusso] (6.2,-0.25) -- (7.2,-0.25);
+  \node[font=\small] at (6.7,-0.03) {$V_2$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, dallo schizzo degli appunti. Il riferimento $z=0$ è l'asse del condotto, che è anche la traiettoria che unisce i punti 1 e 2; A e B sono i menischi, $1'$ e $2'$ le prese sulla parete. Il dislivello tra i menischi è il risultato dell'esercizio.}
+\label{l1028:fig:piezometri}
+\end{minipage}\end{center}
+
+\textbf{Strategia.} I dati sono le velocità e il livello di un piezometro; l'incognita è il livello dell'altro. Le velocità e le altezze piezometriche sono legate da Bernoulli, che però vale tra due punti della stessa traiettoria. Quindi: (1) scriviamo Bernoulli tra due punti sull'asse; (2) colleghiamo i punti sull'asse ai menischi dei piezometri.
+
+\textbf{Ipotesi.} Il fluido si può considerare perfetto, cioè con viscosità trascurabile (``perfetto'' e ``inviscido'' sono sinonimi); il moto è stazionario e il flusso è incomprimibile, perché è acqua. Vale quindi il teorema di Bernoulli lungo una traiettoria. Scegliamo quella sull'asse, con i punti 1 e 2 nei due tratti a diametro costante, alla stessa quota. Un punto vicino alla parete in un tratto e uno sull'asse nell'altro non andrebbero bene: non c'è una traiettoria che li unisca.
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}.
+\label{l1028:eq:piezo-bernoulli}
+\end{equation}
+
+\textbf{Dall'asse al menisco.} Nella~\eqref{l1028:eq:piezo-bernoulli} le velocità sono note; restano le altezze piezometriche nei punti 1 e 2, da collegare ai menischi. Il collegamento ha due tratti:
+\begin{itemize}
+\item \emph{dall'asse alla parete}: nei tratti a diametro costante le traiettorie sono rettilinee, quindi per la~\eqref{l1028:eq:normale} l'altezza piezometrica è la stessa su tutta la sezione: $h_1=h_{1'}$ e $h_2=h_{2'}$;
+\item \emph{dalla parete al menisco}: nel tubicino l'acqua è ferma, quindi vale Stevino tra la presa e il menisco, dove la pressione è atmosferica, $p_A=p_B=0$.
+\end{itemize}
+In formule:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}=z_{1'}+\frac{p_{1'}}{\gamma}=z_A,
+\qquad
+z_2+\frac{p_2}{\gamma}=z_{2'}+\frac{p_{2'}}{\gamma}=z_B .
+\end{equation}
+Sostituendo nella~\eqref{l1028:eq:piezo-bernoulli}:
+\begin{equation}
+z_A-z_B=\frac{V_2^{2}}{2g}-\frac{V_1^{2}}{2g}.
+\end{equation}
+Il dislivello tra i menischi è uguale alla differenza delle altezze cinetiche. Il riferimento delle quote non conta, perché compaiono solo differenze; con $z=0$ sull'asse, $z_A=\ell$.
+
+\textbf{Risultato.} Con i dati nel Sistema Internazionale, cioè in metri e metri al secondo:
+\begin{equation}
+z_B=\ell+\frac{V_1^{2}-V_2^{2}}{2g}=\left(\num{0.25}+\frac{\num{0.50}^{2}-\num{1.115}^{2}}{2\cdot\num{9.81}}\right)\unit{\metre}\simeq\qty{0.20}{\metre}.
+\end{equation}
+Nel tratto stretto l'acqua è più veloce: una parte dell'altezza piezometrica si è trasformata in altezza cinetica, e il menisco del secondo piezometro sta circa \qty{5}{\centi\metre} più in basso del primo.
+\end{esempio}
+
+\begin{correzione}{V3}
+Per il caso (c) gli appunti scrivono $-\partial h/\partial n<0$. Il secondo membro della~\eqref{l1028:eq:normale} è sempre positivo, e anche a lezione si dice che nel caso (c), come nel (b), $-\partial h/\partial n>0$ e $h$ diminuisce verso il centro di curvatura.
+\end{correzione}
+
+\begin{correzione}{N5}
+Negli appunti la quota del primo menisco è $l$ e quella incognita del secondo è $H$. Qui le chiamo $\ell$ e $z_B$, perché $H$ indica il carico totale.
+\end{correzione}
+
+\begin{daverificare}
+Negli appunti $V_2=\qty{111.5}{\centi\metre\per\second}$; nella registrazione, sia nella trascrizione con \texttt{large-v3} sia in una seconda con il modello \texttt{turbo}, si sente $\qty{112.5}{\centi\metre\per\second}$, e nel calcolo la professoressa scrive ``\num{1.125} alla seconda''. Con \num{1.125} si ottiene $z_B=\qty{0.198}{\metre}$, con \num{1.115} $z_B=\qty{0.199}{\metre}$: il risultato \qty{0.20}{\metre} non cambia. Nel testo resta il valore degli appunti (T6).
+\end{daverificare}
+
+\begin{esame}
+Nella prova scritta non verrà chiesta la dimostrazione, ma bisogna sapere che esistono questi tre casi. Negli esercizi, quando si applica il teorema di Bernoulli, bisogna dichiarare esplicitamente il passaggio dal punto sull'asse al punto sulla parete: lungo una sezione in cui le traiettorie sono rettilinee l'altezza piezometrica non cambia. Nell'esempio il risultato è \qty{0.20}{\metre}, ma tra il punto $1'$ e il punto 1 succede proprio quello che dice la~\eqref{l1028:eq:normale}, e la professoressa lo considera un elemento indispensabile della soluzione.
+\end{esame}
+
+\begin{nota}
+Ho ricalcolato i due esempi numerici. Nell'ugello $a_x|_C=\qty{665.9}{\metre\per\square\second}$ con la differenza centrata; con le differenze in avanti o all'indietro si otterrebbero \num{654} e \qty{677}{\metre\per\square\second}, a conferma che la differenza centrata è la scelta più equilibrata. $v_E=\qty{-0.555}{\metre\per\second}$ torna esattamente. Nell'esempio dei piezometri il risultato \qty{0.20}{\metre} torna con entrambi i valori di $V_2$.
+\end{nota}

@@ -1,0 +1,737 @@
+% =====================================================================
+%  Lezione del 26 novembre 2026
+%  Fonti: "idraulica 26 novembre.pdf" (appunti), registrazione trascritta con
+%         Faster Whisper e corretta (Lezione_26_Novembre/), verifica_26_novembre.md
+%         (correzioni V1-V3, N1-N7, contenuti solo orali T1-T10).
+%  La registrazione manca all'inizio, durante la pausa (Blasius) e dalla fine
+%  dell'esempio dell'ugello in poi (esempio del gomito).
+%  Etichette con prefisso l1126:
+% =====================================================================
+\lezione{26 novembre}{Perdite di carico concentrate}
+\label{l1126:cap}
+
+Dopo il diagramma di Moody restano due domande sul moto turbolento: perché dissipa più del moto laminare, e quando un tubo si può considerare liscio. La lezione risponde a entrambe e poi aggiunge alle perdite distribuite quelle concentrate, con esercizi del tipo che la professoressa indica per l'esonero. Procede così:
+\begin{enumerate}
+\item regimi di moto, cadente e grandezze medie in un condotto turbolento (\cref{l1126:sec:sviluppato});
+\item il meccanismo con cui le fluttuazioni rallentano la corrente (\cref{l1126:sec:sforzi});
+\item tubi lisci e tubi scabri (\cref{l1126:sec:lisci});
+\item la lunghezza d'ingresso in moto turbolento, con due esercizi (\cref{l1126:sec:LE-turbolenta});
+\item una perdita di carico distribuita in una condotta di ghisa (\cref{l1126:sec:ghisa});
+\item le perdite concentrate e il dislivello tra due serbatoi (\cref{l1126:sec:concentrate});
+\item altre formule per $f$ e per la cadente (\cref{l1126:sec:altre-formule});
+\item due esercizi d'esonero: un serbatoio con ugello e la spinta su un gomito (\cref{l1126:sec:ugello,l1126:sec:gomito}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione di questa lezione comincia a lezione iniziata, non contiene la parte in cui compare la formula di Blasius e si interrompe durante l'esempio dell'ugello (\cref{l1126:sec:ugello}); l'esempio del gomito (\cref{l1126:sec:gomito}) è quindi ricostruito solo dagli appunti. La trascrizione è stata ottenuta con Faster Whisper e corretta a mano.
+\end{nota}
+
+% =====================================================================
+\section{Moto pienamente sviluppato nei due regimi}
+\label{l1126:sec:sviluppato}
+
+\subsection{Regimi di moto e cadente}
+\label{l1126:sec:regimi}
+
+In un condotto circolare il regime di moto si riconosce dal numero di Reynolds:
+\begin{equation}
+\Rey<2000\text{--}2300\quad\text{moto laminare},\qquad\qquad \Rey>4000\quad\text{moto turbolento}.
+\label{l1126:eq:regimi}
+\end{equation}
+Tra 2000 e 4000 c'è il \emph{moto di transizione}, in cui la corrente può comportarsi in un modo o nell'altro.
+
+Nel condotto fissiamo l'asse $x$ lungo l'asse della tubazione e la coordinata radiale $r$ a esso ortogonale, con origine sull'asse; il raggio è $R_0$ (\cref{l1126:fig:condotto}). In moto laminare, a una distanza dall'imbocco maggiore della lunghezza d'ingresso $\LE$, il moto è pienamente sviluppato: il campo di velocità non cambia più lungo $x$ e il profilo è quello parabolico di Poiseuille. $\LE$ si ricava dalla relazione empirica~\eqref{l1125:eq:LE}, $\LE/D=\num{0.065}\,\Rey$, scritta in forma adimensionale perché $\LE$ e $D$ hanno la stessa unità di misura.
+
+Le perdite di carico lungo un tratto di lunghezza $L$ si scrivono con la formula di Darcy--Weisbach~\eqref{l1125:eq:darcy}. Il gruppo che moltiplica $L$ ha un nome proprio.
+
+\begin{definizione}[label=l1126:def:cadente]{cadente}
+La \emph{cadente} $J$ è la perdita di carico per unità di lunghezza della condotta:
+\begin{equation}
+\hL=f\,\frac{L}{D}\,\frac{V^{2}}{2g}=J\,L,
+\qquad
+J=\frac{f}{D}\,\frac{V^{2}}{2g}.
+\label{l1126:eq:cadente}
+\end{equation}
+\end{definizione}
+
+\textbf{Che cosa misura.} $J$ è adimensionale: metri di carico perduti per metro di condotta. Esistono anche formule che danno $J$ direttamente, senza passare da $f$ (\cref{l1126:sec:altre-formule}).
+
+\subsection{Grandezze medie in un condotto in moto turbolento}
+\label{l1126:sec:medie}
+
+In moto laminare la sola componente di velocità non nulla è quella lungo l'asse: $u\neq0$, $v=w=0$, le particelle si muovono tutte parallele. In moto turbolento, in ogni punto del condotto, le tre componenti sono tutte diverse da zero. Applicando la scomposizione di Reynolds~\eqref{l1125:eq:scomposizione} otteniamo
+\begin{equation}
+u\neq0,\quad v\neq0,\quad w\neq0;
+\qquad\qquad
+\media{u}\neq0,\quad \media{v}=0,\quad \media{w}=0,
+\label{l1126:eq:medie-condotto}
+\end{equation}
+perché in media il moto avviene solo nella direzione dell'asse $x$.
+
+\begin{osservazione}
+Le~\eqref{l1126:eq:medie-condotto} valgono solo per un condotto di diametro costante e con questa scelta del riferimento. In un moto qualunque anche le componenti medie sono in generale tutte diverse da zero.
+\end{osservazione}
+
+\textbf{Il profilo che si disegna è quello medio.} Nel moto turbolento si studiano le \emph{grandezze medie}: il profilo di velocità che si disegna in un condotto turbolento (\cref{l1126:fig:condotto}) non è quello della velocità totale ma quello di $\media{u}(r)$. La professoressa anticipa che è un profilo logaritmico e che, a parte la zona vicina alla parete, ha velocità quasi costante su gran parte della sezione: per questo negli esercizi si adotta l'ipotesi di moto uniforme.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % (a) condotto con asse x e raggio
+  \begin{scope}
+    \pic at (0,0) {cilindro={4}{0.9}};
+    \draw[asse] (-0.4,0) -- (4.3,0);
+    \draw[freccia] (0,0) -- (1.0,0) node[below, etichetta] {$x$};
+    \draw[quota] (-0.55,0) -- node[left, etichetta] {$R_0$} (-0.55,0.9);
+    \node[etichetta, anchor=north] at (2,-1.15) {(a)};
+  \end{scope}
+  % (b) profilo medio e particella che attraversa dA
+  \begin{scope}[xshift=6.3cm, yshift=-1.1cm]
+    \fill[pattern=north east lines, pattern color=gray!70] (0,0) rectangle (4.6,-0.18);
+    \draw[parete] (0,0) -- (4.6,0);
+    \draw[freccia] (0.3,0) -- (0.3,2.5) node[above, etichetta] {$y$};
+    \draw[colTur, thick] (0.3,0) .. controls (1.5,0.12) and (2.3,0.4) .. (2.6,1.0) .. controls (2.75,1.4) and (2.85,1.9) .. (2.9,2.3);
+    \foreach \y/\u in {0.35/1.75, 0.8/2.45, 1.35/2.72, 1.9/2.84}
+      \draw[-{Latex[length=1.3mm]}, colTur!70, thin] (0.3,\y) -- (\u,\y);
+    \node[etichetta, text=colTur, anchor=west] at (2.95,2.25) {$\media{u}(y)$};
+    \draw[colLam, dashed] (0.3,1.1) -- (4.4,1.1) node[right, etichetta, text=colLam] {$\dif A$};
+    \fill[colLam] (3.4,0.75) circle (1.6pt);
+    \draw[-{Latex[length=1.8mm]}, colLam, thick] (3.4,0.75) -- (3.4,1.5) node[right, etichetta, text=colLam] {$\fluct{v}>0$};
+    \node[etichetta, anchor=north] at (2.3,-0.3) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Condotto con l'asse $x$ lungo l'asse della tubazione e raggio $R_0$, come nello schizzo degli appunti. (b) Profilo medio $\media{u}$ vicino alla parete ($y$ distanza dalla parete) e particella che attraversa la superficie $\dif A$ con $\fluct{v}>0$, venendo da una zona più lenta; ricostruito dalla spiegazione in aula.}
+\label{l1126:fig:condotto}
+\end{figure}
+
+\subsection{La media della componente fluttuante è nulla}
+\label{l1126:sec:media-fluttuazione}
+
+\textbf{Stazionario non vuol dire costante.} La definizione~\eqref{l1125:eq:media} di grandezza media vale anche per fenomeni non stazionari. Un fenomeno turbolento \emph{stazionario} non ha velocità costante nel tempo in ogni punto: è costante la sua media, mentre istante per istante la velocità oscilla attorno a essa. L'intervallo $T$ va scelto grande abbastanza da filtrare le fluttuazioni turbolente ma piccolo abbastanza da seguire l'evoluzione del fenomeno.
+
+\obiettivo{mostrare che la parte fluttuante di una grandezza ha media nulla.}
+
+\begin{risultato}[label=l1126:ris:media-fluttuazione]{media della fluttuazione}
+Sostituendo $u=\media{u}+\fluct{u}$ nella definizione di media e dividendo l'integrale in due:
+\begin{equation}
+\media{u}=\frac{1}{T}\int_{0}^{T}u(t)\dif t
+=\frac{1}{T}\int_{0}^{T}\bigl[\media{u}+\fluct{u}(t)\bigr]\dif t
+=\frac{1}{T}\int_{0}^{T}\media{u}\dif t+\frac{1}{T}\int_{0}^{T}\fluct{u}(t)\dif t
+=\frac{1}{T}\,\media{u}\,T+\media{\fluct{u}},
+\end{equation}
+perché $\media{u}$ non dipende dal tempo e si porta fuori dall'integrale, mentre il secondo integrale è per definizione la media di $\fluct{u}$. Semplificando $\media{u}$ ai due membri:
+\begin{equation}
+\media{\fluct{u}}=0 .
+\label{l1126:eq:media-fluttuazione}
+\end{equation}
+\end{risultato}
+
+\textbf{Che cosa dice.} La fluttuazione descrive istante per istante di quanto il segnale si scosta dal valore medio; su un intervallo abbastanza lungo gli scostamenti in su e in giù si compensano e la loro somma è nulla. È lo stesso fatto da cui siamo partiti, letto al contrario: la media è proprio il valore attorno a cui le oscillazioni si bilanciano.
+
+\begin{correzione}{N2}
+Negli appunti il primo dei due integrali è scritto $\frac{1}{T}\int\media{u}(t)\dif t$: $\media{u}$ non dipende dal tempo, ed è proprio questo che permette di portarlo fuori dall'integrale.
+\end{correzione}
+
+\subsection{Coefficiente di frizione nei due regimi}
+\label{l1126:sec:f-regimi}
+
+In moto laminare $f=64/\Rey$ è un risultato analitico, ottenuto risolvendo un'equazione, e quindi esatto. In moto turbolento la formula di Darcy--Weisbach resta valida, ma lo studio sperimentale mostra che
+\begin{equation}
+f=f\!\left(\Rey,\ \frac{\eps}{D}\right),
+\label{l1126:eq:f-turbolento}
+\end{equation}
+e $f$ si legge sul diagramma di Moody (\cref{l1125:fig:moody}), che è la sintesi di un numero enorme di studi.
+
+\textbf{La scabrezza cambia nel tempo.} La scabrezza dipende dal materiale. Una condotta non è mai perfettamente liscia: anche il vetro e la plastica, lisci quando sono nuovi, col tempo si ricoprono di depositi di calcare se trasportano acqua, per cui la scabrezza evolve nel tempo e si distingue tra tubi nuovi e tubi usati. Ghisa, calcestruzzo e gli altri materiali delle tubazioni hanno una scabrezza caratteristica, tabulata.
+
+% =====================================================================
+\section{Perché il moto turbolento dissipa di più}
+\label{l1126:sec:sforzi}
+
+In moto laminare le perdite di carico sono dovute alla viscosità. La parete è ferma e le particelle a contatto con essa hanno velocità nulla; la parete ostacola lo scorrimento del fluido e, in misura minore, anche gli strati di fluido si ostacolano a vicenda. Questo effetto si quantifica con lo sforzo di taglio viscoso, proporzionale alla viscosità e alla variazione della velocità nella direzione normale alla parete, $\tau=\mu\,\dif u/\dif y$.
+
+In moto turbolento lo sforzo viscoso c'è sempre, ma all'interno della massa fluida entra in gioco un meccanismo con un effetto simile.
+
+\obiettivo{capire perché le fluttuazioni frenano la corrente media.}
+
+\passo{una superficie parallela alla parete} Consideriamo una superficie $\dif A$ parallela alla parete (\cref{l1126:fig:condotto}b). Il profilo medio $\media{u}(y)$ cresce allontanandosi dalla parete: sotto $\dif A$ il fluido è in media più lento, sopra più veloce. Poiché $\media{v}=0$, la componente normale a $\dif A$ coincide con la sua fluttuazione $\fluct{v}$.
+
+\passo{una particella che sale} Una particella che attraversa $\dif A$ verso l'alto, con $\fluct{v}>0$, arriva da una quota in cui la velocità media è più bassa. Incontrando particelle più veloci le rallenta e sottrae loro quantità di moto: rispetto alla media del punto in cui arriva porta con sé $\fluct{u}<0$.
+
+\passo{una particella che scende} Una particella che attraversa $\dif A$ verso il basso, con $\fluct{v}<0$, arriva invece da una zona più veloce e accelera le particelle che incontra: porta con sé $\fluct{u}>0$.
+
+\passo{il segno del prodotto} Nei due casi $\fluct{u}$ e $\fluct{v}$ hanno segno opposto, quindi il loro prodotto è sempre negativo.
+
+\begin{risultato}[label=l1126:ris:sforzo-turbolento]{effetto delle fluttuazioni}
+Sulla superficie $\dif A$ le fluttuazioni producono una forza nella direzione $x$ proporzionale a
+\begin{equation}
+\rho\,\fluct{u}\,\fluct{v}\,\dif A<0,
+\label{l1126:eq:sforzo-turbolento}
+\end{equation}
+negativa in entrambi i casi perché $\fluct{u}$ e $\fluct{v}$ hanno sempre segno opposto. Le fluttuazioni hanno quindi un effetto rallentante sulla corrente, che si somma a quello della viscosità.
+\end{risultato}
+
+\textbf{Che cosa dice.} Questo effetto non dipende dalla viscosità del fluido ma dal fatto che il campo di velocità ha componenti fluttuanti. Lo si modella con una \emph{viscosità turbolenta}, di ordini di grandezza maggiore della viscosità dinamica: le perdite di carico in un condotto turbolento sono dovute sia all'interazione con la parete sia, soprattutto, alla turbolenza.
+
+% =====================================================================
+\section{Tubi lisci e tubi scabri}
+\label{l1126:sec:lisci}
+
+Negli esercizi capita l'indicazione ``si assuma il tubo liscio''. Le tubazioni possono essere lisce o scabre, e la distinzione non dipende solo dalla parete. Vicino alla parete si individua uno strato di spessore $\delta_v$, lo \emph{spessore viscoso}, in cui gli effetti della viscosità sono rilevanti; il fluido occupa tutto lo spazio, $\delta_v$ è solo un'altezza che si confronta con la scabrezza (\cref{l1126:fig:lisci}).
+
+\begin{definizione}[label=l1126:def:liscio]{tubo liscio e tubo scabro}
+Si definisce \emph{velocità di frizione} (o d'attrito)
+\begin{equation}
+u_\tau=\sqrt{\frac{\tau_0}{\rho}},
+\label{l1126:eq:u-tau}
+\end{equation}
+con $\tau_0$ sforzo tangenziale alla parete. Lo spessore viscoso è funzione di $u_\tau$ e della viscosità, $\delta_v=f(u_\tau)$. Il tubo si dice \emph{liscio} se $\eps<\delta_v$, \emph{scabro} se $\eps>\delta_v$.
+\end{definizione}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[acqua] (0,0) rectangle (5,2);
+    \fill[colLam!15] (0,0) rectangle (5,0.55);
+    \fill[pattern=north east lines, pattern color=gray!70] (0,0) -- (0.3,0.1) -- (0.6,0.02) -- (0.9,0.14) -- (1.2,0.03) -- (1.5,0.12) -- (1.8,0.02) -- (2.1,0.13) -- (2.4,0.04) -- (2.7,0.11) -- (3.0,0.02) -- (3.3,0.14) -- (3.6,0.03) -- (3.9,0.12) -- (4.2,0.02) -- (4.5,0.12) -- (5,0.03) -- (5,-0.3) -- (0,-0.3) -- cycle;
+    \draw[parete, line width=0.9pt] (0,0) -- (0.3,0.1) -- (0.6,0.02) -- (0.9,0.14) -- (1.2,0.03) -- (1.5,0.12) -- (1.8,0.02) -- (2.1,0.13) -- (2.4,0.04) -- (2.7,0.11) -- (3.0,0.02) -- (3.3,0.14) -- (3.6,0.03) -- (3.9,0.12) -- (4.2,0.02) -- (4.5,0.12) -- (5,0.03);
+    \draw[colLam, dashed] (0,0.55) -- (5,0.55);
+    \foreach \x in {0.5,1.5,2.5,3.5} \draw[colTur, thin] (\x,0.7) .. controls (\x+0.3,1.6) and (\x+0.6,0.9) .. (\x+0.9,1.85);
+    \draw[quota] (5.25,0) -- node[right, etichetta] {$\delta_v$} (5.25,0.55);
+    \node[etichetta, anchor=south] at (2.5,2.05) {(a) tubo liscio: $\eps<\delta_v$};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \fill[acqua] (0,0) rectangle (5,2);
+    \fill[colLam!15] (0,0) rectangle (5,0.3);
+    \fill[pattern=north east lines, pattern color=gray!70] (0,0) -- (0.35,0.55) -- (0.7,0.03) -- (1.05,0.62) -- (1.4,0.05) -- (1.75,0.5) -- (2.1,0.02) -- (2.45,0.6) -- (2.8,0.04) -- (3.15,0.55) -- (3.5,0.03) -- (3.85,0.6) -- (4.2,0.05) -- (4.6,0.52) -- (5,0.03) -- (5,-0.3) -- (0,-0.3) -- cycle;
+    \draw[parete, line width=0.9pt] (0,0) -- (0.35,0.55) -- (0.7,0.03) -- (1.05,0.62) -- (1.4,0.05) -- (1.75,0.5) -- (2.1,0.02) -- (2.45,0.6) -- (2.8,0.04) -- (3.15,0.55) -- (3.5,0.03) -- (3.85,0.6) -- (4.2,0.05) -- (4.6,0.52) -- (5,0.03);
+    \draw[colLam, dashed] (0,0.3) -- (5,0.3);
+    \foreach \x in {0.5,1.5,2.5,3.5} \draw[colTur, thin] (\x,0.8) .. controls (\x+0.3,1.6) and (\x+0.6,0.9) .. (\x+0.9,1.85);
+    \draw[quota] (5.25,0) -- node[right, etichetta] {$\delta_v$} (5.25,0.3);
+    \node[etichetta, anchor=south] at (2.5,2.05) {(b) tubo scabro: $\eps>\delta_v$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Spessore viscoso $\delta_v$ (fascia azzurra) e asperità della parete. Negli appunti c'è il caso (a); il caso (b) è disegnato per confronto, come descritto in aula.}
+\label{l1126:fig:lisci}
+\end{figure}
+
+\textbf{Perché conta il confronto.} Se lo spessore viscoso è più alto delle asperità, il fluido smorza il loro effetto: le perturbazioni che le asperità innescano, e che alimentano il moto turbolento, vengono attenuate. Se invece lo spessore viscoso è molto più piccolo delle asperità, la corrente ne risente in pieno. Per scegliere le formule con cui calcolare $f$ occorre quindi capire se il problema rientra nel caso del tubo liscio o in quello del tubo scabro.
+
+\begin{nota}
+In letteratura lo spessore del sottostrato viscoso si stima come $\delta_v\simeq5\,\nu/u_\tau$: cresce con la viscosità e diminuisce al crescere dello sforzo alla parete, quindi del numero di Reynolds. Per questo uno stesso tubo può comportarsi da liscio a bassi $\Rey$ e da scabro ad alti $\Rey$, come si vede nel diagramma di Moody, dove le curve di scabrezza si staccano da quella dei tubi lisci.
+\end{nota}
+
+% =====================================================================
+\section{Lunghezza d'ingresso in moto turbolento}
+\label{l1126:sec:LE-turbolenta}
+
+Anche in moto turbolento il moto diventa pienamente sviluppato a una certa distanza dall'imbocco. In genere la si stima con la relazione empirica
+\begin{equation}
+L_{\mathrm{E},T}\simeq120\,D ,
+\label{l1126:eq:LE-turbolenta}
+\end{equation}
+indipendente dal numero di Reynolds, oltre la quale il profilo di velocità non cambia più.
+
+\begin{osservazione}
+Il moto turbolento \emph{pienamente sviluppato} (profilo che non cambia lungo l'asse, oltre $L_{\mathrm{E},T}$) è una cosa diversa dal moto \emph{pienamente turbolento} (coefficiente di frizione indipendente da $\Rey$ oltre un certo valore), visto nella lezione precedente (\cref{l1125:def:pienamente-turbolento}).
+\end{osservazione}
+
+\begin{esame}
+La professoressa presenta gli esercizi che seguono come possibili esercizi d'esonero, o parti di essi.
+\end{esame}
+
+\begin{esempio}[label=l1126:es:LE-turbolenta]{lunghezza d'ingresso in moto turbolento}
+\consegna{1126-LE-turbolenta}
+
+\svolgimento
+
+\textbf{Strategia.} La relazione per la lunghezza d'ingresso dipende dal regime, quindi prima calcoliamo il numero di Reynolds, poi usiamo la relazione giusta.
+
+\textbf{Regime.}
+\begin{equation}
+V=\frac{Q}{\pi D^{2}/4}=\frac{\num{0.025}}{\pi\cdot\num{0.06}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{8.84}{\metre\per\second},
+\qquad
+\Rey=\frac{VD}{\nu}=\frac{\num{0.06}\cdot\num{8.84}}{\num{e-6}}\simeq\num{5.3e5}.
+\end{equation}
+\textbf{Lunghezza d'ingresso.} Il moto è decisamente turbolento, e la lunghezza d'ingresso vale
+\begin{equation}
+L_{\mathrm{E},T}=120\,D=120\cdot\qty{0.06}{\metre}=\qty{7.2}{\metre}.
+\end{equation}
+I primi \qty{7.2}{\metre} dei \qty{50}{\metre} di condotta, circa il \qty{15}{\percent}, servono alla corrente per raggiungere il profilo definitivo: una quota non trascurabile. A rigore, solo il tratto restante è in moto pienamente sviluppato, e solo lì valgono le relazioni ricavate per quella condizione, che in moto turbolento non sono analitiche ma empiriche.
+\end{esempio}
+
+\begin{correzione}{N1}
+Negli appunti l'area è scritta $\pi\cdot\num{0.06}^{3}/4$; il risultato \qty{8.84}{\metre\per\second} è quello con l'esponente 2.
+\end{correzione}
+
+\begin{esempio}[label=l1126:es:temperatura]{effetto della temperatura sulla lunghezza d'ingresso}
+\consegna{1126-temperatura}
+
+\svolgimento
+
+\textbf{Strategia.} La portata e il diametro fissano la velocità, uguale nei due casi; la temperatura cambia solo la viscosità, quindi il numero di Reynolds e, con esso, la lunghezza d'ingresso laminare $\LE=\num{0.065}\,\Rey\,D$.
+
+La velocità è la stessa nei due casi, $V=Q/(\pi D^2/4)\simeq\qty{0.16}{\metre\per\second}$. Cambia la viscosità, \qty{1.308e-6}{\square\metre\per\second} a \qty{10}{\celsius} e \qty{0.661e-6}{\square\metre\per\second} a \qty{40}{\celsius}. Quindi
+\begin{gather}
+\Rey_a=\frac{\num{0.04}\cdot\num{0.16}}{\num{1.308e-6}}\simeq\num{4893},
+\qquad
+\Rey_b=\frac{\num{0.04}\cdot\num{0.16}}{\num{0.661e-6}}\simeq\num{9682},
+\\
+\LE=\num{0.065}\,\Rey\,D\simeq\qty{12.7}{\metre}\ \text{(a)},
+\qquad
+\LE\simeq\qty{25.2}{\metre}\ \text{(b)}.
+\end{gather}
+Con la relazione del moto turbolento si avrebbe invece $L_{\mathrm{E},T}=120\cdot\qty{0.04}{\metre}=\qty{4.8}{\metre}$ in entrambi i casi.
+\end{esempio}
+
+\begin{osservazione}
+Entrambi i numeri di Reynolds superano i valori critici fissati nella~\eqref{l1126:eq:regimi}, eppure il testo chiede la lunghezza di moto laminare. La professoressa lo giustifica con un tubo estremamente liscio, per esempio di vetro: le asperità sono ciò che crea le perturbazioni da cui nasce la turbolenza, e in un tubo molto liscio il Reynolds critico sale anche a valori dell'ordine di \num{15000}. La scelta della relazione per la lunghezza d'ingresso va fatta conoscendo bene tutti i dati: che tubo è e come avviene il moto.
+\end{osservazione}
+
+\begin{daverificare}
+Il valore \num{15000} del Reynolds critico nei tubi molto lisci viene da un tratto della registrazione in parte rovinato (0:41:06). L'ordine di grandezza è plausibile, ma il numero esatto detto in aula non è certo.
+\end{daverificare}
+
+\begin{osservazione}
+Nei liquidi la viscosità diminuisce al crescere della temperatura, perché diventa più facile lo scorrimento relativo tra gli strati di fluido; lo si vede sulla viscosità dinamica, e l'effetto della temperatura sulla densità è molto più contenuto. Nei gas avviene il contrario: la viscosità nasce dall'interazione tra le molecole, che cresce con l'agitazione termica, quindi la viscosità aumenta con la temperatura.
+\end{osservazione}
+
+% =====================================================================
+\section{Perdita di carico in una condotta di ghisa}
+\label{l1126:sec:ghisa}
+
+\begin{esempio}[label=l1126:es:ghisa]{caduta di pressione in una condotta di ghisa}
+\consegna{1126-ghisa}
+
+\svolgimento
+
+\textbf{Strategia.} È un problema del primo tipo (\cref{l1125:sec:tipo1}): la velocità è nota, quindi lo è il numero di Reynolds, e il diagramma dà $f$ senza tentativi.
+
+\textbf{Regime.}
+\begin{equation}
+\Rey=\frac{VD}{\nu}=\frac{4\cdot\num{0.06}}{\num{8e-6}}=\num{3e4}:
+\end{equation}
+il moto è turbolento, quindi $f$ dipende da $\Rey$ e dalla scabrezza relativa.
+
+\textbf{Coefficiente di frizione.} Per la ghisa la scabrezza relativa è
+\begin{equation}
+\frac{\eps}{D}=\frac{\num{0.26}}{60}\simeq\num{0.0043}.
+\end{equation}
+Sul diagramma di Moody prendiamo la curva \num{0.0043} e la seguiamo fino a $\Rey=\num{3e4}$; il punto cade tra \num{0.03} e \num{0.04}, dove le linee sono a passi di \num{0.002}, e leggiamo
+\begin{equation}
+f\simeq\num{0.032}.
+\end{equation}
+
+\textbf{Caduta di pressione e perdita di carico.} In una condotta orizzontale $\Delta p=\gamma\,\hL$:
+\begin{gather}
+\Delta p=f\,\frac{L}{D}\,\frac{\rho V^{2}}{2}=\num{0.032}\cdot\frac{20}{\num{0.06}}\cdot\frac{900\cdot4^{2}}{2}\,\unit{\pascal}=\qty{76800}{\pascal},
+\\
+\hL=\frac{\Delta p}{\rho g}=\frac{\num{76800}}{900\cdot\num{9.81}}\,\unit{\metre}\simeq\qty{8.69}{\metre}.
+\end{gather}
+Non servono iterazioni: si itera solo quando l'incognita è la portata (o il diametro).
+\end{esempio}
+
+\begin{correzione}{V1}
+Negli appunti la formula di $\hL$ contiene al denominatore anche $900\cdot\num{9.81}$, residuo del calcolo di $\Delta p$: in aula la professoressa ha calcolato prima $\Delta p=\qty{76.8}{\kilo\pascal}$ e poi $\hL=\Delta p/(\rho g)$. Il valore finale, \qty{8.69}{\metre}, è corretto.
+\end{correzione}
+
+Lo stesso risultato si ottiene senza diagramma con la formula esplicita~\eqref{l1125:eq:swamee-jain}, che negli appunti compare accanto all'esempio:
+\begin{equation}
+\hL=\num{1.07}\,\frac{Q^{2}L}{g\,D^{5}}\left\{\ln\!\left[\frac{\eps}{\num{3.7}\,D}+\num{4.62}\left(\frac{\nu D}{Q}\right)^{\num{0.9}}\right]\right\}^{-2}.
+\end{equation}
+La professoressa la scrive per intero e conclude che il diagramma di Moody è più comodo; ne esistono due analoghe per la portata e per il diametro, le altre due tipologie di problemi.
+
+\begin{nota}
+Con $Q=V\pi D^2/4=\qty{0.0113}{\cubic\metre\per\second}$ la formula esplicita dà $\hL\simeq\qty{8.84}{\metre}$; Colebrook dà $f=\num{0.0322}$ e $\hL\simeq\qty{8.76}{\metre}$. La lettura sul diagramma è in accordo entro l'\qty{1}{\percent}.
+\end{nota}
+
+% =====================================================================
+\section{Perdite di carico concentrate}
+\label{l1126:sec:concentrate}
+
+Le perdite di carico calcolate finora sono \emph{distribuite}: dovute alla viscosità e alle componenti fluttuanti della velocità, che ostacolano il moto nella direzione media, si accumulano lungo tutta la condotta. A esse si aggiungono le perdite \emph{concentrate} (o localizzate), dovute alle discontinuità che la corrente incontra in punti precisi.
+
+\begin{definizione}[label=l1126:def:concentrate]{perdita di carico concentrata}
+Una perdita di carico concentrata si scrive
+\begin{equation}
+h_{\mathrm{L,conc}}=k\,\frac{V^{2}}{2g},
+\label{l1126:eq:concentrate}
+\end{equation}
+dove il coefficiente adimensionale $k$ dipende dal tipo di discontinuità.
+\end{definizione}
+
+Le discontinuità sono di vario tipo. All'imbocco la corrente passa dalla quiete del serbatoio al moto nella condotta; dove la sezione si restringe deve passare attraverso un passaggio più stretto; un gomito devia la corrente e ne modifica la quantità di moto; allo sbocco in un serbatoio il fluido, che ha una velocità, entra in una massa a velocità nulla. Valori tipici, usati nell'esempio che segue:
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+discontinuità & $k$ \\
+\midrule
+imbocco a spigolo vivo da un serbatoio & \num{0.5} \\
+sbocco in un serbatoio & \num{1} \\
+gomito & \num{0.64} \\
+valvola (quella dell'esempio) & \num{5.7} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{osservazione}
+Il valore 0,5 vale per tutti gli imbocchi a spigolo vivo; un imbocco molto smussato, arrotondato, ha un coefficiente più basso, mentre altre forme di imbocco possono averlo più alto (nel materiale distribuito in aula compare anche 0,8). Per le valvole bisogna vedere come sono fatte. Più dei numeri conta capire la fisica: perché una certa geometria dissipa più di un'altra.
+\end{osservazione}
+
+\begin{esame}
+All'esonero i valori di $k$ vengono forniti, salvo forse quelli di imbocco (0,5), sbocco (1) e gomito, che con un po' di esercizi si ricordano.
+\end{esame}
+
+\begin{esempio}[label=l1126:es:serbatoi]{dislivello tra due serbatoi}
+\consegna{1126-serbatoi}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[acqua] (0,0) rectangle (3,3);
+  \draw[serbatoio] (0,3.5) -- (0,0) -- (3,0) -- (3,0.1);
+  \draw[serbatoio] (3,0.5) -- (3,3.5);
+  \draw[pelolibero] (0,3) -- (3,3); \pic at (1.5,3) {pelo};
+  \node[sezione, label={[font=\small]above left:1}] at (2.2,3) {};
+  \node[font=\small, text=acquascura!80!black] at (1.5,1.5) {acqua a \qty{20}{\celsius}};
+  \fill[acqua] (3,0.1) rectangle (6.2,0.5);
+  \fill[acqua] (5.8,0.5) rectangle (6.2,-3.1);
+  \fill[acqua] (5.8,-3.1) rectangle (9,-2.7);
+  \draw[condotta] (3,0.5) -- (6.2,0.5) -- (6.2,-2.7) -- (9,-2.7);
+  \draw[condotta] (3,0.1) -- (5.8,0.1) -- (5.8,-3.1) -- (9,-3.1);
+  \pic at (4.2,0.3) {valvola};
+  \node[etichetta, anchor=south] at (4.2,0.65) {valvola};
+  \fill[acqua] (9,-3.5) rectangle (12,-1.6);
+  \draw[serbatoio] (9,-1.2) -- (9,-2.7);
+  \draw[serbatoio] (9,-3.1) -- (9,-3.5) -- (12,-3.5) -- (12,-1.2);
+  \draw[pelolibero] (9,-1.6) -- (12,-1.6); \pic at (10.5,-1.6) {pelo};
+  \node[sezione, label={[font=\small]above right:2}] at (11.2,-1.6) {};
+  \foreach \p in {(3,0.3),(4.2,0.3),(6,0.3),(6,-2.9),(9,-2.9)} \draw[colTur, thick] \p circle (0.3);
+  \draw[richiamo] (3,3) -- (13,3); \draw[richiamo] (12,-1.6) -- (13,-1.6);
+  \draw[quota] (12.8,3) -- node[right, etichetta] {$H$} (12.8,-1.6);
+  \draw[quota] (3,-0.4) -- node[below, etichetta] {\qty{20}{\metre}} (6,-0.4);
+  \draw[quota] (6.7,0.3) -- node[right, etichetta] {\qty{10}{\metre}} (6.7,-2.9);
+  \draw[quota] (6,-3.6) -- node[below, etichetta] {\qty{20}{\metre}} (9,-3.6);
+  \draw[flusso] (7.2,-2.9) -- (8.2,-2.9);
+  \node[etichetta, anchor=west, align=left] at (0,-1.4) {ferro battuto\\$D=\qty{10}{\centi\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: le sezioni 1 e 2 sui peli liberi, scelte per il bilancio dell'energia, e in rosso le cinque perdite concentrate (imbocco, valvola, due gomiti, sbocco).}
+\label{l1126:fig:serbatoi}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} Il dislivello è l'energia per unità di peso che la corrente perde tra i due peli liberi. Il bilancio dell'energia tra i peli liberi lo trasforma nella somma delle perdite: quelle distribuite lungo i \qty{50}{\metre} di condotta e le cinque concentrate segnate in figura.
+
+\textbf{Bilancio dell'energia.} Applichiamo l'equazione dell'energia in forma integrale~\eqref{l1125:eq:energia} tra la superficie libera del primo serbatoio (sezione di ingresso 1) e quella del secondo (sezione di uscita 2):
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}+\hL .
+\end{equation}
+Sui peli liberi $p_1=p_2=0$. Le velocità di abbassamento e di innalzamento dei peli liberi non sono nulle, altrimenti non ci sarebbe flusso, ma sono molto piccole, e i loro quadrati ancora di più: poniamo $V_1^2/2g\simeq V_2^2/2g\simeq0$. Resta
+\begin{equation}
+H=z_1-z_2=\hL=h_{\mathrm{L,dist}}+h_{\mathrm{L,conc}} .
+\end{equation}
+
+\textbf{Perdite distribuite.} Il diametro è costante, quindi la velocità e il numero di Reynolds sono gli stessi in tutti i tratti e basta un valore di $f$:
+\begin{gather}
+V=\frac{Q}{A}=\frac{\num{0.04}}{\pi\cdot\num{0.1}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{5.09}{\metre\per\second},
+\\
+\Rey=\frac{\num{5.09}\cdot\num{0.1}}{\num{e-6}}\simeq\num{5.1e5},
+\qquad
+\frac{\eps}{D}=\frac{\num{0.046}}{100}=\num{0.00046},
+\end{gather}
+e il coefficiente di frizione vale $f=\num{0.0173}$ (valore del libro).
+
+\textbf{Dislivello.} Mettendo in evidenza $V^2/2g$, con $L=20+10+20=\qty{50}{\metre}$:
+\begin{equation}
+\begin{split}
+H&=\frac{V^{2}}{2g}\left(f\,\frac{L}{D}+k_{\mathrm{entrata}}+k_{\mathrm{uscita}}+2\,k_{\mathrm{gomito}}+k_{\mathrm{valvola}}\right)\\
+&=\frac{\num{5.09}^{2}}{2\cdot\num{9.81}}\left(\num{0.0173}\cdot\frac{50}{\num{0.1}}+\num{0.5}+1+2\cdot\num{0.64}+\num{5.7}\right)\unit{\metre}\simeq\qty{22.6}{\metre}.
+\end{split}
+\end{equation}
+Le perdite distribuite valgono \qty{11.4}{\metre}, quelle concentrate \qty{11.2}{\metre}.
+\end{esempio}
+
+\begin{osservazione}
+Una condotta di \qty{50}{\metre} è corta: in questi casi le perdite concentrate sono dello stesso ordine di quelle distribuite. Le condotte reali sono in genere molto più lunghe e le perdite distribuite prevalgono nettamente. Se la condotta avesse tratti di diametro diverso, ogni tratto avrebbe la sua velocità e il suo numero di Reynolds, e per ciascuno si dovrebbe leggere un valore di $f$ diverso.
+\end{osservazione}
+
+\begin{nota}
+Il valore $f=\num{0.0173}$ è quello del libro, ottenuto con una formula e non con la lettura del diagramma; Colebrook dà $f=\num{0.0174}$ e $H=\qty{22.7}{\metre}$. Negli appunti le due perdite sono scritte $h_{\mathrm{LD}}$ e $h_{\mathrm{LC}}$; nel testo uso pedici per esteso per non confondere D con il diametro (N7).
+\end{nota}
+
+% =====================================================================
+\section{Altre formule per \texorpdfstring{$f$}{f} e per la cadente}
+\label{l1126:sec:altre-formule}
+
+Il diagramma di Moody è la rappresentazione grafica della formula di Colebrook, valida in moto turbolento per $\num{4000}<\Rey<\num{e7}$, che la professoressa detta solo per conoscenza:
+\begin{equation}
+\frac{1}{\sqrt f}=-2\log_{10}\!\left(\frac{\num{2.51}}{\Rey\sqrt f}+\frac{\eps/D}{\num{3.71}}\right).
+\label{l1126:eq:colebrook}
+\end{equation}
+È una relazione implicita, con $f$ da entrambe le parti, e va risolta per iterazioni. Ne esiste una versione esplicita semplificata, valida nello stesso campo,
+\begin{equation}
+\frac{1}{\sqrt f}=-2\log_{10}\!\left(\frac{\eps/D}{\num{3.7}}+\frac{\num{5.74}}{\Rey^{\num{0.9}}}\right).
+\label{l1126:eq:f-esplicita}
+\end{equation}
+
+\begin{daverificare}
+Nella registrazione il coefficiente della~\eqref{l1126:eq:f-esplicita} sembra ``5,8''; la forma nota in letteratura (Swamee--Jain) ha \num{5.74}, che ho riportato.
+\end{daverificare}
+
+Per i tubi lisci gli appunti riportano la \emph{formula di Blasius}:
+\begin{equation}
+f=\num{0.316}\,\Rey^{-\num{0.25}} .
+\label{l1126:eq:blasius}
+\end{equation}
+
+\begin{nota}
+La formula di Blasius non compare nella registrazione (cade probabilmente nella pausa). Vale per tubi lisci all'incirca per $\num{4000}<\Rey<\num{e5}$: in quel campo si discosta dalla curva dei tubi lisci di Colebrook di meno del \qty{2}{\percent} (per esempio \num{0.0316} contro \num{0.0309} a $\Rey=\num{e4}$).
+\end{nota}
+
+Un'altra famiglia di formule dà direttamente la cadente $J$ della~\eqref{l1126:eq:cadente}:
+\begin{equation}
+\hL=J\,L,\qquad J=\frac{V^{2}}{C^{2}\Rh},
+\label{l1126:eq:chezy}
+\end{equation}
+dove $\Rh$ è il raggio idraulico, rapporto tra l'area della sezione e il perimetro bagnato (per un condotto circolare pieno $\Rh=D/4$), e $C$ è un coefficiente che si calcola con diverse formulazioni (di Bazin, di Kutter, di Gauckler--Strickler) a seconda del materiale.
+
+\begin{osservazione}
+Il numero di formulazioni per $f$ e per $J$ mostra quanto il problema sia stato studiato. Nessuna va ricordata a memoria: se servirà, sarà data nel testo. Va invece capito il significato fisico di $J$: se la condotta è lunga $L$ e la perdita di carico dall'inizio alla fine è $\hL$, $J=\hL/L$ è la pendenza della linea che descrive il carico totale lungo la condotta. La professoressa preferisce comunque l'uso del diagramma di Moody.
+\end{osservazione}
+
+\begin{esame}
+All'esonero capiteranno tre tipi di esercizi: perdite di carico con il diagramma di Moody, applicazioni del teorema di Bernoulli e applicazioni dell'equazione della quantità di moto in forma integrale.
+\end{esame}
+
+% =====================================================================
+\section{Serbatoio con condotta e ugello}
+\label{l1126:sec:ugello}
+
+\begin{esempio}[label=l1126:es:ugello]{portata da un serbatoio attraverso una condotta con ugello}
+\consegna{1126-ugello}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % serbatoio (la condotta esce dalla parete destra, vicino al fondo)
+  \fill[acqua] (0,0) rectangle (3,3.2);
+  \draw[serbatoio] (0,3.7) -- (0,0) -- (3,0) -- (3,0.15);
+  \draw[serbatoio] (3,0.75) -- (3,3.7);
+  \draw[pelolibero] (0,3.2) -- (3,3.2); \pic at (1.2,3.2) {pelo};
+  \node[sezione, label={[font=\small]above:1}] at (1.9,3.2) {};
+  % condotta di diametro D1, restringimento e breve tratto di diametro D2
+  \fill[acqua] (3,0.15) rectangle (8,0.75);
+  \fill[acqua] (8,0.15) -- (8.4,0.3) -- (9,0.3) -- (9,0.6) -- (8.4,0.6) -- (8,0.75) -- cycle;
+  \draw[condotta] (3,0.75) -- (8,0.75) -- (8.4,0.6) -- (9,0.6);
+  \draw[condotta] (3,0.15) -- (8,0.15) -- (8.4,0.3) -- (9,0.3);
+  \draw[asse] (2.6,0.45) -- (9.8,0.45);
+  \node[sezione, label={[font=\small, fill=acqua, inner sep=1pt]above right:2}] at (3.1,0.45) {};
+  \node[sezione, label={[font=\small]above right:3}] at (9,0.45) {};
+  \draw[acquascura, very thick] (9,0.38) -- (9.8,0.38) (9,0.52) -- (9.8,0.52);
+  % diametri, come negli appunti: una freccia sopra e una sotto
+  \draw[freccia] (5.5,1.3) -- (5.5,0.8);
+  \draw[freccia] (5.5,-0.45) node[below, etichetta] {$D_1=\qty{200}{\milli\metre}$} -- (5.5,0.1);
+  \draw[freccia] (8.7,1.15) -- (8.7,0.65);
+  \draw[freccia] (8.7,-0.45) node[below, etichetta] {$D_2=\qty{100}{\milli\metre}$} -- (8.7,0.25);
+  % scabrezza
+  \draw[freccia] (7.1,1.3) node[above, etichetta] {$\eps=\qty{0.8}{\milli\metre}$} -- (6.8,0.8);
+  % dati non disegnati negli appunti: lunghezza e dislivello
+  \node[etichetta, anchor=south] at (4.3,0.8) {$L=\qty{300}{\metre}$};
+  \draw[richiamo] (3,3.2) -- (10.6,3.2);
+  \draw[quota] (10.4,3.2) -- node[right, etichetta] {\qty{20}{\metre}} (10.4,0.45);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: 1 pelo libero, 2 imbocco della condotta, 3 sezione di sbocco. Lunghezze non in scala: la condotta è lunga \qty{300}{\metre}.}
+\label{l1126:fig:ugello}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} Il dislivello di \qty{20}{\metre} si spende in perdite e nell'energia cinetica del getto. Scriviamo l'energia in due tratti: da 1 a 2 per la pressione all'imbocco, da 2 a 3 con le perdite. La continuità lega $V_3$ a $V_2$, e resta una sola incognita, $V_2$. Il numero di Reynolds non è noto, quindi partiamo da $f$ del moto pienamente turbolento.
+
+\textbf{Da 1 a 2.} Le sezioni 1 e 2 sono superfici del volume di controllo (il pelo libero e la sezione d'imbocco), indicate in figura con il loro baricentro. Tra 1 e 2 poniamo nulle le perdite di carico, che mettiamo nel tratto di condotta, e nulle la pressione e la velocità in 1. La velocità in 2 non è nulla, ma per ora la si trascura rispetto ai \qty{20}{\metre} di dislivello, come si era fatto in un esercizio precedente in cui la portata era misurata con un recipiente; lo si controllerà alla fine. Allora
+\begin{equation}
+p_2=(z_1-z_2)\,\gamma-\frac{V_2^{2}}{2g}\,\gamma\simeq(z_1-z_2)\,\gamma=20\cdot\num{9810}\,\unit{\pascal}=\qty{196200}{\pascal}.
+\end{equation}
+
+\textbf{Da 2 a 3.} La condotta è orizzontale e in 3 il getto è in atmosfera ($p_3=0$):
+\begin{equation}
+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}=\frac{V_3^{2}}{2g}+\hL,
+\qquad
+\hL=f\,\frac{L}{D_1}\,\frac{V_2^{2}}{2g}+\num{0.5}\,\frac{V_2^{2}}{2g}+\num{0.3}\,\frac{V_2^{2}}{2g},
+\end{equation}
+con $k_{\mathrm{entrata}}=\num{0.5}$ e $k_{\mathrm{restringimento}}=\num{0.3}$. La continuità lega le due velocità:
+\begin{equation}
+V_2A_2=V_3A_3
+\quad\Longrightarrow\quad
+V_3=V_2\left(\frac{D_1}{D_2}\right)^{2}=4\,V_2 .
+\end{equation}
+Sostituendo, l'unica incognita è $V_2$:
+\begin{gather}
+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}=\frac{16\,V_2^{2}}{2g}+f\,\frac{L}{D_1}\,\frac{V_2^{2}}{2g}+\num{0.5}\,\frac{V_2^{2}}{2g}+\num{0.3}\,\frac{V_2^{2}}{2g},
+\\
+V_2=\sqrt{\frac{2g\,p_2/\gamma}{16+\num{0.5}+\num{0.3}-1+f\,L/D_1}} .
+\label{l1126:eq:ugello-V2}
+\end{gather}
+
+\textbf{Coefficiente di frizione.} Manca la velocità e quindi il numero di Reynolds; con $\eps/D_1=\num{0.8}/200=\num{0.004}$ supponiamo di essere in moto completamente turbolento e leggiamo sul tratto orizzontale della curva $f=\num{0.028}$.
+
+\textbf{Risultato.}
+\begin{equation}
+V_2=\sqrt{\frac{2\cdot\num{9.81}\cdot20}{\num{15.8}+\num{0.028}\cdot300/\num{0.2}}}\,\unit{\metre\per\second}\simeq\qty{2.61}{\metre\per\second},
+\qquad
+Q=V_2\,\frac{\pi D_1^{2}}{4}\simeq\qty{0.082}{\cubic\metre\per\second}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V2, N3, N5}
+Negli appunti, nel denominatore della~\eqref{l1126:eq:ugello-V2} scritta con tutti i termini divisi per $2g$, all'ultimo termine $f\,L/D$ manca $/2g$; con quella scrittura non si otterrebbe \qty{2.61}{\metre\per\second}. I diametri sono indicati con $\phi_1$, $\phi_2$, e la lunghezza di \qty{300}{\metre} è scritta più in alto, accanto alla formula di Blasius: appartiene a questo esempio.
+\end{correzione}
+
+\begin{nota}
+La registrazione si interrompe mentre in aula si verifica il valore di $f$, con $\Rey=\num{2.61}\cdot\num{0.2}/\num{1.3e-6}\simeq\num{4.0e5}$ (la viscosità usata corrisponde ad acqua a circa \qty{10}{\celsius}). Con $\eps/D_1=\num{0.004}$ Colebrook dà $f=\num{0.0287}$, molto vicino a \num{0.028}: l'ipotesi di moto completamente turbolento regge e non serve iterare. Il termine trascurato tra 1 e 2 vale $V_2^2/2g\simeq\qty{0.35}{\metre}$, meno del \qty{2}{\percent} del dislivello; scrivendo il bilancio direttamente da 1 a 3 si ottiene $Q\simeq\qty{0.081}{\cubic\metre\per\second}$.
+\end{nota}
+
+% =====================================================================
+\section{Equazione della quantità di moto: spinta su un gomito}
+\label{l1126:sec:gomito}
+
+\begin{nota}
+Questa sezione non ha registrazione: è ricostruita solo dagli appunti, senza spiegazioni della professoressa.
+\end{nota}
+
+L'ultimo esercizio applica l'equazione della quantità di moto in forma integrale a un gomito riduttore.
+
+\begin{esempio}[label=l1126:es:gomito]{spinta su un gomito riduttore}
+\consegna{1126-gomito}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \path[fill=acqua] (0,-0.3) -- (1.5,-0.3) arc[start angle=-90, end angle=0, radius=2.9] -- (4.05,3.3) -- (4.05,4.2) -- (3.35,4.2) -- (3.35,3.3) -- (3.0,2.6) arc[start angle=0, end angle=-90, radius=1.5] -- (0,1.1) -- cycle;
+  \draw[parete] (0,-0.3) -- (1.5,-0.3) arc[start angle=-90, end angle=0, radius=2.9] -- (4.05,3.3) -- (4.05,4.2);
+  \draw[parete] (0,1.1) -- (1.5,1.1) arc[start angle=-90, end angle=0, radius=1.5] -- (3.35,3.3) -- (3.35,4.2);
+  \draw[volumecontrollo] (0,-0.3) -- (0,1.1) (3.35,4.2) -- (4.05,4.2);
+  \node[etichetta, anchor=north] at (0,-0.35) {$A_1$};
+  \node[etichetta, anchor=east] at (3.3,4.2) {$A_2$};
+  % superficie laterale: richiamo dalla parete esterna, lontano dalla spinta
+  \draw[richiamo] (4.22,1.6) -- (4.7,1.6) node[right, etichetta] {$A_3$};
+  \draw[flusso, colLam] (-1.5,0.4) -- (-0.25,0.4) node[midway, above, etichetta, text=colLam] {$V_1$};
+  \draw[flusso, colLam] (3.7,4.7) -- (3.7,5.6) node[midway, right, etichetta, text=colLam] {$V_2$};
+  % forze di pressione: frecce dentro le sezioni, etichette lontane dalle pareti
+  \draw[forza] (0.12,0.4) -- (0.8,0.4);
+  \node[font=\small, anchor=south] at (0.46,0.47) {$\Pi_1$};
+  \draw[forza] (3.7,4.12) -- (3.7,3.5);
+  \draw[richiamo] (3.78,3.8) -- (4.45,3.8) node[right, font=\small] {$\Pi_2$};
+  % spinta del fluido sul gomito, applicata alla parete esterna (circa 15 gradi sotto x)
+  \draw[spinta] (3.55,0.55) -- ++(-15:1.4) node[right, font=\small, text=colTur] {$\vec S$};
+  \draw[quota] (1.15,-0.3) -- node[right, etichetta] {$D_1$} (1.15,1.1);
+  \draw[richiamo] (4.05,4.2) -- (4.05,4.55) (3.35,4.2) -- (3.35,4.55);
+  \draw[quota] (3.35,4.45) -- (4.05,4.45) node[right, etichetta] {$D_2$};
+  \begin{scope}[shift={(-1.6,2.6)}]
+    \draw[freccia] (0,0) -- (0.9,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.9) node[above, etichetta] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: il gomito visto dall'alto, con il volume di controllo (sezioni $A_1$, $A_2$ e superficie laterale $A_3$), gli assi, le forze di pressione sulle sezioni e la spinta $\vec S$ del fluido sul gomito.}
+\label{l1126:fig:gomito}
+\end{minipage}
+\end{center}
+
+Prendiamo come volume di controllo il fluido contenuto nel gomito, con sezione d'ingresso $A_1$, sezione d'uscita $A_2$ e superficie laterale $A_3$ a contatto con la parete; l'asse $x$ è nel verso della corrente in ingresso, l'asse $y$ in quello della corrente in uscita.
+
+\textbf{Strategia.} La spinta è la reazione della forza che la parete esercita sul fluido, e questa forza compare nel bilancio della quantità di moto insieme alle forze di pressione sulle due sezioni. Le grandezze in ingresso sono note; in uscita la velocità viene dalla continuità e la pressione da Bernoulli. Poi scriviamo il bilancio per componenti.
+
+\textbf{Equazione della quantità di moto.} Sul volume di controllo agiscono il peso $\vec G$, le forze di pressione $\vec\Pi_1$ e $\vec\Pi_2$ sulle sezioni di ingresso e di uscita e la forza $\vec\Pi_3$ che la parete esercita sul fluido; in moto stazionario la loro somma uguaglia il flusso netto di quantità di moto uscente:
+\begin{equation}
+\vec G+\vec\Pi_1+\vec\Pi_2+\vec\Pi_3=-\rho\,\vec V_1\,V_1A_1+\rho\,\vec V_2\,V_2A_2,
+\qquad
+\lvert\vec\Pi_1\rvert=p_1A_1,\quad \lvert\vec\Pi_2\rvert=p_2A_2 .
+\label{l1126:eq:qdm}
+\end{equation}
+La spinta del fluido sul gomito è la reazione della forza della parete sul fluido:
+\begin{equation}
+\vec S=-\vec\Pi_3 .
+\end{equation}
+Il gomito giace in un piano orizzontale, come si vede nella vista in prospettiva di \cref{l1126:fig:gomito-3d}: tutto l'asse sta nel piano $xy$, quindi le sezioni 1 e 2 sono alla stessa quota, $z_1=z_2$, e il peso $\vec G$, diretto lungo $-z$, è normale al piano e non entra nelle componenti $x$ e $y$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\pgfmathsetmacro{\Rc}{0.45}% raggio dell'asse della curva
+\begin{axis}[
+  hide axis, view={-32}{30},
+  unit vector ratio=1 1 1, width=11cm,
+  xmin=-0.95, xmax=0.85, ymin=-0.35, ymax=1.05, zmin=-0.42, zmax=0.42,
+  clip=false,
+  colormap={gomito}{color=(acquascura!85) color=(acqua!75!acquascura) color=(acqua)},
+  point meta=z, shader=interp,
+]
+  % piano orizzontale xy, alla quota dell'asse
+  \filldraw[fill=gray!14, draw=gray!60] (-0.9,-0.32,0) -- (0.8,-0.32,0) -- (0.8,1.0,0) -- (-0.9,1.0,0) -- cycle;
+  % tubo in un solo pezzo, cosi l'ordinamento in profondita vale per tutto:
+  % t in [0,1] ingresso (D1 = 0,30 m), [1,2] curva con D che passa a 0,15 m, [2,3] uscita
+  \addplot3[surf, z buffer=sort, domain=0:3, y domain=0:360, samples=61, samples y=36]
+    ({\Rc*cos(-90+90*min(max(x-1,0),1)) - 0.6*(1-min(x,1))
+      + (0.15-0.075*min(max(x-1,0),1))*cos(y)*cos(-90+90*min(max(x-1,0),1))},
+     {\Rc+\Rc*sin(-90+90*min(max(x-1,0),1)) + 0.4*max(x-2,0)
+      + (0.15-0.075*min(max(x-1,0),1))*cos(y)*sin(-90+90*min(max(x-1,0),1))},
+     {(0.15-0.075*min(max(x-1,0),1))*sin(y)});
+  % sezioni A1 e A2
+  \addplot3[thick, domain=0:360, samples=50, samples y=1, point meta=none, colTur]
+    ({-0.6}, {0.15*cos(x)}, {0.15*sin(x)});
+  \addplot3[thick, domain=0:360, samples=50, samples y=1, point meta=none, colTur]
+    ({\Rc+0.075*cos(x)}, {\Rc+0.4}, {0.075*sin(x)});
+  % asse del gomito, tutto nel piano z = 0
+  \addplot3[asse, thick, draw=black!70, domain=-90:0, samples=30, samples y=1, point meta=none]
+    ({\Rc*cos(x)}, {\Rc+\Rc*sin(x)}, {0});
+  \draw[asse, thick, draw=black!70] (-0.6,0,0) -- (0,0,0) (\Rc,\Rc,0) -- (\Rc,\Rc+0.4,0);
+  \node[circle, fill=colTur, inner sep=1.2pt] at (-0.6,0,0) {};
+  \node[circle, fill=colTur, inner sep=1.2pt] at (\Rc,\Rc+0.4,0) {};
+  \node[font=\small, text=colTur, anchor=south east] at (-0.6,0,0.15) {$A_1$};
+  \node[font=\small, text=colTur, anchor=west] at (\Rc+0.08,\Rc+0.4,0) {$A_2$};
+  % versi del moto
+  \draw[flusso] (-0.92,0,0) -- (-0.66,0,0) node[pos=0.3, below, font=\small] {$V_1$};
+  \draw[flusso] (\Rc,\Rc+0.45,0) -- (\Rc,\Rc+0.68,0) node[left, font=\small] {$V_2$};
+  % peso: normale al piano, verso -z
+  \node[circle, fill=black, inner sep=1pt] at (0.318,0.132,0) {};
+  \draw[forza] (0.318,0.132,0) -- (0.318,0.132,-0.42) node[below, font=\small] {$\vec G$};
+  % terna di riferimento
+  \draw[freccia] (0.44,-0.14,0) -- (0.67,-0.14,0) node[right, etichetta] {$x$};
+  \draw[freccia] (0.44,-0.14,0) -- (0.44,0.09,0) node[above right, etichetta, inner sep=1pt] {$y$};
+  \draw[freccia] (0.44,-0.14,0) -- (0.44,-0.14,0.25) node[above, etichetta] {$z$};
+  \node[etichetta, anchor=west] at (-0.80,0.97,0) {piano orizzontale $xy$ ($z=0$)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il gomito in prospettiva. L'asse (tratto-punto) giace tutto nel piano orizzontale $xy$, i baricentri delle sezioni $A_1$ e $A_2$ sono alla stessa quota e il peso $\vec G$ è normale al piano.}
+\label{l1126:fig:gomito-3d}
+\end{minipage}
+\end{center}
+
+\textbf{Pressione in uscita.} Per trovare $p_2$ usiamo Bernoulli tra 1 e 2, sullo stesso piano orizzontale ($\Delta z=0$), con
+\begin{gather}
+V_2=\left(\frac{D_1}{D_2}\right)^{2}V_1=4\,V_1=\qty{8}{\metre\per\second},
+\\
+\frac{p_2}{\gamma}=\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}-\frac{16\,V_1^{2}}{2g}
+\quad\Longrightarrow\quad
+p_2=p_1-\frac{15}{2}\,\rho V_1^{2}=\qty{270}{\kilo\pascal}.
+\end{gather}
+
+\textbf{Componenti.} Con $A_1=\pi D_1^2/4=\qty{0.0707}{\square\metre}$ e $A_2=\pi D_2^2/4=\qty{0.0177}{\square\metre}$. Lungo $x$ entra solo il flusso della sezione 1 e agisce solo $\Pi_1$; lungo $y$ esce solo il flusso della sezione 2 e agisce $\Pi_2$, diretta verso il fluido, cioè nel verso $-y$:
+\begin{align}
+x)&\quad p_1A_1+\Pi_{3x}=-\rho V_1^{2}A_1
+&&\Longrightarrow\quad S_x=-\Pi_{3x}=p_1A_1+\rho V_1^{2}A_1\simeq\qty{21.5}{\kilo\newton},\\
+y)&\quad -p_2A_2+\Pi_{3y}=\rho V_2^{2}A_2
+&&\Longrightarrow\quad S_y=-\Pi_{3y}=-p_2A_2-\rho V_2^{2}A_2\simeq\qty{-5.90}{\kilo\newton}.
+\end{align}
+\end{esempio}
+
+\begin{correzione}{V3, N6}
+Negli appunti $S_y=-\num{5.93}$, senza unità. Con i dati: $S_y=-(\num{270000}+1000\cdot8^{2})\cdot\num{0.01767}\,\unit{\newton}\simeq\qty{-5.90}{\kilo\newton}$. Il segno negativo indica che la componente $y$ della spinta è diretta nel verso $-y$, opposto a quello della corrente in uscita.
+\end{correzione}
+
+\begin{nota}
+Il modulo della spinta è $S=\sqrt{S_x^2+S_y^2}\simeq\qty{22.3}{\kilo\newton}$, inclinato di circa \ang{15} sotto l'asse $x$, come in \cref{l1126:fig:gomito}. La componente $x$ è la più grande perché la sezione d'ingresso è quattro volte quella d'uscita e la pressione è alta: il contributo $p_1A_1=\qty{21.2}{\kilo\newton}$ prevale su quello della quantità di moto, $\rho V_1^2A_1=\qty{0.28}{\kilo\newton}$.
+\end{nota}

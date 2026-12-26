@@ -1,0 +1,699 @@
+% =====================================================================
+%  Lezione del 25 novembre 2026
+%  Fonti: Lezione_25_Novembre/Lezione.pdf (appunti), trascrizione corretta,
+%         verifica_25_novembre.md (correzioni V1-V12, N1-N12, T1-T9).
+%  I due esercizi sopra la data (viscosimetro e venturimetro, V1-V3, N1-N3)
+%  sono stati svolti il 19/11 e stanno nel capitolo 2026-11-19.tex (7/12).
+%  Etichette con prefisso l1125:
+% =====================================================================
+\lezione{25 novembre}{Moto turbolento e diagramma di Moody}
+\label{l1125:cap}
+
+Nelle condotte reali il moto è quasi sempre turbolento, e per il moto turbolento non abbiamo una formula per il coefficiente di frizione come $f=64/\Rey$. Questa lezione spiega da dove nasce la turbolenza e come si ricava $f$ dal diagramma di Moody. Procede così:
+\begin{enumerate}
+\item il richiamo dell'equazione dell'energia con le perdite di carico e dei risultati del moto laminare (\cref{l1125:sec:richiami});
+\item il moto turbolento: profilo di velocità, scabrezza, esperimento di Reynolds, diagramma di Moody (\cref{l1125:sec:turbolento});
+\item i tre problemi che si risolvono con il diagramma: perdita di carico, portata, diametro (\cref{l1125:sec:applicazioni}).
+\end{enumerate}
+
+% =====================================================================
+\section{Richiami: perdite di carico e moto laminare}
+\label{l1125:sec:richiami}
+
+La professoressa apre la lezione riprendendo l'equazione dell'energia in forma integrale (\cref{l1118:sec:energia}), scritta per un volume di controllo con una sezione di ingresso 1 e una di uscita 2:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}+\hL .
+\label{l1125:eq:energia}
+\end{equation}
+La forma ricorda il teorema di Bernoulli, ma 1 e 2 non sono due punti di una traiettoria: sono le sezioni con cui il fluido entra ed esce dal volume di controllo. Il termine $\hL$ raccoglie le perdite di carico tra le due sezioni. In un esempio precedente, un serbatoio con una perdita concentrata, era stato quantificato come $k\,V^{2}/2g$, con il coefficiente $k$ assegnato dal testo.
+
+\textbf{Perdite distribuite.} Le perdite che si accumulano lungo una condotta, dovute alla viscosità e quindi all'azione resistente della parete sul fluido, sono le \emph{perdite di carico distribuite}. Per un condotto circolare si esprimono con la formula di Darcy--Weisbach.
+
+\begin{risultato}[label=l1125:ris:darcy]{formula di Darcy--Weisbach}
+\begin{equation}
+\hL=f\,\frac{L}{D}\,\frac{V^{2}}{2g},
+\label{l1125:eq:darcy}
+\end{equation}
+dove $L$ è la lunghezza del condotto, $D$ il diametro, $V$ la velocità media e $f$ il \emph{coefficiente di frizione} (indice di resistenza), adimensionale. In moto laminare $f$ si ricava per via analitica dal profilo parabolico di velocità:
+\begin{equation}
+f=\frac{64}{\Rey}.
+\label{l1125:eq:f-laminare}
+\end{equation}
+\end{risultato}
+
+\textbf{Il confronto con le perdite concentrate.} Confrontata con $k\,V^{2}/2g$, la~\eqref{l1125:eq:darcy} mostra che per le perdite distribuite il ruolo di $k$ è svolto da $f\,L/D$, che tiene conto della lunghezza e del diametro della condotta.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={5}{0.6}};
+  \draw[asse] (-0.4,0) -- (5.4,0);
+  \node[sezione, label={[font=\small]below left:1}] at (0.15,0) {};
+  \node[sezione, label={[font=\small]below:2}] at (5,0) {};
+  \draw[quota] (0,1.0) -- node[above, etichetta] {$L$} (5,1.0);
+  \draw[quota] (5.5,-0.6) -- node[right, etichetta] {$D$} (5.5,0.6);
+  \draw[flusso] (1.8,0) -- (3.2,0) node[midway, above, etichetta] {$V$};
+\end{tikzpicture}
+\caption{Tratto di condotta di lunghezza $L$ e diametro $D$ a cui si applica la formula di Darcy--Weisbach.}
+\label{l1125:fig:tratto}
+\end{figure}
+
+\textbf{Perdita di carico e caduta di pressione.} In un condotto a sezione costante $V_1=V_2$ e i termini cinetici della~\eqref{l1125:eq:energia} si elidono:
+\begin{equation}
+\hL=\frac{p_1-p_2}{\gamma}+z_1-z_2 .
+\label{l1125:eq:hL-pressioni}
+\end{equation}
+Se il condotto è orizzontale $z_1=z_2$ e la perdita di carico coincide con la caduta di pressione divisa per $\gamma$; se invece il condotto sale o scende, il dislivello $z_1-z_2$ va messo in conto.
+
+\textbf{Lunghezza d'ingresso.} La trattazione del moto laminare vale per moto \emph{pienamente sviluppato}. All'uscita da un serbatoio il profilo di velocità è quasi uniforme e si modifica nei primi metri per l'interazione con la parete; solo oltre una distanza $\LE$, la lunghezza d'ingresso, il profilo non cambia più finché non cambiano le condizioni al contorno. Per il moto laminare
+\begin{equation}
+\frac{\LE}{D}=\num{0.065}\,\Rey ,
+\label{l1125:eq:LE}
+\end{equation}
+relazione empirica, ricavata da molti esperimenti al variare del numero di Reynolds e non da una trattazione della fisica del fenomeno.
+
+\begin{correzione}{N6}
+Negli appunti la nota ``(turbolento $\Rey>2000$)'' è scritta sulla stessa riga della~\eqref{l1125:eq:LE} e sembra riferirsi a essa. La~\eqref{l1125:eq:LE} vale invece per il moto laminare; la nota annuncia l'argomento successivo.
+\end{correzione}
+
+% =====================================================================
+\section{Il moto turbolento}
+\label{l1125:sec:turbolento}
+
+Il moto laminare in una condotta, nelle condizioni ordinarie di esercizio, è raro: i risultati appena richiamati valgono per un sottoinsieme limitato di casi. Nelle condotte il regime è quasi sempre turbolento, con un numero di Reynolds maggiore di 2000 e in pratica molto maggiore.
+
+% ---------------------------------------------------------------------
+\subsection{Profilo di velocità}
+\label{l1125:sec:profilo}
+
+La prima cosa che cambia è la forma del profilo. In moto turbolento il profilo non è parabolico: la velocità si annulla alla parete, cresce in fretta in uno strato sottile e poi resta pressoché costante su gran parte della sezione (\cref{l1125:fig:profili}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[grafico, width=7.5cm, height=6.5cm,
+    xmin=0, xmax=1.35, ymin=-1.25, ymax=1.3,
+    xtick=\empty, ytick={-1,0,1}, yticklabels={$-R_0$,$0$,$R_0$},
+    xlabel={$u$}, ylabel={$r$}, axis x line=middle, axis y line=left,
+    xlabel style={anchor=west}, ylabel style={rotate=-90},
+    clip=false]
+  \addplot[pattern=north east lines, pattern color=gray!60, draw=none] coordinates {(0,1) (1.3,1) (1.3,1.08) (0,1.08)} -- cycle;
+  \addplot[pattern=north east lines, pattern color=gray!60, draw=none] coordinates {(0,-1) (1.3,-1) (1.3,-1.08) (0,-1.08)} -- cycle;
+  \draw[thick] (axis cs:0,1) -- (axis cs:1.3,1);
+  \draw[thick] (axis cs:0,-1) -- (axis cs:1.3,-1);
+  \addplot[laminare, domain=-1:1, samples=81, variable=t] ({1-t^2},{t});
+  \addplot[turbolento, dashed, domain=-0.999:0.999, samples=161, variable=t] ({0.88*(1-abs(t))^(1/7)},{t});
+  \node[etichetta, text=colLam, anchor=west] at (axis cs:0.08,0.42) {laminare};
+  \node[etichetta, text=colTur, anchor=west] at (axis cs:0.92,-0.55) {turbolento};
+\end{axis}
+\end{tikzpicture}
+\caption{Profili di velocità in una condotta di raggio $R_0$: parabolico in moto laminare, quasi uniforme tranne vicino alle pareti in moto turbolento. Andamento qualitativo.}
+\label{l1125:fig:profili}
+\end{figure}
+
+\begin{correzione}{N5}
+Nello schizzo degli appunti l'asse verticale è etichettato ``$V$''; è la coordinata radiale $r$, da $-R_0$ a $R_0$, come dice la professoressa in aula.
+\end{correzione}
+
+\textbf{Perché basta la velocità media.} Questa forma giustifica l'ipotesi di moto uniforme usata fin qui per risolvere i problemi: a parte il tratto vicino alla parete, la velocità è quasi la stessa in tutta la sezione e per le perdite di carico basta conoscere la velocità media.
+
+\textbf{Niente formula esatta per $f$.} Per il moto turbolento non esiste una trattazione analitica analoga a quella del moto laminare. Il problema è generale: la turbolenza ha carattere aleatorio e il campo di velocità non si può determinare punto per punto. Procediamo quindi per via empirica, come per la lunghezza d'ingresso: i profili di velocità turbolenti sono stati misurati in un numero elevatissimo di esperimenti. Per le perdite di carico la formula di Darcy--Weisbach~\eqref{l1125:eq:darcy} resta valida, ma $f$ non ha più un'espressione esatta come la~\eqref{l1125:eq:f-laminare}: dipende sia dalle caratteristiche della condotta sia dal numero di Reynolds, e si ricava dal \emph{diagramma di Moody} (\cref{l1125:sec:moody}).
+
+% ---------------------------------------------------------------------
+\subsection{Scabrezza relativa}
+\label{l1125:sec:scabrezza}
+
+Ingrandita, la superficie interna di una condotta non è liscia ma presenta asperità, diverse da punto a punto. Se ne dà una misura media.
+
+\begin{definizione}[label=l1125:def:scabrezza]{scabrezza relativa}
+La \emph{scabrezza} $\eps$ è l'altezza media delle asperità della parete interna di una condotta; si misura in millimetri ed è tabulata in letteratura per i materiali con cui si costruiscono le tubazioni. La \emph{scabrezza relativa} è il rapporto adimensionale
+\begin{equation}
+\frac{\eps}{D}.
+\end{equation}
+\end{definizione}
+
+\textbf{Come le asperità innescano la turbolenza.} Le asperità sono uno dei fattori che innescano la turbolenza. Una particella che incontra un'asperità, per superare l'ostacolo, si stacca dalla traiettoria rettilinea che seguiva e acquista una componente di velocità in una direzione diversa da quella del moto (\cref{l1125:fig:asperita}). Se la velocità è bassa o la viscosità elevata, la corrente riassorbe questa deviazione e riporta la particella nella direzione del moto; se la velocità è elevata, la perturbazione si amplifica e il moto diventa turbolento.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (8.6,2.2);
+  \fill[pattern=north east lines, pattern color=gray!70] (0,0.00) -- (0.4,0.24) -- (0.8,0.06) -- (1.2,0.40) -- (1.6,0.10) -- (2.0,0.32) -- (2.4,0.04) -- (2.8,0.28) -- (3.2,0.08) -- (3.55,0.84) -- (3.9,0.12) -- (4.3,0.36) -- (4.7,0.06) -- (5.1,0.30) -- (5.5,0.10) -- (5.9,0.40) -- (6.3,0.04) -- (6.7,0.28) -- (7.1,0.12) -- (7.5,0.34) -- (7.9,0.06) -- (8.3,0.26) -- (8.6,0.10) -- (8.6,-0.35) -- (0,-0.35) -- cycle;
+  \draw[parete, line width=0.9pt] (0,0.00) -- (0.4,0.24) -- (0.8,0.06) -- (1.2,0.40) -- (1.6,0.10) -- (2.0,0.32) -- (2.4,0.04) -- (2.8,0.28) -- (3.2,0.08) -- (3.55,0.84) -- (3.9,0.12) -- (4.3,0.36) -- (4.7,0.06) -- (5.1,0.30) -- (5.5,0.10) -- (5.9,0.40) -- (6.3,0.04) -- (6.7,0.28) -- (7.1,0.12) -- (7.5,0.34) -- (7.9,0.06) -- (8.3,0.26) -- (8.6,0.10);
+  \draw[traiettoria] (0.3,1.05) -- (2.9,1.05) .. controls (3.4,1.05) and (3.6,1.35) .. (4.1,1.65) .. controls (4.5,1.85) and (4.9,1.95) .. (5.6,1.97);
+  \draw[colTur, thin, dashed] (2.9,1.05) -- (6,1.05);
+  \node[etichetta, text=colTur, anchor=west, align=left] at (5.8,1.6) {la particella si stacca\\dalla traiettoria rettilinea};
+  \draw[richiamo, dashed] (6.9,0.04) -- (9.3,0.04);
+  \draw[richiamo, dashed] (6.9,0.32) -- (9.3,0.32);
+  \draw[quota] (9.1,0.04) -- (9.1,0.32);
+  \node[etichetta, anchor=west] at (9.2,0.18) {$\eps$};
+\end{tikzpicture}
+\caption{Parete scabra vista al microscopio (asperità esagerate): una particella che incontra un'asperità devia dalla traiettoria rettilinea. $\eps$ è l'altezza media delle asperità.}
+\label{l1125:fig:asperita}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{L'esperimento di Reynolds e la scomposizione delle grandezze}
+\label{l1125:sec:reynolds}
+
+Per descrivere il moto turbolento la professoressa richiama l'esperimento di Reynolds: in un condotto verticale di diametro $D$ si immette un colorante in corrispondenza della mezzeria. Il riferimento ha l'asse $z$ verticale, lungo l'asse del condotto, e gli assi $x$ e $y$ nel piano orizzontale; $u$, $v$, $w$ sono le componenti della velocità lungo $x$, $y$, $z$ (\cref{l1125:fig:esperimento-reynolds}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % --- tubo laminare
+  \begin{scope}
+    \fill[acqua] (-0.7,0) rectangle (0.7,5);
+    \draw[parete] (-0.7,0) -- (-0.7,5) (0.7,0) -- (0.7,5);
+    \draw[thick, gray] (0,-0.4) -- (0,0.6);
+    \draw[colTinta, very thick] (0,0.6) -- (0,4.95);
+    \draw[flusso] (1.1,1.8) -- (1.1,3.2) node[midway, right, etichetta] {$w$};
+    \node[etichetta, align=center] at (0,-0.85) {moto laminare\\$w\neq0,\ u=v=0$};
+  \end{scope}
+  % --- tubo turbolento
+  \begin{scope}[xshift=4.2cm]
+    \fill[acqua] (-0.7,0) rectangle (0.7,5);
+    \fill[colTinta!30] (0,1.5) .. controls (0.3,2.2) and (0.69,2.6) .. (0.69,3.3) -- (0.69,5) -- (-0.69,5) -- (-0.69,3.1) .. controls (-0.69,2.5) and (-0.3,2.0) .. (0,1.5);
+    \draw[parete] (-0.7,0) -- (-0.7,5) (0.7,0) -- (0.7,5);
+    \draw[thick, gray] (0,-0.4) -- (0,0.6);
+    \draw[colTinta, very thick] (0,0.6) .. controls (0.12,0.9) and (-0.12,1.1) .. (0.05,1.3) .. controls (0.15,1.4) .. (0,1.55);
+    \draw[flusso] (1.1,1.8) -- (1.1,3.2) node[midway, right, etichetta] {$w$};
+    \node[etichetta, align=center] at (0,-0.85) {moto turbolento\\$u,\ v,\ w\neq0$};
+  \end{scope}
+  % --- terna di riferimento
+  \begin{scope}[xshift=7.2cm, yshift=0.6cm]
+    \draw[freccia] (0,0) -- (0,1) node[above, etichetta] {$z$};
+    \draw[freccia] (0,0) -- (1,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0.6,0.45) node[above right, etichetta] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Esperimento di Reynolds in un condotto verticale con colorante immesso in mezzeria: in moto laminare il filetto colorato resta sull'asse, in moto turbolento si disperde su tutta la sezione.}
+\label{l1125:fig:esperimento-reynolds}
+\end{figure}
+
+In moto laminare l'unica componente di velocità diversa da zero è quella lungo l'asse:
+\begin{equation}
+w\neq0,\qquad u=0,\qquad v=0 .
+\end{equation}
+Lo si vede dal colorante, che si muove solo lungo la mezzeria: è trascinato dalle particelle di fluido, e se queste avessero componenti trasversali lo sposterebbero anche in direzione orizzontale. In moto turbolento il colorante si trova invece distribuito su tutta la sezione, e questo può accadere solo se in ogni punto la velocità ha tutte e tre le componenti diverse da zero:
+\begin{equation}
+w\neq0,\qquad u\neq0,\qquad v\neq0 .
+\end{equation}
+
+Per studiare il moto turbolento applichiamo a ogni grandezza la \emph{scomposizione di Reynolds}.
+
+\begin{definizione}[label=l1125:def:scomposizione]{scomposizione di Reynolds}
+Ogni grandezza del moto turbolento si scrive come somma di una parte media e di una parte fluttuante:
+\begin{equation}
+u=\media{u}+\fluct{u},\qquad v=\media{v}+\fluct{v},\qquad w=\media{w}+\fluct{w},\qquad p=\media{p}+\fluct{p}.
+\label{l1125:eq:scomposizione}
+\end{equation}
+La parte media è la media temporale su un intervallo $T$:
+\begin{equation}
+\media{u}=\frac{1}{T}\int_{0}^{T}u(t)\dif t ,
+\label{l1125:eq:media}
+\end{equation}
+e la definizione vale per tutte le grandezze in gioco.
+\end{definizione}
+
+Nell'esperimento di Reynolds in moto turbolento le componenti medie orizzontali sono nulle, perché non c'è trasporto di massa in direzione orizzontale, mentre quella verticale non lo è:
+\begin{equation}
+\media{u}=0,\qquad \media{v}=0,\qquad \media{w}\neq0 ;
+\qquad
+\fluct{u}\neq0,\qquad \fluct{v}\neq0,\qquad \fluct{w}\neq0 .
+\label{l1125:eq:medie-reynolds}
+\end{equation}
+Poiché le componenti totali sono tutte diverse da zero, lo sono anche le fluttuazioni: sono le componenti fluttuanti della velocità a portare il colorante in tutte le direzioni.
+
+\begin{correzione}{V4}
+Negli appunti è scritto $\media{w}=0$. La componente media lungo l'asse del condotto è la velocità del moto medio e non è nulla; la professoressa lo dice esplicitamente.
+\end{correzione}
+
+\textbf{I segnali nel tempo.} La professoressa mostra poi come appaiono le componenti misurate nel tempo in un punto $A$ del condotto (\cref{l1125:fig:segnali}). La componente $u$ oscilla attorno a una media nulla; la componente $w$ oscilla attorno a una media costante. In ogni istante la distanza tra il valore misurato e la media è la fluttuazione: per $u$ è la distanza dall'asse dei tempi, per $w$ dalla retta del valore medio.
+
+\textbf{La scelta dell'intervallo $T$.} Quanto detto vale per un moto turbolento stazionario, cioè con condizioni al contorno che non cambiano e un condotto alimentato a portata costante. In tal caso l'intervallo $T$ della~\eqref{l1125:eq:media} non influenza il risultato: basta prenderlo abbastanza lungo da contenere un numero sufficiente di campioni. Se il condotto fosse alimentato in condizioni non stazionarie, la media stessa dipenderebbe dal tempo (ad esempio prima crescente, poi decrescente, poi di nuovo crescente) e la scelta di $T$ diventerebbe determinante per separare la parte media da quella fluttuante.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 3, vertical sep=1.35cm},
+    grafico, width=12cm, height=3.6cm, xmin=0, xmax=10.5, xtick=\empty, ytick=\empty,
+    xlabel={$t$}, xlabel style={at={(ticklabel* cs:1)}, anchor=west}, ylabel style={rotate=-90}]
+  \nextgroupplot[ymin=-1.3, ymax=1.3, axis x line=middle, ylabel={$u$}, title={\small (a) moto stazionario, componente orizzontale $u$}]
+    \addplot[segnale, domain=0:10, samples=400] {0.5*sin(deg(5.3*x))+0.3*sin(deg(11.7*x+1))+0.2*sin(deg(23.1*x+2))};
+    \node[etichetta, anchor=north west] at (axis cs:10.05,-0.15) {$\media{u}=0$};
+  \nextgroupplot[ymin=0, ymax=3.6, ylabel={$w$}, title={\small (b) moto stazionario, componente verticale $w$}]
+    \addplot[segnale, domain=0:10, samples=400] {2+0.5*sin(deg(4.9*x+0.5))+0.3*sin(deg(12.3*x+2))+0.2*sin(deg(21.7*x+1))};
+    \addplot[valoremedio, domain=0:10] {2};
+    \node[etichetta, text=colTur, anchor=south west] at (axis cs:10,2) {$\media{w}$};
+    \draw[colLam, thick, {Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (axis cs:3.2,2) -- (axis cs:3.2,{2+0.5*sin(deg(4.9*3.2+0.5))+0.3*sin(deg(12.3*3.2+2))+0.2*sin(deg(21.7*3.2+1))});
+    \node[etichetta, text=colLam, anchor=south, fill=white, inner sep=1pt] at (axis cs:3.2,3.15) {$\fluct{w}(t_1)$};
+  \nextgroupplot[ymin=0, ymax=3.6, ylabel={$w$}, title={\small (c) moto non stazionario: la media varia nel tempo}]
+    \addplot[segnale, domain=0:10, samples=400] {1.8+0.7*sin(deg(0.75*x-0.6))+0.4*sin(deg(4.9*x+0.5))+0.25*sin(deg(12.3*x+2))+0.15*sin(deg(21.7*x+1))};
+    \addplot[valoremedio, domain=0:10, samples=100] {1.8+0.7*sin(deg(0.75*x-0.6))};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Andamento nel tempo delle componenti di velocità in un punto $A$ del condotto in moto turbolento. Figura ricostruita dalla spiegazione in aula, con segnali sintetici.}
+\label{l1125:fig:segnali}
+\end{figure}
+
+\textbf{Perché il moto turbolento dissipa di più.} La scomposizione mette in luce un'altra differenza tra i due regimi. In moto laminare le perdite di carico nascono dall'interazione tra fluido e parete, attraverso la viscosità; le particelle si muovono tutte nella direzione del moto e c'è solo l'attrito tra strati che scorrono l'uno sull'altro. In moto turbolento, in ogni punto, la velocità ha tre componenti fluttuanti diverse da zero: una particella che si muove in una direzione può incrociarne una che arriva dalla direzione opposta, e questa interazione ostacola il moto.
+
+\begin{risultato}[label=l1125:ris:sforzi-turbolenti]{sforzi turbolenti}
+In moto turbolento, accanto allo sforzo viscoso, agiscono sforzi proporzionali ai prodotti delle componenti fluttuanti della velocità, come $\fluct{u}\fluct{v}$ e $\fluct{u}\fluct{w}$, detti \emph{sforzi turbolenti}. Sono responsabili di un'ulteriore perdita di carico rispetto al moto laminare.
+\end{risultato}
+
+\textbf{Da che cosa dipende $f$.} La descrizione è rimasta qualitativa, ma basta a dire da che cosa dipende il coefficiente di frizione in moto turbolento: dal materiale della condotta, attraverso la scabrezza che innesca le perturbazioni, e dal numero di Reynolds, che decide se le perturbazioni si amplificano. Sono le due grandezze in ingresso al diagramma di Moody.
+
+% ---------------------------------------------------------------------
+\subsection{Il diagramma di Moody}
+\label{l1125:sec:moody}
+
+Il diagramma di Moody (\cref{l1125:fig:moody}) ha tre assi: in ascissa il numero di Reynolds, in ordinata a sinistra il coefficiente di frizione $f$, a destra la scabrezza relativa $\eps/D$, che individua una famiglia di curve. Per leggere $f$:
+\begin{enumerate}
+\item dal materiale della condotta ricaviamo $\eps$ nella tabella che accompagna il diagramma e lo dividiamo per il diametro, con le stesse unità;
+\item individuiamo la curva di quella scabrezza relativa (o la stimiamo tra le due più vicine);
+\item la seguiamo fino al numero di Reynolds della corrente;
+\item l'ordinata del punto trovato, letta a sinistra, è $f$.
+\end{enumerate}
+
+% figura non flottante: deve stare subito dopo i passi di lettura (Marco, 7/12)
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=14cm, height=10cm, xmode=log, ymode=log,
+    xmin=600, xmax=1e8, ymin=0.008, ymax=0.1,
+    ytick={0.008,0.009,0.01,0.015,0.02,0.025,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1},
+    yticklabels={\num{0.008},,\num{0.01},\num{0.015},\num{0.02},\num{0.025},\num{0.03},\num{0.04},\num{0.05},,\num{0.07},,,\num{0.1}},
+    x tick label style={font=\footnotesize}, y tick label style={font=\footnotesize},
+    xlabel={$\Rey=VD/\nu$}, ylabel={$f$}, label style={font=\small},
+    grid=both, major grid style={gray!35}, minor grid style={gray!15},
+    clip mode=individual]
+  % zona critica
+  \fill[gray!12] (axis cs:2000,0.008) rectangle (axis cs:4000,0.1);
+  \node[font=\scriptsize, rotate=90, text=colQuota] at (axis cs:2830,0.0125) {zona critica};
+  % retta laminare
+  \addplot[laminare, domain=600:2300, samples=2] {64/x};
+  \node[font=\scriptsize, text=colLam, anchor=south west] at (axis cs:640,0.0215) {$f=64/\Rey$};
+  % curve di Colebrook
+% eps/D = 0.05
+\addplot[moody] coordinates {
+(4000,0.07699) (5152,0.07582) (6637,0.07490) (8549,0.07417) (1.101e4,0.07360) (1.418e4,0.07315)
+(1.827e4,0.07280) (2.353e4,0.07252) (3.031e4,0.07231) (3.905e4,0.07214) (5.03e4,0.07201) (6.479e4,0.07191)
+(8.345e4,0.07183) (1.075e5,0.07176) (1.385e5,0.07172) (1.784e5,0.07168) (2.297e5,0.07165) (2.959e5,0.07163)
+(3.812e5,0.07161) (4.91e5,0.07160) (6.325e5,0.07159) (8.147e5,0.07158) (1.049e6,0.07157) (1.352e6,0.07157)
+(1.741e6,0.07156) (2.243e6,0.07156) (2.889e6,0.07156) (3.721e6,0.07156) (4.793e6,0.07156) (6.174e6,0.07155)
+(7.953e6,0.07155) (1.024e7,0.07155) (1.32e7,0.07155) (1.7e7,0.07155) (2.189e7,0.07155) (2.82e7,0.07155)
+(3.633e7,0.07155) (4.679e7,0.07155) (6.027e7,0.07155) (7.763e7,0.07155) (1e8,0.07155)
+};
+% eps/D = 0.03
+\addplot[moody] coordinates {
+(4000,0.06408) (5152,0.06265) (6637,0.06150) (8549,0.06058) (1.101e4,0.05985) (1.418e4,0.05927)
+(1.827e4,0.05881) (2.353e4,0.05845) (3.031e4,0.05817) (3.905e4,0.05795) (5.03e4,0.05778) (6.479e4,0.05764)
+(8.345e4,0.05754) (1.075e5,0.05746) (1.385e5,0.05740) (1.784e5,0.05735) (2.297e5,0.05731) (2.959e5,0.05728)
+(3.812e5,0.05725) (4.91e5,0.05724) (6.325e5,0.05722) (8.147e5,0.05721) (1.049e6,0.05720) (1.352e6,0.05720)
+(1.741e6,0.05719) (2.243e6,0.05719) (2.889e6,0.05718) (3.721e6,0.05718) (4.793e6,0.05718) (6.174e6,0.05718)
+(7.953e6,0.05718) (1.024e7,0.05718) (1.32e7,0.05718) (1.7e7,0.05718) (2.189e7,0.05718) (2.82e7,0.05718)
+(3.633e7,0.05717) (4.679e7,0.05717) (6.027e7,0.05717) (7.763e7,0.05717) (1e8,0.05717)
+};
+% eps/D = 0.02
+\addplot[moody] coordinates {
+(4000,0.05696) (5152,0.05530) (6637,0.05394) (8549,0.05284) (1.101e4,0.05196) (1.418e4,0.05126)
+(1.827e4,0.05069) (2.353e4,0.05025) (3.031e4,0.04990) (3.905e4,0.04962) (5.03e4,0.04940) (6.479e4,0.04924)
+(8.345e4,0.04910) (1.075e5,0.04900) (1.385e5,0.04892) (1.784e5,0.04886) (2.297e5,0.04881) (2.959e5,0.04877)
+(3.812e5,0.04874) (4.91e5,0.04872) (6.325e5,0.04870) (8.147e5,0.04869) (1.049e6,0.04867) (1.352e6,0.04867)
+(1.741e6,0.04866) (2.243e6,0.04865) (2.889e6,0.04865) (3.721e6,0.04865) (4.793e6,0.04865) (6.174e6,0.04864)
+(7.953e6,0.04864) (1.024e7,0.04864) (1.32e7,0.04864) (1.7e7,0.04864) (2.189e7,0.04864) (2.82e7,0.04864)
+(3.633e7,0.04864) (4.679e7,0.04864) (6.027e7,0.04864) (7.763e7,0.04864) (1e8,0.04864)
+};
+% eps/D = 0.01
+\addplot[moody] coordinates {
+(4000,0.04908) (5152,0.04703) (6637,0.04532) (8549,0.04389) (1.101e4,0.04270) (1.418e4,0.04174)
+(1.827e4,0.04095) (2.353e4,0.04031) (3.031e4,0.03980) (3.905e4,0.03940) (5.03e4,0.03907) (6.479e4,0.03882)
+(8.345e4,0.03862) (1.075e5,0.03846) (1.385e5,0.03834) (1.784e5,0.03824) (2.297e5,0.03817) (2.959e5,0.03811)
+(3.812e5,0.03806) (4.91e5,0.03803) (6.325e5,0.03800) (8.147e5,0.03798) (1.049e6,0.03796) (1.352e6,0.03795)
+(1.741e6,0.03794) (2.243e6,0.03793) (2.889e6,0.03792) (3.721e6,0.03792) (4.793e6,0.03792) (6.174e6,0.03791)
+(7.953e6,0.03791) (1.024e7,0.03791) (1.32e7,0.03791) (1.7e7,0.03791) (2.189e7,0.03791) (2.82e7,0.03791)
+(3.633e7,0.03791) (4.679e7,0.03791) (6.027e7,0.03790) (7.763e7,0.03790) (1e8,0.03790)
+};
+% eps/D = 0.005
+\addplot[moody] coordinates {
+(4000,0.04471) (5152,0.04235) (6637,0.04032) (8549,0.03858) (1.101e4,0.03709) (1.418e4,0.03585)
+(1.827e4,0.03480) (2.353e4,0.03393) (3.031e4,0.03322) (3.905e4,0.03264) (5.03e4,0.03216) (6.479e4,0.03179)
+(8.345e4,0.03148) (1.075e5,0.03124) (1.385e5,0.03105) (1.784e5,0.03090) (2.297e5,0.03079) (2.959e5,0.03069)
+(3.812e5,0.03062) (4.91e5,0.03057) (6.325e5,0.03052) (8.147e5,0.03049) (1.049e6,0.03046) (1.352e6,0.03044)
+(1.741e6,0.03042) (2.243e6,0.03041) (2.889e6,0.03040) (3.721e6,0.03039) (4.793e6,0.03039) (6.174e6,0.03038)
+(7.953e6,0.03038) (1.024e7,0.03038) (1.32e7,0.03037) (1.7e7,0.03037) (2.189e7,0.03037) (2.82e7,0.03037)
+(3.633e7,0.03037) (4.679e7,0.03037) (6.027e7,0.03037) (7.763e7,0.03037) (1e8,0.03037)
+};
+% eps/D = 0.002
+\addplot[moody] coordinates {
+(4000,0.04189) (5152,0.03927) (6637,0.03696) (8549,0.03493) (1.101e4,0.03314) (1.418e4,0.03158)
+(1.827e4,0.03023) (2.353e4,0.02906) (3.031e4,0.02806) (3.905e4,0.02721) (5.03e4,0.02649) (6.479e4,0.02589)
+(8.345e4,0.02540) (1.075e5,0.02500) (1.385e5,0.02467) (1.784e5,0.02441) (2.297e5,0.02420) (2.959e5,0.02403)
+(3.812e5,0.02390) (4.91e5,0.02380) (6.325e5,0.02371) (8.147e5,0.02365) (1.049e6,0.02360) (1.352e6,0.02356)
+(1.741e6,0.02353) (2.243e6,0.02350) (2.889e6,0.02349) (3.721e6,0.02347) (4.793e6,0.02346) (6.174e6,0.02345)
+(7.953e6,0.02344) (1.024e7,0.02344) (1.32e7,0.02343) (1.7e7,0.02343) (2.189e7,0.02343) (2.82e7,0.02343)
+(3.633e7,0.02343) (4.679e7,0.02342) (6.027e7,0.02342) (7.763e7,0.02342) (1e8,0.02342)
+};
+% eps/D = 0.001
+\addplot[moody] coordinates {
+(4000,0.04091) (5152,0.03819) (6637,0.03576) (8549,0.03360) (1.101e4,0.03168) (1.418e4,0.02996)
+(1.827e4,0.02844) (2.353e4,0.02710) (3.031e4,0.02592) (3.905e4,0.02489) (5.03e4,0.02400) (6.479e4,0.02323)
+(8.345e4,0.02258) (1.075e5,0.02203) (1.385e5,0.02157) (1.784e5,0.02118) (2.297e5,0.02087) (2.959e5,0.02062)
+(3.812e5,0.02041) (4.91e5,0.02025) (6.325e5,0.02011) (8.147e5,0.02001) (1.049e6,0.01993) (1.352e6,0.01986)
+(1.741e6,0.01981) (2.243e6,0.01977) (2.889e6,0.01974) (3.721e6,0.01972) (4.793e6,0.01970) (6.174e6,0.01969)
+(7.953e6,0.01968) (1.024e7,0.01967) (1.32e7,0.01966) (1.7e7,0.01965) (2.189e7,0.01965) (2.82e7,0.01965)
+(3.633e7,0.01964) (4.679e7,0.01964) (6.027e7,0.01964) (7.763e7,0.01964) (1e8,0.01964)
+};
+% eps/D = 0.0005
+\addplot[moody] coordinates {
+(4000,0.04041) (5152,0.03763) (6637,0.03515) (8549,0.03291) (1.101e4,0.03091) (1.418e4,0.02910)
+(1.827e4,0.02748) (2.353e4,0.02603) (3.031e4,0.02473) (3.905e4,0.02357) (5.03e4,0.02254) (6.479e4,0.02163)
+(8.345e4,0.02083) (1.075e5,0.02014) (1.385e5,0.01954) (1.784e5,0.01903) (2.297e5,0.01859) (2.959e5,0.01823)
+(3.812e5,0.01793) (4.91e5,0.01768) (6.325e5,0.01748) (8.147e5,0.01731) (1.049e6,0.01718) (1.352e6,0.01708)
+(1.741e6,0.01700) (2.243e6,0.01693) (2.889e6,0.01688) (3.721e6,0.01684) (4.793e6,0.01681) (6.174e6,0.01679)
+(7.953e6,0.01677) (1.024e7,0.01675) (1.32e7,0.01674) (1.7e7,0.01673) (2.189e7,0.01672) (2.82e7,0.01672)
+(3.633e7,0.01671) (4.679e7,0.01671) (6.027e7,0.01671) (7.763e7,0.01671) (1e8,0.01670)
+};
+% eps/D = 0.0002
+\addplot[moody] coordinates {
+(4000,0.04011) (5152,0.03730) (6637,0.03477) (8549,0.03249) (1.101e4,0.03043) (1.418e4,0.02857)
+(1.827e4,0.02688) (2.353e4,0.02535) (3.031e4,0.02396) (3.905e4,0.02271) (5.03e4,0.02157) (6.479e4,0.02054)
+(8.345e4,0.01961) (1.075e5,0.01878) (1.385e5,0.01803) (1.784e5,0.01737) (2.297e5,0.01679) (2.959e5,0.01628)
+(3.812e5,0.01584) (4.91e5,0.01546) (6.325e5,0.01514) (8.147e5,0.01487) (1.049e6,0.01464) (1.352e6,0.01446)
+(1.741e6,0.01431) (2.243e6,0.01419) (2.889e6,0.01409) (3.721e6,0.01401) (4.793e6,0.01395) (6.174e6,0.01390)
+(7.953e6,0.01387) (1.024e7,0.01384) (1.32e7,0.01381) (1.7e7,0.01379) (2.189e7,0.01378) (2.82e7,0.01377)
+(3.633e7,0.01376) (4.679e7,0.01375) (6.027e7,0.01375) (7.763e7,0.01374) (1e8,0.01374)
+};
+% eps/D = 0.0001
+\addplot[moody] coordinates {
+(4000,0.04001) (5152,0.03719) (6637,0.03464) (8549,0.03235) (1.101e4,0.03027) (1.418e4,0.02839)
+(1.827e4,0.02667) (2.353e4,0.02512) (3.031e4,0.02370) (3.905e4,0.02240) (5.03e4,0.02122) (6.479e4,0.02014)
+(8.345e4,0.01916) (1.075e5,0.01827) (1.385e5,0.01745) (1.784e5,0.01672) (2.297e5,0.01606) (2.959e5,0.01546)
+(3.812e5,0.01493) (4.91e5,0.01446) (6.325e5,0.01405) (8.147e5,0.01369) (1.049e6,0.01339) (1.352e6,0.01313)
+(1.741e6,0.01291) (2.243e6,0.01273) (2.889e6,0.01258) (3.721e6,0.01245) (4.793e6,0.01235) (6.174e6,0.01228)
+(7.953e6,0.01221) (1.024e7,0.01216) (1.32e7,0.01212) (1.7e7,0.01209) (2.189e7,0.01207) (2.82e7,0.01205)
+(3.633e7,0.01203) (4.679e7,0.01202) (6.027e7,0.01201) (7.763e7,0.01200) (1e8,0.01200)
+};
+% eps/D = 5e-05
+\addplot[moody] coordinates {
+(4000,0.03996) (5152,0.03713) (6637,0.03458) (8549,0.03228) (1.101e4,0.03019) (1.418e4,0.02830)
+(1.827e4,0.02657) (2.353e4,0.02500) (3.031e4,0.02356) (3.905e4,0.02225) (5.03e4,0.02104) (6.479e4,0.01994)
+(8.345e4,0.01893) (1.075e5,0.01800) (1.385e5,0.01715) (1.784e5,0.01637) (2.297e5,0.01565) (2.959e5,0.01500)
+(3.812e5,0.01441) (4.91e5,0.01387) (6.325e5,0.01339) (8.147e5,0.01296) (1.049e6,0.01258) (1.352e6,0.01224)
+(1.741e6,0.01195) (2.243e6,0.01170) (2.889e6,0.01149) (3.721e6,0.01131) (4.793e6,0.01116) (6.174e6,0.01103)
+(7.953e6,0.01093) (1.024e7,0.01085) (1.32e7,0.01079) (1.7e7,0.01074) (2.189e7,0.01069) (2.82e7,0.01066)
+(3.633e7,0.01064) (4.679e7,0.01062) (6.027e7,0.01060) (7.763e7,0.01059) (1e8,0.01058)
+};
+% eps/D = 1e-05
+\addplot[moody] coordinates {
+(4000,0.03992) (5152,0.03708) (6637,0.03453) (8549,0.03222) (1.101e4,0.03013) (1.418e4,0.02822)
+(1.827e4,0.02649) (2.353e4,0.02490) (3.031e4,0.02345) (3.905e4,0.02212) (5.03e4,0.02090) (6.479e4,0.01977)
+(8.345e4,0.01874) (1.075e5,0.01778) (1.385e5,0.01689) (1.784e5,0.01607) (2.297e5,0.01531) (2.959e5,0.01460)
+(3.812e5,0.01395) (4.91e5,0.01334) (6.325e5,0.01278) (8.147e5,0.01226) (1.049e6,0.01178) (1.352e6,0.01134)
+(1.741e6,0.01093) (2.243e6,0.01056) (2.889e6,0.01022) (3.721e6,0.00991) (4.793e6,0.00963) (6.174e6,0.00939)
+(7.953e6,0.00917) (1.024e7,0.00898) (1.32e7,0.00882) (1.7e7,0.00868) (2.189e7,0.00856) (2.82e7,0.00846)
+(3.633e7,0.00838) (4.679e7,0.00832) (6.027e7,0.00826) (7.763e7,0.00822) (1e8,0.00819)
+};
+% eps/D = liscio
+\addplot[moody] coordinates {
+(4000,0.03991) (5152,0.03707) (6637,0.03452) (8549,0.03220) (1.101e4,0.03011) (1.418e4,0.02820)
+(1.827e4,0.02647) (2.353e4,0.02488) (3.031e4,0.02343) (3.905e4,0.02209) (5.03e4,0.02086) (6.479e4,0.01973)
+(8.345e4,0.01869) (1.075e5,0.01772) (1.385e5,0.01683) (1.784e5,0.01599) (2.297e5,0.01522) (2.959e5,0.01450)
+(3.812e5,0.01383) (4.91e5,0.01320) (6.325e5,0.01261) (8.147e5,0.01206) (1.049e6,0.01155) (1.352e6,0.01107)
+(1.741e6,0.01061) (2.243e6,0.01018) (2.889e6,0.00978) (3.721e6,0.00940) (4.793e6,0.00904) (6.174e6,0.00870)
+(7.953e6,0.00838) (1.024e7,0.00807) (1.32e7,0.00779) (1.7e7,0.00751) (2.189e7,0.00725) (2.82e7,0.00701)
+(3.633e7,0.00677) (4.679e7,0.00655) (6.027e7,0.00634) (7.763e7,0.00613) (1e8,0.00594)
+};
+% confine della zona di moto pienamente turbolento
+\addplot[confinePT] coordinates {
+(1.495e4,0.07307) (2.788e4,0.05826) (4.534e4,0.04949) (1.027e5,0.03849) (2.295e5,0.03079) (6.534e5,0.02370) (1.427e6,0.01985) (3.095e6,0.01687) (8.534e6,0.01386) (1.827e7,0.01208) (3.895e7,0.01063) (1.053e8,0.00908)
+};
+  % etichette delle curve
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.07155) {\num{0.05}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.05717) {\num{0.03}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.04864) {\num{0.02}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.0379) {\num{0.01}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.03037) {\num{0.005}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.02342) {\num{0.002}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.01964) {\num{0.001}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.0167) {\num{0.0005}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.01374) {\num{0.0002}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.012) {\num{0.0001}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.01058) {\num{0.00005}};
+  \node[font=\tiny, anchor=west] at (axis cs:1.1e8,0.00819) {\num{0.00001}};
+  \node[font=\scriptsize, anchor=north, rotate=-12] at (axis cs:3e5,0.0141) {tubi lisci};
+  \node[font=\scriptsize, text=colLam, anchor=west, align=left] at (axis cs:2e6,0.086) {zona di moto\\pienamente turbolento};
+  \node[font=\scriptsize, anchor=south east] at (axis cs:1.6e8,0.1) {$\eps/D$};
+  % letture degli esempi
+  \addplot[lettura] coordinates {(9.5e4,0.0228) (4.85e4,0.0226) (6.57e4,0.0198)};
+  \addplot[lettura, mark=o, mark options={fill=white}] coordinates {(3e7,0.0164)};
+  \node[font=\scriptsize, text=colTur, anchor=south west, inner sep=1pt] at (axis cs:9.5e4,0.0232) {E1};
+  \node[font=\scriptsize, text=colTur, anchor=south east, inner sep=1pt] at (axis cs:4.75e4,0.0228) {E2};
+  \node[font=\scriptsize, text=colTur, anchor=north west, inner sep=1pt] at (axis cs:6.7e4,0.0195) {E3};
+  \node[font=\scriptsize, text=colTur, anchor=south, inner sep=2pt] at (axis cs:3e7,0.0168) {$\fPT$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Diagramma di Moody ricostruito: curve calcolate con la formula di Colebrook--White per $\Rey\geq\num{4000}$, retta laminare $f=64/\Rey$, confine della zona di moto pienamente turbolento (tratteggiato). I punti rossi sono le letture finali degli esempi~\ref{l1125:es:tipo1}--\ref{l1125:es:tipo3} (E1, E2, E3); il cerchio è il valore di primo tentativo $\fPT$ dell'esempio~\ref{l1125:es:tipo2}.}
+\label{l1125:fig:moody}
+\end{minipage}
+\end{center}
+
+\textbf{La forma delle curve.} Ogni curva ha la stessa forma. Per numeri di Reynolds molto grandi è orizzontale: $f$ non dipende più da $\Rey$ ma solo dalla scabrezza relativa. Al diminuire di $\Rey$ la curva sale, cioè $f$ aumenta. La zona in cui le curve sono orizzontali è quella del moto pienamente turbolento.
+
+\begin{definizione}[label=l1125:def:pienamente-turbolento]{moto pienamente turbolento e moto pienamente sviluppato}
+Un moto è \emph{pienamente turbolento} quando le sue caratteristiche, tra cui il coefficiente di frizione $f$, non cambiano più al crescere del numero di Reynolds oltre un certo valore. Un moto è \emph{pienamente sviluppato} quando il profilo di velocità non cambia lungo l'asse della condotta. Sono due concetti distinti.
+\end{definizione}
+
+\begin{osservazione}
+Il diagramma comprende anche la retta laminare $f=64/\Rey$: lo si può usare per il moto laminare al posto della~\eqref{l1125:eq:f-laminare}, ed è più semplice che ricalcolare il valore ogni volta. Viceversa, in moto turbolento la~\eqref{l1125:eq:f-laminare} non si può usare in alcun caso.
+\end{osservazione}
+
+\begin{osservazione}
+A una domanda sull'unità di misura di $f$, la professoressa ricorda la definizione del coefficiente di frizione in termini dello sforzo tangenziale alla parete $\tau_0$,
+\begin{equation}
+f=\frac{\tau_0}{\frac{1}{8}\,\rho V^{2}}=\frac{8\,\tau_0}{\rho V^{2}},
+\end{equation}
+da cui si vede che $f$ è adimensionale.
+\end{osservazione}
+
+\begin{nota}
+Il diagramma della \cref{l1125:fig:moody} non è una copia di quello usato a lezione (una fotocopia distribuita in aula, con la tabella delle scabrezze in inglese): le curve sono calcolate con la formula implicita di Colebrook--White,
+\begin{equation}
+\frac{1}{\sqrt f}=-2\log_{10}\!\left(\frac{\eps/D}{\num{3.7}}+\frac{\num{2.51}}{\Rey\sqrt f}\right),
+\end{equation}
+su cui il diagramma di Moody è costruito. Il confine della zona di moto pienamente turbolento è tracciato con il criterio di Moody, $\Rey=200/[(\eps/D)\sqrt{f}]$. Ho usato la stessa formula per controllare le letture di $f$ negli esempi.
+\end{nota}
+
+% =====================================================================
+\section{Le tre applicazioni del diagramma di Moody}
+\label{l1125:sec:applicazioni}
+
+Il diagramma di Moody serve a risolvere tre tipi di problemi su una condotta di materiale noto:
+\begin{enumerate}[label=(\arabic*)]
+  \item note portata e diametro, calcolare la perdita di carico (o la caduta di pressione);
+  \item noti la perdita di carico ammessa e il diametro, calcolare la portata;
+  \item noti la perdita di carico ammessa e la portata, calcolare il diametro.
+\end{enumerate}
+Nel primo caso la soluzione è diretta; negli altri due manca la velocità, quindi manca il numero di Reynolds, e si procede per tentativi. In tutti e tre consideriamo solo le perdite distribuite: le perdite localizzate, dovute per esempio a curve, valvole e restringimenti, sono annunciate per le lezioni successive.
+
+% ---------------------------------------------------------------------
+\subsection{Primo tipo: perdita di carico nota la portata}
+\label{l1125:sec:tipo1}
+
+È il caso più semplice: dalla portata e dal diametro si ricavano subito la velocità e il numero di Reynolds, e il diagramma fornisce $f$ senza tentativi.
+
+\begin{esempio}[label=l1125:es:tipo1]{caduta di pressione in una condotta in ferro battuto}
+\consegna{1125-tipo1}
+
+\svolgimento
+
+\textbf{Strategia.} Portata e diametro danno subito la velocità e quindi il numero di Reynolds; il materiale dà la scabrezza relativa. Con queste due grandezze il diagramma fornisce $f$, e Darcy--Weisbach la perdita di carico, che in una condotta orizzontale è la caduta di pressione divisa per $\gamma$.
+
+\textbf{Scabrezza relativa.} Dalla tabella del diagramma, per il ferro battuto $\eps=\qty{0.046}{\milli\metre}$; attenzione alle unità, il diametro va espresso anch'esso in millimetri:
+\begin{equation}
+\frac{\eps}{D}=\frac{\num{0.046}}{40}\simeq\num{0.00115}.
+\end{equation}
+
+\textbf{Velocità e numero di Reynolds.} Con $\nu=\qty{1e-6}{\square\metre\per\second}$:
+\begin{gather}
+V=\frac{Q}{\pi D^{2}/4}=\frac{\num{0.003}}{\pi\cdot\num{0.04}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{2.4}{\metre\per\second},
+\\
+\Rey=\frac{VD}{\nu}=\frac{\num{2.4}\cdot\num{0.04}}{\num{1e-6}}\simeq\num{9.6e4}\simeq\num{1e5}.
+\end{gather}
+
+\textbf{Coefficiente di frizione.} Sul diagramma prendiamo la curva $\eps/D\simeq\num{0.0012}$ e la seguiamo, salendo, fino a $\Rey\simeq\num{1e5}$; spostandoci in orizzontale sull'asse delle ordinate leggiamo
+\begin{equation}
+f\simeq\num{0.023}.
+\end{equation}
+
+\textbf{Perdita di carico e caduta di pressione.} La condotta è orizzontale, quindi per la~\eqref{l1125:eq:hL-pressioni} $\Delta p/\gamma=\hL$:
+\begin{equation}
+\frac{\Delta p}{\gamma}=\hL=f\,\frac{L}{D}\,\frac{V^{2}}{2g}=\num{0.023}\cdot\frac{450}{\num{0.04}}\cdot\frac{\num{2.4}^{2}}{2\cdot\num{9.81}}\,\unit{\metre}\simeq\qty{76}{\metre},
+\end{equation}
+\begin{equation}
+\Delta p=\hL\,\gamma=76\cdot\num{9810}\,\unit{\pascal}\simeq\qty{746}{\kilo\pascal}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V5, V6, V8}
+Negli appunti $e/D=\num{0.012}$: il rapporto corretto è $\num{0.046}/40=\num{0.00115}$, ed è la curva che si è letta in aula. Il numero di Reynolds è scritto come $\num{2.4}\cdot450/10^{-6}=\num{1.02e-5}$: al numeratore c'è la lunghezza $L$ al posto del diametro e l'esponente ha il segno sbagliato; il valore corretto è $\Rey\simeq\num{9.6e4}\simeq\num{1e5}$, quello usato per leggere $f$. Infine $76\cdot\num{9810}=\num{745560}$, quindi $\Delta p\simeq\qty{746}{\kilo\pascal}$ e non \qty{744.8}{\kilo\pascal}.
+\end{correzione}
+
+\begin{nota}
+Controllo con Colebrook: con $\Rey=\num{9.5e4}$ e $\eps/D=\num{0.00115}$ risulta $f=\num{0.0228}$, in accordo con la lettura. Con la velocità non arrotondata, $V=\qty{2.387}{\metre\per\second}$, si ottiene $\hL\simeq\qty{74.4}{\metre}$ e $\Delta p\simeq\qty{730}{\kilo\pascal}$: lo scarto rispetto a \qty{76}{\metre} viene quasi tutto dall'arrotondamento di $V$, che entra al quadrato. Il valore $\nu=\qty{1e-6}{\square\metre\per\second}$ usato a lezione è quello dell'acqua a \qty{20}{\celsius}; a \qty{25}{\celsius} $\nu\simeq\qty{0.89e-6}{\square\metre\per\second}$, per cui $\Rey\simeq\num{1.07e5}$, $f\simeq\num{0.0225}$ e $\hL$ cala di circa il \qty{1}{\percent}. La differenza non è apprezzabile sul diagramma (V7).
+\end{nota}
+
+In alternativa al diagramma esistono formule empiriche esplicite. La professoressa ne detta una per $\hL$ per far vedere quanto sia scomoda: compaiono coefficienti numerici come \num{1.07}, \num{3.7} e \num{4.62}, un logaritmo naturale e potenze come \num{0.9} e $-2$.
+
+\begin{professore}
+Usare il diagramma di Moody ci evita di dover memorizzare questa formula e anche di sostituirci i numeri, con un elevato rischio di errore.
+\end{professore}
+
+\begin{nota}
+La formula dettata in aula, ricostruita dalla registrazione (i frammenti sono riconoscibili ma incompleti), è quella di Swamee--Jain (1976):
+\begin{equation}
+\hL=\num{1.07}\,\frac{Q^{2}L}{g\,D^{5}}\left\{\ln\!\left[\frac{\eps}{\num{3.7}\,D}+\num{4.62}\left(\frac{\nu D}{Q}\right)^{\num{0.9}}\right]\right\}^{-2}.
+\label{l1125:eq:swamee-jain}
+\end{equation}
+Applicata ai dati dell'esempio~\ref{l1125:es:tipo1} dà $\hL\simeq\qty{74.7}{\metre}$, contro \qty{74.4}{\metre} con Colebrook. La professoressa ha accennato a formule empiriche analoghe anche per la portata e per il diametro, senza scriverle.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\subsection{Secondo tipo: portata nota la perdita di carico}
+\label{l1125:sec:tipo2}
+
+In molti casi non si conosce la portata ma il salto di pressione massimo che ci si può consentire, e si vuole sapere quale portata può transitare. Senza portata non si ha la velocità, e senza velocità non si ha il numero di Reynolds: per usare il diagramma occorre un valore di partenza.
+
+\begin{esempio}[label=l1125:es:tipo2]{portata di olio con caduta di pressione assegnata}
+\consegna{1125-tipo2}
+
+\svolgimento
+
+\textbf{Strategia.} La caduta di pressione dà la perdita di carico, e Darcy--Weisbach lega la perdita di carico alla velocità attraverso $f$. Ma $f$ dipende dal numero di Reynolds, cioè dalla velocità che cerchiamo. Rompiamo il circolo con un valore di tentativo di $f$, calcoliamo la velocità e il numero di Reynolds, rileggiamo $f$ sul diagramma e ripetiamo finché il valore non cambia più.
+
+\textbf{Dati derivati.} La densità dell'olio è $\rho=S\,\rho_{\text{acqua}}=\qty{900}{\kilo\gram\per\cubic\metre}$. Il materiale è lo stesso dell'esempio precedente:
+\begin{equation}
+\frac{\eps}{D}=\frac{\num{0.046}}{100}=\num{0.00046}.
+\end{equation}
+
+\textbf{Velocità in funzione di $f$.} Dalla~\eqref{l1125:eq:hL-pressioni} con $z_1=z_2$ e dalla~\eqref{l1125:eq:darcy}:
+\begin{equation}
+\hL=\frac{\Delta p}{\gamma}=f\,\frac{L}{D}\,\frac{V^{2}}{2g}
+\quad\Longrightarrow\quad
+V=\sqrt{\frac{2g\,D\,\Delta p}{\gamma\,f\,L}}=\sqrt{\frac{2\,D\,\Delta p}{\rho\,f\,L}} .
+\label{l1125:eq:V-tipo2}
+\end{equation}
+
+\textbf{Primo tentativo.} Come valore di partenza prendiamo il coefficiente di frizione del moto pienamente turbolento, cioè l'ordinata del tratto orizzontale della curva di scabrezza relativa \num{0.00046}, compresa tra le curve \num{0.0004} e \num{0.0006}. La scelta non è arbitraria: $\fPT$ è il valore minimo di $f$ su quella curva, perché al diminuire di $\Rey$ il coefficiente cresce; il primo tentativo sovrastima quindi la velocità, e le iterazioni la riducono. Si legge un valore tra \num{0.016} e \num{0.017}:
+\begin{gather}
+\fPT\simeq\num{0.0165}
+\quad\Longrightarrow\quad
+V=\sqrt{\frac{2\cdot\num{0.1}\cdot\num{700000}}{900\cdot\num{0.0165}\cdot300}}\,\unit{\metre\per\second}\simeq\qty{5.61}{\metre\per\second},
+\\
+\Rey=\frac{\num{5.61}\cdot\num{0.1}}{\num{1e-5}}\simeq\num{5.61e4}.
+\end{gather}
+
+\textbf{Iterazioni.} Con questo numero di Reynolds la corrente non è in moto pienamente turbolento: sulla stessa curva leggiamo un valore aggiornato e ripetiamo il calcolo.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+tentativo & $f$ & $V$ [\unit{\metre\per\second}] & $\Rey$ \\
+\midrule
+1 & \num{0.0165} ($\fPT$) & \num{5.61} & \num{5.61e4} \\
+2 & \num{0.022} & \num{4.85} & \num{4.85e4} \\
+3 & \num{0.023} & \num{4.75} & \num{4.75e4} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Il valore di $f$ letto con $\Rey=\num{4.85e4}$, \num{0.023}, è molto vicino al precedente \num{0.022}, quindi non si itera oltre.
+
+\textbf{Portata.}
+\begin{equation}
+Q=V A=\num{4.75}\cdot\frac{\pi\cdot\num{0.1}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.037}{\cubic\metre\per\second}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V9, V10, V11}
+Negli appunti la formula della velocità ha al denominatore $\rho\, g^{2} f$ (o forse $\rho\, g\, L\, f$ con la $L$ simile a un 2): manca comunque $L$, oppure c'è una $g$ di troppo; la forma corretta è la~\eqref{l1125:eq:V-tipo2}. Gli appunti riportano poi $\fPT=\num{0.017}$ con $V=\qty{5.61}{\metre\per\second}$, ma con $f=\num{0.017}$ si ottiene \qty{5.52}{\metre\per\second}; \qty{5.61}{\metre\per\second} corrisponde a $f\simeq\num{0.0165}$, coerente con la lettura ``tra \num{0.016} e \num{0.017}'' fatta in aula. Infine dagli appunti si passa da $f=\num{0.022}$ direttamente a $V=\qty{4.75}{\metre\per\second}$, che corrisponde invece a $f=\num{0.023}$: manca il passaggio intermedio ($V=\qty{4.85}{\metre\per\second}$, $\Rey=\num{4.85e4}$), che ho inserito nella tabella. La portata finale non cambia.
+\end{correzione}
+
+\begin{nota}
+Con Colebrook il limite di moto pienamente turbolento per $\eps/D=\num{0.00046}$ vale $\fPT=\num{0.0164}$, e l'iterazione converge a $f=\num{0.0226}$, $V=\qty{4.79}{\metre\per\second}$, $Q=\qty{0.0376}{\cubic\metre\per\second}$, in accordo con il risultato ottenuto dal diagramma. Partendo da $\fPT=\num{0.017}$ si arriva allo stesso valore: il primo tentativo influisce solo sul numero di iterazioni.
+\end{nota}
+
+
+% ---------------------------------------------------------------------
+\subsection{Terzo tipo: diametro nota la perdita di carico ammessa}
+\label{l1125:sec:tipo3}
+
+Nella terza tipologia di problemi l'incognita è il diametro con cui realizzare la condotta, note alcune sue caratteristiche.
+
+\begin{esempio}[label=l1125:es:tipo3]{diametro di un tubo trafilato}
+\consegna{1125-tipo3}
+
+\svolgimento
+Il tubo trafilato è molto liscio ma non perfettamente: la sua scabrezza, \qty{0.0015}{\milli\metre}, è più piccola di quella di tutte le altre tubazioni ma diversa da zero.
+
+\textbf{Strategia.} Ora l'incognita è il diametro, da cui dipendono la velocità, il numero di Reynolds e la scabrezza relativa. Scriviamo tutto in funzione di $D$: la condizione sulla perdita di carico lega $D$ a $f$, e il diagramma lega $f$ a $\Rey$ e $\eps/D$. Anche qui procediamo per tentativi su $f$.
+
+\textbf{Velocità in funzione di $D$.} Dalla definizione di portata
+\begin{equation}
+Q=\frac{\pi D^{2}}{4}\,V
+\quad\Longrightarrow\quad
+V=\frac{4Q}{\pi D^{2}}=\frac{4\cdot\num{0.002}}{\pi\,D^{2}}=\frac{\num{0.00255}}{D^{2}}\quad\text{($D$ in metri, $V$ in \unit{\metre\per\second})}.
+\end{equation}
+
+\textbf{Diametro in funzione di $f$.} Imponiamo $\hL=\qty{30}{\metre}$ nella~\eqref{l1125:eq:darcy} e sostituiamo $V$:
+\begin{equation}
+\begin{split}
+\hL=f\,\frac{L}{D}\left(\frac{\num{0.00255}}{D^{2}}\right)^{2}\frac{1}{2g}=30
+\quad\Longrightarrow\quad
+D^{5}&=\frac{f\,L\,\num{0.00255}^{2}}{2g\cdot30}\\
+&=\frac{400\cdot\num{0.00255}^{2}}{2\cdot\num{9.81}\cdot30}\,f=\num{4.42e-6}\,f .
+\end{split}
+\label{l1125:eq:D5}
+\end{equation}
+
+\textbf{Numero di Reynolds in funzione di $D$.}
+\begin{equation}
+\Rey=\frac{VD}{\nu}=\frac{\num{0.00255}}{D^{2}}\cdot\frac{D}{\num{1e-6}}=\frac{2550}{D}.
+\label{l1125:eq:Re-tipo3}
+\end{equation}
+
+\textbf{Tentativi.} Le incognite sono tre, $D$, $f$ e $\Rey$, legate dalla~\eqref{l1125:eq:D5}, dalla~\eqref{l1125:eq:Re-tipo3} e dal diagramma di Moody. Fissiamo un valore di tentativo di $f$, calcoliamo $D$, $\Rey$ ed $\eps/D$, leggiamo sul diagramma il nuovo $f$ e ripetiamo finché i due valori coincidono.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+& $f$ di tentativo & $D$ [\unit{\metre}] & $\Rey$ & $\eps/D$ & $f$ dal diagramma \\
+\midrule
+1 & \num{0.03} & \num{0.0421} & \num{6.06e4} & \num{0.000036} & \num{0.02} \\
+2 & \num{0.02} & \num{0.0388} & \num{6.57e4} & \num{0.000039} & \num{0.02} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Al secondo tentativo il valore letto coincide con quello di partenza e il calcolo si ferma: $D\simeq\qty{0.0388}{\metre}$.
+
+\textbf{Diametro commerciale.} Un diametro di \qty{38.8}{\milli\metre} non esiste in commercio. Poiché $\hL$ decresce al crescere del diametro (nella~\eqref{l1125:eq:D5} $\hL\propto D^{-5}$ a parità di $f$), per rispettare il limite di \qty{30}{\metre} scegliamo il diametro commerciale immediatamente superiore:
+\begin{equation}
+D=\qty{0.04}{\metre}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V12}
+Nella seconda riga della tabella degli appunti il diametro è scritto $\num{0.0038}$: con $f=\num{0.02}$ la~\eqref{l1125:eq:D5} dà $D=\qty{0.0388}{\metre}$, valore coerente con $\Rey=\num{6.57e4}$ della stessa riga.
+\end{correzione}
+
+\begin{professore}
+Dobbiamo andare su un diametro più grande, perché più grande è il diametro e minori sono le perdite di carico. Non possiamo però prendere un diametro qualunque molto più grande, per esempio \qty{10}{\centi\metre}, per stare sicuri: un diametro maggiore vuol dire costi maggiori.
+\end{professore}
+
+\begin{nota}
+Verifica del diametro scelto: con $D=\qty{0.04}{\metre}$ si ha $V=\qty{1.59}{\metre\per\second}$, $\Rey=\num{6.4e4}$, $f=\num{0.020}$ (Colebrook) e $\hL\simeq\qty{25.8}{\metre}<\qty{30}{\metre}$. Con Colebrook anche il diametro teorico risulta $D=\qty{0.0388}{\metre}$.
+\end{nota}
+
+\begin{esame}
+Un problema di questo tipo, il calcolo del diametro, non capiterà all'esame, perché è troppo laborioso dal punto di vista dei calcoli. Va comunque capito, perché è una delle tre applicazioni del diagramma di Moody e mostra come funziona il meccanismo. Nelle prossime lezioni si faranno diversi esercizi con il diagramma.
+\end{esame}

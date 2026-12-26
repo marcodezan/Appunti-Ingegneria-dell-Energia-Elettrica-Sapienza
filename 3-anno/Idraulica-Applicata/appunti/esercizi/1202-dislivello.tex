@@ -1,0 +1,33 @@
+% Consegna dell'esempio l1202:es:dislivello (lezione del 2/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Due serbatoi d'acqua sono collegati da una condotta orizzontale che esce dal primo con un imbocco a spigolo vivo e sbocca nel secondo.
+\begin{itemize}[nosep]
+  \item lunghezza $L=\qty{2000}{\metre}$, diametro $D=\qty{0.3}{\metre}$;
+  \item portata $Q=\qty{0.2}{\cubic\metre\per\second}$;
+  \item coefficiente di frizione $f=\num{0.02}$;
+  \item coefficienti delle perdite concentrate: imbocco $k_{\mathrm{entrata}}=\num{0.5}$, sbocco $k_{\mathrm{uscita}}=1$.
+\end{itemize}
+
+\richiesta La differenza di quota $B$ tra le superfici libere dei due serbatoi; l'andamento della linea dei carichi totali e di quella piezometrica.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.2) rectangle (9,0.7);
+  \fill[acqua] (9,0) rectangle (11.5,1.4);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.2) -- (9,0.2) -- (9,0) -- (11.5,0) -- (11.5,2.6);
+  \draw[serbatoio] (2,4.2) -- (2,0.7) -- (9,0.7) -- (9,2.6);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.5,3.6) {pelo};
+  \draw[pelolibero] (9,1.4) -- (11.5,1.4); \pic at (9.7,1.4) {pelo};
+  \draw[richiamo] (2,3.6) -- (12.4,3.6) (11.5,1.4) -- (12.4,1.4);
+  \draw[quota] (12.2,3.6) -- node[right, etichetta] {$B=\,?$} (12.2,1.4);
+  \draw[flusso] (4.8,0.45) -- (6.2,0.45) node[right, font=\small] {$Q$};
+  \node[etichetta, anchor=north] at (5.5,0.08) {$L=\qty{2000}{\metre}$, $D=\qty{0.3}{\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Due serbatoi collegati da una condotta (altezze e lunghezze non in scala).}
+\conslabel{l1202:fig:dislivello-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V\simeq\qty{2.83}{\metre\per\second}$, $V^2/2g\simeq\qty{0.41}{\metre}$; $B=\hL\simeq\qty{55.3}{\metre}$ (\qty{55.0}{\metre} senza arrotondare $V^2/2g$). Linea dei carichi totali: scende di \qty{0.20}{\metre} all'imbocco, di circa \qty{54.5}{\metre} lungo la condotta, di \qty{0.41}{\metre} allo sbocco; la piezometrica corre \qty{0.41}{\metre} sotto di essa e allo sbocco arriva al pelo libero di valle.}

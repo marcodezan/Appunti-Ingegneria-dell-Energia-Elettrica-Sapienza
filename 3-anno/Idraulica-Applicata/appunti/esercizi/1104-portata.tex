@@ -1,0 +1,45 @@
+% Consegna dell'esempio l1104:es:portata (lezione del 4/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un convergente orizzontale scorre un fluido (a lezione non è stato detto quale; qui si assume acqua). Un manometro differenziale a mercurio collega le due sezioni; sopra la condotta, sulla parete superiore, sono montati due manometri.
+\begin{itemize}[nosep]
+  \item diametro di monte $D_1=\qty{1}{\metre}$, di valle $D_2=\qty{0.5}{\metre}$;
+  \item dislivello nel manometro differenziale $\Delta=\qty{0.02}{\metre}$; densità relativa del mercurio $S=\num{13.6}$;
+  \item manometro di monte, \qty{0.4}{\metre} sopra la parete: $p_{\mathrm M1}=\qty{2}{bar}=\qty{2e5}{\pascal}$;
+  \item manometro di valle a \qty{0.8}{\metre} sopra la parete;
+  \item flusso inviscido, moto stazionario.
+\end{itemize}
+
+\richiesta La portata $Q$ e la lettura $p_{\mathrm M2}$ del manometro di valle.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5) -- (8,-0.5) -- (4.2,-0.5) -- (3,-1) -- (0,-1) -- cycle;
+  \draw[parete] (0,1) -- (1.42,1) (1.58,1) -- (3,1) -- (4.2,0.5) -- (5.92,0.5) (6.08,0.5) -- (8,0.5);
+  \draw[parete] (0,-1) -- (1.42,-1) (1.58,-1) -- (3,-1) -- (4.2,-0.5) -- (5.92,-0.5) (6.08,-0.5) -- (8,-0.5);
+  \draw[asse] (-0.3,0) -- (8.3,0);
+  \draw[thick] (1.5,1) -- (1.5,1.4);
+  \pic at (1.5,1.4) {manometro};
+  \draw[thick] (6,0.5) -- (6,1.3);
+  \pic at (6,1.3) {manometro};
+  \node[font=\small, right] at (1.75,1.95) {$p_{\mathrm M1}$};
+  \node[font=\small, right] at (6.25,1.85) {$p_{\mathrm M2}$};
+  \draw[quota] (1.05,1) -- node[left, etichetta] {\qty{0.4}{\metre}} (1.05,1.95);
+  \draw[quota] (5.55,0.5) -- node[left, etichetta] {\qty{0.8}{\metre}} (5.55,1.85);
+  \fill[acqua] (1.42,-1) rectangle (1.58,-2.35);
+  \fill[acqua] (5.92,-0.5) rectangle (6.08,-1.85);
+  \fill[gray!55] (1.42,-2.35) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-1.85) -- (5.92,-1.85) -- (5.92,-2.6) -- (1.58,-2.6) -- (1.58,-2.35) -- cycle;
+  \draw[thin] (1.42,-1) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-0.5);
+  \draw[thin] (1.58,-1) -- (1.58,-2.6) -- (5.92,-2.6) -- (5.92,-0.5);
+  \draw[richiamo, dashed] (1.58,-2.35) -- (7.0,-2.35);
+  \draw[richiamo, dashed] (6.08,-1.85) -- (7.0,-1.85);
+  \draw[quota] (6.85,-2.35) -- node[right, etichetta] {$\Delta$} (6.85,-1.85);
+  \node[etichetta] at (3.75,-3.05) {mercurio};
+  \draw[quota] (-0.25,-1) -- node[left, etichetta] {$D_1$} (-0.25,1);
+  \draw[quota] (8.25,-0.5) -- node[right, etichetta] {$D_2$} (8.25,0.5);
+  \draw[flusso] (0.2,0.5) -- (1.0,0.5);
+\end{tikzpicture}
+\captionof{figure}{Convergente con due manometri e un manometro differenziale a mercurio. Quote non in scala.}
+\conslabel{l1104:fig:due-manometri-consegna}
+\end{minipage}\end{center}
+
+\risultati{Con acqua: $V_1=\qty{0.574}{\metre\per\second}$, $Q\simeq\qty{0.451}{\metre\cubed\per\second}$; $p_{\mathrm M2}\simeq\qty{1.96e5}{\pascal}$ (circa \qty{1.96}{bar}).}

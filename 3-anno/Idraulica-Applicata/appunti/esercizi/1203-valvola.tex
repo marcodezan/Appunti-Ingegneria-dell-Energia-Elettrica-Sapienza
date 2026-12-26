@@ -1,0 +1,40 @@
+% Consegna dell'esempio l1203:es:valvola (lezione del 3/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un condotto orizzontale in cui scorre acqua è inserita una valvola; un manometro differenziale a mercurio è collegato al condotto a monte e a valle della valvola.
+\begin{itemize}[nosep]
+  \item diametro del condotto $D=\qty{4}{\centi\metre}$;
+  \item portata $Q=\qty{6}{\litre\per\second}$;
+  \item dislivello letto sul manometro $\Delta=\qty{8}{\centi\metre}$;
+  \item densità relativa del mercurio $S_{\mathrm{Hg}}=\gamma_{\mathrm{Hg}}/\gamma_w=\num{13.6}$.
+\end{itemize}
+
+\richiesta Il coefficiente di perdita $k_{\mathrm{valvola}}$ della valvola.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (8,0.8);
+  \draw[condotta] (0,0.8) -- (8,0.8);
+  \draw[condotta] (0,0) -- (2.3,0) (2.5,0) -- (5.5,0) (5.7,0) -- (8,0);
+  \draw[thick, fill=white] (3.8,0) rectangle (4.2,0.8);
+  \draw[thick] (3.8,0) -- (4.2,0.8) (3.8,0.8) -- (4.2,0);
+  \node[etichetta, above] at (4,0.85) {valvola};
+  \fill[acqua] (2.3,0) rectangle (2.5,-1.6);
+  \fill[acqua] (5.5,0) rectangle (5.7,-0.9);
+  \fill[gray!55] (2.3,-1.6) -- (2.3,-2.4) -- (5.7,-2.4) -- (5.7,-0.9) -- (5.5,-0.9) -- (5.5,-2.2) -- (2.5,-2.2) -- (2.5,-1.6) -- cycle;
+  \draw[thick] (2.3,0) -- (2.3,-2.4) -- (5.7,-2.4) -- (5.7,0);
+  \draw[thick] (2.5,0) -- (2.5,-2.2) -- (5.5,-2.2) -- (5.5,0);
+  \draw[richiamo] (5.7,-1.6) -- (6.5,-1.6) (5.7,-0.9) -- (6.5,-0.9);
+  \draw[richiamo, dashed] (2.5,-1.6) -- (5.5,-1.6);
+  \draw[quota] (6.3,-1.6) -- node[right, etichetta] {$\Delta=\qty{8}{\centi\metre}$} (6.3,-0.9);
+  \node[etichetta] at (4,-2.75) {mercurio};
+  \node[etichetta, anchor=east] at (2.2,-0.8) {acqua};
+  \draw[quota] (0.6,0) -- node[right, etichetta] {$D$} (0.6,0.8);
+  \draw[flusso] (1.2,0.4) -- (2.1,0.4);
+\end{tikzpicture}
+\captionof{figure}{Valvola in un condotto d'acqua con il manometro differenziale a mercurio.}
+\conslabel{l1203:fig:valvola-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V\simeq\qty{4.8}{\metre\per\second}$; $h_1-h_2=\Delta\,(S_{\mathrm{Hg}}-1)\simeq\qty{1.01}{\metre}$; $k_{\mathrm{valvola}}\simeq\num{0.85}$ (\num{0.87} senza arrotondare $V$).}

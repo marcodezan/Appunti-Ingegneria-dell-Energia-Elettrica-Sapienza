@@ -1,0 +1,34 @@
+% Consegna dell'esempio l1028:es:ugello (lezione del 28/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un ugello convergente l'acqua scorre in moto stazionario e piano. Sull'asse si misurano le velocità in quattro punti equidistanti A, B, C, D:
+\begin{itemize}[nosep]
+  \item $u_A=\qty{5.76}{\metre\per\second}$, $u_B=\qty{6.72}{\metre\per\second}$, $u_C=\qty{7.61}{\metre\per\second}$, $u_D=\qty{8.47}{\metre\per\second}$;
+  \item distanze $\overline{AB}=\overline{BC}=\overline{CD}=\qty{10}{\milli\metre}$;
+  \item il punto E sta \qty{6}{\milli\metre} sopra B.
+\end{itemize}
+
+\richiesta L'accelerazione $a_x$ nel punto C e la componente trasversale $v$ della velocità nel punto E.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1.5) .. controls (3.6,1.5) and (5.4,0.95) .. (9.4,0.95) -- (9.4,-0.95) .. controls (5.4,-0.95) and (3.6,-1.5) .. (0,-1.5) -- cycle;
+  \draw[parete] (0,1.5) .. controls (3.6,1.5) and (5.4,0.95) .. (9.4,0.95);
+  \draw[parete] (0,-1.5) .. controls (3.6,-1.5) and (5.4,-0.95) .. (9.4,-0.95);
+  \draw[asse] (-0.3,0) -- (9.8,0);
+  \foreach \x/\n/\w in {2.2/A/above left, 4.0/B/above right, 5.8/C/above right, 7.6/D/above right} {\node[sezione, label={[font=\small]\w:\n}] at (\x,0) {};}
+  \node[sezione, label={[font=\small]above:E}] at (4.0,0.7) {};
+  \draw[richiamo, dashed] (4.0,0) -- (4.0,0.7);
+  \draw[quota] (3.7,0) -- node[left, etichetta] {\qty{6}{\milli\metre}} (3.7,0.7);
+  \draw[richiamo] (2.2,0) -- (2.2,-0.65) (4.0,0) -- (4.0,-0.65) (5.8,0) -- (5.8,-0.65) (7.6,0) -- (7.6,-0.65);
+  \draw[quota] (2.2,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (4.0,-0.55);
+  \draw[quota] (4.0,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (5.8,-0.55);
+  \draw[quota] (5.8,-0.55) -- node[below, etichetta] {\qty{10}{\milli\metre}} (7.6,-0.55);
+  \draw[flusso] (0.2,-1.15) -- (1.2,-1.15);
+  \draw[->, thin] (0.3,0.4) -- (0.9,0.4) node[right, font=\small] {$x$};
+  \draw[->, thin] (0.3,0.4) -- (0.3,1.0) node[above, font=\small] {$y$};
+\end{tikzpicture}
+\captionof{figure}{Ugello convergente con i punti di misura. Distanze non in scala.}
+\conslabel{l1028:fig:ugello-consegna}
+\end{minipage}\end{center}
+
+\risultati{$a_x\big|_C\simeq\qty{666}{\metre\per\square\second}$; $v_E\simeq\qty{-0.555}{\metre\per\second}$ (verso l'asse).}

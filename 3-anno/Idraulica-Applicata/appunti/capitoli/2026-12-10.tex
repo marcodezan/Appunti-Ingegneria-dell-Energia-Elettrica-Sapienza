@@ -1,0 +1,830 @@
+% =====================================================================
+%  Lezione del 10 dicembre 2026
+%  Fonti: "Lezione_10_Dicembre/10 Dicembre Idraulica.pdf" (appunti: pagina 1
+%         dal titolo "10 dicembre"; pagine 2-4, foto di tre fogli numerati),
+%         "10 Dicembre parte 1.m4a" e "10 Dicembre parte 2.mp4" trascritte su
+%         Colab (faster-whisper large-v3), unite (giunzione a 1:20:24) e
+%         corrette (Lezione_10_Dicembre/), verifica_10_dicembre.md
+%  La parte alta della pagina 1, sopra "10 dicembre", è la fine della lezione
+%  del 3/12 ed è già nel capitolo 2026-12-03.tex.
+%  Etichette con prefisso l1210:
+% =====================================================================
+\lezione{10 dicembre}{Correnti a superficie libera}
+\label{l1210:cap}
+
+% schema del condotto con divergente, comune alle due figure dell'esempio di Bernoulli
+\newcommand{\schemadivergente}{%
+  \fill[acqua] (0,-0.3) -- (3,-0.3) -- (4.5,-0.6) -- (4.5,-1.3) -- (6.8,-1.3) -- (6.8,3) -- (4.5,3) -- (4.5,0.6) -- (3,0.3) -- (0,0.3) -- cycle;
+  \shade[left color=acqua, right color=white] (6.79,-1.3) rectangle (7.9,3);
+  \fill[acqua] (1.2,-1.4) rectangle (1.4,-0.3);
+  \fill[gray!50] (1.2,-1.4) -- (1.2,-1.8) arc[start angle=180, end angle=360, radius=0.5] -- (2.2,-0.9) -- (2.0,-0.9) -- (2.0,-1.8) arc[start angle=0, end angle=-180, radius=0.3] -- (1.4,-1.4) -- cycle;
+  \draw[gray!40!black, thin] (1.2,-1.4) .. controls (1.25,-1.35) and (1.35,-1.35) .. (1.4,-1.4);
+  \draw[gray!40!black, thin] (2.0,-0.9) .. controls (2.05,-0.85) and (2.15,-0.85) .. (2.2,-0.9);
+  \draw[line width=0.9pt] (1.2,-0.3) -- (1.2,-1.8) arc[start angle=180, end angle=360, radius=0.5] -- (2.2,-0.6);
+  \draw[line width=0.9pt] (1.4,-0.3) -- (1.4,-1.8) arc[start angle=180, end angle=360, radius=0.3] -- (2.0,-0.6);
+  \draw[line width=0.9pt] (2.2,-0.6) -- (2.27,-0.53) (2.0,-0.6) -- (1.93,-0.53);
+  \draw[condotta] (0,0.3) -- (3,0.3) -- (4.5,0.6) -- (4.5,3.5);
+  \draw[condotta] (0,-0.3) -- (1.2,-0.3) (1.4,-0.3) -- (3,-0.3) -- (4.5,-0.6) -- (4.5,-1.3) -- (6.9,-1.3);
+  \draw[condotta, dashed] (6.9,-1.3) -- (7.8,-1.3);
+  \draw[pelolibero] (4.5,3) -- (6.9,3);
+  \draw[pelolibero, dashed] (6.9,3) -- (7.8,3);
+  \pic at (6.2,3) {pelo};
+  \draw[asse] (-0.3,0) -- (7.8,0);
+}
+
+La lezione apre un argomento nuovo, le correnti a superficie libera, e poi passa in rassegna i tipi di esercizio che possono capitare all'esonero. Procede così:
+\begin{enumerate}
+\item le differenze tra correnti a superficie libera e correnti in pressione, e la forma del campo di velocità in un alveo (\cref{l1210:sec:superficie-libera});
+\item le ipotesi che portano al moto uniforme (\cref{l1210:sec:moto-uniforme}), la formula di Chézy per la velocità (\cref{l1210:sec:chezy}) e il numero di Froude (\cref{l1210:sec:froude});
+\item la portata di moto uniforme in un canale rettangolare e in uno trapezio (\cref{l1210:sec:canali});
+\item tre esercizi d'esonero, cioè il teorema di Bernoulli in un condotto che si allarga e sbocca in un serbatoio (\cref{l1210:sec:bernoulli}), la prevalenza e la potenza di una pompa (\cref{l1210:sec:pompa}), la spinta su un tronco a T (\cref{l1210:sec:tronco}).
+\end{enumerate}
+
+\begin{nota}
+La lezione è registrata in due parti, di \num{80} e \num{50} minuti circa, trascritte con faster-whisper (modello \texttt{large-v3}) e corrette a mano. Nella trascrizione unita la seconda parte comincia a 1:20:24, dopo la pausa. L'inizio della seconda registrazione è un minuto di silenzio, e l'enunciato dell'esercizio della pompa si sente solo da metà, a partire dal dislivello di \qty{90}{\metre}, ma i dati sono comunque tutti negli appunti. Negli appunti la lezione comincia a metà della pagina 1, sotto il titolo ``10 dicembre'', e i tre esercizi della seconda parte sono su tre fogli fotografati, numerati 1, 2 e 3.
+\end{nota}
+
+% =====================================================================
+\section{Correnti a superficie libera e correnti in pressione}
+\label{l1210:sec:superficie-libera}
+
+Finora abbiamo studiato correnti in pressione, in cui il fluido riempie tutta la condotta ed è a contatto con la parete su tutto il contorno. In una corrente a superficie libera, invece, almeno una parte del contorno non è una parete ma un altro fluido. Nei casi che ci interessano è l'atmosfera, e la superficie superiore dell'acqua, il pelo libero, è a pressione atmosferica (\cref{l1210:fig:confronto}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % (a) canale rettangolare in prospettiva
+  \fill[acqua] (0,0) rectangle (2,1.0);
+  \fill[acqua!70] (0,1.0) -- (2,1.0) -- (3.2,1.6) -- (1.2,1.6) -- cycle;
+  \fill[acqua!85] (2,0) -- (3.2,0.6) -- (3.2,1.6) -- (2,1.0) -- cycle;
+  \draw[parete] (0,1.5) -- (0,0) -- (2,0) -- (2,1.5);
+  \draw[parete] (2,0) -- (3.2,0.6) -- (3.2,2.1);
+  \draw[parete] (2,1.5) -- (3.2,2.1);
+  \draw[parete] (0,1.5) -- (1.2,2.1) -- (3.2,2.1);
+  \draw[parete, dashed, thin] (0,0) -- (1.2,0.6) -- (3.2,0.6) (1.2,0.6) -- (1.2,2.1);
+  \draw[acquascura, thick] (0,1.0) -- (2,1.0) -- (3.2,1.6);
+  \draw[acquascura, thick, dashed] (0,1.0) -- (1.2,1.6) -- (3.2,1.6);
+  \node[etichetta] at (1.6,2.45) {atmosfera};
+  \draw[richiamo] (2.3,1.35) -- (3.7,1.25) node[right, etichetta, align=left] {pelo libero\\$p=0$};
+  \node[font=\small] at (1.5,-0.5) {(a) a superficie libera};
+  % (b) condotta in pressione
+  \begin{scope}[xshift=6.2cm, yshift=0.3cm]
+    \fill[acqua] (0,0) rectangle (3.4,0.9);
+    \draw[condotta] (0,0) -- (3.4,0) (0,0.9) -- (3.4,0.9);
+    \draw[thick, fill=acqua!60!gray!40] (0,0.45) ellipse (0.13 and 0.45);
+    \draw[asse] (-0.3,0.45) -- (3.7,0.45);
+    \draw[flusso] (1.2,0.2) -- (2.2,0.2);
+    \node[font=\small] at (1.7,-0.8) {(b) in pressione};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Corrente a superficie libera in un canale rettangolare (a), dove l'acqua bagna il fondo e le sponde, mentre la faccia superiore è a contatto con l'atmosfera. Nella corrente in pressione (b) il fluido bagna tutto il contorno della condotta.}
+\label{l1210:fig:confronto}
+\end{minipage}
+\end{center}
+
+Le correnti a superficie libera scorrono nei canali, naturali come i fiumi o artificiali, rivestiti in terra, in calcestruzzo o in altri materiali. È il modo più comune di far defluire grandi portate d'acqua, per esempio a valle di una turbina.
+
+\textbf{Le stesse classificazioni.} Come per le correnti in pressione, anche qui distinguiamo le correnti stazionarie da quelle non stazionarie, e classifichiamo il moto secondo il numero di coordinate da cui dipende la velocità: tridimensionale, bidimensionale, monodimensionale o zero-dimensionale (3D, 2D, 1D, 0D).
+
+\subsection{Il campo di velocità in un alveo}
+\label{l1210:sec:alveo}
+
+Per capire quante dimensioni ha in generale il moto, consideriamo l'alveo di un fiume, con una sezione trasversale irregolare che si ripete lungo la direzione del moto, che chiamiamo $x$, uguale o con qualche variazione.
+
+\textbf{Dipendenza dalla quota.} Tagliamo l'alveo con un piano verticale che passa per il suo punto più profondo e disegniamo su questo piano il profilo della velocità $u$, componente lungo $x$, in funzione della quota $z$ (\cref{l1210:fig:alveo}). Sul fondo vale la condizione di aderenza e la velocità è nulla, e salendo cresce, fino al valore massimo vicino al pelo libero. La distanza tra il fondo e il pelo libero in quel punto, cioè la profondità massima dell'acqua, si indica con $y$. È la nomenclatura ufficiale, anche se può confondere, perché qui $y$ non è la coordinata $y$ e la profondità si misura lungo $z$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % (a) sezione dell'alveo
+  \begin{scope}
+    \clip (-0.3,1.6) rectangle (4.3,-0.2);
+    \fill[acqua] plot[smooth] coordinates {(-0.2,1.9) (0.4,1.25) (1.2,0.45) (2.0,0.0) (2.8,0.5) (3.6,1.3) (4.2,1.9)} -- cycle;
+  \end{scope}
+  \draw[parete] plot[smooth] coordinates {(-0.2,1.9) (0.4,1.25) (1.2,0.45) (2.0,0.0) (2.8,0.5) (3.6,1.3) (4.2,1.9)};
+  \draw[pelolibero] (0.1,1.6) -- (3.9,1.6);
+  \pic at (3.2,1.6) {pelo};
+  \draw[colQuota, dashed] (2.0,-0.3) -- (2.0,2.1);
+  \node[etichetta, anchor=south] at (2.0,2.1) {piano verticale};
+  \draw[quota] (1.65,0.02) -- node[left, etichetta] {$y$} (1.65,1.6);
+  \node[font=\small] at (2.55,0.75) {$\odot\,x$};
+  \node[font=\small] at (2.0,-0.75) {(a) sezione trasversale};
+  % (b) profilo di velocità sul piano verticale
+  \begin{scope}[xshift=6.3cm]
+    \draw[colQuota, dashed] (0,1.6) -- (2.9,1.6);
+    \draw[-{Stealth[length=2mm]}] (-0.2,0) -- (3.2,0) node[below] {$u$};
+    \draw[-{Stealth[length=2mm]}] (0,-0.2) -- (0,2.3) node[left] {$z$};
+    \draw[colTur, thick, variable=\t, domain=0:1.6, samples=40] plot ({2.4*sqrt(\t/1.6)},\t);
+    \foreach \z/\u in {0.3/1.039, 0.7/1.587, 1.1/1.990, 1.5/2.324}
+      \draw[-{Stealth[length=1.5mm]}] (0,\z) -- (\u,\z);
+    \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (-0.25,1.6) -- (-0.25,0) node[midway, left=4pt, font=\small] {$y$};
+    \node[etichetta, anchor=west] at (2.5,1.0) {$u$ varia con la quota};
+    \node[font=\small] at (1.5,-0.75) {(b) profilo $u(z)$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Alveo naturale. (a) Sezione trasversale, con il piano verticale per il punto più profondo e la profondità $y$, con il moto uscente dal foglio. (b) Profilo della velocità sul piano verticale, nulla sul fondo e massima verso il pelo libero.}
+\label{l1210:fig:alveo}
+\end{minipage}
+\end{center}
+
+\textbf{Dipendenza dalla posizione nella sezione.} Se la velocità dipendesse solo da $z$, il moto sarebbe monodimensionale, come il moto alla Poiseuille nella condotta circolare, dove $u$ dipende solo da $r$ (\cref{l1119:cap}). Ma la velocità si annulla su tutto il contorno bagnato, sponde comprese. Se disegniamo sulla sezione le linee di isovelocità, cioè le linee che uniscono i punti con la stessa velocità, in un alveo abbastanza regolare otteniamo curve come quelle della \cref{l1210:fig:isovelocita}, e la velocità risulta dipendere anche dalla coordinata trasversale $y$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \clip (-0.3,1.6) rectangle (4.3,-0.2);
+    \fill[acqua] plot[smooth] coordinates {(-0.2,1.9) (0.4,1.25) (1.2,0.45) (2.0,0.0) (2.8,0.5) (3.6,1.3) (4.2,1.9)} -- cycle;
+  \end{scope}
+  \draw[parete] plot[smooth] coordinates {(-0.2,1.9) (0.4,1.25) (1.2,0.45) (2.0,0.0) (2.8,0.5) (3.6,1.3) (4.2,1.9)};
+  \draw[pelolibero] (0.1,1.6) -- (3.9,1.6);
+  \draw[colLam, thick] plot[smooth] coordinates {(0.75,1.6) (1.3,0.85) (2.0,0.45) (2.7,0.85) (3.25,1.6)};
+  \draw[colLam!70!violet, thick] plot[smooth] coordinates {(1.35,1.6) (1.6,1.15) (2.0,0.95) (2.4,1.15) (2.65,1.6)};
+  \draw[violet, thick] (2.0,1.3) ellipse (0.32 and 0.12);
+  \node[sezione] at (2.0,1.3) {};
+  \draw[richiamo] (2.0,0.45) -- (2.3,-0.25) node[below, font=\small] {1};
+  \draw[richiamo] (2.4,1.15) -- (3.4,0.75) node[right, font=\small] {2};
+  \draw[richiamo] (2.25,1.38) -- (2.6,2.0) node[right, font=\small] {3};
+  \node[etichetta, anchor=west] at (4.4,1.0) {$u_1<u_2<u_3$};
+\end{tikzpicture}
+\captionof{figure}{Linee di isovelocità nella sezione di un alveo regolare: la velocità cresce dalla curva 1, vicina al contorno bagnato, alla curva 3, intorno al punto di velocità massima.}
+\label{l1210:fig:isovelocita}
+\end{minipage}
+\end{center}
+
+Uno studente ha chiesto se la velocità a contatto con la superficie sia nulla o più piccola di quella al centro. La risposta della professoressa è che in superficie la velocità è massima, e va a zero solo sui bordi bagnati.
+
+\begin{nota}
+Nei canali reali il massimo della velocità si trova spesso un po' sotto il pelo libero, non proprio in superficie, per effetto delle correnti secondarie e della resistenza dell'aria, che rallentano lo strato superficiale. Lo schizzo degli appunti, con la curva più interna chiusa sotto il pelo libero, va in questo senso.
+\end{nota}
+
+\textbf{Dipendenza dalla direzione del moto.} Infine, in una sezione a una certa $x$ il profilo di velocità può essere diverso da quello di una sezione più a valle. La portata è area per velocità, ed è la stessa in tutte le sezioni, quindi se la velocità cambia lungo $x$ cambia anche la forma della sezione, che si restringe dove la corrente accelera e si allarga dove rallenta. In generale, quindi, il campo di velocità in un alveo è tridimensionale.
+
+% =====================================================================
+\section{Moto uniforme}
+\label{l1210:sec:moto-uniforme}
+
+\obiettivo{Ridurre il campo di velocità tridimensionale dell'alveo a una sola velocità caratteristica per sezione, la stessa in tutte le sezioni.}
+
+\passo{Ipotesi sul canale}
+Facciamo tre ipotesi sul canale:
+\begin{itemize}[nosep]
+\item la sezione si mantiene costante lungo il canale;
+\item la pendenza del fondo è costante;
+\item il materiale del contorno è uno solo (non un tratto in terra e uno in calcestruzzo, o un tratto vegetato).
+\end{itemize}
+Con queste ipotesi tutte le sezioni hanno lo stesso profilo di velocità, quindi il moto non dipende più da $x$ e lo possiamo trattare come monodimensionale, dipendente solo dalla distanza dal fondo.
+
+\passo{Il moto è turbolento}
+Le correnti a superficie libera hanno in genere numeri di Reynolds molto elevati, quasi sempre maggiori di $10^{4}$, quindi il moto è turbolento. Le ragioni sono due. Le portate sono grandi. E mentre in una condotta tutto il fluido è circondato da una parete che lo frena attraverso la viscosità, in un canale almeno una faccia, il pelo libero, non ha vincoli, e questo favorisce velocità più alte.
+
+\passo{Profilo uniforme}
+Nel moto turbolento, come abbiamo visto più volte per le condotte, l'effetto della viscosità che porta a zero la velocità sulla parete è confinato in uno strato sottile, e il resto del profilo è quasi piatto. Sostituiamo quindi il profilo reale con un profilo uniforme (\cref{l1210:fig:uniforme}), e ogni sezione è descritta da una sola velocità caratteristica, la velocità media $V$, e il moto diventa zero-dimensionale.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua!50] (0,0) rectangle (2.4,1.6);
+  \draw[thick] (0,1.6) -- (2.4,1.6) -- (2.4,0);
+  \draw[-{Stealth[length=2mm]}] (-0.2,0) -- (3.3,0) node[below] {$u$};
+  \draw[-{Stealth[length=2mm]}] (0,-0.2) -- (0,2.3) node[left] {$z$};
+  \foreach \z in {0.3,0.7,1.1,1.5}
+    \draw[-{Stealth[length=1.5mm]}] (0,\z) -- (2.35,\z);
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (-0.25,1.6) -- (-0.25,0) node[midway, left=4pt, font=\small] {$y$};
+  \node[etichetta, anchor=west] at (2.75,0.9) {$V$};
+\end{tikzpicture}
+\captionof{figure}{Profilo uniforme che sostituisce il profilo reale in un canale con moto turbolento.}
+\label{l1210:fig:uniforme}
+\end{minipage}
+\end{center}
+
+\textbf{E le sponde?} Uno studente ha osservato che, anche con il profilo uniforme lungo la verticale, la velocità dovrebbe dipendere ancora dalla distanza dalle sponde. La professoressa ha risposto che a rigore il moto non è zero-dimensionale, ma sperimentalmente l'effetto delle pareti laterali si può trascurare, soprattutto perché i canali sono di solito molto larghi rispetto alla loro profondità, e spesso a sezione rettangolare.
+
+\textbf{La profondità in un canale inclinato.} Consideriamo ora il canale in sezione longitudinale (\cref{l1210:fig:canale}). Il fondo ha una pendenza $\alpha$, in genere molto piccola. A rigore la profondità $y$ andrebbe misurata in direzione ortogonale al fondo, ma con $\alpha$ piccolo confondiamo la direzione ortogonale al fondo con la verticale, e misuriamo $y$ in verticale, con un errore trascurabile. Nel disegno $\alpha$ è esagerato.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1.4) -- (6,0) -- (6,1.1) -- (0,2.5) -- cycle;
+  \draw[parete] (0,1.4) -- (6,0);
+  \draw[pelolibero] (0,2.5) -- (6,1.1);
+  \pic at (1.5,2.15) {pelo};
+  \draw[colQuota] (4.6,0) -- (6.8,0);
+  \draw[colQuota] (6,0) ++(180:0.9) arc[start angle=180, end angle=166.87, radius=0.9];
+  \node[etichetta] at (4.75,0.12) {$\alpha$};
+  \draw[quota] (0.8,1.2133) -- node[left, etichetta] {$y$} (0.8,2.3133);
+  \foreach \xs in {2.6,4.4} {
+    \draw[colQuota, thin] (\xs,1.4-0.23333*\xs) -- ++(0.2333,1.0);
+    \foreach \f in {0.2,0.45,0.7,0.95}
+      \draw[-{Stealth[length=1.2mm]}] ($(\xs,1.4-0.23333*\xs)+(\f*0.2333,\f*1.0)$) -- ++(-13.13:0.55);
+  }
+  \node[etichetta] at (3.3,0.25) {$u$};
+  \node[etichetta] at (5.1,-0.15) {$u$};
+  \node[etichetta, anchor=west] at (6.2,1.1) {$y\neq y(x)$, costante};
+\end{tikzpicture}
+\captionof{figure}{Canale con pendenza $\alpha$ in moto uniforme: la profondità $y$, misurata in verticale perché $\alpha$ è piccolo, e il profilo di velocità sono gli stessi in tutte le sezioni.}
+\label{l1210:fig:canale}
+\end{minipage}
+\end{center}
+
+Con le ipotesi fatte, chiamando $x$ la direzione longitudinale, si stabilisce la condizione di \emph{moto uniforme}, in cui la profondità $y$ non è funzione di $x$, cioè è costante, e lo è anche la velocità media $V$, uguale in tutte le sezioni del canale.
+
+\textbf{Una condizione ideale.} Il moto uniforme è una condizione ideale, che la corrente raggiunge dopo un certo percorso se il canale non cambia le sue caratteristiche. È come la velocità limite della sferetta vista all'esercitazione del giorno prima. Lasciata in un fluido, dopo un certo tratto la sferetta assume una velocità costante. Allo stesso modo, in un alveo con sezione, pendenza e materiale costanti, la velocità diventa a un certo punto la stessa in tutte le sezioni, con il pelo libero alla stessa profondità.
+
+% =====================================================================
+\section{Formula di Chézy}
+\label{l1210:sec:chezy}
+
+Nel moto uniforme la portata è $Q=V A$, e ci serve una relazione che dia la velocità media. È la \emph{formula di Chézy}, la stessa che il 26 novembre e il 3 dicembre abbiamo usato per la cadente nelle condotte (\cref{l1203:sec:kutter}):
+\begin{equation}
+V=C\sqrt{\Rh\,i_0},
+\qquad\qquad
+Q=V A,
+\label{l1210:eq:chezy}
+\end{equation}
+dove $i_0$ è la pendenza del fondo (adimensionale), $\Rh$ il raggio idraulico e $C$ il coefficiente di resistenza. Il raggio idraulico è quello definito il 3 dicembre (\cref{l1203:def:raggio-idraulico}), il rapporto tra l'area della sezione e il perimetro bagnato, $\Rh=A/P_{\mathrm{bagnato}}$. In un canale il perimetro bagnato è soltanto la parte del contorno a contatto con l'acqua, e non comprende il pelo libero. Il coefficiente $C$ si calcola con
+\begin{equation}
+C=\frac{\Rh^{1/6}}{n},
+\label{l1210:eq:manning}
+\end{equation}
+dove $n$ è il coefficiente di scabrezza del materiale, in $\unit{\second\per\metreterzo}$, che si legge in tabella. A lezione abbiamo usato $n=\num{0.013}$ per il calcestruzzo liscio e $n=\num{0.025}$ per la terra. La tabella caricata su Moodle dà per il calcestruzzo \num{0.015}, valore che vale per il calcestruzzo non lisciato, mentre quello lisciato ha un $n$ più piccolo. All'esame il valore di $n$ si prende dalla tabella.
+
+\begin{correzione}{N1}
+Negli appunti la formula è scritta $V=C\sqrt \Rh\,i$, con la pendenza fuori dalla radice. La radice comprende anche la pendenza, $V=C\sqrt{\Rh\,i_0}$, ed è così che gli appunti la usano nel calcolo dell'esempio.
+\end{correzione}
+
+\textbf{Che cosa dice $C$.} La velocità cresce con la pendenza, perché la gravità spinge di più l'acqua lungo un fondo più inclinato, e diminuisce quando la resistenza del contorno aumenta. Per questo $C$ è legato alla resistenza in modo inverso. Infatti $n$ sta al denominatore, e un materiale più scabro, con $n$ più grande, dà un $C$ più piccolo. Il raggio idraulico dice quanta parte della sezione è riempita d'acqua per ogni metro di contorno che la frena. Pendenza, scabrezza e raggio idraulico sono quindi tutti i parametri che determinano la velocità, e con essa la portata.
+
+\textbf{Le unità frazionarie.} Le unità di $n$ e di $C$ sono strane perché la~\eqref{l1210:eq:manning} è stata ottenuta adattando una formula ai dati sperimentali. Le dimensioni tornano così:
+\begin{equation}
+[C]=\frac{L^{1/6}}{T\,L^{-1/3}}=L^{1/6+1/3}\,T^{-1}=L^{1/2}\,T^{-1},
+\qquad
+[C]=\unit{\metre\tothe{1/2}\per\second},
+\end{equation}
+e con $[\Rh\,i_0]^{1/2}=L^{1/2}$ la~\eqref{l1210:eq:chezy} dà una velocità.
+
+\begin{nota}
+La~\eqref{l1210:eq:manning} è la formula di Gauckler--Strickler del 3 dicembre, $C=k_{\mathrm{S}}\Rh^{1/6}$ (\cref{l1203:eq:strickler}), scritta con $n=1/k_{\mathrm{S}}$, e con questo simbolo è nota anche come formula di Manning. Per esempio $n=\num{0.013}$ corrisponde a $k_{\mathrm{S}}\simeq\qty{77}{\metreterzo\per\second}$. Nel moto uniforme la cadente coincide con la pendenza del fondo, $J=i_0$, e la~\eqref{l1210:eq:chezy} è la $J=V^2/(C^2\Rh)$ della~\eqref{l1203:eq:chezy-J} risolta rispetto a $V$.
+\end{nota}
+
+% =====================================================================
+\section{Numero di Froude}
+\label{l1210:sec:froude}
+
+Per le correnti in pressione il numero adimensionale che caratterizza il moto è il numero di Reynolds. Per le correnti a superficie libera se ne introduce un altro, il \emph{numero di Froude}, rapporto tra la velocità della corrente e la radice di $g$ per una lunghezza caratteristica $L$ della sezione:
+\begin{equation}
+\mathrm{Fr}=\frac{V}{\sqrt{g\,L}},
+\qquad
+L=\frac{A}{B},
+\label{l1210:eq:froude}
+\end{equation}
+dove $B$ è la larghezza del pelo libero, cioè della superficie esposta alla pressione atmosferica. La lunghezza $A/B$ è la profondità media della sezione, e in un canale rettangolare coincide con la profondità $y$.
+
+\begin{correzione}{V1}
+Negli appunti, e a voce, la lunghezza caratteristica del canale rettangolare è $L\equiv B$, ``l'ampiezza del canale''. La lunghezza che compare nel numero di Froude è invece la profondità media $A/B$, che nel rettangolo vale $y$. Lo conferma il numero calcolato in aula nell'esempio del canale rettangolare, perché \num{0.54} è proprio $\num{1.856}/\sqrt{\num{9.81}\cdot\num{1.2}}$, con la profondità, mentre con $B=\qty{3}{\metre}$ si otterrebbe \num{0.34}. La conclusione dell'esempio, corrente lenta, non cambia.
+\end{correzione}
+
+\textbf{Correnti lente e veloci.} Se $\mathrm{Fr}<1$ la corrente si dice \emph{lenta}, se $\mathrm{Fr}>1$ \emph{veloce}. La distinzione conta perché decide in che verso si propagano le perturbazioni. In una corrente lenta una discontinuità, per esempio una paratoia che intercetta il corso d'acqua, fa sentire il suo effetto anche verso monte. All'esercitazione in laboratorio del giorno prima, davanti alla paratoia, si formavano onde che risalivano il canale, perché la corrente era lenta.
+
+% =====================================================================
+\section{Portata di moto uniforme in un canale}
+\label{l1210:sec:canali}
+
+Lo scopo dei due esercizi che seguono è saper calcolare, date le caratteristiche geometriche di un canale, la portata che vi transita in moto uniforme. È lo strumento che serve a dimensionare un canale che deve smaltire una certa portata, per esempio quella uscita da una turbina. La sezione rettangolare è il caso più semplice, ed è anche molto comune nei canali artificiali.
+
+\begin{esempio}[label=l1210:es:rettangolare]{canale rettangolare in calcestruzzo liscio}
+\consegna{1210-rettangolare}
+
+\svolgimento
+\textbf{Strategia.} Nel moto uniforme la velocità viene dalla formula di Chézy~\eqref{l1210:eq:chezy}. Servono il raggio idraulico, che dipende solo dalla geometria, e il coefficiente $C$, che dipende dal raggio idraulico e dal materiale. Il numero di Froude, calcolato con la velocità trovata, dice se la corrente è lenta o veloce.
+
+\obiettivo{Calcolare velocità e portata di moto uniforme, e il tipo di corrente.}
+
+\passo{Raggio idraulico}
+L'acqua bagna il fondo e le due sponde, quindi il perimetro bagnato è $b+2y$, senza il pelo libero:
+\begin{equation}
+\Rh=\frac{A}{P_{\mathrm{bagnato}}}=\frac{b\,y}{b+2y}=\frac{3\cdot\num{1.2}}{3+2\cdot\num{1.2}}\,\unit{\metre}=\frac{\num{3.6}}{\num{5.4}}\,\unit{\metre}\simeq\qty{0.667}{\metre}.
+\end{equation}
+
+\passo{Coefficiente di resistenza}
+Per il calcestruzzo liscio usiamo $n=\qty{0.013}{\second\per\metreterzo}$, e quindi
+\begin{equation}
+C=\frac{\Rh^{1/6}}{n}=\frac{\num{0.667}^{1/6}}{\num{0.013}}\simeq\qty{71.9}{\metre\tothe{1/2}\per\second}.
+\end{equation}
+La pendenza $i_0$ non ha unità, quindi le unità di $C$ sono quelle trovate nella \cref{l1210:sec:chezy}, e la professoressa ha raccomandato di scriverle sempre.
+
+\passo{Velocità e portata}
+\begin{gather}
+V=C\sqrt{\Rh\,i_0}=\num{71.9}\sqrt{\num{0.667}\cdot\num{0.001}}\,\unit{\metre\per\second}\simeq\qty{1.856}{\metre\per\second},
+\\
+Q=V\,b\,y=\num{1.856}\cdot3\cdot\num{1.2}\,\unit{\cubic\metre\per\second}\simeq\qty{6.68}{\cubic\metre\per\second}.
+\end{gather}
+
+\passo{Numero di Froude}
+Nel rettangolo la lunghezza caratteristica è $A/B=y$ (\cref{l1210:sec:froude}):
+\begin{equation}
+\mathrm{Fr}=\frac{V}{\sqrt{g\,y}}=\frac{\num{1.856}}{\sqrt{\num{9.81}\cdot\num{1.2}}}\simeq\num{0.54}<1,
+\end{equation}
+quindi la corrente di moto uniforme che si stabilisce in questo canale, con questo materiale e questa pendenza, è lenta.
+\end{esempio}
+
+\begin{nota}
+Il moto è senz'altro turbolento. Con il diametro idraulico $4\Rh$ al posto del diametro, $\Rey=V\,4\Rh/\nu\simeq\num{1.856}\cdot\num{2.67}/10^{-6}\simeq\num{5e6}$.
+\end{nota}
+
+Nelle sezioni trapezie l'inclinazione delle sponde si dà con il rapporto tra un tratto verticale e il tratto orizzontale corrispondente, come in alcuni esercizi sulle spinte statiche.
+
+\begin{esempio}[label=l1210:es:trapezio]{canale trapezio in terra}
+\consegna{1210-trapezio}
+
+\svolgimento
+\textbf{Strategia.} Il procedimento è quello del canale rettangolare. L'unica difficoltà è la geometria, perché per l'area serve la larghezza $B$ del pelo libero, per il perimetro bagnato la lunghezza dei lati obliqui, e tutte e due vengono dal rapporto 1\,:\,\num{1.5} delle scarpe (\cref{l1210:fig:trapezio}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) -- (2.4,0) -- (4.38,1.32) -- (-1.98,1.32) -- cycle;
+  \draw[parete] (-2.58,1.72) -- (0,0) -- (2.4,0) -- (4.98,1.72);
+  \draw[pelolibero] (-1.98,1.32) -- (4.38,1.32);
+  \draw[colQuota, dashed] (2.4,0) -- (2.4,1.32);
+  \node[font=\small, anchor=north] at (2.4,-0.05) {C};
+  \node[font=\small, anchor=north west] at (4.45,1.28) {E};
+  \draw[quota] (2.4,1.6) -- node[above, etichetta] {$x=\qty{1.65}{\metre}$} (4.38,1.6);
+  \draw[richiamo] (2.4,1.32) -- (2.4,1.75) (4.38,1.32) -- (4.38,1.75);
+  \draw[quota] (2.15,0) -- node[left, etichetta] {$y$} (2.15,1.32);
+  \node[etichetta, anchor=north west] at (3.45,0.55) {CE $=\qty{1.98}{\metre}$};
+  \draw[quota] (0,-0.6) -- node[below, etichetta] {$b$} (2.4,-0.6);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: il lato obliquo CE è l'ipotenusa del triangolo rettangolo con cateti $y$ e $x$.}
+\label{l1210:fig:trapezio}
+\end{minipage}
+\end{center}
+
+\obiettivo{Calcolare la portata di moto uniforme.}
+
+\passo{Proiezione orizzontale della sponda}
+Il rapporto delle scarpe dice che a un tratto verticale 1 corrisponde un tratto orizzontale \num{1.5}. La sponda sale di $y=\qty{1.1}{\metre}$, quindi la sua proiezione orizzontale $x$ si ricava dalla proporzione
+\begin{equation}
+1:\num{1.1}=\num{1.5}:x
+\quad\Longrightarrow\quad
+x=\num{1.1}\cdot\num{1.5}\,\unit{\metre}=\qty{1.65}{\metre}.
+\end{equation}
+
+\passo{Lato obliquo, pelo libero e area}
+Il lato obliquo CE è l'ipotenusa del triangolo rettangolo di cateti $y$ e $x$:
+\begin{equation}
+\mathrm{CE}=\sqrt{\num{1.1}^2+\num{1.65}^2}\,\unit{\metre}\simeq\qty{1.98}{\metre}.
+\end{equation}
+Il pelo libero è largo $B=b+2x=2+2\cdot\num{1.65}=\qty{5.30}{\metre}$, e l'area del trapezio è
+\begin{equation}
+A=\frac{(b+B)\,y}{2}=\frac{(2+\num{5.30})\cdot\num{1.1}}{2}\,\unit{\square\metre}\simeq\qty{4.015}{\square\metre}.
+\end{equation}
+
+\passo{Raggio idraulico}
+Il perimetro bagnato è il fondo più i due lati obliqui:
+\begin{equation}
+P_{\mathrm{bagnato}}=b+2\,\mathrm{CE}=2+2\cdot\num{1.983}\,\unit{\metre}\simeq\qty{5.97}{\metre},
+\qquad
+\Rh=\frac{A}{P_{\mathrm{bagnato}}}=\frac{\num{4.015}}{\num{5.966}}\,\unit{\metre}\simeq\qty{0.673}{\metre}.
+\end{equation}
+
+\passo{Coefficiente di resistenza}
+Per la terra $n=\qty{0.025}{\second\per\metreterzo}$, quasi il doppio del calcestruzzo liscio, quindi la resistenza è più grande e $C$ più piccolo.
+\begin{equation}
+C=\frac{\num{0.673}^{1/6}}{\num{0.025}}\simeq\qty{37.44}{\metre\tothe{1/2}\per\second}.
+\end{equation}
+
+\passo{Velocità e portata}
+\begin{equation}
+V=\num{37.44}\sqrt{\num{0.673}\cdot\num{0.0009}}\,\unit{\metre\per\second}\simeq\qty{0.922}{\metre\per\second},
+\qquad
+Q=V A=\num{0.922}\cdot\num{4.015}\,\unit{\cubic\metre\per\second}\simeq\qty{3.70}{\cubic\metre\per\second}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{N2}
+Negli appunti il raggio idraulico è scritto $\Rh=\frac12\frac{(b+B)y}{b+2}$, con il lato obliquo che manca al denominatore. Il perimetro bagnato è $b+2\,\mathrm{CE}$, ed è con questo valore, \qty{5.966}{\metre}, che negli appunti si ottiene $\Rh=\num{0.673}$.
+\end{correzione}
+
+\textbf{La pendenza non si trascura.} Uno studente ha chiesto se una pendenza così piccola, $i_0=\num{0.0009}$, si possa trascurare. No, perché sta sotto radice, quindi il suo effetto è meno piccolo di quanto sembri, e soprattutto, se la trascurassimo, la velocità sarebbe nulla. È la pendenza che fa muovere l'acqua.
+
+\textbf{Quante cifre.} Con numeri piccoli come questi conviene tenere almeno due cifre dopo la virgola, quindi il perimetro bagnato \num{5.966} si arrotonda a \num{5.97}, non a 6.
+
+\textbf{Portate grandi.} Le portate dei due canali, \num{6.68} e \qty{3.70}{\cubic\metre\per\second}, sono molto più grandi di quelle trovate negli esercizi sulle condotte, anche lunghissime, che erano quasi sempre frazioni di metro cubo al secondo. I canali artificiali servono proprio a far transitare portate così elevate, ed è anche per questo che il moto è turbolento.
+
+\begin{nota}
+Il numero di Froude non è stato calcolato a lezione per il canale trapezio. Con $A/B=\num{4.015}/\num{5.30}=\qty{0.758}{\metre}$ si ha $\mathrm{Fr}=\num{0.922}/\sqrt{\num{9.81}\cdot\num{0.758}}\simeq\num{0.34}$, anche qui corrente lenta.
+\end{nota}
+
+\begin{esame}
+All'esame può capitare di calcolare, data la geometria di un canale artificiale, la portata che vi transita in moto uniforme, esattamente come nei due esercizi. Non si chiederà invece la portata di un fiume, perché un fiume ha sezioni diverse da punto a punto e uno sviluppo ad anse, non rettilineo, e non raggiunge il moto uniforme, che richiede caratteristiche costanti lungo tutto il canale. L'argomento delle correnti a superficie libera è molto più ampio, ma nel corso non c'è il tempo di approfondirlo.
+\end{esame}
+
+\begin{osservazione}
+La professoressa caricherà su Moodle gli esercizi di questa lezione, e ha già caricato una serie di esercizi sui tubi nuovi e usati, cioè sui ragionamenti fatti il 3 dicembre sulla portata di regime e sulla valvola che, finché i tubi sono nuovi, dissipa il carico che a regime dissipa la condotta con i tubi usati (\cref{l1203:es:strickler}). L'esercizio non è stato ripreso in aula.
+\end{osservazione}
+
+% =====================================================================
+\section{Teorema di Bernoulli in un condotto con divergente}
+\label{l1210:sec:bernoulli}
+
+Da qui la lezione passa in rassegna gli esercizi che potrebbero capitare all'esonero. Oltre alla portata di moto uniforme, una possibilità è l'applicazione del teorema di Bernoulli. L'esercizio che segue è uno di quelli dell'esonero dell'anno precedente.
+
+\begin{esempio}[label=l1210:es:allargamento]{condotto con divergente e manometro a U}
+\consegna{1210-allargamento}
+
+\svolgimento
+\textbf{Strategia.} Avendo un condotto e un allargamento, verrebbe da usare il bilancio dell'energia in forma integrale, ma il testo non dà nessuna caratteristica del condotto, né lunghezza né scabrezza né coefficiente di perdita. Il problema chiede quindi di usare il teorema di Bernoulli, trattando il fluido come inviscido. Lo applichiamo tra un punto A alla fine del tratto di diametro costante e un punto B allo sbocco del divergente (\cref{l1210:fig:allargamento-punti}). La continuità lega le due velocità, il manometro dà il carico piezometrico in A, e un secondo Bernoulli tra B e il pelo libero del serbatoio dà quello in B.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \schemadivergente
+  \draw[flusso] (-1.0,0) -- (-0.15,0);
+  \node[sezione, label={[font=\small]above:A}] at (2.6,0) {};
+  \node[sezione, label={[font=\small]above right:B}] at (4.5,0) {};
+  \node[sezione, label={[font=\small, xshift=-2pt]below left:A$'$}] at (1.3,-0.3) {};
+  \node[sezione, label={[font=\small]left:C}] at (1.2,-1.4) {};
+  \node[sezione, label={[font=\small]right:D}] at (2.2,-0.9) {};
+  \node[sezione, label={[font=\small]above:F}] at (5.6,3) {};
+  \node[etichetta] at (1.0,0.55) {$D_1$, $V_A$};
+  \node[etichetta, anchor=west] at (4.6,-0.85) {$D_2$, $V_B$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: A sull'asse alla fine del tratto di diametro costante, A$'$ alla presa del manometro, C e D sui due menischi del mercurio, B sull'asse allo sbocco, F sul pelo libero del serbatoio.}
+\label{l1210:fig:allargamento-punti}
+\end{minipage}
+\end{center}
+
+\obiettivo{Calcolare la portata $Q$.}
+
+\passo{Bernoulli tra A e B}
+Con le ipotesi di fluido inviscido, moto stazionario e densità costante vale
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^2}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^2}{2g}.
+\label{l1210:eq:bern-AB}
+\end{equation}
+Tutte le ipotesi sono giustificabili tranne quella di fluido inviscido, che è una semplificazione presa consapevolmente. Nessun termine si semplifica, perché A e B sono sull'asse del condotto, non a pressione atmosferica, e le velocità sono diverse perché cambia il diametro. Le quote sono uguali, ma le teniamo, perché $z_A+p_A/\gamma=h_A$ e $z_B+p_B/\gamma=h_B$ sono i carichi piezometrici che calcoleremo.
+
+\passo{Continuità}
+La portata è la stessa nelle due sezioni:
+\begin{equation}
+\frac{\pi D_1^2}{4}\,V_A=\frac{\pi D_2^2}{4}\,V_B
+\quad\Longrightarrow\quad
+V_A=\Bigl(\frac{D_2}{D_1}\Bigr)^{2}V_B=4\,V_B,
+\end{equation}
+perché $D_2=2D_1$. Allora $V_A^2/2g=16\,V_B^2/2g$, e la~\eqref{l1210:eq:bern-AB} diventa
+\begin{equation}
+h_A+16\,\frac{V_B^2}{2g}=h_B+\frac{V_B^2}{2g}
+\quad\Longrightarrow\quad
+15\,\frac{V_B^2}{2g}=h_B-h_A.
+\label{l1210:eq:bern-15}
+\end{equation}
+
+\passo{Carico piezometrico in A dal manometro}
+Nel manometro il fluido è fermo e vale la legge di Stevino. Nel mercurio, tra i menischi C e D, con $p_D=0$ perché il ramo D è aperto:
+\begin{equation}
+\frac{p_C}{\gamma_{\mathrm{Hg}}}+z_C=\frac{p_D}{\gamma_{\mathrm{Hg}}}+z_D
+\quad\Longrightarrow\quad
+p_C=\gamma_{\mathrm{Hg}}\,(z_D-z_C)=\gamma_{\mathrm{Hg}}\,\Delta.
+\end{equation}
+Nel ramo pieno d'acqua, tra C e la presa A$'$, ancora Stevino, ora con il peso specifico dell'acqua. Tra A$'$ e A, invece, il fluido si muove e Stevino non vale, ma vale la linearità della corrente, perché sulla sezione le traiettorie sono rettilinee e parallele, quindi il carico piezometrico è lo stesso in tutti i punti. In sequenza:
+\begin{equation}
+\frac{p_C}{\gamma}+z_C=\frac{p_{A'}}{\gamma}+z_{A'}=\frac{p_A}{\gamma}+z_A=h_A.
+\end{equation}
+Misurando le quote dall'asse del condotto, $z_A=z_B=0$ e $z_C=\qty{-0.5}{\metre}$ (il dato detto solo a voce), quindi
+\begin{equation}
+h_A=\frac{\gamma_{\mathrm{Hg}}}{\gamma}\,\Delta+z_C=\num{13.6}\cdot\num{0.1}-\num{0.5}=\qty{0.86}{\metre}.
+\end{equation}
+La professoressa ha raccomandato di fare attenzione al segno, perché C è più in basso dell'asse.
+
+\passo{Carico piezometrico in B dal serbatoio}
+Applichiamo Bernoulli tra B e un punto F del pelo libero del serbatoio, dove $p_F=0$ e la velocità è nulla:
+\begin{equation}
+z_B+\frac{p_B}{\gamma}+\frac{V_B^2}{2g}=z_F
+\quad\Longrightarrow\quad
+h_B=\frac{p_B}{\gamma}=z_F-z_B-\frac{V_B^2}{2g}\simeq z_F-z_B=\qty{5}{\metre}.
+\end{equation}
+Il termine cinetico si trascura rispetto ai \qty{5}{\metre} di dislivello. È una regola generale. Quando una condotta parte da un serbatoio a quota elevata o vi sbocca, il carico cinetico si può trascurare rispetto al termine geodetico. Qui poi il tubo si è allargato, quindi $V_B$ è già più piccola della velocità nel condotto, e il suo quadrato diviso per $2g$ lo è ancora di più.
+
+\passo{Velocità e portata}
+Con $h_B-h_A=5-\num{0.86}=\qty{4.14}{\metre}$ la~\eqref{l1210:eq:bern-15} dà
+\begin{gather}
+V_B=\sqrt{\frac{2g\cdot\num{4.14}}{15}}\simeq\qty{2.33}{\metre\per\second},
+\qquad
+V_A=4V_B\simeq\qty{9.31}{\metre\per\second},
+\\
+Q=V_B\,\frac{\pi D_2^2}{4}=\num{2.327}\cdot\frac{\pi\cdot\num{0.3}^2}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.164}{\cubic\metre\per\second}.
+\end{gather}
+
+\textbf{Senza trascurare il termine cinetico.} Uno studente ha proposto di non trascurare $V_B^2/2g$ nel passo 4 e di sostituire direttamente $h_B=5-V_B^2/2g$ nella~\eqref{l1210:eq:bern-15}. La professoressa ha detto che è assolutamente corretto. Il termine si porta al primo membro e il coefficiente diventa 16:
+\begin{equation}
+16\,\frac{V_B^2}{2g}=\qty{4.14}{\metre}
+\quad\Longrightarrow\quad
+V_B\simeq\qty{2.25}{\metre\per\second},
+\qquad
+Q\simeq\qty{0.159}{\cubic\metre\per\second}.
+\end{equation}
+La differenza è del \qty{7}{\percent} su $V_B^2$ (il rapporto tra 16 e 15) e del \qty{3}{\percent} circa sulla portata. La semplificazione era solo un modo di alleggerire i calcoli. Le interessava l'aspetto concettuale, cioè che con un serbatoio a quota elevata il termine cinetico è piccolo rispetto al dislivello, e trascurarlo non porta mai lontano dalla realtà.
+
+\textbf{Perché A e A$'$ in sezioni diverse.} Uno studente ha chiesto perché A sia stato preso alla fine del tratto di diametro costante e non sulla stessa sezione della presa del manometro. La professoressa l'ha fatto apposta, per far nascere questa domanda. Con l'ipotesi di fluido inviscido, lungo il tratto di diametro costante la quota e la velocità sull'asse non cambiano, quindi per Bernoulli non cambia nemmeno la pressione. Tutti i punti dell'asse hanno lo stesso carico piezometrico, e la presa può stare in qualunque sezione del tratto. Con le perdite di carico, invece, la pressione diminuirebbe lungo il condotto e la misura del manometro rappresenterebbe solo la sua sezione, e A andrebbe preso sulla stessa sezione di A$'$, l'unica su cui la linearità della corrente garantisce un carico piezometrico costante. In quel caso, del resto, non si userebbe Bernoulli ma il bilancio dell'energia in forma integrale.
+
+\textbf{Le linee dei carichi.} Con l'ipotesi di fluido inviscido non ci sono perdite, quindi il carico totale $H$ è lo stesso in tutti i punti, dal condotto fino al pelo libero del serbatoio (\cref{l1210:fig:allargamento-linee}). Sul pelo libero la pressione relativa e la velocità sono nulle, quindi $H$ è la quota del pelo libero, \qty{5.00}{\metre} sopra l'asse. Per la piezometrica usiamo i valori del calcolo senza approssimazioni, l'unico coerente con questa ipotesi. Nel tratto di diametro costante la piezometrica corre parallela a $H$, più in basso di $V_A^2/2g=16\,V_B^2/2g=\qty{4.14}{\metre}$, cioè a \qty{0.86}{\metre} sopra l'asse, proprio il valore dato dal manometro. Nel divergente la velocità diminuisce e la piezometrica risale, più in fretta all'inizio che alla fine, perché il carico cinetico va come $1/D^4$. In B la velocità non è ancora nulla, e la piezometrica sta $V_B^2/2g=\qty{0.26}{\metre}$ sotto $H$, a $h_B=\qty{4.74}{\metre}$. Raggiunge il pelo libero solo dentro il serbatoio, dove l'acqua rallenta fino a fermarsi.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \schemadivergente
+  \draw[lineacarichi] (-0.3,3) -- (4.5,3);
+  \draw[piezometrica] (-0.3,0.516) -- (3,0.516) -- plot[smooth] coordinates {(3,0.516) (3.1875,1.449) (3.375,1.983) (3.5625,2.305) (3.75,2.509) (3.9375,2.644) (4.125,2.735) (4.3125,2.799) (4.5,2.845)};
+  \draw[piezometrica] (4.5,2.845) .. controls (4.8,2.96) and (5.0,3.0) .. (5.4,3.0);
+  \node[font=\small, text=colTur, anchor=east] at (-0.3,3) {$H$};
+  \node[font=\small, text=colLam, anchor=east] at (-0.3,0.516) {$h$};
+  \draw[quota] (0.5,0.516) -- node[right, etichetta] {$\dfrac{V_A^2}{2g}$} (0.5,3);
+  \draw[richiamo] (4.55,2.88) -- (5.3,2.2) node[right, etichetta] {$\dfrac{V_B^2}{2g}=\qty{0.26}{\metre}$};
+  \draw[quota] (7.6,0) -- node[right, etichetta] {\qty{5}{\metre}} (7.6,3);
+  \draw[richiamo] (-1.0,0) -- (-0.3,0);
+  \draw[quota] (-0.85,0) -- node[left, etichetta] {\qty{0.86}{\metre}} (-0.85,0.516);
+\end{tikzpicture}
+\captionof{figure}{Linee dei carichi totali $H$ (rossa) e piezometrici $h$ (blu) con il fluido inviscido fino al pelo libero (calcolo con il coefficiente 16). $H$ è costante alla quota del pelo libero, $h$ arriva a \qty{4.74}{\metre} in B. Quote verticali in scala, diametri e manometro no.}
+\label{l1210:fig:allargamento-linee}
+\end{minipage}
+\end{center}
+
+\textbf{Il gradino del disegno fatto in aula.} Alla lavagna le linee sono state disegnate con il procedimento approssimato, con la piezometrica che in B arriva già al pelo libero. Così $H$, che sta $V_B^2/2g$ sopra la piezometrica, risultava a \qty{5.28}{\metre} e doveva scendere con un gradino allo sbocco. Gli studenti hanno chiesto come si giustifichi questo salto dal punto di vista energetico, se il fluido è inviscido. La professoressa ha risposto che trascurare $V_B^2/2g$ rispetto al dislivello non significa dire che $V_B$ è nulla, e ha riconosciuto che con l'ipotesi di fluido inviscido, a rigore, $H$ dovrebbe restare costante fino al pelo libero, come nella \cref{l1210:fig:allargamento-linee}. Ha aggiunto che nella realtà ci sono perdite, dovute all'allargamento e alla scabrezza del tubo, ma il problema non dà nessuna informazione su di esse, quindi si usa Bernoulli, e l'ipotesi va dichiarata esplicitamente nella soluzione.
+
+\textbf{Perché il gradino non c'è.} Un salto di $H$ verso il basso è una perdita di energia, e un fluido inviscido non ne ha. Il gradino nasce soltanto dall'approssimazione $p_B/\gamma\simeq\qty{5}{\metre}$ del passo 4, che mette la piezometrica di B sul pelo libero, e aggiungendo sopra il carico cinetico $H$ finisce più in alto del pelo libero. Senza approssimazioni $h_B$ è più bassa del pelo libero proprio di $V_B^2/2g$, e $H$ torna a \qty{5.00}{\metre}.
+\end{esempio}
+
+\begin{correzione}{V2}
+Negli appunti la portata è $Q=\num{0.168}$. Con i dati e lo stesso procedimento si ottiene $15\,V_B^2/2g=\qty{4.14}{\metre}$, quindi $V_B=\qty{2.327}{\metre\per\second}$ e $Q=\qty{0.164}{\cubic\metre\per\second}$, mentre con il procedimento esatto proposto in aula (coefficiente 16) $Q=\qty{0.159}{\cubic\metre\per\second}$. Per ottenere \num{0.168} servirebbe $15\,V_B^2/2g=\qty{4.32}{\metre}$.
+\end{correzione}
+
+\begin{nota}
+Lo schema con il gradino non è privo di senso fisico, ma descrive un altro modello. Nella realtà il getto entra nel serbatoio alla pressione dell'acqua ferma che lo circonda, e il suo carico cinetico si dissipa nel rimescolamento: è la perdita di sbocco con $k=1$ del 26 novembre (\cref{l1126:sec:concentrate}). Il procedimento della lezione ($p_B/\gamma\simeq\qty{5}{\metre}$, $Q\simeq\qty{0.164}{\cubic\metre\per\second}$) corrisponde a questo schema, in cui il fluido non è più inviscido in tutto il percorso, perché perde $V_B^2/2g$ allo sbocco. Con l'ipotesi dichiarata nel testo, fluido inviscido fino al pelo libero, valgono invece la \cref{l1210:fig:allargamento-linee} e $Q\simeq\qty{0.159}{\cubic\metre\per\second}$. Nel tratto di diametro costante $h$ resta a \qty{0.86}{\metre} in entrambi i casi, perché lo fissa il manometro.
+\end{nota}
+
+% =====================================================================
+\section{Prevalenza e potenza di una pompa}
+\label{l1210:sec:pompa}
+
+Dopo la pausa la lezione riprende con un esercizio di bilancio dell'energia con una pompa, che solleva nafta tra due serbatoi. Nafta e formula di Blasius sono le stesse del 2 dicembre (\cref{l1202:es:nafta}, \cref{l1126:eq:blasius}).
+
+\begin{esempio}[label=l1210:es:pompa]{sollevamento di nafta con una pompa}
+\consegna{1210-pompa}
+
+\svolgimento
+\textbf{Strategia.} Il bilancio dell'energia tra i peli liberi dei due serbatoi dà la prevalenza, perché la pompa deve fornire il dislivello più le perdite. Le perdite localizzate sono trascurabili, quindi restano le perdite distribuite nelle due condotte, ciascuna con la sua velocità. I tubi sono lisci e $f$ viene dalla formula di Blasius, che chiede solo il numero di Reynolds. Nota la prevalenza, la potenza segue dal rendimento.
+
+\obiettivo{Calcolare la prevalenza $H_P$ e la potenza della pompa.}
+
+\passo{Bilancio dell'energia}
+Prendiamo A sul pelo libero del serbatoio di monte e B su quello di valle. La forma generale del bilancio, con la prevalenza della pompa $H_P$ e senza turbina, è
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^2}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^2}{2g}+\hL-H_P.
+\end{equation}
+Sui peli liberi $p_A=p_B=0$ e $V_A=V_B=0$, quindi
+\begin{equation}
+H_P=z_B-z_A+\hL=Y+f_1\frac{L_1}{D_1}\frac{V_1^2}{2g}+f_2\frac{L_2}{D_2}\frac{V_2^2}{2g}.
+\label{l1210:eq:pompa-HP}
+\end{equation}
+
+\passo{Velocità}
+Con $Q=\qty{80}{\litre\per\second}=\qty{0.08}{\cubic\metre\per\second}$:
+\begin{equation}
+V_1=\frac{4Q}{\pi D_1^2}=\frac{4\cdot\num{0.08}}{\pi\cdot\num{0.3}^2}\,\unit{\metre\per\second}\simeq\qty{1.13}{\metre\per\second},
+\qquad
+V_2=\frac{4Q}{\pi D_2^2}=\frac{4\cdot\num{0.08}}{\pi\cdot\num{0.25}^2}\,\unit{\metre\per\second}\simeq\qty{1.63}{\metre\per\second}.
+\end{equation}
+
+\passo{Numeri di Reynolds}
+Con la viscosità cinematica della nafta:
+\begin{equation}
+\Rey_1=\frac{V_1D_1}{\nu}=\frac{\num{1.13}\cdot\num{0.3}}{\num{8e-6}}\simeq\num{42375},
+\qquad
+\Rey_2=\frac{V_2D_2}{\nu}=\frac{\num{1.63}\cdot\num{0.25}}{\num{8e-6}}\simeq\num{50938}.
+\end{equation}
+Il moto è turbolento in tutte e due le condotte.
+
+\passo{Coefficienti di frizione}
+Con la formula di Blasius:
+\begin{equation}
+f_1=\num{0.316}\cdot\num{42375}^{-\num{0.25}}\simeq\num{0.022},
+\qquad
+f_2=\num{0.316}\cdot\num{50938}^{-\num{0.25}}\simeq\num{0.021}.
+\end{equation}
+
+\passo{Prevalenza}
+Nella~\eqref{l1210:eq:pompa-HP} ora tutto è noto:
+\begin{equation}
+H_P=90+\num{0.022}\cdot\frac{100}{\num{0.3}}\cdot\frac{\num{1.13}^2}{2\cdot\num{9.81}}+\num{0.021}\cdot\frac{600}{\num{0.25}}\cdot\frac{\num{1.63}^2}{2\cdot\num{9.81}}
+=(90+\num{0.48}+\num{6.83})\,\unit{\metre}\simeq\qty{97.3}{\metre}.
+\end{equation}
+Quasi tutta la perdita, \qty{6.8}{\metre} su \qty{7.3}{\metre}, sta nella seconda condotta, sei volte più lunga e più stretta.
+
+\passo{Potenza}
+La potenza che la pompa assorbe è quella ceduta alla corrente, $\gamma QH_P$, divisa per il rendimento, che tiene conto delle perdite nella pompa:
+\begin{equation}
+P=\frac{\gamma\,Q\,H_P}{\eta_P}=\frac{7845\cdot\num{0.08}\cdot\num{97.3}}{\num{0.8}}\,\unit{\watt}\simeq\qty{76.3}{\kilo\watt}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V3, N3, N4, N5}
+Negli appunti $H_P=\qty{97.47}{\metre}$ e $P=\qty{76.5}{\kilo\watt}$. I due addendi scritti nel calcolo valgono \num{0.477} e \qty{6.825}{\metre}, e la loro somma con il dislivello dà \qty{97.30}{\metre}. I \qty{0.17}{\metre} in più sono le due perdite concentrate, all'imbocco ($\num{0.5}\,V_1^2/2g=\qty{0.033}{\metre}$) e allo sbocco nel serbatoio ($1\cdot V_2^2/2g=\qty{0.135}{\metre}$), che il testo dice trascurabili e che la professoressa ha citato a voce: ``avrei potuto metterle, ma il contributo era veramente ridotto''. Con le due perdite si ottengono proprio \qty{97.47}{\metre} e \qty{76.5}{\kilo\watt}, mentre il testo segue i dati della consegna. Nella formula generale degli appunti il secondo termine è scritto $f_2\frac{L_2}{D_2}+\frac{V_2^2}{2g}$, dove il segno $+$ sta per un prodotto, come nel calcolo numerico (N3). La formula di Blasius è scritta $f=\num{0.316}\,\mathrm{Re}$ con l'esponente $-\num{0.25}$ in disparte (N4). I diametri, $\phi_1$ e $\phi_2$ negli appunti, sono qui $D_1$ e $D_2$ (N5).
+\end{correzione}
+
+\textbf{Il diagramma di Moody per i tubi lisci.} Chi non ricorda la formula di Blasius può usare il diagramma di Moody (\cref{l1125:fig:moody}), dove la curva più bassa, quella dei tubi lisci, dà $f$ in funzione del solo numero di Reynolds, senza passare per la scabrezza relativa.
+
+\textbf{Le unità della potenza.} Uno studente ha chiesto come si arrivi ai kilowatt lavorando nel sistema internazionale. Il prodotto $\gamma QH_P/\eta_P$ è in watt, e vale qui decine di migliaia, e per avere i kilowatt si divide per mille.
+
+\begin{esame}
+Un esercizio come questo è un possibile esercizio d'esame. L'unico punto delicato è il calcolo di $f$, che si può fare in più modi:
+\begin{itemize}[nosep]
+\item se i tubi sono lisci, la professoressa dà la formula di Blasius, e basta il numero di Reynolds, oppure si usa la curva dei tubi lisci del diagramma di Moody;
+\item se è dato il materiale, si cerca la scabrezza $\varepsilon$ in tabella, si divide per il diametro e, nota la portata e quindi la velocità e il numero di Reynolds, si legge $f$ sul diagramma;
+\item se la portata è l'incognita, si parte dal moto pienamente turbolento, dove $f$ non dipende dal numero di Reynolds, e si itera finché $f$ non cambia più.
+\end{itemize}
+I coefficienti $k$ delle perdite concentrate li dà la professoressa, e si tratta di mettere nel bilancio tutte le perdite presenti. Lo sbocco in un serbatoio vale $1\cdot V^2/2g$, mentre l'uscita in aria non ha perdita, perché l'aria non oppone resistenza. La potenza, fornita dalla pompa o erogata dalla turbina, va data in kilowatt.
+\end{esame}
+
+\begin{daverificare}
+Alla domanda di uno studente, ``ce la dà lei la formula di Blasius? E anche la formula di Chézy?'', la professoressa risponde ``quella no''. Dalla registrazione non si capisce a quale delle due formule si riferisca. Il 26 novembre aveva detto che le formule per $f$ e per $J$ non vanno imparate a memoria.
+\end{daverificare}
+
+% =====================================================================
+\section{Spinta su un tronco a T}
+\label{l1210:sec:tronco}
+
+L'ultimo tipo di esercizio è il calcolo delle spinte con i bilanci in forma integrale (\cref{l1111:cap}). Qui servono tutti e due, quello della massa e quello della quantità di moto.
+
+\begin{esempio}[label=l1210:es:tronco]{tronco a T nel piano verticale}
+\consegna{1210-tronco}
+
+\svolgimento
+\textbf{Strategia.} Il bilancio della massa dà la portata che esce dal ramo inferiore. Le pressioni nelle tre sezioni vengono dal manometro, con Stevino fino alla sezione AA$'$, poi Bernoulli verso le altre due, perché le perdite sono trascurabili. Il bilancio della quantità di moto sul volume di controllo racchiuso dal tronco dà la forza delle pareti sul fluido, e la spinta cercata è la sua opposta.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[sup/.style={circle, draw, inner sep=0.8pt, font=\scriptsize}]
+  \fill[olio] (-1.2,-0.3) rectangle (2.925,0.3);
+  \fill[olio] (2.475,0.3) rectangle (2.925,3.1);
+  \fill[olio] (2.55,-2.5) rectangle (2.85,-0.3);
+  \draw[condotta] (-1.2,0.3) -- (2.475,0.3) -- (2.475,3.1);
+  \draw[condotta] (2.925,3.1) -- (2.925,-0.3) -- (2.85,-0.3) -- (2.85,-2.5);
+  \draw[condotta] (-1.2,-0.3) -- (2.55,-0.3) -- (2.55,-2.5);
+  \draw[asse] (-1.5,0) -- (3.6,0);
+  \draw[asse] (2.7,-2.7) -- (2.7,3.3);
+  \draw[volumecontrollo, thick] (0,-0.25) -- (0,0.25) -- (2.52,0.25) -- (2.52,2.4) -- (2.88,2.4) -- (2.88,-0.25) -- (2.8,-0.25) -- (2.8,-1.8) -- (2.6,-1.8) -- (2.6,-0.25) -- cycle;
+  \node[sup] at (0.35,0.6) {1};
+  \node[sup] at (2.2,2.65) {2};
+  \node[sup] at (2.25,-2.05) {3};
+  \node[sup] at (1.3,0.65) {4};
+  \draw[richiamo] (1.42,0.58) -- (1.55,0.32);
+  % forze
+  \draw[forza] (-1.0,0) -- (-0.05,0);
+  \node[font=\small] at (-0.65,-0.6) {$\vec\Pi_1$};
+  \draw[forza] (2.7,3.35) -- (2.7,2.45) node[pos=0.3, right, font=\small] {$\vec\Pi_2$};
+  \draw[forza] (2.7,-2.75) -- (2.7,-1.85) node[pos=0.3, right, font=\small] {$\vec\Pi_3$};
+  \draw[forza] (1.89,0.0) -- (1.89,-0.85) node[below, font=\small] {$\vec G$};
+  \fill (1.89,0) circle (1.2pt);
+  \draw[spinta] (2.7,0) -- ++(-22.3:1.6) node[right, font=\small] {$\vec S$};
+  % assi
+  \draw[-{Stealth[length=2mm]}] (-1.2,-2.4) -- (-0.4,-2.4) node[below] {$x$};
+  \draw[-{Stealth[length=2mm]}] (-1.2,-2.4) -- (-1.2,-1.6) node[left] {$z$};
+  % sezioni
+  \node[font=\small, text=colTur, anchor=south] at (0,0.3) {A};
+  \node[font=\small, text=colTur, anchor=north] at (0,-0.3) {A$'$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: il volume di controllo (tratteggiato) con le superfici 1 (AA$'$), 2 (BB$'$), 3 (CC$'$) e 4 (le pareti), le forze di pressione sulle sezioni, il peso $\vec G$ applicato nel baricentro e la spinta $\vec S$ del liquido sul tronco, con la direzione trovata nel passo 7. Disegno in scala.}
+\label{l1210:fig:tronco}
+\end{minipage}
+\end{center}
+
+\obiettivo{Calcolare la portata $Q_3$ con il bilancio della massa in forma integrale.}
+
+\passo{Volume di controllo}
+Il volume di controllo è il fluido racchiuso tra le sezioni AA$'$, BB$'$, CC$'$ e le pareti del tronco (\cref{l1210:fig:tronco}). La sua superficie è fatta di quattro parti: le sezioni $A_1$, $A_2$, $A_3$ e la superficie solida $A_4$.
+
+\passo{Bilancio della massa}
+Il bilancio della massa in forma integrale (\cref{l1111:eq:massa-int}) dice che la massa del sistema non cambia:
+\begin{equation}
+\int_{\mathcal V}\frac{\partial\rho}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,\vec V\cdot\vec n\,\dif A=0.
+\end{equation}
+Il volume di controllo non cambia nel tempo e il moto è stazionario, quindi il primo integrale è nullo. Il secondo si spezza sulle quattro superfici. Il fluido è incomprimibile, quindi $\rho$ è la stessa ovunque:
+\begin{equation}
+\int_{A_1}\rho\,\vec V_1\cdot\vec n_1\,\dif A+\int_{A_2}\rho\,\vec V_2\cdot\vec n_2\,\dif A+\int_{A_3}\rho\,\vec V_3\cdot\vec n_3\,\dif A+\int_{A_4}\rho\,\vec V_4\cdot\vec n_4\,\dif A=0.
+\end{equation}
+
+\passo{Termine per termine}
+La normale $\vec n$ è sempre uscente dal volume di controllo. Nella sezione 1 il fluido entra, quindi $\vec V_1\cdot\vec n_1=-V_1$, mentre nelle sezioni 2 e 3 esce, e il prodotto scalare è positivo. Le velocità sono uniformi sulle sezioni e $\rho$ è costante, quindi escono dagli integrali, e $\int_{A_i}\dif A=A_i$. Sulla superficie solida il prodotto scalare è nullo, perché con la condizione di aderenza la velocità è nulla, e anche senza, con un profilo uniforme, la velocità è parallela alla parete e quindi ortogonale alla normale. Resta
+\begin{equation}
+-\rho V_1A_1+\rho V_2A_2+\rho V_3A_3=0
+\quad\Longrightarrow\quad
+Q_3=Q_1-Q_2=(\num{0.15}-\num{0.10})\,\unit{\cubic\metre\per\second}=\qty{0.05}{\cubic\metre\per\second}.
+\end{equation}
+
+\obiettivo{Calcolare le componenti della spinta $\vec S$ del liquido sul tronco.}
+
+\passo{Velocità}
+Le aree delle tre sezioni sono $A_1=\qty{0.1257}{\square\metre}$, $A_2=\qty{0.0707}{\square\metre}$, $A_3=\qty{0.0314}{\square\metre}$, quindi
+\begin{equation}
+V_1=\frac{Q_1}{A_1}\simeq\qty{1.194}{\metre\per\second},
+\qquad
+V_2=\frac{Q_2}{A_2}\simeq\qty{1.415}{\metre\per\second},
+\qquad
+V_3=\frac{Q_3}{A_3}\simeq\qty{1.592}{\metre\per\second}.
+\end{equation}
+
+\passo{Pressioni}
+Tra il manometro e l'asse del ramo orizzontale il fluido nel collegamento è fermo, e sulla sezione la corrente è lineare, quindi il carico piezometrico è lo stesso in N e nel punto 1 sull'asse. Con $z_N-z_1=-a=\qty{-2}{\metre}$ e $p_N=\qty{1.7e5}{\pascal}$:
+\begin{equation}
+\frac{p_1}{\gamma}+z_1=\frac{p_N}{\gamma}+z_N
+\quad\Longrightarrow\quad
+p_1=p_N+\gamma\,(z_N-z_1)=\num{1.7e5}-8335\cdot2\,\unit{\pascal}=\qty{153330}{\pascal}.
+\end{equation}
+Il segno conta, perché il punto 1 è più in alto di N, quindi la pressione è minore. Le perdite sono trascurabili, quindi tra la sezione 1 e le altre due vale Bernoulli:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^2}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^2}{2g},
+\qquad z_2-z_1=c,
+\end{equation}
+e allo stesso modo tra 1 e 3, con $z_1-z_3=e$. Si ottengono
+\begin{equation}
+p_2\simeq\qty{139749}{\pascal},
+\qquad
+p_3\simeq\qty{162861}{\pascal}.
+\end{equation}
+
+\passo{Forze e bilancio della quantità di moto}
+Le forze esterne sul volume di controllo sono il peso $\vec G$ e le forze di pressione sulle quattro superfici. Le forze sulle sezioni sono quelle che il fluido esterno esercita sul fluido del volume di controllo, quindi spingono verso l'interno (\cref{l1210:fig:tronco}), cioè $\vec\Pi_1$ verso destra, $\vec\Pi_2$ verso il basso, $\vec\Pi_3$ verso l'alto, con moduli
+\begin{equation}
+\Pi_1=p_1A_1\simeq\qty{19268}{\newton},
+\qquad
+\Pi_2=p_2A_2\simeq\qty{9878}{\newton},
+\qquad
+\Pi_3=p_3A_3\simeq\qty{5116}{\newton}.
+\end{equation}
+$\vec\Pi_4$ è la forza che le pareti esercitano sul fluido, e la spinta del liquido sul tronco è la sua opposta, $\vec S=-\vec\Pi_4$. Nel bilancio della quantità di moto (\cref{l1111:eq:qdm}) il termine nel volume è nullo perché il moto è stazionario. Il flusso attraverso le sezioni si calcola come per la massa, e sulla parete è nullo:
+\begin{equation}
+\vec G+\vec\Pi_1+\vec\Pi_2+\vec\Pi_3+\vec\Pi_4=-\rho V_1A_1\,\vec V_1+\rho V_2A_2\,\vec V_2+\rho V_3A_3\,\vec V_3,
+\label{l1210:eq:tronco-qdm}
+\end{equation}
+con $\rho=\gamma/g=\qty{849.6}{\kilogram\per\cubic\metre}$. Proiettiamo l'equazione sugli assi $x$ orizzontale, nel verso della corrente in ingresso, e $z$ verticale verso l'alto, mettendo i versi delle componenti esplicitamente.
+
+\passo{Componente orizzontale}
+Lungo $x$ agiscono solo $\Pi_1$ e $\Pi_{4x}$, perché $\vec G$, $\vec\Pi_2$ e $\vec\Pi_3$ sono verticali. Delle velocità ha componente orizzontale solo $\vec V_1$, positiva:
+\begin{equation}
+\Pi_1+\Pi_{4x}=-\rho V_1^2A_1
+\quad\Longrightarrow\quad
+S_x=-\Pi_{4x}=p_1A_1+\rho V_1^2A_1=(\num{19268}+152)\,\unit{\newton}\simeq\qty{19420}{\newton}.
+\end{equation}
+La spinta orizzontale è nel verso della corrente in ingresso, quindi il liquido spinge il tronco verso destra.
+
+\passo{Componente verticale}
+Lungo $z$ il peso è negativo, $\vec\Pi_2$ è negativa e $\vec\Pi_3$ positiva. La velocità $\vec V_2$ esce verso l'alto ed è positiva, $\vec V_3$ esce verso il basso ed è negativa:
+\begin{equation}
+-G-\Pi_2+\Pi_3+\Pi_{4z}=\rho V_2^2A_2-\rho V_3^2A_3,
+\end{equation}
+quindi
+\begin{equation}
+S_z=-\Pi_{4z}=-G-p_2A_2+p_3A_3-\rho V_2^2A_2+\rho V_3^2A_3.
+\label{l1210:eq:tronco-Sz}
+\end{equation}
+
+\passo{Peso del liquido}
+Per il peso serve il volume del liquido nel tronco. Il calcolo è solo un po' noioso. Si divide il tronco in tre cilindri, quello orizzontale, lungo $b$ fino all'asse dei rami verticali, e i due verticali, lunghi $c$ e $e$ dall'asse del ramo orizzontale. La professoressa ha dato il risultato, circa \qty{0.377}{\cubic\metre}:
+\begin{gather}
+\mathcal V=\frac{\pi D_1^2}{4}\,b+\frac{\pi D_2^2}{4}\,c+\frac{\pi D_3^2}{4}\,e=(\num{0.2262}+\num{0.1131}+\num{0.0377})\,\unit{\cubic\metre}\simeq\qty{0.377}{\cubic\metre},
+\\
+G=\gamma\,\mathcal V\simeq\qty{3142}{\newton}.
+\end{gather}
+
+\passo{Spinta verticale, modulo e direzione}
+Nella~\eqref{l1210:eq:tronco-Sz}:
+\begin{equation}
+S_z=(-3142-9878+5116-120+68)\,\unit{\newton}\simeq\qty{-7956}{\newton}.
+\end{equation}
+La spinta verticale è rivolta verso il basso e vale circa \qty{7.96}{\kilo\newton}. La professoressa ha poi indicato il passo finale, che a lezione non è stato svolto, cioè il modulo e l'angolo con l'orizzontale,
+\begin{equation}
+\lvert\vec S\rvert=\sqrt{S_x^2+S_z^2}\simeq\qty{21.0}{\kilo\newton},
+\qquad
+\theta=\arctan\frac{S_z}{S_x}\simeq\ang{-22.3},
+\end{equation}
+cioè \ang{22.3} sotto l'orizzontale.
+\end{esempio}
+
+\begin{correzione}{V4, N6, N7, N8, N9}
+Negli appunti $S_z=\qty{7685}{\newton}$, senza segno. Con le pressioni, le velocità e il volume della lezione, la~\eqref{l1210:eq:tronco-Sz} dà $S_z\simeq\qty{-7.96}{\kilo\newton}$, quindi la componente verticale è rivolta verso il basso, perché il peso e la spinta di pressione sulla sezione 2 prevalgono su quella sulla sezione 3. Nella formula finale degli appunti, $S_z=-G-p_2S_2-\rho S_2V_2^2+\rho V_3^2S_3$, manca il termine $+p_3A_3$, che c'è nella riga sopra ed è detto a voce (N8). Nel bilancio lungo $x$ gli appunti scrivono $\Pi_1-\Pi_{4x}=-\rho V_1^2A_1$ e poi $\Pi_{4x}=\rho V_1^2A_1+\Pi_1$, cioè usano $\Pi_{4x}$ come modulo con il verso già messo. Con le componenti con segno $\Pi_{4x}=-(\Pi_1+\rho V_1^2A_1)$ e $S_x=-\Pi_{4x}$, e il risultato \qty{19420}{\newton} è giusto (N7). Le pressioni sono scritte troncate, \num{153}, \num{139} e \qty{162}{\kilo\pascal}, mentre a voce sono state dette con tutte le cifre (N9). Le aree, $S_1$, $S_2$, $S_3$ negli appunti, sono qui $A_1$, $A_2$, $A_3$ come dall'11 novembre (N6).
+\end{correzione}
+
+\begin{daverificare}
+Il valore della lezione, \qty{7685}{\newton}, non si ritrova con nessuna scelta ragionevole del volume, perché servirebbe $\mathcal V\simeq\qty{0.344}{\cubic\metre}$. In aula la professoressa ha detto che il numero ``non si può controllare'' e ha invitato a rifare il calcolo a casa.
+\end{daverificare}
+
+\begin{nota}
+Il volume \qty{0.377}{\cubic\metre} conta due volte i tratti in cui i cilindri si sovrappongono. Contando il volume senza sovrapposizioni (i cilindri verticali da $D_1/2$ sopra e sotto l'asse, quello orizzontale fino alla parete opposta del ramo verticale) si ottengono tra \num{0.357} e \qty{0.382}{\cubic\metre}, e $S_z$ tra \num{-7.8} e \qty{-8.0}{\kilo\newton}, quindi la componente verticale è poco sensibile al modo di contare il volume. Modulo e angolo della spinta sono calcolati da me, perché a lezione è stato indicato solo il procedimento.
+\end{nota}
+
+\textbf{Il disegno delle forze.} Le spinte sulle sezioni sono quelle che il fluido all'esterno del volume di controllo esercita sul fluido all'interno, quindi sono sempre rivolte verso il volume di controllo, qualunque sia il verso della corrente. In questo esercizio non ci sono uscite in atmosfera, quindi vanno calcolate tutte e tre.
+
+\begin{esame}
+All'esame potrebbe esserci proprio un esercizio sull'applicazione del bilancio della massa in forma integrale, svolto termine per termine come nel passo 3. Gli esercizi della prova saranno 3 o 4. Alla domanda sulla durata la risposta, in un tratto disturbato della registrazione, sembra ``un'ora e mezza''.
+\end{esame}

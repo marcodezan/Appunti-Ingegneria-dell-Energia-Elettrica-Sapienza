@@ -1,0 +1,827 @@
+% Comparatori e generatori di forme d'onda (lezioni precedenti al 29 ottobre 2026).
+% Fonte: Lezioni/Prima_del_29_ottobre/Lezione.pdf, p. 4 (dal comparatore), 5, 6 in alto, 12 in alto.
+% Verifica e risposte di Marco in verifica_pre_02.md e stato_pre_02.json.
+% Le macro definite qui restano locali al capitolo.
+
+\lezione{Prima del 29 ottobre 2026}{Comparatori e generatori di forme d'onda}
+
+\ctikzset{bipoles/length=1.1cm}
+\tikzset{
+  tens/.style={-{Stealth[length=2mm]}, thin},
+  nodo/.style={font=\small, blu},
+  guida/.style={thin, grigio, dashed},
+}
+% aggiunte del redattore: in corsivo nel testo, senza riquadro
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+
+% assi delle forme d'onda, da impilare con yshift
+\pgfplotsset{
+  onda/.style={scale only axis, width=5.6cm, height=2.5cm, axis lines=middle, clip=false,
+    xmin=0, xmax=10.6, xtick=\empty, ytick=\empty, samples=240,
+    ticklabel style={font=\scriptsize},
+    /pgf/number format/use comma,
+    xlabel={$t$}, xlabel style={font=\small, anchor=west, at={(axis cs:10.65,0)}},
+    ylabel style={font=\small, anchor=south, at={(axis description cs:0,1)}}},
+  segnale/.style={thick, blu, no marks},
+  uscita/.style={very thick, verde, no marks},
+  attiva/.style={very thick, rosso, no marks},
+  livello/.style={thin, grigio, no marks},
+  riferimento/.style={thin, grigio, dashed, no marks},
+}
+
+% Integratore (- in alto) seguito dal comparatore non invertente con isteresi (+ in alto).
+% Lascia definite le coordinate S (ingresso), o (uscita V_2), o2 (uscita V_o).
+\newcommand{\catena}{%
+  \draw (0,0) node[op amp](A){};
+  \coordinate (T) at ($(A.-)+(-0.5,1.1)$);
+  \coordinate (S) at ($(T)+(-2.4,0)$);
+  \coordinate (o) at ($(A.out)+(0.4,0)$);
+  \draw (A.-) -| (T);
+  \draw (S) to[R, l=$R_1$] (T) to[C, l=$C$] (T -| o) -- (o);
+  \draw (A.+) -- ++(-0.4,0) -- ++(0,-0.7) node[ground]{};
+  \draw (A.out) -- (o) to[R, l=$R_2$] ++(2.3,0) coordinate(n) -- ++(0.5,0)
+    node[op amp, noinv input up, anchor=+](D){};
+  \coordinate (o2) at ($(D.out)+(0.4,0)$);
+  \coordinate (U) at ($(n)+(0,1.1)$);
+  \draw (n) -- (U) to[R, l=$R_3$] (U -| o2) -- (o2);
+  \draw (D.-) -- ++(-0.3,0) -- ++(0,-0.7) node[ground]{};
+  \draw (D.out) -- (o2);
+  \node[nodo, below] at ($(o)+(0.1,-0.05)$) {$V_2$};
+  \fill (T) circle (1.5pt) (o) circle (1.5pt) (n) circle (1.5pt) (o2) circle (1.5pt);
+}
+
+Un climatizzatore deve accendersi quando la temperatura supera un certo valore e restare spento altrimenti. La temperatura varia con continuità, mentre la decisione ha due soli esiti. Il circuito che trasforma la prima nella seconda si chiama \emph{comparatore}, perché confronta una tensione con un'altra presa come riferimento e indica quale delle due è maggiore.%
+\footnote{Negli appunti il comparatore è definito come un «circuito che svolge un calcolo». Il calcolo è il confronto fra due tensioni.}
+
+\section{L'operazionale reale}
+\label{p02:sec:reale}
+% ==================================================================
+
+Nel capitolo precedente l'uscita dell'operazionale poteva assumere qualunque valore. In un operazionale reale resta compresa fra due livelli, uno alto $V_H$ e uno basso $V_L$, fissati dalle tensioni di alimentazione. Quando arriva a uno dei due vi si ferma, e si dice che l'operazionale è in \emph{saturazione}.
+
+Si consideri il non invertente della figura~\ref{p02:fig:reale}\,(a). Per la~\eqref{p01:eq:noninv} il suo guadagno è%
+\footnote{Negli appunti questo guadagno è chiamato $A_d$, simbolo che nel capitolo precedente indica il guadagno dell'operazionale senza retroazione. Inoltre il livello basso della caratteristica è scritto $-V_L$. Qui $V_L$ comprende già il segno, come negli esempi numerici.}
+\begin{equation}
+  \frac{V_o}{V_{IN}} = 1 + \frac{\SI{2}{\kilo\ohm}}{\SI{1}{\kilo\ohm}} = 3 ,
+\end{equation}
+ma la proporzionalità vale soltanto finché $V_{IN}$ sta fra $V_L/3$ e $V_H/3$. Oltre questi limiti l'uscita non cresce più, e la caratteristica diventa orizzontale (figura~\ref{p02:fig:reale}\,(b)).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape]
+      \draw (0,0) node[op amp, noinv input up](A){};
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \coordinate (n) at ($(A.-)+(-0.4,-0.7)$);
+      \draw (A.+) -- ++(-1.9,0) coordinate(S);
+      \draw ($(S)+(0,-1.7)$) node[ground]{} to[V, l=$V_{IN}$, invert] (S);
+      \draw (A.-) -| (n);
+      \draw (n) to[R, l_=\SI{2}{\kilo\ohm}] (n -| o) -- (o);
+      \draw (n) to[R, l_=\SI{1}{\kilo\ohm}] ++(0,-1.5) node[ground]{};
+      \draw (A.out) -- ($(o)+(0.6,0)$) node[ocirc]{} node[right]{$V_o$};
+      \fill (n) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Un non invertente con guadagno 3.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[scale only axis, width=5.8cm, height=4cm, axis lines=middle, clip=false,
+        xmin=-2.4, xmax=2.6, ymin=-3.7, ymax=3.9, xlabel={$V_{IN}$}, ylabel={$V_o$},
+        xlabel style={font=\small, anchor=north}, ylabel style={font=\small, anchor=west},
+        xtick={-1,1}, xticklabels={,$V_H/3$}, ytick={-3,3}, yticklabels={,$V_H$},
+        ticklabel style={font=\scriptsize}]
+        \addplot[very thick, blu] coordinates {(-2.2,-3) (-1,-3) (1,3) (2.3,3)};
+        \node[font=\scriptsize, above] at (axis cs:-1,0) {$V_L/3$};
+        \node[font=\scriptsize, right] at (axis cs:0.05,-3) {$V_L$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La sua caratteristica.}
+  \end{subfigure}
+  \caption{La saturazione dell'operazionale reale.}
+  \label{p02:fig:reale}
+\end{figure}
+
+Finora la saturazione è un limite da evitare. Il comparatore la sfrutta, perché i suoi due livelli sono proprio i due esiti della decisione.
+
+\section{Il comparatore}
+\label{p02:sec:comparatore}
+% ==================================================================
+
+Si toglie la retroazione e si applicano il segnale $V_{IN}$ all'ingresso $+$ e una tensione costante di riferimento $V_{RIF}$ all'ingresso $-$ (figura~\ref{p02:fig:comparatore}\,(a)). La tensione fra gli ingressi è
+\begin{equation}
+  V_d = V^+ - V^- = V_{IN} - V_{RIF} .
+  \label{p02:eq:vd}
+\end{equation}
+Il guadagno $A_d$ è enorme e nulla riporta $V_d$ a zero, quindi basta una differenza minima per mandare l'uscita in saturazione,
+\begin{equation}
+  V_o =
+  \begin{cases}
+    V_H & \text{se } V_d > 0 ,\\
+    V_L & \text{se } V_d < 0 .
+  \end{cases}
+  \label{p02:eq:comparatore}
+\end{equation}
+
+Nell'esempio del climatizzatore $V_{IN}$ viene da un sensore e cresce con la temperatura. Per la maggior parte delle temperature $V_{IN}$ sta sotto il riferimento, $V_d$ è negativa e l'uscita è a $V_L$. Quando si supera la temperatura di soglia, $V_d$ cambia segno, l'uscita passa a $V_H$ e l'impianto si accende (figura~\ref{p02:fig:comparatore}\,(b)).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape]
+      \draw (0,0) node[op amp, noinv input up](A){};
+      \coordinate (B) at (0,-2.6);
+      \draw (A.+) -- ++(-2.1,0) coordinate(S);
+      \draw (S |- B) to[V, l=$V_{IN}$, invert] (S);
+      \draw (A.-) -- ++(-0.6,0) coordinate(m);
+      \draw (m |- B) to[V, l_=$V_{RIF}$, invert] (m);
+      \draw (A.out) -- ++(0.8,0) node[ocirc]{} coordinate(o);
+      \draw (S |- B) -- (o |- B) node[ocirc]{};
+      \draw[tens] ($(o |- B)+(0,0.15)$) -- node[right]{$V_o$} ($(o)+(0,-0.15)$);
+      \draw[tens] ($(A.-)+(-0.3,0.1)$) -- node[left]{$V_d$} ($(A.+)+(-0.3,-0.1)$);
+      \fill (m |- B) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[scale only axis, width=5.6cm, height=3.4cm, axis lines=middle, clip=false,
+        xmin=0, xmax=10.6, ymin=-1.5, ymax=1.8, xlabel={temperatura}, ylabel={$V_o$},
+        xlabel style={font=\small, anchor=north east, at={(axis cs:10.8,-0.05)}},
+        ylabel style={font=\small, anchor=south}, xtick=\empty, ytick={-1,1}, yticklabels={$V_L$,$V_H$},
+        ticklabel style={font=\scriptsize}]
+        \addplot[riferimento] coordinates {(0,1) (10,1)};
+        \addplot[riferimento] coordinates {(0,-1) (10,-1)};
+        \addplot[uscita] coordinates {(0,-1) (4,-1) (4.06,1) (9.5,1)};
+        \node[font=\scriptsize, anchor=south east] at (axis cs:4,0) {soglia};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{L'uscita al variare della temperatura.}
+  \end{subfigure}
+  \caption{Il comparatore.}
+  \label{p02:fig:comparatore}
+\end{figure}
+
+La figura~\ref{p02:fig:zerouno} mostra lo stesso comportamento nel tempo, con un segnale irregolare. L'uscita non riproduce la forma dell'ingresso e dice soltanto se in quell'istante il segnale è sopra o sotto il riferimento, cioè 1 oppure 0. Poiché l'uscita è alta quando l'ingresso è alto, il comparatore si dice \emph{non invertente}. Scambiando i due ingressi si ottiene quello invertente, con l'uscita bassa quando $V_{IN}$ supera $V_{RIF}$.%
+\footnote{Negli appunti il grafico di $V_d$ è accanto al circuito con isteresi della sezione~\ref{p02:sec:inv}. Lì $V_d$ ha il segno opposto e salta a ogni commutazione, mentre l'andamento disegnato è quello del comparatore semplice.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, ymin=0, ymax=4.3, ylabel={$V_{IN}$}]
+      \addplot[segnale, domain=0:10] {3.6*sin(18*x)+0.16*sin(200*x)+0.07*sin(470*x)};
+      \addplot[livello] coordinates {(0,2.2) (10.3,2.2)} node[right, font=\scriptsize]{$V_{RIF}$};
+      \draw[guida] (axis cs:2.028,2.2) -- (axis cs:2.028,0);
+      \draw[guida] (axis cs:7.997,2.2) -- (axis cs:7.997,0);
+      \node[font=\small, below] at (axis cs:1,0) {0};
+      \node[font=\small, below] at (axis cs:5,0) {1};
+      \node[font=\small, below] at (axis cs:9,0) {0};
+    \end{axis}
+    \begin{axis}[onda, yshift=-3.1cm, height=1.5cm, ymin=0, ymax=1.5, ylabel={$V_o$}]
+      \addplot[uscita] coordinates {(0,0) (2.028,0) (2.028,1) (7.997,1) (7.997,0) (10,0)};
+    \end{axis}
+    \begin{scope}[xshift=8cm]
+      \begin{axis}[onda, ymin=-2.6, ymax=1.9, ylabel={$V_d$}]
+        \addplot[segnale, domain=0:10] {3.6*sin(18*x)+0.16*sin(200*x)+0.07*sin(470*x)-2.2};
+      \end{axis}
+      \begin{axis}[onda, yshift=-3.1cm, height=1.5cm, ymin=-1.5, ymax=1.5, ylabel={$V_o$},
+        ytick={-1,1}, yticklabels={$V_L$,$V_H$}]
+        \addplot[uscita] coordinates {(0,-1) (2.028,-1) (2.028,1) (7.997,1) (7.997,-1) (10,-1)};
+      \end{axis}
+    \end{scope}
+    \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{thick, blu}{$V_d$ (a destra)}\quad \voce{thin, grigio}{$V_{RIF}$ (soglia)}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+  \end{tikzpicture}
+  \caption{Il comparatore non invertente con un segnale irregolare. A sinistra ingresso e uscita, a destra la tensione $V_d$ fra gli ingressi, il cui segno decide il livello dell'uscita.}
+  \label{p02:fig:zerouno}
+\end{figure}
+
+\begin{notabreve}
+Nella figura il segnale attraversa la soglia una volta sola in salita e una in discesa. Se passasse lentamente vicino a $V_{RIF}$ con un po' di rumore sovrapposto, la attraverserebbe molte volte di seguito, e a ogni passaggio l'uscita scatterebbe. Il climatizzatore si accenderebbe e si spegnerebbe di continuo per variazioni di un decimo di grado. Il rimedio, usato anche nei termostati, è avere due soglie diverse, una per accendere e una per spegnere.
+\end{notabreve}
+
+\section{Il comparatore invertente con isteresi}
+\label{p02:sec:inv}
+% ==================================================================
+
+Il comparatore semplice sbaglia perché, subito dopo lo scatto, il segnale è ancora a ridosso della soglia, e basta un piccolo disturbo per riattraversarla. Il rimedio è una soglia che, a ogni scatto, si allontana dal segnale.
+
+\subsection{L'idea: una soglia che si sposta}
+\label{p02:sec:idea}
+
+Si prenda un comparatore invertente, con il segnale sull'ingresso $-$ e la soglia sull'ingresso $+$. Se $V_{IN}$ sale e supera la soglia, l'uscita passa da $V_H$ a $V_L$. Perché un disturbo non la faccia tornare indietro, in quel momento la soglia deve \emph{abbassarsi}, così il segnale si ritrova molto più in alto di essa. Quando poi $V_{IN}$ scende sotto la soglia bassa, l'uscita torna a $V_H$ e la soglia deve \emph{rialzarsi}.
+
+La soglia deve quindi scendere quando l'uscita scende e salire quando l'uscita sale. Il segnale che la comanda esiste già nel circuito, ed è l'uscita stessa. Basta riportarne una parte sull'ingresso $+$. La figura~\ref{p02:fig:rumore} confronta i due comportamenti con lo stesso segnale disturbato.
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, height=3cm, ymin=0, ymax=4.6, ylabel={$V_{IN}$}]
+      \addplot[segnale, domain=0:10] {0.2+0.36*x+0.35*sin(230*x)+0.2*sin(530*x)};
+      \addplot[attiva] coordinates {(0,2) (10,2)};
+      \node[font=\scriptsize, left] at (axis cs:0,2) {$V_{RIF}$};
+    \end{axis}
+    \begin{axis}[onda, yshift=-2.4cm, height=1.5cm, ymin=0, ymax=1.5, ylabel={$V_o$},
+      ytick={1}, yticklabels={$V_H$}]
+      \node[font=\scriptsize, left] at (axis cs:0,0) {$V_L$};
+      \addplot[uscita] coordinates {(0,1) (3.521,1) (3.521,0) (3.622,0) (3.622,1) (4.756,1) (4.756,0) (5.751,0) (5.751,1) (6.048,1) (6.048,0) (10,0)};
+    \end{axis}
+    \begin{scope}[xshift=8cm]
+      \begin{axis}[onda, height=3cm, ymin=0, ymax=4.6, ylabel={$V_{IN}$}]
+        \addplot[livello] coordinates {(0,2.8) (10,2.8)};
+        \addplot[livello] coordinates {(0,0.8) (10,0.8)};
+        \addplot[segnale, domain=0:10] {0.2+0.36*x+0.35*sin(230*x)+0.2*sin(530*x)};
+        \addplot[attiva] coordinates {(0,2.8) (6.696,2.8) (6.696,0.8) (10,0.8)};
+        \node[font=\scriptsize, left] at (axis cs:0,2.8) {$V_{HL}$};
+        \node[font=\scriptsize, left] at (axis cs:0,0.8) {$V_{LH}$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.4cm, height=1.5cm, ymin=0, ymax=1.5, ylabel={$V_o$},
+        ytick={1}, yticklabels={$V_H$}]
+      \node[font=\scriptsize, left] at (axis cs:0,0) {$V_L$};
+        \addplot[uscita] coordinates {(0,1) (6.696,1) (6.696,0) (10,0)};
+      \end{axis}
+    \end{scope}
+    \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, rosso}{soglia attiva}\quad \voce{thin, grigio}{le due soglie $V_{HL}$ e $V_{LH}$}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+  \end{tikzpicture}
+  \caption{Lo stesso segnale disturbato in un comparatore invertente a soglia fissa (a sinistra) e in uno con isteresi (a destra). In rosso la soglia attiva. A sinistra l'uscita scatta cinque volte. A destra scatta una volta sola, perché allo scatto la soglia si allontana dal segnale. La figura è un'aggiunta del redattore.}
+  \label{p02:fig:rumore}
+\end{figure}
+
+\subsection{Il circuito e le due soglie}
+\label{p02:sec:soglieinv}
+
+Il circuito è quello della figura~\ref{p02:fig:inv}. Il segnale entra nell'ingresso $-$. L'ingresso $+$ è il punto centrale di un partitore, formato da $R_1$ e $R_2$, che sta fra il riferimento $V_{RIF}$ e l'uscita $V_o$. La tensione $V^+$ è la soglia con cui il segnale viene confrontato.
+
+\begin{figure}[!t]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape]
+      \draw (0,0) node[op amp](A){};
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \coordinate (n) at ($(A.+)+(-0.4,-0.6)$);
+      \draw (A.-) -- ++(-1.9,0) coordinate(S);
+      \draw ($(S)+(0,-1.7)$) node[ground]{} to[V, l=$V_{IN}$, invert] (S);
+      \draw (A.+) -| (n);
+      \draw (n) to[R, l_=$R_2$] (n -| o) -- (o);
+      \draw (n) to[R, l=$R_1$] ++(0,-1.4) coordinate(r);
+      \draw ($(r)+(0,-1.3)$) node[ground]{} to[V, l_=$V_{RIF}$, invert] (r);
+      \draw (A.out) -- ($(o)+(0.6,0)$) node[ocirc]{} node[right]{$V_o$};
+      \fill (n) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Con l'ingresso $-$ in alto.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape]
+      \draw (0,0) node[op amp, noinv input up](A){};
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \coordinate (n) at ($(A.+)+(-0.4,0)$);
+      \coordinate (T) at ($(n)+(0,1.1)$);
+      \draw (A.+) -- (n) -- (T) to[R, l=$R_2$] (T -| o) -- (o);
+      \draw (n) -- ++(-1.8,0) coordinate(q) to[R, l_=$R_1$] ++(0,-1.4) coordinate(r);
+      \draw ($(r)+(0,-1.4)$) node[ground]{} to[V, l=$V_{RIF}$, invert] (r);
+      \draw (A.-) -- ++(-0.4,0) coordinate(m);
+      \draw ($(m)+(0,-1.8)$) node[ground]{} to[V, l_=$V_{IN}$, invert] (m);
+      \draw (A.out) -- ($(o)+(0.6,0)$) node[ocirc]{} node[right]{$V_o$};
+      \fill (n) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Con l'ingresso $+$ in alto.}
+  \end{subfigure}
+  \caption{Il comparatore invertente con isteresi, disegnato in due modi.}
+  \label{p02:fig:inv}
+\end{figure}
+
+Negli ingressi dell'operazionale non entra corrente, quindi $V^+$ si ricava con la sovrapposizione degli effetti. Con $V_{RIF}$ spento resta il contributo di $V_o$, con $V_o$ spenta resta quello di $V_{RIF}$, e la somma è%
+\footnote{Negli appunti le espressioni che seguono sono precedute da «$V_d =$», e in due di esse al posto di $V_{RIF}$ compare «$V_2$». Sono i valori di $V^+$.}
+\begin{equation}
+  V^+ = V_o\,\frac{R_1}{R_1+R_2} + V_{RIF}\,\frac{R_2}{R_1+R_2} .
+  \label{p02:eq:vpiu}
+\end{equation}
+Il significato si vede meglio scrivendo la stessa formula in un altro modo,
+\begin{equation}
+  V^+ = V_{RIF} + \frac{R_1}{R_1+R_2}\,\bigl(V_o - V_{RIF}\bigr) .
+  \label{p02:eq:vpiuspost}
+\end{equation}
+La soglia parte da $V_{RIF}$ e viene tirata verso l'uscita di una frazione $R_1/(R_1+R_2)$ della distanza che le separa. Con l'uscita alta sta più in alto, con l'uscita bassa sta più in basso, come richiesto.
+
+L'uscita ha due soli livelli, quindi anche $V^+$ ha due soli valori. Si indica con $V_{HL}$ la soglia alla quale l'uscita passa da alta a bassa (\emph{high} $\to$ \emph{low}), e con $V_{LH}$ quella alla quale passa da bassa ad alta. Prima di scendere l'uscita è alta, perciò $V_{HL}$ si calcola con $V_o = V_H$. Per lo stesso motivo $V_{LH}$ si calcola con $V_o = V_L$,
+\begin{equation}
+  V_{HL} = V_H\,\frac{R_1}{R_1+R_2} + V_{RIF}\,\frac{R_2}{R_1+R_2} ,
+  \qquad
+  V_{LH} = V_L\,\frac{R_1}{R_1+R_2} + V_{RIF}\,\frac{R_2}{R_1+R_2} .
+  \label{p02:eq:soglieinv}
+\end{equation}
+La maggiore è $V_{HL}$, perché $V_H > V_L$.
+
+\subsection{Un ciclo completo}
+\label{p02:sec:ciclo}
+
+Per seguire il funzionamento conviene avere dei numeri. Siano $V_{RIF} = \SI{2}{\volt}$, $V_H = \SI{10}{\volt}$, $V_L = \SI{-10}{\volt}$, $R_1 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{9}{\kilo\ohm}$. Le soglie sono
+\[
+  V_{HL} = 10\cdot\frac{1}{10} + 2\cdot\frac{9}{10} = \SI{2.8}{\volt} ,
+  \qquad
+  V_{LH} = -10\cdot\frac{1}{10} + 2\cdot\frac{9}{10} = \SI{0.8}{\volt} .
+\]
+In ogni istante lo stato dell'uscita stabilisce quale delle due è attiva, e il circuito aspetta soltanto che il segnale raggiunga quella.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  stato dell'uscita & soglia attiva, cioè $V^+$ & l'uscita scatta quando \\
+  \midrule
+  alta, $V_o = V_H$  & $V_{HL} = \SI{2.8}{\volt}$ & $V_{IN}$ sale oltre \SI{2.8}{\volt} \\
+  bassa, $V_o = V_L$ & $V_{LH} = \SI{0.8}{\volt}$ & $V_{IN}$ scende sotto \SI{0.8}{\volt} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Si parta da $V_{IN}$ molto bassa. Allora $V_d = V^+ - V_{IN}$ è positiva, l'uscita è alta e la soglia attiva è \SI{2.8}{\volt}.
+\begin{enumerate}
+  \item \textbf{Il segnale sale.} Quando passa per \SI{0.8}{\volt} non succede nulla, perché in questo stato $V^+$ vale \SI{2.8}{\volt} e $V_d$ è ancora positiva.
+  \item \textbf{Il segnale supera \SI{2.8}{\volt}.} $V_d$ diventa negativa e l'uscita va a \SI{-10}{\volt}. Nello stesso istante $V^+$ scende a \SI{0.8}{\volt}, e il segnale si ritrova \SI{2}{\volt} sopra la soglia attiva.
+  \item \textbf{Il segnale torna indietro.} Se ripassa sotto \SI{2.8}{\volt} l'uscita resta ferma, perché la soglia non è più lì.
+  \item \textbf{Il segnale scende sotto \SI{0.8}{\volt}.} $V_d$ torna positiva, l'uscita sale a \SI{10}{\volt} e la soglia si riporta a \SI{2.8}{\volt}. Il circuito è di nuovo nello stato iniziale.
+\end{enumerate}
+Quando $V_{IN}$ è compresa fra \SI{0.8}{\volt} e \SI{2.8}{\volt} l'uscita conserva dunque l'ultimo valore assunto. Questo intervallo è la \emph{regione di isteresi}, e in esso il circuito ha memoria. Il ciclo percorso si vede disegnando $V_o$ in funzione di $V_{IN}$, come nella figura~\ref{p02:fig:cicli}\,(a) più avanti.
+
+\subsection{Perché lo scatto è netto}
+\label{p02:sec:scatto}
+
+Il circuito assomiglia al non invertente del capitolo precedente, ma qui la retroazione arriva all'ingresso $+$ ed è \emph{positiva}. Quando $V_{IN}$ supera di poco la soglia, $V_o$ comincia a scendere e trascina verso il basso $V^+$. Così $V_d$ diventa ancora più negativa e spinge $V_o$ ancora più giù. Lo scatto si alimenta da solo e si ferma soltanto quando l'uscita è arrivata a $V_L$. In salita accade lo stesso, a segni invertiti.
+
+L'uscita non può quindi fermarsi a metà strada e si trova sempre a $V_H$ oppure a $V_L$. Di conseguenza $V^+$ e $V^-$ sono in generale diverse, e la regola $V^- = V^+$ usata con la retroazione negativa qui non vale. Le due tensioni sono uguali soltanto nell'istante dello scatto, e per questo le soglie si trovano ponendo $V_{IN} = V^+$.
+
+\subsection{Quanto è larga l'isteresi}
+\label{p02:sec:larghezza}
+
+Sottraendo le due soglie della~\eqref{p02:eq:soglieinv} il termine con $V_{RIF}$ si elide, e la larghezza della regione di isteresi è
+\begin{equation}
+  V_{HL} - V_{LH} = (V_H - V_L)\,\frac{R_1}{R_1+R_2} .
+  \label{p02:eq:ampiezza}
+\end{equation}
+È lo spostamento della soglia a ogni scatto, cioè la parte del salto dell'uscita che il partitore riporta sull'ingresso $+$. Le resistenze ne decidono la larghezza, mentre $V_{RIF}$ sposta entrambe le soglie insieme senza cambiarne la distanza. Con i numeri di prima si ha $20\cdot\frac{1}{10} = \SI{2}{\volt}$, in accordo con $2{,}8 - 0{,}8$. Un disturbo provoca scatti indesiderati soltanto se riporta il segnale indietro di tutta questa larghezza, quindi l'isteresi va scelta maggiore dell'escursione del rumore. Non conviene però esagerare, perché con soglie molto distanti il circuito risponde in ritardo alle variazioni vere del segnale.
+
+\subsection{Esempi}
+\label{p02:sec:esempiinv}
+
+Il procedimento è sempre lo stesso. Si calcolano le due soglie, dal valore iniziale di $V_{IN}$ si ricava lo stato dell'uscita, e poi si segue il segnale confrontandolo con la sola soglia attiva, che cambia a ogni scatto.
+
+\textbf{Esempio, isteresi grande.} I dati sono quelli del ciclo appena descritto, con soglie \SI{2.8}{\volt} e \SI{0.8}{\volt}. Nella figura~\ref{p02:fig:es1} il segnale parte sopra entrambe le soglie, quindi l'uscita è bassa e la soglia attiva è quella di \SI{0.8}{\volt}. Il passaggio per \SI{2.8}{\volt} in discesa non ha effetto. L'uscita sale quando $V_{IN}$ raggiunge \SI{0.8}{\volt}, e torna giù soltanto quando il segnale risale oltre \SI{2.8}{\volt}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=3.6cm, ymin=-2.5, ymax=5.4, ylabel={$V_{IN}$}]
+        \addplot[livello] coordinates {(0,2.8) (9.6,2.8)};
+        \addplot[livello] coordinates {(0,0.8) (9.6,0.8)};
+        \addplot[riferimento] coordinates {(0,2) (9.6,2)};
+        \addplot[segnale, domain=0:9.6] {1.5+3.3*cos(36*x)+0.18*sin(250*x)+0.08*sin(610*x)};
+        \addplot[attiva] coordinates {(0,0.8) (2.761,0.8) (2.761,2.8) (8.246,2.8) (8.246,0.8) (9.6,0.8)};
+        \node[font=\scriptsize, left] at (axis cs:0,2.9) {\SI{2.8}{\volt}};
+        \node[font=\scriptsize, left] at (axis cs:0,1.95) {$V_{RIF}$};
+        \node[font=\scriptsize, left] at (axis cs:0,0.8) {\SI{0.8}{\volt}};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.4cm, height=1.7cm, ymin=-14, ymax=14, ylabel={$V_o$},
+        ytick={-10,10}, yticklabels={$V_L$,$V_H$}]
+        \addplot[uscita] coordinates {(0,-10) (2.761,-10) (2.761,10) (8.246,10) (8.246,-10) (9.6,-10)};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, rosso}{soglia attiva ($V^+$)}\\
+        \voce{thin, grigio}{le due soglie}\quad \voce{thin, grigio, dashed}{$V_{RIF}$}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+    \end{tikzpicture}
+    \caption{L'esempio con soglie \SI{2.8}{\volt} e \SI{0.8}{\volt}. In rosso la soglia attiva, cioè $V^+$.}
+    \label{p02:fig:es1}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=3.6cm, ymin=-2.5, ymax=5.4, ylabel={$V_{IN}$}]
+        \addplot[livello] coordinates {(0,3.6) (9.6,3.6)};
+        \addplot[livello] coordinates {(0,1.6) (9.6,1.6)};
+        \addplot[riferimento] coordinates {(0,2) (9.6,2)};
+        \addplot[segnale, domain=0:9.6] {1.2-2.7*cos(36*x)+0.7*sin(290*x+30)};
+        \addplot[attiva] coordinates {(0,3.6) (3.767,3.6) (3.767,1.6) (6.914,1.6) (6.914,3.6) (9.6,3.6)};
+        \node[font=\scriptsize, left] at (axis cs:0,3.6) {\SI{3.6}{\volt}};
+        \node[font=\scriptsize, left] at (axis cs:0,2.3) {$V_{RIF}$};
+        \node[font=\scriptsize, left] at (axis cs:0,1.4) {\SI{1.6}{\volt}};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.4cm, height=1.7cm, ymin=-14, ymax=14, ylabel={$V_o$},
+        ytick={10}, yticklabels={$V_H$}]
+        \node[font=\scriptsize, left] at (axis cs:0,0) {$V_L = 0$};
+        \addplot[uscita] coordinates {(0,10) (3.767,10) (3.767,0) (6.914,0) (6.914,10) (9.6,10)};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, rosso}{soglia attiva ($V^+$)}\\
+        \voce{thin, grigio}{le due soglie}\quad \voce{thin, grigio, dashed}{$V_{RIF}$}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+    \end{tikzpicture}
+    \caption{L'esempio con $V_L = 0$ e soglie \SI{3.6}{\volt} e \SI{1.6}{\volt}.}
+    \label{p02:fig:es2}
+  \end{minipage}
+\end{figure}
+
+\textbf{Esempio, livello basso a zero.} Con $V_H = \SI{10}{\volt}$, $V_L = 0$, $R_1 = \SI{2}{\kilo\ohm}$, $R_2 = \SI{8}{\kilo\ohm}$ e ancora $V_{RIF} = \SI{2}{\volt}$,%
+\footnote{Le due resistenze si ricavano dal conto, perché negli appunti il loro cambiamento non è annotato. Con i valori dell'esempio precedente le soglie sarebbero \SI{2.8}{\volt} e \SI{1.8}{\volt}.}
+\[
+  V_{HL} = 10\cdot\frac{2}{10} + 2\cdot\frac{8}{10} = \SI{3.6}{\volt} ,
+  \qquad
+  V_{LH} = 0 + 2\cdot\frac{8}{10} = \SI{1.6}{\volt} .
+\]
+Questa volta il segnale parte sotto entrambe le soglie e l'uscita è alta (figura~\ref{p02:fig:es2}). Dopo lo scatto a \SI{3.6}{\volt} il segnale oscilla e scende di nuovo sotto quel valore, ma la soglia attiva è ormai \SI{1.6}{\volt} e l'uscita resta ferma. Un comparatore semplice con la soglia a \SI{3.6}{\volt} avrebbe commutato altre volte.
+
+\begin{notabreve}
+Le due soglie non sono in generale simmetriche rispetto a $V_{RIF}$. Il loro punto medio è \SI{1.8}{\volt} nel primo esempio e \SI{2.6}{\volt} nel secondo, con lo stesso riferimento di \SI{2}{\volt}, perché il partitore attenua $V_{RIF}$ e vi aggiunge una parte della media fra $V_H$ e $V_L$.
+\end{notabreve}
+
+\textbf{Esempio, riferimento nullo.} Con $V_{RIF} = 0$, $V_H = \SI{10}{\volt}$, $V_L = \SI{-10}{\volt}$, $R_1 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{9}{\kilo\ohm}$ le soglie sono simmetriche,
+\[
+  V_{HL} = 10\cdot\frac{1}{10} = \SI{1}{\volt} ,
+  \qquad
+  V_{LH} = -10\cdot\frac{1}{10} = \SI{-1}{\volt} .
+\]
+Il segnale della figura~\ref{p02:fig:es3} parte da un valore compreso fra le due soglie, cioè dentro la regione di isteresi. In quel tratto l'uscita non si può stabilire dal solo valore di $V_{IN}$, perché dipende da ciò che è accaduto prima. Se il segnale arrivava dall'alto l'uscita è bassa, se arrivava dal basso è alta. L'incertezza finisce quando $V_{IN}$ supera \SI{1}{\volt}, perché da quel momento l'uscita è bassa in ogni caso.%
+\footnote{Accanto al grafico, negli appunti, è rimasta la scritta $V_{RIF} = \SI{2}{\volt}$ degli esempi precedenti.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=7cm, height=3.2cm, ymin=-2.6, ymax=3.1, ylabel={$V_{IN}$}]
+      \addplot[livello] coordinates {(0,1) (10,1)};
+      \addplot[livello] coordinates {(0,-1) (10,-1)};
+      \addplot[segnale, domain=0:10] {3.9*exp(-((x-5.5)/1.8)^2)-0.6-0.16*x};
+      \addplot[attiva] coordinates {(4.175,1) (4.175,-1) (7.733,-1) (7.733,1) (10,1)};
+      \node[font=\scriptsize, left] at (axis cs:0,1) {\SI{1}{\volt}};
+      \node[font=\scriptsize, left] at (axis cs:0,-1) {\SI{-1}{\volt}};
+    \end{axis}
+    \begin{axis}[onda, width=7cm, yshift=-2.5cm, height=1.8cm, ymin=-14, ymax=14, ylabel={$V_o$},
+      ytick={-10,10}, yticklabels={$V_L$,$V_H$}]
+      \fill[pattern=north east lines, pattern color=grigio] (axis cs:0,-10) rectangle (axis cs:4.175,10);
+      \addplot[uscita, dashed] coordinates {(0,10) (4.175,10)};
+      \addplot[uscita, dashed] coordinates {(0,-10) (4.175,-10)};
+      \addplot[uscita] coordinates {(4.175,-10) (7.733,-10) (7.733,10) (10,10)};
+      \node[font=\scriptsize, fill=white, inner sep=1.5pt] at (axis cs:2.1,5) {dipende dal passato};
+    \end{axis}
+    \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, rosso}{soglia attiva}\\
+      \voce{thin, grigio}{le due soglie}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+  \end{tikzpicture}
+  \caption{L'esempio con soglie \SI{\pm 1}{\volt}. Nel tratto iniziale l'uscita può essere a uno qualunque dei due livelli.}
+  \label{p02:fig:es3}
+\end{figure}
+
+\section{Il comparatore non invertente con isteresi}
+\label{p02:sec:noninv}
+% ==================================================================
+
+Scambiando i due generatori, con il segnale su $R_1$ e il riferimento sull'ingresso $-$, si ottiene il comparatore non invertente (figura~\ref{p02:fig:noninv}\,(a)). La retroazione è ancora positiva e l'uscita è a $V_L$ se $V_d < 0$, a $V_H$ se $V_d > 0$. Lo scatto avviene quando $V_d = 0$, cioè quando $V^+$ raggiunge $V^- = V_{RIF}$. Adesso è il riferimento a restare fermo, mentre $V^+$ dipende insieme dal segnale e dall'uscita. Allo scatto
+\begin{equation}
+  V_{RIF} = V^+ = V_o\,\frac{R_1}{R_1+R_2} + V_{IN}\,\frac{R_2}{R_1+R_2} ,
+  \label{p02:eq:scatto}
+\end{equation}
+da cui si ricava il valore di $V_{IN}$,
+\begin{equation}
+  V_{IN} = \frac{R_1+R_2}{R_2}\,V_{RIF} - \frac{R_1}{R_2}\,V_o .
+\end{equation}
+Mettendo al posto di $V_o$ i due livelli si trovano le soglie,
+\begin{equation}
+  V_{HL} = \frac{R_1+R_2}{R_2}\,V_{RIF} - \frac{R_1}{R_2}\,V_H ,
+  \qquad
+  V_{LH} = \frac{R_1+R_2}{R_2}\,V_{RIF} - \frac{R_1}{R_2}\,V_L .
+  \label{p02:eq:soglienoninv}
+\end{equation}
+Il segno meno rovescia l'ordine rispetto al caso invertente, e ora è $V_{LH}$ la soglia maggiore. Il segnale deve salire fino a $V_{LH}$ perché l'uscita vada alta, e scendere fino a $V_{HL}$ perché torni bassa (figura~\ref{p02:fig:noninv}\,(b)).%
+\footnote{Negli appunti le due soglie sono indicate nei grafici con $V_H$ e $V_L$, gli stessi simboli dei livelli d'uscita.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape]
+      \draw (0,0) node[op amp, noinv input up](A){};
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \coordinate (n) at ($(A.+)+(-0.4,0)$);
+      \coordinate (T) at ($(n)+(0,1.1)$);
+      \draw (A.+) -- (n) -- (T) to[R, l=$R_2$] (T -| o) -- (o);
+      \draw (n) to[R, l_=$R_1$] ++(-2.2,0) coordinate(S);
+      \draw ($(S)+(0,-1.9)$) node[ground]{} to[V, l=$V_{IN}$, invert] (S);
+      \draw (A.-) -- ++(-0.4,0) coordinate(m);
+      \draw ($(m)+(0,-1.7)$) node[ground]{} to[V, l_=$V_{RIF}$, invert] (m);
+      \draw (A.out) -- ($(o)+(0.6,0)$) node[ocirc]{} node[right]{$V_o$};
+      \fill (n) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=3cm, ymin=0, ymax=5.6, ylabel={$V_{IN}$}]
+        \addplot[livello] coordinates {(0,3.333) (10,3.333)};
+        \addplot[livello] coordinates {(0,1.111) (10,1.111)};
+        \addplot[segnale, domain=0:10] {0.4+4.6*exp(-((x-5)/2.2)^2)};
+        \node[font=\scriptsize, left] at (axis cs:0,3.333) {$V_{LH}$};
+        \node[font=\scriptsize, left] at (axis cs:0,1.111) {$V_{HL}$};
+        \draw[guida] (axis cs:3.524,3.333) -- (axis cs:3.524,-0.7);
+        \draw[guida] (axis cs:8.006,1.111) -- (axis cs:8.006,-0.7);
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.4cm, height=1.8cm, ymin=-14, ymax=14, ylabel={$V_o$},
+        ytick={-10,10}, yticklabels={$V_L$,$V_H$}]
+        \addplot[uscita] coordinates {(0,-10) (3.524,-10) (3.524,10) (8.006,10) (8.006,-10) (10,-10)};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+        \voce{thin, grigio}{le due soglie}}
+    \end{tikzpicture}
+    \caption{Ingresso e uscita.}
+  \end{subfigure}
+  \caption{Il comparatore non invertente con isteresi.}
+  \label{p02:fig:noninv}
+\end{figure}
+
+\begin{risultato}[Le soglie dei due comparatori con isteresi]
+  Invertente, con il segnale sull'ingresso $-$. La soglia maggiore è $V_{HL}$.
+  \[
+    V_{HL} = \frac{R_1 V_H + R_2 V_{RIF}}{R_1+R_2} ,
+    \qquad
+    V_{LH} = \frac{R_1 V_L + R_2 V_{RIF}}{R_1+R_2}
+  \]
+  Non invertente, con il segnale su $R_1$. La soglia maggiore è $V_{LH}$.
+  \[
+    V_{HL} = \frac{(R_1+R_2) V_{RIF} - R_1 V_H}{R_2} ,
+    \qquad
+    V_{LH} = \frac{(R_1+R_2) V_{RIF} - R_1 V_L}{R_2}
+  \]
+\end{risultato}
+
+\textbf{Esempio.} Con $V_{RIF} = 0$, $V_H = -V_L = \SI{10}{\volt}$, $R_1 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{9}{\kilo\ohm}$ si ha
+\[
+  V_{HL} = -10\cdot\frac{1}{9} \simeq \SI{-1.1}{\volt} ,
+  \qquad
+  V_{LH} = -(-10)\cdot\frac{1}{9} \simeq \SI{1.1}{\volt} .
+\]
+Conviene seguire ciò che accade all'ingresso $+$ quando $V_{IN}$ è un'onda triangolare (figura~\ref{p02:fig:triangolo}). Con questi valori l'espressione di $V^+$ nella~\eqref{p02:eq:scatto} diventa
+\begin{equation}
+  V^+ = \frac{9}{10}\,V_{IN} + \frac{1}{10}\,V_o .
+\end{equation}
+Il primo termine è l'ingresso un po' attenuato. Il secondo vale \SI{-1}{\volt} o \SI{+1}{\volt} a seconda dell'uscita, e sposta la curva in basso o in alto. All'inizio l'uscita è bassa e $V^+$ corre un volt sotto $\frac{9}{10}V_{IN}$. Quando $V_{IN}$ arriva a \SI{1.1}{\volt}, $V^+$ tocca lo zero, che è il riferimento, e l'uscita scatta. In quell'istante il secondo termine cambia segno e $V^+$ salta a \SI{2}{\volt}, allontanandosi dalla soglia. In discesa accade il contrario, con lo scatto a $V_{IN} = \SI{-1.1}{\volt}$ e un salto di $V^+$ da zero a \SI{-2}{\volt}.%
+\footnote{Negli appunti la curva di $V^+$ salta quando raggiunge la riga di \SI{+1.1}{\volt}, in ritardo rispetto all'uscita. I valori \SI{\pm 1.1}{\volt} sono però soglie per $V_{IN}$, mentre $V^+$ va confrontata con $V_{RIF} = 0$. Qui la curva è ricalcolata.}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=9cm, height=5cm, ymin=-6.4, ymax=6.6, ylabel={tensioni [V]},
+      ytick={-5,5}]
+      \addplot[livello] coordinates {(0,1.111) (10.2,1.111)};
+      \addplot[livello] coordinates {(0,-1.111) (10.2,-1.111)};
+      \node[font=\scriptsize, left] at (axis cs:0,1.3) {$V_{LH} = \SI{1.1}{\volt}$};
+      \node[font=\scriptsize, left] at (axis cs:0,-1.3) {$V_{HL} = \SI{-1.1}{\volt}$};
+      \addplot[thick, black] coordinates {(0,-5) (5,5) (10,-5)};
+      \addplot[thick, azzurro] coordinates {(0,-4.5) (5,4.5) (10,-4.5)};
+      \addplot[attiva] coordinates {(0,-5.5) (3.0556,0) (3.0556,2) (5,5.5) (8.0556,0) (8.0556,-2) (10,-5.5)};
+      \draw[guida] (axis cs:3.0556,0) -- (axis cs:3.0556,-7.6);
+      \draw[guida] (axis cs:8.0556,-2) -- (axis cs:8.0556,-7.6);
+      \fill[rosso] (axis cs:3.0556,0) circle (1.6pt) (axis cs:8.0556,0) circle (1.6pt);
+    \end{axis}
+    \begin{axis}[onda, width=9cm, yshift=-2.7cm, height=1.9cm, ymin=-14, ymax=14, ylabel={$V_o$},
+      ytick={-10,10}, yticklabels={$V_L$,$V_H$}]
+      \addplot[uscita] coordinates {(0,-10) (3.0556,-10) (3.0556,10) (8.0556,10) (8.0556,-10) (10,-10)};
+    \end{axis}
+    \legenda{\voce{thick, black}{$V_{IN}$ (ingresso)}\quad \voce{thick, azzurro}{$\frac{9}{10}V_{IN}$}\quad \voce{very thick, rosso}{$V^+$}\quad \voce{thin, grigio}{le due soglie}\quad \voce{very thick, verde}{$V_o$ (uscita)}}
+  \end{tikzpicture}
+  \caption{Il comparatore non invertente con un ingresso triangolare. L'uscita scatta quando $V^+$ passa per lo zero, cioè quando $V_{IN}$ raggiunge la soglia.}
+  \label{p02:fig:triangolo}
+\end{figure}
+
+\begin{notabreve}
+Le due soglie si vedono a colpo d'occhio disegnando $V_o$ in funzione di $V_{IN}$ (figura~\ref{p02:fig:cicli}, che negli appunti non c'è). Fra una soglia e l'altra la caratteristica ha due rami, percorsi uno all'andata e l'altro al ritorno. È la stessa forma del ciclo d'isteresi dei materiali ferromagnetici, da cui viene il nome. Come lì, per sapere su quale ramo ci si trova occorre conoscere la storia del segnale.
+\end{notabreve}
+
+\begin{figure}[!t]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[scale only axis, width=5.6cm, height=3.4cm, axis lines=middle, clip=false,
+        xmin=-1.2, xmax=5, ymin=-14, ymax=15, xlabel={$V_{IN}$}, ylabel={$V_o$},
+        xlabel style={font=\small, anchor=north}, ylabel style={font=\small, anchor=west},
+        xtick=\empty, ytick=\empty,
+        ticklabel style={font=\scriptsize}]
+        \addplot[very thick, verde] coordinates {(-1,10) (2.8,10) (2.8,-10) (4.6,-10)};
+        \addplot[very thick, verde] coordinates {(2.8,-10) (0.8,-10) (0.8,10)};
+        \node[font=\scriptsize, below right, inner sep=2pt] at (axis cs:0.8,0) {$V_{LH}$};
+        \node[font=\scriptsize, below right, inner sep=2pt] at (axis cs:2.8,0) {$V_{HL}$};
+        \node[font=\scriptsize, left] at (axis cs:-1,10) {$V_H$};
+        \node[font=\scriptsize, right] at (axis cs:4.6,-10) {$V_L$};
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:1.6,10) -- (axis cs:2.1,10);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:2.8,7) -- (axis cs:2.8,4);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:2.0,-10) -- (axis cs:1.5,-10);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:0.8,3) -- (axis cs:0.8,6);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Invertente, primo esempio.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[scale only axis, width=5.6cm, height=3.4cm, axis lines=middle, clip=false,
+        xmin=-3.1, xmax=3.3, ymin=-14, ymax=15, xlabel={$V_{IN}$}, ylabel={$V_o$},
+        xlabel style={font=\small, anchor=north}, ylabel style={font=\small, anchor=west},
+        xtick=\empty, ytick=\empty,
+        ticklabel style={font=\scriptsize}]
+        \addplot[very thick, verde] coordinates {(-2.8,-10) (1.111,-10) (1.111,10) (2.8,10)};
+        \addplot[very thick, verde] coordinates {(1.111,10) (-1.111,10) (-1.111,-10)};
+        \node[font=\scriptsize, below left, inner sep=2pt] at (axis cs:-1.111,0) {$V_{HL}$};
+        \node[font=\scriptsize, below right, inner sep=2pt] at (axis cs:1.111,0) {$V_{LH}$};
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:-0.4,-10) -- (axis cs:0.4,-10);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:1.111,3) -- (axis cs:1.111,6);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:0.4,10) -- (axis cs:-0.4,10);
+        \draw[verde, very thick, -{Stealth[length=2.4mm]}] (axis cs:-1.111,7) -- (axis cs:-1.111,4);
+        \node[font=\scriptsize, right] at (axis cs:2.8,10) {$V_H$};
+        \node[font=\scriptsize, left] at (axis cs:-2.8,-10) {$V_L$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Non invertente, soglie \SI{\pm 1.1}{\volt}.}
+  \end{subfigure}
+  \caption{I cicli di isteresi dei due comparatori.}
+  \label{p02:fig:cicli}
+\end{figure}
+
+\section{L'integratore seguito da un comparatore}
+\label{p02:sec:catena}
+% ==================================================================
+
+\subsection{Con il comparatore non invertente}
+
+Un generatore di onda quadra alimenta l'integratore della sezione~\ref{p01:sec:integratore}, la cui uscita $V_2$ va a un comparatore non invertente con il riferimento a massa (figura~\ref{p02:fig:catena}). I dati sono $R_1 = \SI{1}{\kilo\ohm}$, $C = \SI{1}{\micro\farad}$, $R_2 = R_3 = \SI{10}{\kilo\ohm}$, $V_H = -V_L = \SI{10}{\volt}$, e l'onda quadra vale alternativamente \SI{+10}{\volt} e \SI{-10}{\volt}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.92, transform shape]
+    \catena
+    \draw (S) -- ++(0,-0.4) coordinate(s1);
+    \draw ($(s1)+(0,-1.9)$) coordinate(s2) node[ground]{} to[sqV, l=$V_{IN}$] (s1);
+    \node[font=\small] at ($(s1)+(0.3,-0.25)$) {$+$};
+    \node[font=\small] at ($(s2)+(0.3,0.25)$) {$-$};
+    \draw (o2) -- ++(0.6,0) node[ocirc]{} node[right]{$V_o$};
+  \end{circuitikz}
+  \caption{L'integratore pilotato da un'onda quadra e il comparatore non invertente.}
+  \label{p02:fig:catena}
+\end{figure}
+
+Con un ingresso costante l'integratore produce una rampa, che per la~\eqref{p01:eq:integratore} ha pendenza
+\begin{equation}
+  \frac{\mathrm{d}V_2}{\mathrm{d}t} = -\frac{V_{IN}}{R_1 C} = \mp\frac{\SI{10}{\volt}}{\SI{1}{\milli\second}} .
+  \label{p02:eq:pendenza}
+\end{equation}
+Scende quando $V_{IN}$ è positiva e sale quando è negativa, con la stessa rapidità. Da un'onda quadra si ottiene così un'onda triangolare.
+
+Il comparatore scatta quando il suo ingresso $+$ passa per lo zero,
+\begin{equation}
+  V^+ = V_2\,\frac{R_3}{R_2+R_3} + V_o\,\frac{R_2}{R_2+R_3} = 0 ,
+\end{equation}
+e quindi, con $R_2 = R_3$, per
+\begin{equation}
+  V_2 = -V_o\,\frac{R_2}{R_3} = -V_o .
+  \label{p02:eq:soglie10}
+\end{equation}
+Le soglie sono $V_{LH} = \SI{10}{\volt}$ e $V_{HL} = \SI{-10}{\volt}$. Le forme d'onda sono nella figura~\ref{p02:fig:onde}. L'uscita parte bassa, e resta tale mentre $V_2$ scende la prima volta sotto \SI{-10}{\volt}, perché in quello stato conta soltanto la soglia superiore. Passa a $V_H$ quando la rampa in salita raggiunge \SI{10}{\volt}, e torna a $V_L$ quando la rampa in discesa arriva a \SI{-10}{\volt}. Ne esce ancora un'onda quadra, in ritardo rispetto a quella d'ingresso.%
+\footnote{Negli appunti $V_2$ parte da zero, scende per un semiperiodo e nel successivo sale di oltre il doppio. Le due pendenze sono però uguali, e in un semiperiodo intero $V_2$ tornerebbe soltanto a zero. Qui si mantiene la partenza da zero con un primo tratto di $V_{IN}$ lungo $T/4$, e l'onda triangolare risulta simmetrica, come nel secondo disegno degli appunti.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=10cm, height=1.5cm, ymin=-14, ymax=14, ylabel={$V_{IN}$ [V]}, ytick={-10,10}]
+      \addplot[thick, arancio] coordinates {(0,10) (1.25,10) (1.25,-10) (3.75,-10) (3.75,10) (6.25,10) (6.25,-10) (8.75,-10) (8.75,10) (10,10)};
+    \end{axis}
+    \begin{axis}[onda, width=10cm, yshift=-3.25cm, height=2.5cm, ymin=-15, ymax=15, ylabel={$V_2$ [V]}, ytick={-10,10}]
+      \addplot[riferimento] coordinates {(0,10) (10.2,10)} node[right, font=\scriptsize]{$V_{LH}$};
+      \addplot[riferimento] coordinates {(0,-10) (10.2,-10)} node[right, font=\scriptsize]{$V_{HL}$};
+      \addplot[attiva] coordinates {(0,10) (3.5,10) (3.5,-10) (6,-10) (6,10) (8.5,10) (8.5,-10) (10,-10)};
+      \addplot[segnale] coordinates {(0,0) (1.25,-12.5) (3.75,12.5) (6.25,-12.5) (8.75,12.5) (10,0)};
+    \end{axis}
+    \begin{axis}[onda, width=10cm, yshift=-5.65cm, height=1.6cm, ymin=-14, ymax=14, ylabel={$V_o$ [V]}, ytick={-10,10},
+      xtick={2.5,5,7.5}, xticklabel style={fill=white, inner sep=1pt, yshift=-1pt}, xlabel={$t$ [ms]}]
+      \addplot[uscita] coordinates {(0,-10) (3.5,-10) (3.5,10) (6,10) (6,-10) (8.5,-10) (8.5,10) (10,10)};
+    \end{axis}
+    \legenda{\voce{thick, arancio}{$V_{IN}$ (ingresso)}\quad \voce{thick, blu}{$V_2$ (uscita dell'integratore)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+      \voce{very thick, rosso}{soglia attiva}\quad \voce{thin, grigio, dashed}{i due valori possibili della soglia}}
+  \end{tikzpicture}
+  \caption{Le forme d'onda del circuito della figura~\ref{p02:fig:catena}, con un'onda quadra di periodo $T = \SI{5}{\milli\second}$. In rosso la soglia attiva.}
+  \label{p02:fig:onde}
+\end{figure}
+
+\begin{notabreve}
+Il periodo di \SI{5}{\milli\second} è una scelta di chi scrive, perché negli appunti non è indicato. L'ampiezza della triangolare è la pendenza per un quarto di periodo, cioè $\SI{10}{\volt\per\milli\second}\cdot\SI{1.25}{\milli\second} = \SI{12.5}{\volt}$, e supera di poco le soglie. Con un periodo minore di \SI{4}{\milli\second} non le raggiungerebbe, e il comparatore resterebbe sempre nello stesso stato. Si è anche supposto che l'integratore possa superare i \SI{10}{\volt} in uscita. Se avesse gli stessi livelli di saturazione del comparatore arriverebbe appena alla soglia, per cui in pratica conviene scegliere $R_2 < R_3$ e avere soglie più basse.
+\end{notabreve}
+
+\subsection{Con il comparatore invertente}
+
+Nella variante della figura~\ref{p02:fig:catenainv} il secondo stadio è un comparatore invertente. $V_2$ è collegata direttamente all'ingresso $-$, e il partitore formato da $R_2$ e $R_3$ riporta metà dell'uscita sull'ingresso $+$,
+\begin{equation}
+  V^+ = V_o\,\frac{R_3}{R_2+R_3} + 0 = \SI{\pm 5}{\volt} .
+\end{equation}
+Il termine nullo è quello del riferimento, che è a massa.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.92, transform shape]
+    \draw (0,0) node[op amp](A){};
+    \coordinate (B) at (0,-3.1);
+    \coordinate (T) at ($(A.-)+(-0.5,1.1)$);
+    \coordinate (S) at ($(T)+(-2.4,0)$);
+    \coordinate (o) at ($(A.out)+(0.4,0)$);
+    \draw (A.-) -| (T);
+    \draw (S) to[R, l=$R_1$] (T) to[C, l=$C$] (T -| o) -- (o);
+    \draw (A.+) -- ++(-0.5,0) coordinate(p) -- (p |- B);
+    \draw (S |- B) to[sqV, l=$V_{IN}$] (S);
+    \draw (A.out) -- (o) -- ++(1.2,0) node[op amp, anchor=-](D){};
+    \coordinate (o2) at ($(D.out)+(0.3,0)$);
+    \coordinate (n) at ($(D.+)+(-0.4,-0.6)$);
+    \draw (D.+) -| (n);
+    \draw (n) to[R, l_=$R_2$] (n -| o2) -- (o2);
+    \draw (n) to[R, l_=$R_3$] (n |- B);
+    \draw (D.out) -- ($(o2)+(0.6,0)$) node[ocirc]{} node[right]{$V_o$};
+    \draw (S |- B) -- ($(n |- B)+(1.6,0)$);
+    \node[nodo, above right] at (o) {$V_2$};
+    \fill (T) circle (1.5pt) (o) circle (1.5pt) (n) circle (1.5pt) (o2) circle (1.5pt) (p |- B) circle (1.5pt) (n |- B) circle (1.5pt);
+  \end{circuitikz}
+  \caption{L'integratore seguito dal comparatore invertente. La linea in basso è la massa.}
+  \label{p02:fig:catenainv}
+\end{figure}
+
+Con l'uscita alta la soglia è $V_{HL} = \SI{5}{\volt}$, con l'uscita bassa è $V_{LH} = \SI{-5}{\volt}$. Rispetto al caso precedente le soglie sono dimezzate e l'uscita si muove al contrario, scendendo quando $V_2$ raggiunge la soglia superiore (figura~\ref{p02:fig:ondeinv}).%
+\footnote{Negli appunti le soglie \SI{\pm 5}{\volt} sono disegnate, ma la linea rossa della soglia attiva e le scritte $V_{LH}$ in alto e $HL$ in basso sono rimaste quelle del comparatore non invertente.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=10cm, height=1.5cm, ymin=-14, ymax=14, ylabel={$V_{IN}$ [V]}, ytick={-10,10}]
+      \addplot[thick, arancio] coordinates {(0,10) (1.25,10) (1.25,-10) (3.75,-10) (3.75,10) (6.25,10) (6.25,-10) (8.75,-10) (8.75,10) (10,10)};
+    \end{axis}
+    \begin{axis}[onda, width=10cm, yshift=-3.25cm, height=2.5cm, ymin=-15, ymax=15, ylabel={$V_2$ [V]}, ytick={-5,5}]
+      \addplot[riferimento] coordinates {(0,5) (10.2,5)} node[right, font=\scriptsize]{$V_{HL}$};
+      \addplot[riferimento] coordinates {(0,-5) (10.2,-5)} node[right, font=\scriptsize]{$V_{LH}$};
+      \addplot[attiva] coordinates {(0,5) (3,5) (3,-5) (5.5,-5) (5.5,5) (8,5) (8,-5) (10,-5)};
+      \addplot[segnale] coordinates {(0,0) (1.25,-12.5) (3.75,12.5) (6.25,-12.5) (8.75,12.5) (10,0)};
+    \end{axis}
+    \begin{axis}[onda, width=10cm, yshift=-5.65cm, height=1.6cm, ymin=-14, ymax=14, ylabel={$V_o$ [V]}, ytick={-10,10},
+      xtick={2.5,5,7.5}, xticklabel style={fill=white, inner sep=1pt, yshift=-1pt}, xlabel={$t$ [ms]}]
+      \addplot[uscita] coordinates {(0,10) (3,10) (3,-10) (5.5,-10) (5.5,10) (8,10) (8,-10) (10,-10)};
+    \end{axis}
+    \legenda{\voce{thick, arancio}{$V_{IN}$ (ingresso)}\quad \voce{thick, blu}{$V_2$ (uscita dell'integratore)}\quad \voce{very thick, verde}{$V_o$ (uscita)}\\
+      \voce{very thick, rosso}{soglia attiva}\quad \voce{thin, grigio, dashed}{i due valori possibili della soglia}}
+  \end{tikzpicture}
+  \caption{Le forme d'onda con il comparatore invertente, per la stessa onda quadra.}
+  \label{p02:fig:ondeinv}
+\end{figure}
+
+\section{Il generatore di forme d'onda}
+\label{p02:sec:generatore}
+% ==================================================================
+
+Nel circuito della figura~\ref{p02:fig:catena} entra un'onda quadra ed esce un'onda quadra, con gli stessi livelli. Si può allora togliere il generatore e usare al suo posto l'uscita stessa del comparatore, collegandola all'ingresso dell'integratore, $V_{IN} = V_o$ (figura~\ref{p02:fig:generatore}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.92, transform shape]
+    \catena
+    \coordinate (h) at ($(S)+(0,1.2)$);
+    \draw (S) -- (h) -- ($(h -| o2)+(0.8,0)$) -- ($(o2)+(0.8,0)$);
+    \draw (o2) -- ($(o2)+(1.4,0)$) node[ocirc]{} node[right]{$V_o$};
+    \fill ($(o2)+(0.8,0)$) circle (1.5pt);
+  \end{circuitikz}
+  \caption{Il generatore di forme d'onda. L'uscita del comparatore alimenta l'integratore.}
+  \label{p02:fig:generatore}
+\end{figure}
+
+Il circuito oscilla da solo. Se $V_o$ è bassa, l'integratore ha un ingresso negativo e $V_2$ sale. Quando arriva a $V_{LH}$ il comparatore porta $V_o$ al livello alto, l'ingresso dell'integratore cambia segno e $V_2$ comincia a scendere. Arrivata a $V_{HL}$ riporta $V_o$ al livello basso, e il ciclo ricomincia. Da $V_o$ si preleva un'onda quadra e da $V_2$ un'onda triangolare, i cui vertici stanno sulle soglie (figura~\ref{p02:fig:oscillazione}). Partendo da $V_2 = 0$ il primo tratto dura la metà degli altri, perché la rampa deve percorrere soltanto metà dell'escursione.%
+\footnote{Negli appunti il primo semiperiodo dell'onda quadra è lungo quanto gli altri.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=10cm, height=1.7cm, ymin=-14, ymax=14, ylabel={$V_o = V_{IN}$ [V]}, ytick={-10,10}]
+      \addplot[uscita] coordinates {(0,-10) (1,-10) (1,10) (3,10) (3,-10) (5,-10) (5,10) (7,10) (7,-10) (9,-10) (9,10) (10,10)};
+    \end{axis}
+    \begin{axis}[onda, width=10cm, yshift=-2.9cm, height=2.0cm, ymin=-14, ymax=14, ylabel={$V_2$ [V]}, ytick={-10,10},
+      xtick={2,4,6,8}, xticklabel style={fill=white, inner sep=1pt, yshift=-1pt}, xlabel={$t$ [ms]}]
+      \addplot[riferimento] coordinates {(0,10) (10.2,10)} node[right, font=\scriptsize]{$V_{LH}$};
+      \addplot[riferimento] coordinates {(0,-10) (10.2,-10)} node[right, font=\scriptsize]{$V_{HL}$};
+      \addplot[segnale] coordinates {(0,0) (1,10) (3,-10) (5,10) (7,-10) (9,10) (10,0)};
+    \end{axis}
+    \legenda{\voce{very thick, verde}{$V_o$ (onda quadra)}\quad \voce{thick, blu}{$V_2$ (onda triangolare)}\quad \voce{thin, grigio, dashed}{le due soglie}}
+  \end{tikzpicture}
+  \caption{Le due forme d'onda del generatore, con i componenti della sezione~\ref{p02:sec:catena}.}
+  \label{p02:fig:oscillazione}
+\end{figure}
+
+\begin{notabreve}
+Il periodo, che negli appunti non è calcolato, si trova confrontando l'escursione con la pendenza. In un semiperiodo la rampa va da una soglia all'altra, cioè percorre $2V_H R_2/R_3$ con pendenza $V_H/(R_1C)$, quindi
+\begin{equation}
+  \frac{T}{2} = \frac{2V_H\,R_2/R_3}{V_H/(R_1 C)}
+  \quad\Longrightarrow\quad
+  T = 4R_1C\,\frac{R_2}{R_3} .
+  \label{p02:eq:periodo}
+\end{equation}
+Il livello $V_H$ si semplifica, perché alzandolo le soglie si allontanano ma la rampa diventa più ripida nella stessa proporzione, almeno finché $V_L = -V_H$. Con i valori usati qui $T = \SI{4}{\milli\second}$, cioè \SI{250}{\hertz}. L'oscillazione parte senza aiuti, perché il comparatore sta sempre a uno dei due livelli e l'integratore ha subito qualcosa da integrare.
+\end{notabreve}

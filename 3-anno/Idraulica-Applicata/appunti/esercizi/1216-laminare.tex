@@ -1,0 +1,40 @@
+% Consegna dell'esempio l1216:es:laminare (lezione del 16/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In una condotta di piccolo diametro scorre olio in moto laminare.
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{15}{\milli\metre}$, lunghezza $L=\qty{40}{\metre}$;
+  \item olio: densità $\rho=\qty{910}{\kilo\gram\per\cubic\metre}$, viscosità dinamica $\mu=\qty{0.042}{\pascal\second}$;
+  \item differenza di pressione tra le estremità $p_1-p_2=\qty{730}{\kilo\pascal}$;
+  \item moto laminare: $f=64/\Rey$.
+\end{itemize}
+
+\richiesta La portata quando la condotta è (a) orizzontale, (b) inclinata di \ang{20} verso l'alto, (c) inclinata di \ang{20} verso il basso, nel verso del moto da 1 a 2.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[richiamo, dashed] (0,0) -- (4.6,0);
+  \begin{scope}[rotate=-20]
+    \fill[olio] (0,-0.25) rectangle (4.2,0.25);
+    \draw[condotta] (0,0.25) -- (4.2,0.25);
+    \draw[condotta] (0,-0.25) -- (4.2,-0.25);
+    \draw[thick, fill=olio] (0,0) ellipse ({0.3*0.25} and 0.25);
+    \draw[thick] (4.2,-0.25) arc[start angle=-90, end angle=90, x radius=0.075, y radius=0.25];
+    \draw[asse] (-0.6,0) -- (4.5,0);
+    \node[sezione] at (0,0) {};
+    \node[sezione] at (4.2,0) {};
+    \node[font=\small] at (-0.15,0.5) {1};
+    \node[font=\small] at (4.35,0.5) {2};
+    \draw[flusso] (2.5,0.55) -- (3.5,0.55);
+    \draw[quota] (0,-0.65) -- node[below, sloped, etichetta] {$L=\qty{40}{\metre}$} (4.2,-0.65);
+    \draw[quota] (4.75,-0.25) -- node[right, etichetta] {$D=\qty{15}{\milli\metre}$} (4.75,0.25);
+  \end{scope}
+  \draw[colQuota] (1.6,0) arc[start angle=0, end angle=-20, radius=1.6];
+  \node[etichetta] at (1.85,-0.3) {$\alpha$};
+\end{tikzpicture}
+\captionof{figure}{Condotta inclinata dell'angolo $\alpha$ sull'orizzontale; 1 e 2 sono i centri delle sezioni di estremità. Il disegno è quello del caso (c), verso il basso.}
+\conslabel{l1216:fig:laminare-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$Q=\dfrac{\pi\gamma D^4}{128\,\mu L}\Bigl(z_1-z_2+\dfrac{p_1-p_2}{\gamma}\Bigr)$ con $\gamma=\qty{8927}{\newton\per\cubic\metre}$; (a) $Q\simeq\qty{0.540}{\litre\per\second}$; (b) $z_1-z_2=-L\sin\ang{20}\simeq\qty{-13.7}{\metre}$, $Q\simeq\qty{0.450}{\litre\per\second}$; (c) $z_1-z_2=+\qty{13.7}{\metre}$, $Q\simeq\qty{0.630}{\litre\per\second}$; $\Rey\simeq\num{990}$, \num{830}, \num{1160}, moto laminare in tutti e tre i casi.}

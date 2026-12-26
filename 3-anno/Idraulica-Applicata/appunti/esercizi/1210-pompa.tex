@@ -1,0 +1,51 @@
+% Consegna dell'esempio l1210:es:pompa (lezione del 10/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una pompa solleva nafta dal serbatoio A al serbatoio B attraverso due condotte in serie, la prima prima della pompa, la seconda dopo.
+\begin{itemize}[nosep]
+  \item dislivello tra i peli liberi $Y=z_B-z_A=\qty{90}{\metre}$;
+  \item prima condotta $L_1=\qty{100}{\metre}$, $D_1=\qty{0.3}{\metre}$; seconda condotta $L_2=\qty{600}{\metre}$, $D_2=\qty{0.25}{\metre}$ (negli appunti i diametri sono $\phi_1$ e $\phi_2$);
+  \item portata da sollevare $Q=\qty{80}{\litre\per\second}$;
+  \item nafta: peso specifico $\gamma=\qty{7845}{\newton\per\cubic\metre}$, viscosità cinematica $\nu=\qty{8e-6}{\square\metre\per\second}$;
+  \item tubazioni lisce: coefficiente di frizione con la formula di Blasius, $f=\num{0.316}\,\Rey^{-\num{0.25}}$;
+  \item perdite di carico localizzate trascurabili;
+  \item rendimento della pompa $\eta_P=\num{0.8}$.
+\end{itemize}
+
+\richiesta La prevalenza $H_P$ e la potenza della pompa.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % serbatoio A
+  \fill[olio] (0,0) rectangle (1.6,1.0);
+  \draw[serbatoio] (0,1.4) -- (0,0) -- (1.6,0) -- (1.6,0.22);
+  \draw[serbatoio] (1.6,0.48) -- (1.6,1.4);
+  \draw[pelolibero] (0,1.0) -- (1.6,1.0);
+  \pic at (0.5,1.0) {pelo};
+  \node[font=\small] at (0.8,0.45) {A};
+  % serbatoio B
+  \fill[olio] (6.4,2.3) rectangle (8,3.4);
+  \draw[serbatoio] (6.4,2.58) -- (6.4,2.3) -- (8,2.3) -- (8,3.8);
+  \draw[serbatoio] (6.4,2.92) -- (6.4,3.8);
+  \draw[pelolibero] (6.4,3.4) -- (8,3.4);
+  \pic at (7.5,3.4) {pelo};
+  \node[font=\small] at (7.2,2.75) {B};
+  % condotte e pompa
+  \draw[line width=1.2pt, double=olio, double distance=4pt] (1.6,0.35) -- (3.0,0.35);
+  \draw[line width=1.2pt, double=olio, double distance=4pt] (3.4,0.35) -- (6.4,2.75);
+  \pic at (3.2,0.35) {pompa};
+  \node[font=\small, anchor=south east] at (3.0,0.55) {P};
+  \node[etichetta, align=center, anchor=north] at (2.65,0.1) {$L_1=\qty{100}{\metre}$\\$D_1=\qty{0.3}{\metre}$};
+  \node[etichetta, align=left, anchor=west] at (5.2,0.4) {$L_2=\qty{600}{\metre}$\\$D_2=\qty{0.25}{\metre}$};
+  \draw[flusso] (4.2,1.4) -- (4.75,1.84);
+  % dislivello
+  \draw[richiamo, dashed] (1.6,1.0) -- (8.8,1.0);
+  \draw[richiamo] (8,3.4) -- (8.8,3.4);
+  \draw[quota] (8.6,1.0) -- node[right, etichetta] {$Y=\qty{90}{\metre}$} (8.6,3.4);
+\end{tikzpicture}
+\captionof{figure}{Impianto di sollevamento della nafta dal serbatoio A al serbatoio B (lunghezze e dislivello non in scala).}
+\conslabel{l1210:fig:pompa-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1\simeq\qty{1.13}{\metre\per\second}$, $V_2\simeq\qty{1.63}{\metre\per\second}$; $\Rey_1\simeq\num{42400}$, $\Rey_2\simeq\num{50900}$; $f_1\simeq\num{0.022}$, $f_2\simeq\num{0.021}$; perdite distribuite \qty{0.48}{\metre} e \qty{6.83}{\metre}; $H_P\simeq\qty{97.3}{\metre}$; $P\simeq\qty{76.3}{\kilo\watt}$. Aggiungendo le perdite all'imbocco e allo sbocco ($k=\num{0.5}$ e $k=1$) si ottengono i valori scritti a lezione, $H_P\simeq\qty{97.47}{\metre}$ e $P\simeq\qty{76.5}{\kilo\watt}$.}

@@ -1,0 +1,50 @@
+% Consegna dell'esempio l1203:es:turbina (lezione del 3/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Dal serbatoio A esce una condotta orizzontale: un primo tratto porta alla turbina T, un secondo tratto porta a un divergente che sbocca nel serbatoio B.
+\begin{itemize}[nosep]
+  \item diametro della condotta $D_1=\qty{0.5}{\metre}$; lunghezze $L_1=\qty{2}{\metre}$ fino alla turbina, $L_2=\qty{1}{\metre}$ dalla turbina al divergente;
+  \item divergente lungo $3D_1$, diametro di sbocco $d_2=3D_1$;
+  \item peli liberi di A e di B rispettivamente $h_1=\qty{10}{\metre}$ e $h_2=\qty{4}{\metre}$ sopra l'asse della condotta ($h_2$ è detto a lezione, non scritto negli appunti);
+  \item portata $Q=\qty{0.8}{\cubic\metre\per\second}$, cadente $J=\num{0.01}$, rendimento della turbina $\eta_T=\num{0.9}$;
+  \item coefficienti delle perdite concentrate: imbocco $k_{\mathrm{entrata}}=\num{0.5}$, sbocco $k_{\mathrm{uscita}}=1$; perdita nel divergente con la formula di Gibson, $h_{\mathrm{L,div}}=m\,(V_1-V_2)^2/2g$ con $m=\num{0.5}$.
+\end{itemize}
+
+\richiesta La massima potenza estraibile dalla turbina.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[acqua] (-2.5,-1.2) rectangle (0,3.0);
+  \draw[serbatoio] (-2.5,3.6) -- (-2.5,-1.2) -- (0,-1.2) -- (0,-0.25);
+  \draw[serbatoio] (0,0.25) -- (0,3.6);
+  \draw[pelolibero] (-2.5,3.0) -- (0,3.0); \pic at (-1.2,3.0) {pelo};
+  \node[font=\small] at (-1.9,-0.8) {A};
+  \fill[acqua] (0,-0.25) rectangle (2.05,0.25);
+  \fill[acqua] (2.65,-0.25) rectangle (3.65,0.25);
+  \fill[acqua] (3.65,0.25) -- (5.15,0.75) -- (5.15,-0.75) -- (3.65,-0.25) -- cycle;
+  \draw[condotta] (0,0.25) -- (2.05,0.25) (2.65,0.25) -- (3.65,0.25) -- (5.15,0.75);
+  \draw[condotta] (0,-0.25) -- (2.05,-0.25) (2.65,-0.25) -- (3.65,-0.25) -- (5.15,-0.75);
+  \pic at (2.35,0) {turbina};
+  \node[font=\small] at (2.35,0.55) {T};
+  \fill[acqua] (5.15,-1.2) rectangle (7.4,1.2);
+  \draw[serbatoio] (5.15,1.8) -- (5.15,0.75) (5.15,-0.75) -- (5.15,-1.2) -- (7.4,-1.2) -- (7.4,1.8);
+  \draw[pelolibero] (5.15,1.2) -- (7.4,1.2); \pic at (6.0,1.2) {pelo};
+  \node[font=\small] at (6.9,-0.9) {B};
+  \draw[asse] (-2.5,0) -- (8.0,0);
+  \draw[quota] (-0.5,0) -- node[left, etichetta] {$h_1=\qty{10}{\metre}$} (-0.5,3.0);
+  \draw[richiamo] (7.4,1.2) -- (8.0,1.2);
+  \draw[quota] (7.8,0) -- node[right, etichetta] {$h_2=\qty{4}{\metre}$} (7.8,1.2);
+  \draw[quota] (5.45,-0.75) -- node[right, etichetta, pos=0.25] {$d_2=3D_1$} (5.45,0.75);
+  \draw[quota] (3.3,-0.25) -- (3.3,0.25) node[above, etichetta] {$D_1$};
+  \draw[richiamo] (0,-1.25) -- (0,-1.75) (2.05,-0.3) -- (2.05,-1.75) (2.65,-0.3) -- (2.65,-1.75) (3.65,-0.3) -- (3.65,-1.75) (5.15,-1.25) -- (5.15,-1.75);
+  \draw[quota] (0,-1.6) -- node[below, etichetta] {$L_1=\qty{2}{\metre}$} (2.05,-1.6);
+  \draw[quota] (2.65,-1.6) -- node[below, etichetta] {$L_2=\qty{1}{\metre}$} (3.65,-1.6);
+  \draw[quota] (3.65,-1.6) -- node[below, etichetta] {$3D_1$} (5.15,-1.6);
+  \draw[flusso] (0.5,0) -- (1.5,0);
+\end{tikzpicture}
+\captionof{figure}{Impianto con turbina T e divergente allo sbocco nel serbatoio B (lunghezze non in scala).}
+\conslabel{l1203:fig:turbina-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1\simeq\qty{4.07}{\metre\per\second}$, $V_2\simeq\qty{0.45}{\metre\per\second}$; con $\hL=\qty{0.67}{\metre}$ della lezione $H_T=\qty{5.33}{\metre}$ e $P\simeq\qty{37.6}{\kilo\watt}$; rifacendo il conto con le quattro perdite, $\hL\simeq\qty{0.80}{\metre}$, $H_T\simeq\qty{5.20}{\metre}$, $P\simeq\qty{36.7}{\kilo\watt}$.}

@@ -1,0 +1,53 @@
+% Consegna dell'esempio l1001:es:multiplo (lezione del 1/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+% Figura ridisegnata dalla foto della lavagna a p. 4 degli appunti.
+\dati Un manometro multiplo collega una tubazione d'acqua (centro nel punto 1) a una tubazione d'olio (centro nel punto 5). Dalla tubazione d'acqua il manometro scende in un tubo a U con mercurio; sopra il mercurio, nel ramo destro, c'è un fluido di densità relativa $S_1$, che riempie un tubo a U rovesciato e scende verso la tubazione d'olio, dove incontra l'olio. Le superfici di separazione sono i punti 2 (acqua--mercurio), 3 (mercurio--fluido $S_1$) e 4 (fluido $S_1$--olio).
+\begin{itemize}[nosep]
+  \item densità relative: mercurio $S=\num{13.6}$; fluido del tubo rovesciato $S_1=\num{0.68}$; olio $S_2=\num{0.86}$; acqua $\gamma_{\mathrm{H_2O}}=\qty{9810}{\newton\per\cubic\metre}$;
+  \item dislivelli: $z_1-z_2=\qty{15}{\centi\metre}$; $z_3-z_2=\qty{10}{\centi\metre}$; $z_4-z_3=\qty{20}{\centi\metre}$; $z_4-z_5=\qty{15}{\centi\metre}$.
+\end{itemize}
+
+\richiesta La differenza di pressione $p_1-p_5$ tra i centri delle due tubazioni.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  % pareti del manometro (doppia linea, interno bianco)
+  \draw[line width=0.7pt, double distance=6pt, line join=miter]
+    (0.45,0) -- (1.325,0) -- (1.325,-2.2) -- (2.525,-2.2) -- (2.525,2.5) -- (4.625,2.5) -- (4.625,0) -- (5.55,0);
+  % fluidi nei tubicini
+  \draw[line width=5.4pt, acqua, line join=miter] (0.45,0) -- (1.325,0) -- (1.325,-1.5);
+  \draw[line width=5.4pt, gray!55, line join=miter] (1.325,-1.5) -- (1.325,-2.2) -- (2.525,-2.2) -- (2.525,-0.5);
+  \draw[line width=5.4pt, colTinta!25, line join=miter] (2.525,-0.5) -- (2.525,2.5) -- (4.625,2.5) -- (4.625,1.5);
+  \draw[line width=5.4pt, olio!60, line join=miter] (4.625,1.5) -- (4.625,0) -- (5.55,0);
+  % tubazioni
+  \fill[acqua] (0,0) circle (0.55); \draw[parete] (0,0) circle (0.55);
+  \fill[olio!60] (6.05,0) circle (0.55); \draw[parete] (6.05,0) circle (0.55);
+  % punti
+  \node[sezione, label={[font=\small]below:1}] at (0,0) {};
+  \node[sezione, label={[font=\small]left:2}] at (1.325,-1.5) {};
+  \node[sezione, label={[font=\small]left:3}] at (2.525,-0.5) {};
+  \node[sezione, label={[font=\small]left:4}] at (4.625,1.5) {};
+  \node[sezione, label={[font=\small]below:5}] at (6.05,0) {};
+  % etichette dei fluidi
+  \node[font=\small, anchor=east] at (-0.6,0.5) {acqua, $\gamma_{\mathrm{H_2O}}$};
+  \node[font=\small] at (1.9,-2.65) {mercurio, $S=\num{13.6}$};
+  \node[font=\small] at (3.575,2.95) {$S_1=\num{0.68}$};
+  \node[font=\small] at (6.05,-1.05) {olio, $S_2=\num{0.86}$};
+  % quote
+  \draw[richiamo, dashed] (-1.0,-1.5) -- (1.2,-1.5) (1.45,-1.5) -- (3.1,-1.5);
+  \draw[richiamo, dashed] (-1.0,0) -- (-0.55,0);
+  \draw[richiamo, dashed] (2.65,-0.5) -- (3.5,-0.5);
+  \draw[richiamo, dashed] (4.75,1.5) -- (7.7,1.5);
+  \draw[richiamo, dashed] (6.6,0) -- (7.7,0);
+  \draw[quota] (-0.9,-1.5) -- node[left, etichetta] {\qty{15}{\centi\metre}} (-0.9,0);
+  \draw[quota] (3.0,-1.5) -- node[right, etichetta] {\qty{10}{\centi\metre}} (3.0,-0.5);
+  \draw[quota] (3.4,-0.5) -- node[right, etichetta] {\qty{20}{\centi\metre}} (3.4,1.5);
+  \draw[quota] (7.6,0) -- node[right, etichetta] {\qty{15}{\centi\metre}} (7.6,1.5);
+\end{tikzpicture}
+\captionof{figure}{Il manometro multiplo, ridisegnato dalla foto della lavagna; i dislivelli sono in scala, le larghezze no.}
+\conslabel{l1001:fig:multiplo-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$p_1-p_5=\gamma_{\mathrm{H_2O}}\,[S(z_3-z_2)+S_1(z_4-z_3)-S_2(z_4-z_5)-(z_1-z_2)]=\qty{11.9e3}{\pascal}$.}

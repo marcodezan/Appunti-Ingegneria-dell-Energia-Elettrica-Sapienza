@@ -1,0 +1,43 @@
+% Consegna dell'esempio l1008:es:portellone (lezione dell'8/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un portellone quadrato AB chiude un'apertura in una parete piana inclinata che trattiene dell'acqua. Il portellone è incernierato in A, il suo bordo più alto, e in B gli è applicata una forza $\vec F$ perpendicolare alla parete, che lo tiene chiuso.
+\begin{itemize}[nosep]
+  \item lato del portellone $a=AB=\qty{2.5}{\metre}$, larghezza (perpendicolare al foglio) $w=\qty{2.5}{\metre}$;
+  \item pendenza della parete: $\tan\alpha=4/3$ sull'orizzontale;
+  \item profondità della cerniera A sotto il pelo libero \qty{3}{\metre};
+  \item acqua, $\gamma=\qty{9810}{\newton\per\cubic\metre}$; peso del portellone trascurabile.
+\end{itemize}
+
+\richiesta Il modulo della forza $\vec F$ necessaria a mantenere chiuso il portellone.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[acqua] (-6.5,0) -- (0,0) -- (-4.2,-5.6) -- (-6.5,-5.6) -- cycle;
+  \draw[thick] (-6.5,-5.6) -- (-4.2,-5.6);
+  \draw[pelolibero] (-6.5,0) -- (0,0);
+  \pic at (-5.8,0) {pelo};
+  \draw[parete] (0.45,0.6) -- (-4.2,-5.6);
+  \draw[line width=2.6pt] (-2.25,-3.0) -- (-3.75,-5.0);
+  \draw[thick, fill=white] (-2.25,-3.0) circle (0.12);
+  \node[font=\small] at (-1.85,-2.75) {A};
+  \fill (-3.75,-5.0) circle (2pt);
+  \node[font=\small] at (-4.25,-4.75) {B};
+  % pendenza
+  \draw[thin] (0,0) -- (0,-0.8) -- (-0.6,-0.8);
+  \node[font=\scriptsize] at (0.25,-0.4) {4};
+  \node[font=\scriptsize] at (-0.3,-1.05) {3};
+  \draw[freccia] (-0.55,0) arc (180:233.13:0.55);
+  \node[font=\small] at (-0.95,-0.35) {$\alpha$};
+  % profondita' di A
+  \draw[richiamo, dashed] (-2.25,-3.0) -- (-3.15,-3.0);
+  \draw[quota] (-3.0,0) -- node[left, etichetta] {\qty{3}{\metre}} (-3.0,-3.0);
+  % lato a
+  \draw[quota] (-1.77,-3.36) -- node[below right, etichetta] {$a$} (-3.27,-5.36);
+\end{tikzpicture}
+\captionof{figure}{Il portellone AB sulla parete inclinata, in scala come nello schizzo degli appunti.}
+\conslabel{l1008:fig:portellone-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\lvert\vec F_p\rvert=\qty{245.3}{\kilo\newton}$, applicata a $y_p=\qty{5.104}{\metre}$ dal pelo libero lungo la parete; $\lvert\vec F\rvert=\qty{132.8}{\kilo\newton}$.}

@@ -1,0 +1,26 @@
+% Consegna dell'esempio l0930:es:tubo (lezione del 30/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati In un tubo circolare scorre acqua con un profilo di velocità parabolico.
+\begin{itemize}[nosep]
+  \item diametro del tubo $D=\qty{1}{\centi\metre}$, raggio $R_0=D/2$ (negli appunti $\phi$ e $r_0$);
+  \item acqua a \qty{20}{\celsius}, $\mu=\qty{1.0e-3}{\pascal\second}$;
+  \item profilo di velocità $u(r)=16\left(1-\dfrac{r^2}{R_0^2}\right)$ \unit{\metre\per\second}, con $r$ distanza dall'asse.
+\end{itemize}
+
+\richiesta Lo sforzo tangenziale $\tau$ sull'asse ($r=0$), a $r=\qty{0.25}{\centi\metre}$ e alla parete ($r=\qty{0.5}{\centi\metre}$).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={5}{0.6}};
+  \draw[asse] (-0.4,0) -- (5.6,0);
+  \draw[-{Stealth[length=2mm]}] (-0.9,-0.9) -- (-0.2,-0.9) node[right] {$x$};
+  \draw[quota] (5.3,-0.6) -- node[right, etichetta] {$D=\qty{1}{\centi\metre}$} (5.3,0.6);
+  \node[etichetta] at (3.6,0.95) {acqua a \qty{20}{\celsius}};
+\end{tikzpicture}
+\captionof{figure}{Il tubo dell'esercizio, come nello schizzo degli appunti.}
+\conslabel{l0930:fig:tubo-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\tau=\mu\,\dfrac{32\,r}{R_0^{2}}$: $\tau(0)=0$; $\tau(\qty{0.25}{\centi\metre})=\qty{3.2}{\pascal}$; $\tau(\qty{0.5}{\centi\metre})=\qty{6.4}{\pascal}$.}

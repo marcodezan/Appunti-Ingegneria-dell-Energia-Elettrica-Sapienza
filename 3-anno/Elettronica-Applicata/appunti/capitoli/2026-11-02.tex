@@ -1,0 +1,827 @@
+% Lezione del 2 novembre 2026. Ricavato da Archivio_versioni_singole/Lezione del 4 novembre.tex.
+% Le macro definite qui restano locali al capitolo (il capitolo
+% viene incluso dentro un gruppo).
+
+\lezione{2 novembre 2026}{Bande di energia, livello di Fermi e giunzione PN}
+
+\newcommand{\Ec}{E_C}
+\newcommand{\Ev}{E_V}
+\newcommand{\Eg}{E_G}
+\newcommand{\EF}{E_F}
+\newcommand{\kT}{kT}
+\newcommand{\dd}{\mathrm{d}}
+\ctikzset{voltage dir=RP}
+
+\section{Bande di energia}
+
+\subsection{Dai livelli discreti alle bande}
+
+Nell'atomo isolato i livelli energetici occupati dagli elettroni sono discreti:
+un livello di base e uno eccitato, e l'elettrone può stare o nell'uno o
+nell'altro. Quando gli atomi sono vicinissimi, a distanze di qualche decimo di
+nanometro come in un reticolo, i due elettroni non possono occupare
+esattamente lo stesso livello: uno si sistema un pelino sopra, l'altro un
+pelino sotto. Con due atomi si hanno due livelli quasi identici per lo stato
+di base e due per quello eccitato. Con $\num{e22}$ atomi$/\unit{cm^3}$ i livelli
+continuano a sdoppiarsi e formano delle \emph{bande} di energia.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[asse] (-0.6,0) -- (-0.6,3.4) node[above]{$E$};
+  % atomo isolato
+  \draw[banda,blu] (0,0.8) -- (1.6,0.8);
+  \draw[banda,arancio] (0,2.4) -- (1.6,2.4);
+  \node[etich,align=center] at (0.8,-0.45) {atomo\\isolato};
+  % due atomi
+  \foreach \d in {-0.07,0.07}{
+    \draw[thick,blu] (2.6,0.8+\d) -- (4.2,0.8+\d);
+    \draw[thick,arancio] (2.6,2.4+\d) -- (4.2,2.4+\d);}
+  \node[etich,align=center] at (3.4,-0.45) {due\\atomi};
+  % reticolo
+  \fill[blu!25] (5.2,0.5) rectangle (6.8,1.1);
+  \fill[arancio!25] (5.2,2.1) rectangle (6.8,2.7);
+  \foreach \k in {0,...,12}{
+    \draw[blu!70,thin] (5.2,0.5+\k*0.05) -- (6.8,0.5+\k*0.05);
+    \draw[arancio!80,thin] (5.2,2.1+\k*0.05) -- (6.8,2.1+\k*0.05);}
+  \node[etich,align=center] at (6.0,-0.45) {reticolo\\($\sim\num{e22}/\unit{cm^3}$)};
+  \node[etich,blu,anchor=west] at (7.0,0.8) {banda di valenza};
+  \node[etich,arancio,anchor=west] at (7.0,2.4) {banda di conduzione};
+  \draw[-{Stealth},grigio] (1.8,1.6) -- (2.4,1.6);
+  \draw[-{Stealth},grigio] (4.4,1.6) -- (5.0,1.6);
+\end{tikzpicture}
+\caption{Il livello di base e il livello eccitato dell'atomo isolato si
+sdoppiano quando gli atomi si avvicinano, fino a formare due bande nel
+reticolo. Disegno aggiunto: negli appunti c'è solo il risultato finale
+(figura~\ref{sc:fig:dos}).}
+\label{sc:fig:bande}
+\end{figure}
+
+La banda più bassa corrisponde agli elettroni vincolati ed è la \emph{banda di
+valenza}; quella più alta corrisponde agli elettroni liberi di muoversi nel
+reticolo ed è la \emph{banda di conduzione}. Tra le due c'è l'energy gap,
+il minimo salto di energia che un elettrone deve fare per passare da una banda
+all'altra. Il limite inferiore della banda di conduzione si indica con $\Ec$,
+il limite superiore della banda di valenza con $\Ev$:
+\begin{equation}
+  \Eg=\Ec-\Ev .
+\end{equation}
+
+Per descrivere un numero così grande di livelli si usa la \emph{densità degli
+stati} $N(E)$, cioè il numero di stati disponibili per l'elettrone a una data
+energia. Nell'atomo singolo sarebbe una coppia di delta di Dirac; nel
+reticolo, vicino ai margini delle bande, ha un andamento simile a una
+parabola. Va ricordato che $N(E)$ conta i posti disponibili, non gli elettroni
+che li occupano.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[asse] (0,0) -- (4.2,0) node[right]{$N(E)$};
+  \draw[asse] (0,0) -- (0,4.2) node[above]{$E$};
+  \draw[very thick,arancio,domain=0:1.6,samples=40,smooth]
+     plot ({1.6*sqrt(\x)},{2.6+\x});
+  \draw[very thick,blu,domain=0:1.6,samples=40,smooth]
+     plot ({1.6*sqrt(\x)},{1.5-\x});
+  \draw[dashed,grigio] (0,2.6) -- (3.6,2.6) node[right,etich]{$\Ec$};
+  \draw[dashed,grigio] (0,1.5) -- (3.6,1.5) node[right,etich]{$\Ev$};
+  \draw[<->,thick,rosso] (-0.35,1.5) -- node[left,etich]{$\Eg$} (-0.35,2.6);
+  \node[etich,arancio] at (2.7,3.85) {banda di conduzione};
+  \node[etich,blu] at (2.7,0.25) {banda di valenza};
+\end{tikzpicture}
+\caption{Densità degli stati $N(E)$ nei semiconduttori: due bande separate
+dall'energy gap.}
+\label{sc:fig:dos}
+\end{figure}
+
+\subsection{Statistica di Fermi-Dirac}
+
+A \qty{0}{K} nessun elettrone trova l'energia per saltare in banda di
+conduzione. A temperatura maggiore di zero, il numero di elettroni che riescono
+a fare il salto è descritto dalla \emph{statistica di Fermi-Dirac}. Nella prima
+forma data a lezione, riferita direttamente al gap,
+\begin{equation}
+  n\propto\frac{1}{1+e^{\Eg/kT}}\simeq e^{-\Eg/kT}.
+\end{equation}
+L'approssimazione a destra è la statistica di \emph{Boltzmann}, ed è lecita
+quando l'esponente è grande: nel silicio
+\begin{equation}
+  \Eg=\qty{1.12}{eV},\qquad kT=\qty{0.026}{eV},\qquad \frac{\Eg}{kT}\approx43,
+\end{equation}
+e davanti a $e^{43}$ l'$1$ al denominatore sparisce.
+
+La forma più rigorosa fa riferimento a un livello energetico preciso, il
+\emph{livello di Fermi} $\EF$. La probabilità che uno stato di energia $E$ sia
+occupato è
+\begin{equation}
+  f(E)=\frac{1}{1+e^{(E-\EF)/kT}}\;\simeq\;e^{-(E-\EF)/kT}.
+  \label{sc:eq:FD}
+\end{equation}
+
+\begin{daverificare}
+Negli appunti l'approssimazione di Boltzmann della~\eqref{sc:eq:FD} è scritta
+come $e^{(E-\EF)/kT}$, senza il segno meno all'esponente. Il segno meno serve:
+la probabilità di occupazione deve diminuire al crescere di $E$.
+\end{daverificare}
+
+\begin{definizione}[{Livello di Fermi}]
+Il livello di Fermi è il livello al di sotto del quale, in assenza di energia
+(cioè a $T=\qty{0}{K}$), tutti gli stati sono occupati, e al di sopra del quale
+nessuno è occupato.
+\end{definizione}
+
+A $T=0$ la $f(E)$ è un gradino perfetto. Appena si scalda il materiale il
+gradino si smussa: la gran parte degli elettroni ha ancora energia minore di
+$\EF$, ma qualcuno riesce a stare al di sopra. Le code esponenziali non
+arrivano mai a zero.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=6.2cm,axis lines=left,
+  xmin=0,xmax=1.25,ymin=-1.6,ymax=1.6,
+  xlabel={$f(E)$},ylabel={$E$},
+  xtick={0.5,1},xticklabels={$\tfrac12$,$1$},ytick={0},yticklabels={$\EF$},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.above origin)},anchor=south},
+  legend style={font=\small,draw=none,at={(1.02,0.98)},anchor=north west},
+  axis line style={-{Stealth}}]
+  \addplot[very thick,rosso] coordinates {(1,-1.6) (1,0) (0,0) (0,1.6)};
+  \addlegendentry{$T=\qty{0}{K}$}
+  \addplot[very thick,azzurro,domain=-1.6:1.6,samples=120,smooth]
+     ({1/(1+exp(x/0.15))},{x});
+  \addlegendentry{$T>\qty{0}{K}$}
+  \draw[fermi] (axis cs:0,0) -- (axis cs:1.2,0);
+\end{axis}
+\end{tikzpicture}
+\caption{Funzione di Fermi-Dirac a $T=0$ (gradino) e a $T>0$. Come negli
+appunti, l'energia è sull'asse verticale.}
+\label{sc:fig:FD}
+\end{figure}
+
+\subsection{Metalli e semiconduttori intrinseci}
+
+In un \emph{metallo} la banda dei livelli è continua e il livello di Fermi
+cade dentro una banda. Bastano i \qty{26}{meV} dell'agitazione termica perché
+gli elettroni che si trovano vicino a $\EF$ scappino e vadano a spasso.
+
+In un \emph{semiconduttore} la statistica dice quanti elettroni avrebbero la
+possibilità di raggiungere un certo livello energetico, ma poi bisogna che il
+livello ci sia: dentro il gap non ci sono stati, anche se la statistica sarebbe
+favorevole. Il numero di elettroni a una data energia è quindi il prodotto
+della probabilità di occupazione per la densità degli stati,
+\begin{equation}
+  n(E)=N(E)\,f(E),
+\end{equation}
+e ha una forma \emph{a naso}: la coda dell'esponenziale moltiplicata per la
+parabola della banda. Lo stesso accade in banda di valenza per le lacune, cioè
+per gli stati lasciati vuoti, con probabilità $1-f(E)$. In un semiconduttore
+intrinseco le due popolazioni sono uguali, e perché la statistica dia la stessa
+quantità di elettroni e di lacune il livello di Fermi deve stare al centro del
+gap.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[yscale=1,xscale=1]
+  \def\Ecc{2.6}\def\Evv{1.4}\def\EFF{2.0}\def\kk{0.13}
+  % pannello 1: N(E)
+  \begin{scope}
+    \draw[asse] (0,0) -- (2.0,0) node[below]{$N(E)$};
+    \draw[asse] (0,0) -- (0,4.0) node[above]{$E$};
+    \draw[thick,arancio,domain=0:1.3,samples=40,smooth] plot ({1.4*sqrt(\x)},{\Ecc+\x});
+    \draw[thick,blu,domain=0:1.3,samples=40,smooth] plot ({1.4*sqrt(\x)},{\Evv-\x});
+    \draw[dashed,grigio] (0,\Ecc) -- (1.9,\Ecc);
+    \draw[dashed,grigio] (0,\Evv) -- (1.9,\Evv);
+    \node[etich,left] at (0,\Ecc) {$\Ec$};
+    \node[etich,left] at (0,\Evv) {$\Ev$};
+    \node[etich,left] at (0,\EFF) {$\EF$};
+  \end{scope}
+  \node at (2.45,2.0) {$\times$};
+  % pannello 2: f(E)
+  \begin{scope}[xshift=2.9cm]
+    \draw[asse] (0,0) -- (1.9,0) node[below right=-1pt]{$f(E)$};
+    \draw[asse] (0,0) -- (0,4.0) node[above]{$E$};
+    \draw[thick,azzurro,domain=0.2:3.8,samples=100,smooth]
+       plot ({1.4/(1+exp(min((\x-\EFF)/\kk,9)))},{\x});
+    \draw[fermi] (0,\EFF) -- (1.8,\EFF);
+    \draw[dashed,grigio] (0,\Ecc) -- (1.8,\Ecc);
+    \draw[dashed,grigio] (0,\Evv) -- (1.8,\Evv);
+    \draw[grigio] (1.4,0) -- (1.4,-0.08) node[below,etich]{$1$};
+  \end{scope}
+  \node at (5.35,2.0) {$=$};
+  % pannello 3: n(E)
+  \begin{scope}[xshift=5.8cm]
+    \draw[asse] (0,0) -- (2.2,0) node[below]{$n(E),\ p(E)$};
+    \draw[asse] (0,0) -- (0,4.0) node[above]{$E$};
+    \draw[dashed,grigio] (0,\Ecc) -- (2.1,\Ecc) node[right,etich]{$\Ec$};
+    \draw[dashed,grigio] (0,\Evv) -- (2.1,\Evv) node[right,etich]{$\Ev$};
+    \draw[fermi] (0,\EFF) -- (2.1,\EFF) node[right,etich]{$\EF$};
+    % forma a naso: sqrt(u)*exp(-u/k), normalizzata al massimo (u = k/2)
+    \def\kn{0.22}
+    \fill[azzurro!30,domain=\Ecc:3.9,samples=80,smooth]
+       (0,\Ecc) -- plot ({1.3*sqrt(2*(\x-\Ecc)/\kn)*exp(0.5-(\x-\Ecc)/\kn)},{\x}) -- (0,3.9) -- cycle;
+    \draw[thick,azzurro,domain=\Ecc:3.9,samples=80,smooth]
+       plot ({1.3*sqrt(2*(\x-\Ecc)/\kn)*exp(0.5-(\x-\Ecc)/\kn)},{\x});
+    \fill[rosso!25,domain=\Evv:0.1,samples=80,smooth]
+       (0,\Evv) -- plot ({1.3*sqrt(2*(\Evv-\x)/\kn)*exp(0.5-(\Evv-\x)/\kn)},{\x}) -- (0,0.1) -- cycle;
+    \draw[thick,rosso,domain=0.1:\Evv,samples=80,smooth]
+       plot ({1.3*sqrt(2*(\Evv-\x)/\kn)*exp(0.5-(\Evv-\x)/\kn)},{\x});
+    \node[etich,azzurro] at (1.45,3.35) {$n(E)$};
+    \node[etich,rosso] at (1.45,0.65) {$p(E)$};
+  \end{scope}
+  \legenda{\voce{thick, arancio}{banda di conduzione}\quad \voce{thick, blu}{banda di valenza}\quad \voce{thick, azzurro}{$f(E)$}\\
+    \vocea{draw=azzurro, fill=azzurro!30}{elettroni $n(E)$}\quad \vocea{draw=rosso, fill=rosso!25}{lacune $p(E)$}\quad \voce{dashed, thick, verde}{livello di Fermi}}
+\end{tikzpicture}
+\caption{Semiconduttore intrinseco: la densità degli stati moltiplicata per la
+probabilità di occupazione dà la popolazione di elettroni in banda di
+conduzione e di lacune in banda di valenza, le curve \emph{a naso}. La
+temperatura è esagerata per rendere visibili le code, e le due curve a destra
+sono ingrandite rispetto agli altri pannelli.}
+\label{sc:fig:naso}
+\end{figure}
+
+Per avere l'ordine di grandezza: nel silicio intrinseco ci sono circa $10^{10}$
+elettroni$/\unit{cm^3}$ in banda di conduzione su $10^{22}$ atomi, quindi solo un
+elettrone su $10^{12}$, uno su un milione di milioni, riesce a fare il salto.
+
+Si è così arrivati a descrivere una popolazione di elettroni liberi di
+muoversi e una popolazione di atomi ionizzati, in cui la carica positiva passa
+da un atomo all'altro con un meccanismo simile ma più lento, perché richiede
+il passaggio di un elettrone.
+
+\subsection{Energy gap ed energia di ionizzazione}
+
+L'energy gap non va confuso con l'\emph{energia di ionizzazione}, che è molto
+più grande. Sopra le bande c'è il livello che un elettrone deve raggiungere per
+uscire dal materiale. Con l'energy gap l'elettrone lascia il suo atomo ma resta
+nel cristallo; con l'energia di ionizzazione esce proprio dal materiale, nel
+vuoto. A temperatura ambiente gli elettroni che ci riescono sono pochissimi.
+Si possono far uscire scaldando molto il materiale: nei tubi a raggi catodici
+dei vecchi televisori un elemento veniva portato a una temperatura così alta
+da produrre un flusso consistente di elettroni che lasciavano la superficie.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[asse] (0,0) -- (0,4.4) node[above]{$E$};
+  \fill[blu!15] (0.3,0.3) rectangle (3.2,1.1);
+  \fill[arancio!15] (0.3,1.9) rectangle (3.2,2.7);
+  \draw[banda,blu] (0.3,1.1) -- (3.2,1.1) node[right,etich]{$\Ev$};
+  \draw[banda,arancio] (0.3,1.9) -- (3.2,1.9) node[right,etich]{$\Ec$};
+  \draw[banda,grigio] (0.3,4.0) -- (4.6,4.0) node[right,etich]{livello di estrazione};
+  \draw[<->,thick,rosso] (0.8,1.1) -- node[right,etich]{$\Eg$} (0.8,1.9);
+  \draw[dashed,grigio] (3.2,1.1) -- (4.3,1.1);
+  \draw[<->,thick,verde!70!black] (4.3,1.1) -- node[right,etich,align=left]{energia di\\ionizzazione} (4.3,4.0);
+  \node[etich,grigio] at (2.0,0.65) {banda di valenza};
+  \node[etich,grigio] at (2.0,2.35) {banda di conduzione};
+\end{tikzpicture}
+\caption{Struttura energetica completa di un materiale. Le proporzioni tra
+$\Eg$ e l'energia di ionizzazione non sono in scala.}
+\label{sc:fig:ionizzazione}
+\end{figure}
+
+\begin{daverificare}
+Sul valore tipico dell'energia di ionizzazione la registrazione dice che
+\emph{può essere una ventina di elettronvolt a seconda del materiale},
+contro l'elettronvolt circa dell'energy gap. La frase è poco chiara e il
+valore non è negli appunti: va controllato.
+\end{daverificare}
+
+% =====================================================================
+\section{Livello di Fermi nei materiali drogati}
+
+\subsection{Materiale di tipo N e di tipo P}
+
+In un materiale drogato con fosforo (tipo N) ci sono, poco sotto $\Ec$, i
+livelli legati agli elettroni del fosforo, che si staccano con poca energia.
+A $T=0$ anche questi elettroni restano al loro posto. Il livello di Fermi sta
+tra il livello del donatore $E_D$ e $\Ec$, quindi molto vicino alla banda di
+conduzione. Appena si fornisce un po' di temperatura la coda della statistica
+entra in banda di conduzione, e si trova una quantità enorme di elettroni che
+sono riusciti a fare il salto. In banda di valenza, al contrario, le lacune
+sono pochissime.
+
+È la descrizione a bande dell'azione di massa vista nella lezione precedente:
+il materiale viene inondato di elettroni, che si ricombinano con le poche
+lacune presenti. Gli esponenziali rendono subito l'idea: la distanza tra $\EF$
+e $\Ec$ è piccola (esponente intorno a $-2$), quella tra $\EF$ e $\Ev$ è quasi
+tutto il gap (esponente intorno a $-40$).
+
+Nel materiale drogato con boro (tipo P) succede il contrario: $\EF$ sta vicino
+alla banda di valenza, appena il materiale si scalda praticamente tutti gli
+atomi di boro sono ionizzati e si trovano molte lacune, mentre gli elettroni in
+banda di conduzione sono pochissimi.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+  \def\kk{0.14}
+  \foreach \lab/\xs/\EFF/\Eimp/\nimp in {{(a) tipo N}/0/2.55/2.78/E_D,{(b) tipo P}/6.2/1.45/1.22/E_A}{
+  \begin{scope}[xshift=\xs cm]
+    \def\Ecc{3.0}\def\Evv{1.0}
+    \draw[asse] (0,0) -- (3.0,0) node[below right=-1pt]{$f(E)$};
+    \draw[asse] (0,0) -- (0,4.3) node[above]{$E$};
+    \draw[banda,arancio] (0,\Ecc) -- (3.0,\Ecc) node[right,etich]{$\Ec$};
+    \draw[banda,blu] (0,\Evv) -- (3.0,\Evv) node[right,etich]{$\Ev$};
+    \draw[fermi] (0,\EFF) -- (3.0,\EFF) node[right,etich]{$\EF$};
+    \draw[densely dotted,very thick,grigio] (0,\Eimp) -- (1.1,\Eimp);
+    \node[etich,grigio,left] at (0,\Eimp) {$\nimp$};
+    % elettroni in conduzione (f sopra Ec)
+    \fill[pattern=north east lines,pattern color=azzurro,domain=\Ecc:4.1,samples=50,smooth]
+       (0,\Ecc) -- plot ({2.0/(1+exp(min((\x-\EFF)/\kk,9)))},{\x}) -- (0,4.1) -- cycle;
+    % lacune in valenza (1-f sotto Ev)
+    \fill[pattern=north west lines,pattern color=rosso,domain=0.15:\Evv,samples=50,smooth]
+       (2.0,\Evv) -- plot ({2.0/(1+exp(min((\x-\EFF)/\kk,9)))},{\x}) -- (2.0,0.15) -- cycle;
+    \draw[thick,rosso] (0.02,4.1) -- (0.02,\EFF) -- (2.0,\EFF) -- (2.0,0.15);
+    \draw[very thick,azzurro,domain=0.15:4.1,samples=120,smooth]
+       plot ({2.0/(1+exp(min((\x-\EFF)/\kk,9)))},{\x});
+    \draw[grigio] (2.0,0) -- (2.0,-0.08) node[below,etich]{$1$};
+    \node[etich] at (1.5,-0.8) {\lab};
+  \end{scope}}
+  \legenda{\voce{thick, rosso}{$f(E)$ a $T=0$}\quad \voce{very thick, azzurro}{$f(E)$ a $T>0$}\quad \voce{dashed, thick, verde}{livello di Fermi}\\
+    \voce{very thick, arancio}{$\Ec$}\quad \voce{very thick, blu}{$\Ev$}\quad \voce{densely dotted, very thick, grigio}{livello delle impurezze}}
+\end{tikzpicture}
+\caption{Probabilità di occupazione nei materiali drogati. In rosso il gradino
+a $T=0$, in azzurro la curva a $T>0$. Il tratteggio azzurro sopra $\Ec$ indica
+gli elettroni in conduzione, quello rosso sotto $\Ev$ le lacune in valenza. I
+livelli $E_D$ ed $E_A$ del donatore e dell'accettore sono aggiunti in base alla
+spiegazione a lezione.}
+\label{sc:fig:drogati}
+\end{figure}
+
+\begin{osservazione}
+Nel disegno alla lavagna del materiale di tipo N il gradino a $T=0$ era
+sovrapposto a $\Ec$; il professore ha precisato che in realtà $\EF$ sta un po'
+più in basso, tra il livello del fosforo e $\Ec$.
+\end{osservazione}
+
+\subsection{Un'immagine per il livello di Fermi}
+
+Il professore ha proposto un paragone con una bottiglia riempita per metà
+d'acqua, dove il potenziale in gioco è quello gravitazionale. Senza energia
+dall'esterno tutte le molecole d'acqua stanno sotto la superficie: il livello
+dell'acqua fa la parte del livello di Fermi. Se si agita la bottiglia la
+superficie si increspa: c'è una grande probabilità di trovare acqua poco sopra
+il livello, una probabilità piccolissima di trovarla molto più in alto, con una
+distribuzione statistica intorno a quel livello.
+
+Il punto importante è un altro. Se la bottiglia ha una forma diversa, il
+livello di equilibrio si stabilisce comunque: la superficie non va a vedere
+quanto pescaggio c'è sotto in ciascun punto. Questo servirà quando il livello
+di Fermi attraverserà strutture con distribuzioni dei livelli energetici
+diverse a sinistra e a destra.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % bottiglia tonda agitata
+  \begin{scope}
+    \def\bott{(-0.3,3.2) -- (-0.3,2.0) arc[start angle=101.54,end angle=438.46,radius=1.5]
+              -- (0.3,3.2)}
+    \begin{scope}
+      \clip (-0.3,2.0) arc[start angle=101.54,end angle=438.46,radius=1.5] -- cycle;
+      \fill[azzurro!30] (-2,-2) -- (-2,0.55)
+         decorate[decoration={snake,amplitude=0.6mm,segment length=4mm}]{-- (2,0.55)} -- (2,-2) -- cycle;
+    \end{scope}
+    \draw[very thick] \bott;
+    \draw[thick,azzurro,decorate,decoration={snake,amplitude=0.6mm,segment length=4mm}]
+       (-1.4,0.55) -- (1.4,0.55);
+    \node[etich,align=center] at (0,-1.6) {bottiglia agitata:\\livello medio con increspature};
+  \end{scope}
+  % bottiglia irregolare
+  \begin{scope}[xshift=5.8cm]
+    \def\forma{(-0.3,3.2) -- (-0.3,2.3) -- (-1.4,1.6) -- (-1.5,-0.9) -- (-0.8,-0.9)
+               -- (-0.8,-0.2) -- (-0.3,-0.2) -- (-0.3,-0.9) -- (0.3,-0.9) -- (0.3,-0.2)
+               -- (0.8,-0.2) -- (0.8,-0.9) -- (1.5,-0.9) -- (1.4,1.6) -- (0.3,2.3) -- (0.3,3.2)}
+    \begin{scope}
+      \clip (-0.3,2.3) -- (-1.4,1.6) -- (-1.5,-0.9) -- (-0.8,-0.9)
+               -- (-0.8,-0.2) -- (-0.3,-0.2) -- (-0.3,-0.9) -- (0.3,-0.9) -- (0.3,-0.2)
+               -- (0.8,-0.2) -- (0.8,-0.9) -- (1.5,-0.9) -- (1.4,1.6) -- (0.3,2.3) -- cycle;
+      \fill[azzurro!30] (-2,-2) rectangle (2,0.75);
+    \end{scope}
+    \draw[very thick] \forma;
+    \draw[thick,azzurro] (-1.5,0.75) -- (1.5,0.75);
+    \node[etich,align=center] at (0,-1.6) {forma diversa:\\stesso livello di equilibrio};
+  \end{scope}
+\end{tikzpicture}
+\caption{L'analogia della bottiglia. Il livello dell'acqua non dipende dalla
+forma del fondo, così come il livello di Fermi si stabilisce indipendentemente
+dalla distribuzione dei livelli energetici sotto di esso.}
+\label{sc:fig:bottiglie}
+\end{figure}
+
+\subsection{Conduttori, semiconduttori e isolanti}
+
+La stessa descrizione permette di distinguere tre tipi di materiale in base
+alla struttura delle bande (figura~\ref{sc:fig:materiali}).
+\begin{itemize}
+  \item Nei \emph{conduttori} le bande sono sovrapposte: non serve un'energia
+        minima di attivazione e basta l'energia termica per mettere in moto gli
+        elettroni. Gli elettroni di conduzione sono sempre disponibili.
+  \item Nei \emph{semiconduttori} il gap è dell'ordine dell'elettronvolt e
+        serve la statistica, con l'esponente intorno a $-40$, per dire quanti
+        elettroni fanno il salto. Sono pochi, e la loro quantità si controlla
+        facilmente, per esempio con la temperatura.
+  \item Negli \emph{isolanti} il gap è di 4 o \qty{5}{eV}. La statistica di
+        Fermi-Dirac vale sempre, ma l'esponente diventa di qualche centinaio:
+        qualche elettrone il salto lo fa, ma sono talmente pochi che non danno
+        luogo a una conduzione significativa.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \xs/\Ecc/\Evv/\lab in {0/1.8/2.3/{conduttore\\bande sovrapposte},
+      4.2/2.4/1.8/{semiconduttore\\$\Eg\approx\qty{1}{eV}$},
+      8.4/3.3/1.1/{isolante\\$\Eg\approx4\text{--}\qty{5}{eV}$}}{
+  \begin{scope}[xshift=\xs cm]
+    \draw[asse] (0,0) -- (0,4.3) node[above]{$E$};
+    \draw[very thick,arancio,domain=0:1.0,samples=30,smooth] plot ({1.6*sqrt(\x)},{\Ecc+\x});
+    \draw[very thick,blu,domain=0:1.0,samples=30,smooth] plot ({1.6*sqrt(\x)},{\Evv-\x});
+    \node[etich,align=center] at (1.0,-0.55) {\lab};
+  \end{scope}}
+  \node[etich,left] at (0,1.8) {$\Ec$};
+  \node[etich,left] at (0,2.3) {$\Ev$};
+  \draw[<->,thick,rosso] (4.05,1.8) -- node[left,etich]{$\Eg$} (4.05,2.4);
+  \draw[<->,thick,rosso] (8.25,1.1) -- node[left,etich]{$\Eg$} (8.25,3.3);
+  \legenda{\voce{very thick, arancio}{banda di conduzione}\quad \voce{very thick, blu}{banda di valenza}}
+\end{tikzpicture}
+\caption{Densità degli stati nei tre tipi di materiale: bande sovrapposte nel
+conduttore, gap piccolo nel semiconduttore, gap grande nell'isolante.}
+\label{sc:fig:materiali}
+\end{figure}
+
+\begin{daverificare}
+Negli appunti, per gli isolanti, c'è $e^{-\Eg/kT}$ con l'esponente
+\emph{$\simeq400$}, e anche a lezione il professore ha detto \emph{invece di 40
+diventa 400}, correggendosi poi con \emph{300, 200}. Con
+$\Eg=4\text{--}\qty{5}{eV}$ e $kT=\qty{0.026}{eV}$ il rapporto viene circa
+$150\text{--}190$: l'ordine di grandezza (centinaia) è giusto, il valore 400
+no.
+\end{daverificare}
+
+% =====================================================================
+\section{Contatto tra due materiali}
+
+\subsection{Allineamento dei livelli}
+
+Le scale di energia non sono mai assolute: conta la differenza tra l'energia di
+partenza e quella di arrivo. Un gessetto che cade da un centimetro produce lo
+stesso effetto sia che cada sul banco sia che cada a terra. Finché due
+blocchetti di materiale, A e B, sono separati, ciascuno ha i propri livelli e
+la propria scala.
+
+Quando li si mette a contatto, i livelli devono raccordarsi, e il raccordo
+parte dal livello di ionizzazione, non dalle bande. Se il livello di
+estrazione di B fosse più basso di quello di A, alcuni elettroni che non
+riescono a uscire da A troverebbero una scorciatoia: entrare in B e da lì
+uscire. Sarebbe un assurdo termodinamico. Quindi all'interfaccia i livelli di
+estrazione si uniformano, e qualunque elettrone che passi da A a B deve
+raggiungere lo stesso livello energetico per liberarsi dal blocco.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[asse] (-0.5,0) -- (-0.5,4.2) node[above]{$E$};
+  \draw[banda,grigio] (0,3.6) -- (5.6,3.6) node[right,etich]{livello di estrazione};
+  \draw[banda,arancio] (0,2.0) -- (2.6,2.0) node[pos=0.5,below,etich]{$E_{C,A}$};
+  \draw[banda,arancio] (3.0,1.3) -- (5.6,1.3) node[pos=0.5,below,etich]{$E_{C,B}$};
+  \draw[thick] (2.8,0.3) -- (2.8,3.9);
+  \node[etich] at (1.3,0.3) {materiale A};
+  \node[etich] at (4.3,0.3) {materiale B};
+  \foreach \x in {0.6,1.2,1.8}{\node[elettrone] at (\x,2.15) {};}
+  \foreach \x in {3.9,4.6}{\node[elettrone] at (\x,1.45) {};}
+  \draw[-{Stealth},azzurro,thick] (2.0,2.5) to[bend left=30] node[above,etich]{diffusione} (3.7,1.9);
+\end{tikzpicture}
+\caption{Due materiali a contatto nell'istante iniziale. I livelli di
+estrazione sono raccordati, i fondi delle bande di conduzione no. Gli
+elettroni iniziano a diffondere da A verso B.}
+\label{sc:fig:AB}
+\end{figure}
+
+Il fatto che i fondi delle bande di conduzione siano a livelli diversi dice che
+all'inizio uno dei due materiali aveva più elettroni dell'altro. Appena gli
+elettroni trovano uno spazio dove sono meno, parte la diffusione. Se fossero
+biglie la storia finirebbe qui, ma gli elettroni sono biglie con una carica:
+ogni elettrone che passa porta con sé una carica negativa e contribuisce a
+creare un campo elettrico, che respinge gli elettroni successivi.
+
+\begin{risultato}[Equilibrio]
+L'equilibrio si raggiunge quando il numero di elettroni che passano da una
+parte all'altra per diffusione è uguale al numero di quelli che tornano
+indietro per deriva, sotto l'azione del campo elettrico. Diffusione e deriva
+si bilanciano.
+\end{risultato}
+
+Il disegno di figura~\ref{sc:fig:AB} vale quindi solo nell'istante in cui si forma
+il contatto; molto rapidamente si arriva alla situazione di equilibrio.
+
+Due materiali diversi formano sempre un \emph{potenziale di contatto}, dovuto
+alle cariche che si sono spostate. È lo stesso fenomeno già incontrato nelle
+termocoppie, dove il potenziale di contatto serve a ricavare la temperatura.
+Con materiali diversi c'è però anche un problema all'interfaccia: le costanti
+reticolari non sono le stesse, e i due reticoli non combaciano. Il modo più
+pulito per mettere a contatto due materiali diversi è prendere lo stesso
+materiale e drogarlo in modo diverso dalle due parti.
+
+\subsection{La giunzione PN}
+
+Una barretta di silicio drogata P da una parte e N dall'altra è una
+\emph{giunzione PN}. Un lato è pieno di elettroni liberi, l'altro è pieno di
+lacune. Il materiale è lo stesso, quindi all'interfaccia non ci sono problemi
+di reticolo.
+
+Nell'istante iniziale parte la diffusione degli elettroni dal lato N verso il
+lato P e delle lacune dal lato P verso il lato N. Gli elettroni che arrivano
+nel lato P trovano le lacune e si ricombinano; le lacune che arrivano nel lato
+N trovano gli elettroni e si ricombinano. In entrambi i lati, vicino alla
+giunzione, la concentrazione dei portatori liberi va a zero.
+
+Restano però gli atomi droganti. Nel lato P gli atomi di boro avevano liberato
+una lacuna; quella lacuna è stata riempita da un elettrone arrivato
+dall'altra parte, quindi il boro ha incastrato un elettrone e ora è una carica
+\emph{negativa} fissa. Nel lato N gli atomi di fosforo avevano perso il loro
+elettrone, che si è ricombinato con una lacuna: ora sono cariche
+\emph{positive} fisse, senza più nulla da compensarle. Il materiale, che era
+neutro, si carica negativamente dal lato P e positivamente dal lato N.
+
+\begin{definizione}[{Regione svuotata}]
+La zona a cavallo della giunzione priva di portatori liberi si chiama
+\emph{regione svuotata} o \emph{regione di carica spaziale}: svuotata di
+portatori liberi, ma con una carica spaziale dovuta agli ioni droganti fissi.
+\end{definizione}
+
+Considerando il problema unidimensionale, lungo la coordinata $x$, la densità
+di carica $\rho(x)$ è negativa nel tratto di regione svuotata nel lato P e
+positiva nel tratto nel lato N. Il campo elettrico si ottiene integrando la
+carica (è l'equazione di Gauss già vista a fisica), e il potenziale
+integrando il campo:
+\begin{equation}
+  E(x)=\int\frac{\rho(x)}{\varepsilon}\,\dd x,
+  \qquad
+  V(x)=-\int E(x)\,\dd x ,
+\end{equation}
+dove $\varepsilon$ è la costante dielettrica del mezzo (si usa la
+$E$ corsiva per il campo e la $E$ stampatello per le energie).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[xscale=1.25,yscale=1]
+  \def\xp{1.2}\def\xn{1.8}
+  % densità di carica
+  \begin{scope}[yshift=6.0cm]
+    \fill[rosso!12] (-\xp,-0.75) rectangle (0,0);
+    \fill[azzurro!12] (0,0) rectangle (\xn,0.5);
+    \draw[asse] (-3,0) -- (3.2,0) node[right]{$x$};
+    \draw[asse] (0,-1.0) -- (0,1.0) node[above]{$\rho$};
+    \draw[very thick,blu] (-3,0) -- (-\xp,0) -- (-\xp,-0.75) -- (0,-0.75)
+                          -- (0,0.5) -- (\xn,0.5) -- (\xn,0) -- (3,0);
+    \foreach \x in {-0.95,-0.55,-0.2} \node[font=\scriptsize,rosso] at (\x,-0.38) {$\ominus$};
+    \foreach \x in {0.3,0.75,1.2,1.6} \node[font=\scriptsize,azzurro] at (\x,0.25) {$\oplus$};
+    \node[etich,anchor=east] at (-\xp,-0.75) {$-qN_A$};
+    \node[etich,anchor=west] at (\xn,0.5) {$+qN_D$};
+    \node[font=\bfseries] at (-2.4,-0.4) {P};
+    \node[font=\bfseries] at (2.6,-0.4) {N};
+    \draw[decorate,decoration={brace,amplitude=4pt,mirror},grigio] (-\xp,-1.0) -- node[below=4pt,etich]{regione svuotata} (\xn,-1.0);
+  \end{scope}
+  % campo elettrico
+  \begin{scope}[yshift=2.95cm]
+    \draw[asse] (-3,0) -- (3.2,0) node[right]{$x$};
+    \draw[asse] (0,-1.3) -- (0,0.8) node[above]{$E$};
+    \draw[very thick,rosso] (-3,0) -- (-\xp,0) -- (0,-1.08) -- (\xn,0) -- (3,0);
+    \node[etich,rosso,anchor=west] at (0.12,-1.12) {$E_{\max}$};
+  \end{scope}
+  % potenziale
+  \begin{scope}[yshift=-0.75cm]
+    \draw[asse] (-3,0) -- (3.2,0) node[right]{$x$};
+    \draw[asse] (0,-0.2) -- (0,1.8) node[above]{$V$};
+    \draw[very thick,arancio,smooth,domain=-1.2:0,samples=30]
+        (-3,0.05) -- (-\xp,0.05) -- plot (\x,{0.05+0.25*(\x+1.2)^2});
+    \draw[very thick,arancio,smooth,domain=0:1.8,samples=30]
+        plot (\x,{0.05+0.36+0.6*\x-0.1667*\x*\x}) -- (3,{0.05+0.36+0.6*1.8-0.1667*3.24});
+    \draw[dashed,grigio] (\xn,0.95) -- (3.0,0.95);
+    \draw[<->,thick] (2.7,0.05) -- node[right,etich]{$V_0$} (2.7,0.95);
+  \end{scope}
+\end{tikzpicture}
+\caption{Giunzione PN all'equilibrio. Dall'alto: densità di carica spaziale
+(ioni accettori negativi nel lato P, ioni donatori positivi nel lato N), campo
+elettrico ottenuto integrando la carica, potenziale ottenuto integrando il
+campo. Il salto di potenziale è $V_0$. I tratti P e N della regione svuotata
+sono disegnati con ampiezze diverse, con le aree uguali perché la carica
+totale è nulla.}
+\label{sc:fig:giunzione}
+\end{figure}
+
+Il ragionamento completo è questo: il contatto tra materiali diversi fa travasare
+portatori liberi da un materiale all'altro; i portatori hanno carica e
+lasciano scoperta una carica spaziale localizzata ai capi della giunzione; a
+quella carica è associato un campo elettrico, e al campo è associato un
+potenziale. Dentro la giunzione si è sviluppato un \emph{potenziale di
+contatto} $V_0$.
+
+\subsection{Il potenziale di contatto non si misura}
+
+Il potenziale interno $V_0$ non è misurabile direttamente. Se si prende un
+blocchetto di semiconduttore, senza alcuna eccitazione, e lo si tocca con le
+due sonde di un voltmetro, non si legge niente. Se lo si chiude su un
+circuito, le cariche si ridistribuiscono e tutto torna neutro.
+
+Il motivo è che anche i contatti metallici formano potenziali di contatto. Il
+contatto tra il rame e il silicio P ha il suo potenziale, quello tra il
+silicio N e il rame ne ha un altro, e i due sono diversi proprio in modo da
+compensare il potenziale della giunzione. Senza sorgenti di energia il
+materiale non può mettere in movimento cariche in un circuito esterno: la somma dei potenziali lungo il percorso è nulla.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[thick,fill=arancio!25] (-2.6,0) rectangle (-1.4,1.2) node[midway,etich]{rame};
+  \draw[thick,fill=rosso!12] (-1.4,0) rectangle (0,1.2) node[midway]{\bfseries P};
+  \draw[thick,fill=azzurro!12] (0,0) rectangle (1.4,1.2) node[midway]{\bfseries N};
+  \draw[thick,fill=arancio!25] (1.4,0) rectangle (2.6,1.2) node[midway,etich]{rame};
+  \foreach \x/\l in {-1.4/{V_{\mathrm{CuP}}},0/{V_{\mathrm{PN}}},1.4/{V_{\mathrm{NCu}}}}{
+    \draw[-{Stealth},grigio] (\x,1.85) -- (\x,1.3);
+    \node[etich,above] at (\x,1.85) {$\l$};}
+  \draw[thick] (-2.6,0.6) -- (-3.2,0.6) -- (-3.2,-0.8) -- (3.2,-0.8) -- (3.2,0.6) -- (2.6,0.6);
+  \node[draw,circle,thick,fill=white,inner sep=1.5pt,font=\small] at (0,-0.8) {V};
+  \node[etich,anchor=north] at (0,-1.1) {il voltmetro legge zero};
+\end{tikzpicture}
+\caption{Giunzione PN contattata con due terminali di rame. I tre potenziali di
+contatto si compensano lungo il percorso chiuso.}
+\label{sc:fig:contatti}
+\end{figure}
+
+\begin{risultato}
+\begin{equation}
+  V_{\mathrm{CuP}}+V_{\mathrm{PN}}+V_{\mathrm{NCu}}=0 ,
+\end{equation}
+quindi la giunzione, da sola, non permette alle cariche di circolare.
+\end{risultato}
+
+\begin{daverificare}
+Negli appunti la relazione è scritta come
+$V_{\mathrm{CuP}}+V_{\mathrm{NCu}}=V_{\mathrm{PN}}$. Dalla registrazione la somma
+dei due potenziali sui contatti vale $-V_{\mathrm{PN}}$, e il totale lungo il
+percorso è zero, come nel riquadro. La differenza dipende da come si
+orientano i potenziali; conviene fissare la convenzione con il professore.
+\end{daverificare}
+
+\begin{osservazione}
+Il professore ha chiesto, per ora, \emph{un atto di fede}: dentro la giunzione
+c'è un potenziale $V_0$ che non si riuscirà mai a misurare, ma di cui la
+lezione successiva mostrerà gli effetti.
+\end{osservazione}
+
+\subsection{Diagramma a bande della giunzione}
+
+Per passare dal potenziale elettrico all'energia si moltiplica per la carica
+del portatore; per l'elettrone la carica è negativa, quindi il gradino di
+potenziale di figura~\ref{sc:fig:giunzione} diventa, in energia, una discesa
+andando dal lato P al lato N.
+
+Il diagramma a bande della giunzione all'equilibrio rispetta alcune condizioni:
+\begin{itemize}
+  \item all'interfaccia c'è continuità: non esiste un gradino che permetta a un
+        portatore di spostarsi di un millimetro e trovare una via d'uscita dal
+        materiale;
+  \item il materiale è silicio da entrambe le parti, quindi un elettrone sul
+        fondo della banda di conduzione deve fare sempre lo stesso salto per
+        uscire: quella distanza è una proprietà del materiale;
+  \item anche l'energy gap è una proprietà del materiale: se servono
+        \qty{1.12}{eV} da una parte, servono \qty{1.12}{eV} anche dall'altra.
+\end{itemize}
+Lo scambio di cariche ha generato un campo elettrico, il campo un potenziale, e
+il potenziale ha \emph{curvato} le bande. Le bande dei due lati risultano
+disallineate di $qV_0$, con $\Eg$ che resta uguale.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=1.25,yscale=1.15]
+  % s(x): raccordo liscio tra -1 e 1
+  \def\dV{0.9}
+  \newcommand{\livello}[3]{% quota lato P, colore, etichetta
+    \draw[banda,#2] (-3.2,#1) -- (-1,#1)
+      plot[domain=-1:1,samples=40,smooth] (\x,{#1-\dV*0.5*(1+sin(90*\x))})
+      -- (3.2,{#1-\dV}) node[right,etich]{#3};}
+  \fill[grigio!8] (-1,-0.2) rectangle (1,4.4);
+  \draw[thin,grigio] (-1,-0.2) -- (-1,4.4);
+  \draw[thin,grigio] (1,-0.2) -- (1,4.4);
+  \livello{4.0}{grigio}{livello di estrazione}
+  \livello{2.2}{arancio}{$\Ec$}
+  \livello{1.0}{blu}{$\Ev$}
+  \draw[fermi] (-3.2,1.15) -- (3.2,1.15);
+  \node[etich,verde,above] at (-1.7,1.15) {$\EF$};
+  \draw[thick,dashed,black] (0,-0.2) -- (0,4.4);
+  \node[etich] at (-2.2,4.55) {lato P};
+  \node[etich] at (2.2,4.55) {lato N};
+  \node[etich,grigio] at (0,-0.45) {regione svuotata};
+  % quote
+  \draw[<->,thick,rosso] (-2.6,1.0) -- node[left,etich]{$\Eg$} (-2.6,2.2);
+  \draw[<->,thick,rosso] (2.5,0.1) -- node[right,etich]{$\Eg$} (2.5,1.3);
+  \draw[dashed,grigio] (-1,2.2) -- (1.9,2.2);
+  \draw[<->,thick,verde!60!black] (1.7,1.3) -- node[right,etich]{$qV_0$} (1.7,2.2);
+\end{tikzpicture}
+\caption{Diagramma a bande della giunzione PN all'equilibrio. Le bande si
+curvano nella regione svuotata, $\Eg$ resta la stessa da entrambi i lati, il
+livello di Fermi è costante: vicino a $\Ev$ nel lato P, vicino a $\Ec$ nel
+lato N.}
+\label{sc:fig:bandePN}
+\end{figure}
+
+\begin{daverificare}
+Negli appunti la linea più alta del diagramma a bande è indicata con $E_i$.
+Dalla registrazione si capisce che è il livello di estrazione (o di
+ionizzazione) di cui si parla a lezione, ed è stata etichettata così. Il
+simbolo $E_i$ di solito indica il livello intrinseco, che è un'altra cosa: va
+chiarito.
+\end{daverificare}
+
+In realtà il raccordo tra i due lati non è una retta, ma poiché questo
+diagramma andrà disegnato molte volte il professore lo approssimerà con
+segmenti di retta.
+
+\subsection{Il livello di Fermi è costante}
+
+Il livello di Fermi indica, in assenza di energia, il livello sotto il quale
+tutti gli stati sono occupati e sopra il quale nessuno lo è. Lontano dalla
+giunzione, nel materiale P è vicinissimo alla banda di valenza, a ricordare
+che appena c'è un po' di energia tutte le lacune sono libere; nel materiale N
+è attaccato alla banda di conduzione, a ricordare che tutti gli elettroni sono
+liberi di muoversi. Attraverso la giunzione il livello di Fermi resta piatto,
+come il livello dell'acqua nella bottiglia di forma irregolare.
+
+Se non fosse così, ci sarebbe un dislivello tra i livelli di Fermi dei due
+lati, e quindi un travaso di energia: scorrerebbe corrente anche senza alcuna
+eccitazione esterna.
+
+\begin{professore}
+Il professore ha detto di essere andato veloce e che alcuni passaggi
+potrebbero non essere stati chiari. Ha chiesto di rileggere questa parte sul
+libro prima della lezione di mercoledì, perché su questa descrizione a bande
+costruirà il passaggio al funzionamento del dispositivo (il diodo). Eventuali
+dubbi vanno portati sotto forma di domanda precisa.
+\end{professore}
+
+% =====================================================================
+\section{Ripresa: dal raddrizzatore alla tensione continua}
+
+Alla fine della lezione del 2 novembre il professore ha ripreso una domanda
+lasciata in sospeso: dopo aver raddrizzato una forma d'onda, se serve una
+tensione continua, quale circuito tra quelli visti si può usare? La risposta è
+un diodo Zener.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.95,transform shape]
+  \draw (0,0) to[sV,l=$v_s$] (0,3)
+        to[D*,l=$D$] (2.4,3)
+        to[short,-*] (2.6,3)
+        to[R,l=$R_1$,f>^=$I_1$] (5.4,3)
+        to[short,-*] (5.6,3) -- (7.6,3)
+        to[R,l=$R_2$,f>^=$I_2$] (7.6,0) -- (0,0);
+  \draw (2.6,3) to[C,l_=$C$,v^<=$v_T$] (2.6,0) node[circ]{};
+  \draw (5.6,0) to[zD,l_=$V_Z$,f<_=$I_Z$] (5.6,3);
+  \draw (5.6,0) node[circ]{};
+\end{circuitikz}
+\caption{Raddrizzatore a semionda con condensatore seguito da uno stabilizzatore
+Zener. Il carico è $R_2$.}
+\label{sc:fig:zener}
+\end{figure}
+
+Si considera il raddrizzatore a semionda, che è più semplice da disegnare, con
+il condensatore e il carico. Ai capi del condensatore c'è una tensione $v_T$
+che, nell'esempio fatto a lezione, oscilla tra \qty{9}{V} e \qty{10}{V}. Uno
+Zener da \qty{5}{V} fornisce al carico una tensione continua $V_Z$.
+
+La corrente nel carico è continua:
+\begin{equation}
+  I_2=\frac{V_Z}{R_2}.
+\end{equation}
+La corrente in $R_1$ invece non lo è, perché $v_T$ varia nel tempo:
+\begin{equation}
+  I_1=\frac{v_T-V_Z}{R_1}.
+\end{equation}
+$R_2$ è fissata dal carico (un LED, un faro, quello che si deve alimentare);
+$R_1$ non si può scegliere come si vuole. Il criterio è che lo Zener resti
+acceso, cioè che la sua corrente sia sempre positiva:
+\begin{equation}
+  I_Z=I_1-I_2>0
+  \quad\Longrightarrow\quad
+  \frac{v_T-V_Z}{R_1}>\frac{V_Z}{R_2}.
+\end{equation}
+La corrente che arriva da $R_1$ deve contenere, oltre alla corrente del carico,
+anche una quota che finisce nello Zener. La condizione va garantita nel caso
+peggiore, cioè per il valore \emph{minimo} di $v_T$: non interessano né il
+valore medio né quello efficace. Ne segue una condizione su $R_1$:
+\begin{equation}
+  R_1<R_2\,\frac{v_{T,\min}-V_Z}{V_Z}.
+\end{equation}
+
+\begin{esempio}[Con i numeri della lezione]
+Con $v_{T,\min}=\qty{9}{V}$ e $V_Z=\qty{5}{V}$:
+\begin{equation*}
+  R_1<R_2\,\frac{9-5}{5}=0{,}8\,R_2 .
+\end{equation*}
+Il conto numerico non è stato fatto in aula; è stato ricavato qui dalla
+formula e dai valori dell'esempio.
+\end{esempio}

@@ -1,0 +1,27 @@
+% Consegna dell'esempio l0930:es:forza (lezione del 30/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Su una piccola superficie di area $\Delta A$ il fluido esercita una pressione e uno sforzo tangenziale.
+\begin{itemize}[nosep]
+  \item area $\Delta A=\qty{0.2}{\centi\metre\squared}$;
+  \item pressione $p=\qty{120}{\kilo\pascal}$;
+  \item sforzo tangenziale $\tau=\qty{20}{\pascal}$.
+\end{itemize}
+
+\richiesta Le componenti normale $F_N$ e tangenziale $F_t$ della forza, il modulo $\lvert\vec F\rvert$ e l'angolo $\theta$ che la forza forma con la normale alla superficie.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[gray!15] (0,0) -- (3,0) -- (3.8,1.0) -- (0.8,1.0) -- cycle;
+  \draw[thick] (0,0) -- (3,0) -- (3.8,1.0) -- (0.8,1.0) -- cycle;
+  \coordinate (P) at (1.9,0.5);
+  \draw[forza] (P) -- ++(0,1.5) node[above] {$\hat n$};
+  \fill (P) circle (1.5pt);
+  \node[etichetta] at (0.75,0.25) {$\Delta A$};
+\end{tikzpicture}
+\captionof{figure}{La superficie $\Delta A$ con la sua normale $\hat n$ (dallo schizzo degli appunti, senza la forza).}
+\conslabel{l0930:fig:forza-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$F_N=\qty{2.4}{\newton}$; $F_t=\qty{4e-4}{\newton}$; $\lvert\vec F\rvert\simeq\qty{2.4}{\newton}$; $\theta=\arctan(F_t/F_N)\simeq\ang{0.0095}$.}

@@ -1,0 +1,645 @@
+\chapter{Simulazioni d'esame}
+\newpage
+\section{Esercitazione del 26/05/2026 fila A}
+
+\noindent \textbf{ESERCIZIO 1A} (max 13/30)
+
+\begin{enumerate}
+    \item[1)] Completare la parte di codice mancante (indicata con i puntini) della function \texttt{RK4} che approssima la soluzione di un sistema di equazioni differenziali del primo ordine con il metodo di Runge-Kutta classico.
+
+\begin{lstlisting}
+function [ Ti, Yi ] = RK4(ffun, Tspan, Y0, n_step)
+% [ Ti, Yi ] = RK4(ffun, Tspan, Y0, n_step)
+%     Soluzione di un sistema differenziale del primo ordine
+%     ai valori iniziali con il metodo di RK4.
+%
+% INPUT
+% ffun(t,Y): termine noto del problema differenziale (vettore colonna di function)
+% Tspan(1:2): estremi dell'intervallo di integrazione
+% Y0(1:D):   condizioni iniziali (vettore colonna)
+% n_step:    numero di passi temporali
+%
+% OUTPUT
+% Ti(1,n_step+1): nodi di discretizzazione (equispaziati)
+% Yi(1:D,n_step+1): matrice delle approssimazioni
+
+    % Passo di discretizzazione
+    h = ..............................................
+    
+    % Nodi
+    Ti = .............................................
+    
+    % Inizializzazione degli array
+    D = length(Y0);
+    Yi = .............................................
+    
+    % Condizioni iniziali
+    Yi(:,1) = Y0;
+    
+    % Metodo di Runge-Kutta classico
+    for i = 1:n_step
+        Y_old = ......................................
+        K1 = .........................................
+        K2 = .........................................
+        K3 = .........................................
+        K4 = .........................................
+        
+        Yi(:,i+1) = Y_old + h * ( K1 + 2*K2 + 2*K3 + K4 ) / 6;
+    end
+end
+\end{lstlisting}
+
+    \item[2)] Scrivere uno script che richiami la function \texttt{RK4} per approssimare la soluzione del problema differenziale:
+    
+    \begin{equation*}
+    \begin{cases}
+    \displaystyle \frac{dp(t)}{dt} = -\frac{8}{3} p(t) + r(t) q(t) \\[10pt]
+    \displaystyle \frac{dq(t)}{dt} = 10 (r(t) - q(t)) \hspace{2cm} t > 0 \\[10pt]
+    \displaystyle \frac{dr(t)}{dt} = 28 q(t) - r(t) - q(t) p(t) \\[10pt]
+    p(0) = 1 \quad\quad q(0) = 1 \quad\quad r(0) = 1
+    \end{cases}
+    \end{equation*}
+
+    in 100 nodi equispaziati dell'intervallo $[0, 100]$. Graficare in uno stesso grafico le approssimazioni di $p(t)$, $q(t)$, $r(t)$ aggiungendo titolo, label degli assi e legenda. Approssimare la soluzione ottenuta con la function \texttt{ode45} e graficarla. Salvare in due file con estensione \texttt{png} i grafici e in due file con estensione \texttt{mat} le soluzioni approssimate.
+\end{enumerate}
+
+\noindent \textit{Suggerimenti} \\
+Problema di Cauchy: $Y'(t) = F(t, Y(t)), Y(t_0) = Y_0$ con $Y(t) : \mathbf{R} \to \mathbf{R}^m$, $F(t, Y) : \mathbf{R}^{m+1} \to \mathbf{R}^m$ \\
+Metodo di Runge-Kutta classico:
+\begin{equation*}
+\begin{cases}
+    t_i = t_0 + i h \quad\quad Y_i \approx Y(t_i) \quad\quad i=0,1,\dots,n \\
+    \\
+    Y_0 = Y(t_0) \\
+    \\
+    Y_{i+1} = Y_i + \frac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4) \quad\quad i=0,\dots,n-1
+\end{cases}
+\end{equation*}
+\begin{align*}
+\text{dove} \quad K_1 &= F(t_i, Y_i), \quad K_2 = F\left(t_i + \frac{h}{2}, Y_i + \frac{h}{2} K_1\right), \\
+K_3 &= F\left(t_i + \frac{h}{2}, Y_i + \frac{h}{2} K_2\right), \quad K_4 = F(t_i + h, Y_i + h K_3)
+\end{align*}
+
+\noindent \textit{Approfondimenti:} Il problema differenziale dato è noto come sistema di Lorenz e viene utilizzato per simulare fenomeni caotici. Infatti, per i valori dei parametri dati, la soluzione al variare del tempo non passa mai nello stesso punto. Inoltre, variando di poco i dati di input, la soluzione varia molto. Si suggerisce di graficare la soluzione nello spazio delle fasi $(u(t), v(t), w(t))$ utilizzando la function di Matlab \texttt{plot3}.
+
+\vspace{0.5cm}
+
+\noindent \textbf{Esercizio 2A} (max 10/30)
+
+\begin{enumerate}
+    \item[1)] Dare una maggiorazione in modulo dell'errore di troncamento che si commette approssimando l'integrale
+    \begin{equation*}
+        I(f) = \int_0^{\frac{\pi}{2}} \frac{1}{5(1 + \cos x)} \, dx
+    \end{equation*}
+    con la formula dei trapezi usando 9 nodi equispaziati.
+    
+    \item[2)] Scrivere uno script che utilizzi la function \texttt{trapz} per calcolare l'approssimazione di $I(f)$ con il numero di nodi dato. Sapendo che $I(f) = \frac{1}{5}$, calcolare l'errore di approssimazione. Lo script deve stampare a schermo il valore approssimato dell'integrale (in formato a virgola mobile con 5 cifre decimali) e l'errore (in formato esponenziale con 2 cifre decimali).
+\end{enumerate}
+
+\vspace{0.5cm}
+\newpage
+\noindent \textbf{Esercizio 3A} (max 10/30)
+
+\noindent Scrivere uno script che:
+\begin{itemize}
+    \item legga da tastiera un numero $M$ e verifichi se $M$ è un intero compreso tra $[3, 10]$; se la condizione non è verificata lo script deve stampare un messaggio di errore;
+    \item costruisca la matrice quadrata $A \in \mathbf{R}^{M \times M}$ i cui elementi al di fuori della diagonale principale sono numeri interi estratti con distribuzione uniforme compresi nell'intervallo $[-5, 5]$ mentre gli elementi sulla diagonale principale sono tutti pari a 50;
+    \item costruisca la matrice $B \in \mathbf{R}^{M \times 4}$ i cui elementi $b_{i,j}$, $1 \le i \le M$, $1 \le j \le 4$ sono pari a $b_{i,j} = \frac{1}{(i+j)}$;
+    \item usi la decomposizione LU per risolvere simultaneamente i 4 sistemi lineari che hanno come matrice dei coefficienti la matrice $A$ e come vettore dei termini noti le colonne della matrice $B$;
+    \item salvi in un file con estensione \texttt{mat} le soluzioni dei 4 sistemi lineari.
+\end{itemize}
+
+\section{Soluzione fila A}
+
+\subsection{Esercizio 1A}
+
+Il metodo di Runge-Kutta del quarto ordine (RK4) è una tecnica numerica avanzata per la risoluzione di equazioni differenziali ordinarie. A differenza dei metodi a passo singolo più basilari, come il metodo di Eulero che valuta la pendenza solo all'inizio dell'intervallo, l'algoritmo RK4 calcola una media pesata di quattro diverse stime della derivata (i coefficienti $K_1, K_2, K_3, K_4$) calcolate in punti strategici all'interno di ogni singolo passo di integrazione. Questo approccio garantisce una stabilità e un'accuratezza decisamente superiori, minimizzando l'accumulo degli errori.
+
+Tale precisione è fondamentale per simulare sistemi dinamici complessi come il \textbf{Sistema di Lorenz}. Nato per modellare la convezione atmosferica, questo sistema è caratterizzato da una forte dipendenza dalle condizioni iniziali e da un comportamento caotico: le traiettorie nello spazio delle fasi non si intersecano mai e convergono verso un attrattore strano, assumendo la tipica forma a farfalla.
+
+Di seguito il completamento della function e lo script per la simulazione e il salvataggio dei grafici richiesti.
+
+\begin{lstlisting}[language=Matlab, caption={Completamento della function RK4}]
+function [ Ti, Yi ] = RK4(ffun, Tspan, Y0, n_step)
+% [ Ti, Yi ] = RK4(ffun, Tspan, Y0, n_step)
+%     Soluzione di un sistema differenziale del primo ordine
+%     ai valori iniziali con il metodo di RK4.
+
+    % Passo di discretizzazione
+    h = (Tspan(2) - Tspan(1)) / n_step;
+    
+    % Nodi
+    Ti = linspace(Tspan(1), Tspan(2), n_step+1);
+    
+    % Inizializzazione degli array
+    D = length(Y0);
+    Yi = zeros(D, n_step+1);
+    
+    % Condizioni iniziali
+    Yi(:,1) = Y0;
+    
+    % Metodo di Runge-Kutta classico
+    for i = 1:n_step
+        Y_old = Yi(:,i);
+        K1 = ffun(Ti(i), Y_old);
+        K2 = ffun(Ti(i) + h/2, Y_old + (h/2)*K1);
+        K3 = ffun(Ti(i) + h/2, Y_old + (h/2)*K2);
+        K4 = ffun(Ti(i) + h, Y_old + h*K3);
+        
+        Yi(:,i+1) = Y_old + h * ( K1 + 2*K2 + 2*K3 + K4 ) / 6;
+    end
+end
+\end{lstlisting}
+
+\begin{lstlisting}[language=Matlab, caption={Script risoluzione Sistema di Lorenz}]
+clc; clear; close all;
+
+% Dati iniziali
+Tspan = [0; 100];
+Y0 = [1; 1; 1];
+n_step = 99; % 99 passi garantiscono 100 nodi equispaziati (h circa 1: RK4 instabile)
+
+% Funzione f(t, Y), con Y = [p; q; r]
+f = @(t,Y) [-(8/3)*Y(1) + Y(2)*Y(3); 
+            10*(Y(3) - Y(2)); 
+            28*Y(2) - Y(3) - Y(2)*Y(1)];
+
+% Risoluzione con RK4
+[T, Y] = RK4(f, Tspan, Y0, n_step);
+
+% Grafico delle tre componenti con RK4
+figure;
+plot(T, Y(1,:), 'r-', 'LineWidth', 1.5); hold on;
+plot(T, Y(2,:), 'b-', 'LineWidth', 1.5);
+plot(T, Y(3,:), 'c-', 'LineWidth', 1.5);
+grid on;
+xlabel("Tempo [s]"); ylabel("Y");
+title("Grafico di p,q,r in funzione del tempo con RK4");
+legend("p(t)", "q(t)", "r(t)", "Location", "best");
+exportgraphics(gcf, "C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Grafico di p,q,r in funzione del tempo con RK4.png", 'Resolution', 600);
+
+% Risoluzione con ode45 per confronto
+[T45, Y45] = ode45(f, Tspan, Y0);
+
+figure;
+plot(T45, Y45(:,1), 'r-', 'LineWidth', 1.5); hold on;
+plot(T45, Y45(:,2), 'b-', 'LineWidth', 1.5);
+plot(T45, Y45(:,3), 'c-', 'LineWidth', 1.5);
+grid on;
+xlabel("Tempo [s]"); ylabel("Y");
+title("Grafico di p,q,r in funzione del tempo con ode45");
+legend("p(t)", "q(t)", "r(t)", "Location", "best");
+exportgraphics(gcf, "C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Grafico di p,q,r in funzione del tempo con ode45.png", 'Resolution', 600);
+
+% Diagramma di fase
+figure;
+plot3(Y45(:,1), Y45(:,2), Y45(:,3), 'k');
+title("Diagramma di fase");
+xlabel("p(t)"); ylabel("q(t)"); zlabel("r(t)");
+grid on;
+exportgraphics(gcf, "C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Grafico fase.png", 'Resolution', 600);
+
+% Salvataggio dei dati
+save("C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Soluzioni_Lorenz_RK4.mat", "T", "Y");
+save("C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Soluzioni_Lorenz_ode45.mat", "T45", "Y45");
+\end{lstlisting}
+
+Di seguito il grafico ottenuto con il metodo RK4, che mostra l'andamento temporale delle componenti $p(t)$, $q(t)$ e $r(t)$ del sistema di Lorenz. Si noti che con 100 nodi il passo vale $h = 100/99 \approx 1.01$, troppo grande per la stabilità di RK4 su questo sistema (gli autovalori dello Jacobiano in $Y_0$ arrivano a modulo circa $10$): la soluzione numerica esplode già dopo pochi passi (valori \texttt{Inf}/\texttt{NaN}) e il grafico non rappresenta il comportamento reale del sistema. La soluzione di \texttt{ode45}, che adatta automaticamente il passo, resta invece limitata; per ottenere un risultato attendibile con RK4 occorre aumentare il numero di passi (ad esempio \texttt{n\_step = 10000}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico di p,q,r in funzione del tempo con RK4.png"}
+    \caption{\textbf{Andamento temporale:} Grafico delle componenti p, q ed r calcolate con il metodo RK4.}
+    \label{fig:lorenz_rk4}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico fase.png"}
+    \caption{\textbf{Diagramma di fase:} Diagramma di fase del sistema di Lorenz.}
+    \label{fig:lorenz_fase}
+\end{figure}
+
+\vspace{1cm}
+
+\subsection{Esercizio 2A}
+
+La formula dei trapezi è un metodo di quadratura numerica che approssima il calcolo di un integrale definito sostituendo la funzione integranda con un'interpolazione lineare a tratti. Dal punto di vista geometrico, l'area sottesa dalla curva viene approssimata dalla somma delle aree di molteplici trapezi. 
+
+L'errore di troncamento associato a questo metodo dipende strettamente dalla derivata seconda della funzione. Infatti, la derivata seconda misura la convessità o concavità della curva: maggiore è la deviazione della funzione dal segmento lineare interpolante, maggiore sarà l'errore introdotto nell'approssimazione. Se si utilizzano 9 nodi equispaziati, l'intervallo $[0, \pi/2]$ viene diviso in $N = 8$ sotto-intervalli di ampiezza $h = \frac{\pi/2}{8}$. 
+
+La maggiorazione in modulo dell'errore di troncamento è fornita dalla relazione:
+\begin{equation*}
+    |E_T| \le \frac{b-a}{12} h^2 \max_{x \in [0, \pi/2]} |f''(x)|
+\end{equation*}
+
+\begin{lstlisting}[language=Matlab, caption={Script metodo dei trapezi e stima dell'errore}]
+clc; close all; clear;
+
+a = 0;
+b = pi/2;
+N = 8; % 9 nodi corrispondono a 8 intervalli
+h = (b - a) / N; 
+
+% Funzione integranda
+f = @(x) 1./(5*(1 + cos(x)));
+
+% Calcolo della derivata seconda simbolica per valutare l'errore
+syms x_sym
+f_sym = 1 / (5*(1 + cos(x_sym)));
+ddf_sym = diff(f_sym, 2);
+ddf = matlabFunction(ddf_sym);
+
+% Il massimo in modulo della derivata seconda in [0, pi/2] e' in pi/2
+max_ddf = abs(ddf(pi/2));
+Et = ((b - a) * h^2) / 12 * max_ddf;
+
+% Approssimazione numerica
+xx = linspace(a, b, N+1);
+I_approx = trapz(xx, f(xx));
+
+% Errore reale
+I_exact = 1/5;
+err_reale = abs(I_approx - I_exact);
+
+fprintf('Valore approssimato dell''integrale: %.5f\n', I_approx);
+fprintf('Errore di approssimazione: %.2e\n', err_reale);
+fprintf('Maggiorazione Errore di troncamento: %.2e\n', Et);
+\end{lstlisting}
+
+\vspace{1cm}
+
+\subsection{Esercizio 3A}
+
+\begin{lstlisting}[language=Matlab, caption={Script sistemi lineari con fattorizzazione LU}]
+clc; clear; close all;
+
+M = input("Inserire un numero intero compreso tra 3 e 10: ");
+
+% Controllo di validita' dell'input
+if isempty(M) || M ~= floor(M) || M < 3 || M > 10
+    error("Attenzione! Il numero inserito non e' un intero in [3, 10]");
+end
+
+% Costruzione della matrice A
+A = randi([-5, 5], M, M);
+% Inserimento del valore 50 sulla diagonale principale
+A = A - diag(diag(A)) + diag(50 * ones(M, 1));
+
+% Costruzione della matrice B
+B = zeros(M, 4);
+for i = 1:M
+    for j = 1:4
+        B(i,j) = 1 / (i + j);
+    end
+end
+
+% Decomposizione LU e risoluzione simultanea dei 4 sistemi
+LU = decomposition(A, "lu");
+X = LU \ B;
+
+% Controllo opzionale del residuo per la prima colonna
+residuo = norm(A*X(:,1) - B(:,1), 2);
+
+% Salvataggio della soluzione su file
+save("C:\Users\marco\MATLAB Drive\Esercizi casa\Immagini\Soluzioni_sistemi_lineari.mat", "X");
+\end{lstlisting}
+\newpage
+\section{Esercitazione del 26/05/2026 fila B}
+
+
+\noindent \textbf{Esercizio 1B} (max 13/30)
+
+\begin{enumerate}
+    \item[1)] Completare la parte di codice mancante (indicata con i puntini) della function \texttt{Jacobi} che approssima la soluzione di un sistema lineare quadrato con il metodo di Jacobi. La function deve restituire un messaggio di errore se ci sono elementi nulli sulla diagonale principale della matrice dei coefficienti.
+
+\begin{lstlisting}
+function [X, distk] = Jacobi(A,B,X0,toll,max_iter)
+% [X, distk] = Jacobi(A,B,X0,toll,max_iter)
+% Approssima la soluzione di un sistema lineare con il metodo di Jacobi
+%
+% Viene stampato un warning se il numero massimo di iterazioni
+% dato in input non è sufficiente a raggiungere l'accuratezza richiesta.
+%
+% Input:
+% A = matrice dei coefficienti del sistema
+% B = vettore dei termini noti (vettore colonna)
+% X0 = approssimazione iniziale (vettore colonna)
+% toll = accuratezza della soluzione
+% max_iter = numero massimo di iterazioni consentite
+%
+% Output:
+% X = vettore soluzione (vettore colonna)
+% distk = vettore delle distanze (in norma 1) tra 
+%         le approssimazioni successive
+
+    % Controllo elementi diagonali della matrice
+    if ..............................................
+        error('La matrice ha elementi nulli sulla diagonale. Metodo di Jacobi non applicabile!')
+    end
+    
+    % Costruzione della matrice e del vettore del procedimento iterativo
+    ..............................................
+    
+    % Ciclo iterativo
+    err = 100*toll;
+    k_iter = 1;
+    distk = [];
+    while ..............................................
+        X = ..............................................
+        err = ..............................................
+        distk = ..............................................
+        X0 = X;
+        k_iter = k_iter + 1;
+    end
+end
+\end{lstlisting}
+
+    \item[2)] Scrivere uno script che richiami la function \texttt{Jacobi} per approssimare con 8 decimali esatti la soluzione del sistema lineare
+    \begin{equation*}
+        A X = B
+    \end{equation*}
+    dove $A$ è una matrice quadrata di dimensione $n$ i cui elementi sulla diagonale valgono tutti $130$, mentre quelli fuori dalla diagonale sono numeri casuali compresi tra $0$ e $1$. $B$ è il vettore di elementi $b_i = \frac{i^2}{2}, 1 \le i \le n$.
+    
+    Lo script deve stampare il numero di iterazioni eseguite in formato intero. Deve inoltre graficare in scala logaritmica la distanza (in norma 1) tra due approssimazioni successive in funzione delle iterazioni. Eseguire lo script per $n = 12$ e $n = 30$. Per ogni valore di $n$ salvare su un file con estensione \texttt{png} i grafici ottenuti e il vettore della distanza. \\
+    Si assegni un valore opportuno all'approssimazione iniziale e al numero massimo di iterazioni.
+
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\noindent \textbf{Esercizio 2B} (max 10/30) \\
+Per ciascuna radice reale dell'equazione non lineare
+\begin{equation*}
+    \left(\frac{x}{5}\right)^3 + \cos(x) = 0
+\end{equation*}
+individuare per via grafica un intervallo di separazione adatto ad approssimare la radice con il metodo delle tangenti. Per ciascuno zero salvare il grafico dell'intervallo in un file con estensione \texttt{png}. Specificare la scelta dell'approssimazione iniziale giustificando i motivi della scelta effettuata.
+
+\vspace{0.5cm}
+
+\noindent \textbf{Esercizio 3B} (max 10/30) \\
+Scrivere uno script che:
+\begin{itemize}
+    \item approssimi la soluzione del problema differenziale
+    \begin{equation*}
+        \begin{cases}
+            y'(x) + y^2(x) = 2x + (x^2 - 1)^2 \quad\quad 1 < x < 11 \\
+            y(1) = 0
+        \end{cases}
+    \end{equation*}
+    utilizzando la funzione \texttt{ode45};
+    
+    \item calcoli l'errore tra la soluzione esatta $y(x) = x^2 - 1$ e la soluzione approssimata;
+    
+    \item grafichi in tre grafici differenti contenuti in un'unica finestra grafica la soluzione esatta, la soluzione approssimata e l'errore; completare i grafici con titolo e label degli assi.
+\end{itemize}
+\newpage
+\section{Soluzione fila B}
+\subsection{Esercizio 1B}
+
+Il metodo di Jacobi è una tecnica iterativa fondamentale per risolvere sistemi lineari di grandi dimensioni. L'intuizione alla base è semplice e potente: si scompone la matrice dei coefficienti estraendo la sua diagonale principale. Isolando l'incognita diagonale in ciascuna equazione, si costruisce una successione che aggiorna tutte le componenti del vettore soluzione simultaneamente. Questo metodo prospera (ovvero converge in modo sicuro) quando la matrice è strettamente a dominanza diagonale.
+
+Di seguito si riporta il codice della function \texttt{Jacobi} completata, includendo il fondamentale controllo sulla presenza di zeri sulla diagonale principale, che renderebbero impossibile l'inversione della matrice diagonale $D$.
+
+\begin{lstlisting}[language=Matlab, caption={Completamento della function Jacobi}]
+function [X, distk] = Jacobi(A,B,X0,toll,max_iter) 
+% [X, distk] = Jacobi(A,B,X0,toll,max_iter)
+% Approssima la soluzione di un sistema lineare con il metodo di Jacobi
+%
+% Viene stampato un warning se il numero massimo di iterazioni
+% dato in input non e' sufficiente a raggiungere l'accuratezza richiesta.
+
+    % Controllo elementi diagonali della matrice
+    if any(diag(A) == 0)
+        error('La matrice ha elementi nulli sulla diagonale. Metodo di Jacobi non applicabile')
+    end
+
+    % Costruzione della matrice e del vettore del procedimento iterativo
+    D = diag(diag(A));
+    L = tril(A,-1);
+    U = triu(A,1);
+
+    C = -D\(L+U);
+    Q = D\B;
+
+    % Ciclo iterativo
+    err = 100*toll;
+    k_iter = 1;
+    distk = [];
+    while (err>toll) && (k_iter<=max_iter)
+        X = C*X0 + Q;
+        err = norm(X-X0,1);
+        distk = [distk err];
+        X0 = X;
+        k_iter = k_iter + 1;
+    end
+
+    if err > toll
+        warning('Numero massimo di iterazioni insufficiente a raggiungere l''accuratezza richiesta')
+    end
+end
+\end{lstlisting}
+
+\vspace{0.5cm}
+Per validare la function, costruiamo un sistema $AX = B$ dove la diagonale è fortemente dominante (impostata a 130) e utilizziamo un'approssimazione iniziale nulla. La convergenza viene monitorata tracciando la distanza tra iterate successive in scala semilogaritmica.
+
+\begin{lstlisting}[language=Matlab, caption={Script risoluzione sistema lineare}]
+%% Script primo esercizio 
+clc; clear; close all;
+
+n = input("Inserire N: ");
+% Controlli su N (intero positivo)
+toll = 0.5e-8; % 8 decimali esatti
+max_iter = 45;
+X0 = zeros(n,1);
+
+A = rand(n,n);
+A = A - diag(diag(A)) + diag(130*ones(n,1));
+
+for i = 1:n
+    b(i) = (i^2)/2;
+end
+b = b';
+
+[X, distk] = Jacobi(A,b,X0,toll,max_iter);
+
+fprintf("\nL'approssimazione e' stata raggiunta dopo %i iterazioni,\n", length(distk));
+disp(X);
+
+%% Grafici 
+figure;
+semilogy((1:length(distk)), distk, 'r', 'LineWidth', 1.5);
+xlabel("Iterazioni");
+ylabel("log(err)");
+title("Grafico in scala semilogaritmica dell'errore all'aumentare delle iterazioni");
+grid on;
+
+if n == 12
+    exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico_errore_12.png",'Resolution',600);
+    save("Soluzione_12.mat","X","distk");
+elseif (n == 30)
+    exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico_errore_30.png",'Resolution',600);
+    save("Soluzione_30.mat","X","distk");
+end
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico_errore_12.png"}
+    \hfill
+    \includegraphics[width=0.48\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico_errore_30.png"}
+    \caption{\textbf{Convergenza di Jacobi:} Andamento dell'errore per $n=12$ (sinistra) e $n=30$ (destra).}
+\end{figure}
+
+\vspace{1cm}
+
+\subsection{Esercizio 2B}
+
+Per individuare le radici di un'equazione non lineare, il metodo delle tangenti (o di Newton-Raphson) garantisce una convergenza estremamente rapida. Tuttavia, per innescare correttamente questo metodo, è imperativo rispettare le condizioni di Fourier: il punto iniziale $x_0$ deve essere scelto all'interno di un intervallo in cui la derivata prima e la derivata seconda non si annullano mai, e in particolare deve valere la relazione $f(x_0) \cdot f''(x_0) > 0$. Questo assicura che la concavità della curva "spinga" la tangente verso la radice e non lontano da essa.
+
+L'analisi grafica ci permette di isolare tre intervalli di confidenza.
+
+\begin{lstlisting}[language=Matlab, caption={Metodo delle tangenti e studio degli intervalli}]
+%% Es_2
+clc; close all; clear;
+
+toll = 1e-6;
+
+f = @(x) (x/5).^3 + cos(x);
+df = matlabFunction(diff(sym(f),1));
+ddf = matlabFunction(diff(sym(f),2));
+
+%% Grafico funzione globale
+figure;
+fplot(f,'r','LineWidth',2);
+hold on;
+yline(0,'b','LineWidth',2)
+xlabel("X"); ylabel("Y");
+title("Grafico della funzione");
+grid on;
+exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F.png",'Resolution',600);
+
+%% Trovo gli intervalli di separazione graficamente
+I1 = [-1.6, -1];
+I2 = [1.55, 2];
+I3 = [3.5, 4.5];
+
+% Grafici negli intervalli
+figure; fplot(f, I1); title("F in I1"); hold on; yline(0,'b','LineWidth',2); grid on;
+exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F in I1.png",'Resolution',600);
+
+figure; fplot(f, I2); title("F in I2"); hold on; yline(0,'b','LineWidth',2); grid on;
+exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico Fin I2.png",'Resolution',600);
+
+figure; fplot(f, I3); title("F in I3"); hold on; yline(0,'b','LineWidth',2); grid on;
+exportgraphics(gcf,"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F in I3.png",'Resolution',600);
+
+%% Estremi di Fourier e calcolo iterativo
+x01 = -1.6;
+x02 = 1.55;
+x03 = 4.5;
+
+% Verifica della condizione di Fourier: f(x0)*f''(x0) > 0
+% f(x01)*ddf(x01), f(x02)*ddf(x02), f(x03)*ddf(x03)
+
+iter1 = 0; iter2 = 0; iter3 = 0;
+
+% Prima radice
+err1 = +inf;
+while err1 > toll
+    xnew = x01 - f(x01)/df(x01);
+    err1 = abs(xnew-x01);
+    x01 = xnew;
+    iter1 = iter1+1;
+end 
+radice1 = xnew;
+
+% Seconda radice
+err2 = +inf;
+while err2 > toll
+    xnew = x02 - f(x02)/df(x02);
+    err2 = abs(xnew-x02);
+    x02 = xnew;
+    iter2 = iter2+1;
+end 
+radice2 = xnew;
+
+% Terza radice
+err3 = +inf;
+while err3 > toll
+    xnew = x03 - f(x03)/df(x03);
+    err3 = abs(xnew-x03);
+    x03 = xnew;
+    iter3 = iter3+1;
+end 
+radice3 = xnew;
+
+radice = [radice1 radice2 radice3];
+iterazioni = [iter1 iter2 iter3]
+
+figure(1);
+plot(radice, f(radice),'*k','LineWidth',3.5);
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F.png"}
+    \caption{\textbf{Panoramica Globale:} Zeri della funzione.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F in I1.png"}
+    \includegraphics[width=0.32\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico Fin I2.png"}
+    \includegraphics[width=0.32\textwidth]{"C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/Grafico F in I3.png"}
+    \caption{\textbf{Separazione delle radici:} Dettaglio degli intervalli I1, I2 e I3.}
+\end{figure}
+
+\vspace{1cm}
+
+\subsection{Esercizio 3B}
+
+L'ambiente MATLAB mette a disposizione integratori robusti come \texttt{ode45}, basati sulle formule accoppiate di Runge-Kutta. Questo strumento regola automaticamente il passo temporale durante l'esecuzione: effettua passi ampi dove la soluzione è lineare o piatta, e infittisce la discretizzazione dove l'equazione presenta variazioni rapide, ottimizzando tempo macchina e tolleranza sull'errore. 
+
+Nello script seguente valutiamo l'accuratezza dell'integratore confrontando il risultato numerico con la soluzione esatta $Y(x) = x^2 - 1$.
+
+\begin{lstlisting}[language=Matlab, caption={Integrazione differenziale con ode45}]
+%% Es3
+clc; clear; close all;
+
+Y0 = 0;
+f = @(x,y) -y.^2 + 2*x + (x.^2 - 1).^2;
+I = [1, 11];
+
+[T45, Y45] = ode45(f, I, Y0);
+
+% Funzione esatta
+Y = @(x) x.^2 - 1;
+
+%% Grafici
+figure;
+subplot(3,1,1);
+fplot(Y, I, 'b', 'LineWidth', 1.5);
+hold on;
+title("Funzione esatta");
+xlabel("Asse X"); ylabel("Asse Y");
+grid on;
+
+subplot(3,1,2);
+plot(T45, Y45, 'r', 'LineWidth', 1.5);
+title("Ode45");
+xlabel("Asse X"); ylabel("Asse Y");
+grid on;
+
+%% Calcolo errore
+Errore = abs(Y(T45) - Y45);
+
+% Grafico Errore
+subplot(3,1,3);
+plot(T45, Errore, 'r', 'LineWidth', 1.5);
+title("Errore");
+xlabel("Asse X"); ylabel("Asse Y");
+grid on;
+\end{lstlisting}
+\newpage

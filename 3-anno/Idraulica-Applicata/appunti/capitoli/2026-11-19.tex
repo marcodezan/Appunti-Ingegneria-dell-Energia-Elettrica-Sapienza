@@ -1,0 +1,620 @@
+% =====================================================================
+%  Lezione del 19 novembre 2026
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: parte bassa di pagina 10, da
+%         "Flussi interni"), "19_Novembre_prima_parte.mp4" e
+%         "19_Novembre_seconda_parte.mp4" trascritte su Colab e unite
+%         (giunzione a 1:14:22), trascrizione corretta in Lezione_19_Novembre/,
+%         verifica_19_novembre.md; esercizi finali dalla prima pagina di
+%         Lezione_25_Novembre/Lezione.pdf, sopra la data (correzioni V1-V3,
+%         N1-N3 in verifica_25_novembre.md)
+%  Etichette con prefisso l1119:
+% =====================================================================
+\lezione{19 novembre}{Moto laminare di Poiseuille}
+\label{l1119:cap}
+
+La lezione ha due parti. La prima chiude i deflettori; la seconda comincia lo studio delle perdite di carico, partendo dal caso più semplice, il moto laminare in un condotto circolare. Nell'ordine:
+\begin{enumerate}
+\item la correzione di un segno nell'esercizio del deflettore statico (\cref{l1119:sec:correzione});
+\item il deflettore in movimento, trattato con le velocità relative (\cref{l1119:sec:mobile});
+\item il moto laminare in un condotto: con il metodo dei volumi elementari ricaviamo il profilo di velocità, la portata, la caduta di pressione e infine la formula di Darcy--Weisbach con $f=64/\Rey$ (\cref{l1119:sec:poiseuille});
+\item due esercizi: un viscosimetro a capillare, che usa la legge di Hagen--Poiseuille, e un venturimetro (\cref{l1119:sec:esercizi}).
+\end{enumerate}
+
+\begin{nota}
+Gli appunti della lezione sono la parte bassa di pagina 10 del file delle lezioni dal 28 ottobre al 19 novembre, da ``Flussi interni'' in poi, senza data; i due esercizi finali sono scritti nella prima pagina degli appunti del 25 novembre, sopra la data, ma la registrazione mostra che sono stati svolti in questa lezione. La correzione sul deflettore statico e tutto il deflettore in movimento (\cref{l1119:sec:correzione,l1119:sec:mobile}) non sono negli appunti: vengono solo dalla registrazione, e i numeri sono stati ricontrollati con il calcolo. La lezione è registrata in due parti; manca la pausa tra le due.
+\end{nota}
+
+% =====================================================================
+\section{Correzione sul deflettore statico}
+\label{l1119:sec:correzione}
+
+La professoressa apre la lezione correggendo un segno dell'esercizio sul deflettore statico (\cref{l1118:es:deflettore}). Il giorno prima aveva scritto che la forza di pressione sulla superficie a contatto con il deflettore era uguale a $-\vec F_{\mathrm D}$. È invece la forza che il fluido nel volume di controllo riceve dall'esterno attraverso quella superficie, cioè proprio la forza che si applica per tenere fermo il deflettore: la forza di pressione è uguale a $+\vec F_{\mathrm D}$.
+
+\begin{professore}
+Facciamo sempre il contrario, per cui sono andata con l'automatismo.
+\end{professore}
+
+Con il segno corretto le componenti sono $F_{\mathrm Dx}=-\dot m\,V(1-\cos\alpha)=\qty{-172}{\newton}$, negativa, e $F_{\mathrm Dz}=\dot m\,V\sin\alpha=\qty{640}{\newton}$, positiva, come ci si aspetta dal disegno: per tenere fermo il deflettore bisogna spingerlo controcorrente e verso l'alto. Sono i valori già scritti nel capitolo precedente.
+
+\begin{correzione}{N1}
+Alla lavagna la superficie a contatto con il deflettore è indicata come superficie 3 e la forza come $\vec\Pi_3$; negli appunti del 18 novembre e nel capitolo precedente è la superficie 4, con la forza $\vec\Pi_4$. Qui si mantiene $\vec\Pi_4$.
+\end{correzione}
+
+% =====================================================================
+\section{Deflettore in movimento}
+\label{l1119:sec:mobile}
+
+I deflettori fanno parte di molte macchine, per esempio della turbina Pelton, in cui le superfici che deviano il getto sono in movimento. Si studia allora un deflettore che trasla con velocità costante $\vec V_{\mathrm B}$ nella direzione $x$, mentre il getto resta fisso. In una turbina il deflettore sarebbe una pala montata su un grande rotore: mentre una pala si sposta, il getto ne incontra un'altra, e così via. Qui il moto è di sola traslazione.
+
+\textbf{Perché cambiare riferimento.} In un sistema di riferimento fisso, solidale con il getto, si prenda un punto A lungo il percorso del deflettore. Finché il deflettore non arriva in A lì non c'è fluido e la velocità è nulla; quando il deflettore passa c'è acqua, con una certa velocità; quando si è allontanato, la velocità torna nulla. Le grandezze in un punto fisso cambiano nel tempo, cioè il moto non è stazionario, e la stazionarietà è un'ipotesi di Bernoulli. In un sistema di riferimento che trasla con il deflettore, invece, un punto preso nel fluido sul deflettore è sempre occupato dall'acqua, nello stesso punto del deflettore: in questo riferimento il moto è stazionario, e tutto quello che si è scritto per il deflettore statico vale ancora, a patto di usare le velocità relative.
+
+\textbf{Velocità relative.} Il volume di controllo comprende il fluido sul deflettore e si muove con esso. La velocità d'ingresso e quella d'uscita, viste nel riferimento mobile, sono
+\begin{equation}
+\vec V_{1\mathrm r}=\vec V_1-\vec V_{\mathrm B},
+\qquad
+\vec V_{2\mathrm r}=\vec V_2-\vec V_{\mathrm B},
+\label{l1119:eq:relative}
+\end{equation}
+dove $\vec V_1$ e $\vec V_2$ sono le velocità viste da un osservatore fisso. Nel riferimento mobile valgono le ipotesi del deflettore statico (moto stazionario, nessuna perdita, quote e peso trascurabili, pressione atmosferica su tutta la superficie libera), quindi il bilancio dell'energia dà $\lvert\vec V_{2\mathrm r}\rvert=\lvert\vec V_{1\mathrm r}\rvert=V_{1\mathrm r}$, e il bilancio della quantità di moto
+\begin{equation}
+\vec F_{\mathrm D}=\vec\Pi_4=\dot m\left(\vec V_{2\mathrm r}-\vec V_{1\mathrm r}\right),
+\qquad
+\dot m=\rho\,V_{1\mathrm r}\,A ,
+\label{l1119:eq:mobile}
+\end{equation}
+con la portata massica calcolata anch'essa con la velocità relativa: è la massa che entra nell'unità di tempo nel volume di controllo che si sposta.
+
+\begin{esempio}[label=l1119:es:mobile]{deflettore in movimento}
+\consegna{1119-mobile}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (P) at ($(2.5,4)+(-60:4)$);
+  \fill[acqua] (-1.6,0) rectangle (-0.3,0.25);
+  \draw[condotta] (-1.6,0) -- (-0.3,0) (-1.6,0.25) -- (-0.3,0.25);
+  \node[etichetta, above] at (-0.95,0.3) {getto fisso};
+  \fill[acqua] (-0.3,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(120:0.25) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=3.75] -- (-0.3,0.25) -- cycle;
+  \fill[pattern=north east lines, pattern color=colQuota] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(-60:0.2) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=4.2] -- (0.8,-0.2) -- cycle;
+  \draw[parete] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0);
+  \draw[flusso, colTur] (1.6,-0.65) -- (2.8,-0.65) node[right, etichetta, text=colTur] {$\vec V_{\mathrm B}$};
+  \node[sezione, label={[font=\small]above:1}] at (0.3,0.125) {};
+  \draw[flusso, colLam] (0.6,0.6) -- (1.5,0.6) node[above, etichetta, text=colLam] {$\vec V_1$};
+  % triangolo delle velocita all'uscita
+  \coordinate (U) at ($(P)+(30:2.0)+(120:0.125)$);
+  \node[sezione, label={[font=\small]left:2}] at (U) {};
+  \draw[flusso, colLam] (U) -- ++(30:1.4) coordinate (Ur) node[pos=0.55, above left, etichetta, text=colLam] {$\vec V_{2\mathrm r}$};
+  \draw[flusso, colTur] (Ur) -- ++(0.84,0) coordinate (Ua) node[pos=0.5, above=1pt, etichetta, text=colTur] {$\vec V_{\mathrm B}$};
+  \draw[flusso, black] (U) -- (Ua) node[right, etichetta, text=black] {$\vec V_2$};
+  \draw[richiamo, dashed] (P) -- ++(2.6,0);
+  \draw[colQuota] ($(P)+(1.7,0)$) arc[start angle=0, end angle=30, radius=1.7];
+  \node[etichetta] at ($(P)+(15:2.0)$) {$\alpha$};
+  \begin{scope}[shift={(-1.4,1.6)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.8) node[above, etichetta] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: sezioni 1 e 2, assi e triangolo delle velocità. All'uscita la velocità vista da un osservatore fisso, $\vec V_2$, è la somma della velocità relativa $\vec V_{2\mathrm r}$, inclinata di $\alpha$, e di $\vec V_{\mathrm B}$. Figura ricostruita dalla spiegazione orale: negli appunti questa parte non c'è.}
+\label{l1119:fig:mobile}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} Ci mettiamo nel riferimento del deflettore, dove il problema è quello del deflettore statico con le velocità relative: calcoliamo la velocità relativa, la portata che entra nel volume di controllo mobile e la forza con la~\eqref{l1119:eq:mobile}. Poi torniamo nel riferimento fisso per la velocità d'uscita e per la potenza.
+
+\textbf{Velocità relativa e portata.} Le velocità sono tutte lungo $x$, quindi la~\eqref{l1119:eq:relative} dà
+\begin{gather}
+V_{1\mathrm r}=V_1-V_{\mathrm B}=(80-30)\,\unit{\metre\per\second}=\qty{50}{\metre\per\second}=V_{2\mathrm r},\\
+\dot m=\rho\,V_{1\mathrm r}\,A=1000\cdot50\cdot\num{0.002}\cdot\num{0.4}\,\unit{\kilo\gram\per\second}=\qty{40}{\kilo\gram\per\second}.
+\end{gather}
+
+\textbf{Forza.} Le componenti delle velocità relative sono $V_{1\mathrm rx}=V_{1\mathrm r}$, $V_{1\mathrm rz}=0$, $V_{2\mathrm rx}=V_{1\mathrm r}\cos\alpha$, $V_{2\mathrm rz}=V_{1\mathrm r}\sin\alpha$. Dalla~\eqref{l1119:eq:mobile}:
+\begin{gather}
+F_{\mathrm Dx}=-\dot m\,V_{1\mathrm r}\,(1-\cos\alpha)=-40\cdot50\cdot(1-\cos\ang{30})\,\unit{\newton}\simeq\qty{-268}{\newton},\\
+F_{\mathrm Dz}=\dot m\,V_{1\mathrm r}\sin\alpha=40\cdot50\cdot\num{0.5}\,\unit{\newton}=\qty{1000}{\newton}.
+\end{gather}
+
+\textbf{Velocità assoluta all'uscita.} Per un osservatore fisso la velocità d'uscita è la somma vettoriale della velocità relativa e della velocità del deflettore, $\vec V_2=\vec V_{2\mathrm r}+\vec V_{\mathrm B}$, con $V_{\mathrm Bx}=V_{\mathrm B}$ e $V_{\mathrm Bz}=0$:
+\begin{gather}
+V_{2x}=V_{2\mathrm r}\cos\alpha+V_{\mathrm B}=(50\cos\ang{30}+30)\,\unit{\metre\per\second}\simeq\qty{73.3}{\metre\per\second},\\
+V_{2z}=V_{2\mathrm r}\sin\alpha=50\sin\ang{30}\,\unit{\metre\per\second}=\qty{25}{\metre\per\second}.
+\end{gather}
+Entrambe le componenti sono positive.
+
+\textbf{Potenza.} La potenza è il prodotto di una forza per una velocità. Il deflettore si sposta lungo $x$, quindi conta solo la componente $x$ della forza, che l'acqua esercita nel verso del moto del deflettore:
+\begin{equation}
+P=\lvert F_{\mathrm Dx}\rvert\,V_{\mathrm B}=268\cdot30\,\unit{\watt}\simeq\qty{8.04}{\kilo\watt}.
+\end{equation}
+È la potenza che questo deflettore in movimento ricava dal getto.
+\end{esempio}
+
+\begin{nota}
+Due controlli sui numeri. L'energia cinetica che l'acqua perde attraversando il deflettore, calcolata con le velocità assolute e la portata $\dot m=\qty{40}{\kilo\gram\per\second}$, è $\dot m\,(V_1^2-V_2^2)/2=40\,(80^2-\num{77.4}^2)/2\simeq\qty{8.04}{\kilo\watt}$, proprio la potenza ceduta al deflettore. L'ugello invece eroga $\rho V_1A=\qty{64}{\kilo\gram\per\second}$: con un solo deflettore che si allontana, nell'unità di tempo lo raggiungono soltanto \qty{40}{\kilo\gram\per\second}, perché il getto si allunga per riempire lo spazio lasciato dal deflettore.
+\end{nota}
+
+La professoressa ha accennato al passaggio successivo, che non si farà: una serie di pale, investite da un getto orientato in modo da entrare sempre tangenzialmente, genera una potenza che è un multiplo di quella della singola pala. Altre macchine idrauliche, con cui si sfrutta l'energia della corrente, compariranno negli esercizi.
+
+% =====================================================================
+\section{Flussi interni: moto laminare in un condotto circolare}
+\label{l1119:sec:poiseuille}
+
+Nell'equazione dell'energia in forma integrale (\cref{l1118:ris:energia}) c'è il termine $\hL$, le perdite di carico, che ora va quantificato. Le perdite di carico sono dovute allo scorrimento della corrente su una superficie solida, e quindi riguardano i \emph{flussi interni}, o \emph{moti in pressione}: l'acqua che scorre nelle tubazioni. Le tubazioni che si realizzano sono di solito a sezione circolare, con l'asse orizzontale o inclinato; la trattazione che segue riguarda un condotto ad asse orizzontale, di diametro $D$ e raggio $R_0$. L'obiettivo è ricavare il profilo di velocità e vedere se si avvicina al profilo uniforme che si è sempre ipotizzato.
+
+Il campo di velocità si potrebbe ottenere dalle equazioni di Navier--Stokes in coordinate polari. La professoressa ha preferito un altro approccio, che di fatto usa l'equazione della quantità di moto in forma differenziale: il \emph{metodo dei volumi elementari}. Le equazioni di Navier--Stokes verranno usate per il moto tra due lastre parallele.
+
+\begin{nota}
+Nella lezione del 4 novembre (\cref{l1104:sec:ns}) era stato annunciato che i moti di Poiseuille e di Couette sarebbero stati ricavati dalle equazioni di Navier--Stokes; per il condotto circolare la professoressa ha poi scelto il metodo dei volumi elementari.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\subsection{Moto pienamente sviluppato}
+\label{l1119:sec:sviluppato}
+
+Una condotta è di solito alimentata da un serbatoio, dove la velocità è molto bassa. All'uscita dal serbatoio il profilo di velocità è quanto di più vicino ci sia a un profilo uniforme; poi, mentre l'acqua scorre, si fanno sentire gli effetti delle pareti e il profilo si modifica, finché da una certa distanza $\LE$ in poi non cambia più, se non cambiano le condizioni al contorno (per esempio il livello nel serbatoio). Da $\LE$ in poi il moto si dice \emph{pienamente sviluppato} (\cref{l1119:fig:sviluppo}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \fill[acqua] (-2.2,-0.6) rectangle (0,2.2);
+  \draw[serbatoio] (-2.2,2.6) -- (-2.2,-0.6) -- (0,-0.6) -- (0,-0.5) (0,0.5) -- (0,2.6);
+  \draw[pelolibero] (-2.2,2.2) -- (0,2.2);
+  \pic at (-1.1,2.2) {pelo};
+  \fill[acqua] (0,-0.5) rectangle (8,0.5);
+  \draw[condotta] (0,0.5) -- (8,0.5) (0,-0.5) -- (8,-0.5);
+  \draw[asse] (-0.3,0) -- (8.3,0);
+  % profilo quasi uniforme all'imbocco
+  \draw[colQuota] (0.5,-0.5) -- (0.5,0.5);
+  \foreach \y in {-0.35,0,0.35} \draw[-{Stealth[length=1.5mm]}, colLam] (0.5,\y) -- (1.05,\y);
+  \draw[colLam, thick] (1.05,-0.5) -- (1.05,0.5);
+  % profili in sviluppo
+  \draw[colQuota] (2.2,-0.5) -- (2.2,0.5);
+  \draw[colLam, thick] (2.2,-0.5) .. controls (2.75,-0.42) and (2.85,-0.2) .. (2.85,0) .. controls (2.85,0.2) and (2.75,0.42) .. (2.2,0.5);
+  \draw[colQuota] (3.9,-0.5) -- (3.9,0.5);
+  \draw[colLam, thick] (3.9,-0.5) .. controls (4.6,-0.3) and (4.75,-0.1) .. (4.75,0) .. controls (4.75,0.1) and (4.6,0.3) .. (3.9,0.5);
+  % profilo sviluppato
+  \foreach \x in {5.8,7.1} {
+    \draw[colQuota] (\x,-0.5) -- (\x,0.5);
+    \draw[colLam, thick, domain=-0.5:0.5, samples=30, smooth, variable=\t] plot ({\x+0.9*(1-(\t/0.5)^2)}, \t);
+  }
+  \draw[quota] (0,-1.0) -- node[below, etichetta] {$\LE$} (5.3,-1.0);
+  \draw[richiamo] (5.3,-0.5) -- (5.3,-1.15);
+  \node[etichetta, align=center] at (6.7,1.0) {moto pienamente\\sviluppato};
+\end{tikzpicture}
+\caption{Sviluppo del profilo di velocità all'uscita da un serbatoio: quasi uniforme all'imbocco, si modifica per l'effetto delle pareti e oltre la lunghezza d'ingresso $\LE$ resta lo stesso.}
+\label{l1119:fig:sviluppo}
+\end{figure}
+
+La lunghezza d'ingresso non si ricava da una legge fisica: è una relazione empirica, ottenuta da moltissimi esperimenti su tubi a sezione circolare. In moto laminare
+\begin{equation}
+\frac{\LE}{D}=\num{0.065}\,\Rey ,
+\label{l1119:eq:LE}
+\end{equation}
+la stessa relazione richiamata il 25 novembre~\eqref{l1125:eq:LE}. Noti il numero di Reynolds e il diametro, $\LE$ dice a quale distanza dall'uscita dal serbatoio il profilo smette di cambiare. È dell'ordine dei centimetri o dei metri, mentre le tubazioni si estendono per centinaia di metri o per chilometri: nelle condotte il moto è quasi sempre pienamente sviluppato, e la trattazione che segue, che vale da $\LE$ in poi, descrive di fatto quello che succede.
+
+% ---------------------------------------------------------------------
+\subsection{Equilibrio di un volume elementare}
+\label{l1119:sec:equilibrio}
+
+\obiettivo{scrivere l'equilibrio di un piccolo cilindro di fluido e ricavarne un legame tra il gradiente di pressione lungo il condotto e la variazione della velocità con il raggio.}
+
+\passo{il volume elementare} Introduciamo un sistema di riferimento con l'asse $x$ orizzontale, lungo l'asse del condotto, e $z$ verticale, e dentro il fluido isoliamo un piccolo cilindro coassiale al condotto, di raggio $r$ (misurato dall'asse) e lunghezza $\dif x$ (\cref{l1119:fig:elemento}). Le forze sul cilindro vanno uguagliate ai due integrali del bilancio della quantità di moto, cioè alla variazione di quantità di moto.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={8}{1.1}};
+  \draw[asse] (-0.5,0) -- (8.5,0);
+  % volume elementare
+  \fill[acqua!60!colLam!35] (3.4,-0.45) rectangle (4.6,0.45);
+  \draw[thick] (3.4,0.45) -- (4.6,0.45) (3.4,-0.45) -- (4.6,-0.45);
+  \draw[thick] (3.4,0) ellipse (0.12 and 0.45);
+  \draw[thick] (4.6,0.45) arc[start angle=90, end angle=-90, x radius=0.12, y radius=0.45];
+  \draw[thick, dashed] (4.6,0.45) arc[start angle=90, end angle=270, x radius=0.12, y radius=0.45];
+  % forze
+  \draw[forza] (2.0,0.15) -- (3.3,0.15) node[pos=0.15, above, font=\small] {$p\,\dif A$};
+  \draw[forza] (6.0,0.15) -- (4.75,0.15) node[pos=0.15, above, font=\small] {$(p+\dif p)\,\dif A$};
+  \foreach \x in {3.6,4.0,4.4} {
+    \draw[-{Stealth[length=1.6mm]}, colTur, thick] (\x+0.15,0.6) -- (\x-0.15,0.6);
+    \draw[-{Stealth[length=1.6mm]}, colTur, thick] (\x+0.15,-0.6) -- (\x-0.15,-0.6);
+  }
+  \node[font=\small, text=colTur] at (4.0,0.85) {$\tau$};
+  \draw[quota] (3.4,-0.85) -- node[below, etichetta] {$\dif x$} (4.6,-0.85);
+  \draw[quota] (4.0,0) -- node[right, etichetta] {$r$} (4.0,0.45);
+  \draw[quota] (8.4,0) -- node[right, etichetta] {$R_0$} (8.4,1.1);
+  \begin{scope}[shift={(-0.6,-1.6)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.7) node[above, etichetta] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Volume elementare cilindrico di raggio $r$ e lunghezza $\dif x$ nel condotto di raggio $R_0$, con le forze di pressione sulle due basi e lo sforzo tangenziale $\tau$ sulla superficie laterale, opposto al moto.}
+\label{l1119:fig:elemento}
+\end{figure}
+
+\passo{le forze di pressione} Sulla faccia d'ingresso, di area $\dif A=\pi r^2$, agisce una forza di pressione compressiva $p\,\dif A$, diretta come $x$. Sulla faccia d'uscita agisce, anch'essa compressiva e quindi diretta nel verso opposto, $(p+\dif p)\,\dif A$: la pressione è aumentata della variazione $\dif p$ nello spostamento $\dif x$, e l'area è la stessa. Come in idrostatica, la forza su ciascuna faccia è la pressione nel baricentro della faccia per l'area.
+
+\passo{lo sforzo tangenziale} Le perdite di carico sono legate alla viscosità, che ostacola lo scorrimento reciproco delle masse di fluido e quello del fluido sulla superficie solida (la condizione di aderenza). Sulla superficie laterale del cilindro agisce quindi uno sforzo di taglio $\tau$, che compare qui per la prima volta: finora si era sempre considerato il fluido ideale. Lo sforzo si oppone allo spostamento del cilindretto, quindi è diretto nel verso opposto a $x$, ed è distribuito su tutta la superficie laterale $2\pi r\,\dif x$.
+
+\passo{l'equilibrio} Da $\LE$ in poi il profilo di velocità non cambia lungo $x$, quindi il fluido non accelera: la variazione di quantità di moto, al secondo membro, è nulla. Il peso è verticale e non entra nella proiezione su $x$, che è
+\begin{equation}
+p\,\dif A-(p+\dif p)\,\dif A-\tau\,2\pi r\,\dif x=0 .
+\label{l1119:eq:equilibrio}
+\end{equation}
+
+\passo{il legame con la velocità} Per un fluido che scorre su una parete, con l'asse $y$ uscente dalla parete, $\tau=\mu\,\dif u/\dif y$. Qui la coordinata radiale $r$ parte dall'asse ed è diretta verso la parete, nel verso opposto a $y$, quindi
+\begin{equation}
+\tau=-\mu\,\frac{\dif u}{\dif r}.
+\label{l1119:eq:tau}
+\end{equation}
+Sostituendo nella~\eqref{l1119:eq:equilibrio}, i termini $p\,\dif A$ si elidono e resta
+\begin{equation}
+-\dif p\,\pi r^{2}+2\pi r\,\dif x\,\mu\,\frac{\dif u}{\dif r}=0
+\quad\Longrightarrow\quad
+\frac{\dif p}{\dif x}=\frac{2\mu}{r}\,\frac{\dif u}{\dif r}.
+\label{l1119:eq:dpdx}
+\end{equation}
+
+\begin{correzione}{N2, N3}
+Negli appunti la seconda riga è scritta $p\,\dif A-p\,\dif A-\dif p\,\dif A-2\pi r\,\dif x-\mu\,\dif u/\dif r$, con un meno al posto del prodotto $2\pi r\,\dif x\,(-\mu\,\dif u/\dif r)$ (N2), e la riga successiva $\dif p\,\pi r^2=(2\mu/r)\,\dif u/\dif r$, dove manca il fattore $\dif x$ e la $r$ è già divisa (N3). La forma ottenuta subito dopo, $\dif p/\dif x=(2\mu/r)\,\dif u/\dif r$, è corretta.
+\end{correzione}
+
+\begin{osservazione}
+Uno studente ha chiesto perché l'area della faccia è $\pi r^2$ e non si integra su anelli di area $2\pi r\,\dif r$. L'integrale su anelli serve quando la grandezza cambia con $r$, come succederà per la portata. Per la forza di pressione basta la pressione nel baricentro della faccia per l'area. Il termine $\dif p$ è la variazione di pressione lungo $x$, non lungo $r$; la derivata che compare è quindi, a rigore, una derivata parziale rispetto a $x$, che si può scrivere come rapporto incrementale tra due sezioni.
+\end{osservazione}
+
+% ---------------------------------------------------------------------
+\subsection{Profilo di velocità}
+\label{l1119:sec:profilo}
+
+\obiettivo{ricavare dalla~\eqref{l1119:eq:dpdx} la velocità $u$ in funzione di $r$.}
+
+\passo{la separazione delle variabili} Portiamo $\dif u$ da una parte e $r\,\dif r$ dall'altra e integriamo:
+\begin{equation}
+\int 2\mu\,\dif u=\int\frac{\dif p}{\dif x}\,r\,\dif r .
+\end{equation}
+\passo{il gradiente di pressione è costante sulla sezione} Le traiettorie delle particelle sono rettilinee, e con il diametro costante questo è garantito: allora l'altezza piezometrica non cambia sulla sezione (\cref{l1028:ris:normale}). Il gradiente $\dif p/\dif x$ equivale a $\dfrac{\dif}{\dif x}(p+\gamma z)$, perché lungo l'asse, orizzontale, la quota non cambia; è quindi $\gamma$ per il gradiente dell'altezza piezometrica, lo stesso per tutti gli $r$, e si porta fuori dall'integrale:
+\begin{equation}
+2\mu\,u=\frac{\dif p}{\dif x}\,\frac{r^{2}}{2}+c .
+\end{equation}
+\passo{la condizione al contorno} La costante si ricava dalla condizione di aderenza: alla parete, cioè per $r=R_0$, la velocità è nulla, quindi $0=\dfrac{\dif p}{\dif x}\,\dfrac{R_0^{2}}{2}+c$. Sostituendo $c$:
+
+\begin{risultato}[label=l1119:ris:profilo]{profilo di velocità del moto laminare in un condotto circolare}
+\begin{equation}
+u(r)=\frac{1}{2\mu}\,\frac{\dif p}{\dif x}\left(\frac{r^{2}}{2}-\frac{R_0^{2}}{2}\right)
+=\frac{1}{4\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert\left(R_0^{2}-r^{2}\right).
+\label{l1119:eq:profilo}
+\end{equation}
+Il profilo è una parabola, nulla per $r=\pm R_0$ e massima sull'asse. È il \emph{moto alla Poiseuille}.
+\end{risultato}
+
+La seconda forma usa il fatto, dimostrato più avanti (\cref{l1119:sec:portata}), che $\dif p/\dif x<0$.
+
+\textbf{Non è un moto uniforme.} Finora abbiamo sempre rappresentato il moto con un profilo piatto, la stessa velocità in tutti i punti della sezione. Il moto laminare in un condotto è molto lontano da quell'ipotesi.
+
+
+\begin{professore}
+Questo moto è uniforme? Io direi di no: il moto uniforme lo abbiamo sempre rappresentato con un profilo piatto. Questo, che si sviluppa in condizioni di moto laminare, sicuramente non soddisfa le ipotesi che abbiamo adottato fino ad adesso.
+\end{professore}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \draw[parete] (-0.3,1.5) -- (5.5,1.5) (-0.3,-1.5) -- (5.5,-1.5);
+  \fill[pattern=north east lines, pattern color=colQuota] (-0.3,1.5) rectangle (5.5,1.7) (-0.3,-1.7) rectangle (5.5,-1.5);
+  \draw[asse] (-0.5,0) -- (5.8,0);
+  \draw[colQuota] (0.5,-1.5) -- (0.5,1.5);
+  \draw[colLam, thick, domain=-1.5:1.5, samples=40, smooth] plot ({0.5+3.6*(1-(\x/1.5)^2)}, \x);
+  \foreach \y in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}
+    \draw[-{Stealth[length=1.6mm]}, colLam] (0.5,\y) -- ({0.5+3.6*(1-(\y/1.5)^2)-0.03},\y);
+  \draw[colTur, thick, dashed] (2.3,-1.5) -- (2.3,1.5);
+  \node[etichetta, text=colTur, below] at (2.3,-1.7) {$V=u_{\max}/2$};
+  \node[etichetta, text=colLam, above right] at (4.1,0.05) {$u_{\max}$};
+  \draw[quota] (5.2,0) -- node[right, etichetta] {$R_0$} (5.2,1.5);
+  \draw[freccia] (-0.2,0) -- (-0.2,0.9) node[above, etichetta] {$r$};
+\end{tikzpicture}
+\caption{Profilo parabolico del moto alla Poiseuille. La velocità media (tratteggiata) è metà della velocità massima, che si ha sull'asse.}
+\label{l1119:fig:parabola}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Portata e velocità media}
+\label{l1119:sec:portata}
+
+\obiettivo{calcolare la portata e la velocità media, e confrontarle con la velocità massima.}
+
+\passo{la portata come somma di corone circolari} Il profilo è assialsimmetrico: comunque si tagli la sezione con un piano per l'asse si trova la stessa parabola, e tutti i punti alla stessa distanza dal centro hanno la stessa velocità. La portata è l'integrale della velocità sull'area. Fin qui l'abbiamo calcolata come prodotto di una velocità uniforme per l'area; ora la velocità cambia con $r$, e sommiamo il contributo di ciascuna corona circolare di area $2\pi r\,\dif r$, con la sua velocità, da $0$ a $R_0$:
+\begin{equation}
+\begin{split}
+Q&=\int_A u\,\dif A=\int_0^{R_0}\frac{1}{2\mu}\,\frac{\dif p}{\dif x}\left(\frac{r^{2}}{2}-\frac{R_0^{2}}{2}\right)2\pi r\,\dif r
+=\frac{\pi}{\mu}\,\frac{\dif p}{\dif x}\int_0^{R_0}\left(\frac{r^{3}}{2}-\frac{R_0^{2}\,r}{2}\right)\dif r\\
+&=\frac{\pi}{\mu}\,\frac{\dif p}{\dif x}\left[\frac{r^{4}}{8}-\frac{R_0^{2}\,r^{2}}{4}\right]_0^{R_0}
+=\frac{\pi}{\mu}\,\frac{\dif p}{\dif x}\left(\frac{R_0^{4}}{8}-\frac{R_0^{4}}{4}\right)
+=\frac{\pi}{\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{R_0^{4}}{8}.
+\end{split}
+\label{l1119:eq:portata}
+\end{equation}
+
+\begin{correzione}{N4}
+Negli appunti il modulo $\lvert\dif p/\dif x\rvert$ compare già davanti a $(R_0^4/8-R_0^4/4)$, che è negativo: così la portata risulterebbe negativa. Il modulo va introdotto solo dopo aver svolto la parentesi, come sopra.
+\end{correzione}
+
+\passo{il segno del gradiente} Prendiamo due punti sull'asse del condotto e scriviamo tra loro l'equazione dell'energia. L'area è costante, quindi anche la velocità; i punti sono alla stessa quota. Per un fluido ideale risulterebbe $p_1=p_2$; aggiungendo le perdite di carico, positive per definizione, $p_1>p_2$. Il fluido non guadagna energia: al più la conserva, e in un fluido reale la perde. Quindi $\dif p/\dif x<0$, e per avere una portata positiva si scrive il modulo.
+
+\passo{velocità media e velocità massima} La velocità media è il rapporto tra portata e area:
+\begin{equation}
+V=\frac{Q}{A}=\frac{\dfrac{\pi}{\mu}\left\lvert\dfrac{\dif p}{\dif x}\right\rvert\dfrac{R_0^{4}}{8}}{\pi R_0^{2}}
+=\frac{1}{\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{R_0^{2}}{8}.
+\label{l1119:eq:Vmedia}
+\end{equation}
+La velocità massima si ha sull'asse, ponendo $r=0$ nella~\eqref{l1119:eq:profilo}:
+\begin{equation}
+u_{\max}=\frac{1}{\mu}\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{R_0^{2}}{4}
+\quad\Longrightarrow\quad
+u_{\max}=2\,V .
+\label{l1119:eq:umax}
+\end{equation}
+Vale solo per il moto alla Poiseuille (\cref{l1119:fig:parabola}).
+
+\begin{osservazione}
+Il risultato è utile soprattutto negli esperimenti. Per ricostruire il profilo di velocità in una condotta si usa un tubo di Pitot, con accanto una presa statica: l'apertura del Pitot è un punto di ristagno e dà la velocità in quella posizione, e spostandolo lungo il diametro si misura il profilo punto per punto. In moto laminare basta invece una misura sull'asse: la velocità media è metà di quella massima, e con la velocità media si calcola la portata, $Q=AV$. In laboratorio si misurerà il campo di velocità punto per punto in un canale.
+\end{osservazione}
+
+% ---------------------------------------------------------------------
+\subsection{Caduta di pressione e sforzo a parete}
+\label{l1119:sec:caduta}
+
+Tutto questo serve a quantificare $\hL$. Per un condotto orizzontale a sezione costante, nel carico totale $H=z+p/\gamma+V^2/2g$ la quota non cambia e la velocità è costante: la perdita di carico è dovuta solo alla variazione di pressione,
+\begin{equation}
+\hL=\frac{\Delta p}{\gamma}.
+\end{equation}
+Tra due sezioni a distanza $L$, entrambe oltre $\LE$, si sostituisce nella~\eqref{l1119:eq:Vmedia} il gradiente con il rapporto incrementale, $\lvert\dif p/\dif x\rvert=\Delta p/L$, e si ottiene la caduta di pressione, anche in funzione del diametro ($R_0=D/2$):
+\begin{equation}
+\Delta p=\frac{8\,\mu\,V L}{R_0^{2}}=\frac{32\,\mu\,V L}{D^{2}} .
+\label{l1119:eq:hagen}
+\end{equation}
+Note la viscosità del fluido, il diametro e la velocità media, la caduta di pressione su una lunghezza $L$ è nota. È la relazione che useremo nel viscosimetro a capillare (\cref{l1119:es:viscosimetro}).
+
+Dal profilo~\eqref{l1119:eq:profilo} si ricava anche lo sforzo tangenziale, con la~\eqref{l1119:eq:tau}:
+\begin{equation}
+\tau=-\mu\,\frac{\dif u}{\dif r}=-\mu\,\frac{1}{2\mu}\,\frac{\dif p}{\dif x}\,\frac{2r}{2}=\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{r}{2}.
+\end{equation}
+Lo sforzo cresce linearmente da zero sull'asse fino alla parete. Lo sforzo che interessa di più è quello a parete, $\tau_0=\tau(R_0)$, perché le perdite di carico nascono dalla resistenza che la superficie solida oppone alla corrente:
+\begin{equation}
+\tau_0=\left\lvert\frac{\dif p}{\dif x}\right\rvert\frac{R_0}{2}
+\quad\Longrightarrow\quad
+\Delta p=\frac{2\,\tau_0\,L}{R_0}.
+\label{l1119:eq:tau0}
+\end{equation}
+
+% ---------------------------------------------------------------------
+\subsection{Coefficiente di frizione e formula di Darcy--Weisbach}
+\label{l1119:sec:darcy}
+
+\obiettivo{scrivere la caduta di pressione con un coefficiente adimensionale, il coefficiente di frizione, e trovarne il valore in moto laminare.}
+
+\passo{la definizione} Una volta determinato $\tau_0$ introduciamo il coefficiente di frizione.
+
+\begin{definizione}[label=l1119:def:f]{coefficiente di frizione}
+\begin{equation}
+f=\frac{\tau_0}{\frac{1}{8}\,\rho\,V^{2}} .
+\label{l1119:eq:f}
+\end{equation}
+\end{definizione}
+
+È adimensionale. Lo sforzo è una forza su una superficie, $[\tau_0]=MLT^{-2}/L^{2}=ML^{-1}T^{-2}$; il denominatore ha le dimensioni $[\rho V^{2}]=ML^{-3}\cdot L^{2}T^{-2}=ML^{-1}T^{-2}$, le stesse. Il coefficiente di frizione caratterizza le perdite di carico in una condotta.
+
+\passo{la caduta di pressione in funzione di $f$} Per far comparire $f$ nella~\eqref{l1119:eq:tau0} moltiplichiamo e dividiamo per $\tfrac18\rho V^{2}$, e si scrive $R_0=D/2$:
+\begin{equation}
+\Delta p=\frac{2L}{R_0}\,\frac{\tau_0}{\frac18\rho V^{2}}\,\frac18\rho V^{2}=\frac{2L}{R_0}\,f\,\frac{\rho V^{2}}{8}=f\,\frac{L}{D}\,\frac{\rho V^{2}}{2}.
+\end{equation}
+Dividendo per $\gamma=\rho g$ si ottiene la perdita di carico.
+
+\begin{risultato}[label=l1119:ris:darcy]{formula di Darcy--Weisbach}
+\begin{equation}
+\hL=\frac{\Delta p}{\gamma}=f\,\frac{L}{D}\,\frac{V^{2}}{2g}.
+\label{l1119:eq:darcy}
+\end{equation}
+\end{risultato}
+
+Negli appunti la formula è riquadrata e segnata come importantissima: si userà moltissimo, ed è la stessa del 25 novembre~\eqref{l1125:eq:darcy}. Mette in relazione le perdite di carico con il coefficiente di frizione e con il carico cinetico $V^2/2g$. Le perdite sono tanto maggiori quanto più lunga è la condotta, cioè quanto più lungo è il percorso, e inversamente proporzionali al diametro: con un diametro più grande il fluido incontra una resistenza minore.
+
+\begin{correzione}{N5}
+Negli appunti l'ultimo passaggio prima del riquadro è $\Delta p=\dots=f\,\dfrac LD\,\dfrac{V^2}{2}\,\rho\cdot\dfrac1\gamma$: il fattore $1/\gamma$ è già la divisione che porta a $\hL$, non fa parte di $\Delta p$ (in aula la professoressa lo ha precisato rispondendo a una domanda).
+\end{correzione}
+
+\passo{il coefficiente in moto laminare} La formula di Darcy--Weisbach non dice ancora quanto vale $f$. In moto laminare lo ricaviamo uguagliando le due espressioni della caduta di pressione, la~\eqref{l1119:eq:darcy} moltiplicata per $\gamma$ e la~\eqref{l1119:eq:hagen}:
+\begin{equation}
+\rho g\,f\,\frac{L}{D}\,\frac{V^{2}}{2g}=\frac{32\,\mu\,V L}{D^{2}}
+\quad\Longrightarrow\quad
+f\,\frac{\rho V}{2}=\frac{32\,\mu}{D}
+\quad\Longrightarrow\quad
+f=\frac{64\,\mu}{\rho V D}=\frac{64}{\Rey}.
+\label{l1119:eq:f-laminare}
+\end{equation}
+
+\begin{professore}
+Capite la potenza di questo risultato? Se in un condotto l'acqua scorre in condizioni di moto laminare, posso quantificare le perdite di carico calcolando il numero di Reynolds e il coefficiente di frizione come 64 diviso Reynolds.
+\end{professore}
+
+Il moto laminare però in una condotta capita di rado, e con questo risultato da solo ci si fa poco; nella lezione successiva si vedrà che cosa succede in moto turbolento (\cref{l1125:cap}).
+
+% =====================================================================
+\section{Esercizi}
+\label{l1119:sec:esercizi}
+
+La lezione si chiude con due esercizi: un viscosimetro a capillare, che usa la legge di Hagen--Poiseuille appena ricavata, e un venturimetro, esercizio veloce sul teorema di Bernoulli.
+
+% ---------------------------------------------------------------------
+\subsection{Viscosimetro a capillare}
+\label{l1119:sec:viscosimetro}
+
+\begin{esempio}[label=l1119:es:viscosimetro]{viscosità dell'acqua con un capillare}
+\consegna{1119-viscosimetro}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  % serbatoio
+  \fill[acqua] (-3.2,0) rectangle (0,3);
+  \draw[serbatoio] (-3.2,0) -- (0,0) -- (0,0.32);
+  \draw[serbatoio] (0,0.48) -- (0,3.5);
+  \draw[pelolibero] (-3.2,3) -- (0,3);
+  \pic at (-1.6,3) {pelo};
+  \node[sezione, label={[font=\small]above right:1}] at (-0.8,3) {};
+  \node[font=\small, text=acquascura!80!black] at (-1.6,1.4) {acqua};
+  % capillare
+  \fill[acqua] (0,0.32) rectangle (5,0.48);
+  \draw[parete] (0,0.32) -- (5,0.32) (0,0.48) -- (5,0.48);
+  \draw[asse] (-0.4,0.4) -- (5.3,0.4);
+  \node[sezione, label={[font=\small]below:2}] at (0.15,0.4) {};
+  % quote
+  \draw[quota] (0.55,3) -- node[right, etichetta] {\qty{2}{\metre}} (0.55,0.48);
+  \draw[richiamo] (0,3) -- (0.75,3);
+  \draw[quota] (0,1.0) -- node[above, etichetta] {$L=\qty{1,2}{\metre}$} (5,1.0);
+  \draw[freccia] (3.6,-0.4) node[below, etichetta] {$D=\qty{1}{\milli\metre}$} -- (3.6,0.3);
+  % getto e cilindro graduato
+  \draw[acquascura, thick] (5,0.4) .. controls (5.6,0.4) and (5.85,0) .. (5.9,-0.9);
+  \fill[acqua] (5.45,-1.9) rectangle (6.35,-1.35);
+  \draw[thick] (5.45,-0.7) -- (5.45,-1.9) -- (6.35,-1.9) -- (6.35,-0.7);
+  \foreach \y in {-1.75,-1.6,...,-0.85} \draw[thin] (6.35,\y) -- (6.2,\y);
+  \node[etichetta, align=left, anchor=west] at (6.6,-1.3) {$\mathcal{V}=\qty{6600}{\milli\metre\cubed}$\\in $t=\qty{10}{\second}$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: la sezione 1 è sul pelo libero, la sezione 2 all'imbocco del capillare.}
+\label{l1119:fig:viscosimetro}
+\end{minipage}\end{center}
+
+\textbf{Strategia.} La legge di Hagen--Poiseuille~\eqref{l1119:eq:hagen} lega la caduta di pressione nel capillare alla velocità media e alla viscosità. La velocità viene dal volume raccolto, la caduta di pressione da Bernoulli tra il pelo libero e l'imbocco del capillare: resta come incognita solo $\mu$. Alla fine controlliamo che le ipotesi della legge siano rispettate.
+
+\obiettivo{ricavare $\mu$ dalla portata misurata e dalla caduta di pressione nel capillare, poi controllare il regime di moto e calcolare la perdita di carico.}
+
+\passo{la portata e la velocità media} La portata si misura con il \emph{metodo volumetrico}: si raccoglie all'uscita un volume noto e si misura il tempo che serve a riempirlo, come si farà in laboratorio.
+\begin{gather}
+Q=\frac{\mathcal{V}}{t}=\frac{\num{6600e-9}}{10}\,\unit{\cubic\metre\per\second}\simeq\qty{6.6e-7}{\cubic\metre\per\second},
+\\
+V=\frac{Q}{A}=\frac{4Q}{\pi D^{2}}=\frac{4\cdot\num{6.6e-7}}{\pi\,(\num{1e-3})^{2}}\,\unit{\metre\per\second}\simeq\qty{0.84}{\metre\per\second}.
+\end{gather}
+
+\passo{la pressione all'imbocco} A rigore l'acqua nel serbatoio non è in quiete, perché si muove verso l'imbocco: per questo non usiamo la legge di Stevino ma Bernoulli, tra il pelo libero (1), dove $p_1=0$ e $V_1\simeq0$, e l'imbocco del capillare (2), dove la velocità è già $V_2=V$:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}
+\quad\Longrightarrow\quad
+p_2=(z_1-z_2)\,\gamma-\frac{V_2^{2}}{2g}\,\rho g .
+\label{l1119:eq:visc-p2}
+\end{equation}
+Con $z_1-z_2=\qty{2}{\metre}$ otteniamo $p_2=\num{19620}-\num{353}\simeq\qty{19267}{\pascal}$. Il termine cinetico, circa \qty{353}{\pascal} contro circa \qty{20000}{\pascal} della parte idrostatica, è piccolo: con Stevino il risultato cambierebbe poco. Allo sbocco la pressione è quella atmosferica, quindi lungo il capillare la caduta di pressione vale $\Delta p=p_2$.
+
+\passo{la viscosità} Dalla legge di Hagen--Poiseuille~\eqref{l1119:eq:hagen}:
+\begin{equation}
+\Delta p=32\,\mu\,\frac{V L}{D^{2}}
+\quad\Longrightarrow\quad
+\mu=\frac{\Delta p}{32}\,\frac{D^{2}}{V L}=\frac{\num{19267}\cdot(\num{1e-3})^{2}}{32\cdot\num{0.84}\cdot\num{1.2}}\,\unit{\pascal\second}\simeq\qty{6.0e-4}{\pascal\second}.
+\label{l1119:eq:visc-mu}
+\end{equation}
+
+\passo{la verifica del regime e della lunghezza d'ingresso} La legge di Hagen--Poiseuille vale per moto laminare pienamente sviluppato; con $\mu$ noto possiamo controllare che lo sia:
+\begin{gather}
+\Rey=\frac{\rho V D}{\mu}=\frac{1000\cdot\num{0.84}\cdot\num{1e-3}}{\num{6.0e-4}}\simeq\num{1400},
+\\
+\LE=\num{0.065}\,\Rey\,D=\num{0.065}\cdot\num{1400}\cdot\qty{1e-3}{\metre}\simeq\qty{91}{\milli\metre}.
+\end{gather}
+Il numero di Reynolds è sotto il valore critico di circa 2000 dei tubi in condizioni standard, quindi il moto è laminare, come si era supposto. In un tubo perfettamente liscio il Reynolds critico salirebbe a \num{15000}--\num{20000}, perché la transizione è legata alle asperità della parete. La lunghezza d'ingresso è meno di un decimo di $L$: sulla quasi totalità del capillare il moto è pienamente sviluppato e la~\eqref{l1119:eq:visc-mu} si può usare.
+
+\textbf{E se il valore di $\mu$ non fosse preciso?} (domanda fatta in aula) La conclusione sul regime non cambia. La velocità viene dalla misura della portata, non da $\mu$: un errore sulla viscosità sposta $\Rey$ solo in proporzione inversa. Per avere $\Rey\simeq\num{2000}$ servirebbe $\mu\simeq\qty{4.2e-4}{\pascal\second}$, un valore che l'acqua raggiunge solo sopra i \qty{65}{\degreeCelsius} circa; con il valore tabulato a \qty{20}{\degreeCelsius}, \qty{1.0e-3}{\pascal\second}, $\Rey$ scenderebbe addirittura a circa \num{840}. La professoressa ha aggiunto la ragione fisica: in un capillare di un millimetro le velocità sono basse e gli sforzi viscosi prevalgono sull'inerzia, quindi il numero di Reynolds resta piccolo.
+
+\passo{la perdita di carico} Con $f=64/\Rey$~\eqref{l1119:eq:f-laminare} nella formula di Darcy--Weisbach:
+\begin{equation}
+\hL=\frac{64}{\Rey}\,\frac{L}{D}\,\frac{V^{2}}{2g}=\frac{64}{1400}\cdot\frac{\num{1.2}}{\num{1e-3}}\cdot\frac{\num{0.84}^{2}}{2\cdot\num{9.81}}\,\unit{\metre}\simeq\qty{1.97}{\metre}.
+\end{equation}
+
+\textbf{Dove finiscono i due metri.} Il fluido esce a pressione atmosferica, e quasi tutto il carico iniziale si perde nel tubo: dei \qty{2}{\metre} disponibili, circa \qty{1.96}{\metre} si dissipano per attrito nel capillare, e i restanti \qty{0.036}{\metre} diventano energia cinetica del getto ($V^2/2g$). Per questo trascurare il termine cinetico cambia poco il risultato.
+
+\begin{correzione}{V1 della verifica del 25/11}
+Negli appunti $\mu=\qty{6.1e-4}{\pascal\second}$: è il valore che si ottiene ponendo $\Delta p=\gamma(z_1-z_2)=\qty{19620}{\pascal}$, cioè trascurando il termine cinetico che pure compare nella~\eqref{l1119:eq:visc-p2}. Con $p_2=\qty{19267}{\pascal}$ risulta $\mu\simeq\qty{6.0e-4}{\pascal\second}$. La differenza è inferiore al \qty{2}{\percent} e $\Rey\simeq\num{1.4e3}$ in entrambi i casi.
+\end{correzione}
+
+\begin{correzione}{V2 della verifica del 25/11}
+Negli appunti $\hL=\num{1935e-3}\simeq\qty{1.9}{\metre}$: con i numeri scritti il prodotto vale \qty{1.97}{\metre}. Il risultato si controlla con l'equazione dell'energia tra imbocco e sbocco del capillare, orizzontale e a sezione costante: $\hL=p_2/\gamma=\num{19267}/\num{9810}\simeq\qty{1.96}{\metre}$.
+\end{correzione}
+\end{esempio}
+
+% ---------------------------------------------------------------------
+\subsection{Venturimetro}
+\label{l1119:sec:venturi}
+
+\begin{esempio}[label=l1119:es:venturi]{portata misurata con un venturimetro}
+\consegna{1119-venturi}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,-0.9) -- (3,-0.9) -- (4.6,-0.5) -- (7.2,-0.5) -- (7.2,0.5) -- (4.6,0.5) -- (3,0.9) -- (0,0.9) -- cycle;
+  \draw[condotta] (0,0.9) -- (3,0.9) -- (4.6,0.5) -- (7.2,0.5);
+  \draw[condotta] (0,-0.9) -- (3,-0.9) -- (4.6,-0.5) -- (7.2,-0.5);
+  \draw[asse] (-0.3,0) -- (7.5,0);
+  \node[sezione, label={[font=\small]below:1}] at (1.6,0) {};
+  \node[sezione, label={[font=\small]below:2}] at (5.6,0) {};
+  \pic at (1.6,0.9) {manometro};
+  \pic at (5.6,0.5) {manometro};
+  \node[etichetta, anchor=south] at (1.6,1.7) {$p_1=\qty{430}{\kilo\pascal}$};
+  \node[etichetta, anchor=south] at (5.6,1.3) {$p_2=\qty{120}{\kilo\pascal}$};
+  \draw[quota] (0.6,-0.9) -- node[right, etichetta, fill=acqua, inner sep=1pt, pos=0.75] {$D$} (0.6,0.9);
+  \draw[quota] (6.6,-0.5) -- node[right, etichetta, fill=acqua, inner sep=1pt, pos=0.75] {$d$} (6.6,0.5);
+  \draw[flusso] (-1.3,0) -- (-0.4,0) node[midway, above, etichetta] {$Q$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: sezione 1 nel tratto di diametro $D$, sezione 2 nel tratto ristretto di diametro $d$.}
+\label{l1119:fig:venturi}
+\end{minipage}
+\end{center}
+
+\textbf{Come è fatto.} Il convergente porta dolcemente il diametro da \qty{70}{\milli\metre} a \qty{40}{\milli\metre}. Il divergente che riporta al diametro grande va fatto con ancora più cura, perché lì il fluido tende a staccarsi dalle pareti: si formano vortici e nascono perdite di carico che il calcolo non considera.
+
+\textbf{Strategia.} La condotta è orizzontale, quindi con Bernoulli la differenza di pressione tra le due sezioni si traduce tutta in differenza di energia cinetica. La continuità lega le due velocità, e resta una sola incognita, la velocità a monte; da questa la portata.
+
+\obiettivo{ricavare la portata dalla differenza tra le due pressioni lette.}
+
+\passo{le ipotesi} Bernoulli richiede tre ipotesi: moto stazionario, densità costante, fluido inviscido, cioè nessuna perdita di carico tra 1 e 2. La densità costante è più restrittiva del flusso incomprimibile. Incomprimibile vuol dire che la derivata sostanziale della densità è nulla, cioè che la densità si conserva lungo una traiettoria; tra traiettorie diverse però può cambiare, come nell'atmosfera stratificata, dove la densità cambia con la quota. Nella dimostrazione di Bernoulli la densità entra ed esce dalle derivate, quindi deve essere costante.
+
+\passo{la continuità} Con la densità costante l'equazione di continuità in forma locale si riduce a
+\begin{equation}
+\frac{D\rho}{Dt}=\frac{\partial\rho}{\partial t}+u\frac{\partial\rho}{\partial x}+v\frac{\partial\rho}{\partial y}+w\frac{\partial\rho}{\partial z}=0,
+\end{equation}
+e in forma integrale alla conservazione della portata in volume tra le due sezioni:
+\begin{equation}
+Q=A_1V_1=A_2V_2
+\quad\Longrightarrow\quad
+V_2=\frac{A_1}{A_2}\,V_1=\frac{\pi D^{2}}{4}\cdot\frac{4}{\pi d^{2}}\,V_1=\left(\frac{D}{d}\right)^{2}V_1 .
+\label{l1119:eq:venturi-cont}
+\end{equation}
+
+\passo{Bernoulli tra 1 e 2} I manometri non devono stare esattamente sui punti della traiettoria scelta: in un fluido perfetto, su una sezione con traiettorie rettilinee, l'altezza piezometrica è la stessa in tutti i punti, e la pressione letta alla parete vale anche sull'asse. Scriviamo Bernoulli tra 1 e 2 lungo l'asse, con $z_1=z_2$, ed eliminiamo $V_2$ con la~\eqref{l1119:eq:venturi-cont}:
+\begin{equation}
+\frac{V_1^{2}}{2g}-\left(\frac{D}{d}\right)^{4}\frac{V_1^{2}}{2g}=\frac{p_2-p_1}{\gamma}
+\quad\Longrightarrow\quad
+V_1=\sqrt{\frac{2\,(p_1-p_2)}{\rho\left[\left(D/d\right)^{4}-1\right]}} .
+\label{l1119:eq:venturi-V1}
+\end{equation}
+
+\passo{i numeri} Con $(D/d)^4=\num{1.75}^4\simeq\num{9.38}$ e, per l'acqua, $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$:
+\begin{equation}
+V_1=\sqrt{\frac{2\cdot\num{310000}}{1000\cdot\num{8.38}}}\,\unit{\metre\per\second}\simeq\qty{8.60}{\metre\per\second},
+\qquad
+Q=V_1A_1=\num{8.60}\cdot\frac{\pi\cdot\num{0.07}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.0331}{\cubic\metre\per\second}.
+\end{equation}
+
+\begin{correzione}{V3 e N1--N3 della verifica del 25/11}
+Negli appunti la formula di $V_1$ è scritta senza radice quadrata, $V_1=2g\Delta p/[\gamma(1-(D/d)^4)]$; il valore finale di $Q$ è però quello corretto, quindi nel calcolo la radice è stata usata. Ho scritto la~\eqref{l1119:eq:venturi-V1} con $p_1-p_2$ e $(D/d)^4-1$, entrambi positivi, invece di $\Delta p=p_2-p_1$ e $1-(D/d)^4$, entrambi negativi. Nel rapporto delle aree mancava il fattore 4 al numeratore del secondo termine; nella derivata materiale il primo termine è $\partial\rho/\partial t$.
+\end{correzione}
+
+\begin{nota}
+Gli appunti non dicono quale sia il fluido. Il risultato $Q=\qty{0.0331}{\cubic\metre\per\second}$ si ottiene con $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$, quindi è acqua. Nella sezione ristretta la velocità è $V_2=(D/d)^2V_1\simeq\qty{26.3}{\metre\per\second}$.
+\end{nota}
+\end{esempio}
+
+\begin{esame}
+Il venturimetro è stato proposto come esercizio veloce su Bernoulli: ``sicuramente Bernoulli sarà presente anche nel secondo esonero''. La cosa più importante è ricordare le ipotesi e partire dall'equazione di Bernoulli, semplificando dove si può.
+\end{esame}
+
+\begin{daverificare}
+Nella registrazione la pressione nella sezione ristretta del venturimetro è dettata come ``1200 kPa''; negli appunti è \qty{120}{\kilo\pascal}, ed è con questo valore che torna $Q=\qty{0.0331}{\cubic\metre\per\second}$.
+\end{daverificare}

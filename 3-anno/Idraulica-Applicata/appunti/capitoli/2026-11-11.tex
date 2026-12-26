@@ -1,0 +1,489 @@
+% =====================================================================
+%  Lezione dell'11 novembre 2026
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: pagine 5 e 6), "11_novembre.mp4"
+%         trascritta su Colab (faster-whisper large-v3) e corretta
+%         (Lezione_11_Novembre/), verifica_11_novembre.md
+%  Riscritto il 4/12 nello stile del 28/10 (obiettivo e passi, voce "noi",
+%  digressioni dopo il risultato); copia della versione precedente nella
+%  cartella temporanea della sessione.
+%  Etichette con prefisso l1111:
+% =====================================================================
+\lezione{11 novembre}{Bilanci in forma integrale}
+\label{l1111:cap}
+
+Finora abbiamo scritto i bilanci della massa e della quantità di moto per un elemento di volume infinitesimo, e abbiamo ottenuto equazioni differenziali. In questa lezione li scriviamo per un volume finito, il \emph{volume di controllo}. Lo scopo è pratico: la forma integrale dell'equazione della quantità di moto permette di calcolare le spinte dinamiche, cioè le forze che una corrente esercita su una superficie solida, come la parete di un gomito o la paletta di una turbina. Il percorso è questo:
+\begin{enumerate}
+\item distinguiamo il \emph{sistema}, un insieme di particelle che si muove, dal volume di controllo, che resta fermo (\cref{l1111:sec:sistema});
+\item con il \emph{teorema del trasporto di Reynolds} traduciamo le leggi scritte per il sistema in leggi per il volume di controllo (\cref{l1111:sec:trasporto});
+\item applichiamo il teorema alla massa (\cref{l1111:sec:massa}) e alla quantità di moto (\cref{l1111:sec:qdm});
+\item risolviamo due esercizi, un ugello e un gomito verticale (\cref{l1111:sec:esercizi}).
+\end{enumerate}
+
+\begin{nota}
+Gli appunti della lezione sono le pagine 5 e 6 del file delle lezioni dal 28 ottobre al 19 novembre; non portano la data, e l'attribuzione all'11 novembre viene dalla registrazione, che segue gli appunti dall'inizio alla fine.
+\end{nota}
+
+% =====================================================================
+\section{Sistema e volume di controllo}
+\label{l1111:sec:sistema}
+
+\textbf{Il sistema.} Un \emph{sistema} è un insieme di particelle, sempre le stesse. Fissiamo l'attenzione, in un certo istante $t$, sulle particelle contenute in un volume all'interno di una tubazione (\cref{l1111:fig:sistema}). All'istante $t+\Delta t$ le stesse particelle si sono spostate e il sistema ha cambiato forma: quelle vicine all'asse, dove la velocità è maggiore, sono avanzate più di quelle vicine alla parete.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[rotate=14]
+  \draw[parete] (-0.5,0) -- (9,0);
+  \draw[parete] (-0.5,2) -- (9,2);
+  \draw[asse] (-0.5,1) -- (9,1);
+  \draw[flusso] (-0.3,1.45) -- (0.7,1.45);
+  % sistema al tempo t = volume di controllo
+  \draw[volumecontrollo, fill=acqua] (1.8,0.35) rectangle (3.2,1.65);
+  \foreach \x in {2.1,2.5,2.9}
+    \foreach \y in {0.6,1.0,1.4}
+      \draw[fill=white] (\x,\y) circle (0.12);
+  % sistema al tempo t + dt
+  \draw[thick, fill=acqua!60] (5.6,0.35) .. controls (6.4,0.9) and (6.4,1.1) .. (5.6,1.65)
+     -- (6.9,1.65) .. controls (7.8,1.1) and (7.8,0.9) .. (6.9,0.35) -- cycle;
+  \foreach \x/\y in {5.9/0.6, 6.25/1.0, 5.9/1.4, 6.35/0.6, 6.85/1.0, 6.35/1.4, 6.8/0.6, 7.3/1.0, 6.8/1.4}
+    \draw[fill=white] (\x,\y) circle (0.12);
+  \draw[richiamo] (2.5,1.65) -- (2.3,2.7) node[above, etichetta, align=center] {sistema al tempo $t$\\= volume di controllo};
+  \draw[richiamo] (6.6,1.65) -- (6.9,2.7) node[above, etichetta] {sistema al tempo $t+\Delta t$};
+\end{tikzpicture}
+\caption{Un sistema di particelle in una tubazione all'istante $t$ e all'istante $t+\Delta t$. Il volume di controllo (tratteggiato) è fisso e coincide con il volume occupato dal sistema all'istante $t$. Le particelle vicine all'asse si spostano di più, come nello schizzo degli appunti.}
+\label{l1111:fig:sistema}
+\end{figure}
+
+\textbf{Il volume di controllo.} Scegliamo poi un volume fisso nello spazio, il \emph{volume di controllo}, e lo facciamo coincidere con il volume occupato dal sistema all'istante $t$. La scelta è arbitraria: serve solo un istante in cui i due oggetti coincidono.
+
+\textbf{Due modi di guardare il moto.} Sistema e volume di controllo corrispondono alle due descrizioni del moto già incontrate. Nel volume di controllo, che è fermo, osserviamo che cosa passa: è la descrizione euleriana. Il sistema invece si muove con le particelle, che seguiamo istante per istante: è la descrizione lagrangiana.
+
+\textbf{Massa e quantità di moto del sistema.} Da qui in avanti indichiamo il volume con $\mathcal V$, per non confonderlo con la velocità $\vec V$ (alla lavagna una V con un trattino al centro). La massa e la quantità di moto del sistema sono
+\begin{equation}
+m=\int_{\text{sistema}}\rho\,\dif\mathcal V,
+\qquad
+\vec q=\int_{\text{sistema}}\rho\,\vec V\,\dif\mathcal V .
+\label{l1111:eq:m-q}
+\end{equation}
+Nel secondo integrale la velocità è un vettore, perché ogni particella ha la sua: la quantità di moto del sistema è la somma di quelle di tutte le sue particelle.
+
+\begin{correzione}{N1, N2}
+Negli appunti il volume è indicato con $V$ e le superfici con $S$ ($S_1$, $S_2$, $S_3$, $\dif S$). Qui si usano $\mathcal V$ e $A$ ($A_1$, $A_2$, $A_3$, $\dif A$), come nelle altre lezioni: $V$ è la velocità e $\vec S$ la spinta. Nell'espressione di $\mathrm D\vec q/\mathrm Dt$ gli appunti scrivono ``$\int\rho\vec v\,\mathrm d$'', senza il volume dopo il differenziale.
+\end{correzione}
+
+\textbf{Le leggi del sistema.} Per il sistema le leggi fisiche hanno una forma semplicissima. La massa non cambia, perché le particelle sono sempre le stesse; la quantità di moto cambia per effetto delle forze applicate. Poiché il sistema si muove, la variazione nel tempo è la derivata sostanziale:
+\begin{equation}
+\frac{\mathrm Dm}{\mathrm Dt}=\frac{\mathrm D}{\mathrm Dt}\int_{\text{sistema}}\rho\,\dif\mathcal V=0,
+\qquad
+\frac{\mathrm D\vec q}{\mathrm Dt}=\frac{\mathrm D}{\mathrm Dt}\int_{\text{sistema}}\rho\,\vec V\,\dif\mathcal V=\sum\vec F .
+\label{l1111:eq:bilanci-sistema}
+\end{equation}
+La seconda è la seconda legge di Newton nella sua forma generale: se la massa è costante si porta fuori dalla derivata, $\mathrm D\vec V/\mathrm Dt$ è l'accelerazione e si ritrova $\sum\vec F=m\,\vec a$.
+
+\textbf{Il problema.} Queste leggi valgono per il sistema, che però si muove e cambia forma: seguirlo è scomodo. In un problema pratico conosciamo invece che cosa succede in un volume fermo, per esempio il tratto di tubazione tra due sezioni. Serve quindi una regola che trasformi la derivata sostanziale di una grandezza del sistema in grandezze calcolate sul volume di controllo. È il teorema del trasporto.
+
+% =====================================================================
+\section{Teorema del trasporto di Reynolds}
+\label{l1111:sec:trasporto}
+
+Le due relazioni~\eqref{l1111:eq:bilanci-sistema} hanno la stessa struttura: la derivata sostanziale dell'integrale sul sistema di $\rho$ per qualcosa. Per trattarle in una volta sola introduciamo una grandezza intensiva $\eta$, cioè riferita all'unità di massa, che vale
+\begin{equation}
+\eta=1\quad\text{(bilancio della massa)},
+\qquad
+\eta=\vec V\quad\text{(bilancio della quantità di moto)},
+\end{equation}
+e la grandezza estensiva corrispondente, che si ottiene sommando $\eta$ su tutta la massa del sistema:
+\begin{equation}
+N_{\text{sistema}}=\int_{\text{sistema}}\eta\,\rho\,\dif\mathcal V .
+\label{l1111:eq:N}
+\end{equation}
+Con $\eta=1$, $N_{\text{sistema}}$ è la massa; con $\eta=\vec V$, è la quantità di moto. In entrambi i bilanci dobbiamo calcolare $\mathrm DN_{\text{sistema}}/\mathrm Dt$.
+
+\obiettivo{esprimere $\mathrm DN_{\text{sistema}}/\mathrm Dt$ con integrali estesi al volume di controllo e alla superficie che lo racchiude.}
+
+\passo{la definizione di derivata} Partiamo dal rapporto incrementale. All'istante $t+\Delta t$ il sistema occupa il volume $\mathcal V(t+\Delta t)$, all'istante $t$ il volume $\mathcal V(t)$:
+\begin{equation}
+\begin{split}
+\frac{\mathrm DN_{\text{sistema}}}{\mathrm Dt}
+&=\lim_{\Delta t\to0}\frac{N_{\text{sistema}}(t+\Delta t)-N_{\text{sistema}}(t)}{\Delta t}\\
+&=\lim_{\Delta t\to0}\frac{1}{\Delta t}\left[\int_{\mathcal V(t+\Delta t)}\eta\rho\big|_{t+\Delta t}\dif\mathcal V-\int_{\mathcal V(t)}\eta\rho\big|_{t}\dif\mathcal V\right].
+\end{split}
+\label{l1111:eq:def-derivata}
+\end{equation}
+I due integrali differiscono per due motivi: la funzione integranda è calcolata in istanti diversi, e il dominio di integrazione è cambiato. Li trattiamo separatamente.
+
+\passo{come cambia il volume} Prendiamo un elemento $\dif A$ della superficie che racchiude $\mathcal V(t)$, con la normale $\vec n$ uscente (\cref{l1111:fig:trasporto}). Le particelle che si trovano su $\dif A$ si muovono con velocità $\vec V$, in generale non allineata con $\vec n$. Nel tempo $\Delta t$ l'elemento avanza lungo la normale di
+\begin{equation}
+\Delta s=\vec V\cdot\vec n\,\Delta t,
+\end{equation}
+e spazza il volume $\Delta s\,\dif A=\vec V\cdot\vec n\,\Delta t\,\dif A$, cioè l'area per lo spostamento nella direzione normale. Lo spostamento tangenziale non conta, perché fa scorrere la superficie su sé stessa senza cambiare il volume racchiuso.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \draw[thick, fill=acqua] plot[smooth cycle, tension=0.8] coordinates {(0,0) (1.6,-0.6) (3.0,0.1) (3.3,1.6) (2.4,2.9) (0.8,2.8) (-0.3,1.6)};
+  \coordinate (P) at (2.85,2.25);
+  \draw[very thick, colTur] ($(P)+(-0.35,0.3)$) -- ($(P)+(0.3,-0.35)$);
+  \node[etichetta, text=colTur] at ($(P)+(-0.55,-0.25)$) {$\dif A$};
+  \draw[freccia, thick] (P) -- ++(42:1.1) node[above right, font=\small] {$\vec n$};
+  \draw[flusso, colLam] (P) -- ++(75:1.45) node[above, font=\small, text=colLam] {$\vec V$};
+  \draw[richiamo, dashed] ($(P)+(75:1.45)$) -- ($(P)+(42:1.215)$);
+  \draw[quota] ($(P)+(42:0)+(-48:0.35)$) -- node[below right, etichetta] {$\Delta s=\vec V\cdot\vec n\,\Delta t$} ($(P)+(42:1.215)+(-48:0.35)$);
+  \node[font=\small] at (1.4,1.2) {$\mathcal V(t)$};
+\end{tikzpicture}
+\caption{Elemento $\dif A$ della superficie che racchiude il volume occupato dal sistema all'istante $t$, con la normale uscente $\vec n$ e la velocità $\vec V$ delle particelle. In $\Delta t$ l'elemento avanza lungo la normale di $\Delta s$ (lo spostamento è disegnato a scala ingrandita). Ridisegnata dallo schizzo degli appunti.}
+\label{l1111:fig:trasporto}
+\end{figure}
+
+\passo{il volume al tempo $t+\Delta t$} Sommando su tutta la superficie, il volume all'istante $t+\Delta t$ è il volume all'istante $t$ più quello spazzato dalla superficie (\cref{l1111:fig:spazzato}). Il segno di $\vec V\cdot\vec n$ fa i conti da solo: dove il fluido esce, $\vec V\cdot\vec n>0$ e il volume si aggiunge; dove entra, $\vec V\cdot\vec n<0$ e il volume si toglie. Il primo integrale della~\eqref{l1111:eq:def-derivata} si spezza quindi in due:
+\begin{equation}
+\int_{\mathcal V(t+\Delta t)}\eta\rho\big|_{t+\Delta t}\dif\mathcal V
+=\int_{\mathcal V(t)}\eta\rho\big|_{t+\Delta t}\dif\mathcal V
++\int_{A(t)}\eta\rho\big|_{t+\Delta t}\,\vec V\cdot\vec n\,\Delta t\,\dif A .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \def\forma{plot[smooth cycle, tension=0.8] coordinates {(0,0) (1.6,-0.6) (3.0,0.1) (3.3,1.6) (2.4,2.9) (0.8,2.8) (-0.3,1.6)}}
+  \fill[pattern=north west lines, pattern color=colLam] \forma;
+  \begin{scope}[shift={(1.1,0.35)}]
+    \fill[pattern=north east lines, pattern color=colTur] \forma;
+  \end{scope}
+  \begin{scope}
+    \clip \forma;
+    \begin{scope}[shift={(1.1,0.35)}]
+      \fill[acqua] \forma;
+    \end{scope}
+  \end{scope}
+  \draw[thick] \forma;
+  \begin{scope}[shift={(1.1,0.35)}]
+    \draw[thick, colTur, dashed] \forma;
+  \end{scope}
+  \draw[flusso] (-1.6,1.3) -- (-0.7,1.6);
+  \node[font=\small] at (1.95,1.35) {parte comune};
+  \node[font=\small] at (0.9,3.4) {$\mathcal V(t)$};
+  \node[font=\small, text=colTur] at (4.1,3.45) {$\mathcal V(t+\Delta t)$};
+  \draw[richiamo] (4.15,1.0) -- (5.0,0.6) node[right, etichetta, align=left] {volume in più:\\$\vec V\cdot\vec n>0$, il fluido esce};
+  \draw[richiamo] (0.05,0.85) -- (-0.9,0.0) node[left, etichetta, align=right] {volume in meno:\\$\vec V\cdot\vec n<0$, il fluido entra};
+\end{tikzpicture}
+\caption{Figura aggiunta. Il sistema all'istante $t$ (contorno nero, coincide con il volume di controllo) e all'istante $t+\Delta t$ (contorno rosso tratteggiato), spostato dal moto. Il volume nuovo è quello vecchio più la parte tratteggiata in rosso, dove la superficie avanza, meno quella tratteggiata in blu, dove arretra: è l'integrale di $\vec V\cdot\vec n\,\Delta t\,\dif A$ su tutta la superficie, con il suo segno.}
+\label{l1111:fig:spazzato}
+\end{figure}
+
+\passo{il limite} Sostituiamo nella~\eqref{l1111:eq:def-derivata}. I due integrali estesi allo stesso volume $\mathcal V(t)$ si riuniscono:
+\begin{equation*}
+\frac{1}{\Delta t}\int_{\mathcal V(t)}\left(\eta\rho\big|_{t+\Delta t}-\eta\rho\big|_{t}\right)\dif\mathcal V
+\;\xrightarrow{\ \Delta t\to0\ }\;
+\int_{\mathcal V(t)}\frac{\partial(\eta\rho)}{\partial t}\,\dif\mathcal V ,
+\end{equation*}
+perché il rapporto incrementale della funzione integranda, in un punto fisso, tende alla sua derivata parziale nel tempo. Nel termine di superficie il $\Delta t$ al numeratore si semplifica con quello al denominatore, e per $\Delta t\to0$ la funzione $\eta\rho$ calcolata a $t+\Delta t$ tende al suo valore all'istante $t$:
+\begin{equation*}
+\frac{1}{\Delta t}\int_{A(t)}\eta\rho\big|_{t+\Delta t}\,\vec V\cdot\vec n\,\Delta t\,\dif A
+\;\xrightarrow{\ \Delta t\to0\ }\;
+\int_{A(t)}\eta\rho\,\vec V\cdot\vec n\,\dif A .
+\end{equation*}
+
+\passo{dal sistema al volume di controllo} Nel limite restano solo grandezze all'istante $t$, quando il sistema coincide con il volume di controllo. Quindi $\mathcal V(t)$ è il volume di controllo e $A(t)$ la superficie che lo racchiude.
+
+\begin{risultato}[label=l1111:ris:trasporto]{teorema del trasporto di Reynolds}
+\begin{equation}
+\frac{\mathrm DN_{\text{sistema}}}{\mathrm Dt}
+=\int_{\mathcal V(t)}\frac{\partial(\eta\rho)}{\partial t}\,\dif\mathcal V
++\int_{A(t)}\eta\rho\,\vec V\cdot\vec n\,\dif A
+=\int_{\mathcal V(t)}\left[\frac{\partial(\eta\rho)}{\partial t}+\nabla\cdot\left(\eta\rho\vec V\right)\right]\dif\mathcal V .
+\label{l1111:eq:trasporto}
+\end{equation}
+$\mathcal V(t)$ è il volume di controllo, $A(t)$ la superficie che lo racchiude, $\vec n$ la normale uscente.
+\end{risultato}
+
+\textbf{Che cosa dice.} La variazione di $N$ seguendo il sistema ha due parti. La prima è quanto $N$ cambia dentro il volume di controllo, che è fermo. La seconda è quanto $N$ esce attraverso la superficie: con la normale uscente, $\vec V\cdot\vec n$ è positivo dove il fluido esce e negativo dove entra, e l'integrale di superficie è il flusso netto uscente di $\eta\rho$. Se il moto è stazionario la prima parte è nulla, e tutto si gioca sul bordo.
+
+\textbf{La seconda forma.} Viene dal teorema della divergenza, che trasforma l'integrale di una grandezza uscente da una superficie chiusa nell'integrale della sua divergenza sul volume racchiuso:
+\begin{equation*}
+\int_{A(t)}\eta\rho\,\vec V\cdot\vec n\,\dif A=\int_{\mathcal V(t)}\nabla\cdot\left(\eta\rho\vec V\right)\dif\mathcal V .
+\end{equation*}
+
+Fin qui non abbiamo detto quale bilancio stiamo scrivendo: il risultato vale per qualunque $\eta$.
+
+\begin{osservazione}
+A una domanda in aula la professoressa ha risposto che $\eta$ e $N_{\text{sistema}}$ sono proprietà del sistema (con $\eta=1$, $N$ è la sua massa; con $\eta=\vec V$, la sua quantità di moto), ma vengono introdotte soprattutto per comodità: il limite si calcola una volta sola e poi si specializza nei due casi.
+\end{osservazione}
+
+% =====================================================================
+\section{Bilancio della massa}
+\label{l1111:sec:massa}
+
+\obiettivo{ottenere il bilancio della massa in forma integrale e, da questo, l'equazione di continuità.}
+
+\passo{il teorema con $\eta=1$} Con $\eta=1$, $N_{\text{sistema}}$ è la massa del sistema, la cui derivata sostanziale è nulla per la~\eqref{l1111:eq:bilanci-sistema}. Il teorema del trasporto dà
+\begin{equation}
+0=\int_{\mathcal V(t)}\frac{\partial\rho}{\partial t}\,\dif\mathcal V+\int_{A(t)}\rho\,\vec V\cdot\vec n\,\dif A
+=\int_{\mathcal V(t)}\left[\frac{\partial\rho}{\partial t}+\nabla\cdot\left(\rho\vec V\right)\right]\dif\mathcal V .
+\label{l1111:eq:massa-int}
+\end{equation}
+La prima uguaglianza è il bilancio della massa in forma integrale: la massa che si accumula nel volume di controllo più quella che ne esce è zero.
+
+\passo{dall'integrale alla funzione integranda} Il volume di controllo è arbitrario: l'integrale della seconda forma è nullo per qualunque volume, e questo è possibile solo se è nulla la funzione integranda in ogni punto:
+\begin{equation}
+\frac{\partial\rho}{\partial t}+\frac{\partial(\rho u)}{\partial x}+\frac{\partial(\rho v)}{\partial y}+\frac{\partial(\rho w)}{\partial z}=0 .
+\end{equation}
+
+\passo{lo sviluppo delle derivate} Sviluppiamo le derivate dei prodotti,
+\begin{equation}
+\frac{\partial\rho}{\partial t}+\rho\frac{\partial u}{\partial x}+u\frac{\partial\rho}{\partial x}+\rho\frac{\partial v}{\partial y}+v\frac{\partial\rho}{\partial y}+\rho\frac{\partial w}{\partial z}+w\frac{\partial\rho}{\partial z}=0,
+\end{equation}
+e raccogliamo da una parte la derivata locale con i tre termini convettivi, che formano la derivata sostanziale di $\rho$, dall'altra i tre termini moltiplicati per $\rho$, che formano la divergenza della velocità:
+\begin{equation}
+\frac{\mathrm D\rho}{\mathrm Dt}+\rho\,\nabla\cdot\vec V=0 .
+\label{l1111:eq:massa-diff}
+\end{equation}
+
+\textbf{Lo stesso risultato per due strade.} È l'equazione di continuità~\eqref{l1028:eq:continuita}, ottenuta il 28 ottobre con il bilancio dei flussi attraverso un elemento di volume fermo (\cref{l1028:sec:continuita}). Le due strade sono diverse, una euleriana e l'altra lagrangiana, e devono portare allo stesso risultato.
+
+\begin{osservazione}
+La~\eqref{l1111:eq:massa-diff} è il bilancio della massa e vale per tutti i fluidi. Un flusso è incomprimibile se la derivata sostanziale della densità è nulla, e solo in quel caso si riduce a $\nabla\cdot\vec V=0$.
+\end{osservazione}
+
+\textbf{Forma integrale e forma differenziale.} La~\eqref{l1111:eq:massa-int} e la~\eqref{l1111:eq:massa-diff} sono la stessa equazione di bilancio, in forma integrale e in forma differenziale, e si sceglie l'una o l'altra a seconda del problema:
+\begin{itemize}
+\item la forma differenziale serve a determinare il campo di moto punto per punto: nell'esercizio del 28 ottobre sul campo di moto incomprimibile (\cref{l1028:es:campo}), nota la componente $u$, abbiamo ricavato $v$ in ogni punto del dominio;
+\item la forma integrale serve a calcolare grandezze globali, come la portata, che somma i contributi di tutte le particelle che attraversano una sezione. L'abbiamo già usata molte volte senza dirlo, ogni volta che abbiamo scritto la conservazione della portata tra due sezioni (\cref{l1111:es:ugello}).
+\end{itemize}
+
+% =====================================================================
+\section{Bilancio della quantità di moto}
+\label{l1111:sec:qdm}
+
+Con $\eta=\vec V$, $N_{\text{sistema}}$ è la quantità di moto del sistema, la cui derivata sostanziale è la somma delle forze applicate, per la~\eqref{l1111:eq:bilanci-sistema}. Il teorema del trasporto dà direttamente il bilancio in forma integrale.
+
+\begin{risultato}[label=l1111:ris:qdm]{bilancio della quantità di moto in forma integrale}
+\begin{equation}
+\sum\vec F=\int_{\mathcal V(t)}\frac{\partial(\rho\vec V)}{\partial t}\,\dif\mathcal V+\int_{A(t)}\rho\,\vec V\left(\vec V\cdot\vec n\right)\dif A,
+\label{l1111:eq:qdm}
+\end{equation}
+dove $\sum\vec F$ è la somma delle forze di volume e delle forze di superficie applicate al fluido nel volume di controllo.
+\end{risultato}
+
+\textbf{Che cosa dice.} La somma delle forze applicate al fluido nel volume di controllo è uguale alla quantità di moto che si accumula al suo interno più il flusso netto di quantità di moto che esce dalla superficie. Le forze sono di due tipi: forze di volume, come il peso, e forze di superficie, che l'esterno esercita sul fluido attraverso la superficie del volume di controllo. Tra queste c'è la forza che una parete solida esercita sul fluido: per questo l'equazione permette di calcolare le spinte.
+
+\textbf{Come si usa.} L'equazione è vettoriale e si scrive per componenti. Nella direzione $x$ compaiono a sinistra le componenti $x$ delle forze e a destra, nel secondo integrale, la componente $V_x$ del primo fattore $\vec V$; il prodotto scalare $\vec V\cdot\vec n$ resta com'è, perché è uno scalare. Lo stesso vale per $y$ e $z$.
+
+% =====================================================================
+\section{Esercizi}
+\label{l1111:sec:esercizi}
+
+Il primo esercizio applica il bilancio della massa in forma integrale, il secondo quello della quantità di moto.
+
+\begin{esempio}[label=l1111:es:ugello]{portata in un ugello}
+\consegna{1111-ugello}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \path[fill=acqua] (0,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25) -- (5.6,0.25) -- (4.8,0.25) .. controls (3.6,0.25) and (3.2,1) .. (2,1) -- (0,1) -- cycle;
+  \draw[parete] (-0.6,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25);
+  \draw[parete] (-0.6,1) -- (2,1) .. controls (3.2,1) and (3.6,0.25) .. (4.8,0.25) -- (5.6,0.25);
+  \draw[volumecontrollo] (0,-1) -- (0,1) (5.6,-0.25) -- (5.6,0.25);
+  \draw[volumecontrollo] (0,1.12) -- (2,1.12) .. controls (3.2,1.12) and (3.6,0.37) .. (4.8,0.37) -- (5.6,0.37);
+  \draw[volumecontrollo] (0,-1.12) -- (2,-1.12) .. controls (3.2,-1.12) and (3.6,-0.37) .. (4.8,-0.37) -- (5.6,-0.37);
+  \draw[asse] (-0.8,0) -- (6.6,0);
+  \foreach \y in {-0.55,-0.2,0.2,0.55}
+    \draw[flusso, colLam] (-0.75,\y) -- (-0.1,\y);
+  \node[etichetta, text=colLam, left] at (-0.8,0.375) {$V_1$};
+  \draw[flusso, colLam] (5.7,0.12) -- (6.5,0.12) node[above, etichetta, text=colLam] {$V_2$};
+  \draw[freccia] (0,-0.86) -- (-0.7,-0.86) node[left, etichetta] {$\vec n_1$};
+  \draw[freccia] (5.6,-0.12) -- (6.3,-0.12) node[below, etichetta] {$\vec n_2$};
+  \draw[freccia] (2.6,1.12) -- (2.75,1.8) node[above, etichetta] {$\vec n_3$};
+  \node[etichetta, below] at (0.25,-1.15) {$A_1$};
+  \node[etichetta, below] at (5.35,-0.4) {$A_2$};
+  \node[etichetta, above] at (1.2,1.15) {$A_3$};
+  \draw[quota] (1.1,-1) -- node[right, etichetta, pos=0.25] {$D_1$} (1.1,1);
+  \draw[quota] (5.05,-0.25) -- (5.05,0.25);
+  \node[etichetta, right] at (4.95,0.75) {$D_2$};
+  \draw[richiamo] (5.05,0.25) -- (5.0,0.6);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, con il volume di controllo (tratteggiato): sezione d'ingresso $A_1$, sezione d'uscita $A_2$, superficie laterale $A_3$ a contatto con la parete, normali uscenti. Il profilo di velocità all'ingresso è uniforme.}
+\label{l1111:fig:ugello}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} L'incognita è una velocità e il dato è un'altra velocità: le lega il bilancio della massa in forma integrale~\eqref{l1111:eq:massa-int}, scritto su un volume di controllo che ha l'ingresso e l'uscita dell'ugello come sezioni.
+
+\textbf{Volume di controllo.} Lo delimitiamo con la parete dell'ugello, la sezione d'ingresso $A_1$ e la sezione d'uscita $A_2$ (\cref{l1111:fig:ugello}); la superficie laterale è $A_3$. Le normali sono sempre uscenti dal volume di controllo, per convenzione: $\vec n_1$ è opposta alla velocità d'ingresso, $\vec n_2$ concorde con quella d'uscita.
+
+\textbf{Ipotesi.} Il moto è stazionario: la portata è costante e non c'è motivo per cui le grandezze nel volume di controllo cambino nel tempo, quindi il primo integrale della~\eqref{l1111:eq:massa-int} è nullo. L'acqua, come ogni liquido, ha densità costante, $\rho_1=\rho_2=\rho_3=\rho$, che si porta fuori dagli integrali.
+
+\textbf{Velocità uniforme.} Il testo dice che la velocità è uniforme: tutti i punti della sezione hanno la stessa velocità $V_1$. In realtà non è così, perché per la condizione di aderenza la velocità si annulla sulla parete; si suppone però che la velocità sia così elevata che la parte di fluido influenzata dalla parete sia trascurabile. Con questa ipotesi $V_1$ e $V_2$ sono costanti sulle rispettive sezioni e si portano fuori dagli integrali.
+
+\textbf{Bilancio.} Resta il flusso attraverso le tre superfici:
+\begin{equation}
+\int_{A_1}\rho\,\vec V_1\cdot\vec n_1\,\dif A+\int_{A_2}\rho\,\vec V_2\cdot\vec n_2\,\dif A+\int_{A_3}\rho\,\vec V_3\cdot\vec n_3\,\dif A=0 .
+\end{equation}
+I tre prodotti scalari valgono:
+\begin{itemize}
+\item su $A_1$ la velocità entra e la normale esce, quindi $\vec V_1\cdot\vec n_1=-V_1$;
+\item su $A_2$ sono concordi, $\vec V_2\cdot\vec n_2=+V_2$;
+\item sulla superficie laterale il prodotto è nullo comunque la si guardi: con la condizione di aderenza la velocità sulla parete è zero; con l'ipotesi di velocità uniforme la velocità è tangente alla parete, quindi ortogonale a $\vec n_3$. In entrambi i casi l'acqua non attraversa la parete.
+\end{itemize}
+L'integrale di $\dif A$ su una sezione è la sua area, e il bilancio diventa
+\begin{equation}
+-\rho V_1A_1+\rho V_2A_2=0
+\quad\Longrightarrow\quad
+\dot m_1=\dot m_2,
+\qquad
+V_1A_1=V_2A_2=Q .
+\end{equation}
+La portata massica in entrata è uguale a quella in uscita; semplificando $\rho$, si conserva la portata in volume. È la relazione usata finora tra due sezioni, qui ricavata dal bilancio della massa in forma integrale.
+
+\textbf{Risultati.}
+\begin{equation}
+V_2=V_1\,\frac{A_1}{A_2}=V_1\left(\frac{D_1}{D_2}\right)^{2}=3\cdot5^{2}\,\unit{\metre\per\second}=\qty{75}{\metre\per\second},
+\end{equation}
+\begin{equation}
+Q=V_1\,\frac{\pi D_1^{2}}{4}=3\cdot\frac{\pi\cdot\num{0.1}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.0236}{\cubic\metre\per\second}.
+\end{equation}
+La portata si può calcolare indifferentemente con la sezione 1 o con la 2.
+\end{esempio}
+
+\begin{osservazione}
+Il volume di controllo va disegnato con cura e dichiarato in modo chiaro, perché gli integrali vanno poi scritti su tutto il volume e su tutte le superfici che lo racchiudono.
+\end{osservazione}
+
+\begin{nota}
+La professoressa chiama ``condizione di moto uniforme'' l'ipotesi di velocità uguale in tutti i punti della sezione. Qui va intesa in questo senso, come profilo di velocità piatto sulla sezione.
+\end{nota}
+
+Il bilancio della quantità di moto in forma integrale porta a calcolare le spinte, per esempio sulle pale di una turbina, e da lì le potenze. La professoressa lo indica come un argomento importante per gli ingegneri energetici, su cui si faranno molti esercizi.
+
+\begin{esempio}[label=l1111:es:gomito]{spinta su un gomito verticale}
+\consegna{1111-gomito}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (C) at (0,3.5);
+  \path[fill=acqua] (-2.8,-0.5) -- (0,-0.5) arc[start angle=270, end angle=360, radius=4.0] -- (3.0,3.5) arc[start angle=360, end angle=270, radius=3.0] -- (-2.8,0.5) -- cycle;
+  \draw[parete] (-2.8,-0.5) -- (0,-0.5) arc[start angle=270, end angle=360, radius=4.0];
+  \draw[parete] (-2.8,0.5) -- (0,0.5) arc[start angle=270, end angle=360, radius=3.0];
+  \draw[asse] (-2.8,0) -- (0,0) arc[start angle=270, end angle=360, radius=3.5] -- (3.5,3.9);
+  \draw[volumecontrollo] (0,-0.5) -- (0,0.5) (3.0,3.5) -- (4.0,3.5);
+  \draw[colQuota, dashed] (0,0) -- (C) -- (3.5,3.5);
+  \draw[quota] (C) -- node[above, etichetta, sloped] {$r_0$} ($(C)+(-40:3.5)$);
+  \node[sezione, label={[font=\small]above left:1}] at (0,0) {};
+  \node[sezione, label={[font=\small]below right:2}] at (3.5,3.5) {};
+  \node[etichetta, below] at (0,-0.55) {$A_1$};
+  \node[etichetta, right] at (4.05,3.65) {$A_2$};
+  \node[etichetta] at (4.3,1.2) {$A_3$};
+  \draw[richiamo] (4.1,1.25) -- (3.7,1.4);
+  \draw[flusso, colLam] (-3.7,0) -- (-2.95,0) node[midway, above, etichetta, text=colLam] {$V_1$};
+  \draw[flusso, colLam] (3.75,3.7) -- (3.75,4.6) node[right, etichetta, text=colLam] {$V_2$};
+  \draw[forza] (-0.9,-0.25) -- (-0.05,-0.25) node[pos=0.3, below=2pt, font=\small] {$\vec\Pi_1$};
+  \draw[forza] (3.25,4.35) -- (3.25,3.6) node[pos=0.1, left, font=\small] {$\vec\Pi_2$};
+  \draw[forza] (2.3,1.1) -- (2.3,0.1) node[below, font=\small] {$\vec G$};
+  \draw[quota] (-1.5,-0.5) -- node[right, etichetta] {$\phi$} (-1.5,0.5);
+  \begin{scope}[shift={(-2.6,2.5)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.8) node[above, etichetta] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, con il volume di controllo (sezioni $A_1$, $A_2$, superficie laterale $A_3$), le forze di pressione sulle sezioni e il peso del fluido. $\vec\Pi_2$ è disegnata come negli appunti ma è nulla, perché in 2 la pressione relativa è zero.}
+\label{l1111:fig:gomito}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} Ogni volta che si chiede la spinta su una superficie si usa il bilancio della quantità di moto in forma integrale~\eqref{l1111:eq:qdm}, con un volume di controllo di cui quella superficie faccia parte: tra le forze di superficie compare allora proprio la forza scambiata con la parete. I passi sono quattro: scegliere il volume di controllo, elencare le forze, calcolare i flussi di quantità di moto, scrivere l'equazione per componenti.
+
+\textbf{Volume di controllo.} È il fluido contenuto nel gomito, tra la sezione d'ingresso $A_1$ e quella d'uscita $A_2$; $A_3$ è la superficie a contatto con la parete. La tubazione prosegue a monte della sezione 1, ma interessa solo il tratto curvo. La portata è costante e non ci sono variazioni nel tempo: il primo integrale della~\eqref{l1111:eq:qdm} è nullo.
+
+\textbf{Forze.} La forza di volume è il peso $\vec G$ del fluido contenuto nel volume di controllo, verticale e verso il basso; il punto di applicazione non serve. Le forze di superficie sono quelle che l'esterno esercita sul fluido attraverso le tre superfici, e si indicano con $\vec\Pi$:
+\begin{itemize}
+\item $\vec\Pi_1$, sulla sezione d'ingresso: il fluido a monte spinge su quello nel volume di controllo, verso l'interno;
+\item $\vec\Pi_2$, sulla sezione d'uscita: anch'essa diretta verso l'interno del volume di controllo;
+\item $\vec\Pi_3$, sulla superficie laterale: è la forza che il gomito esercita sul fluido.
+\end{itemize}
+Per il principio di azione e reazione la forza che il fluido esercita sul gomito, cioè la spinta cercata, è uguale e opposta:
+\begin{equation}
+\vec S=-\vec\Pi_3 .
+\end{equation}
+$\vec\Pi_3$ non si disegna finché non se ne conoscono le componenti.
+
+\textbf{Flussi di quantità di moto.} Su $A_1$ la velocità entra e la normale esce, $\vec V_1\cdot\vec n_1=-V_1$; su $A_2$, $\vec V_2\cdot\vec n_2=+V_2$; sulla superficie laterale $\vec V\cdot\vec n=0$, come nell'esempio precedente. Con il profilo di velocità uniforme, $\rho$, $V_1$ e $\vec V_1$ si portano fuori dagli integrali, e lo stesso nella sezione 2:
+\begin{equation}
+-\rho\,\vec V_1V_1A_1+\rho\,\vec V_2V_2A_2=\vec G+\vec\Pi_1+\vec\Pi_2+\vec\Pi_3 .
+\label{l1111:eq:gomito-vett}
+\end{equation}
+
+\textbf{Componenti.} Dove compare un vettore se ne prende la componente:
+\begin{align}
+x)&\quad -\rho V_1V_{1x}A_1+\rho V_2V_{2x}A_2=G_x+\Pi_{1x}+\Pi_{2x}+\Pi_{3x},\\
+z)&\quad -\rho V_1V_{1z}A_1+\rho V_2V_{2z}A_2=G_z+\Pi_{1z}+\Pi_{2z}+\Pi_{3z}.
+\end{align}
+Le componenti vanno prese con il loro segno. Lungo $x$: $V_{1x}=+V_1$, $V_{2x}=0$, $G_x=0$, $\Pi_{2x}=0$, $\Pi_{1x}=+\Pi_1$. Lungo $z$: $V_{1z}=0$, $V_{2z}=+V_2$, $\Pi_{1z}=0$, $G_z=-G$, $\Pi_{2z}=-\Pi_2$. Restano
+\begin{equation}
+-\rho V_1^{2}A_1=\Pi_1+\Pi_{3x},
+\qquad
+\rho V_2^{2}A_2=-G-\Pi_2+\Pi_{3z}.
+\label{l1111:eq:gomito-comp}
+\end{equation}
+
+\begin{correzione}{N4}
+Negli appunti la seconda equazione è scritta con $\Pi_{3x}$ e con $+\Pi_2$; la componente è $\Pi_{3z}$ e $\Pi_2$, diretta verso il basso, entra con il segno meno. Il risultato non cambia, perché $\Pi_2=0$.
+\end{correzione}
+
+\textbf{Velocità.} Si ricava dalla portata e, con il diametro costante, è la stessa nelle due sezioni:
+\begin{equation}
+A=\frac{\pi\phi^{2}}{4}=\qty{7.854e-3}{\square\metre},
+\qquad
+V_1=V_2=\frac{Q}{A}=\frac{\num{0.025}}{\num{7.854e-3}}\,\unit{\metre\per\second}\simeq\qty{3.18}{\metre\per\second}.
+\end{equation}
+
+\textbf{Peso.} È il peso specifico per il volume, cioè per l'area della sezione moltiplicata per la lunghezza dell'asse, un quarto di circonferenza di raggio $r_0$:
+\begin{equation}
+G=\gamma\,\frac{\pi\phi^{2}}{4}\cdot\frac{\pi r_0}{2}=\gamma\,\frac{\pi^{2}}{8}\,\phi^{2}r_0
+=9810\cdot\frac{\pi^{2}}{8}\cdot\num{0.1}^{2}\cdot\num{0.35}\,\unit{\newton}\simeq\qty{42.4}{\newton}.
+\end{equation}
+
+\textbf{Forza di pressione in ingresso.} Per $\Pi_1=p_1A$ serve la pressione nella sezione 1. Scriviamo Bernoulli tra 1 e 2, nell'ipotesi di flusso inviscido, stazionario e a densità costante:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}.
+\end{equation}
+In 2 l'acqua esce in atmosfera e, ragionando in pressioni relative, $p_2=0$: per questo anche la forza di pressione $\Pi_2=p_2A$ è nulla. Le due velocità sono uguali e i termini cinetici si elidono; resta
+\begin{equation}
+p_1=\gamma\,(z_2-z_1)=\gamma\,r_0=9810\cdot\num{0.35}\,\unit{\pascal}\simeq\qty{3434}{\pascal},
+\qquad
+\Pi_1=p_1A=\gamma\,r_0\,\frac{\pi\phi^{2}}{4}\simeq\qty{27.0}{\newton}.
+\end{equation}
+
+\textbf{Spinta.} Dalle~\eqref{l1111:eq:gomito-comp}, con $S_x=-\Pi_{3x}$ e $S_z=-\Pi_{3z}$:
+\begin{align}
+S_x&=\rho V_1^{2}A_1+\gamma\,r_0\,\frac{\pi\phi^{2}}{4}\simeq(\num{79.6}+\num{27.0})\,\unit{\newton}\simeq\qty{106.5}{\newton},\\
+S_z&=-\rho V_2^{2}A_2-\gamma\,\frac{\pi^{2}}{8}\,\phi^{2}r_0\simeq(-\num{79.6}-\num{42.4})\,\unit{\newton}\simeq\qty{-122.0}{\newton}.
+\end{align}
+La componente $x$ è positiva e la $z$ negativa: la spinta è diretta verso destra e verso il basso. Il modulo e l'angolo con l'asse $x$ sono
+\begin{equation}
+\lvert\vec S\rvert=\sqrt{S_x^{2}+S_z^{2}}\simeq\qty{162}{\newton},
+\qquad
+\theta=\arctan\frac{S_z}{S_x}\simeq\ang{-48.9}.
+\end{equation}
+$\vec\Pi_3$ ha lo stesso modulo e verso opposto.
+
+\begin{correzione}{V1}
+Negli appunti e alla lavagna il flusso di quantità di moto vale \qty{82.0}{\newton}, e di conseguenza $S_x=\qty{109}{\newton}$, $S_z=\qty{-124}{\newton}$; a voce, $\lvert\vec S\rvert=\qty{165}{\newton}$ e $\theta=\ang{-48.7}$. Con i dati, $\rho V_1^{2}A_1=\rho Q^{2}/A=1000\cdot\num{0.025}^{2}/\num{7.854e-3}\,\unit{\newton}\simeq\qty{79.6}{\newton}$; \qty{82}{\newton} corrisponderebbe a $V_1\simeq\qty{3.23}{\metre\per\second}$. Gli altri due termini, \qty{26.9}{\newton} e \qty{42.3}{\newton}, tornano. Nel testo sono riportati i valori ricalcolati.
+\end{correzione}
+\end{esempio}
+
+\begin{correzione}{N3}
+Negli appunti le espressioni di $G$ (``$\frac{\pi}{4}\phi^2 r_0\frac{\pi}{2}$'') e di $S_z$ (``$-\frac{\pi^2}{8}\phi^2r_0$'') sono scritte senza il peso specifico $\gamma$, che invece compare nei valori numerici.
+\end{correzione}
+
+\textbf{Perché la spinta non è a \ang{45}.} D'istinto, per un gomito a \ang{90} ci si aspetterebbe una spinta inclinata di \ang{45}, e la professoressa avverte che non è così. I due flussi di quantità di moto sono uguali, $\rho V^{2}A\simeq\qty{79.6}{\newton}$ lungo $x$ e lungo $z$, e da soli darebbero davvero una spinta a \ang{45}. L'asimmetria viene dalle altre forze: lungo $x$ si aggiunge la forza di pressione in ingresso, \qty{27.0}{\newton}, lungo $z$ il peso, \qty{42.4}{\newton}, mentre in uscita la forza di pressione è nulla. Il peso prevale e la spinta si inclina un po' più verso il basso.
+
+\begin{osservazione}
+Le componenti del peso e delle forze di pressione vanno prese con il loro segno: dimenticare che $G_z$ è negativa è un errore classico.
+\end{osservazione}
+
+\begin{osservazione}
+Uno studente ha chiesto perché non si prende un volume di controllo più grande, per esempio fino al serbatoio che alimenta la tubazione. La spinta richiesta è quella sul solo gomito: il volume di controllo deve avere come superficie laterale proprio la parete del gomito, altrimenti l'equazione darebbe la forza sull'intera tubazione. Per lo stesso motivo la forza sulla sezione 2 è nulla: è una forza di pressione, e in 2 la pressione relativa è zero.
+\end{osservazione}

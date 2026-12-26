@@ -1,0 +1,53 @@
+% Consegna dell'esempio l1007:es:micro (lezione del 7/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Il manometro della figura misura la pressione nel punto 1 di una tubazione. Due serbatoi di diametro $D$ sono collegati da un tubo a U di diametro $d$; contiene tre liquidi che non si mescolano: $\gamma_1$ (lo stesso della tubazione) sopra la superficie 2, $\gamma_2$ tra le superfici 2 e 3 e tra 4 e il pelo libero 5, $\gamma_3$ tra 3 e 4. Il serbatoio di destra è aperto in alto.
+\begin{itemize}[nosep]
+  \item quote: $z_1=\qty{0.95}{\metre}$, $z_2=\qty{0.70}{\metre}$, $z_3=\qty{0.52}{\metre}$, $z_4=\qty{0.65}{\metre}$, $z_5=\qty{0.72}{\metre}$;
+  \item pesi specifici: $\gamma_1=\qty{9810}{\newton\per\cubic\metre}$, $\gamma_2=\qty{11500}{\newton\per\cubic\metre}$, $\gamma_3=\qty{14000}{\newton\per\cubic\metre}$;
+  \item diametri: $D=\qty{0.2}{\metre}$, $d=\qty{0.01}{\metre}$;
+  \item aumento della pressione nella tubazione $\Delta p_1=\qty{100}{\pascal}$.
+\end{itemize}
+
+\richiesta La pressione $p_1$; la variazione $\Delta H$ del dislivello $H=z_4-z_3$ quando la pressione aumenta di $\Delta p_1$. Per confronto, un manometro semplice ad acqua collegato a una tubazione d'acqua segna una risalita di \qty{0.5}{\metre}: di quanto cambia la sua lettura per lo stesso $\Delta p_1$?
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  % quote in scala: y = 10 z - 4 (cm); larghezze non in scala
+  \fill[acqua] (1,5.5) circle (0.4);
+  \fill[acqua] (0.9,4) rectangle (1.1,5.2);
+  \fill[acqua] (0,3.0) rectangle (2,4);
+  \fill[olio] (0,2.7) rectangle (2,3.0);
+  \fill[olio] (0.85,1.2) rectangle (1.15,2.7);
+  \fill[gray!50] (0.85,0.2) rectangle (1.15,1.2);
+  \fill[gray!50] (0.85,0.2) rectangle (5.65,0.5);
+  \fill[gray!50] (5.35,0.2) rectangle (5.65,2.5);
+  \fill[olio] (5.35,2.5) rectangle (5.65,2.7);
+  \fill[olio] (4.5,2.7) rectangle (6.5,3.2);
+  \draw[thick] (0.9,5.12) -- (0.9,4) -- (0,4) -- (0,2.7) -- (0.85,2.7) -- (0.85,0.2) -- (5.65,0.2) -- (5.65,2.7) -- (6.5,2.7) -- (6.5,4) -- (5.6,4) -- (5.6,4.6);
+  \draw[thick] (1.1,5.12) -- (1.1,4) -- (2,4) -- (2,2.7) -- (1.15,2.7) -- (1.15,0.5) -- (5.35,0.5) -- (5.35,2.7) -- (4.5,2.7) -- (4.5,4) -- (5.4,4) -- (5.4,4.6);
+  \draw[parete] (1,5.5) circle (0.4);
+  \draw[acquascura, thick] (4.5,3.2) -- (6.5,3.2);
+  \pic at (6.1,3.2) {pelo};
+  \node[sezione] at (1,5.5) {};
+  \node[font=\small] at (0.38,5.5) {1};
+  \node[sezione, label={[font=\small]above right:2}] at (1.5,3.0) {};
+  \node[sezione, label={[font=\small]left:3}] at (1.0,1.2) {};
+  \node[sezione, label={[font=\small]left:4}] at (5.5,2.5) {};
+  \node[sezione, label={[font=\small]above left:5}] at (5.0,3.2) {};
+  \node[font=\small] at (1.75,5.5) {$\gamma_1$};
+  \draw[richiamo] (0.3,3.4) -- (-0.5,3.4) node[left, font=\small] {$\gamma_1$};
+  \draw[richiamo] (0.4,2.85) -- (-0.5,2.85) node[left, font=\small] {$\gamma_2$};
+  \draw[richiamo] (6.2,2.95) -- (7.0,2.95) node[right, font=\small] {$\gamma_2$};
+  \node[font=\small] at (3.25,-0.15) {$\gamma_3$};
+  \draw[quota] (0,3.72) -- node[fill=acqua, inner sep=1pt, etichetta] {$D$} (2,3.72);
+  \draw[-{Latex[length=1.4mm]}] (0.35,1.9) -- (0.85,1.9);
+  \draw[-{Latex[length=1.4mm]}] (1.65,1.9) -- (1.15,1.9);
+  \node[etichetta] at (0.15,1.9) {$d$};
+\end{tikzpicture}
+\captionof{figure}{Il manometro con due serbatoi. Le quote dei punti 1--5 sono in scala, le larghezze no.}
+\conslabel{l1007:fig:micro-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$p_1=\qty{-1898}{\pascal}$ (dopo l'aumento \qty{-1798}{\pascal}); $\Delta H=\qty{0.0397}{\metre}\simeq\qty{4}{\centi\metre}$; nel manometro semplice ($p_1=\qty{4905}{\pascal}$) la lettura passa da \qty{0.500}{\metre} a \qty{0.510}{\metre}, cioè cambia di \qty{1}{\centi\metre}.}

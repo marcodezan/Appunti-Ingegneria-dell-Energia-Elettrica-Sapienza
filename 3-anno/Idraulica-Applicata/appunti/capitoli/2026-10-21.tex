@@ -1,0 +1,469 @@
+% =====================================================================
+%  Lezione del 21 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", pagina 10 dalla data "21/10/2026" e pagina 11
+%         fino alla rotazione della particella compresa.
+%         "21 ott completa.mp4" trascritta su Colab (faster-whisper large-v3)
+%         e corretta, con 3 recuperi locali senza VAD (Lezione_21_Ottobre/);
+%         verifica_21_ottobre.md
+%  Etichette con prefisso l1021:
+% =====================================================================
+\lezione{21 ottobre}{Classificazione dei flussi e moto della particella}
+\label{l1021:cap}
+
+La lezione continua la cinematica del 15 ottobre:
+\begin{enumerate}
+\item la classificazione dei flussi: inviscidi e viscosi, per numero di dimensioni, stazionari, comprimibili e incomprimibili (\cref{l1021:sec:classificazione});
+\item il moto laminare e il moto turbolento, l'esperimento di Reynolds e il numero di Reynolds, con un esercizio (\cref{l1021:sec:regime});
+\item un esercizio su un campo di velocità in un convergente: accelerazione e linee di corrente (\cref{l1021:sec:convergente});
+\item il moto di una particella fluida: lo sviluppo della velocità intorno al baricentro, il tensore gradiente della velocità e la sua scomposizione, la rotazione (\cref{l1021:sec:particella}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; tre tratti con parlato debole sono stati ritrascritti senza filtro delle pause. Comincia a lezione appena iniziata, mentre la professoressa scrive alla lavagna il campo di velocità del convergente, e finisce con la rotazione della particella. La parte sul significato del tensore delle deformazioni, chiesta in aula alla fine, è nel capitolo del 22 ottobre.
+\end{nota}
+
+% =====================================================================
+\section{Classificazione dei flussi}
+\label{l1021:sec:classificazione}
+
+\subsection{Flusso e fluido}
+
+La lezione parte da un campo di velocità che sarà svolto più avanti (\cref{l1021:es:convergente}): $\vec V=(v_0+b\,x)\,\vec i-b\,y\,\vec j$. Ha solo le componenti $u$ e $v$, che dipendono solo da $x$ e $y$: è bidimensionale. Il fluido che si muove così occupa però un volume; ciò che è bidimensionale è il modo in cui si muove.
+
+\begin{definizione}[label=l1021:def:flusso]{flusso o campo di moto}
+Il flusso, o campo di moto, è il modo in cui un fluido si muove, descritto dal suo campo di velocità. Le classificazioni che seguono sono proprietà del flusso, non del fluido.
+\end{definizione}
+
+\begin{professore}
+Il fluido è sempre lo stesso, quindi non è una proprietà del fluido ma del flusso.
+\end{professore}
+
+\subsection{Flussi inviscidi e viscosi}
+
+Nessun fluido ha viscosità nulla. In certe condizioni però gli effetti della viscosità sono così piccoli che possiamo porre artificialmente la viscosità a zero e studiare il flusso come \emph{inviscido}; quando invece la viscosità non è trascurabile, il flusso è \emph{viscoso}. Lo stesso fluido, l'acqua per esempio, può dare l'uno e l'altro. Se la corrente investe un ostacolo (\cref{l1021:fig:ostacolo}), lontano dall'ostacolo il moto si studia bene come inviscido; vicino all'ostacolo, dove la velocità deve annullarsi sulla superficie, la viscosità conta e non si può trascurare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.3]
+  \fill[acqua] (-2.6,-1.15) rectangle (2.6,1.15);
+  \foreach \s in {1,-1} {
+    \draw[colLam, thin] plot[smooth] coordinates {(-2.40,\s*0.125) (-1.80,\s*0.130) (-1.20,\s*0.145) (-0.90,\s*0.171) (-0.60,\s*0.279) (-0.30,\s*0.491) (0.00,\s*0.564) (0.30,\s*0.491) (0.60,\s*0.279) (0.90,\s*0.171) (1.20,\s*0.145) (1.80,\s*0.130) (2.40,\s*0.125)};
+    \draw[colLam, thin] plot[smooth] coordinates {(-2.40,\s*0.366) (-1.80,\s*0.378) (-1.20,\s*0.414) (-0.90,\s*0.463) (-0.60,\s*0.558) (-0.30,\s*0.663) (0.00,\s*0.705) (0.30,\s*0.663) (0.60,\s*0.558) (0.90,\s*0.463) (1.20,\s*0.414) (1.80,\s*0.378) (2.40,\s*0.366)};
+    \draw[colLam, thin] plot[smooth] coordinates {(-2.40,\s*0.729) (-1.80,\s*0.749) (-1.20,\s*0.796) (-0.90,\s*0.839) (-0.60,\s*0.893) (-0.30,\s*0.941) (0.00,\s*0.960) (0.30,\s*0.941) (0.60,\s*0.893) (0.90,\s*0.839) (1.20,\s*0.796) (1.80,\s*0.749) (2.40,\s*0.729)};
+  }
+  \fill[colTur!25] (0,0) circle (0.6);
+  \fill[white] (0,0) circle (0.5);
+  \draw[thick, pattern=north east lines, pattern color=gray] (0,0) circle (0.5);
+  \draw[flusso] (-2.5,0) -- (-1.7,0);
+  \draw[richiamo] (0.45,-0.45) -- (1.2,-1.0) node[right, etichetta] {zona viscosa};
+  \node[etichetta, anchor=west] at (1.15,1.0) {zona inviscida};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Una corrente che investe un ostacolo: lontano dall'ostacolo il flusso si può studiare come inviscido (le linee di corrente sono quelle di un fluido ideale, calcolate da me); nello strato sottile vicino alla superficie, in rosso, la viscosità non è trascurabile. Ricostruita dalla spiegazione in aula.}
+\label{l1021:fig:ostacolo}
+\end{minipage}
+\end{center}
+
+\textbf{Il ruolo degli esperimenti.} Un fenomeno studiato con viscosità nulla è difficile da riprodurre in laboratorio, proprio perché un fluido senza viscosità non esiste. La parte sperimentale resta comunque necessaria a tutti, anche a chi usa modelli numerici: serve a tarare i modelli e a controllare che le ipotesi fatte siano ragionevoli.
+
+\subsection{Il numero di dimensioni}
+
+Un flusso si classifica anche dal numero di coordinate da cui dipende la velocità: si va da tre dimensioni a zero.
+\begin{itemize}
+\item \textbf{3D:} $\vec V=\vec V(x,y,z)$, la velocità cambia in tutte e tre le direzioni.
+\item \textbf{2D:} $\vec V=\vec V(x,y)$, ciò che succede su un piano si ripete uguale su tutti i piani paralleli. È il caso di un fluido tra due lastre parallele molto estese.
+\item \textbf{1D:} la velocità dipende da una sola coordinata, $V(x)$ oppure $V(r)$. Nel moto in un condotto circolare, lontano dall'imbocco (oltre la lunghezza d'ingresso), se $x$ è l'asse del condotto e $r$ la distanza dall'asse, la velocità dipende solo da $r$: è nulla a parete e massima sull'asse (\cref{l1021:fig:dimensioni}, a sinistra). Il profilo si ricaverà con le equazioni di Navier--Stokes (\cref{l1119:sec:poiseuille}).
+\item \textbf{0D:} tutti i punti della sezione hanno la stessa velocità (\cref{l1021:fig:dimensioni}, a destra). È il profilo uniforme che si usa nelle condotte: anche lì la velocità va a zero a parete, ma in uno strato così sottile che non si riesce a vedere.
+\end{itemize}
+Zero dimensionale non vuol dire fermo, come qualcuno ha chiesto in aula: vuol dire che la velocità è la stessa ovunque nella sezione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \foreach \dx/\tipo in {0/1, 6.2/0} {
+    \begin{scope}[xshift=\dx cm]
+      \fill[acqua] (0,-0.8) rectangle (4.6,0.8);
+      \fill[acqua!70] (0,0) ellipse (0.25 and 0.8);
+      \draw[parete] (0,-0.8) -- (4.6,-0.8) (0,0.8) -- (4.6,0.8);
+      \draw[thick] (0,0) ellipse (0.25 and 0.8);
+      \draw[asse] (-0.4,0) -- (5.0,0);
+      \draw[-{Stealth[length=2mm]}] (4.6,0) -- (5.2,0) node[right, font=\small] {$x$};
+      \draw[-{Stealth[length=2mm]}] (0.6,0) -- (0.6,1.25) node[above, font=\small] {$r$};
+      \draw[thin] (2.6,-0.8) -- (2.6,0.8);
+    \end{scope}
+  }
+  % profilo 1D: parabola
+  \draw[colLam, thick] plot[domain=-0.8:0.8, samples=30] ({2.6+1.4*(1-(\x/0.8)^2)},\x);
+  \foreach \y in {-0.6,-0.3,0,0.3,0.6}
+    \draw[-{Latex[length=1.2mm]}, colLam, thin] (2.6,\y) -- ({2.6+1.4*(1-(\y/0.8)^2)},\y);
+  \node[font=\small] at (2.3,-1.25) {1D: $V=V(r)$};
+  % profilo 0D: uniforme
+  \draw[colLam, thick] (8.8+0.9,-0.8) -- (8.8+0.9,0.8);
+  \foreach \y in {-0.6,-0.3,0,0.3,0.6}
+    \draw[-{Latex[length=1.2mm]}, colLam, thin] (8.8,\y) -- (9.7,\y);
+  \node[font=\small] at (8.5,-1.25) {0D: $V$ uniforme};
+\end{tikzpicture}
+\captionof{figure}{Il condotto circolare con l'asse $x$ e la coordinata radiale $r$ (schizzo degli appunti), con i due profili di velocità descritti a lezione: a sinistra il profilo che dipende solo da $r$, nullo a parete e massimo sull'asse; a destra il profilo uniforme.}
+\label{l1021:fig:dimensioni}
+\end{minipage}
+\end{center}
+
+\subsection{Flussi stazionari e non stazionari}
+
+Un flusso è stazionario se in ogni punto le grandezze non cambiano nel tempo (\cref{l1015:def:stazionario}), non stazionario altrimenti.
+
+\subsection{Flussi comprimibili e incomprimibili}
+
+\begin{definizione}[label=l1021:def:incomprimibile]{flusso incomprimibile}
+Un flusso è incomprimibile se la densità di ogni particella non cambia durante il moto, cioè se la derivata sostanziale della densità è nulla:
+\begin{equation}
+\frac{\mathrm D\rho}{\mathrm Dt}=\frac{\partial\rho}{\partial t}+u\,\frac{\partial\rho}{\partial x}+v\,\frac{\partial\rho}{\partial y}+w\,\frac{\partial\rho}{\partial z}=0 .
+\label{l1021:eq:incomprimibile}
+\end{equation}
+\end{definizione}
+
+\textbf{Che cosa dice.} La derivata sostanziale (\cref{l1015:eq:sostanziale}) segue la particella: la condizione dice che la particella, muovendosi, non cambia densità. Non dice che la densità è la stessa in tutto il fluido. Due particelle possono avere densità diverse, purché ciascuna conservi la sua. Se invece la densità è costante nello spazio e nel tempo, tutti i termini della~\eqref{l1021:eq:incomprimibile} sono nulli: un fluido a densità costante dà sempre un flusso incomprimibile, ma non vale il contrario.
+
+\textbf{L'atmosfera.} La densità dell'aria cambia con la quota (\cref{l1007:eq:gas}), eppure fino a velocità di circa \qty{100}{\metre\per\second} il moto dell'aria si studia come incomprimibile. Per i liquidi il problema non si pone. Per gli aeriformi si usa il numero di Mach, il rapporto tra la velocità della corrente e quella del suono nello stesso mezzo:
+\begin{equation}
+M=\frac{V}{c},\qquad c=\sqrt{k\,R\,T},
+\qquad
+\begin{cases}
+M<0{,}3 & \text{flusso incomprimibile},\\
+M>0{,}3 & \text{flusso comprimibile},
+\end{cases}
+\label{l1021:eq:mach}
+\end{equation}
+dove $k$ è il rapporto tra i calori specifici del gas ($k=1{,}4$ per l'aria), $R$ la sua costante e $T$ la temperatura assoluta. Negli appunti la velocità del suono è $V_s$; qui è $c$, perché $V_s$ è nel documento la componente della velocità lungo la linea di corrente.
+
+% =====================================================================
+\section{Moto laminare e moto turbolento}
+\label{l1021:sec:regime}
+
+\subsection{L'esperimento di Reynolds}
+
+Reynolds alimentava un tubo con una portata costante e immetteva un colorante lungo la mezzeria (\cref{l1021:fig:reynolds}).
+
+\textbf{A bassa velocità} il colorante scende lungo la mezzeria come un filetto, con piccole sbavature laterali. Le sbavature sono dovute alla diffusione molecolare. La professoressa la spiega con un recipiente diviso da un setto: da una parte un liquido puro, dall'altra una soluzione. Tolto il setto, il soluto si sposta verso la parte in cui non c'è, cioè da dove la concentrazione è maggiore a dove è minore (legge di Fick), per effetto degli urti tra le molecole. È un processo lento, e lascia il filetto quasi intatto.
+
+\textbf{Aumentando la velocità} il colorante, appena immesso, si mescola su tutta la sezione. A una domanda dall'aula (a velocità più alte il moto laterale non dovrebbe essere più difficile?) la risposta è che le velocità basse sono ordinate: le particelle si muovono su traiettorie parallele all'asse. A velocità più alte il moto diventa disordinato, con componenti trasversali che rimescolano il fluido.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % (a) tubo a bassa velocita'
+  \begin{scope}
+    \fill[acqua] (-0.45,0) rectangle (0.45,1.9);
+    \fill[acqua!70] (0,0) ellipse (0.45 and 0.13);
+    \draw[thick] (-0.45,0) -- (-0.45,1.9) (0.45,0) -- (0.45,1.9);
+    \draw[thick] (0,1.9) ellipse (0.45 and 0.13);
+    \draw[thick] (-0.45,0) arc (180:360:0.45 and 0.13);
+    \draw[thick, densely dashed] (-0.45,0) arc (180:0:0.45 and 0.13);
+    \foreach \x in {-0.3,-0.1,0.1,0.3} \draw[-{Latex[length=1.2mm]}] (\x,2.45) -- (\x,1.95);
+    \draw[colTinta, very thick] (0,1.85) -- (0,0.05);
+    \node[etichetta, align=center, text width=2.2cm] at (0,-0.7) {(a) velocità basse};
+  \end{scope}
+  % (b) diffusione del soluto
+  \begin{scope}[xshift=2.5cm]
+    \fill[acqua] (0,0) rectangle (2.4,1.4);
+    \draw[thick] (0,1.7) -- (0,0) -- (2.4,0) -- (2.4,1.7);
+    \draw[pelolibero] (0,1.4) -- (2.4,1.4);
+    \foreach \px/\py in {0.2/0.3,0.45/0.7,0.25/1.05,0.6/0.25,0.75/0.95,0.9/0.55,0.4/0.45,1.05/1.15,1.15/0.3,0.6/1.2,1.3/0.75,0.15/0.8}
+      \fill[colTinta] (\px,\py) circle (1.3pt);
+    \draw[colTinta, dashed] (0.08,0.12) rectangle (1.05,1.3);
+    \draw[-{Latex[length=1.8mm]}, colTinta] (1.15,0.7) -- (1.95,0.7);
+    \node[etichetta, align=center, text width=2.6cm] at (1.2,-0.7) {(b) il soluto va\\dove è assente};
+  \end{scope}
+  % (c) tubo ad alta velocita'
+  \begin{scope}[xshift=7.3cm]
+    \fill[acqua] (-0.45,0) rectangle (0.45,1.9);
+    \fill[acqua!70] (0,0) ellipse (0.45 and 0.13);
+    \draw[thick] (-0.45,0) -- (-0.45,1.9) (0.45,0) -- (0.45,1.9);
+    \draw[thick] (0,1.9) ellipse (0.45 and 0.13);
+    \draw[thick] (-0.45,0) arc (180:360:0.45 and 0.13);
+    \draw[thick, densely dashed] (-0.45,0) arc (180:0:0.45 and 0.13);
+    \foreach \x in {-0.3,-0.1,0.1,0.3} \draw[-{Latex[length=1.2mm]}] (\x,2.45) -- (\x,1.95);
+    \draw[colTinta, very thick] plot[smooth, domain=1.85:0.1, samples=60] ({0.3*sin(deg(5*\x))*min(1,(1.95-\x))},\x);
+    \node[etichetta, align=center, text width=2.4cm] at (0,-0.7) {(c) aumentando\\la velocità};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{L'esperimento di Reynolds negli schizzi degli appunti: (a) a bassa velocità il colorante resta un filetto lungo la mezzeria; (b) la diffusione molecolare, con il soluto che si sposta verso la zona in cui non c'è; (c) a velocità più alta il colorante si rimescola subito.}
+\label{l1021:fig:reynolds}
+\end{minipage}
+\end{center}
+
+Reynolds ha ripetuto l'esperimento cambiando il diametro del tubo, il fluido e la portata, e ha trovato che il regime non dipende da una sola di queste grandezze ma da una loro combinazione.
+
+\begin{definizione}[label=l1021:def:reynolds]{numero di Reynolds}
+\begin{equation}
+\mathrm{Re}=\frac{V\,L}{\nu},
+\label{l1021:eq:reynolds}
+\end{equation}
+dove $L$ è una lunghezza caratteristica del fenomeno, $V$ una sua velocità caratteristica e $\nu$ la viscosità cinematica. In un tubo $L$ è il diametro $D$, non la lunghezza del tubo, e $V$ è la velocità media. Il moto è laminare se $\mathrm{Re}<\mathrm{Re}_{cr}$, turbolento se $\mathrm{Re}>\mathrm{Re}_{cr}$.
+\end{definizione}
+
+\textbf{Che cosa dice.} Il regime dipende da tre scale: una lunghezza, una velocità e la viscosità cinematica. Capire quali siano la lunghezza e la velocità che contano non è sempre banale; per i tubi la scelta è quella detta.
+
+\textbf{Il valore critico.} Per i tubi commerciali, di metallo o di calcestruzzo, $\mathrm{Re}_{cr}=2000$; per un tubo di vetro è circa un ordine di grandezza più alto, $\mathrm{Re}_{cr}=\num{20000}$. La differenza sta nelle asperità della parete: una particella che incontra un'asperità viene sollevata, e questo innesca la turbolenza; a bassa velocità la viscosità la riporta in ordine, a velocità più alta non ci riesce. Il vetro è molto più liscio, e il moto resta laminare più a lungo.
+
+\textbf{Il regime di transizione.} Per numeri di Reynolds tra circa \num{1800} e \num{2500} il regime è intermittente: il moto è laminare, poi turbolento, poi di nuovo laminare, e il colorante oscilla. In laboratorio non è facile vederlo. Nei problemi di condotta si useranno come confini 2000 e 4000 (\cref{l1126:eq:regimi}). Nella pratica dell'ingegneria i numeri di Reynolds sono molto più alti, dell'ordine di $10^5$--$10^6$, e il moto è quasi sempre turbolento.
+
+\begin{esempio}[label=l1021:es:reynolds]{velocità massima per il moto laminare}
+\consegna{1021-reynolds}
+
+\svolgimento
+\textbf{Strategia.} ``Massima'' qui non vuol dire la velocità massima nella sezione, quella sull'asse: è la massima \emph{velocità media} per cui il moto resta laminare. La si ottiene imponendo $\mathrm{Re}=\mathrm{Re}_{cr}$ nella~\eqref{l1021:eq:reynolds}. La temperatura serve per la viscosità.
+
+\obiettivo{la velocità media che corrisponde al numero di Reynolds critico.}
+\passo{la condizione} Il moto è laminare finché $\mathrm{Re}=VD/\nu<\mathrm{Re}_{cr}$; il limite è $VD/\nu=\mathrm{Re}_{cr}$.
+\passo{la velocità} Ricavando $V$:
+\begin{equation}
+V_{\max}=\frac{\nu\,\mathrm{Re}_{cr}}{D}=\frac{\num{1e-6}\cdot\num{2e3}}{\num{2e-2}}=\qty{0.1}{\metre\per\second}.
+\end{equation}
+Basta una velocità media di \qty{10}{\centi\metre\per\second} perché in un tubo di \qty{2}{\centi\metre} il moto dell'acqua smetta di essere laminare. In un tubo di vetro, con $\mathrm{Re}_{cr}=\num{20000}$, il limite sarebbe dieci volte più alto, \qty{1}{\metre\per\second}.
+\end{esempio}
+
+% =====================================================================
+\section{Un campo di velocità in un convergente}
+\label{l1021:sec:convergente}
+
+L'esercizio da cui era partita la lezione mette insieme la classificazione dei flussi, la derivata sostanziale e le linee di corrente del 15 ottobre.
+
+\begin{esempio}[label=l1021:es:convergente]{accelerazione e linee di corrente in un convergente}
+\consegna{1021-convergente}
+
+\svolgimento
+\textbf{Strategia.} Il tipo di moto si legge dall'espressione di $\vec V$. Il campo è dato in un punto fisso, cioè in forma euleriana, mentre l'accelerazione è quella di una particella che si muove: serve la derivata sostanziale. Per le linee di corrente si impone che siano parallele alla velocità, si separano le variabili e si integra.
+
+\obiettivo{tipo di moto, accelerazione e linee di corrente del campo.}
+\passo{il tipo di moto} $\vec V$ non contiene il tempo: il moto è stazionario. Ha due componenti che dipendono da $x$ e $y$: è bidimensionale. Sulla densità il campo da solo non dice nulla; che il fluido sia incomprimibile lo dice il testo. La viscosità non compare. Dalla figura si capisce che cosa aspettarsi: la velocità segue le pareti ed è più alta all'uscita, dove la sezione è più stretta. Infatti $u=v_0+b\,x$ cresce con $x$.
+\passo{le unità} $b\,x$ si somma a una velocità e $x$ è in metri, quindi $b$ è in \unit[per-mode=power]{\second\tothe{-1}}.
+\passo{le derivate} $u=v_0+b\,x$, $v=-b\,y$:
+\begin{equation}
+\frac{\partial u}{\partial x}=b,\qquad\frac{\partial u}{\partial y}=0,\qquad\frac{\partial v}{\partial x}=0,\qquad\frac{\partial v}{\partial y}=-b .
+\end{equation}
+\passo{l'accelerazione} Con la~\eqref{l1015:eq:sostanziale}, senza il termine locale perché il moto è stazionario e senza $w$:
+\begin{equation}
+\begin{aligned}
+a_x&=u\,\frac{\partial u}{\partial x}+v\,\frac{\partial u}{\partial y}=(v_0+b\,x)\,b+(-b\,y)\cdot0=b\,(v_0+b\,x),\\
+a_y&=u\,\frac{\partial v}{\partial x}+v\,\frac{\partial v}{\partial y}=(v_0+b\,x)\cdot0+(-b\,y)(-b)=b^2y,
+\end{aligned}
+\end{equation}
+cioè
+\begin{equation}
+\vec a=b\,(v_0+b\,x)\,\vec i+b^2y\,\vec j .
+\label{l1021:eq:a-convergente}
+\end{equation}
+Sull'asse all'ingresso $a_x=4{,}6\cdot1{,}5=\qty{6.9}{\metre\per\second\squared}$; a $x=\qty{1}{\metre}$, dove $u=\qty{6.1}{\metre\per\second}$, $a_x=\qty{28.1}{\metre\per\second\squared}$. Le particelle accelerano lungo il convergente pur in un moto stazionario: è l'accelerazione convettiva. Per disegnare i vettori velocità e accelerazione su una griglia di punti si può usare la funzione \texttt{quiver} di MATLAB.
+\passo{la condizione per le linee di corrente} Dalla~\eqref{l1015:eq:corrente}, con $\dif\vec r=\dif x\,\vec i+\dif y\,\vec j$:
+\begin{equation}
+\bigl[(v_0+b\,x)\,\vec i-b\,y\,\vec j\bigr]\times(\dif x\,\vec i+\dif y\,\vec j)=(v_0+b\,x)\,\dif y\,\vec k+b\,y\,\dif x\,\vec k=0 .
+\end{equation}
+\passo{separazione delle variabili}
+\begin{equation}
+\frac{\dif x}{v_0+b\,x}=-\frac{\dif y}{b\,y}.
+\end{equation}
+\passo{integrazione} Una primitiva di $1/(v_0+b\,x)$ è $\tfrac1b\ln(v_0+b\,x)$; moltiplicando per $b$ e scrivendo la costante come logaritmo di un'altra costante $C$, per comodità:
+\begin{equation}
+\ln(v_0+b\,x)=\ln(b\,y)^{-1}+\ln C
+\quad\Longrightarrow\quad
+v_0+b\,x=\frac{C}{b\,y}.
+\end{equation}
+Inglobando $b$ nella costante (chiamiamo ancora $C$ il rapporto $C/b$):
+\begin{equation}
+y=\frac{C}{v_0+b\,x}.
+\label{l1021:eq:linee-convergente}
+\end{equation}
+\passo{la linea per un punto} Ogni valore di $C$ dà una linea di corrente. Quella che passa per $(x_1,y_1)$ ha $C=y_1\,(v_0+b\,x_1)$. Per $C=0$ si ottiene $y=0$: l'asse è una linea di corrente, e le altre sono simmetriche rispetto a esso (\cref{l1021:fig:linee-convergente}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[grafico, width=10cm, height=6.2cm, xmin=0, xmax=1.08, ymin=-0.9, ymax=0.9,
+    xlabel={$x$ (m)}, ylabel={$y$ (m)}, xtick={0,0.25,0.5,0.75,1}, ytick={-0.8,-0.4,0,0.4,0.8},
+    /pgf/number format/use comma]
+  \addplot[colLam, thick, domain=0:1.05] {0};
+  \foreach \c in {0.3,0.6,0.9,1.2} {
+    \addplot[colLam, thick, domain=0:1.05, samples=50] {\c/(1.5+4.6*x)};
+    \addplot[colLam, thick, domain=0:1.05, samples=50] {-\c/(1.5+4.6*x)};
+  }
+  \fill[colTur] (axis cs:0.25,0.2286) circle (1.8pt);
+  \draw[thin, colTur] (axis cs:0.25,0.2286) -- (axis cs:0.4,0.55) node[above, font=\small, text=colTur] {$(x_1,y_1)$};
+  \draw[-{Latex[length=2mm]}, thick] (axis cs:0.02,0.62) -- (axis cs:0.14,0.62);
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Le linee di corrente $y=C/(v_0+b\,x)$ con $v_0=\qty{1.5}{\metre\per\second}$ e $b=\qty[per-mode=power]{4.6}{\second\tothe{-1}}$, per $C=0$ (l'asse) e $C=\pm0{,}3$, $\pm0{,}6$, $\pm0{,}9$, $\pm1{,}2$ \unit{\metre\squared\per\second}. Il grafico degli appunti mostra il primo quadrante con un punto $(x_1,y_1)$; i valori, l'intervallo di $x$ e il punto segnato sono scelti da me.}
+\label{l1021:fig:linee-convergente}
+\end{minipage}
+\end{center}
+
+\passo{linee di corrente e traiettorie} Il moto è stazionario, quindi le linee di corrente coincidono con le traiettorie delle particelle (\cref{l1015:ris:coincidono}): una particella che entra nel convergente alla quota $y_0$ esce lungo la curva $y=y_0\,v_0/(v_0+b\,x)$, avvicinandosi all'asse.
+\end{esempio}
+
+% =====================================================================
+\section{Moto di una particella fluida}
+\label{l1021:sec:particella}
+
+Una particella fluida può traslare, ruotare e deformarsi, anche solo in parte (\cref{l1021:fig:particella}, a sinistra). Per distinguere i tre moti scriviamo la velocità di un punto qualunque della particella a partire da quella del baricentro.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (0,2.3) node[above, font=\small] {$z$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (2.6,0) node[right, font=\small] {$y$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (-1.1,-1.0) node[below left, font=\small] {$x$};
+    \draw[thick, fill=gray!20] plot[smooth cycle] coordinates {(0.9,1.4) (1.3,1.75) (1.75,1.55) (1.7,1.1) (1.2,1.0)};
+    \node[etichetta, align=left, anchor=west] at (0.3,-0.75) {traslazione\\rotazione\\deformazione};
+  \end{scope}
+  \begin{scope}[xshift=6.4cm, yshift=0.5cm]
+    \draw[-{Stealth[length=2mm]}] (-1.6,0) -- (2.4,0) node[right, font=\small] {$y$};
+    \draw[-{Stealth[length=2mm]}] (0,-1.2) -- (0,1.8) node[above, font=\small] {$z$};
+    \draw[-{Stealth[length=2mm]}] (0.9,0.8) -- (-1.2,-1.1) node[below left, font=\small] {$x$};
+    \draw[thick, fill=gray!20, fill opacity=0.8] (0,0) circle (0.75);
+    \fill (0,0) circle (1.3pt) node[below right, font=\small] {G};
+    \draw[-{Latex[length=2mm]}, thick] (0,0) -- (40:0.75);
+    \node[font=\small] at (-0.15,0.42) {$\vec X$};
+    \fill (40:0.75) circle (1.3pt);
+    \node[font=\small] at ($(40:0.75)+(0.3,-0.2)$) {P};
+    \draw[-{Latex[length=2mm]}, colTur, thick] (40:0.75) -- ++(20:1.0) node[right, font=\small] {$\vec V_P$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{A sinistra una particella fluida, che può traslare, ruotare e deformarsi; a destra la particella con l'origine nel baricentro G, un punto P sul suo contorno, il vettore $\vec X=GP$ e la velocità $\vec V_P$ (schizzi degli appunti).}
+\label{l1021:fig:particella}
+\end{minipage}
+\end{center}
+
+\obiettivo{scrivere la velocità di un punto P della particella in funzione della velocità del baricentro G e delle derivate della velocità in G.}
+\passo{il riferimento} Mettiamo l'origine nel baricentro G e chiamiamo $\vec X=GP$ il vettore che va da G al punto P, di componenti $x_1=x$, $x_2=y$, $x_3=z$.
+\passo{lo sviluppo di Taylor} Le dimensioni della particella sono piccole. Approssimiamo allora la velocità in P con uno sviluppo di Taylor del primo ordine intorno a G, il punto in cui la conosciamo:
+\begin{equation}
+\vec V_P=\vec V_G+\left.\frac{\partial\vec V}{\partial x_i}\right|_G x_i+O(2)
+=\vec V_G+\frac{\partial\vec V}{\partial x}\,x+\frac{\partial\vec V}{\partial y}\,y+\frac{\partial\vec V}{\partial z}\,z .
+\label{l1021:eq:taylor}
+\end{equation}
+Nella notazione con gli indici l'indice ripetuto, qui $i$, è sommato da 1 a 3. Le derivate sono calcolate in G, e $O(2)$ indica i termini del secondo ordine, trascurati. A una domanda in aula: le derivate si prendono in G perché uno sviluppo si fa sempre intorno a un punto in cui le grandezze sono note, e le distanze da G sono piccole.
+\passo{la forma matriciale} Scritta per componenti, la~\eqref{l1021:eq:taylor} diventa
+\begin{equation}
+\begin{bmatrix} u_P\\ v_P\\ w_P\end{bmatrix}
+=
+\begin{bmatrix} u_G\\ v_G\\ w_G\end{bmatrix}
++
+\underbrace{\begin{bmatrix}
+\dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y} & \dfrac{\partial u}{\partial z}\\[2ex]
+\dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y} & \dfrac{\partial v}{\partial z}\\[2ex]
+\dfrac{\partial w}{\partial x} & \dfrac{\partial w}{\partial y} & \dfrac{\partial w}{\partial z}
+\end{bmatrix}}_{\nabla\vec V}
+\begin{bmatrix} x\\ y\\ z\end{bmatrix}.
+\label{l1021:eq:matriciale}
+\end{equation}
+\passo{il gradiente della velocità è un tensore} La matrice $\nabla\vec V$, che chiamiamo $\mathbf S$, è il gradiente della velocità. Tra $\nabla$ e $\vec V$ non c'è il prodotto scalare, che darebbe la divergenza, né quello vettoriale, che darebbe il rotore: il risultato è un tensore, una matrice $3\times3$. Perché serva un tensore si capirà meglio con gli sforzi: come lo sforzo su una superficie, la variazione di velocità intorno a un punto dipende dalla direzione in cui ci si sposta, e non basta un vettore a descriverla.
+\passo{parte simmetrica e parte antisimmetrica} Ogni tensore è la somma di un tensore simmetrico, con $a_{ij}=a_{ji}$, e di uno antisimmetrico, con $a_{ij}=-a_{ji}$ e quindi zeri sulla diagonale:
+\begin{equation}
+\mathbf S=\mathbf E+\boldsymbol\Omega,\qquad
+\mathbf E=\tfrac12\bigl(\mathbf S+\mathbf S^{T}\bigr),\qquad
+\boldsymbol\Omega=\tfrac12\bigl(\mathbf S-\mathbf S^{T}\bigr).
+\label{l1021:eq:scomposizione}
+\end{equation}
+Sommando le due definizioni si ritrova $\mathbf S$.
+\passo{i due tensori} La parte simmetrica è il tensore delle velocità di deformazione già incontrato il 15 ottobre, con elementi
+\begin{equation}
+\varepsilon_{ij}=\frac12\left(\frac{\partial u_i}{\partial x_j}+\frac{\partial u_j}{\partial x_i}\right),
+\end{equation}
+scritto per esteso nella~\eqref{l1015:eq:E}. La parte antisimmetrica è
+\begin{equation}
+\boldsymbol\Omega=
+\begin{bmatrix}
+0 & \dfrac12\left(\dfrac{\partial u}{\partial y}-\dfrac{\partial v}{\partial x}\right) & \dfrac12\left(\dfrac{\partial u}{\partial z}-\dfrac{\partial w}{\partial x}\right)\\[2.2ex]
+\dfrac12\left(\dfrac{\partial v}{\partial x}-\dfrac{\partial u}{\partial y}\right) & 0 & \dfrac12\left(\dfrac{\partial v}{\partial z}-\dfrac{\partial w}{\partial y}\right)\\[2.2ex]
+\dfrac12\left(\dfrac{\partial w}{\partial x}-\dfrac{\partial u}{\partial z}\right) & \dfrac12\left(\dfrac{\partial w}{\partial y}-\dfrac{\partial v}{\partial z}\right) & 0
+\end{bmatrix}.
+\label{l1021:eq:Omega}
+\end{equation}
+\passo{risultato} Sostituendo nella~\eqref{l1021:eq:matriciale}, per componenti:
+
+\begin{risultato}[label=l1021:ris:particella]{velocità di un punto della particella}
+\begin{equation}
+(u_i)_P=(u_i)_G+\Omega_{ij}\,x_j+\varepsilon_{ij}\,x_j .
+\label{l1021:eq:particella}
+\end{equation}
+Il primo termine è la traslazione, comune a tutti i punti; $\boldsymbol\Omega$ descrive la rotazione rigida della particella, $\mathbf E$ la sua deformazione.
+\end{risultato}
+
+Alla lavagna gli elementi di $\boldsymbol\Omega$ erano chiamati $r_{ij}$; nel documento si scrivono $\Omega_{ij}$, come il tensore. La stessa scomposizione, nel caso piano, è ripresa il 4 novembre per spiegare le relazioni costitutive (\cref{l1104:sec:particella}).
+
+\begin{correzione}{N1}
+Negli appunti l'elemento di $\mathbf E$ in prima riga e terza colonna è scritto $\tfrac12(\partial u/\partial z+\partial w/\partial z)$. Il tensore è simmetrico, e l'elemento è uguale a quello in terza riga e prima colonna, scritto giusto: $\varepsilon_{xz}=\tfrac12(\partial u/\partial z+\partial w/\partial x)$.
+\end{correzione}
+
+\subsection{La rotazione}
+
+Che $\boldsymbol\Omega$ descriva una rotazione lo si vede nel caso piano, dove $\mathbf E$ e $\boldsymbol\Omega$ hanno due righe e due colonne.
+
+\obiettivo{la velocità di rotazione di una particella rettangolare nel piano $x,y$.}
+\passo{la particella} Consideriamo una particella rettangolare ABCD di lati $\Delta x$ e $\Delta y$, con A nel vertice in basso a sinistra (\cref{l1021:fig:rotazione}). Mettiamo il riferimento in A e facciamolo muovere con A: la traslazione sparisce e restano solo i moti relativi.
+\passo{le velocità dei vertici} In B, a distanza $\Delta x$ da A, e in D, a distanza $\Delta y$:
+\begin{equation}
+v_B=v_A+\frac{\partial v}{\partial x}\,\Delta x,\qquad
+u_B=u_A+\frac{\partial u}{\partial x}\,\Delta x,\qquad
+u_D=u_A+\frac{\partial u}{\partial y}\,\Delta y .
+\end{equation}
+\passo{la rotazione del lato AB} In un tempo $\Delta t$, rispetto ad A, B sale di $(\partial v/\partial x)\,\Delta x\,\Delta t$ e va in B$'$. Gli spostamenti sono piccoli, quindi l'angolo $\theta_1$ di cui ruota AB si confonde con la sua tangente:
+\begin{equation}
+\theta_1\simeq\tan\theta_1=\frac{\dfrac{\partial v}{\partial x}\,\Delta x\,\Delta t}{\Delta x}=\frac{\partial v}{\partial x}\,\Delta t,
+\qquad
+\omega_1=\frac{\theta_1}{\Delta t}=\frac{\partial v}{\partial x}.
+\end{equation}
+\passo{la rotazione del lato AD} Rispetto ad A, D si sposta in orizzontale di $(\partial u/\partial y)\,\Delta y\,\Delta t$. La rotazione in verso antiorario è positiva per definizione. Se $\partial u/\partial y$ è positiva D va verso destra e AD ruota in verso orario, cioè negativo: da qui il segno meno.
+\begin{equation}
+\theta_2\simeq\tan\theta_2=\frac{-\dfrac{\partial u}{\partial y}\,\Delta y\,\Delta t}{\Delta y}=-\frac{\partial u}{\partial y}\,\Delta t,
+\qquad
+\omega_2=\frac{\theta_2}{\Delta t}=-\frac{\partial u}{\partial y}.
+\end{equation}
+\passo{la velocità di rotazione della particella} È la media delle velocità di rotazione dei due lati:
+
+\begin{risultato}[label=l1021:ris:rotazione]{velocità di rotazione}
+\begin{equation}
+\omega=\frac{\omega_1+\omega_2}{2}=\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)=\Omega_{21}.
+\label{l1021:eq:rotazione}
+\end{equation}
+\end{risultato}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[-{Stealth[length=2mm]}] (-0.4,-0.35) -- (4.6,-0.35) node[right, font=\small] {$x$};
+  \draw[-{Stealth[length=2mm]}] (0,-0.7) -- (0,3.2) node[above, font=\small] {$y$};
+  \coordinate (A) at (1,0.6);
+  \coordinate (B) at (3.4,0.6);
+  \coordinate (C) at (3.4,2.1);
+  \coordinate (D) at (1,2.1);
+  \fill[gray!20] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \coordinate (B1) at (3.4,1.15);
+  \coordinate (D1) at (0.55,2.1);
+  \draw[colLam, thick] (A) -- (B1);
+  \draw[colLam, thick] (A) -- (D1);
+  \draw[dashed, thin] (B) -- (B1);
+  \draw[dashed, thin] (D) -- (D1);
+  \fill (A) circle (1.3pt);
+  \node[font=\small, below left] at (A) {A};
+  \node[font=\small, below right] at (B) {B};
+  \node[font=\small, above right] at (C) {C};
+  \node[font=\small, above right] at (D) {D};
+  \node[font=\small, right] at (B1) {B$'$};
+  \node[font=\small, above left] at (D1) {D$'$};
+  \draw[freccia] ($(A)+(0.9,0)$) arc (0:12.9:0.9);
+  \node[font=\small] at ($(A)+(1.15,0.13)$) {$\theta_1$};
+  \draw[freccia] ($(A)+(0,0.8)$) arc (90:106.7:0.8);
+  \node[font=\small] at ($(A)+(-0.13,1.02)$) {$\theta_2$};
+  \draw[quota] (1,0.25) -- node[below, etichetta] {$\Delta x$} (3.4,0.25);
+  \draw[quota] (4.1,0.6) -- node[right, etichetta] {$\Delta y$} (4.1,2.1);
+\end{tikzpicture}
+\captionof{figure}{La particella rettangolare ABCD: nel tempo $\Delta t$ il lato AB ruota fino ad AB$'$ e il lato AD fino ad AD$'$, tutti e due in verso antiorario (schizzo degli appunti; il disegno corrisponde a $\partial v/\partial x>0$ e $\partial u/\partial y<0$).}
+\label{l1021:fig:rotazione}
+\end{minipage}
+\end{center}
+
+\textbf{Che cosa dice.} La velocità di rotazione della particella è l'elemento in seconda riga e prima colonna di $\boldsymbol\Omega$ nella~\eqref{l1021:eq:Omega}: la parte antisimmetrica del gradiente della velocità descrive la rotazione rigida. È anche metà della componente lungo $z$ della vorticità (\cref{l1015:eq:rotore}), e coincide con la~\eqref{l1104:eq:rotazione} del 4 novembre. Se i due lati ruotano dello stesso angolo nello stesso verso, l'angolo retto in A resta retto: la particella ruota senza deformarsi. Le componenti del tensore di rotazione sono angoli divisi per un tempo, e si misurano in \unit{\radian\per\second}. La deformazione, che dipende da come cambia l'angolo tra i lati, è ripresa all'inizio della lezione successiva (\cref{l1022:sec:tensore}).
+
+Negli appunti la velocità di rotazione della particella si chiama $\Omega$; qui $\omega$, perché $\boldsymbol\Omega$ è il tensore.

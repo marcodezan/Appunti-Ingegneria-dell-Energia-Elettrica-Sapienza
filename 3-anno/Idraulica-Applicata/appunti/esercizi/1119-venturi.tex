@@ -1,0 +1,32 @@
+% Consegna dell'esempio l1119:es:venturi (lezione del 19/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un venturimetro: un tratto di condotta orizzontale che si restringe, con un manometro a monte e uno nella sezione ristretta.
+\begin{itemize}[nosep]
+  \item diametro a monte $D=\qty{70}{\milli\metre}$, diametro della sezione ristretta $d=\qty{40}{\milli\metre}$;
+  \item pressione letta a monte $p_1=\qty{430}{\kilo\pascal}$, nella sezione ristretta $p_2=\qty{120}{\kilo\pascal}$;
+  \item acqua, $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$ (il fluido non è scritto negli appunti: è quello che dà il risultato della lezione).
+\end{itemize}
+
+\richiesta La portata $Q$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,-0.9) -- (3,-0.9) -- (4.6,-0.5) -- (7.2,-0.5) -- (7.2,0.5) -- (4.6,0.5) -- (3,0.9) -- (0,0.9) -- cycle;
+  \draw[condotta] (0,0.9) -- (3,0.9) -- (4.6,0.5) -- (7.2,0.5);
+  \draw[condotta] (0,-0.9) -- (3,-0.9) -- (4.6,-0.5) -- (7.2,-0.5);
+  \draw[asse] (-0.3,0) -- (7.5,0);
+  \pic at (1.6,0.9) {manometro};
+  \pic at (5.6,0.5) {manometro};
+  \node[etichetta, anchor=south] at (1.6,1.7) {$p_1=\qty{430}{\kilo\pascal}$};
+  \node[etichetta, anchor=south] at (5.6,1.3) {$p_2=\qty{120}{\kilo\pascal}$};
+  \draw[quota] (0.6,-0.9) -- node[right, etichetta, fill=acqua, inner sep=1pt, pos=0.75] {$D$} (0.6,0.9);
+  \draw[quota] (6.6,-0.5) -- node[right, etichetta, fill=acqua, inner sep=1pt, pos=0.75] {$d$} (6.6,0.5);
+  \draw[flusso] (-1.3,0) -- (-0.4,0) node[midway, above, etichetta] {$Q$};
+\end{tikzpicture}
+\captionof{figure}{Venturimetro con i due manometri.}
+\conslabel{l1119:fig:venturi-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1\simeq\qty{8.60}{\metre\per\second}$, $V_2\simeq\qty{26.3}{\metre\per\second}$; $Q\simeq\qty{0.0331}{\cubic\metre\per\second}$.}

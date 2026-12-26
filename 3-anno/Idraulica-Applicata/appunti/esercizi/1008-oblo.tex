@@ -1,0 +1,34 @@
+% Consegna dell'esempio l1008:es:oblo (lezione dell'8/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un oblò circolare è montato su una parete verticale che trattiene dell'acqua.
+\begin{itemize}[nosep]
+  \item raggio dell'oblò $r=\qty{2}{\metre}$;
+  \item profondità del bordo superiore dell'oblò sotto il pelo libero \qty{4}{\metre};
+  \item momento d'inerzia del cerchio rispetto a un diametro $I=\pi D^4/64$;
+  \item acqua, $\gamma=\qty{9810}{\newton\per\cubic\metre}$.
+\end{itemize}
+
+\richiesta Il modulo della spinta dell'acqua sull'oblò e la profondità del suo punto di applicazione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.36]
+  \fill[acqua] (-5,-9.5) rectangle (0,0);
+  \draw[pelolibero] (-5,0) -- (0,0);
+  \pic at (-4,0) {pelo};
+  \draw[parete] (0,0.8) -- (0,-9.5);
+  \draw[line width=2.6pt, colQuota] (0,-4) -- (0,-8);
+  \draw[richiamo, dashed] (0,-4) -- (4.5,-4) (0,-8) -- (4.5,-8) (0,0) -- (1.5,0);
+  \draw[thick, fill=gray!15] (4.5,-6) circle (2);
+  \fill (4.5,-6) circle (3pt);
+  \draw[-{Latex[length=1.5mm]}] (4.5,-6) -- ($(4.5,-6)+(1.414,1.414)$) node[pos=0.5, below right, font=\small] {$r$};
+  \draw[quota] (1.2,0) -- node[right, etichetta] {\qty{4}{\metre}} (1.2,-4);
+  \node[etichetta] at (4.5,-8.9) {vista frontale};
+  \node[etichetta] at (-2.5,-6) {acqua};
+\end{tikzpicture}
+\captionof{figure}{L'oblò sulla parete verticale: a sinistra la parete vista di lato, a destra l'oblò visto di fronte (in scala).}
+\conslabel{l1008:fig:oblo-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\lvert\vec F_p\rvert=\qty{739.7}{\kilo\newton}$, orizzontale, applicata alla profondità $y_p=\qty{6.17}{\metre}$, cioè \qty{0.17}{\metre} sotto il centro dell'oblò.}

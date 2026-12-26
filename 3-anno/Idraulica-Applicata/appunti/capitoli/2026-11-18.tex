@@ -1,0 +1,475 @@
+% =====================================================================
+%  Lezione del 18 novembre 2026
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: parte alta di pagina 10, fino ai
+%         deflettori statici), "18_Novembre.mp4" trascritta su Colab
+%         (faster-whisper large-v3, soglia VAD 0,1) e corretta
+%         (Lezione_18_Novembre/), verifica_18_novembre.md
+%  Etichette con prefisso l1118:
+% =====================================================================
+\lezione{18 novembre}{Bilancio dell'energia}
+\label{l1118:cap}
+
+Dopo la massa e la quantità di moto, applichiamo il teorema del trasporto di Reynolds al terzo bilancio, quello dell'energia. Scritto con i carichi, è l'equazione che useremo in tutti i problemi con pompe, turbine e perdite di carico. La lezione procede così:
+\begin{enumerate}
+\item il bilancio dell'energia in forma integrale e la sua forma in carichi (\cref{l1118:sec:energia});
+\item due applicazioni dirette, una pompa e una turbina (\cref{l1118:sec:macchine});
+\item la spinta su una paratoia, che richiede insieme i bilanci della massa, della quantità di moto e dell'energia (\cref{l1118:sec:paratoia});
+\item la forza su un deflettore fermo (\cref{l1118:sec:deflettori}).
+\end{enumerate}
+
+\begin{nota}
+Gli appunti della lezione sono la parte alta di pagina 10 del file delle lezioni dal 28 ottobre al 19 novembre, fino ai deflettori statici; non portano la data, e l'attribuzione viene dalla registrazione. La registrazione comincia con il bilancio dell'energia già impostato, e in un tratto senza audio si perde la dettatura dei dati della pompa (\cref{l1118:es:pompa}), che vengono solo dagli appunti.
+\end{nota}
+
+% =====================================================================
+\section{Bilancio dell'energia in forma integrale}
+\label{l1118:sec:energia}
+
+\obiettivo{scrivere il bilancio dell'energia per un volume di controllo e arrivare a una relazione tra i carichi di due sezioni.}
+
+\passo{il primo principio per il sistema} Consideriamo di nuovo un sistema di particelle e indichiamo con $e$ l'energia per unità di massa di ciascuna. Moltiplicata per la massa $\rho\,\dif\mathcal V$ dà l'energia della particella, e integrata sul sistema l'energia del sistema. Il primo principio della termodinamica dice che la variazione nel tempo dell'energia del sistema, calcolata con la derivata sostanziale perché il sistema si muove, è pari alla potenza termica $\dot Q$ ricevuta dall'esterno meno la potenza meccanica $\dot W$ che il sistema compie:
+\begin{equation}
+\frac{\mathrm D}{\mathrm Dt}\int_{\text{sistema}}\rho\,e\,\dif\mathcal V=\dot Q-\dot W .
+\label{l1118:eq:primo-principio}
+\end{equation}
+
+\passo{l'energia specifica} L'energia per unità di massa comprende l'energia cinetica, quella potenziale e l'energia interna specifica $\tilde u$ (con la tilde, per non confonderla con la componente $u$ della velocità):
+\begin{equation}
+e=\frac{V^{2}}{2}+g\,z+\tilde u .
+\end{equation}
+
+\passo{il teorema del trasporto} È il terzo caso del teorema del trasporto~\eqref{l1111:eq:trasporto}, dopo $\eta=1$ e $\eta=\vec V$: con $\eta=e$ il primo membro della~\eqref{l1118:eq:primo-principio} diventa un integrale sul volume di controllo più un flusso attraverso la sua superficie,
+\begin{equation}
+\dot Q-\dot W=\int_{\mathcal V(t)}\frac{\partial(\rho e)}{\partial t}\,\dif\mathcal V+\int_{A(t)}\rho\,e\,\vec V\cdot\vec n\,\dif A .
+\label{l1118:eq:energia-e}
+\end{equation}
+Nel primo integrale la derivata è parziale perché il volume di controllo è fisso e lo osserviamo da una posizione fissa, con una descrizione euleriana; il sistema, che si muove, era descritto in modo lagrangiano.
+
+\passo{dai termini di energia ai carichi} A lezione i passaggi non sono stati svolti; l'idea è questa. Nella potenza $\dot W$ si separano due parti. Il lavoro delle forze di pressione sulle sezioni d'ingresso e d'uscita si somma all'energia trasportata dalla corrente e dà il termine $p/\gamma$. Il lavoro scambiato con le macchine dà i termini delle macchine: una pompa aumenta il carico della corrente di $H_{\mathrm P}$, una turbina ne sottrae $H_{\mathrm T}$. La variazione di energia interna e il calore scambiato, cioè l'energia meccanica trasformata in calore dagli attriti, formano le perdite di carico $\hL$. Dividendo tutto per il peso che attraversa una sezione nell'unità di tempo, $\gamma Q$, ogni termine diventa un'altezza.
+
+\begin{risultato}[label=l1118:ris:energia]{bilancio dell'energia in forma integrale}
+\begin{equation}
+H_{\mathrm P}+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=H_{\mathrm T}+z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}+\hL,
+\qquad
+\hL=k\,\frac{V^{2}}{2g}.
+\label{l1118:eq:energia}
+\end{equation}
+1 è la sezione d'ingresso e 2 quella d'uscita del volume di controllo; quota, pressione e velocità sono quelle del baricentro di ciascuna sezione.
+\end{risultato}
+
+\textbf{Che cosa dice.} Il carico con cui la corrente entra nel volume di controllo, più quello che le fornisce la pompa, è uguale al carico con cui esce, più quello che le toglie la turbina e quello che si perde per attrito. Ogni termine è un'energia per unità di peso del fluido, quindi un'altezza. È l'equazione dell'energia usata dal 25 novembre in poi~\eqref{l1125:eq:energia}, qui completata con i termini della pompa e della turbina.
+
+\textbf{Non è Bernoulli.} La forma è quella del teorema di Bernoulli, ma il significato è diverso, e la professoressa lo sottolinea.
+
+\begin{professore}
+Somiglia a Bernoulli, ma non è applicata tra due punti di una traiettoria: 1 e 2 sono una superficie e un'altra superficie, la sezione di ingresso e quella di uscita del volume di controllo.
+\end{professore}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,-0.9) -- (1.0,-0.9) .. controls (2.0,-0.9) and (2.2,-0.35) .. (3.2,-0.35) -- (3.2,0.35) .. controls (2.2,0.35) and (2.0,0.9) .. (1.0,0.9) -- (0,0.9) -- cycle;
+  \draw[parete] (0,-0.9) -- (1.0,-0.9) .. controls (2.0,-0.9) and (2.2,-0.35) .. (3.2,-0.35);
+  \draw[parete] (0,0.9) -- (1.0,0.9) .. controls (2.0,0.9) and (2.2,0.35) .. (3.2,0.35);
+  \draw[thick, fill=acqua!50] (0,0) ellipse[x radius=0.3, y radius=0.9];
+  \draw[thick, fill=acqua!50] (3.2,0) ellipse[x radius=0.12, y radius=0.35];
+  \draw[flusso] (-1.2,0) -- (-0.4,0);
+  \draw[flusso] (3.45,0) -- (4.2,0);
+  \draw[richiamo] (-0.1,0.7) -- (-0.6,1.4) node[above, font=\small] {$A_1$};
+  \draw[richiamo] (3.25,0.3) -- (3.8,0.9) node[above right, font=\small] {$A_2$};
+\end{tikzpicture}
+\caption{Il bilancio dell'energia~\eqref{l1118:eq:energia} lega due superfici, la sezione d'ingresso $A_1$ e quella d'uscita $A_2$ del volume di controllo, e non due punti di una traiettoria. Ridisegnata dallo schizzo degli appunti (dove le superfici sono $S_1$ e $S_2$).}
+\label{l1118:fig:superfici}
+\end{figure}
+
+In concreto (\cref{l1118:fig:superfici}): Bernoulli vale lungo una traiettoria, per un fluido ideale; il bilancio dell'energia vale tra le due sezioni di un volume di controllo qualsiasi, per un fluido reale, e $z$, $p$, $V$ sono i valori nel baricentro di ciascuna sezione, con $V$ velocità media. Se non ci sono macchine né perdite, le due relazioni hanno la stessa forma.
+
+\begin{osservazione}
+Uno studente ha chiesto perché il contributo della pompa, che aumenta la pressione, non si mette direttamente nel termine $p/\gamma$. La corrente ha comunque la sua energia di pressione, che c'è anche senza pompa; la pompa fornisce un incremento che va scritto a parte e, per l'omogeneità dimensionale, come un'altezza. Se si prende la sezione 1 prima della pompa e la 2 dopo, il carico in 2 risulta aumentato di $H_{\mathrm P}$.
+\end{osservazione}
+
+% =====================================================================
+\section{Pompa e turbina}
+\label{l1118:sec:macchine}
+
+\begin{esempio}[label=l1118:es:pompa]{potenza di una pompa}
+\consegna{1118-pompa}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2.4,0.6);
+  \fill[acqua] (3.4,0.8) rectangle (6.2,1.4);
+  \draw[condotta] (0,0) -- (2.45,0) (0,0.6) -- (2.3,0.6);
+  \draw[condotta] (3.5,0.8) -- (6.2,0.8) (3.3,1.4) -- (6.2,1.4);
+  \draw[parete, fill=acqua] (2.9,0.7) circle (0.75);
+  \draw[volumecontrollo] (0.6,-0.1) -- (0.6,0.7) (5.6,0.7) -- (5.6,1.5);
+  \node[sezione, label={[font=\small, inner sep=1pt]right:1}] at (0.6,0.3) {};
+  \node[sezione, label={[font=\small, inner sep=1pt]below left:2}] at (5.6,1.1) {};
+  \pic at (1.3,0.6) {manometro};
+  \node[etichetta, above] at (1.3,1.35) {$p_1=\qty{200}{\kilo\pascal}$};
+  \pic at (4.8,1.4) {manometro};
+  \node[etichetta, above] at (4.8,2.15) {$p_2=\qty{600}{\kilo\pascal}$};
+  \node[font=\small] at (2.9,0.7) {P};
+  \draw[flusso] (-0.8,0.3) -- (-0.1,0.3);
+  \draw[flusso] (6.3,1.1) -- (7.0,1.1);
+  \draw[richiamo, dashed] (0.6,0.3) -- (-0.5,0.3) (5.6,1.1) -- (-0.5,1.1);
+  \draw[quota] (-0.4,0.3) -- node[left, etichetta] {\qty{20}{\centi\metre}} (-0.4,1.1);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: le sezioni 1 e 2 del volume di controllo, alle prese dei manometri.}
+\label{l1118:fig:pompa}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} La potenza elettrica assorbita dalla pompa è
+\begin{equation}
+\dot W_{\mathrm P}=\frac{\gamma\,Q\,H_{\mathrm P}}{\eta_{\mathrm P}} ,
+\end{equation}
+quindi serve $H_{\mathrm P}$, l'energia per unità di peso che la pompa dà alla corrente. La ricaviamo dal bilancio dell'energia tra una sezione subito prima e una subito dopo la pompa, dove le pressioni sono lette dai manometri.
+
+\textbf{Bilancio.} Il volume di controllo comprende la pompa, con la sezione d'ingresso 1 e quella d'uscita 2, e tra le due scriviamo la~\eqref{l1118:eq:energia}. Non c'è turbina, $H_{\mathrm T}=0$. I tratti di condotta sono molto corti e le loro perdite di carico si trascurano, mentre quelle nella pompa sono già incluse nel rendimento: $\hL=0$. Le velocità medie nelle due sezioni sono uguali, perché l'area è la stessa, e i termini cinetici si elidono:
+\begin{equation}
+H_{\mathrm P}=\frac{p_2-p_1}{\gamma}+z_2-z_1=\frac{(600-200)\cdot10^{3}}{9810}\,\unit{\metre}+\qty{0.2}{\metre}\simeq\qty{41.0}{\metre}.
+\end{equation}
+È l'energia per unità di peso che la pompa fornisce alla corrente. La potenza è
+\begin{equation}
+\dot W_{\mathrm P}=\frac{9810\cdot\num{0.2}\cdot41}{\num{0.85}}\,\unit{\watt}\simeq\qty{94.6}{\kilo\watt}.
+\end{equation}
+\end{esempio}
+
+\begin{esempio}[label=l1118:es:turbina]{potenza di una turbina}
+\consegna{1118-turbina}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2.4,2.0);
+  \draw[serbatoio] (0,2.4) -- (0,0) -- (2.4,0) -- (2.4,0.6) (2.4,1.0) -- (2.4,2.4);
+  \draw[pelolibero] (0,2.0) -- (2.4,2.0);
+  \pic at (1.2,2.0) {pelo};
+  \fill[acqua] (2.4,0.6) -- (5.2,-1.2) -- (5.2,-0.8) -- (2.4,1.0) -- cycle;
+  \draw[condotta] (2.4,0.6) -- (5.2,-1.2) (2.4,1.0) -- (5.2,-0.8);
+  \draw[parete, fill=acqua] (5.2,-1.45) rectangle (6.2,-0.55);
+  \node[etichetta] at (5.7,-1.9) {turbina};
+  \fill[acqua] (6.2,-1.3) -- (6.2,-0.9) .. controls (6.8,-1.3) .. (7.0,-2.2) -- (9.0,-2.2) -- (9.0,-2.7) -- (6.6,-2.7) .. controls (6.6,-1.9) .. (6.2,-1.3);
+  \draw[pelolibero] (6.9,-2.2) -- (9.0,-2.2);
+  \pic at (8.2,-2.2) {pelo};
+  \node[etichetta] at (8.2,-3.0) {fiume};
+  \node[sezione, label={[font=\small]above left:1}] at (0.6,2.0) {};
+  \node[sezione, label={[font=\small]above:2}] at (7.6,-2.2) {};
+  \draw[richiamo, dashed] (2.4,2.0) -- (9.6,2.0) (9.0,-2.2) -- (9.6,-2.2);
+  \draw[quota] (9.4,2.0) -- node[right, etichetta] {\qty{30}{\metre}} (9.4,-2.2);
+  \draw[flusso, colLam] (3.3,0.55) -- (4.1,0.03) node[above right, etichetta, text=colLam] {$V$};
+  \draw[richiamo] (3.9,-0.6) -- (3.7,-0.15);
+  \node[etichetta, below] at (3.9,-0.6) {$\phi$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento. Il volume di controllo va dal pelo libero del serbatoio (sezione 1) a quello del fiume (sezione 2).}
+\label{l1118:fig:turbina}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} La potenza estratta dalla corrente è
+\begin{equation}
+\dot W_{\mathrm T}=\gamma\,Q\,H_{\mathrm T}\,\eta_{\mathrm T} .
+\end{equation}
+Come per la pompa, serve l'altezza scambiata con la macchina, qui $H_{\mathrm T}$, e la dà il bilancio dell'energia. Conviene scegliere le due sezioni dove tutto è noto: i due peli liberi.
+
+\textbf{Volume di controllo.} Prendiamo come sezione d'ingresso il pelo libero del serbatoio e come sezione d'uscita quello del fiume. Sui peli liberi la pressione relativa è nulla, ed è proprio per questo che li si sceglie. Anche le velocità si considerano nulle: a rigore non lo sono, ma sono molto piccole e al quadrato lo diventano ancora di più. Non c'è pompa, $H_{\mathrm P}=0$. Questa volta le perdite di carico lungo la condotta non si trascurano: il rendimento della turbina comprende solo quelle all'interno della macchina. Resta
+\begin{equation}
+z_1=H_{\mathrm T}+z_2+k\,\frac{V^{2}}{2g}
+\quad\Longrightarrow\quad
+H_{\mathrm T}=z_1-z_2-k\,\frac{V^{2}}{2g}.
+\end{equation}
+L'energia che si può estrarre è quindi minore della differenza di quota.
+
+\textbf{Calcolo.} La velocità media nella condotta è
+\begin{equation}
+V=\frac{Q}{\pi\phi^{2}/4}=\frac{\num{2.73}}{\pi\cdot\num{0.75}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{6.18}{\metre\per\second},
+\end{equation}
+e quindi
+\begin{gather}
+H_{\mathrm T}=30\,\unit{\metre}-2\cdot\frac{\num{6.18}^{2}}{2\cdot\num{9.81}}\,\unit{\metre}\simeq(30-\num{3.89})\,\unit{\metre}\simeq\qty{26.1}{\metre},\\
+\dot W_{\mathrm T}=9810\cdot\num{2.73}\cdot\num{26.1}\cdot\num{0.88}\,\unit{\watt}\simeq\qty{615}{\kilo\watt}.
+\end{gather}
+
+\begin{correzione}{V1}
+Negli appunti $V=\qty{5.5}{\metre\per\second}$, $H_{\mathrm T}=30-3=\qty{27}{\metre}$ e $\dot W_{\mathrm T}=9810\cdot27\cdot\num{2.73}\cdot\num{0.88}=\qty{566.4}{\kilo\watt}=\qty{760}{hp}$. Con $Q=\qty{2.73}{\cubic\metre\per\second}$ e $\phi=\qty{0.75}{\metre}$ la velocità è \qty{6.18}{\metre\per\second}, e il prodotto scritto vale \qty{636}{\kilo\watt}, non 566,4. I tre valori degli appunti tornano tutti con $Q=\qty{2.43}{\cubic\metre\per\second}$: $V=\qty{5.50}{\metre\per\second}$, $H_{\mathrm T}=\qty{26.9}{\metre}$, $\dot W_{\mathrm T}\simeq\qty{565}{\kilo\watt}\simeq\qty{757}{hp}$. Nel testo si sono tenuti i dati scritti e dettati ($Q=\num{2.73}$, detto tre volte) e si sono ricalcolati i risultati.
+\end{correzione}
+
+\begin{daverificare}
+Non è chiaro se il dato giusto sia $Q=\qty{2.73}{\cubic\metre\per\second}$, come scritto e dettato, o $Q=\qty{2.43}{\cubic\metre\per\second}$, che rende coerenti tutti i numeri degli appunti. La professoressa ha detto che l'esercizio era in origine in unità anglosassoni, convertite nel Sistema Internazionale: la potenza in cavalli (760 hp) viene da lì.
+\end{daverificare}
+\end{esempio}
+
+\begin{osservazione}
+Nella pompa il rendimento sta al denominatore, nella turbina al numeratore. Il motivo è lo stesso, visto dalle due parti: per la pompa le perdite aumentano la potenza che bisogna fornire, per la turbina diminuiscono quella che si ottiene.
+\end{osservazione}
+
+% =====================================================================
+\section{Spinta su una paratoia}
+\label{l1118:sec:paratoia}
+
+L'ultimo esercizio sui bilanci in forma integrale li usa tutti e tre insieme: della massa, della quantità di moto e dell'energia.
+
+\begin{esempio}[label=l1118:es:paratoia]{spinta su una paratoia}
+\consegna{1118-paratoia}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[
+    sup/.style={circle, draw=colQuota, fill=white, text=black, inner sep=0.6pt, minimum size=11pt, font=\scriptsize}]
+  % --- acqua: monte, faccia della paratoia, vena sotto la paratoia
+  \fill[acqua] (0,0) -- (0,3.0) -- (4.0,3.0) -- (4.0,0.9) .. controls (4.6,0.9) and (5.0,0.55) .. (5.8,0.55) -- (9.0,0.55) -- (9.0,0) -- cycle;
+  \draw[parete] (-0.6,0) -- (9.6,0);
+  \fill[pattern=north east lines, pattern color=colQuota] (-0.6,-0.22) rectangle (9.6,0);
+  \draw[pelolibero] (0,3.0) -- (4.0,3.0);
+  \draw[pelolibero] (4.0,0.9) .. controls (4.6,0.9) and (5.0,0.55) .. (5.8,0.55) -- (9.0,0.55);
+  \pic at (0.7,3.0) {pelo};
+  \pic at (8.88,0.55) {pelo};
+  % --- paratoia a spigolo vivo
+  \fill[colQuota!60] (4.0,0.9) -- (4.0,4.1) -- (4.16,4.1) -- (4.16,1.12) -- cycle;
+  \draw[thick] (4.0,0.9) -- (4.0,4.1) -- (4.16,4.1) -- (4.16,1.12) -- cycle;
+  \node[etichetta, above] at (4.08,4.1) {paratoia};
+  % --- volume di controllo
+  \draw[volumecontrollo, thick] (1.2,0.07) -- (1.2,2.93) -- (3.93,2.93) -- (3.93,0.83)
+     .. controls (4.6,0.83) and (5.0,0.48) .. (5.8,0.48) -- (7.5,0.48) -- (7.5,0.07) -- cycle;
+  % --- numeri delle superfici
+  \node[sup] at (1.2,3.45) {1};
+  \draw[richiamo] (1.2,3.27) -- (1.2,3.0);
+  \node[sup] at (7.5,1.1) {2};
+  \draw[richiamo] (7.5,0.92) -- (7.5,0.55);
+  \node[sup] at (2.4,3.45) {3};
+  \draw[richiamo] (2.4,3.27) -- (2.4,3.0);
+  \node[sup] at (3.55,3.45) {3};
+  \draw[richiamo] (3.68,3.33) -- (3.98,2.75);
+  \node[sup] at (5.05,1.25) {3};
+  \draw[richiamo] (5.0,1.07) -- (4.9,0.7);
+  \node[sup] at (2.6,0.38) {4};
+  % --- quote
+  \draw[quota] (-0.3,0) -- node[left, etichetta] {$d_1$} (-0.3,3.0);
+  \draw[richiamo] (-0.45,3.0) -- (0,3.0);
+  \draw[quota] (3.6,0) -- node[left, etichetta] {$a$} (3.6,0.9);
+  \draw[richiamo] (3.45,0.9) -- (4.0,0.9);
+  \draw[quota] (9.3,0) -- node[right, etichetta] {$d_2$} (9.3,0.55);
+  \draw[richiamo] (9.0,0.55) -- (9.45,0.55);
+  % --- velocità e verso del moto
+  \draw[flusso, colLam] (1.9,2.3) -- (2.9,2.3) node[midway, above, font=\small, text=colLam] {$V_1$};
+  \draw[flusso, colLam] (5.7,0.27) -- (6.7,0.27);
+  \node[font=\small, text=colLam] at (6.2,0.82) {$V_2$};
+  \draw[flusso] (-0.5,4.3) -- (1.3,4.3) node[midway, above, etichetta] {verso del moto};
+  % --- forze di pressione sulle sezioni (nei baricentri) e sulla paratoia
+  \draw[forza] (0.15,1.5) -- (1.15,1.5) node[midway, above, font=\small] {$\vec\Pi_1$};
+  \node[sezione] at (1.2,1.5) {};
+  \draw[forza] (8.75,0.27) -- (7.56,0.27);
+  \node[font=\small] at (8.2,0.82) {$\vec\Pi_2$};
+  \node[sezione] at (7.5,0.27) {};
+  \draw[forza] (3.95,1.75) -- (2.75,1.75) node[midway, above, font=\small] {$\vec\Pi_3$};
+  \draw[spinta] (4.18,2.4) -- (5.45,2.4) node[midway, above, font=\small, text=colTur] {$\vec F_{\mathrm p}$};
+  % --- assi
+  \draw[freccia] (7.9,2.2) -- (8.7,2.2) node[right, etichetta] {$x$};
+  \draw[freccia] (7.9,2.2) -- (7.9,3.0) node[above, etichetta] {$z$};
+  \node[font=\small, anchor=north] at (4.5,-0.45) {(a) vista laterale};
+  % ===== (b) sezione trasversale, vista nel verso del moto
+  \begin{scope}[xshift=10.9cm, yshift=0.8cm]
+  \fill[acqua] (0,0) rectangle (2.4,2.2);
+  \draw[pelolibero] (0,2.2) -- (2.4,2.2);
+  \pic at (1.85,2.2) {pelo};
+  \draw[parete] (0,3.0) -- (0,0) -- (2.4,0) -- (2.4,3.0);
+  \draw[volumecontrollo, thick] (0.07,0.07) rectangle (2.33,2.13);
+  \node[sup] at (0.75,1.9) {3};
+  \node[sup] at (1.95,0.33) {4};
+  \node[sup] at (0.35,1.05) {5};
+  \node[sup] at (2.05,1.05) {6};
+  \draw[forza] (-0.85,1.05) -- (-0.05,1.05) node[midway, above, font=\small] {$\vec\Pi_5$};
+  \draw[forza] (3.2,1.05) -- (2.45,1.05) node[midway, above, font=\small] {$\vec\Pi_6$};
+  \draw[forza] (1.2,-1.0) -- (1.2,-0.05) node[pos=0.35, right, font=\small] {$\vec\Pi_4$};
+  \draw[forza] (1.2,1.3) -- (1.2,0.55) node[pos=0.45, right, font=\small] {$\vec G$};
+  \fill (1.2,1.3) circle (1.3pt);
+  \draw[quota] (0,2.7) -- node[above, etichetta] {$w$} (2.4,2.7);
+  \node[font=\small, anchor=north] at (1.2,-1.25) {(b) sezione trasversale};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento (altezze non in scala): (a) vista laterale, con il volume di controllo tratteggiato, le superfici 1--4 e i baricentri delle sezioni; (b) sezione trasversale vista nel verso del moto, con le pareti laterali 5 e 6.}
+\label{l1118:fig:paratoia}
+\end{minipage}\end{center}
+
+\textbf{Come si comporta la corrente.} A monte della paratoia l'acqua è alta e lenta, con un'altezza $d_1$ che non conosciamo; passata sotto la paratoia si abbassa fino all'altezza $d_2$ e accelera. Le paratoie si usano nei canali proprio per regolare la portata. Questa finisce a spigolo vivo, a lama di coltello: l'acqua la tocca in un solo punto, si stacca e scende verso il livello finale. Una paratoia con il bordo arrotondato o con una faccia inferiore estesa farebbe aderire l'acqua alla superficie solida, e l'aderenza è una forma di resistenza che produce perdite di carico: lo spigolo vivo le riduce al minimo.
+
+\textbf{Strategia.} La spinta è una forza su una superficie, quindi la dà il bilancio della quantità di moto in forma integrale~\eqref{l1111:eq:qdm}. Quel bilancio contiene però le altezze e le velocità delle due sezioni, che non sono tutte note, e per trovarle servono gli altri due bilanci. Il coefficiente di contrazione dà l'altezza di valle; il bilancio dell'energia, con le velocità espresse tramite la portata, dà l'altezza di monte; a quel punto la quantità di moto dà la spinta.
+
+\obiettivo{scrivere i tre bilanci per il volume di controllo della \cref{l1118:fig:paratoia}, ricavare da essi le altezze $d_1$, $d_2$ e infine la spinta $F_{\mathrm p}$.}
+
+\passo{il volume di controllo} È delimitato da sei superfici: la sezione 1 a monte e la sezione 2 a valle, la superficie superiore 3 (i peli liberi a monte e a valle e la faccia della paratoia), il fondo 4 e le due pareti laterali 5 e 6, che nella vista laterale sono parallele al foglio e si vedono solo nella sezione trasversale. Quale parete sia la 5 e quale la 6 non si ricava con sicurezza dalla registrazione; nel disegno la 6 è quella dalla parte di chi guarda la vista laterale, e lo scambio non cambia nulla, perché le due forze si fanno equilibrio. Supponiamo che la velocità sia uniforme sulle sezioni 1 e 2, quindi costante su tutta l'altezza e su tutta la larghezza: le sezioni sono rettangoli di area $A_1=d_1w$ e $A_2=d_2w$. Il moto è permanente, quindi in tutti i bilanci il termine con la derivata nel tempo è nullo.
+
+\passo{le forze} Interessa solo la componente orizzontale della spinta: quella verticale è equilibrata dal fondo del canale. Lungo $x$:
+\begin{itemize}
+\item sulle sezioni 1 e 2 agiscono le forze di pressione, entrambe dirette verso il volume di controllo. Ciascuna vale la pressione nel baricentro della sezione per l'area, come in idrostatica: $\Pi_1=\gamma\,\dfrac{d_1}{2}\,d_1w$, nel verso di $x$, e $\Pi_2=\gamma\,\dfrac{d_2}{2}\,d_2w$, nel verso opposto;
+\item sui peli liberi la pressione è atmosferica e non dà contributo; sulla faccia della paratoia agisce invece la forza $\vec\Pi_3$ che la paratoia esercita sul fluido, diretta verso monte; la spinta cercata è la forza opposta, del fluido sulla paratoia, diretta verso valle: $F_{\mathrm p}=-\Pi_{3x}$;
+\item la forza sul fondo $\vec\Pi_4$ è verticale; le forze sulle pareti laterali $\vec\Pi_5$ e $\vec\Pi_6$ sono orizzontali ma si bilanciano.
+\end{itemize}
+Il peso è verticale e non entra.
+
+\passo{il bilancio della quantità di moto} Su 1 la velocità entra, $\vec V_1\cdot\vec n_1=-V_1$; su 2 esce, $\vec V_2\cdot\vec n_2=+V_2$. Sul pelo libero la velocità è orizzontale e la normale verticale; sul fondo e sulle pareti la normale è ortogonale alla velocità: in tutti questi casi il prodotto scalare è nullo. Le velocità sono orizzontali, $V_{1x}=V_1$, $V_{2x}=V_2$, e la componente $x$ dell'equazione è
+\begin{equation}
+\Pi_{3x}+\gamma\,\frac{d_1}{2}\,d_1w-\gamma\,\frac{d_2}{2}\,d_2w=-\rho V_1^{2}\,d_1w+\rho V_2^{2}\,d_2w .
+\label{l1118:eq:paratoia-qdm}
+\end{equation}
+Oltre a $\Pi_{3x}$, che è la spinta cercata cambiata di segno, le incognite sono le altezze e le velocità.
+
+\passo{il bilancio della massa} La portata che entra dalla sezione 1 è uguale a quella che esce dalla sezione 2:
+\begin{equation}
+V_1\,d_1w=V_2\,d_2w=Q .
+\label{l1118:eq:paratoia-massa}
+\end{equation}
+
+\passo{il bilancio dell'energia} Scriviamo il bilancio dell'energia~\eqref{l1118:eq:energia} tra la sezione d'ingresso e quella d'uscita. Non ci sono macchine, $H_{\mathrm P}=H_{\mathrm T}=0$; le perdite di carico si trascurano, perché lo spigolo vivo le riduce al minimo e quelle sul fondo sono piccole. Quota e pressione sono quelle dei baricentri: $z_1=d_1/2$ e $p_1=\gamma\,d_1/2$, e lo stesso per la sezione 2. Semplificando $\gamma$:
+\begin{equation}
+\frac{d_1}{2}+\frac{d_1}{2}+\frac{V_1^{2}}{2g}=\frac{d_2}{2}+\frac{d_2}{2}+\frac{V_2^{2}}{2g}
+\quad\Longrightarrow\quad
+d_1+\frac{V_1^{2}}{2g}=d_2+\frac{V_2^{2}}{2g}.
+\label{l1118:eq:paratoia-energia}
+\end{equation}
+Non è Bernoulli tra due punti di una traiettoria, ma il bilancio dell'energia tra le due sezioni del volume di controllo. Le tre equazioni~\eqref{l1118:eq:paratoia-qdm}--\eqref{l1118:eq:paratoia-energia} sono tutte quelle che si possono scrivere: a seconda dei dati si parte dalla portata e si ricavano le altezze, o viceversa.
+
+\passo{l'altezza di valle} Alle tre equazioni manca un dato sulla sezione di valle, e lo fornisce il coefficiente di contrazione: la corrente che passa sotto una paratoia con luce $a$ si abbassa fino all'altezza
+\begin{equation}
+d_2=C_c\,a=\num{0.6}\cdot\qty{0.2}{\metre}=\qty{0.12}{\metre}.
+\end{equation}
+Se il testo non lo dà, per le paratoie si usa $C_c=\num{0.6}$. Con $d_2$ noto conosciamo la pressione nel baricentro e l'area della sezione 2, cioè tutta la parte a valle.
+
+\passo{l'altezza di monte} La portata nota, da sola, non basta: il bilancio della massa~\eqref{l1118:eq:paratoia-massa} dice che $V_1d_1=Q/w$, cioè lega la velocità di monte all'altezza di monte, ma non fissa nessuna delle due. Una corrente bassa e veloce e una alta e lenta possono portare la stessa portata. Per scegliere serve il bilancio dell'energia: nella~\eqref{l1118:eq:paratoia-energia} sostituiamo le velocità con $Q/(d\,w)$ e, per brevità, indichiamo con $K=Q^{2}/(2g\,w^{2})=\qty{0.01274}{\cubic\metre}$ la costante che compare nei due termini cinetici:
+\begin{equation}
+d_1+\frac{K}{d_1^{2}}=d_2+\frac{K}{d_2^{2}}=\num{0.12}+\num{0.885}=\qty{1.005}{\metre}.
+\label{l1118:eq:cubica}
+\end{equation}
+L'unica incognita è $d_1$, che compare anche al denominatore. Moltiplicando per $d_1^{2}$ otteniamo un'equazione di terzo grado:
+\begin{equation}
+d_1^{3}-\Bigl(d_2+\frac{K}{d_2^{2}}\Bigr)d_1^{2}+K=0 .
+\end{equation}
+Una sua radice la conosciamo già: $d_1=d_2$, perché il secondo membro della~\eqref{l1118:eq:cubica} è calcolato proprio con $d_2$. Dividendo per $(d_1-d_2)$ l'equazione si abbassa di grado e resta un'equazione di secondo grado, che si risolve esattamente:
+\begin{equation}
+d_1^{2}-\frac{K}{d_2^{2}}\,d_1-\frac{K}{d_2}=0
+\quad\Longrightarrow\quad
+d_1=\frac12\left[\frac{K}{d_2^{2}}+\sqrt{\Bigl(\frac{K}{d_2^{2}}\Bigr)^{2}+\frac{4K}{d_2}}\,\right].
+\end{equation}
+Con $K/d_2^{2}=\qty{0.885}{\metre}$ e $K/d_2=\qty{0.1062}{\square\metre}$:
+\begin{equation}
+d_1=\frac{\num{0.885}+\sqrt{\num{0.783}+\num{0.425}}}{2}\,\unit{\metre}=\frac{\num{0.885}+\num{1.099}}{2}\,\unit{\metre}\simeq\qty{0.992}{\metre},
+\end{equation}
+e quindi, dalla portata,
+\begin{equation}
+V_1=\frac{Q}{d_1w}\simeq\qty{0.504}{\metre\per\second},
+\qquad
+V_2=\frac{Q}{d_2w}\simeq\qty{4.17}{\metre\per\second}.
+\end{equation}
+L'altra radice dell'equazione di secondo grado vale circa \qty{-0.107}{\metre} ed è negativa, quindi non ha significato fisico.
+
+\textbf{Perché le radici positive sono due.} L'equazione di terzo grado ha due radici positive, $d_2=\qty{0.12}{\metre}$ e $d_1\simeq\qty{0.992}{\metre}$: con la stessa portata e la stessa energia la corrente può essere bassa e veloce oppure alta e lenta. La prima è la corrente a valle, la seconda quella a monte. A lezione l'equazione è stata risolta per tentativi; la divisione per $(d_1-d_2)$ evita i tentativi e dà il valore esatto.
+
+\passo{la spinta} Dalla~\eqref{l1118:eq:paratoia-qdm}, portando $\Pi_{3x}$ da una parte e tutto il resto dall'altra, con $F_{\mathrm p}=-\Pi_{3x}$ e $\rho V^{2}d\,w=\rho Q^{2}/(d\,w)$:
+\begin{equation}
+\begin{split}
+F_{\mathrm p}&=\gamma\,w\,\frac{d_1^{2}-d_2^{2}}{2}+\frac{\rho\,Q^{2}}{w}\left(\frac{1}{d_1}-\frac{1}{d_2}\right)\\
+&=9810\cdot2\cdot\frac{\num{0.992}^{2}-\num{0.12}^{2}}{2}\,\unit{\newton}+\frac{1000\cdot1^{2}}{2}\left(\frac{1}{\num{0.992}}-\frac{1}{\num{0.12}}\right)\unit{\newton}\\
+&\simeq(\num{9511}-\num{3663})\,\unit{\newton}\simeq\qty{5.85}{\kilo\newton}.
+\end{split}
+\end{equation}
+È la spinta che l'acqua esercita sulla paratoia, verso valle, e quindi la forza da applicare perché la paratoia non si sposti. Il primo termine è la differenza tra le spinte idrostatiche a monte e a valle; il secondo, negativo, viene dall'aumento di quantità di moto della corrente che accelera sotto la paratoia e riduce la spinta.
+
+\begin{correzione}{V2, N2, N3}
+Negli appunti $d_1=\qty{0.946}{\metre}$ e $F_{\mathrm p}=\qty{4994}{\newton}$. Con $d_1=\num{0.946}$ il primo membro della~\eqref{l1118:eq:cubica} vale \qty{0.960}{\metre} contro \qty{1.005}{\metre} del secondo: la radice è $d_1=\qty{0.992}{\metre}$, e con questo valore la spinta è \qty{5.85}{\kilo\newton}. Il valore 4994 N è coerente con $d_1=\num{0.946}$ (con cui la formula dà circa \qty{5.00}{\kilo\newton}): l'errore è nel tentativo. Inoltre negli appunti l'equazione dell'energia ha $Q$ al posto di $Q^{2}$ nel secondo membro (N2), e nell'espressione di $F_{\mathrm p}$ i due termini di pressione hanno il segno meno e i due termini di quantità di moto sono invertiti di segno (N3); la forma corretta è quella scritta sopra.
+\end{correzione}
+\end{esempio}
+
+\begin{osservazione}
+L'esercizio non è banale, ma usa tutte e tre le equazioni di bilancio scritte in forma integrale: della massa, dell'energia e della quantità di moto. Insieme formano lo strumento con cui calcolare le grandezze che servono.
+\end{osservazione}
+
+\begin{daverificare}
+Subito dopo la professoressa dice qualcosa sull'esame che la registrazione rende male: sembra che all'esame non si dovrà ricavare un'altezza risolvendo un'equazione di terzo grado come qui, ma il passaggio non è sicuro.
+\end{daverificare}
+
+% =====================================================================
+\section{Deflettori}
+\label{l1118:sec:deflettori}
+
+I deflettori sono oggetti che servono a deviare il corso di un fluido, per esempio nelle turbine. Un getto d'acqua esce da una tubazione, lambisce la superficie del deflettore e ne esce con la direzione cambiata dell'angolo $\alpha$ che caratterizza il deflettore. Qui il deflettore è fermo: deflettore statico.
+
+\begin{esempio}[label=l1118:es:deflettore]{forza su un deflettore statico}
+\consegna{1118-deflettore}
+
+\svolgimento
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (P) at ($(2.5,4)+(-60:4)$);
+  \fill[acqua] (-1.6,0) rectangle (-0.3,0.25);
+  \draw[condotta] (-1.6,0) -- (-0.3,0) (-1.6,0.25) -- (-0.3,0.25);
+  \node[etichetta, above] at (-0.95,0.3) {ugello};
+  \fill[acqua] (-0.3,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(120:0.25) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=3.75] -- (-0.3,0.25) -- cycle;
+  \fill[pattern=north east lines, pattern color=colQuota] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(-60:0.2) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=4.2] -- (0.8,-0.2) -- cycle;
+  \draw[parete] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0);
+  \draw[volumecontrollo] (0.3,-0.1) -- (0.3,0.35);
+  \draw[volumecontrollo] ($(P)+(30:1.6)+(-60:0.1)$) -- ++(120:0.45);
+  \node[sezione, label={[font=\small]above:1}] at (0.3,0.125) {};
+  \node[sezione, label={[font=\small]above left:2}] at ($(P)+(30:1.6)+(120:0.125)$) {};
+  \draw[flusso, colLam] (0.6,0.6) -- (1.5,0.6) node[above, etichetta, text=colLam] {$\vec V_1$};
+  \draw[flusso, colLam] ($(P)+(30:2.2)+(120:0.5)$) -- ++(30:0.9) node[above, etichetta, text=colLam] {$\vec V_2$};
+  \draw[richiamo, dashed] (P) -- ++(3.0,0);
+  \draw[colQuota] ($(P)+(1.7,0)$) arc[start angle=0, end angle=30, radius=1.7];
+  \node[etichetta] at ($(P)+(15:2.0)$) {$\alpha$};
+  \draw[spinta] (3.0,-1.1) -- (2.5,-0.3) node[pos=0, below, font=\small, text=colTur] {$\vec F_{\mathrm D}$};
+  \begin{scope}[shift={(-1.4,1.6)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.8) node[above, etichetta] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, con le sezioni 1 e 2 del volume di controllo e la forza $\vec F_{\mathrm D}$ che tiene fermo il deflettore, come nello schizzo degli appunti.}
+\label{l1118:fig:deflettore}
+\end{minipage}
+\end{center}
+
+\textbf{Strategia.} Ancora una forza su una superficie, quindi il bilancio della quantità di moto. Le forze di pressione sono tutte nulle, perché il getto è in atmosfera: restano solo la forza del deflettore e i flussi di quantità di moto, per i quali serve la velocità in uscita, che dà il bilancio dell'energia.
+
+\textbf{Volume di controllo e ipotesi.} Il volume di controllo contiene il fluido sul deflettore: una sezione d'ingresso 1, una sezione d'uscita 2, il pelo libero (superficie 3) e la superficie 4 a contatto con il deflettore. Si fanno queste ipotesi:
+\begin{itemize}
+\item moto stazionario: il getto ha portata costante e il deflettore è fermo;
+\item nessuna perdita di carico. Tra l'uscita dal tubo e il deflettore il getto attraversa l'aria, la cui resistenza è trascurabile; un po' più delicato è trascurare le perdite lungo il deflettore, dove c'è una superficie solida che tende a rallentare la corrente;
+\item differenza di quota $z_2-z_1$ trascurabile;
+\item peso dell'acqua sul deflettore trascurabile.
+\end{itemize}
+
+\textbf{Forze.} Il peso non c'è. Le superfici 1, 2 e 3 sono a contatto con l'atmosfera, quindi a pressione relativa nulla: $\Pi_1=\Pi_2=\Pi_3=0$. Resta $\vec\Pi_4$, la forza che il deflettore esercita sul fluido. Il deflettore è in equilibrio sotto la forza $\vec F_{\mathrm D}$ applicata dall'esterno e la spinta del fluido $-\vec\Pi_4$, quindi $\vec\Pi_4=\vec F_{\mathrm D}$.
+
+\textbf{Velocità.} Il bilancio dell'energia tra 1 e 2, senza macchine e senza perdite, con quote uguali e pressioni nulle, dà
+\begin{equation}
+\frac{V_1^{2}}{2g}=\frac{V_2^{2}}{2g}
+\quad\Longrightarrow\quad
+V_1=V_2=V:
+\end{equation}
+l'acqua esce dal volume di controllo con la stessa velocità con cui è entrata, ed è un risultato importante. La velocità si ricava dalla portata massica, $\dot m=\rho\,V A$:
+\begin{equation}
+V=\frac{\dot m}{\rho A}=\frac{32}{1000\cdot\num{0.002}\cdot\num{0.4}}\,\unit{\metre\per\second}=\qty{40}{\metre\per\second}.
+\end{equation}
+
+\textbf{Componenti.} I flussi di quantità di moto su 1 e 2 valgono $-\dot m\,\vec V_1$ e $+\dot m\,\vec V_2$, con $\vec V_1=(V,0)$ e $\vec V_2=(V\cos\alpha,V\sin\alpha)$:
+\begin{equation}
+\vec F_{\mathrm D}=\vec\Pi_4=\dot m\left(\vec V_2-\vec V_1\right),
+\end{equation}
+da cui
+\begin{gather}
+F_{\mathrm Dx}=-\dot m\,V\,(1-\cos\alpha)=-32\cdot40\cdot(1-\cos\ang{30})\,\unit{\newton}\simeq\qty{-172}{\newton},\\
+F_{\mathrm Dz}=\dot m\,V\sin\alpha=32\cdot40\cdot\sin\ang{30}\,\unit{\newton}=\qty{640}{\newton}.
+\end{gather}
+Per tenere fermo il deflettore bisogna spingerlo controcorrente e verso l'alto, come nella \cref{l1118:fig:deflettore}; la spinta dell'acqua sul deflettore ha le componenti opposte, \qty{172}{\newton} nel verso del getto e \qty{640}{\newton} verso il basso.
+
+\begin{correzione}{N4}
+Negli appunti si scrive $\vec\Pi_4=-\vec F_{\mathrm D}$ e si trovano $F_{\mathrm Dx}=\qty{172}{\newton}$ e $F_{\mathrm Dz}=\qty{-640}{\newton}$: sono le componenti della spinta dell'acqua sul deflettore. La forza da applicare per tenerlo fermo, disegnata nello schizzo e chiesta dal testo, è l'opposta, ed è quella calcolata qui ($\vec\Pi_4=\vec F_{\mathrm D}$). I moduli sono gli stessi. La professoressa ha corretto il segno all'inizio della lezione successiva (\cref{l1119:sec:correzione}).
+\end{correzione}
+\end{esempio}
+
+\begin{osservazione}
+Un deflettore fermo non compie lavoro: la sua velocità è nulla. Nella lezione successiva il deflettore si muove con una certa velocità, e si calcola il lavoro che l'acqua gli cede.
+\end{osservazione}

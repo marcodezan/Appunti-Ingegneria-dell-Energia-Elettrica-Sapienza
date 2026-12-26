@@ -1,0 +1,27 @@
+% Consegna dell'esempio l1126:es:ghisa (lezione del 26/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un liquido scorre in una tubazione orizzontale di ghisa (\emph{cast iron}).
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{6}{\centi\metre}$, lunghezza del tratto $L=\qty{20}{\metre}$;
+  \item velocità media $V=\qty{4}{\metre\per\second}$;
+  \item liquido: $\rho=\qty{900}{\kilo\gram\per\cubic\metre}$, $\nu=\qty{8e-6}{\square\metre\per\second}$;
+  \item scabrezza della ghisa $\eps=\qty{0.26}{\milli\metre}$ (tabella del diagramma di Moody).
+\end{itemize}
+
+\richiesta La caduta di pressione $\Delta p$ sul tratto e la perdita di carico corrispondente.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={4}{0.4}};
+  \draw[quota] (-0.45,-0.4) -- node[left, etichetta] {\qty{6}{\centi\metre}} (-0.45,0.4);
+  \draw[quota] (0,0.75) -- node[above, etichetta] {$L=\qty{20}{\metre}$} (4,0.75);
+  \draw[flusso] (1.2,0) -- (2.2,0) node[right, etichetta] {$V$};
+  \node[etichetta, anchor=west] at (4.3,0) {ghisa};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il tratto di condotta in ghisa (negli appunti non c'è uno schizzo).}
+\conslabel{l1126:fig:ghisa-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\Rey=\num{3e4}$, $\eps/D\simeq\num{0.0043}$; $f\simeq\num{0.032}$; $\Delta p\simeq\qty{76.8}{\kilo\pascal}$, $\hL\simeq\qty{8.69}{\metre}$.}

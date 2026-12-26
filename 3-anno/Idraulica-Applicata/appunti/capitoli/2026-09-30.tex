@@ -1,0 +1,431 @@
+% =====================================================================
+%  Lezione del 30 settembre 2026
+%  Fonti: "24sett-22Ott.pdf", da "30/09/2026" (pagina 2 in cima) a pagina 3
+%         al 45% circa ("la pressione e' una grandezza scalare"), sfondo
+%         scuro letto con i colori invertiti; "Idraulica 30-09.m4a.mp4"
+%         trascritta su Colab (faster-whisper large-v3) e corretta, con 12
+%         recuperi locali senza VAD (Lezione_30_Settembre/);
+%         verifica_30_settembre.md
+%  Etichette con prefisso l0930:
+% =====================================================================
+\lezione{30 settembre}{Viscosità e pressione in un punto}
+\label{l0930:cap}
+
+La lezione completa le proprietà dei fluidi e apre la statica. Dopo un esercizio sulle forze che agiscono su una superficie e uno sulla capillarità, che riprendono la lezione precedente, introduce la proprietà che distingue i fluidi reali da quelli ideali, la viscosità. Gli argomenti sono:
+\begin{enumerate}
+\item forza su una superficie e capillarità, con due esercizi (\cref{l0930:sec:esercizi});
+\item viscosità dinamica, fluidi newtoniani, dipendenza dalla temperatura e viscosità cinematica, con tre esercizi (\cref{l0930:sec:viscosita});
+\item comprimibilità (\cref{l0930:sec:comprimibilita});
+\item statica dei fluidi: la pressione in un punto non dipende dalla direzione (\cref{l0930:sec:statica}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano. È la più povera del corso: in molti tratti il parlato è debole e la trascrizione ha perso frasi intere; alcuni di questi tratti sono stati ritrascritti senza filtro delle pause e usati come seconda fonte (dati del tubo capillare, commento sulle cifre significative, differenza finita nel nastro trasportatore).
+\end{nota}
+
+% =====================================================================
+\section{Due esercizi sulla lezione precedente}
+\label{l0930:sec:esercizi}
+
+\subsection{Pressione e sforzo tangenziale su una superficie}
+
+Il primo esercizio applica le definizioni di pressione e sforzo tangenziale (\cref{l0924:def:sforzi}) al calcolo inverso: dati gli sforzi, si ricava la forza.
+
+\begin{esempio}[label=l0930:es:forza]{forza su una piccola superficie}
+\consegna{0930-forza}
+
+\svolgimento
+\textbf{Strategia.} La pressione è la forza normale per unità di area, lo sforzo tangenziale la forza tangenziale per unità di area: moltiplicando ciascuno per l'area si ottengono le due componenti. Modulo e angolo seguono dal triangolo rettangolo che le due componenti formano.
+
+\obiettivo{le due componenti della forza, il suo modulo e la sua inclinazione.}
+\passo{unità coerenti} L'area va in metri quadrati: $\Delta A=\qty{0.2}{\centi\metre\squared}=\qty{2e-5}{\square\metre}$.
+\passo{componente normale} $F_N=p\,\Delta A=\num{120e3}\cdot\num{2e-5}\,\unit{\newton}=\qty{2.4}{\newton}$.
+\passo{componente tangenziale} $F_t=\tau\,\Delta A=20\cdot\num{2e-5}\,\unit{\newton}=\qty{4e-4}{\newton}=\qty{0.0004}{\newton}$.
+\passo{modulo e angolo} Le due componenti sono ortogonali:
+\begin{equation}
+\lvert\vec F\rvert=\sqrt{F_N^{2}+F_t^{2}}\simeq\qty{2.4}{\newton},
+\qquad
+\theta=\arctan\frac{F_t}{F_N}=\arctan\frac{\num{0.0004}}{\num{2.4}}=\ang{0.0095}.
+\end{equation}
+
+\textbf{Che cosa dice il risultato.} La forza è praticamente normale alla superficie: l'angolo con la normale è di un centesimo di grado. Si poteva prevedere guardando i dati, perché la pressione, \num{120000} \unit{\pascal}, è seimila volte lo sforzo tangenziale. Il modulo, \num{2.40000003}~\unit{\newton}, coincide con la componente normale fino all'ottava cifra.
+
+\textbf{Le cifre significative.} La professoressa ha chiesto se fosse corretto scrivere il risultato con molte cifre. I dati ne hanno due o tre, e il risultato non può essere più preciso dei dati: scrivere $\lvert\vec F\rvert=\qty{2.4000000333}{\newton}$ non ha senso. Per lo stesso motivo nei testi le pressioni si danno, per esempio, come \qty{1.3e3}{\pascal} o \qty{1.3}{\kilo\pascal}, non come \num{1300} \unit{\pascal}, che sembrerebbe un dato con quattro cifre esatte.
+\end{esempio}
+
+\begin{correzione}{N1}
+Negli appunti la componente tangenziale è scritta $F_t=20\cdot2\cdot10^{-3}=4\cdot10^{-4}$. L'area è $2\cdot10^{-5}$ \unit{\square\metre}, come nella riga sopra: il risultato è giusto, l'esponente nel passaggio no.
+\end{correzione}
+
+\subsection{Capillarità: bagnabilità e angolo di contatto}
+\label{l0930:sec:capillarita}
+
+La lezione precedente si era fermata sulla capillarità (\cref{l0924:sec:capillarita}). Il fluido \emph{wetting} risale nel tubicino sfruttando l'affinità con il solido: le molecole del liquido sono attratte dalla parete più di quanto si attraggano tra loro, e il menisco si curva verso l'alto. Nel fluido \emph{non wetting}, come il mercurio sul vetro, succede il contrario e il liquido si abbassa.
+
+Il comportamento è descritto dall'\textbf{angolo di contatto} $\theta$, l'angolo che la superficie del liquido forma con la parete solida, misurato dentro il liquido (\cref{l0930:fig:contatto}):
+\begin{itemize}[nosep]
+\item $\ang{0}\le\theta<\ang{90}$: fluido \emph{wetting}, il liquido risale;
+\item $\ang{90}<\theta\le\ang{180}$: fluido \emph{non wetting}, il liquido si abbassa.
+\end{itemize}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[acqua] (0,0) -- (0,1.75) .. controls (0.15,1.2) and (1.0,1.02) .. (1.6,1.0) -- (1.6,0) -- cycle;
+    \draw[acquascura, thick] (0,1.75) .. controls (0.15,1.2) and (1.0,1.02) .. (1.6,1.0);
+    \fill[pattern=north east lines, pattern color=gray!70] (-0.25,-0.1) rectangle (0,2.2);
+    \draw[parete] (0,-0.1) -- (0,2.2);
+    \draw[richiamo] (0,1.75) -- (0.42,0.9);
+    \draw[freccia] (0,1.05) arc (270:296:0.75);
+    \node[font=\small] at (0.24,0.82) {$\theta$};
+    \node[font=\small] at (0.8,2.4) {wetting, $\theta<\ang{90}$};
+  \end{scope}
+  \begin{scope}[xshift=4cm]
+    \fill[gray!45] (0,0) -- (0,0.45) .. controls (0.25,1.05) and (1.0,1.2) .. (1.6,1.2) -- (1.6,0) -- cycle;
+    \draw[thick, gray!70!black] (0,0.45) .. controls (0.25,1.05) and (1.0,1.2) .. (1.6,1.2);
+    \fill[pattern=north east lines, pattern color=gray!70] (-0.25,-0.1) rectangle (0,2.2);
+    \draw[parete] (0,-0.1) -- (0,2.2);
+    \draw[richiamo] (0,0.45) -- (0.3,1.15);
+    \draw[freccia] (0,0.05) arc (-90:66:0.42);
+    \node[font=\small] at (0.6,0.35) {$\theta$};
+    \node[font=\small] at (0.8,2.4) {non wetting, $\theta>\ang{90}$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il menisco vicino alla parete e l'angolo di contatto $\theta$, misurato dentro il liquido tra la parete e la tangente alla superficie libera.}
+\label{l0930:fig:contatto}
+\end{minipage}
+\end{center}
+
+Gli angoli di contatto si trovano in tabella per ogni coppia liquido--solido: per acqua e vetro pulito $\theta=\ang{0}$, per acqua e paraffina circa \ang{105}. Lo stesso liquido può quindi essere wetting su un materiale e non wetting su un altro: a seconda del materiale il fenomeno può essere wetting o non wetting.
+
+\begin{esempio}[label=l0930:es:capillare]{risalita in un tubicino di vetro}
+\consegna{0930-capillare}
+
+\svolgimento
+\textbf{Strategia.} È lo stesso equilibrio dell'esercizio del 24 settembre (\cref{l0924:es:capillare}): il peso della colonnina sollevata è sostenuto dalla componente verticale della tensione superficiale lungo il bordo del menisco.
+
+\obiettivo{l'altezza di risalita $h$.}
+\passo{equilibrio delle forze verticali} Con le forze verticali, $\sum F_z=0$:
+\begin{equation}
+\frac{\pi D^{2}}{4}\,h\,\rho g=\sigma\cdot2\pi\frac{D}{2}\cos\theta
+\quad\Longrightarrow\quad
+h=\frac{4\sigma\cos\theta}{\gamma D}.
+\end{equation}
+La lunghezza di contatto tra menisco e vetro è la circonferenza, $2\pi D/2=\pi D$.
+\passo{numeri} Con $\theta=\ang{0}$:
+\begin{equation}
+h=\frac{4\cdot\num{0.0741}}{\num{9800}\cdot\num{2e-3}}\,\unit{\metre}=\qty{15.12}{\milli\metre}.
+\end{equation}
+
+\textbf{Un valore molto elevato.} Un centimetro e mezzo di risalita in un tubo da \qty{2}{\milli\metre} non è poco. Per questo, quando si legge il livello in un tubicino di laboratorio, bisogna leggere il menisco sempre nello stesso punto e assicurarsi che la risalita capillare sia trascurabile rispetto alla grandezza da misurare; se non lo è, va calcolata e sottratta. Se il vetro è sporco l'angolo di contatto cresce, $\cos\theta$ diminuisce e la risalita è minore.
+
+\textbf{Perché $\sigma$ è una forza per unità di lunghezza.} La tensione superficiale si può vedere anche come il lavoro necessario ad aumentare di un'unità l'area della superficie libera, in \unit{\joule\per\square\metre}, che è lo stesso che \unit{\newton\per\metre}. Moltiplicata per la lunghezza del bordo su cui agisce, la circonferenza del tubicino, dà una forza.
+\end{esempio}
+
+\begin{correzione}{N2}
+Negli appunti, sotto la formula, c'è scritto ``$\gamma$ è il gravità specifica $g\cdot\rho$''. $\gamma=\rho g$ è il \emph{peso specifico}; la gravità specifica è il numero puro $S$ (\cref{l0924:sec:gamma}).
+\end{correzione}
+
+% =====================================================================
+\section{Viscosità}
+\label{l0930:sec:viscosita}
+
+\subsection{Viscosità dinamica e fluidi newtoniani}
+
+Un fluido reale oppone resistenza allo scorrimento di uno strato sull'altro. Questa resistenza è la viscosità, responsabile della dissipazione di energia nei fluidi in moto. Per definirla la lezione usa l'esperimento più semplice (\cref{l0930:fig:piastre}): uno strato sottile di fluido tra due lastre piane parallele, quella inferiore ferma e quella superiore trascinata da una forza $\vec F$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (5,1.2);
+  \fill[pattern=north east lines, pattern color=gray!70] (0,0) rectangle (5,-0.18);
+  \draw[thick] (0,0) -- (5,0);
+  \draw[thick, fill=gray!25] (0.5,1.2) rectangle (4.0,1.4);
+  \draw[forza] (4.0,1.3) -- (4.9,1.3) node[right] {$\vec F$};
+  \foreach \z in {0.2,0.4,...,1.0} \draw[-{Latex[length=1.3mm]}, thin, colLam] (1.0,\z) -- ({1.0+1.6*\z/1.2},\z);
+  \draw[colLam, thick] (1.0,0) -- (2.6,1.2);
+  \draw[richiamo] (1.0,0) -- (1.0,1.2);
+  \node[sezione, label={[font=\small]below:A}] at (1.0,0) {};
+  \node[sezione, label={[font=\small]above left:B}] at (1.0,1.2) {};
+  \draw[-{Stealth[length=2mm]}] (-0.6,0) -- (-0.6,1.0) node[above] {$z$};
+  \node[etichetta, anchor=west] at (2.9,0.55) {$u_A=0$, $u_B\neq0$};
+\end{tikzpicture}
+\captionof{figure}{Fluido tra una lastra fissa e una lastra mossa dalla forza $\vec F$: il profilo di velocità è lineare, da $u_A=0$ sulla lastra ferma alla velocità della lastra in B (schizzo degli appunti).}
+\label{l0930:fig:piastre}
+\end{minipage}
+\end{center}
+
+Il fluido aderisce alle pareti: le particelle a contatto con la lastra ferma hanno velocità nulla, $u_A=0$, quelle a contatto con la lastra mobile si muovono con essa, $u_B\neq0$. È la condizione di \textbf{aderenza}. In mezzo la velocità cresce con continuità, e se lo strato è sottile cresce linearmente con la distanza $z$ dalla lastra ferma. Sperimentalmente si trova che lo sforzo necessario a mantenere il moto è proporzionale alla rapidità con cui la velocità varia attraverso lo strato.
+
+\begin{risultato}[label=l0930:ris:newton]{legge di Newton della viscosità}
+\begin{equation}
+\tau=\frac{\lvert\vec F\rvert}{A}=\mu\left\lvert\frac{\dif u}{\dif z}\right\rvert ,
+\label{l0930:eq:newton}
+\end{equation}
+dove $A$ è l'area della lastra e $\mu$ la \textbf{viscosità dinamica} del fluido, in \unit{\pascal\second} (\unit{\newton\second\per\square\metre}). I fluidi per cui vale questa legge, cioè quelli che in questo esperimento hanno un profilo di velocità lineare, si dicono \textbf{fluidi newtoniani}.
+\end{risultato}
+
+\textbf{Che cosa distingue un fluido da un solido.} Un solido sottoposto a uno sforzo di taglio si deforma di una quantità finita e si ferma. Un fluido no: finché lo sforzo agisce, continua a deformarsi, per quanto piccolo sia lo sforzo. La~\eqref{l0930:eq:newton} lega lo sforzo non alla deformazione ma alla \emph{velocità} di deformazione, $\dif u/\dif z$.
+
+\begin{esempio}[label=l0930:es:nastro]{nastro trasportatore su uno strato d'acqua}
+\consegna{0930-nastro}
+
+\svolgimento
+\textbf{Strategia.} Lo strato d'acqua è sottile e il profilo è lineare, come tra le due lastre della \cref{l0930:fig:piastre}: la derivata nella legge di Newton si può sostituire con il rapporto tra la differenza di velocità e lo spessore. Dallo sforzo si passa alla forza moltiplicando per l'area bagnata, e dalla forza alla potenza moltiplicando per la velocità.
+
+\obiettivo{sforzo sul nastro, forza di trascinamento e potenza.}
+\passo{gradiente di velocità} Con il profilo lineare i differenziali diventano differenze finite tra il nastro (A) e la superficie fissa (B):
+\begin{equation}
+\frac{\dif u}{\dif z}\simeq\frac{u_A-u_B}{z_A-z_B}=\frac{10}{\num{2e-3}}\,\unit{\per\second}=\qty{5e3}{\per\second}.
+\end{equation}
+\passo{sforzo tangenziale} Con la viscosità dell'acqua a \qty{10}{\celsius}:
+\begin{equation}
+\tau=\mu\,\frac{u_A-u_B}{z_A-z_B}=\num{1.31e-3}\cdot\num{5e3}\,\unit{\pascal}=\qty{6.55}{\pascal}.
+\end{equation}
+\passo{forza} L'area a contatto con l'acqua è $wL=\num{0.6}\cdot4\,\unit{\square\metre}$:
+\begin{equation}
+F=\tau\,A=\num{6.55}\cdot\num{0.6}\cdot4\,\unit{\newton}=\qty{15.7}{\newton}.
+\end{equation}
+\passo{potenza} Il nastro si muove alla velocità $V$ nel verso della forza che lo trascina:
+\begin{equation}
+P=F\,V=\num{15.7}\cdot10\,\unit{\watt}=\qty{157}{\watt}=\qty{0.21}{HP},
+\end{equation}
+con \qty{1}{HP} (cavallo vapore) $=\qty{745.7}{\watt}$.
+
+\textbf{Come ridurre la potenza.} La potenza è proporzionale a $\mu$. Per spendere meno conviene scaldare l'acqua, perché nei liquidi la viscosità diminuisce quando la temperatura sale.
+\end{esempio}
+
+\begin{correzione}{N3}
+Negli appunti il passaggio intermedio è scritto $\mu\cdot10/(2\cdot10^{-3})=\tfrac{\mu}{2}\cdot10^{-2}$. Il rapporto vale $5\cdot10^{3}=\tfrac12\cdot10^{4}$ \unit{\per\second}: l'esponente giusto è $+4$, e il risultato scritto, \qty{6.55}{\pascal}, è quello che si ottiene con $10^4$.
+\end{correzione}
+
+\begin{nota}
+Il valore di $\mu$ non è scritto negli appunti; in trascrizione si sente ``1,61''. Lo sforzo scritto, \qty{6.55}{\pascal}, torna esattamente con $\mu=\qty{1.31e-3}{\pascal\second}$, che è anche il valore di tabella per l'acqua a \qty{10}{\celsius} (\num{1.307e-3}): il ``6'' è con ogni probabilità un errore di trascrizione.
+\end{nota}
+
+\subsection{Viscosità e temperatura}
+
+Liquidi e aeriformi rispondono alla temperatura in modo opposto:
+\begin{itemize}[nosep]
+\item nei \textbf{liquidi}, se $T$ aumenta $\mu$ diminuisce: la viscosità dipende dalle forze di coesione tra le molecole, che si indeboliscono con l'agitazione termica;
+\item negli \textbf{aeriformi}, se $T$ aumenta $\mu$ aumenta: la viscosità è legata agli urti tra le molecole, che si scambiano quantità di moto tra uno strato e l'altro, e gli urti aumentano con la temperatura.
+\end{itemize}
+Per i liquidi la dipendenza si può rappresentare con una legge esponenziale,
+\begin{equation}
+\mu=A\,e^{-BT},
+\label{l0930:eq:muT}
+\end{equation}
+con $A$ e $B$ costanti che dipendono dal fluido.
+
+\subsection{Sforzo tangenziale in un tubo}
+
+Il secondo esercizio sulla viscosità ha un profilo di velocità non lineare. La legge di Newton vale punto per punto, con la derivata della velocità nella direzione perpendicolare al moto, che in un tubo è la direzione radiale: $\tau=\mu\,\lvert\dif u/\dif r\rvert$.
+
+\begin{esempio}[label=l0930:es:tubo]{sforzo tangenziale con un profilo parabolico}
+\consegna{0930-tubo}
+
+\svolgimento
+\textbf{Strategia.} Deriviamo il profilo di velocità rispetto a $r$, moltiplichiamo per $\mu$ e prendiamo il modulo; poi valutiamo nei tre punti.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,-1) rectangle (5,1);
+  \draw[parete] (0,1) -- (5,1) (0,-1) -- (5,-1);
+  \draw[asse] (-0.3,0) -- (5.3,0);
+  \draw[colLam, thick] plot[domain=-1:1, samples=40, variable=\t] ({1.0+2.2*(1-\t*\t)}, \t);
+  \foreach \t in {-0.75,-0.5,-0.25,0,0.25,0.5,0.75} \draw[-{Latex[length=1.3mm]}, thin, colLam] (1.0,\t) -- ({1.0+2.2*(1-\t*\t)},\t);
+  \draw[richiamo] (1.0,-1) -- (1.0,1);
+  \draw[-{Stealth[length=2mm]}] (1.0,0) -- (1.0,0.55);
+  \node[font=\small] at (0.75,0.4) {$r$};
+  \node[colLam, font=\small] at (4.05,0.55) {$u(r)$};
+  \draw[quota] (5.0,0) -- node[right, etichetta] {$R_0$} (5.0,1);
+  \draw[-{Stealth[length=2mm]}] (-0.8,-1.4) -- (0,-1.4) node[right] {$x$};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Il profilo parabolico di velocità nel tubo: massimo sull'asse, nullo alla parete per l'aderenza.}
+\label{l0930:fig:tubo}
+\end{minipage}
+\end{center}
+
+\obiettivo{lo sforzo tangenziale in funzione di $r$ e i suoi valori in asse, a metà raggio e alla parete.}
+\passo{derivata del profilo} La coordinata $r$ è la distanza dall'asse del tubo, che è la nostra origine:
+\begin{equation}
+\frac{\dif u}{\dif r}=16\cdot\left(-\frac{2r}{R_0^{2}}\right)=-\frac{32\,r}{R_0^{2}}\quad\unit{\per\second}.
+\end{equation}
+La derivata è negativa perché la velocità diminuisce allontanandosi dall'asse; lo sforzo si calcola con il modulo.
+\passo{sforzo tangenziale}
+\begin{equation}
+\tau(r)=\mu\left\lvert-\frac{32\,r}{R_0^{2}}\right\rvert=\mu\,\frac{32\,r}{R_0^{2}} .
+\label{l0930:eq:tau-tubo}
+\end{equation}
+\passo{valori} Con $\mu=\num{1.0e-3}$ \unit{\pascal\second} e $R_0=\qty{0.5e-2}{\metre}$:
+\begin{align}
+\tau(r=0)&=\qty{0}{\pascal},\\
+\tau(r=\qty{0.25}{\centi\metre})&=\num{1.0e-3}\cdot\frac{32\cdot\num{0.25e-2}}{(\num{0.5e-2})^{2}}\,\unit{\pascal}=\qty{3.2}{\pascal},\\
+\tau(r=\qty{0.5}{\centi\metre})&=\qty{6.4}{\pascal}.
+\end{align}
+
+\textbf{Che cosa dicono i numeri.} In asse lo sforzo è nullo, per simmetria: lì il profilo ha la tangente orizzontale. Poi cresce linearmente con $r$ e ha il massimo alla parete. Il profilo parabolico è quello del moto laminare in un tubo, il moto di Poiseuille, che il corso ricaverà più avanti dalle equazioni di Navier--Stokes e dal bilancio delle forze su un cilindro di fluido (\cref{l1119:cap}).
+\end{esempio}
+
+\begin{nota}
+Il valore alla parete, \qty{6.4}{\pascal}, è detto solo a voce: negli appunti c'è la domanda ($\tau$ in $r=\qty{0.5}{\centi\metre}$) ma non il calcolo, che ho rifatto.
+\end{nota}
+
+\subsection{Viscosità cinematica}
+
+Il rapporto tra la viscosità dinamica e la densità compare così spesso da meritare un nome:
+\begin{equation}
+\nu=\frac{\mu}{\rho}\qquad[\nu]=\unit{\square\metre\per\second},
+\label{l0930:eq:nu}
+\end{equation}
+la \textbf{viscosità cinematica}. Dipende dalla temperatura e dalla pressione, perché da temperatura e pressione dipende la densità.
+
+\subsection{Misurare la viscosità}
+
+La viscosità si misura con i viscosimetri. Nel museo del laboratorio di idraulica c'è un viscosimetro di Höppler, a caduta di sfera: si misura il tempo che una sferetta impiega a scendere in un tubicino pieno del fluido, e dalla velocità di caduta si ricava $\mu$. Un altro tipo è il viscosimetro rotazionale, dell'esercizio che segue.
+
+\begin{esempio}[label=l0930:es:viscosimetro]{viscosimetro rotazionale}
+\consegna{0930-viscosimetro}
+
+\svolgimento
+\textbf{Strategia.} L'intercapedine tra i due cilindri è sottilissima rispetto al loro diametro, \qty{1}{\milli\metre} contro \qty{20}{\centi\metre}: localmente è come lo strato tra due lastre piane della \cref{l0930:fig:piastre}, con il profilo di velocità lineare. Calcoliamo lo sforzo sulla parete del cilindro interno, la forza su tutta la superficie laterale e il suo momento rispetto all'asse; uguagliando il momento alla coppia misurata ricaviamo $\mu$.
+
+\obiettivo{la viscosità $\mu$ in funzione della coppia misurata.}
+\passo{gioco e velocità} Lo spessore dell'intercapedine è $h=(D_2-D_1)/2=\qty{0.1}{\centi\metre}=\qty{0.001}{\metre}$. Il fluido a contatto con il cilindro interno (A) si muove con la sua parete, quello a contatto con il cilindro esterno (B) è fermo:
+\begin{equation}
+v_A=\omega\,\frac{D_1}{2},\qquad v_B=0.
+\end{equation}
+\passo{sforzo sulla parete} Con il profilo lineare,
+\begin{equation}
+\tau=\mu\left\lvert\frac{\dif u}{\dif z}\right\rvert=\mu\,\frac{\omega D_1}{2h}.
+\end{equation}
+\passo{forza sulla superficie laterale} L'area laterale del cilindro interno è $2\pi\frac{D_1}{2}L=\pi D_1L$:
+\begin{equation}
+F=\tau\,A=\mu\,\frac{\omega D_1}{2h}\cdot2\pi\frac{D_1}{2}\,L .
+\end{equation}
+\passo{coppia} La forza è tangente alla parete, con braccio $D_1/2$ rispetto all'asse:
+\begin{equation}
+T=F\,\frac{D_1}{2}=\frac{\pi\,\mu\,\omega\,D_1^{3}L}{4h}
+\quad\Longrightarrow\quad
+\mu=\frac{4\,T\,h}{\pi\,\omega\,D_1^{3}L}.
+\label{l0930:eq:viscosimetro}
+\end{equation}
+\passo{numeri} La velocità angolare va in radianti al secondo: $\omega=400\cdot2\pi/60=\qty{41.89}{\radian\per\second}$. Quindi
+\begin{equation}
+\mu=\frac{4\cdot\num{0.13}\cdot\num{0.001}}{\pi\cdot\num{41.89}\cdot\num{0.2}^{3}\cdot\num{0.30}}\,\unit{\pascal\second}=\qty{1.65e-3}{\pascal\second}.
+\end{equation}
+Durante la misura la temperatura va tenuta costante, perché la viscosità ne dipende.
+\end{esempio}
+
+\begin{correzione}{V1, N4}
+Negli appunti l'ultimo calcolo è scritto $\mu=\dfrac{\num{0.13}\cdot4\cdot\num{0.001}}{\num{0.2}^{3}\cdot\num{41.89}\cdot\pi}$, senza la lunghezza $L=\qty{0.30}{\metre}$ al denominatore, che pure compare nella formula appena ricavata. Così si otterrebbe \qty{4.94e-4}{\pascal\second}; con $L$ il risultato è \qty{1.65e-3}{\pascal\second}. In registrazione il valore finale è troncato. Inoltre nella formula della coppia, $T=\mu\omega\phi_1^{2}L\phi_1/(2h\cdot2)$, manca $\pi$, che invece c'è nella formula finale di $\mu$.
+\end{correzione}
+
+% =====================================================================
+\section{Comprimibilità}
+\label{l0930:sec:comprimibilita}
+
+Questa parte non è negli appunti: è detta solo a voce. La comprimibilità è la variazione di densità di un fluido al variare della pressione. I liquidi sono praticamente incomprimibili: per far variare dell'1\% la densità dell'acqua servono circa \qty{210}{atm}. Gli aeriformi sono molto più comprimibili, ma in molti problemi si possono trattare anch'essi come incomprimibili; il criterio per decidere quando, legato al numero di Mach, si vedrà più avanti nel corso.
+
+% =====================================================================
+\section{Statica dei fluidi}
+\label{l0930:sec:statica}
+
+\subsection{Pressione relativa e condizioni statiche}
+
+Riprendiamo la definizione della lezione precedente nella forma degli appunti:
+\begin{equation}
+p_{\text{relativa}}=p_{\text{assoluta}}-p_{\text{atmosferica standard}} .
+\end{equation}
+La pressione relativa può essere positiva o negativa, quella assoluta è sempre positiva.
+
+La \textbf{statica dei fluidi} studia i fluidi in cui le particelle non hanno moto relativo, cioè la distanza tra due particelle qualsiasi non cambia nel tempo. Allora non c'è velocità di deformazione, $\dif u/\dif y=0$, e per la~\eqref{l0930:eq:newton} non ci sono sforzi di taglio: \emph{in statica sul fluido agiscono solo sforzi normali, cioè pressioni.} Le condizioni statiche sono più di quella del fluido fermo:
+\begin{itemize}[nosep]
+\item il fluido fermo in un serbatoio;
+\item il fluido in un contenitore che trasla con accelerazione costante: tutto il fluido si muove insieme, come un corpo rigido, e un'accelerazione lineare non comporta sforzi tangenziali;
+\item il fluido in un contenitore che ruota a velocità costante, anch'esso in moto rigido.
+\end{itemize}
+
+\subsection{La pressione in un punto non dipende dalla direzione}
+
+\obiettivo{dimostrare che in un fluido in condizioni statiche la pressione in un punto è la stessa su tutte le superfici che passano per quel punto, comunque orientate.}
+
+Isoliamo un piccolo prisma di fluido a sezione triangolare, con i cateti $\Delta x$ e $\Delta y$, l'ipotenusa $\Delta s$ inclinata dell'angolo $\theta$ e profondità unitaria (\cref{l0930:fig:prisma}). Sulle tre facce agiscono le pressioni $p_x$, $p_y$ e $p_N$, normali alle facce. Il fluido può avere un'accelerazione $(a_x,a_y)$ di corpo rigido.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % sezione piana
+  \fill[acqua] (0,0) -- (3,0) -- (0,1.6) -- cycle;
+  \draw[thick] (0,0) -- (3,0) -- (0,1.6) -- cycle;
+  \draw[forza] (-0.8,0.8) -- (-0.05,0.8) node[pos=0, left] {$p_x$};
+  \draw[forza] (1.5,-0.8) -- (1.5,-0.05) node[pos=0, below] {$p_y$};
+  \draw[forza] ($(1.5,0.8)+(0.43,0.8)$) -- ($(1.5,0.8)+(0.04,0.08)$) node[pos=0, above right] {$p_N$};
+  \node[etichetta] at (-0.25,0.35) {$\Delta y$};
+  \node[etichetta] at (0.9,-0.25) {$\Delta x$};
+  \node[etichetta] at (0.95,1.38) {$\Delta s$};
+  \draw[freccia] (2.45,0) arc (180:152:0.55);
+  \node[font=\small] at (2.25,0.18) {$\theta$};
+  \draw[-{Stealth[length=2mm]}] (-1.3,-1.0) -- (-0.6,-1.0) node[right] {$x$};
+  \draw[-{Stealth[length=2mm]}] (-1.3,-1.0) -- (-1.3,-0.3) node[above] {$y$};
+  % prisma in prospettiva
+  \begin{scope}[xshift=5.2cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0,1.3);
+    \coordinate (d) at (1.1,0.8);
+    \fill[acqua!70] (A) -- (B) -- (C) -- cycle;
+    \fill[gray!25] (C) -- (B) -- ($(B)+(d)$) -- ($(C)+(d)$) -- cycle;
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (B) -- ($(B)+(d)$) -- ($(C)+(d)$) -- (C);
+    \draw[thin, dashed] (A) -- ($(A)+(d)$) -- ($(B)+(d)$) ($(A)+(d)$) -- ($(C)+(d)$);
+    \node[etichetta] at (-0.3,0.65) {$\Delta y$};
+    \node[etichetta] at (1.1,-0.25) {$\Delta x$};
+    \node[etichetta] at (1.85,1.15) {$\Delta s$};
+    \node[etichetta] at ($(C)+(0.45,0.62)$) {1};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Il prisma di fluido: la sezione con le pressioni sulle tre facce e il prisma in prospettiva, con profondità unitaria (schizzi degli appunti).}
+\label{l0930:fig:prisma}
+\end{minipage}
+\end{center}
+
+\passo{geometria} Le facce hanno aree $\Delta y\cdot1$, $\Delta x\cdot1$ e $\Delta s\cdot1$, e dal triangolo rettangolo
+\begin{equation}
+\Delta s\sin\theta=\Delta y,\qquad \Delta s\cos\theta=\Delta x .
+\end{equation}
+Il volume del prisma è $\tfrac12\Delta x\,\Delta y\cdot1$, la sua massa $\rho\,\tfrac12\Delta x\,\Delta y$.
+
+\passo{equilibrio lungo $x$} Lungo $x$ agiscono $p_x$ sulla faccia verticale e la componente orizzontale di $p_N$ sull'ipotenusa; la seconda legge di Newton dà
+\begin{equation}
+\sum F_x=p_x\,\Delta y\cdot1-p_N\,\Delta s\cdot1\cdot\sin\theta=m\,a_x=\frac{\Delta x\,\Delta y}{2}\cdot1\cdot\rho\,a_x .
+\end{equation}
+Con $\Delta s\sin\theta=\Delta y$ e dividendo per $\Delta y$:
+\begin{equation}
+p_x-p_N=\frac{\Delta x}{2}\,\rho\,a_x .
+\end{equation}
+
+\passo{equilibrio lungo $y$} Lungo $y$ ci sono $p_y$ sulla faccia orizzontale, la componente verticale di $p_N$ e il peso:
+\begin{equation}
+\sum F_y=p_y\,\Delta x\cdot1-p_N\,\Delta s\cdot1\cdot\cos\theta-\frac{\Delta x\,\Delta y}{2}\cdot1\cdot\rho g=\frac{\Delta x\,\Delta y}{2}\cdot1\cdot\rho\,a_y .
+\end{equation}
+Con $\Delta s\cos\theta=\Delta x$ e dividendo per $\Delta x$:
+\begin{equation}
+p_y-p_N=\frac{\Delta y}{2}\,\rho\,(g+a_y).
+\end{equation}
+
+\passo{il prisma si riduce a un punto} Facciamo tendere a zero le dimensioni del prisma, $\Delta x\to0$ e $\Delta y\to0$, tenendo fisso l'angolo $\theta$. I secondi membri vanno a zero, perché le forze di superficie sono proporzionali alle aree (infinitesimi del primo ordine) mentre peso e inerzia sono proporzionali al volume (infinitesimo del secondo ordine):
+\begin{equation}
+p_x=p_N,\qquad p_y=p_N .
+\end{equation}
+
+\begin{risultato}[label=l0930:ris:scalare]{la pressione è uno scalare}
+In un fluido in condizioni statiche la pressione in un punto non dipende dall'orientazione della superficie su cui la si misura:
+\begin{equation}
+p_x=p_y=p_N .
+\label{l0930:eq:scalare}
+\end{equation}
+L'angolo $\theta$ è arbitrario, quindi il risultato vale per ogni direzione: la pressione è una grandezza scalare, indipendente dalla direzione.
+\end{risultato}
+
+\textbf{Perché è un risultato importante.} In generale lo stato di sforzo in un punto di un fluido in moto non è descritto da un solo numero: è un tensore, con nove componenti (tre sforzi su ciascuna delle tre facce di un cubetto), come si vedrà con le equazioni del moto (\cref{l1028:sec:sforzi}). In statica, dove gli sforzi tangenziali sono nulli, il tensore si riduce a un solo numero, la pressione.

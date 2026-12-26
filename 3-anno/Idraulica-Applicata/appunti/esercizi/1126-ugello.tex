@@ -1,0 +1,41 @@
+% Consegna dell'esempio l1126:es:ugello (lezione del 26/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio d'acqua alimenta una condotta orizzontale che termina con un restringimento e un breve tratto più stretto, da cui l'acqua esce in atmosfera.
+\begin{itemize}[nosep]
+  \item condotta: diametro $D_1=\qty{200}{\milli\metre}$, lunghezza $L=\qty{300}{\metre}$, scabrezza misurata $\eps=\qty{0.8}{\milli\metre}$;
+  \item tratto finale: diametro $D_2=\qty{100}{\milli\metre}$;
+  \item pelo libero \qty{20}{\metre} sopra l'asse della condotta;
+  \item coefficienti delle perdite concentrate (con il carico cinetico nella condotta): imbocco a spigolo vivo $k_{\mathrm{entrata}}=\num{0.5}$, restringimento $k_{\mathrm{restringimento}}=\num{0.3}$;
+  \item acqua: $\nu=\qty{1e-6}{\square\metre\per\second}$.
+\end{itemize}
+
+\richiesta La portata $Q$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (3,3.2);
+  \draw[serbatoio] (0,3.7) -- (0,0) -- (3,0) -- (3,0.15);
+  \draw[serbatoio] (3,0.75) -- (3,3.7);
+  \draw[pelolibero] (0,3.2) -- (3,3.2); \pic at (1.2,3.2) {pelo};
+  \fill[acqua] (3,0.15) rectangle (8,0.75);
+  \fill[acqua] (8,0.15) -- (8.4,0.3) -- (9,0.3) -- (9,0.6) -- (8.4,0.6) -- (8,0.75) -- cycle;
+  \draw[condotta] (3,0.75) -- (8,0.75) -- (8.4,0.6) -- (9,0.6);
+  \draw[condotta] (3,0.15) -- (8,0.15) -- (8.4,0.3) -- (9,0.3);
+  \draw[asse] (2.6,0.45) -- (9.8,0.45);
+  \draw[acquascura, very thick] (9,0.38) -- (9.8,0.38) (9,0.52) -- (9.8,0.52);
+  \draw[freccia] (5.5,1.3) -- (5.5,0.8);
+  \draw[freccia] (5.5,-0.45) node[below, etichetta] {$D_1=\qty{200}{\milli\metre}$} -- (5.5,0.1);
+  \draw[freccia] (8.7,1.15) -- (8.7,0.65);
+  \draw[freccia] (8.7,-0.45) node[below, etichetta] {$D_2=\qty{100}{\milli\metre}$} -- (8.7,0.25);
+  \draw[freccia] (7.1,1.3) node[above, etichetta] {$\eps=\qty{0.8}{\milli\metre}$} -- (6.8,0.8);
+  \node[etichetta, anchor=south] at (4.3,0.8) {$L=\qty{300}{\metre}$};
+  \draw[richiamo] (3,3.2) -- (10.6,3.2);
+  \draw[quota] (10.4,3.2) -- node[right, etichetta] {\qty{20}{\metre}} (10.4,0.45);
+\end{tikzpicture}
+\captionof{figure}{Serbatoio, condotta e ugello (lunghezze non in scala).}
+\conslabel{l1126:fig:ugello-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\eps/D_1=\num{0.004}$, $f\simeq\num{0.028}$ (moto pienamente turbolento); $V_2\simeq\qty{2.61}{\metre\per\second}$ nella condotta, $V_3=4V_2$ allo sbocco; $Q\simeq\qty{0.082}{\cubic\metre\per\second}$.}

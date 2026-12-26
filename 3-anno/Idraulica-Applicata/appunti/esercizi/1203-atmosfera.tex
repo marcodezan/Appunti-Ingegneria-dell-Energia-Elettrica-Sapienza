@@ -1,0 +1,38 @@
+% Consegna dell'esempio l1203:es:atmosfera (lezione del 3/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Dal serbatoio A esce una condotta formata da un tratto orizzontale, un tratto verticale in discesa e un secondo tratto orizzontale, collegati da due gomiti; la condotta sbocca in atmosfera.
+\begin{itemize}[nosep]
+  \item lunghezze dei tratti \qty{50}{\metre}, \qty{20}{\metre} (verticale) e \qty{40}{\metre};
+  \item pelo libero del serbatoio \qty{20}{\metre} sopra l'asse del primo tratto;
+  \item diametro $D=\qty{4}{\centi\metre}$, scabrezza $\eps=\qty{0.046}{\milli\metre}$;
+  \item acqua a \qty{20}{\celsius}: $\nu=\qty{1e-6}{\square\metre\per\second}$;
+  \item coefficienti delle perdite concentrate: imbocco a spigolo vivo $k_{\mathrm{entrata}}=\num{0.5}$, ciascun gomito $k_{\mathrm{gomito}}=\num{0.64}$.
+\end{itemize}
+
+\richiesta La portata $Q$, usando il diagramma di Moody; l'andamento della linea dei carichi totali e di quella piezometrica.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  \fill[acqua] (-2.2,2.0) rectangle (0,5.0);
+  \draw[serbatoio] (-2.2,5.6) -- (-2.2,2.0) -- (0,2.0) -- (0,2.42);
+  \draw[serbatoio] (0,2.58) -- (0,5.6);
+  \draw[pelolibero] (-2.2,5.0) -- (0,5.0); \pic at (-1.6,5.0) {pelo};
+  \node[font=\small] at (-1.1,2.3) {A};
+  \fill[acqua] (0,2.58) -- (5.08,2.58) -- (5.08,0.08) -- (9,0.08) -- (9,-0.08) -- (4.92,-0.08) -- (4.92,2.42) -- (0,2.42) -- cycle;
+  \draw[condotta] (0,2.58) -- (5.08,2.58) -- (5.08,0.08) -- (9,0.08);
+  \draw[condotta] (0,2.42) -- (4.92,2.42) -- (4.92,-0.08) -- (9,-0.08);
+  \draw[acquascura, thick, -{Stealth[length=2mm]}] (9,0) .. controls (9.5,0) and (9.75,-0.25) .. (9.9,-0.75);
+  \draw[quota] (-0.6,5.0) -- node[left, etichetta] {\qty{20}{\metre}} (-0.6,2.5);
+  \draw[richiamo] (4.2,0) -- (4.92,0);
+  \draw[quota] (4.4,2.42) -- node[left, etichetta, pos=0.75] {\qty{20}{\metre}} (4.4,0);
+  \draw[quota] (0,1.6) -- node[below, etichetta] {\qty{50}{\metre}} (5,1.6);
+  \draw[quota] (5,-0.7) -- node[below, etichetta] {\qty{40}{\metre}} (9,-0.7);
+  \draw[flusso] (1.6,2.5) -- (2.6,2.5);
+\end{tikzpicture}
+\captionof{figure}{Serbatoio che scarica in atmosfera attraverso una condotta con due gomiti (lunghezze non in scala).}
+\conslabel{l1203:fig:atmosfera-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\eps/D=\num{0.00115}$; tentativi su $f$: $\num{0.02}\to\num{0.022}$; $V\simeq\qty{3.5}{\metre\per\second}$, $Q\simeq\qty{0.0044}{\cubic\metre\per\second}$. La linea dei carichi totali finisce $V^2/2g\simeq\qty{0.63}{\metre}$ sopra l'asse dello sbocco (niente perdita allo sbocco); la piezometrica le corre parallela, $V^2/2g$ più in basso, e allo sbocco passa per l'asse della condotta.}

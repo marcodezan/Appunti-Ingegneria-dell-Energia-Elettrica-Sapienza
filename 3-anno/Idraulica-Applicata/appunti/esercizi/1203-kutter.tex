@@ -1,0 +1,38 @@
+% Consegna dell'esempio l1203:es:kutter (lezione del 3/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Due serbatoi d'acqua A e B sono collegati da due condotte in acciaio in serie; tra la prima e la seconda c'è un allargamento brusco.
+\begin{itemize}[nosep]
+  \item dislivello tra i peli liberi $Y=\qty{16}{\metre}$;
+  \item prima condotta: $L_1=\qty{50}{\metre}$, $D_1=\qty{0.16}{\metre}$; seconda condotta: $L_2=\qty{80}{\metre}$, $D_2=\qty{0.20}{\metre}$;
+  \item cadente con la formula di Chézy, $J=V^2/(C^2\Rh)$, e coefficiente di Kutter $C=100/(1+m/\sqrt{\Rh})$ con $m=\qty{0.35}{\metre\tothe{1/2}}$;
+  \item perdite concentrate: imbocco a spigolo vivo $k_{\mathrm{entrata}}=\num{0.5}$, sbocco $k_{\mathrm{uscita}}=1$, allargamento con la formula di Borda $(V_1-V_2)^2/2g$.
+\end{itemize}
+
+\richiesta La portata $Q$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.30) rectangle (5,0.62);
+  \fill[acqua] (5,0.26) rectangle (8,0.66);
+  \fill[acqua] (8,0) rectangle (10,1.6);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.30) -- (5,0.30) -- (5,0.26) -- (8,0.26) -- (8,0) -- (10,0) -- (10,2.4);
+  \draw[serbatoio] (2,4.2) -- (2,0.62) -- (5,0.62) -- (5,0.66) -- (8,0.66) -- (8,2.4);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.6,3.6) {pelo};
+  \draw[pelolibero] (8,1.6) -- (10,1.6); \pic at (8.6,1.6) {pelo};
+  \node[font=\small] at (1,2.4) {A};
+  \node[font=\small] at (9,0.9) {B};
+  \draw[richiamo] (2,3.6) -- (10.8,3.6) (10,1.6) -- (10.8,1.6);
+  \draw[quota] (10.6,3.6) -- node[right, etichetta] {$Y=\qty{16}{\metre}$} (10.6,1.6);
+  \node[etichetta, align=center, anchor=south] at (3.5,0.7) {$L_1=\qty{50}{\metre}$\\$D_1=\qty{0.16}{\metre}$};
+  \node[etichetta, align=center, anchor=south] at (6.5,0.75) {$L_2=\qty{80}{\metre}$\\$D_2=\qty{0.20}{\metre}$};
+  \draw[flusso] (2.9,0.46) -- (3.9,0.46);
+  \draw[flusso] (6.0,0.46) -- (7.0,0.46);
+\end{tikzpicture}
+\captionof{figure}{Due condotte in acciaio in serie tra i serbatoi A e B (lunghezze non in scala).}
+\conslabel{l1203:fig:kutter-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\Rh_1=\qty{0.04}{\metre}$, $\Rh_2=\qty{0.05}{\metre}$; $C_1\simeq\qty{36.4}{\metre\tothe{1/2}\per\second}$, $C_2\simeq\qty{39}{\metre\tothe{1/2}\per\second}$; $V_1\simeq\qty{3.35}{\metre\per\second}$, $V_2\simeq\qty{2.14}{\metre\per\second}$; $Q\simeq\qty{0.0673}{\cubic\metre\per\second}$.}

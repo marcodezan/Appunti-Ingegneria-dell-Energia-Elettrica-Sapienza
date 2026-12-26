@@ -1,0 +1,580 @@
+% =====================================================================
+%  Lezione del 14 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", pagina 7 per intero e pagina 8 fino alla
+%         data "15/10/2026". I due esercizi sopra la data "14/10" sono
+%         registrati; il resto viene dai soli appunti (D3). Il blocco
+%         "Fluidi in movimento" di p. 8 e' attribuito al 14/10 perche' la
+%         registrazione del 15/10 lo cita come fatto "ieri".
+%         "14 Ott.mp4" trascritta su Colab (faster-whisper large-v3) e
+%         corretta, con 9 recuperi locali senza VAD (Lezione_14_Ottobre/);
+%         verifica_14_ottobre.md
+%  Etichette con prefisso l1014:
+% =====================================================================
+\lezione{14 ottobre}{Esercizi di statica e fluidi in moto}
+\label{l1014:cap}
+
+La lezione è quasi tutta dedicata agli esercizi di statica, e si chiude con l'introduzione dei fluidi in movimento:
+\begin{enumerate}
+\item un manometro a mercurio collegato a un serbatoio con due liquidi (\cref{l1014:sec:manometro});
+\item un serbatoio con due liquidi e uno strato d'aria, con il diagramma delle pressioni e la spinta su un portellone (\cref{l1014:sec:stratificato});
+\item due esercizi brevi: un pistone su un serbatoio con due camere d'aria e una paratoia a L (\cref{l1014:sec:brevi});
+\item il liquido in un recipiente accelerato, con un esercizio (\cref{l1014:sec:accelerato});
+\item i corpi sommersi e galleggianti (\cref{l1014:sec:galleggianti});
+\item le descrizioni lagrangiana ed euleriana del moto e la velocità media (\cref{l1014:sec:moto}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; alcuni tratti con parlato debole sono stati ritrascritti senza filtro delle pause. Copre solo i primi due esercizi, scritti negli appunti prima della data ``14/10''; dal pistone in poi il capitolo viene dai soli appunti, senza spiegazioni della professoressa. L'ultima sezione, sui fluidi in movimento, è nella pagina degli appunti del 15/10, prima della data: la attribuiamo a questa lezione perché il 15/10 la professoressa ne parla come di cose dette ``ieri''.
+\end{nota}
+
+% =====================================================================
+\section{Un manometro con due liquidi nel serbatoio}
+\label{l1014:sec:manometro}
+
+Il primo esercizio applica la legge di Stevino (\cref{l1001:ris:stevino}) a un manometro un po' più complicato di quelli del 1 ottobre: i due rami del tubo a U pescano in due liquidi diversi dello stesso serbatoio.
+
+\begin{esempio}[label=l1014:es:manometro]{manometro collegato a un serbatoio con due liquidi}
+\consegna{1014-manometro}
+
+\svolgimento
+\textbf{Strategia.} Come in ogni manometro, numeriamo i punti in cui cambia il fluido (I, A, C) e scriviamo la legge di Stevino solo tra punti dello stesso liquido continuo. Nessuno dei menischi è a contatto con l'atmosfera, quindi nessuna pressione è nota: le tre equazioni contengono $p_I$, $p_A$, $p_C$, ma eliminando le pressioni resta un'equazione nella sola $l$.
+
+\obiettivo{l'altezza $l$ della superficie I sopra il menisco A.}
+\passo{liquido 1, da I a C} Il liquido 1 riempie la parte alta del serbatoio, il tubo in alto e il ramo di destra fino a C:
+\begin{equation}
+p_I=p_C+(z_C-z_I)\,\gamma_1 .
+\end{equation}
+\passo{liquido 2, da I ad A} Il liquido 2 va dalla superficie I, attraverso il tubo in basso, fino al menisco A:
+\begin{equation}
+p_I=p_A+(z_A-z_I)\,\gamma_2 .
+\end{equation}
+\passo{mercurio, da C ad A} A sta più in basso di C del dislivello $\Delta$:
+\begin{equation}
+p_A=p_C+\gamma_{\mathrm{Hg}}\,(z_C-z_A)=p_C+\gamma_{\mathrm{Hg}}\,\Delta .
+\end{equation}
+\passo{i dislivelli} Per definizione $z_I-z_A=l$, quindi $z_A-z_I=-l$. Per C conviene passare da A: $z_C-z_I=(z_C-z_A)-(z_I-z_A)=\Delta-l=-(l-\Delta)$. Il segno meno dice che C sta sotto I, come si vede dalla figura: a una domanda in aula la professoressa ha risposto proprio con questa scomposizione.
+\passo{eliminazione delle pressioni} Uguagliamo le due espressioni di $p_I$ e sostituiamo $p_A$:
+\begin{equation}
+p_C-\gamma_1\,(l-\Delta)=p_C+\gamma_{\mathrm{Hg}}\,\Delta-\gamma_2\,l .
+\end{equation}
+$p_C$ si elide; portando i termini in $l$ a sinistra
+\begin{equation}
+l\,(\gamma_2-\gamma_1)=\Delta\,\gamma_{\mathrm{Hg}}-\Delta\,\gamma_1
+\quad\Longrightarrow\quad
+l=\Delta\,\frac{\gamma_{\mathrm{Hg}}-\gamma_1}{\gamma_2-\gamma_1}.
+\label{l1014:eq:l}
+\end{equation}
+\passo{numeri}
+\begin{equation}
+l=\num{0.1}\cdot\frac{\num{13.6}\cdot9810-800\cdot\num{9.81}}{1200\cdot\num{9.81}-800\cdot\num{9.81}}\,\unit{\metre}=\qty{3.2}{\metre}.
+\end{equation}
+
+\textbf{Il controllo delle dimensioni.} Nella~\eqref{l1014:eq:l} una lunghezza è moltiplicata per il rapporto di due pesi specifici, che è adimensionale: $l$ è una lunghezza, come deve essere. È il controllo che la professoressa consiglia di fare sempre alla fine.
+
+\textbf{Perché $l$ è così grande.} Il mercurio è molto più pesante dei due liquidi: dieci centimetri di mercurio equilibrano una colonna di diversi metri di liquido. La differenza tra $\gamma_2$ e $\gamma_1$, al denominatore, è piccola, e $l$ ne risulta amplificata.
+\end{esempio}
+
+% =====================================================================
+\section{Un serbatoio con due liquidi e uno strato d'aria}
+\label{l1014:sec:stratificato}
+
+Prima del secondo esercizio la professoressa si è fermata sul numero di cifre da tenere nei calcoli.
+
+\begin{professore}
+Grandezze diverse possono avere un numero diverso di cifre significative: per una forza di \num{200000} newton i decimali non servono a niente. Se un dato è fornito con due cifre, il risultato va dato in modo coerente. Quando però calcolate un numeratore e un denominatore separatamente, portatevi dietro molte cifre: arrotondare a metà strada può dare un risultato lontano dalla realtà.
+\end{professore}
+
+A chi chiedeva quanti punti si perdono per un arrotondamento sbagliato, la risposta è stata: ``dipende dalla gravità della cosa''.
+
+\begin{esempio}[label=l1014:es:stratificato]{serbatoio con tre strati e un portellone}
+\consegna{1014-stratificato}
+
+\svolgimento
+\textbf{Strategia.} Il piezometro dà la pressione nel liquido 1, e da lì, con la legge di Stevino applicata strato per strato, si ricava la pressione in ogni punto della parete. Per la spinta sul portellone le formule~\eqref{l1001:eq:spinta} e~\eqref{l1001:eq:centro} non si possono usare così come sono, perché sono state ricavate per un solo liquido con il pelo libero a pressione atmosferica. La professoressa indica due strade: per il modulo basta la media delle pressioni sui due bordi del portellone per la sua area; per il punto di applicazione si cerca il punto O in cui la pressione del liquido 1, prolungata verso l'alto, si annullerebbe, e lo si usa come se fosse il pelo libero.
+
+Chiamiamo A la superficie di separazione tra l'aria e il liquido 2, B quella tra i due liquidi, D il fondo; M e N sono i bordi del portellone.
+
+\obiettivo{la distribuzione delle pressioni sulla parete, il modulo e il punto di applicazione della spinta sul portellone.}
+\passo{pressione in B} Il liquido 1 riempie il piezometro fino a \qty{9.1}{\metre} dal fondo, dove la pressione è atmosferica. B è a \qty{4}{\metre} dal fondo, quindi
+\begin{equation}
+p_B=\gamma_1\,(\num{9.1}-4)\,\unit{\metre}=1300\cdot\num{5.1}\,\unit{\pascal}=\qty{6630}{\pascal}.
+\end{equation}
+In registrazione si sente ``il fluido 2 risale fino a 9,1'', ma il conto, negli appunti e a voce, usa $\gamma_1$: il liquido collegato al piezometro dal fondo è quello più basso.
+\passo{pressione in A e nell'aria} Saliamo da B ad A nel liquido 2:
+\begin{equation}
+p_A=p_B-\gamma_2\,h_2=(6630-900\cdot3)\,\unit{\pascal}=\qty{3930}{\pascal}.
+\end{equation}
+L'aria pesa circa \qty{1}{\kilo\gram\per\cubic\metre}, quindi il suo peso è trascurabile: la pressione è \qty{3930}{\pascal} in tutto lo strato d'aria, e sulla parete il diagramma è un rettangolo.
+\passo{pressione sul fondo} Scendiamo da B a D nel liquido 1:
+\begin{equation}
+p_D=p_B+\gamma_1\,h_1=(6630+1300\cdot4)\,\unit{\pascal}=\qty{11830}{\pascal}.
+\end{equation}
+\passo{il diagramma} In ciascun liquido la pressione cresce linearmente con la profondità, con pendenza pari al peso specifico. Il diagramma (\cref{l1014:fig:diagramma}) è quindi una spezzata: un rettangolo nell'aria, poi un tratto inclinato nel liquido 2 e uno più inclinato nel liquido 1, dove la pressione cresce più in fretta perché $\gamma_1>\gamma_2$. È la domanda che la professoressa ha fatto alla classe su questo tratto.
+\passo{pressioni sui bordi del portellone} M è \qty{0.5}{\metre} sotto B, N altri $a=\qty{2.5}{\metre}$ più in basso:
+\begin{equation}
+p_M=p_B+\gamma_1\cdot\num{0.5}\,\unit{\metre}=\qty{7280}{\pascal},
+\qquad
+p_N=p_M+\gamma_1\,a=\qty{10530}{\pascal}.
+\end{equation}
+\passo{modulo della spinta} Sul portellone il diagramma è un trapezio; la spinta è la pressione media per l'area $aL$:
+\begin{equation}
+\lvert\vec S\rvert=\frac{p_M+p_N}{2}\,a\,L=\frac{7280+10530}{2}\cdot\num{2.5}\cdot4\,\unit{\newton}=\qty{89050}{\newton}\simeq\qty{89.0}{\kilo\newton}.
+\label{l1014:eq:S}
+\end{equation}
+\passo{l'origine fittizia} Prolunghiamo verso l'alto il tratto del diagramma nel liquido 1 fino al punto O in cui la pressione si annullerebbe. Da B a O la pressione cala di $p_B$ con pendenza $\gamma_1$, quindi
+\begin{equation}
+OB=\frac{p_B}{\gamma_1}=\frac{6630}{1300}\,\unit{\metre}=\qty{5.1}{\metre}.
+\end{equation}
+Negli appunti la stessa distanza è ricavata dai triangoli simili del diagramma, $OB:p_B=(OB+h_1):p_D$, cioè $OB=h_1\,p_B/(p_D-p_B)=4\cdot6630/5200=\qty{5.1}{\metre}$. Per il portellone, che è tutto nel liquido 1, la pressione è quella che darebbe un unico liquido $\gamma_1$ con il pelo libero in O.
+\passo{baricentro} Misurato da O verso il basso, il baricentro del portellone sta a
+\begin{equation}
+\bar y=OB+\num{0.5}\,\unit{\metre}+\frac a2=(\num{5.1}+\num{0.5}+\num{1.25})\,\unit{\metre}=\qty{6.85}{\metre}.
+\end{equation}
+\passo{centro di spinta} Per il rettangolo $I=L\,a^3/12$: nella formula $b\,h^3/12$ della~\eqref{l1001:eq:inerzie} la ``$h$'' è la dimensione lungo l'asse $y$, cioè $a$, e $b$ è la larghezza $L$. Con $A=aL$:
+\begin{equation}
+y_p=\bar y+\frac{I}{\bar y\,A}=\bar y+\frac{a^2}{12\,\bar y}=\left(\num{6.85}+\frac{\num{2.5}^2}{12\cdot\num{6.85}}\right)\unit{\metre}=\qty{6.93}{\metre}.
+\end{equation}
+Il centro di spinta sta \qty{6.93}{\metre} sotto O, cioè $(\num{9.1}-\num{6.93})\,\unit{\metre}=\qty{2.17}{\metre}$ sopra il fondo, appena sotto il centro del portellone (che è a \qty{2.25}{\metre}).
+\passo{controllo del modulo} Con l'origine fittizia vale anche la~\eqref{l1001:eq:spinta}, con il solo liquido 1:
+\begin{equation}
+\lvert\vec S\rvert=\gamma_1\,\bar y\,A=1300\cdot\num{6.85}\cdot10\,\unit{\newton}=\qty{89050}{\newton},
+\end{equation}
+lo stesso valore della~\eqref{l1014:eq:S}.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.25cm, y=0.5cm]
+  % diagramma delle pressioni (ascissa in kPa verso sinistra)
+  \fill[colTur!10] (0,10.5) -- (-3.93,10.5) -- (-3.93,7) -- (-6.63,4) -- (-11.83,0) -- (0,0) -- cycle;
+  \fill[colTur!30] (0,3.5) -- (-7.28,3.5) -- (-10.53,1) -- (0,1) -- cycle;
+  \draw[colTur, thick] (0,10.5) -- (-3.93,10.5) -- (-3.93,7) -- (-6.63,4) -- (-11.83,0) -- (0,0);
+  \foreach \z/\p in {9.5/3.93, 8/3.93, 6/4.83, 5/5.73, 3/7.93, 2/9.23, 0.6/11.05}
+    \draw[-{Latex[length=1.3mm]}, colTur, thin] (-\p,\z) -- (-0.1,\z);
+  % prolungamento fino a O
+  \draw[colTur, dashed] (-6.63,4) -- (0,9.1);
+  % parete
+  \draw[parete] (0,0) -- (0,10.5);
+  \draw[line width=2.8pt] (0,1) -- (0,3.5);
+  \draw[parete] (0,0) -- (-13,0);
+  \draw[thin] (-13,4) -- (-6.9,4) (-13,7) -- (-4.2,7);
+  \node[font=\small] at (-9.5,8.75) {aria};
+  \node[font=\small] at (-10.5,5.5) {$\gamma_2$};
+  \node[font=\small] at (-12.2,2.2) {$\gamma_1$};
+  % valori
+  \node[font=\scriptsize, anchor=east] at (-4.1,8.75) {\num{3.93}};
+  \node[font=\scriptsize, anchor=south east] at (-6.7,4.05) {\num{6.63}};
+  \node[font=\scriptsize, anchor=north] at (-11.83,-0.1) {\num{11.83}};
+  % punti sulla parete
+  \fill (0,9.1) circle (1.6pt);
+  \node[font=\small, anchor=west] at (0.2,9.1) {O};
+  \node[font=\small, anchor=west] at (0.2,7) {A};
+  \node[font=\small, anchor=south west] at (0.2,4) {B};
+  \node[font=\small, anchor=north west] at (0.2,3.5) {M};
+  \node[font=\small, anchor=west] at (0.2,1) {N};
+  \node[font=\small, anchor=west] at (0.2,0.2) {D};
+  % spinta
+  \draw[spinta] (0,2.17) -- (5.5,2.17) node[right, font=\small, text=colTur] {$\vec S$};
+  % y_p
+  \draw[richiamo] (1.6,9.1) -- (11.8,9.1);
+  \draw[richiamo, dashed] (7.0,2.17) -- (11.8,2.17);
+  \draw[quota] (11.4,9.1) -- node[right, etichetta] {$y_p$} (11.4,2.17);
+\end{tikzpicture}
+\captionof{figure}{Il diagramma delle pressioni sulla parete di destra, disegnato dalla parte del fluido (in scala; pressioni in kPa). In rosso più scuro il trapezio sul portellone MN; tratteggiato il prolungamento del tratto nel liquido 1 fino a O, dove la pressione si annullerebbe. La spinta $\vec S$, disegnata dal lato asciutto, è applicata \qty{6.93}{\metre} sotto O.}
+\label{l1014:fig:diagramma}
+\end{minipage}
+\end{center}
+
+\textbf{Che cosa è O.} O sta \qty{5.1}{\metre} sopra B, cioè a $(4+\num{5.1})\,\unit{\metre}=\qty{9.1}{\metre}$ dal fondo: esattamente al livello del liquido nel piezometro. Non è un caso. Il piezometro misura la somma della quota e dell'altezza di pressione $z+p/\gamma_1$, che nel liquido 1 è la stessa in tutti i punti; il livello del piezometro è il punto in cui questa somma si riduce alla sola quota, cioè in cui la pressione del liquido 1 è nulla. ``Non era necessario tutto questo'', ha osservato la professoressa: O si poteva leggere direttamente sul piezometro.
+\end{esempio}
+
+\begin{correzione}{N2}
+Negli appunti il punto O è segnato poco sotto la superficie di separazione tra l'aria e il liquido 2, a circa \qty{7}{\metre} dal fondo; il calcolo lo colloca a \qty{9.1}{\metre}, nella zona dell'aria, e così è disegnato nella \cref{l1014:fig:diagramma}.
+\end{correzione}
+
+\begin{nota}
+I due pesi specifici, \num{1300} e \qty{900}{\newton\per\cubic\metre}, corrispondono a densità di circa 132 e \qty{92}{\kilo\gram\per\cubic\metre}: nessun liquido reale è così leggero. Sono però i valori scritti e dettati in aula, e tutti i calcoli li usano così; li lasciamo come dati dell'esercizio (N1 della verifica).
+\end{nota}
+
+\textbf{Il metodo in sintesi.} Con più liquidi sovrapposti si calcolano le pressioni strato per strato con la legge di Stevino. Per una superficie bagnata da un solo liquido, quello di sotto, si trova il punto in cui la pressione di quel liquido si annullerebbe e lo si tratta come un pelo libero fittizio: da lì in poi valgono le formule del 1 ottobre.
+
+\begin{esame}
+``Questi esercizi sono sicuramente lunghi'' e non capiteranno all'esonero, ma vanno saputi risolvere: fanno ragionare sui diagrammi delle pressioni e sul significato della lettura del piezometro.
+\end{esame}
+
+% =====================================================================
+\section{Due esercizi brevi}
+\label{l1014:sec:brevi}
+
+\begin{nota}
+Da qui alla fine del capitolo la lezione non è registrata: testo e figure vengono dai soli appunti, e i ragionamenti sono ricostruiti dai calcoli scritti.
+\end{nota}
+
+\begin{esempio}[label=l1014:es:pistone]{pistone su un serbatoio con due camere d'aria}
+\consegna{1014-pistone}
+
+\svolgimento
+\textbf{Strategia.} Il pistone è in equilibrio sotto il proprio peso e la pressione dell'acqua: questo dà la pressione in D. Da D, con la legge di Stevino nell'acqua, si arriva ai due peli liberi C ed E; l'aria sopra ciascuno, di peso trascurabile, ha la stessa pressione del suo pelo libero.
+
+\obiettivo{le pressioni dell'aria nelle due camere.}
+\passo{equilibrio del pistone} Sopra il pistone c'è l'atmosfera (pressione relativa nulla), sotto l'acqua alla pressione $p_D$. La forza dell'acqua equilibra il peso:
+\begin{equation}
+p_D\,\frac{\pi D^2}{4}=P
+\quad\Longrightarrow\quad
+p_D=\frac{25}{\pi\cdot\num{0.3}^2/4}\,\unit{\pascal}=\frac{25}{\num{0.07069}}\,\unit{\pascal}=\qty{353.7}{\pascal}.
+\end{equation}
+\passo{camera di sinistra} C è \qty{0.25}{\metre} sotto D:
+\begin{equation}
+p_A=p_C=p_D+\gamma\cdot\num{0.25}\,\unit{\metre}=(\num{353.7}+\num{2452.5})\,\unit{\pascal}=\qty{2806.2}{\pascal}.
+\end{equation}
+\passo{camera di destra} E è \qty{0.25}{\metre} sopra D:
+\begin{equation}
+p_B=p_E=p_D-\gamma\cdot\num{0.25}\,\unit{\metre}=(\num{353.7}-\num{2452.5})\,\unit{\pascal}=\qty{-2098.8}{\pascal}.
+\end{equation}
+L'aria della camera di destra è in depressione: è lei che tiene l'acqua sollevata sopra il livello del pistone.
+\end{esempio}
+
+\begin{correzione}{N3}
+Negli appunti $p_D=\qty{353.9}{\pascal}$, e di conseguenza $p_C=\qty{2806.4}{\pascal}$ e $p_E=\qty{-2098.6}{\pascal}$. Con $\pi\cdot\num{0.3}^2/4=\qty{0.07069}{\square\metre}$ si ottiene \qty{353.7}{\pascal}, quindi \qty{2806.2}{} e \qty{-2098.8}{\pascal}.
+\end{correzione}
+
+\begin{esempio}[label=l1014:es:paratoia]{paratoia a L incernierata}
+\consegna{1014-paratoia}
+
+\svolgimento
+\textbf{Strategia.} Sulla paratoia agiscono due spinte: quella sul braccio verticale, che tende a farla ruotare in un verso attorno alla cerniera O, e quella sul braccio orizzontale, che tende a farla ruotare nell'altro. La paratoia comincia a ruotare quando il momento della prima supera quello della seconda; la condizione limite è l'uguaglianza dei momenti rispetto a O.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[pattern=north east lines, pattern color=gray] (1.6,0) -- (4.2,0) -- (4.2,-1.8) -- (0.3,-1.8) -- (0.3,-1.2) arc (-90:0:1.3 and 1.2) -- cycle;
+  \fill[acqua] (-3,-1.2) -- (-3,2.6) -- (0,2.6) -- (0,0) -- (1.6,0) arc (0:-90:1.3 and 1.2) -- cycle;
+  \draw[pelolibero] (-3,2.6) -- (0,2.6);
+  \draw[thick] (-3,-1.2) -- (0.3,-1.2) arc (-90:0:1.3 and 1.2) -- (4.2,0);
+  % diagrammi delle pressioni
+  \fill[colTur!15] (0,2.6) -- (0,0) -- (-1.3,0) -- cycle;
+  \draw[colTur, thin] (0,2.6) -- (-1.3,0) -- (0,0);
+  \fill[colTur!15] (0,0) rectangle (1.5,-0.4);
+  \draw[colTur, thin] (0,-0.4) -- (1.5,-0.4) -- (1.5,0);
+  % paratoia
+  \draw[line width=2.4pt] (0,3.2) -- (0,0) -- (1.6,0);
+  \draw[thick, fill=white] (0,0) circle (0.11);
+  \node[font=\small] at (-0.3,-0.3) {O};
+  % spinte
+  \draw[spinta] (-1.9,0.867) -- (-0.08,0.867);
+  \node[font=\small, text=colTur] at (-2.25,0.867) {$\vec S_1$};
+  \draw[spinta] (0.75,-1.0) -- (0.75,-0.06);
+  \node[font=\small, text=colTur] at (1.05,-0.62) {$\vec S_2$};
+  % bracci
+  \draw[richiamo, dashed] (0.1,0.867) -- (2.3,0.867);
+  \draw[quota] (2.15,0) -- node[right, etichetta] {$H/3$} (2.15,0.867);
+  \draw[quota] (0,0.35) -- node[above=-1pt, etichetta] {$l/2$} (0.75,0.35);
+  \draw[richiamo, dashed] (0.75,0.05) -- (0.75,0.45);
+  \draw[quota] (-3.4,0) -- node[left, etichetta] {$H$} (-3.4,2.6);
+  \draw[richiamo] (-3.6,2.6) -- (-3.05,2.6) (-3.6,0) -- (-3.05,0);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: il diagramma triangolare delle pressioni sul braccio verticale, quello uniforme, $\gamma H$, sotto il braccio orizzontale, e le due spinte con i loro bracci rispetto a O. Il diagramma triangolare è negli appunti; il resto è aggiunto.}
+\label{l1014:fig:paratoia}
+\end{minipage}
+\end{center}
+
+\obiettivo{il valore di $H$ per cui la paratoia ruota.}
+\passo{spinta sul braccio verticale} Il braccio verticale è un rettangolo di altezza $H$ e larghezza $w$, con il bordo superiore sul pelo libero: il baricentro è a $H/2$ di profondità, e la spinta vale
+\begin{equation}
+\lvert\vec S_1\rvert=\gamma\,\frac H2\,H\,w .
+\end{equation}
+Il diagramma delle pressioni è un triangolo, e la spinta passa per il suo baricentro: a $\tfrac23H$ dal pelo libero ($y_p=\tfrac23H$, come per la paratoia del 1 ottobre, \cref{l1001:sec:spinte}), cioè a $H/3$ sopra la cerniera.
+\passo{spinta sul braccio orizzontale} Sotto il braccio orizzontale l'acqua è tutta alla profondità $H$, quindi la pressione è uniforme, $\gamma H$, e spinge verso l'alto:
+\begin{equation}
+\lvert\vec S_2\rvert=\gamma\,H\,w\,l ,
+\end{equation}
+applicata a metà del braccio, a $l/2$ da O.
+\passo{equilibrio dei momenti} $\vec S_1$ spinge il braccio verticale verso destra e tende a far ruotare la paratoia in senso orario; $\vec S_2$ spinge in su il braccio orizzontale e tende a farla ruotare in senso antiorario. Al limite i due momenti si equivalgono:
+\begin{equation}
+\lvert\vec S_1\rvert\,\frac H3=\lvert\vec S_2\rvert\,\frac l2
+\quad\Longrightarrow\quad
+\gamma\,\frac{H^2}{2}\,w\,\frac H3=\gamma\,H\,w\,\frac{l^2}{2}.
+\end{equation}
+\passo{risultato} Semplificando $\gamma$, $w$ e $H$ resta $H^2/6=l^2/2$, cioè
+\begin{equation}
+H=\sqrt3\,l .
+\end{equation}
+Il momento di $\vec S_1$ cresce come $H^3$, quello di $\vec S_2$ solo come $H$: sopra questo valore prevale il primo e la paratoia ruota in senso orario.
+\end{esempio}
+
+\begin{correzione}{N4}
+Negli appunti si legge ``il punto di applicazione è $l/3$ da sotto''. Il braccio che compare subito dopo nell'equilibrio è quello giusto, $H/3$: la spinta sul tratto verticale sta a un terzo dell'altezza dell'acqua, non della lunghezza $l$ del braccio orizzontale.
+\end{correzione}
+
+% =====================================================================
+\section{Un liquido in un recipiente accelerato}
+\label{l1014:sec:accelerato}
+
+Finora il liquido era fermo. Se il recipiente si muove con un'accelerazione costante e il liquido lo segue senza muoversi rispetto alle pareti, ogni particella ha la stessa accelerazione $\vec a$ e la pressione si ricava ancora dall'equazione fondamentale della statica~\eqref{l1001:eq:statica}, con $\vec a\ne0$. Gli appunti la applicano al ``caso bidimensionale'', con $a_x\ne0$ e $a_z\ne0$ e $a_y=0$, e lo illustrano con un serbatoio su un piano inclinato (\cref{l1014:fig:carrello}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5.5,2.4);
+  \fill[pattern=north east lines, pattern color=gray] (0,0) -- (5.5,2.4) -- (5.5,2.2) -- (0.45,0) -- cycle;
+  \begin{scope}[shift={(1.4,0.61)}, rotate=23.6]
+    \fill[acqua] (0,0.15) -- (2.2,0.15) -- (2.2,0.75) -- (0,1.15) -- cycle;
+    \draw[pelolibero] (0,1.15) -- (2.2,0.75);
+    \draw[parete] (0,1.55) -- (0,0.15) -- (2.2,0.15) -- (2.2,1.55);
+    \draw[thick, fill=white] (0.4,0.075) circle (0.075);
+    \draw[thick, fill=white] (1.8,0.075) circle (0.075);
+  \end{scope}
+  \draw[-{Stealth[length=2mm]}] (0.2,2.6) -- (1.0,2.6) node[right, font=\small] {$x$};
+  \draw[-{Stealth[length=2mm]}] (0.2,2.6) -- (0.2,3.4) node[above, font=\small] {$z$};
+\end{tikzpicture}
+\captionof{figure}{Lo schizzo degli appunti per il caso bidimensionale: un serbatoio su ruote lungo un piano inclinato, con il pelo libero inclinato. Se il serbatoio accelera lungo il piano, l'accelerazione ha una componente orizzontale e una verticale.}
+\label{l1014:fig:carrello}
+\end{minipage}
+\end{center}
+
+\obiettivo{l'inclinazione del pelo libero di un liquido che si muove con accelerazione costante $(a_x,0,a_z)$.}
+\passo{l'equazione della statica} Con $a_y=0$ la~\eqref{l1001:eq:statica} diventa
+\begin{equation}
+\dif p=-\rho\,a_x\,\dif x-\rho\,(a_z+g)\,\dif z .
+\end{equation}
+\passo{integrazione tra due punti} Integriamo tra due punti qualunque 1 e 2; $a_x$, $a_z$ e $\rho$ sono costanti:
+\begin{equation}
+p_2-p_1=-\rho\,a_x\,(x_2-x_1)-\rho\,(a_z+g)\,(z_2-z_1).
+\label{l1014:eq:p-acc}
+\end{equation}
+\passo{due punti del pelo libero} Se 1 e 2 stanno sul pelo libero, sono tutti e due a pressione atmosferica e $p_2-p_1=0$:
+\begin{equation}
+\rho\,a_x\,(x_2-x_1)=-\rho\,(a_z+g)\,(z_2-z_1)
+\quad\Longrightarrow\quad
+\frac{z_2-z_1}{x_2-x_1}=-\frac{a_x}{a_z+g}.
+\end{equation}
+\passo{risultato} Il rapporto a primo membro è la pendenza del pelo libero, che è quindi un piano inclinato dell'angolo $\alpha$ sull'orizzontale con
+\begin{equation}
+\tan\alpha=\frac{a_x}{g+a_z},
+\label{l1014:eq:tan}
+\end{equation}
+e si abbassa nel verso dell'accelerazione orizzontale.
+
+\textbf{Che cosa dice.} Con il liquido fermo, $a_x=a_z=0$, si ritrova il pelo libero orizzontale, $z_2=z_1$: i due punti hanno quote diverse solo perché il liquido accelera. Lo stesso ragionamento vale per qualunque coppia di punti alla stessa pressione: tutte le superfici isobare sono piani paralleli al pelo libero. Lungo un'orizzontale, invece, $\dif z=0$ e la~\eqref{l1014:eq:p-acc} dà una pressione che varia linearmente con $x$, più alta dalla parte opposta all'accelerazione: è il liquido che ``resta indietro''.
+
+\textbf{Un modo di vederlo.} La~\eqref{l1014:eq:tan} dice anche che il vettore $\vec g-\vec a$, di componenti $(-a_x,\,-(g+a_z))$, è perpendicolare al pelo libero: per il liquido che accelera è come se la gravità fosse inclinata, e il pelo libero si dispone perpendicolare a questa ``gravità apparente'', come fa con $\vec g$ quando è fermo. La \cref{l1014:fig:pelo-inclinato} riassume il risultato.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  % pendenza del pelo libero: tan(alpha) = 0.35, alpha = 19.3 gradi
+  \fill[acqua] (0,0) -- (6,0) -- (6,0.95) -- (0,3.05) -- cycle;
+  % isobare, parallele al pelo libero
+  \begin{scope}
+    \clip (0,0) rectangle (6,3.05);
+    \draw[colQuota, dashed] (0,2.25) -- (6,0.15);
+    \draw[colQuota, dashed] (0,1.45) -- (6,-0.65);
+  \end{scope}
+  \node[etichetta, anchor=west, fill=acqua, inner sep=1pt] at (4.3,0.3) {isobare};
+  % livello a riposo
+  \draw[colQuota, dotted, thick] (0,2) -- (6,2);
+  \node[etichetta, anchor=west] at (6.1,2) {pelo libero a riposo};
+  % pelo libero inclinato
+  \draw[pelolibero] (0,3.05) -- (6,0.95);
+  \pic at (0.9,2.735) {pelo};
+  % pareti
+  \draw[parete] (0,3.7) -- (0,0) -- (6,0) -- (6,3.7);
+  % angolo alpha
+  \draw[colQuota, dashed] (4.2,1.58) -- (5.5,1.58);
+  \draw[colQuota] (5.2,1.58) arc[start angle=0, end angle=-19.3, radius=1];
+  \node[font=\small] at ($(4.2,1.58)+(-9.6:1.3)$) {$\alpha$};
+  % gravita' apparente in P
+  \coordinate (P) at (2,2.35);
+  \draw[thin, -{Stealth[length=2mm]}] (P) -- (2,1.15);
+  \node[font=\small, anchor=west, fill=acqua, inner sep=1pt] at (2.06,1.45) {$g+a_z$};
+  \draw[thin, -{Stealth[length=2mm]}] (2,1.15) -- (1.58,1.15);
+  \node[font=\small, anchor=north, fill=acqua, inner sep=1pt] at (1.79,1.1) {$a_x$};
+  \draw[forza] (P) -- (1.58,1.15);
+  \node[font=\small, anchor=east, fill=acqua, inner sep=1pt] at (1.7,2.22) {$\vec g-\vec a$};
+  \draw[thin] ($(P)+(0.944*0.2,-0.330*0.2)$) -- ++(-0.330*0.2,-0.944*0.2) -- ($(P)+(-0.330*0.2,-0.944*0.2)$);
+  \fill (P) circle (1.3pt);
+  % accelerazione del recipiente
+  \begin{scope}[shift={(8.3,3.2)}]
+    \draw[thin, dashed, -{Stealth[length=2mm]}] (0,0) -- (1.2,0) node[right, font=\small] {$a_x$};
+    \draw[thin, dashed, -{Stealth[length=2mm]}] (0,0) -- (0,0.6) node[above, font=\small] {$a_z$};
+    \draw[colTur, very thick, -{Stealth[length=2.5mm]}] (0,0) -- (1.2,0.6) node[above right, font=\small] {$\vec a$};
+    \node[etichetta, anchor=north] at (0.6,-0.15) {accelerazione del recipiente};
+  \end{scope}
+  % assi
+  \draw[-{Stealth[length=2mm]}] (-1.2,0) -- (-0.4,0) node[right, font=\small] {$x$};
+  \draw[-{Stealth[length=2mm]}] (-1.2,0) -- (-1.2,0.8) node[above, font=\small] {$z$};
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. Liquido in un recipiente che accelera con $\vec a=(a_x,0,a_z)$: il pelo libero è un piano inclinato dell'angolo $\alpha$ della~\eqref{l1014:eq:tan}, più basso nel verso dell'accelerazione orizzontale e più alto dalla parte opposta rispetto al livello a riposo. Le isobare sono parallele al pelo libero e il vettore $\vec g-\vec a$ è perpendicolare a tutte; lo stesso angolo $\alpha$ compare tra $\vec g-\vec a$ e la verticale.}
+\label{l1014:fig:pelo-inclinato}
+\end{minipage}
+\end{center}
+
+\begin{esempio}[label=l1014:es:accelerato]{serbatoio chiuso accelerato orizzontalmente}
+\consegna{1014-accelerato}
+
+\svolgimento
+\textbf{Strategia.} Il serbatoio è chiuso, quindi il volume d'aria resta lo stesso: quando il pelo libero si inclina e tocca lo spigolo A, l'aria occupa un prisma a sezione triangolare. Dal volume si ricava la lunghezza del triangolo sul coperchio, quindi la pendenza del pelo libero e, con la~\eqref{l1014:eq:tan}, l'accelerazione. Per la pressione si integra l'equazione della statica lungo il fondo, dove la quota non cambia.
+
+\obiettivo{l'accelerazione $a_x$, la pressione in B e la forza sul fondo.}
+\passo{volume d'aria} A riposo l'aria occupa $2\cdot\num{0.2}\cdot w=\qty{0.4}{\cubic\metre}$. Accelerando, il pelo libero va dallo spigolo A del fondo a un punto del coperchio a distanza $x$ dalla parete di destra, e l'aria occupa un triangolo con il cateto verticale lungo tutta l'altezza, \qty{1.2}{\metre}:
+\begin{equation}
+\frac12\,x\cdot\num{1.2}\cdot w=\num{0.4}
+\quad\Longrightarrow\quad
+x=\qty{0.667}{\metre}.
+\end{equation}
+\passo{inclinazione del pelo libero}
+\begin{equation}
+\tan\alpha=\frac{\num{1.2}}{\num{0.667}}=\num{1.8},
+\qquad
+\alpha=\ang{60.9}.
+\end{equation}
+\passo{accelerazione} Il moto è orizzontale, $a_z=0$, e la~\eqref{l1014:eq:tan} dà
+\begin{equation}
+a_x=g\tan\alpha=\num{9.81}\cdot\num{1.8}\,\unit{\metre\per\second\squared}=\qty{17.66}{\metre\per\second\squared}.
+\end{equation}
+\passo{pressione in B} A e B stanno sul fondo, alla stessa quota, a \qty{2}{\metre} di distanza; in A la pressione è atmosferica. Con l'asse $x$ nel verso dell'accelerazione, $x_A-x_B=\qty{2}{\metre}$, e la~\eqref{l1014:eq:p-acc} con $\dif z=0$ dà
+\begin{equation}
+p_B=p_A+\rho\,a_x\,(x_A-x_B)=1000\cdot\num{17.66}\cdot2\,\unit{\pascal}=\qty{35316}{\pascal}\simeq\qty{35.3}{\kilo\pascal}.
+\end{equation}
+\passo{forza sul fondo} Lungo il fondo la pressione cresce linearmente da zero in A a $p_B$ in B; la forza è la pressione media per l'area $2\cdot w$:
+\begin{equation}
+F_{AB}=\frac{p_B}{2}\cdot2\cdot w=\frac{\num{35300}\cdot2\cdot1}{2}\,\unit{\newton}=\qty{35.3}{\kilo\newton}.
+\end{equation}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.6]
+  \fill[acqua] (0,0) -- (2,0) -- (1.333,1.2) -- (0,1.2) -- cycle;
+  \draw[pelolibero] (1.333,1.2) -- (2,0);
+  \draw[parete] (0,0) rectangle (2,1.2);
+  \node[font=\small] at (0.7,0.55) {acqua};
+  \node[font=\small] at (1.8,0.95) {aria};
+  \draw[freccia] (1.8,0) arc (180:119.1:0.2);
+  \node[font=\small] at (1.62,0.22) {$\alpha$};
+  \fill (2,0) circle (1pt) node[below right, font=\small] {A};
+  \fill (0,0) circle (1pt) node[below left, font=\small] {B};
+  \draw[quota] (1.333,1.35) -- node[above, etichetta] {$x$} (2,1.35);
+  \draw[flusso] (2.3,0.6) -- (2.9,0.6) node[right, font=\small] {$a_x$};
+  % diagramma delle pressioni sul fondo
+  \fill[colTur!15] (0,0) -- (2,0) -- (0,-0.6) -- cycle;
+  \draw[colTur, thin] (2,0) -- (0,-0.6) -- (0,0);
+  \foreach \x/\l in {0.25/0.525, 0.75/0.375, 1.25/0.225}
+    \draw[-{Latex[length=1.2mm]}, colTur, thin] (\x,-\l) -- (\x,-0.03);
+  \node[font=\small, anchor=east] at (-0.05,-0.6) {$p_B$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: il pelo libero inclinato che passa per lo spigolo A, il triangolo d'aria di base $x$ sul coperchio e, sotto il fondo, il diagramma lineare delle pressioni (in scala; diagramma aggiunto).}
+\label{l1014:fig:accelerato}
+\end{minipage}
+\end{center}
+\end{esempio}
+
+\begin{correzione}{N5, N6}
+Negli appunti A e B sono segnati sulla parete di destra, vicino al pelo libero, e il calcolo è scritto $p_B=a_x\rho(x_A-x_B)=(\num{-17.66})\cdot1000\cdot(-2)$. Il conto torna solo con A e B sul fondo, a \qty{2}{\metre} di distanza: A nello spigolo dove arriva il pelo libero, a pressione atmosferica, B nell'altro. I due segni meno si compensano; con l'asse $x$ nel verso dell'accelerazione, come qui, sono entrambi positivi. La forza $F_{AB}$, lasciata indicata negli appunti, è la forza sul fondo AB: \qty{35.3}{\kilo\newton}.
+\end{correzione}
+
+\begin{nota}
+Il pelo libero tocca il coperchio a \qty{1.333}{\metre} dalla parete di sinistra: per quel tratto l'acqua preme anche sul coperchio, e nello spigolo in alto a sinistra la pressione vale $\rho\,a_x\cdot\num{1.333}\,\unit{\metre}\simeq\qty{23.5}{\kilo\pascal}$. Lo stesso valore si ottiene scendendo da B di \qty{1.2}{\metre}: $p_B-\rho g\cdot\num{1.2}\,\unit{\metre}=(\num{35.3}-\num{11.8})\,\unit{\kilo\pascal}$.
+\end{nota}
+
+% =====================================================================
+\section{Corpi sommersi e galleggianti}
+\label{l1014:sec:galleggianti}
+
+La parte di statica degli appunti si chiude con due schizzi (\cref{l1014:fig:galleggianti}): un corpo completamente sommerso e uno galleggiante (``flottante''), con il pelo libero che lo taglia. In tutti e due la spinta di galleggiamento $\vec F_{\mathrm B}$ è verticale e verso l'alto, e il suo modulo è il peso del liquido spostato, per la legge di Archimede (\cref{l1008:ris:archimede}). Per il corpo sommerso il volume spostato è il volume intero del corpo; per quello galleggiante è solo la parte sotto il pelo libero, ed è quella che si adatta finché la spinta equilibra il peso.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[acqua] (-1.8,-2.2) rectangle (1.8,0);
+    \draw[pelolibero] (-1.8,0) -- (1.8,0);
+    \pic at (1.3,0) {pelo};
+    \draw[thick, fill=gray!40] plot[smooth cycle, tension=0.8] coordinates {(-0.8,-0.9) (0,-0.65) (0.75,-0.95) (0.7,-1.5) (0,-1.75) (-0.75,-1.45)};
+    \draw[forza] (0,-2.15) -- (0,-1.8);
+    \node[font=\small] at (0.4,-2.0) {$\vec F_{\mathrm B}$};
+    \node[font=\small] at (0,-2.55) {sommerso};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \fill[acqua] (-1.8,-2.2) rectangle (1.8,0);
+    \draw[thick, fill=gray!40] plot[smooth cycle, tension=0.8] coordinates {(-0.85,0.15) (-0.3,0.45) (0.5,0.4) (0.85,0) (0.5,-0.45) (-0.4,-0.5) (-0.85,-0.2)};
+    \draw[pelolibero] (-1.8,0) -- (-0.86,0) (0.86,0) -- (1.8,0);
+    \pic at (1.3,0) {pelo};
+    \draw[forza] (0,-1.0) -- (0,-0.55);
+    \node[font=\small] at (0.4,-0.85) {$\vec F_{\mathrm B}$};
+    \node[font=\small] at (0,-2.55) {galleggiante};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Un corpo sommerso e uno galleggiante, con la spinta di galleggiamento verso l'alto (schizzi degli appunti).}
+\label{l1014:fig:galleggianti}
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{Fluidi in movimento}
+\label{l1014:sec:moto}
+
+Con i fluidi in movimento le grandezze che interessano sono la velocità $\vec V$ e l'accelerazione $\vec a$ delle particelle. Gli appunti indicano due modi di descriverle (\cref{l1014:fig:descrizioni}).
+\begin{itemize}
+\item \textbf{Descrizione lagrangiana.} Si segue una particella di fluido e se ne registra la posizione nel tempo: nella figura la stessa particella occupa prima la posizione $\vec x_1$, poi la $\vec x_2$.
+\item \textbf{Descrizione euleriana.} Si fissano dei punti nello spazio e si osserva che cosa succede in ciascuno di essi, cioè la velocità delle particelle che vi passano.
+\end{itemize}
+In breve: posizione fissa, euleriana; posizione che si muove con la particella, lagrangiana.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (0,2) node[above, font=\small] {$z$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (2.2,0) node[right, font=\small] {$y$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (-1,-0.8) node[below left, font=\small] {$x$};
+    \draw[-{Latex[length=1.6mm]}] (0,0) -- (-0.3,1.3);
+    \draw[thick] (-0.35,1.45) circle (0.12);
+    \node[font=\small] at (-0.55,0.75) {$\vec x_2$};
+    \draw[-{Latex[length=1.6mm]}] (0,0) -- (0.85,1.3);
+    \draw[thick] (0.93,1.42) circle (0.12);
+    \node[font=\small] at (0.75,0.6) {$\vec x_1$};
+    \draw[richiamo] (1.05,1.45) -- (1.5,1.6) node[right, etichetta] {particella};
+    \node[font=\small] at (0.6,-1.2) {lagrangiana};
+  \end{scope}
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[-{Stealth[length=2mm]}] (0,-0.3) -- (0,2) node[above, font=\small] {$z$};
+    \draw[-{Stealth[length=2mm]}] (-0.3,0) -- (2.8,0) node[right, font=\small] {$x$};
+    \foreach \p in {(0.5,0.5),(1.0,0.45),(1.6,0.55),(0.55,1.05),(1.2,0.95),(1.7,1.1),(2.2,0.8),(0.6,1.55),(1.1,1.7),(1.8,1.6),(2.3,1.35)}
+      \fill \p circle (1.3pt);
+    \node[font=\small] at (1.3,-1.2) {euleriana};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{A sinistra, descrizione lagrangiana: la stessa particella nelle posizioni $\vec x_1$ e $\vec x_2$. A destra, descrizione euleriana: punti fissi del piano $x,z$ in cui si osserva il moto (schizzi degli appunti).}
+\label{l1014:fig:descrizioni}
+\end{minipage}
+\end{center}
+
+\textbf{La velocità è lagrangiana.} Gli appunti annotano che $\vec V$ ``è una grandezza lagrangiana, esiste solo se ho qualcosa in movimento''. La velocità è per definizione lo spostamento di una particella nel tempo: anche quando la si misura in un punto fisso, come nella descrizione euleriana, è la velocità della particella che in quell'istante passa di lì. La lezione del 15 ottobre riprende questo punto (\cref{l1015:sec:descrizioni}).
+
+\textbf{Fenomeno stazionario.} Un fenomeno è stazionario quando le grandezze che lo descrivono non dipendono dal tempo.
+
+\textbf{Rappresentazione.} Per visualizzare un moto si usano le traiettorie, le linee di corrente e le linee di fumo: sono definite nella lezione del 15 ottobre (\cref{l1015:sec:rappresentazione}).
+
+\subsection{La velocità media}
+
+L'ultima annotazione rimanda all'esperimento di Reynolds, descritto nella lezione del 25 novembre (\cref{l1125:sec:reynolds}), con lo schizzo di un tratto di condotta (\cref{l1014:fig:media}) e la relazione
+\begin{equation}
+Q=V\,A .
+\label{l1014:eq:portata}
+\end{equation}
+In una condotta la velocità non è la stessa in tutti i punti della sezione: è nulla alla parete e massima verso l'asse. $V$ è la velocità media, quella che, se fosse uniforme su tutta la sezione di area $A$, darebbe la stessa portata $Q$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={4}{0.6}};
+  \draw[flusso] (1.4,0) -- (2.8,0) node[above, pos=0.5, font=\small] {$V$};
+  \node[font=\small] at (-0.55,0.75) {$A$};
+\end{tikzpicture}
+\captionof{figure}{Un tratto di condotta di sezione $A$ con la velocità media $V$ (schizzo degli appunti).}
+\label{l1014:fig:media}
+\end{minipage}
+\end{center}
+
+\begin{correzione}{N7}
+Negli appunti i vettori hanno il cappuccio ($\hat V$, $\hat a$) e la velocità media è $\bar V$; qui, come nel resto del documento, $\vec V$, $\vec a$ e $V$.
+\end{correzione}

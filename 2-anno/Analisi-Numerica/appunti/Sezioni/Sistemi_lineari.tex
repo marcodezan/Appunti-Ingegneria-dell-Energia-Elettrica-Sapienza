@@ -1,0 +1,1317 @@
+%══════════════════════════════════════════════════════════════════════════════
+	\chapter{Sistemi Lineari}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	Il problema che vogliamo risolvere è fondamentale nell'analisi numerica: dato un sistema
+	lineare
+	\begin{equation}
+		A\,\mathbf{x} = \mathbf{b},
+	\end{equation}
+	dove $A \in \mathbb{R}^{n \times n}$ è la matrice dei coefficienti,
+	$\mathbf{b} \in \mathbb{R}^{n}$ è il termine noto e
+	$\mathbf{x} \in \mathbb{R}^{n}$ è il vettore delle incognite,
+	vogliamo determinare $\mathbf{x}$ in modo efficiente e numericamente stabile.
+	
+	I \textbf{metodi diretti} che tratteremo in queste note producono la soluzione esatta in un
+	numero finito di operazioni (a meno di errori di arrotondamento):
+	Eliminazione di Gauss, fattorizzazione LU, algoritmo di Cholesky e algoritmo di Thomas.
+	
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Eliminazione di Gauss}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Idea del metodo}
+	
+	L'Eliminazione di Gauss trasforma il sistema originale in un sistema triangolare
+	superiore equivalente tramite operazioni elementari sulle righe. A ogni passo $k$
+	($k = 1, \dots, n-1$) si azzera la colonna $k$ al di sotto del pivot $a_{kk}^{(k)}$,
+	aggiornando tutti gli elementi della sottomatrice rimanente.
+	
+
+	
+	\subsection{Condizione di applicabilità e fattorizzazione LU}
+	
+	\begin{teorema}
+		Se tutti i minori principali di testa di $A$ sono non nulli, ovvero $a_{kk}^{(k)} \neq 0$
+		per $k = 1, \dots, n$, allora l'Eliminazione di Gauss può essere eseguita senza
+		scambi di righe e produce la \textbf{fattorizzazione LU}:
+		\begin{equation}
+			A = L\,U,
+		\end{equation}
+		dove $L$ è triangolare inferiore unitaria (con 1 sulla diagonale) e $U$ è
+		triangolare superiore con elementi diagonali non nulli.
+	\end{teorema}
+	
+	Concretamente, i moltiplicatori $m_{ik}$ si raccolgono nella matrice $L$:
+	\[
+	L =
+	\begin{bmatrix}
+		1      &        &        & 0      \\
+		m_{21} & 1      &        &        \\
+		\vdots & \ddots & \ddots &        \\
+		m_{n1} & \cdots & m_{n,n-1} & 1
+	\end{bmatrix},
+	\qquad
+	U =
+	\begin{bmatrix}
+		u_{11} & u_{12} & \cdots & u_{1n} \\
+		& u_{22} & \cdots & u_{2n} \\
+		&        & \ddots & \vdots \\
+		0      &        &        & u_{nn}
+	\end{bmatrix}.
+	\]
+	
+	\subsection{Costo computazionale}
+	
+	Il costo dell'eliminazione di Gauss è dell'ordine di
+	\[
+	\mathcal{C} \approx \frac{n^3}{3} \text{ operazioni floating point (flop)},
+	\]
+	che corrisponde al costo della fattorizzazione LU. Una volta disponibile la
+	fattorizzazione, risolvere il sistema per un nuovo termine noto $\mathbf{b}$ richiede
+	solo $\mathcal{O}(n^2)$ operazioni grazie alle sostituzioni in avanti e all'indietro.
+	
+	\begin{osservazione}
+		Il determinante di $A$ si ottiene gratuitamente dalla fattorizzazione LU:
+		\[
+		\det(A) = \det(L)\cdot\det(U) = \prod_{k=1}^{n} u_{kk},
+		\]
+		poiché $\det(L) = 1$ (tutti gli elementi diagonali di $L$ sono 1).
+	\end{osservazione}
+	
+	\begin{osservazione}[Calcolo dell'inversa]
+		Calcolare $A^{-1}$ equivale a risolvere $n$ sistemi lineari $A\,\mathbf{x}_i =
+		\mathbf{e}_i$ (con $\mathbf{e}_i$ vettore canonico). Il costo complessivo è
+		quindi $\mathcal{C} \approx \frac{4n^3}{3}$ flop, molto più elevato della semplice
+		soluzione di un singolo sistema. Il metodo di Cramer, invece, ha costo $\mathcal{O}(n!)$
+		ed è impraticabile già per $n > 15$.
+	\end{osservazione}
+
+	% ══════════════════════════════════════════════════════════════════════════════
+	% INTEGRAZIONE: Pivoting parziale
+	% ══════════════════════════════════════════════════════════════════════════════
+	\subsection{Pivoting parziale}
+
+	In aritmetica in virgola mobile, il pivot $a_{kk}^{(k)}$ potrebbe risultare nullo
+	oppure molto piccolo in modulo, rendendo impossibile o numericamente instabile la
+	divisione richiesta dall'eliminazione di Gauss. La strategia del \textbf{pivoting
+	parziale} ovvia a questo problema: prima di procedere all'eliminazione al passo $k$,
+	si individua nella colonna $k$ (dalla riga $k$ in poi) l'elemento di
+	\textbf{modulo massimo},
+	\[
+		i^* = \arg\max_{i\,\geq\,k}\,\bigl|a_{ik}^{(k)}\bigr|,
+	\]
+	e si scambiano le righe $k$ e $i^*$. L'insieme di tutti gli scambi effettuati durante
+	la fattorizzazione viene codificato in una \textbf{matrice di permutazione} $P$,
+	trasformando la fattorizzazione in
+	\begin{equation}
+		PA = LU,
+	\end{equation}
+	dove $P$ è ortogonale ($P^{-1}=P^T$). Il sistema originale $A\mathbf{x}=\mathbf{b}$
+	diventa allora $LU\mathbf{x}=P\mathbf{b}$, e si risolve applicando le consuete
+	sostituzioni in avanti e all'indietro al termine noto permutato $P\mathbf{b}$.
+
+	\begin{osservazione}
+		Il pivoting parziale garantisce che ogni moltiplicatore soddisfi $|m_{ik}|\leq 1$,
+		evitando la crescita incontrollata degli elementi durante la fattorizzazione. Esiste
+		anche il \textbf{pivoting completo}, che ricerca il pivot di modulo massimo sull'intera
+		sottomatrice (su righe \emph{e} colonne simultaneamente): è numericamente più robusto,
+		ma il costo aggiuntivo lo rende raramente giustificato nella pratica, dove il pivoting
+		parziale è quasi sempre sufficiente.
+	\end{osservazione}
+	
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Sostituzione in Avanti e all'Indietro}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	Una volta ottenuta la fattorizzazione $A = LU$, il sistema $A\mathbf{x} = \mathbf{b}$
+	si spezza in due sistemi triangolari da risolvere in sequenza:
+	\begin{equation}
+		\begin{cases}
+			L\,\mathbf{y} = \mathbf{b} & \text{(sostituzione in avanti)}, \\
+			U\,\mathbf{x} = \mathbf{y} & \text{(sostituzione all'indietro)}.
+		\end{cases}
+	\end{equation}
+	Entrambe le operazioni hanno costo $\mathcal{O}(n^2)$.
+	
+	\subsection{Sostituzione in avanti}
+	
+	Per un sistema $L\mathbf{y} = \mathbf{b}$ con $L$ triangolare inferiore ,
+	la soluzione si calcola dall'alto verso il basso:
+	\begin{equation}
+			y_k = \frac{1}{l_{kk}}\left(b_k - \sum_{j=1}^{k-1} l_{kj}\, y_j\right), \qquad k = 1, 2, \dots, n.
+	\end{equation}
+	
+	\textit{Nota: La formula generalizza tutti i sistemi triangolari inferiori. Nel caso in cui stessimo svolgendo la fattorizzazione LU e quindi $l_{kk} = 1 \; \; \forall k = 1, \dots, n$  la formula diventa: $y_k = b_k - \sum_{j=1}^{k-1} l_{kj}\, y_j  \qquad k = 1, 2, \dots, n.$ }
+
+	\subsubsection{Codice MATLAB -- Sostituzione in avanti}
+	
+	\begin{lstlisting}[style=matlab, caption={Sostituzione in avanti (Forward Substitution).}]
+		function y = forward_substitution(L, b)
+		% Risolve il sistema triangolare inferiore Ly = b.
+		% L e' unitaria (diagonale di 1) oppure generica.
+		n = length(b);
+		y = zeros(n, 1);
+		for k = 1:n
+		% Usa il prodotto scalare per sommare gli elementi precedenti
+		y(k) = (b(k) - L(k, 1:k-1) * y(1:k-1)) / L(k, k);
+		end
+		end
+	\end{lstlisting}
+	
+	\subsection{Sostituzione all'indietro (Backward Substitution)}
+	
+	Per un sistema $U\mathbf{x} = \mathbf{y}$ con $U$ triangolare superiore, la soluzione
+	si calcola dal basso verso l'alto:
+	\begin{equation}
+		x_k = \frac{1}{u_{kk}}\left(y_k - \sum_{j=k+1}^{n} u_{kj}\, x_j\right),
+		\qquad k = n, n-1, \dots, 1.
+	\end{equation}
+	
+	\subsubsection{Codice MATLAB -- Sostituzione all'indietro}
+	
+	\begin{lstlisting}[style=matlab, caption={Sostituzione all'indietro (Backward Substitution).}]
+		function [ X ] = BackSub(A,B)
+		%------------------------------------------
+		% X = BackSub(A,B): Soluzione di un sistema lineare   
+		% triangolare superiore con l'algoritmo di sostituzione indietro 
+		%-----------------------------------------
+		% Input:
+		% 	A: matrice dei coefficienti
+		% 	B: termine noto 
+		%
+		% Output:
+		% 	X: vettore soluzione
+		
+		% Verifica se A è triangolare superiore
+		A_lower = tril(A,-1);
+		if any(A_lower(:)) ~= 0
+		error('La matrice non è triangolare superiore')
+		end
+		
+		% Verifica se ci sono elementi nulli sulla diagonale principale di A
+		if prod(diag(A)) == 0
+		error('La matrice ha elementi nulli sulla diagonale principale')
+		end
+		
+		% Verifica se la matrice è quadrata
+		%  .....
+		
+		% Algoritmo di sostituzione indietro
+		n = length(B);
+		X = nan(n,1);            % X è un vettore colonna
+		X(n) = B(n) / A(n,n);
+		for k = n-1:-1:1
+		X(k) = ( B(k) - sum( A(k,k+1:n)   .* X(k+1:n)'   )  ) / A(k,k);
+		%                  riga k-esima     elementi da k+1 a n
+		%                colonne da k+1 a n   come vettore riga
+		end
+		
+		end
+	\end{lstlisting}
+	
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Algoritmo di Cholesky}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Premessa: matrici simmetriche definite positive}
+	
+	Quando la matrice $A$ è \textbf{simmetrica definita positiva} (\textit{Sym}DP), è possibile
+	sfruttare questa struttura per ottenere un algoritmo più efficiente e numericamente
+	più stabile rispetto alla generica eliminazione di Gauss.
+	
+	La \textbf{fattorizzazione di Cholesky} garantisce l'esistenza e l'unicità di una
+	matrice triangolare inferiore $L$ con elementi diagonali positivi tale che
+	\begin{equation}
+		A = L\,L^T.
+	\end{equation}
+	Rispetto alla fattorizzazione LU generica, il costo si dimezza: circa $n^3/6$ flop.
+	
+	\subsection{Formule di calcolo}
+	
+	Gli elementi di $L$ si ricavano colonna per colonna. Per $j = 1, \dots, n$:
+	\begin{align}
+		l_{jj} &= \sqrt{\,a_{jj} - \sum_{k=1}^{j-1} l_{jk}^2\,}, \\[6pt]
+		l_{ij} &= \frac{1}{l_{jj}}\left(a_{ij} - \sum_{k=1}^{j-1} l_{ik}\, l_{jk}\right),
+		\qquad i = j+1, \dots, n.
+	\end{align}
+	
+	\begin{osservazione}[Condizione necessaria]
+		L'argomento della radice quadrata $a_{jj} - \sum_{k=1}^{j-1} l_{jk}^2$ deve essere
+		strettamente positivo per ogni $j$. Se non lo è, la matrice non è definita positiva
+		e l'algoritmo si interrompe. Questo costituisce anche un \textit{test pratico} per
+		verificare se una matrice è \textit{Sym}DP.
+	\end{osservazione}
+
+	\begin{osservazione}
+		MATLAB mette a disposizione la funzione nativa \texttt{chol}, che calcola la
+		fattorizzazione nella forma $A = R^TR$ con $R = L^T$ triangolare superiore; la
+		soluzione si ottiene con due chiamate all'operatore backslash:
+		\texttt{y = R' \textbackslash{} b} (sostituzione in avanti) e
+		\texttt{x = R \textbackslash{} y} (sostituzione all'indietro). Se $A$ non è
+		definita positiva, \texttt{chol} lancia un errore, confermando il suo ruolo di
+		test pratico per la definitezza positiva già discusso nell'osservazione precedente.
+	\end{osservazione}
+
+	% ══════════════════════════════════════════════════════════════════════
+\subsection{Criterio di Sylvester}
+% ══════════════════════════════════════════════════════════════════════
+
+\begin{definizione}[Minore principale di testa]
+Sia $A \in \mathbb{R}^{n \times n}$. Si chiama \emph{minore principale
+di testa di ordine $k$} il valore $\Delta_k = \det(A_k)$, dove $A_k$
+è la sottomatrice ottenuta dalle prime $k$ righe e colonne di $A$.
+\end{definizione}
+
+\begin{teorema}[Criterio di Sylvester]
+Una matrice simmetrica $A \in \mathbb{R}^{n \times n}$ è definita
+positiva se e solo se
+\[
+    \Delta_k = \det(A_k) > 0 \qquad \forall\, k = 1, \dots, n.
+\]
+\end{teorema}
+
+\begin{osservazione}
+Il criterio è equivalente a richiedere che tutti gli autovalori di $A$
+siano strettamente positivi, e implica l'esistenza della fattorizzazione
+di Cholesky $A = LL^{\top}$.
+\end{osservazione}
+
+L'implementazione MATLAB seguente verifica il criterio calcolando i
+determinanti delle sottomatrici principali di testa.
+
+\begin{lstlisting}[style=matlab, caption={Criterio di Sylvester}]
+function risultato = sylvester(A)
+% SYLVESTER  Verifica se A e' definita positiva tramite il criterio
+%            di Sylvester (minori principali di testa tutti > 0).
+%
+% Input:
+%   A        - matrice quadrata simmetrica di dimensione n x n
+% Output:
+%   risultato - true se A e' definita positiva, false altrimenti
+
+n = size(A, 1);
+risultato = true;
+for k = 1:n
+    if det(A(1:k, 1:k)) <= 0
+        risultato = false;
+        return;
+    end
+end
+end
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Algoritmo di Thomas}
+	\label{sec:Algoritmo di Thomas}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Matrici tridiagonali}
+	
+	Nel calcolo scientifico, capita spesso di imbattersi in sistemi lineari in cui la matrice dei coefficienti, che chiameremo $C$, è quasi completamente ``vuota'', fatta eccezione per la diagonale principale e le due codiagonali adiacenti. Queste prendono il nome di \textbf{matrici tridiagonali} e compaiono in modo del tutto naturale quando, per esempio, cerchiamo di risolvere un'equazione differenziale o studiamo l'andamento di una spline cubica.
+	
+	Immaginiamo la nostra matrice $C$. Da questa possiamo estrarre tre vettori fondamentali che ne racchiudono l'essenza: la diagonale principale $\mathbf{D}$, la codiagonale inferiore $\mathbf{A}$ e la codiagonale superiore $\mathbf{S}$. La sua fisionomia si presenta così:
+	\begin{equation}
+		C =
+		\begin{bmatrix}
+			D_1    & S_1   &        &        &        \\
+			A_1    & D_2   & S_2    &        &        \\
+			& A_2   & D_3    & \ddots &        \\
+			&       & \ddots & \ddots & S_{n-1}\\
+			&       &        & A_{n-1}& D_n
+		\end{bmatrix}.
+	\end{equation}
+	Trattare questa struttura come se fosse una normale matrice densa, memorizzando ed elaborando tutti quegli zeri, sarebbe un peccato: uno spreco enorme di tempo e memoria. L'\textbf{algoritmo di Thomas} entra in gioco esattamente per sfruttare a nostro vantaggio questa ``scarsità'' di elementi, guidandoci dritti alla soluzione.
+	
+	\subsection{La strategia: Fattorizzazione LU specializzata}
+	
+	In parole povere, l'algoritmo di Thomas non è altro che una veste su misura, ed estremamente efficiente, della celebre decomposizione LU. Mentre la classica eliminazione gaussiana richiede una mole di calcoli che esplode con il cubo della dimensione della matrice ($\mathcal{O}(n^3)$), qui viaggiamo leggeri: ci basta un numero di operazioni che scala linearmente ($\mathcal{O}(n)$) per tagliare il traguardo.
+	
+	L'intuizione chiave è scomporre la matrice $C$ nel prodotto di due matrici più semplici, $L$ (triangolare inferiore) e $U$ (triangolare superiore), che però mantengono intatta la struttura ``snella'' dell'originale:
+	\[
+	L =
+	\begin{bmatrix}
+		1        &          &        &   \\
+		\alpha_1 & 1        &        &   \\
+		& \alpha_2 & \ddots &   \\
+		&          & \ddots & 1
+	\end{bmatrix},
+	\qquad
+	U =
+	\begin{bmatrix}
+		U_1 & S_1 &        &         \\
+		& U_2 & S_2    &         \\
+		&     & \ddots & S_{n-1} \\
+		&     &        & U_n
+	\end{bmatrix}.
+	\]
+	Per scovare i coefficienti nascosti, ci affidiamo a un percorso ricorsivo fluido e diretto:
+	\begin{enumerate}
+		\item Si parte dalla cima: il primo elemento $U_1$ combacia perfettamente con $D_1$.
+		\item Per tutti i passi successivi ($i = 1, \dots, n-1$), calcoliamo i ``moltiplicatori'' della matrice $L$ e aggiorniamo in tempo reale la diagonale di $U$:
+		\begin{align}
+			\alpha_i &= \frac{A_i}{U_i}, \\
+			U_{i+1} &= D_{i+1} - \alpha_i S_i.
+		\end{align}
+	\end{enumerate}
+	Una volta costruite le nostre $L$ e $U$, risolvere il sistema di partenza $Cx = b$ diventa una passeggiata. Si tratta semplicemente di risolvere due sottosistemi in cascata: uno procedendo in avanti e uno all'indietro.
+	
+	\subsection{Implementazione in MATLAB}
+	
+	\begin{lstlisting}[style=matlab, caption={Risoluzione di sistemi tridiagonali tramite l'algoritmo di Thomas, con estrazione automatica delle diagonali.}]
+		function [X] = thomas(C, b)
+		%-------------help---------------------------------
+		% Inserire:
+		% La matrice C tridiagonale 
+		% b: vettore dei termini noti
+		%
+		%--------------------------------------------------
+		% D: diagonale della matrice 
+		% S: codiagonale superiore della matrice diag(C,1)
+		% A: codiagonale inferiore della matrice 
+		% b: vettore dei termini noti
+		
+		[n,m] = size(C);
+		n_b = length(b);
+		
+		D = diag(C);
+		S = diag(C,1);
+		A = diag(C,-1);
+		
+		if (n ~= n_b || n ~= m )
+		error("Errore nella dimensione della matrice o del vettore")
+		end
+		
+		U(1) = D(1);
+		for i = 1:n-1
+		alpha(i) = A(i) / U(i);
+		U(i+1) = D(i+1) - (alpha(i) * S(i));
+		end
+		
+		% Uso l'algoritmo di sostituzione in avanti. In questo caso l'algoritmo 
+		% è semplificato poichè al posto di essere 
+		% y(i) = b(i) - (C(i, 1:i-1) * y (1:i-1))
+		% è y(i) = b(i) - (alpha(i-1) * y(i-1));
+		
+		y(1) = b(1);
+		for i = 2:n
+		y(i) = b(i) - (alpha(i-1) * y(i-1)) ;
+		end
+		
+		% Risolvo il sistema Ux= y con il metodo di sostituzione 
+		% all'indietro, anche in questo caso le operazioni sono
+		% decisamente di meno
+		
+		X(n) = y(n) / U(n) ;
+		for i = n-1:-1:1
+		X(i) = (y(i) - (S(i) * X(i+1)))/U(i);
+		end
+		
+		% Stampa
+		fprintf("Il vettore X vale :\n");
+		disp(X);
+		
+		%% Verifica con backslash
+		check  = input("Si vuole effettuare la verifica con l'operatore backslash? Inserire 1 se si o 0 se no: ");
+		
+		if check == 1
+		X_check =  C \ b;
+		
+		% Stampa il vettore boleano con (1-0, Vero o Falso)
+		X' == X_check 
+		end
+		end
+	\end{lstlisting}
+	
+
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Il Metodo Iterativo di Jacobi}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection{Idea e decomposizione}
+	
+	I \textbf{metodi iterativi} costruiscono una successione $\{x^{(k)}\}_{k\geq 0}$
+	che converge alla soluzione $x^*$ di $Ax=b$, risultando vantaggiosi rispetto ai
+	metodi diretti per matrici grandi e sparse.
+	Il \textbf{metodo di Jacobi} è il più semplice: ad ogni passo risolve ciascuna
+	equazione rispetto alla propria incognita, tenendo fisse le altre al valore dell'iterazione
+	precedente.
+	
+	La struttura del metodo emerge dalla \textbf{decomposizione additiva}
+	\[
+	A = L + D + U,
+	\]
+	dove $D$ è la matrice diagonale di $A$, $L$ la parte strettamente triangolare
+	inferiore e $U$ quella superiore.
+	La Figura~\ref{fig:decomp} mostra visivamente la struttura di ciascun blocco per $n=4$.
+	
+	% ─── Figura: decomposizione A = L + D + U ─────────────────────────────────────
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=0.72, every node/.style={font=\small}]
+			
+			% ── Matrice A ───────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=0cm]
+				\node[font=\normalsize\bfseries] at (2,-0.9) {$A$};
+				\mcell{1}{4}{colD}{$a_{11}$}  \mcell{2}{4}{colU}{$a_{12}$}
+				\mcell{3}{4}{colU}{$a_{13}$}  \mcell{4}{4}{colU}{$a_{14}$}
+				\mcell{1}{3}{colL}{$a_{21}$}  \mcell{2}{3}{colD}{$a_{22}$}
+				\mcell{3}{3}{colU}{$a_{23}$}  \mcell{4}{3}{colU}{$a_{24}$}
+				\mcell{1}{2}{colL}{$a_{31}$}  \mcell{2}{2}{colL}{$a_{32}$}
+				\mcell{3}{2}{colD}{$a_{33}$}  \mcell{4}{2}{colU}{$a_{34}$}
+				\mcell{1}{1}{colL}{$a_{41}$}  \mcell{2}{1}{colL}{$a_{42}$}
+				\mcell{3}{1}{colL}{$a_{43}$}  \mcell{4}{1}{colD}{$a_{44}$}
+			\end{scope}
+			
+			\node[font=\Large] at (5.2, 2.5) {$=$};
+			
+			% ── Matrice L ───────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=5.5cm]
+				\node[font=\normalsize\bfseries] at (2,-0.9) {$L$};
+				\mcell{1}{4}{colZ}{$0$}       \mcell{2}{4}{colZ}{$0$}
+				\mcell{3}{4}{colZ}{$0$}       \mcell{4}{4}{colZ}{$0$}
+				\mcell{1}{3}{colL}{$a_{21}$}  \mcell{2}{3}{colZ}{$0$}
+				\mcell{3}{3}{colZ}{$0$}       \mcell{4}{3}{colZ}{$0$}
+				\mcell{1}{2}{colL}{$a_{31}$}  \mcell{2}{2}{colL}{$a_{32}$}
+				\mcell{3}{2}{colZ}{$0$}       \mcell{4}{2}{colZ}{$0$}
+				\mcell{1}{1}{colL}{$a_{41}$}  \mcell{2}{1}{colL}{$a_{42}$}
+				\mcell{3}{1}{colL}{$a_{43}$}  \mcell{4}{1}{colZ}{$0$}
+			\end{scope}
+			
+			\node[font=\Large] at (10.7, 2.5) {$+$};
+			
+			% ── Matrice D ───────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=11cm]
+				\node[font=\normalsize\bfseries] at (2,-0.9) {$D$};
+				\mcell{1}{4}{colD}{$a_{11}$}  \mcell{2}{4}{colZ}{$0$}
+				\mcell{3}{4}{colZ}{$0$}       \mcell{4}{4}{colZ}{$0$}
+				\mcell{1}{3}{colZ}{$0$}       \mcell{2}{3}{colD}{$a_{22}$}
+				\mcell{3}{3}{colZ}{$0$}       \mcell{4}{3}{colZ}{$0$}
+				\mcell{1}{2}{colZ}{$0$}       \mcell{2}{2}{colZ}{$0$}
+				\mcell{3}{2}{colD}{$a_{33}$}  \mcell{4}{2}{colZ}{$0$}
+				\mcell{1}{1}{colZ}{$0$}       \mcell{2}{1}{colZ}{$0$}
+				\mcell{3}{1}{colZ}{$0$}       \mcell{4}{1}{colD}{$a_{44}$}
+			\end{scope}
+			
+			\node[font=\Large] at (16.2, 2.5) {$+$};
+			
+			% ── Matrice U ───────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=16.5cm]
+				\node[font=\normalsize\bfseries] at (2,-0.9) {$U$};
+				\mcell{1}{4}{colZ}{$0$}       \mcell{2}{4}{colU}{$a_{12}$}
+				\mcell{3}{4}{colU}{$a_{13}$}  \mcell{4}{4}{colU}{$a_{14}$}
+				\mcell{1}{3}{colZ}{$0$}       \mcell{2}{3}{colZ}{$0$}
+				\mcell{3}{3}{colU}{$a_{23}$}  \mcell{4}{3}{colU}{$a_{24}$}
+				\mcell{1}{2}{colZ}{$0$}       \mcell{2}{2}{colZ}{$0$}
+				\mcell{3}{2}{colZ}{$0$}       \mcell{4}{2}{colU}{$a_{34}$}
+				\mcell{1}{1}{colZ}{$0$}       \mcell{2}{1}{colZ}{$0$}
+				\mcell{3}{1}{colZ}{$0$}       \mcell{4}{1}{colZ}{$0$}
+			\end{scope}
+			
+			% ── Legenda ─────────────────────────────────────────────────────────────────
+			\begin{scope}[yshift=-1.8cm]
+				\fill[colL] (6.0,0) rectangle (6.5,0.4);
+				\fill[colD] (11.5,0) rectangle (12.0,0.4);
+				\fill[colU] (17.0,0) rectangle (17.5,0.4);
+			\end{scope}
+			
+		\end{tikzpicture}
+		\caption{Decomposizione $A = L + D + U$ per $n=4$.
+			\textcolor[RGB]{100,160,60}{\textbf{Verde}} per $L$,
+			\textcolor[RGB]{70,130,180}{\textbf{azzurro}} per $D$,
+			\textcolor[RGB]{210,130,50}{\textbf{arancio}} per $U$.}
+		\label{fig:decomp}
+	\end{figure}
+	% ──────────────────────────────────────────────────────────────────────────────
+	
+	Poiché $\det(D)\neq 0$ (condizione verificata esplicitamente), il sistema
+	$Ax=b$ diventa $Dx = b-(L+U)x$; moltiplicando per $D^{-1}$ si ottiene la
+	\textbf{forma punto fisso}:
+	\begin{equation}\label{eq:jacobi_vettoriale}
+		x^{(k+1)} = \underbrace{-D^{-1}(L+U)}_{\displaystyle C_j}\,x^{(k)}
+		+ \underbrace{D^{-1}b}_{\displaystyle Q_j}
+		= C_j\,x^{(k)} + Q_j.
+	\end{equation}
+	$C_j$ e $Q_j$ sono calcolate \emph{una sola volta} prima del ciclo.
+	La Figura~\ref{fig:cj} mostra come ogni elemento non diagonale di $C_j$
+	valga $-a_{ij}/a_{ii}$, con diagonale identicamente nulla.
+	
+	% ─── Figura: struttura di C_j = -D^{-1}(L+U) ────────────────────────────────
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=0.78, every node/.style={font=\small}]
+			
+			\colorlet{colLU}{colL!60!colU}
+			\colorlet{colCj}{colLU!70!white}
+			
+			\node[font=\normalsize\bfseries] at (2, 5.3)  {$-(L+U)$};
+			\node[font=\normalsize\bfseries] at (7.8, 5.3) {$D^{-1}$};
+			\node[font=\normalsize\bfseries] at (14, 5.3)  {$C_j = -D^{-1}(L+U)$};
+			
+			% ── -(L+U) ──────────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=0cm]
+				\mcell{1}{4}{colZ}{$0$}         \mcell{2}{4}{colLU}{$-a_{12}$}
+				\mcell{3}{4}{colLU}{$-a_{13}$}  \mcell{4}{4}{colLU}{$-a_{14}$}
+				\mcell{1}{3}{colLU}{$-a_{21}$}  \mcell{2}{3}{colZ}{$0$}
+				\mcell{3}{3}{colLU}{$-a_{23}$}  \mcell{4}{3}{colLU}{$-a_{24}$}
+				\mcell{1}{2}{colLU}{$-a_{31}$}  \mcell{2}{2}{colLU}{$-a_{32}$}
+				\mcell{3}{2}{colZ}{$0$}         \mcell{4}{2}{colLU}{$-a_{34}$}
+				\mcell{1}{1}{colLU}{$-a_{41}$}  \mcell{2}{1}{colLU}{$-a_{42}$}
+				\mcell{3}{1}{colLU}{$-a_{43}$}  \mcell{4}{1}{colZ}{$0$}
+			\end{scope}
+			
+			\node[font=\Large] at (5.2, 2.5) {$\times$};
+			
+			% ── D^{-1} ──────────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=5.5cm]
+				\mcell{1}{4}{colD}{$\frac{1}{a_{11}}$}  \mcell{2}{4}{colZ}{$0$}
+				\mcell{3}{4}{colZ}{$0$}                 \mcell{4}{4}{colZ}{$0$}
+				\mcell{1}{3}{colZ}{$0$}    \mcell{2}{3}{colD}{$\frac{1}{a_{22}}$}
+				\mcell{3}{3}{colZ}{$0$}                 \mcell{4}{3}{colZ}{$0$}
+				\mcell{1}{2}{colZ}{$0$}                 \mcell{2}{2}{colZ}{$0$}
+				\mcell{3}{2}{colD}{$\frac{1}{a_{33}}$}  \mcell{4}{2}{colZ}{$0$}
+				\mcell{1}{1}{colZ}{$0$}                 \mcell{2}{1}{colZ}{$0$}
+				\mcell{3}{1}{colZ}{$0$}    \mcell{4}{1}{colD}{$\frac{1}{a_{44}}$}
+			\end{scope}
+			
+			\node[font=\Large] at (10.7, 2.5) {$=$};
+			
+			% ── C_j ─────────────────────────────────────────────────────────────────────
+			\begin{scope}[xshift=11cm]
+				\mcell{1}{4}{colZ}{$0$}
+				\mcell{2}{4}{colCj}{$\frac{-a_{12}}{a_{11}}$}
+				\mcell{3}{4}{colCj}{$\frac{-a_{13}}{a_{11}}$}
+				\mcell{4}{4}{colCj}{$\frac{-a_{14}}{a_{11}}$}
+				\mcell{1}{3}{colCj}{$\frac{-a_{21}}{a_{22}}$}  \mcell{2}{3}{colZ}{$0$}
+				\mcell{3}{3}{colCj}{$\frac{-a_{23}}{a_{22}}$}
+				\mcell{4}{3}{colCj}{$\frac{-a_{24}}{a_{22}}$}
+				\mcell{1}{2}{colCj}{$\frac{-a_{31}}{a_{33}}$}
+				\mcell{2}{2}{colCj}{$\frac{-a_{32}}{a_{33}}$}  \mcell{3}{2}{colZ}{$0$}
+				\mcell{4}{2}{colCj}{$\frac{-a_{34}}{a_{33}}$}
+				\mcell{1}{1}{colCj}{$\frac{-a_{41}}{a_{44}}$}
+				\mcell{2}{1}{colCj}{$\frac{-a_{42}}{a_{44}}$}
+				\mcell{3}{1}{colCj}{$\frac{-a_{43}}{a_{44}}$}  \mcell{4}{1}{colZ}{$0$}
+			\end{scope}
+			
+			\draw[red!70!black, very thick, dashed]
+			(11.5, 0.5) -- (15.5, 4.5)
+			node[above right, font=\scriptsize, text=red!70!black] {diagonale $= 0$};
+			
+		\end{tikzpicture}
+		\caption{Costruzione di $C_j = -D^{-1}(L+U)$. Ogni elemento non diagonale vale
+			$-a_{ij}/a_{ii}$; la diagonale è identicamente nulla (tratteggio rosso).}
+		\label{fig:cj}
+	\end{figure}
+	% ──────────────────────────────────────────────────────────────────────────────
+	
+	In forma scalare la stessa relazione diventa
+	\begin{equation}\label{eq:jacobi_scalare}
+		x_i^{(k+1)} = \frac{1}{a_{ii}}
+		\!\left(b_i - \sum_{\substack{j=1\\j\neq i}}^{n} a_{ij}\,x_j^{(k)}\right),
+		\quad i=1,\ldots,n,
+	\end{equation}
+	che rende esplicito il ruolo del pivot $a_{ii}$.
+	
+	\subsection{Convergenza}
+	\label{sec:convergenza}
+	
+	L'errore soddisfa $e^{(k+1)} = C_j\,e^{(k)}$, quindi la successione converge se e
+	solo se le potenze di $C_j$ tendono a zero. Da qui i due criteri fondamentali.
+	
+	\begin{teorema}[\textbf{Condizione sufficiente}]
+		\label{teo:suff}
+		Se $\norma{C_j} < 1$ per qualche norma indotta, il metodo converge per ogni $x^{(0)}$.
+	\end{teorema}
+	
+	\begin{teorema}[\textbf{Condizione necessaria e sufficiente}]
+		\label{teo:nec_suff}
+		Il metodo converge per ogni $x^{(0)}$ se e solo se
+		\[
+		\varrho(C_j) = \max_i|\lambda_i(C_j)| < 1.
+		\]
+	\end{teorema}
+	
+	Poiché $\varrho(C_j)\leq\norma{C_j}$ per ogni norma indotta, la condizione sul
+	raggio spettrale è meno restrittiva e costituisce il criterio esatto.
+	Nel codice, il controllo su $\varrho$ è \textbf{bloccante} (\texttt{error}),
+	mentre quello su $\norma{C_j}$ genera solo un \texttt{warning}.
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+% INTEGRAZIONE: Teorema di dominanza diagonale stretta (Jacobi)
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{teorema}[\textbf{Dominanza diagonale stretta}]
+	\label{teo:dom_diag}
+	Se $A$ è \textbf{a dominanza diagonale stretta per righe}, ovvero
+	\[
+		|a_{ii}| > \sum_{\substack{j=1\\j\neq i}}^{n}|a_{ij}|,
+		\qquad i = 1,\dots,n,
+	\]
+	oppure \textbf{per colonne}, ovvero
+	\[
+		|a_{jj}| > \sum_{\substack{i=1\\i\neq j}}^{n}|a_{ij}|,
+		\qquad j = 1,\dots,n,
+	\]
+	allora $\varrho(C_j) < 1$ (per righe si ha anche $\norma{C_j}_\infty < 1$) e il metodo di Jacobi converge per ogni $x^{(0)}$.
+\end{teorema}
+
+Il Teorema~\ref{teo:dom_diag} fornisce una condizione sufficiente \emph{pratica}:
+la convergenza si accerta ispezionando direttamente $A$, senza calcolare autovalori.
+	
+
+Dal Teorema~\ref{teo:suff} si ricava anche una stima \emph{a priori} del
+	numero di iterazioni necessarie a ridurre l'errore sotto la soglia $\varepsilon$:
+	\begin{equation}\label{eq:stima_iter}
+		k > \ln\!\left(\frac{(1-\norma{C_j})\,\varepsilon}{\norma{x^{(1)}-x^{(0)}}}\right)
+		\cdot\frac{1}{\ln\norma{C_j}}.
+	\end{equation}
+	\textbf{Nella pratica} si sceglie comunemente $X^{(0)} = 0$; poiché $X^{(k)} = C_j\,X^{(k-1)} + Q_j$,
+	la prima iterazione fornisce
+	\[
+		X^{(1)} = C_j\,X^{(0)} + Q_j = Q_j,
+	\]
+	e dunque $\norma{X^{(1)}-X^{(0)}} = \norma{Q_j}$. La stima~\eqref{eq:stima_iter}
+	diventa allora
+	\begin{equation}\label{eq:stima_iter_q}
+		k > \ln\!\left(\frac{(1-\norma{C_j})\,\varepsilon}{\norma{Q_j}}\right)
+		\cdot\frac{1}{\ln\norma{C_j}}.
+	\end{equation}
+	Nel codice si lascia che il ciclo termini quando
+	$\norma{X^{(k+1)}-X^{(k)}}\leq\varepsilon$ oppure si raggiunge \texttt{iter\_max}.
+	
+	\subsection{Implementazione MATLAB}
+	\label{sec:codice}
+	
+	La funzione riceve $A$, $b$, l'approssimazione iniziale $x^{(0)}$, la tolleranza e
+	il numero massimo di iterazioni; restituisce la soluzione $X$ e il vettore
+	\texttt{distk} degli errori per iterazione, utile per tracciare la curva di convergenza.
+	
+\begin{lstlisting}[style=matlab,
+	caption={Implementazione MATLAB del Metodo di Jacobi},
+	label={lst:jacobi}]
+	function [X, distk] = Metodo_Jacobi(A,b, X0 ,tolleranza, iter_max)
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%                         help
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%
+	% [X, distk]=Metodo_Jacobi(A,b,X0,tolleranza,iter_max);
+	%
+	% Inserire:
+	%           A: Matrice dei coefficienti
+	%           b: vettore colonna dei termini noti
+	%           X0: approssimazione iniziale
+	%           tolleranza: errore massimo tollerato
+	%           iter_max: numero massimo di iterazioni
+	%
+	% Si riceve in output:
+	%                       X: vettore soluzione
+	%                       distk: vettore errore
+	
+	[n,m] = size(A);
+	[n_b,m_b] = size(b);
+	norma = input('\n\n Inserire il tipo di norma da utilizzare: ');
+	
+	% Controlli sulle dimensioni
+	if n ~= m
+	error('Errore, la matrice non è quadrata');
+	end
+	
+	if (n_b == 1) && (m_b == n)
+	b = b';
+	elseif(n_b ~= n)
+	error('Attenzione, la dimensione del vettore b e'' errata');
+	end
+	
+	% Applico la decomposizione A = L + D + U
+	L = tril(A,-1);% Matrice con gli elementi inferiori di A
+	U = triu(A,1); % Matrice con gli elementi superiori di A
+	D = diag(diag(A)); % Matrice con la diagonale di A
+	
+	% Controllo che la matrice A non abbia elementi nulli sulla diagonale
+	if any(diag(A) == 0)
+	error('La matrice A contiene nella diagonale elementi nulli');
+	end
+	
+	% Costruisco le matrici C_j e Q_j
+	C_j = -D\(L+U); % Equivale a -inv(D) * (L+U)
+	Q_j = D\b; % Equivale a inv(D) * b
+	
+	%% Controllo le condizioni (CNS E CS)
+	
+	% Condizione necessaria e sufficiente rho(C) < 1, 
+	% il raggio spettrale e' il massimo dei valori 
+	% assoluti degli autovalori
+	
+	autovalori = eig(C_j);
+	rho_c = max(abs(autovalori)); % Calcolo il raggio
+	
+	if (rho_c >= 1)
+	error('Attenzione! Il raggio spettrale è maggiore o uguale a 1');
+	end
+	
+	% Condizione sufficiente ||C_j|| < 1
+	norma_Cj = norm(C_j,norma);
+	if norma_Cj >= 1
+	fprintf('!! WARNING !! La condizione sufficiente ||C|| < 1 non è verificata\n');
+	end
+	
+	%% Metodo
+	X = zeros(n,1);
+	errore = inf;
+	iter = 0;
+	distk = []; % Inizializzarlo a vuoto, altrimenti blocca il programma
+	
+	while (errore > tolleranza) && (iter < iter_max)
+	X = C_j * X0 + Q_j;
+	errore = norm(X - X0, norma); % Calcolo l'errore
+	X0 = X; % Aggiorno X0
+	distk = [distk errore];
+	%distk è il vettore con l'errore di ogni iterazione
+	iter = iter + 1;
+	end
+	
+	if errore > tolleranza
+	disp('WARNING: non e'' stata raggiunta l''accuratezza richiesta')
+	end
+	end
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Il Metodo Iterativo di Gauss-Seidel}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Idea e differenza con Jacobi}
+
+Il \textbf{metodo di Gauss-Seidel} raffina l'approccio di Jacobi con un'idea
+semplice ma efficace: invece di aspettare la fine dell'iterazione $k$ per usare
+i valori aggiornati, li si \emph{sfrutta non appena disponibili}.
+Al momento del calcolo di $x_i^{(k+1)}$, le componenti
+$x_1^{(k+1)}, \dots, x_{i-1}^{(k+1)}$ sono già note e vengono immediatamente
+impiegate al posto dei vecchi $x_j^{(k)}$.
+
+Come per Jacobi, si parte dalla \textbf{decomposizione additiva}
+\[
+A = L + D + U,
+\]
+dove $D$ è la matrice diagonale, $L$ la parte strettamente triangolare inferiore
+e $U$ quella strettamente superiore (vedi Figura~\ref{fig:decomp}).
+La differenza cruciale è come viene riorganizzato il sistema: stavolta si portano
+al primo membro sia $L$ che $D$, ottenendo la decomposizione
+\[
+A = \underbrace{(L + D)}_{\text{``parte nota''}} + U.
+\]
+La Figura~\ref{fig:decomp_gs} illustra questo raggruppamento per $n = 4$.
+
+% ─── Figura: decomposizione A = (L+D) + U ────────────────────────────────────
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=0.72, every node/.style={font=\small}]
+		
+		\colorlet{colLD}{colL!50!colD}   % verde-azzurro → (L+D)
+		
+		% ── Matrice A ───────────────────────────────────────────────────────────
+		\begin{scope}[xshift=0cm]
+			\node[font=\normalsize\bfseries] at (2,-0.9) {$A$};
+			\mcell{1}{4}{colLD}{$a_{11}$}  \mcell{2}{4}{colU}{$a_{12}$}
+			\mcell{3}{4}{colU}{$a_{13}$}   \mcell{4}{4}{colU}{$a_{14}$}
+			\mcell{1}{3}{colLD}{$a_{21}$}  \mcell{2}{3}{colLD}{$a_{22}$}
+			\mcell{3}{3}{colU}{$a_{23}$}   \mcell{4}{3}{colU}{$a_{24}$}
+			\mcell{1}{2}{colLD}{$a_{31}$}  \mcell{2}{2}{colLD}{$a_{32}$}
+			\mcell{3}{2}{colLD}{$a_{33}$}  \mcell{4}{2}{colU}{$a_{34}$}
+			\mcell{1}{1}{colLD}{$a_{41}$}  \mcell{2}{1}{colLD}{$a_{42}$}
+			\mcell{3}{1}{colLD}{$a_{43}$}  \mcell{4}{1}{colLD}{$a_{44}$}
+		\end{scope}
+		
+		\node[font=\Large] at (5.2, 2.5) {$=$};
+		
+		% ── Matrice (L+D) ───────────────────────────────────────────────────────
+		\begin{scope}[xshift=5.5cm]
+			\node[font=\normalsize\bfseries] at (2,-0.9) {$L+D$};
+			\mcell{1}{4}{colLD}{$a_{11}$}  \mcell{2}{4}{colZ}{$0$}
+			\mcell{3}{4}{colZ}{$0$}        \mcell{4}{4}{colZ}{$0$}
+			\mcell{1}{3}{colLD}{$a_{21}$}  \mcell{2}{3}{colLD}{$a_{22}$}
+			\mcell{3}{3}{colZ}{$0$}        \mcell{4}{3}{colZ}{$0$}
+			\mcell{1}{2}{colLD}{$a_{31}$}  \mcell{2}{2}{colLD}{$a_{32}$}
+			\mcell{3}{2}{colLD}{$a_{33}$}  \mcell{4}{2}{colZ}{$0$}
+			\mcell{1}{1}{colLD}{$a_{41}$}  \mcell{2}{1}{colLD}{$a_{42}$}
+			\mcell{3}{1}{colLD}{$a_{43}$}  \mcell{4}{1}{colLD}{$a_{44}$}
+		\end{scope}
+		
+		\node[font=\Large] at (10.7, 2.5) {$+$};
+		
+		% ── Matrice U ───────────────────────────────────────────────────────────
+		\begin{scope}[xshift=11cm]
+			\node[font=\normalsize\bfseries] at (2,-0.9) {$U$};
+			\mcell{1}{4}{colZ}{$0$}       \mcell{2}{4}{colU}{$a_{12}$}
+			\mcell{3}{4}{colU}{$a_{13}$}  \mcell{4}{4}{colU}{$a_{14}$}
+			\mcell{1}{3}{colZ}{$0$}       \mcell{2}{3}{colZ}{$0$}
+			\mcell{3}{3}{colU}{$a_{23}$}  \mcell{4}{3}{colU}{$a_{24}$}
+			\mcell{1}{2}{colZ}{$0$}       \mcell{2}{2}{colZ}{$0$}
+			\mcell{3}{2}{colZ}{$0$}       \mcell{4}{2}{colU}{$a_{34}$}
+			\mcell{1}{1}{colZ}{$0$}       \mcell{2}{1}{colZ}{$0$}
+			\mcell{3}{1}{colZ}{$0$}       \mcell{4}{1}{colZ}{$0$}
+		\end{scope}
+		
+		% ── Legenda ─────────────────────────────────────────────────────────────
+		\begin{scope}[yshift=-1.8cm]
+			\fill[colLD] (6.0,0) rectangle (6.5,0.4);
+	
+			\fill[colU] (14.5,0) rectangle (15.0,0.4);
+			
+		\end{scope}
+		
+	\end{tikzpicture}
+	\caption{Decomposizione $A = (L+D) + U$ per $n=4$, alla base del metodo di
+		Gauss-Seidel. \textcolor[RGB]{90,145,120}{\textbf{Verde-azzurro}} per
+		$(L+D)$, \textcolor[RGB]{210,130,50}{\textbf{arancio}} per $U$.}
+	\label{fig:decomp_gs}
+\end{figure}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Forma vettoriale e matrici \texorpdfstring{$C_{gs}$}{C\_gs},
+	\texorpdfstring{$Q_{gs}$}{Q\_gs}}
+
+Riscrivendo il sistema $Ax = b$ come $(L+D)x = b - Ux$ e moltiplicando ambo
+i membri per $(L+D)^{-1}$ (ammissibile perché la diagonale di $A$ è non nulla
+e $(L+D)$ è triangolare inferiore non singolare), si ottiene la
+\textbf{forma punto unito}:
+\begin{equation}\label{eq:gs_vettoriale}
+	x^{(k+1)} = \underbrace{-(L+D)^{-1}U}_{\displaystyle C_{gs}}\,x^{(k)}
+	+ \underbrace{(L+D)^{-1}b}_{\displaystyle Q_{gs}}
+	= C_{gs}\,x^{(k)} + Q_{gs}.
+\end{equation}
+
+Rispetto a Jacobi, dove $C_j = -D^{-1}(L+U)$, ora il blocco $(L+D)$ viene
+invertito unitariamente: questo incorpora già al passo $k+1$ l'effetto delle
+componenti appena calcolate, rendendo il metodo generalmente più veloce.
+Come per Jacobi, $C_{gs}$ e $Q_{gs}$ vengono calcolate \emph{una sola volta}
+prima del ciclo iterativo.
+
+\subsection{Formula scalare}
+
+La forma esplicita componente per componente chiarisce meglio il meccanismo:
+\begin{equation}\label{eq:gs_scalare}
+	x_i^{(k+1)} = \frac{1}{a_{ii}}
+	\!\left(b_i
+	- \sum_{j=1}^{i-1} a_{ij}\,x_j^{(k+1)}
+	- \sum_{j=i+1}^{n} a_{ij}\,x_j^{(k)}
+	\right),
+	\quad i = 1, \dots, n.
+\end{equation}
+La prima somma usa i valori \emph{già aggiornati} al passo $k+1$
+(componenti $1, \dots, i-1$), la seconda i valori \emph{vecchi} al passo $k$
+(componenti $i+1, \dots, n$): è esattamente questa asimmetria che distingue
+Gauss-Seidel da Jacobi.
+
+\subsection{Convergenza}
+
+I criteri di convergenza hanno la stessa struttura logica di quelli di Jacobi,
+ma si applicano alla matrice di iterazione $C_{gs}$.
+
+\begin{teorema}[\textbf{Condizione sufficiente}]
+	\label{teo:gs_suff}
+	Se $\norma{C_{gs}} < 1$ per qualche norma indotta, il metodo di
+	Gauss-Seidel converge per ogni $x^{(0)}$.
+\end{teorema}
+
+\begin{teorema}[\textbf{Condizione necessaria e sufficiente}]
+	\label{teo:gs_nec_suff}
+	Il metodo di Gauss-Seidel converge per ogni $x^{(0)}$ se e solo se
+	\[
+	\varrho(C_{gs}) = \max_i|\lambda_i(C_{gs})| < 1.
+	\]
+\end{teorema}
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+% INTEGRAZIONE: Teorema di dominanza diagonale stretta (Gauss-Seidel)
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{teorema}[\textbf{Dominanza diagonale stretta}]
+	\label{teo:gs_dom_diag}
+	Se $A$ è \textbf{a dominanza diagonale stretta per righe}, ovvero
+	\[
+		|a_{ii}| > \sum_{\substack{j=1\\j\neq i}}^{n}|a_{ij}|,
+		\qquad i = 1,\dots,n,
+	\]
+	oppure \textbf{per colonne}, ovvero
+	\[
+		|a_{jj}| > \sum_{\substack{i=1\\i\neq j}}^{n}|a_{ij}|,
+		\qquad j = 1,\dots,n,
+	\]
+	il metodo di Gauss-Seidel converge per ogni $x^{(0)}$.
+\end{teorema}
+
+\begin{teorema}
+	Sia $A \in \mathbb{R}^{n\times n}$ una matrice \textit{Sym}DP (simmetrica e
+	definita positiva). Allora il metodo iterativo di Gauss--Seidel applicato
+	al sistema $Ax = b$ converge alla soluzione esatta, per qualunque scelta
+	del vettore iniziale $x^{(0)}$.
+\end{teorema}
+
+Come per Jacobi, nel codice il controllo su $\varrho(C_{gs})$ è
+\textbf{bloccante} (\texttt{error}), mentre quello su $\norma{C_{gs}}$ genera
+solo un \texttt{warning}. Il ciclo termina quando
+$\norma{x^{(k+1)} - x^{(k)}} \leq \varepsilon$ oppure si raggiunge
+\texttt{iter\_max}.
+
+Dal Teorema~\ref{teo:gs_suff} si ricava anche una stima \emph{a priori} del
+	numero di iterazioni necessarie a ridurre l'errore sotto la soglia $\varepsilon$:
+	\begin{equation}\label{eq:gs_stima_iter}
+		k > \ln\!\left(\frac{(1-\norma{C_{gs}})\,\varepsilon}{\norma{x^{(1)}-x^{(0)}}}\right)
+		\cdot\frac{1}{\ln\norma{C_{gs}}}.
+	\end{equation}
+	\textbf{Nella pratica} si sceglie comunemente $X^{(0)} = 0$; poiché $X^{(k)} = C_{gs}\,X^{(k-1)} + Q_{gs}$,
+	la prima iterazione fornisce
+	\[
+		X^{(1)} = C_{gs}\,X^{(0)} + Q_{gs} = Q_{gs}
+	\]
+	e dunque $\norma{X^{(1)}-X^{(0)}} = \norma{Q_{gs}}$. La stima~\eqref{eq:gs_stima_iter}
+	diventa allora
+	\begin{equation}\label{eq:gs_stima_iter_q}
+		k > \ln\!\left(\frac{(1-\norma{C_{gs}})\,\varepsilon}{\norma{Q_{gs}}}\right)
+		\cdot\frac{1}{\ln\norma{C_{gs}}}.
+	\end{equation}
+	Nel codice si lascia che il ciclo termini quando
+	$\norma{X^{(k+1)}-X^{(k)}}\leq\varepsilon$ oppure si raggiunge \texttt{iter\_max}.
+	
+\begin{osservazione}[Confronto con Jacobi]
+	Non esiste una relazione di dominanza universale tra $\varrho(C_{gs})$ e
+	$\varrho(C_j)$: in generale Gauss-Seidel converge più velocemente, ma
+	esistono casi in cui Jacobi converge e Gauss-Seidel no, e viceversa.
+	Per le matrici \emph{a dominanza diagonale stretta} entrambi
+	convergono, e per \emph{\textit{Sym}DP} Gauss-Seidel converge. In genere Gauss-Seidel converge più velocemente di Jacobi, ma non sempre.
+\end{osservazione}
+
+
+	\subsection{Implementazione MATLAB}
+\label{sec:codice_gs}
+
+La funzione ha la stessa interfaccia di quella di Jacobi: riceve $A$, $b$,
+l'approssimazione iniziale $x^{(0)}$, la tolleranza e il numero massimo di
+iterazioni, e restituisce la soluzione $X$ e il vettore \texttt{distk} degli
+errori per iterazione. Al termine viene calcolato e stampato il residuo
+$\norma{A\,X - b}$.
+
+\begin{lstlisting}[style=matlab,
+	caption={Implementazione MATLAB del Metodo di Gauss-Seidel},
+	label={lst:gaussseidel}]
+	function [X, distk] = GaussSeidel(A, b, X0, tolleranza, iter_max)
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%                         help
+	% ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	%
+	%   [X, distk] = GaussSeidel(A, b, X0, tolleranza, iter_max);
+	%
+	% Inserire:
+	%           A: Matrice dei coefficienti
+	%           b: vettore colonna dei termini noti
+	%           X0: approssimazione iniziale
+	%           tolleranza: errore massimo tollerato
+	%           iter_max: numero massimo di iterazioni
+	%
+	% Si riceve in output:
+	%                       X: vettore soluzione
+	%                       distk: vettore errore sull'approssimazione
+	
+	[n,m] = size(A);
+	[n_b,m_b] = size(b);
+	norma = input('\n\n Inserire il tipo di norma da utilizzare: ');
+	
+	% Controlli sulle dimensioni
+	if n ~= m
+	error('Errore, la matrice non e'' quadrata');
+	end
+	
+	if (n_b == 1) && (m_b == n)
+	b = b';
+	elseif (n_b ~= n)
+	error('Attenzione, la dimensione del vettore b e'' errata');
+	end
+	
+	% Applico la decomposizione A = L + D + U
+	L = tril(A,-1);    % Triangolare inferiore stretta
+	U = triu(A, 1);    % Triangolare superiore stretta
+	D = diag(diag(A)); % Diagonale di A
+	
+	% Controllo che la diagonale non abbia zeri
+	if any(diag(A) == 0)
+	error('La matrice A contiene elementi nulli sulla diagonale');
+	end
+	
+	% Costruisco C e Q di Gauss-Seidel:
+	%   C_gs = -(L+D)^{-1} U
+	%   Q_gs =  (L+D)^{-1} b
+	C = -(L+D)\U;
+	Q = (L+D)\b;
+	
+	%% Verifica delle condizioni di convergenza
+	
+	% Condizione necessaria e sufficiente: rho(C_gs) < 1
+	% Il raggio spettrale e' il massimo dei valori assoluti degli autovalori
+	autovalori = eig(C);
+	rho_c = max(abs(autovalori));  % Calcolo il raggio spettrale
+	
+	if (rho_c >= 1)
+	error('Attenzione! Il raggio spettrale e'' maggiore o uguale a 1');
+	end
+	
+	% Condizione sufficiente: ||C_gs|| < 1
+	norma_C = norm(C, norma);
+	if norma_C >= 1
+	fprintf('!! WARNING !! La condizione sufficiente ||C|| < 1 non e'' verificata\n');
+	end
+	
+	%% Metodo di Gauss-Seidel
+	
+	errore = inf;
+	X = zeros(n,1);
+	iter = 0;
+	distk = [];  % Inizializzato vuoto per raccogliere la storia degli errori
+	
+	while (errore > tolleranza) && (iter < iter_max)
+	X = C*X0 + Q;
+	errore = norm(X - X0, norma);
+	distk = [distk errore];
+	X0 = X;
+	iter = iter + 1;
+	end
+	
+	if errore > tolleranza
+	fprintf('\nAttenzione, non si e'' raggiunta l''accuratezza richiesta');
+	end
+	
+	% Valutazione del residuo
+	Residuo = A*X - b;
+	norma_r = norm(Residuo, norma);
+	fprintf('\nIl residuo e'': %g', norma_r);
+	
+	end
+\end{lstlisting}
+
+\subsection{Note sull'implementazione}
+
+\textbf{Forma matriciale.} Il ciclo usa $X = C_{gs}\cdot X_0 + Q_{gs}$, che è
+la forma vettoriale~\eqref{eq:gs_vettoriale}. Sebbene la formula scalare
+~\eqref{eq:gs_scalare} sia concettualmente più trasparente, la forma matriciale
+con $C_{gs}$ e $Q_{gs}$ precalcolate sfrutta l'ottimizzazione BLAS di MATLAB e
+mantiene il codice identico a quello di Jacobi, facilitando il confronto.
+
+\textbf{Calcolo di $C_{gs}$ e $Q_{gs}$.} L'operatore \texttt{\textbackslash}
+risolve il sistema triangolare inferiore $(L+D)\,C_{gs} = -U$ senza
+invertire esplicitamente la matrice, risultando più stabile ed efficiente del
+calcolo diretto \texttt{inv(L+D)*(-U)}.
+
+\textbf{Vettore \texttt{distk}.} Inizializzato a \texttt{[]} e cresciuto per
+concatenazione ad ogni passo, raccoglie la storia completa degli errori iterativi,
+utile per tracciare graficamente la curva di convergenza e confrontarla con
+quella di Jacobi.
+
+\textbf{Residuo finale.} Al termine del ciclo viene calcolato
+$\norma{A\,X - b}$ come misura della qualità della soluzione, indipendente dal
+criterio di arresto basato sullo scarto tra iterazioni successive.
+
+\textbf{Gerarchia dei controlli.} Il controllo su $\varrho(C_{gs})$ è
+bloccante; quello su $\norma{C_{gs}}$ è solo informativo, coerentemente con la
+relazione $\varrho(C_{gs}) \leq \norma{C_{gs}}$.
+	
+	
+% ══════════════════════════════════════════════════════════════════════════════
+	\section{Riepilogo dei Costi Computazionali}
+% ══════════════════════════════════════════════════════════════════════════════
+	
+	\subsection*{Metodi diretti}
+	
+	I metodi diretti producono la soluzione esatta in un numero finito di operazioni
+	(a meno di errori di arrotondamento). Il costo si distingue in una fase di
+	\emph{fattorizzazione}, eseguita una sola volta, e una fase di \emph{soluzione}
+	(sostituzioni), ripetibile per ogni nuovo termine noto $\mathbf{b}$.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Metodo} & \textbf{Costo fattorizzazione} & \textbf{Costo soluzione} \\
+			\midrule
+			Eliminazione di Gauss / LU & $\dfrac{n^3}{3}$  & $\mathcal{O}(n^2)$ \\
+			Cholesky (SDP)             & $\dfrac{n^3}{6}$  & $\mathcal{O}(n^2)$ \\
+			Thomas (tridiagonale)      & $\mathcal{O}(n)$  & $\mathcal{O}(n)$   \\
+			Calcolo di $A^{-1}$        & $\dfrac{4n^3}{3}$ & --                 \\
+			Metodo di Cramer           & $\mathcal{O}(n!)$ & --                 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\subsection*{Metodi iterativi}
+	
+	I metodi iterativi non producono la soluzione in un numero fisso di passi, ma
+	costruiscono una successione convergente verso $x^*$. Il costo complessivo
+	dipende dal numero di iterazioni $k$ necessarie a soddisfare la tolleranza
+	richiesta, a sua volta determinato dal raggio spettrale della matrice di
+	iterazione.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{lccc}
+			\toprule
+			\textbf{Metodo}
+			& \textbf{Costo per iterazione}
+			& \textbf{Costo totale}
+			& \textbf{Matrice di iterazione} \\
+			\midrule
+			Jacobi
+			& $\mathcal{O}(n^2)$
+			& $\mathcal{O}(k\,n^2)$
+			& $C_j = -D^{-1}(L+U)$ \\
+			Gauss-Seidel
+			& $\mathcal{O}(n^2)$
+			& $\mathcal{O}(k\,n^2)$
+			& $C_{gs} = -(L+D)^{-1}U$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\begin{osservazione}[Velocità di convergenza]
+		A parità di struttura della matrice $A$, Gauss-Seidel converge tipicamente
+		in circa la metà delle iterazioni rispetto a Jacobi, poiché sfrutta i
+		valori aggiornati non appena disponibili. In termini di raggio spettrale,
+		si verifica spesso che $\varrho(C_{gs}) \approx \varrho(C_j)^2$, il che
+		si traduce in un dimezzamento del numero di passi necessari.
+	\end{osservazione}
+	
+	\subsection*{Quando preferire un metodo iterativo?}
+	
+	Per matrici \emph{dense} di piccola o media dimensione, i metodi diretti sono
+	preferibili: il costo $\mathcal{O}(n^3/3)$ è accettabile e la soluzione è
+	esatta. I metodi iterativi diventano vantaggiosi al crescere di $n$ e, soprattutto,
+	quando $A$ è \textbf{grande e sparsa}: in quel caso il prodotto matrice-vettore
+	$C\,x$ al passo~\eqref{eq:gs_vettoriale} sfrutta la sparsità e il costo per
+	iterazione scende ben al di sotto di $\mathcal{O}(n^2)$.
+	
+	Il messaggio pratico complessivo è dunque duplice:
+	\begin{itemize}
+		\item \textbf{Non si calcola mai l'inversa di una matrice} per risolvere
+		un sistema lineare: la fattorizzazione LU (o Cholesky, quando
+		applicabile) è sempre preferibile, e Thomas è la scelta naturale
+		per matrici tridiagonali.
+		\item \textbf{Per sistemi grandi e sparsi}, Jacobi e Gauss-Seidel (e i
+		metodi iterativi più avanzati che ne sono l'evoluzione) offrono un
+		rapporto costo/precisione imbattibile, a condizione che il raggio
+		spettrale della matrice di iterazione sia sufficientemente lontano
+		da~$1$.
+	\end{itemize}
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{Tabella riepilogativa: Sistemi Lineari}
+
+% ══════════════════════════════════════════════════════════════════════════════
+% ─── Metodi Diretti ──────────────────────────────────────────────────────────
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{2.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{4.5cm} p{7cm} p{7cm}}
+\toprule
+\textbf{Metodo}
+  & \textbf{Formula / Implementazione}
+  & \textbf{Condizioni / Da ricordare} \\
+\midrule
+
+\large\textbf{Gauss / LU}
+  & Fattorizzazione LU in MATLAB:\newline\smallskip
+    \texttt{[L, U, P] = lu(A)}\newline\smallskip
+    Risoluzione di $A\mathbf{x}=\mathbf{b}$:\newline
+    \texttt{y = L \textbackslash\ (P*b)}\newline
+    \texttt{x = U \textbackslash\ y}\newline\smallskip
+    Oppure direttamente:\newline
+    \texttt{x = A \textbackslash\ b}
+  & $\bullet$ \texttt{lu(A)} produce $PA = LU$ con \textbf{pivoting parziale}\newline
+    $\bullet$ $L$: triangolare inferiore \emph{unitaria} ($l_{kk}=1$)\newline
+    $\bullet$ $U$: triangolare superiore\newline
+    $\bullet$ $P$: matrice di permutazione\newline
+    $\bullet$ Il backslash (\texttt{\textbackslash}) esegue internamente sost.\ avanti/indietro\newline
+    $\bullet$ Bonus: $\det(A) = \prod_{k=1}^{n} u_{kk}$ (gratuito) \\
+
+\midrule
+
+\large\textbf{Sost.\ in avanti}
+  & $\displaystyle y_k = \frac{1}{l_{kk}}\!\left(b_k - \sum_{j=1}^{k-1}l_{kj}\,y_j\right)$\newline
+    $k = 1, 2, \dots, n$ \quad (dall'alto in basso)
+  & $\bullet$ Per sistemi $L\mathbf{y}=\mathbf{b}$ con $L$ triangolare inferiore\newline
+    $\bullet$ Se $L$ unitaria ($l_{kk}=1$, caso LU): omettere la divisione\newline
+    $\bullet$ In MATLAB: \texttt{y = L \textbackslash\ (P*b)} \\
+
+\midrule
+
+\large\textbf{Sost.\ all'indietro}
+  & $\displaystyle x_k = \frac{1}{u_{kk}}\!\left(y_k - \sum_{j=k+1}^{n}u_{kj}\,x_j\right)$\newline
+    $k = n, n-1, \dots, 1$ \quad (dal basso in alto)
+  & $\bullet$ Per sistemi $U\mathbf{x}=\mathbf{y}$ con $U$ triangolare superiore\newline
+    $\bullet$ Richiede $u_{kk} \neq 0$ per ogni $k$\newline
+    $\bullet$ In MATLAB: \texttt{x = U \textbackslash\ y} \\
+
+\midrule
+
+\large\textbf{Thomas}
+  & $U_1 = D_1$\newline\smallskip
+    Per $i = 1,\dots,n-1$:\newline
+    $\alpha_i = \dfrac{A_i}{U_i}$,\quad $U_{i+1} = D_{i+1} - \alpha_i S_i$\newline\smallskip
+    Poi: sostituzione avanti/indietro bidiagonale
+  & $\bullet$ Valido \emph{solo} per matrici \textbf{tridiagonali}\newline
+    $\bullet$ LU specializzata: $L$ bidiagonale inferiore, $U$ bidiagonale superiore\newline
+    $\bullet$ Le codiagonali $S_i$ restano invariate in $U$\newline
+    $\bullet$ Non richiede pivoting se $A$ è SDP o a dominanza diagonale \\
+
+\bottomrule
+\end{tabular}%
+}
+\caption{Riepilogo dei metodi diretti per sistemi lineari $A\mathbf{x}=\mathbf{b}$.}
+\label{tab:riepilogo_diretti}
+\end{table}
+% ══════════════════════════════════════════════════════════════════════════════
+% ─── Metodi Iterativi ────────────────────────────────────────────────────────
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{2.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{4.5cm} p{7cm} p{7cm}}
+\toprule
+\textbf{Metodo}
+  & \textbf{Formula iterativa}
+  & \textbf{Condizioni e Convergenza} \\
+\midrule
+
+\large\textbf{Jacobi}
+  & Decomposizione: $A = D + L + U$\newline\smallskip
+    $x^{(k+1)} = C_j\,x^{(k)} + Q_j$\newline\smallskip
+    $C_j = -D^{-1}(L+U)$\newline
+    $Q_j = D^{-1}b$
+  & $\bullet$ Richiede $a_{ii} \neq 0$ per ogni $i$\newline
+    $\bullet$ \textbf{CNS}: $\varrho(C_j) < 1$ \quad \textbf{CS}: $\|C_j\| < 1$\newline
+	$\bullet$ Dom.\ diag.\ stretta $\Rightarrow$ converge\newline    $\bullet$ Costo iterazione: $\mathcal{O}(n^2)$\newline
+    $\bullet$ Arresto: $\|x^{(k+1)}-x^{(k)}\| \leq \varepsilon$\newline
+    $\bullet$ Stima: $k > \ln\!\left(\frac{(1-\|C_j\|)\,\varepsilon}{\|x^{(1)}-x^{(0)}\|}\right) \Big/ \ln\|C_j\|$ \\
+
+\midrule
+
+\large\textbf{Gauss-Seidel}
+  & Decomposizione: $A = (L+D) + U$\newline\smallskip
+    $x^{(k+1)} = C_{gs}\,x^{(k)} + Q_{gs}$\newline\smallskip
+    $C_{gs} = -(L+D)^{-1}U$\newline
+    $Q_{gs} = (L+D)^{-1}b$
+  & $\bullet$ Richiede $a_{ii} \neq 0$ per ogni $i$\newline
+    $\bullet$ \textbf{CNS}: $\varrho(C_{gs}) < 1$ \quad \textbf{CS}: $\|C_{gs}\| < 1$\newline
+    $\bullet$ Dom.\ diag.\ stretta o SDP $\Rightarrow$ converge\newline
+    $\bullet$ Costo iterazione: $\mathcal{O}(n^2)$\newline
+    $\bullet$ Arresto: $\|x^{(k+1)}-x^{(k)}\| \leq \varepsilon$\newline
+    $\bullet$ $\varrho(C_{gs}) \approx \varrho(C_j)^2 \Rightarrow$ tipicamente \textbf{metà delle iterazioni} di Jacobi \\
+
+\bottomrule
+\end{tabular}%
+}
+\caption{Riepilogo dei metodi iterativi per sistemi lineari $A\mathbf{x}=\mathbf{b}$.}
+\label{tab:riepilogo_iterativi}
+\end{table}

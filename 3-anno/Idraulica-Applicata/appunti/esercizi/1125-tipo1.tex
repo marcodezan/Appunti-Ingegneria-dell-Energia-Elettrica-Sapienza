@@ -1,0 +1,27 @@
+% Consegna dell'esempio l1125:es:tipo1 (lezione del 25/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una condotta orizzontale in ferro battuto (\emph{wrought iron}) trasporta acqua.
+\begin{itemize}[nosep]
+  \item diametro $D=\qty{4}{\centi\metre}$, lunghezza $L=\qty{450}{\metre}$;
+  \item portata $Q=\qty{0.003}{\cubic\metre\per\second}$;
+  \item acqua a \qty{25}{\celsius}; a lezione si usa $\nu=\qty{1e-6}{\square\metre\per\second}$;
+  \item scabrezza del ferro battuto $\eps=\qty{0.046}{\milli\metre}$ (tabella del diagramma di Moody).
+\end{itemize}
+
+\richiesta La caduta di pressione $\Delta p$ lungo la condotta, usando il diagramma di Moody.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \pic at (0,0) {cilindro={4}{0.4}};
+  \draw[quota] (-0.45,-0.4) -- node[left, etichetta] {\qty{4}{\centi\metre}} (-0.45,0.4);
+  \draw[quota] (0,0.75) -- node[above, etichetta] {$L=\qty{450}{\metre}$} (4,0.75);
+  \draw[flusso] (1.2,0) -- (2.2,0) node[right, etichetta] {$Q$};
+  \node[etichetta, anchor=west] at (4.3,0) {ferro battuto, acqua};
+\end{tikzpicture}
+\captionof{figure}{La condotta in ferro battuto, come nello schizzo degli appunti.}
+\conslabel{l1125:fig:tipo1}
+\end{minipage}
+\end{center}
+
+\risultati{$\eps/D\simeq\num{0.00115}$; $V\simeq\qty{2.4}{\metre\per\second}$, $\Rey\simeq\num{1e5}$; $f\simeq\num{0.023}$; $\hL\simeq\qty{76}{\metre}$, $\Delta p\simeq\qty{746}{\kilo\pascal}$.}

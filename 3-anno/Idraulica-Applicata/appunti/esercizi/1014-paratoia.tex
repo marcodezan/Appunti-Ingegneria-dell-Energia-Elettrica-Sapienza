@@ -1,0 +1,38 @@
+% Consegna dell'esempio l1014:es:paratoia (lezione del 14/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una paratoia a L, di peso trascurabile, è incernierata nello spigolo O. Il braccio verticale trattiene l'acqua che sta alla sua sinistra, con il pelo libero all'altezza $H$ sopra O; il braccio orizzontale, lungo $l$, chiude dall'alto l'acqua che sta sotto di lui, collegata con quella di sinistra. Sopra il braccio orizzontale c'è aria.
+\begin{itemize}[nosep]
+  \item lunghezza del braccio orizzontale $l$, larghezza della paratoia (perpendicolare al foglio) $w$;
+  \item acqua, peso specifico $\gamma$.
+\end{itemize}
+
+\richiesta Il valore di $H$ per cui la paratoia comincia a ruotare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+  % terreno
+  \fill[pattern=north east lines, pattern color=gray] (1.6,0) -- (4.2,0) -- (4.2,-1.8) -- (0.3,-1.8) -- (0.3,-1.2) arc (-90:0:1.3 and 1.2) -- cycle;
+  % acqua
+  \fill[acqua] (-3,-1.2) -- (-3,2.6) -- (0,2.6) -- (0,0) -- (1.6,0) arc (0:-90:1.3 and 1.2) -- cycle;
+  \draw[pelolibero] (-3,2.6) -- (0,2.6);
+  \pic at (-2.4,2.6) {pelo};
+  % fondo
+  \draw[thick] (-3,-1.2) -- (0.3,-1.2) arc (-90:0:1.3 and 1.2) -- (4.2,0);
+  % paratoia
+  \draw[line width=2.4pt] (0,3.2) -- (0,0) -- (1.6,0);
+  \draw[thick, fill=white] (0,0) circle (0.11);
+  \node[font=\small] at (-0.3,-0.3) {O};
+  \node[font=\small] at (-1.6,1.1) {acqua};
+  % quote
+  \draw[richiamo, dashed] (-3.6,0) -- (-0.15,0);
+  \draw[richiamo] (-3.6,2.6) -- (-3.05,2.6);
+  \draw[quota] (-3.4,0) -- node[left, etichetta] {$H$} (-3.4,2.6);
+  \draw[quota] (0,0.4) -- node[above, etichetta] {$l$} (1.6,0.4);
+\end{tikzpicture}
+\captionof{figure}{La paratoia a L incernierata in O, come nello schizzo degli appunti.}
+\conslabel{l1014:fig:paratoia-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{la paratoia ruota quando $H>\sqrt3\,l$.}

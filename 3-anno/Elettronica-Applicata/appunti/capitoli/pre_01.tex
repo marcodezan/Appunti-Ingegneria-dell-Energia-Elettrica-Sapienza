@@ -1,0 +1,1033 @@
+% L'amplificatore operazionale (lezioni precedenti al 29 ottobre 2026).
+% Fonte: Lezioni/Prima_del_29_ottobre/Lezione.pdf, p. 2, 3 e 4 fino alla rete a T.
+% Verifica e risposte di Marco in verifica_pre_01.md e stato_pre_01.json.
+% Le macro definite qui restano locali al capitolo.
+
+\lezione{Prima del 29 ottobre 2026}{L'amplificatore operazionale}
+
+\ctikzset{bipoles/length=1.1cm}
+\tikzset{
+  blocco/.style={draw, thick, minimum height=10mm, minimum width=24mm, align=center, font=\small, fill=white},
+  tens/.style={-{Stealth[length=2mm]}, thin},
+  nodo/.style={font=\small, blu},
+}
+% aggiunte del redattore: in corsivo nel testo, senza riquadro
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+
+% Stadio con il - in alto, retroazione sopra e linea di massa in basso.
+%   #1 elemento d'ingresso, #2 elemento di retroazione, #3 nome del generatore
+\newcommand{\stadioinv}[3]{%
+  \draw (0,0) node[op amp](A){};
+  \coordinate (T) at ($(A.-)+(-0.5,1.0)$);
+  \coordinate (S) at ($(T)+(-2.6,0)$);
+  \coordinate (o) at ($(A.out)+(0.4,0)$);
+  \coordinate (B) at (0,-1.8);
+  \draw (A.-) -| (T);
+  \draw (S) to[#1] (T);
+  \draw (T) to[#2] (T -| o) -- (o);
+  \draw (S |- B) to[V, l=#3, invert] (S);
+  \draw (A.+) -- ++(-0.5,0) coordinate(p) -- (p |- B);
+  \draw (S |- B) -- ($(o |- B)+(0.8,0)$) node[ocirc]{};
+  \draw (A.out) -- ($(o)+(0.8,0)$) node[ocirc]{};
+  \draw[tens] ($(o |- B)+(0.8,0.15)$) -- node[right]{$V_o$} ($(o)+(0.8,-0.15)$);
+  \fill (T) circle (1.5pt) (o) circle (1.5pt) (p |- B) circle (1.5pt);
+}
+
+Un segnale fisico, che sia una temperatura, un suono o una pressione, per essere elaborato deve prima diventare una tensione. Se ne occupa un trasduttore, che converte il segnale fisico in segnale elettrico. La tensione che ne esce attraversa un blocco di elaborazione, dove può essere amplificata, combinata con altre o filtrata, e un secondo trasduttore la riporta nel mondo fisico (figura~\ref{p01:fig:catena}). I blocchi hanno bisogno di una sorgente di alimentazione, perché l'energia del segnale d'uscita non viene da quello d'ingresso.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \node[blocco] (t1) at (0,0) {trasduttore};
+    \node[blocco] (el) at (5.4,0) {elaborazione};
+    \node[blocco] (t2) at (10.8,0) {trasduttore};
+    \draw[asse] (t1) -- (el);
+    \draw[asse] (el) -- (t2);
+    \node[font=\small] (al) at (5.4,2.2) {sorgente di alimentazione};
+    \draw[asse, thin] (al.south) -- (el.north);
+    \draw[asse, thin] (al.west) -| (t1.north);
+    \draw[asse, thin] (al.east) -| (t2.north);
+    \begin{scope}[shift={(1.95,0.45)}]
+      \draw[-{Stealth[length=1.6mm]}] (0,-0.1) -- (0,1.2) node[right, font=\scriptsize]{$V$};
+      \draw[-{Stealth[length=1.6mm]}] (-0.1,0) -- (1.7,0) node[below, font=\scriptsize]{$t$};
+      \draw[blu, thick, domain=0:1.45, samples=120, smooth] plot (\x,{0.5+0.22*sin(250*\x)+0.09*sin(2300*\x)});
+    \end{scope}
+    \begin{scope}[shift={(7.35,-1.75)}]
+      \draw[-{Stealth[length=1.6mm]}] (0,-0.1) -- (0,1.3) node[right, font=\scriptsize]{$V$};
+      \draw[-{Stealth[length=1.6mm]}] (-0.1,0) -- (1.7,0) node[below, font=\scriptsize]{$t$};
+      \draw[blu, thick, domain=0:1.45, samples=60, smooth] plot (\x,{0.6+0.4*sin(250*\x)});
+    \end{scope}
+  \end{tikzpicture}
+  \caption{La catena del segnale. Dopo l'elaborazione il segnale è amplificato e può essere anche filtrato.}
+  \label{p01:fig:catena}
+\end{figure}
+
+Questo capitolo riguarda il blocco centrale, e in particolare il componente con cui lo si costruisce quasi sempre. Con un operazionale e pochi elementi passivi si può moltiplicare una tensione per una costante, sommarla a un'altra, integrarla, derivarla, farne il logaritmo.
+
+\section{L'amplificatore}
+\label{p01:sec:amplificatore}
+% ==================================================================
+
+\subsection{Il riferimento dei potenziali}
+
+Il simbolo dell'amplificatore è un triangolo con un ingresso e un'uscita (figura~\ref{p01:fig:simboli}\,(a)). Una tensione però è sempre una differenza di potenziale fra due punti, e il triangolo con due soli fili non dice quali. Disegnandolo per esteso, l'ingresso ha due morsetti, segnati $+$ e $-$, e anche l'uscita è una tensione fra due morsetti (figura~\ref{p01:fig:simboli}\,(b)). Chi fa allora da riferimento per il potenziale? Di solito si sceglie un nodo comune a tutto il circuito, la \emph{massa}, e si misurano rispetto a esso sia la tensione d'ingresso sia quella d'uscita (figura~\ref{p01:fig:simboli}\,(c)). Con questa convenzione un solo filo basta di nuovo a indicare una tensione.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.28\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,-0.6) -- (0,0.6) -- (1.0,0) -- cycle;
+      \draw[thick] (-0.9,0) -- (0,0);
+      \draw[thick, -{Stealth[length=2.2mm]}] (1.0,0) -- (2.0,0);
+      \path (0,-1.2);
+    \end{tikzpicture}
+    \caption{Il simbolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw[thick] (0,-1.1) -- (0,1.1) -- (1.8,0) -- cycle;
+      \node[font=\small] at (0.25,0.7) {$+$};
+      \node[font=\small] at (0.25,-0.7) {$-$};
+      \draw (0,0.7) -- (-1.0,0.7);
+      \draw (0,-0.7) -- (-1.0,-0.7);
+      \draw (-1.0,-0.7) to[V, invert] (-1.0,0.7);
+      \draw (0.9,0.55) -- (2.4,0.55) node[ocirc]{} node[right, font=\small]{$+$};
+      \draw (0.9,-0.55) -- (2.4,-0.55) node[ocirc]{} node[right, font=\small]{$-$};
+      \draw[tens] (2.4,-0.4) -- node[right]{$V_o$} (2.4,0.4);
+    \end{circuitikz}
+    \caption{Ingresso e uscita differenziali.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,-0.6) -- (0,0.6) -- (1.0,0) -- cycle;
+      \draw[thick] (-0.9,0) -- (0,0) (1.0,0) -- (1.9,0);
+      \draw[thick] (-1.2,-1.2) -- (2.2,-1.2);
+      \node[font=\small, below] at (0.5,-1.2) {massa};
+      \draw[tens] (-0.7,-1.1) -- node[left]{$V_{IN}$} (-0.7,-0.1);
+      \draw[tens] (1.7,-1.1) -- node[right]{$V_o$} (1.7,-0.1);
+    \end{tikzpicture}
+    \caption{Tensioni riferite a massa.}
+  \end{subfigure}
+  \caption{L'amplificatore. Nei circuiti si sottintende quasi sempre la situazione~(c).}
+  \label{p01:fig:simboli}
+\end{figure}
+
+\subsection{Modo differenza e modo comune}
+
+Si applichino ai due ingressi due tensioni $V_1$ e $V_2$, entrambe riferite a massa (figura~\ref{p01:fig:due-ingressi}). L'amplificatore deve rispondere alla loro differenza,
+\begin{equation}
+  V_o = A\,(V_1 - V_2) ,
+  \label{p01:eq:diff-puro}
+\end{equation}
+e ignorare tutto il resto. Quello che dovrebbe ignorare è la parte che i due ingressi hanno in comune, cioè la loro media. Conviene quindi descrivere la coppia $V_1$, $V_2$ con altre due grandezze, il segnale di \emph{modo differenza} e quello di \emph{modo comune},
+\begin{equation}
+  V_d = V_1 - V_2 ,
+  \qquad
+  V_c = \frac{V_1 + V_2}{2} .
+  \label{p01:eq:modi}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp, noinv input up](A){};
+    \coordinate (B) at (0,-2.0);
+    \draw (A.+) -- ++(-1.9,0) coordinate(s1);
+    \draw (s1 |- B) to[V, l=$V_1$, invert] (s1);
+    \draw (A.-) -- ++(-0.4,0) coordinate(s2);
+    \draw (s2 |- B) to[V, l=$V_2$, invert] (s2);
+    \draw (A.out) -- ++(0.9,0) coordinate(o);
+    \draw (o) to[R] (o |- B) -- (s1 |- B);
+    \fill (s2 |- B) circle (1.5pt);
+    \draw[tens] ($(o |- B)+(0.55,0.2)$) -- node[right]{$V_o$} ($(o)+(0.55,-0.1)$);
+  \end{circuitikz}
+  \caption{Amplificatore con due segnali d'ingresso e un carico.}
+  \label{p01:fig:due-ingressi}
+\end{figure}
+
+Un amplificatore reale non riesce a essere del tutto indifferente al modo comune, e la sua uscita contiene un secondo termine,%
+\footnote{Negli appunti questa formula segue la frase «se l'amplificatore fosse differenziale puro». Nel caso puro il secondo termine manca e vale la~\eqref{p01:eq:diff-puro}, mentre la~\eqref{p01:eq:reale} descrive l'amplificatore reale.}
+\begin{equation}
+  V_o = A_d\,(V_1 - V_2) + A_c\,\frac{V_1 + V_2}{2} = A_d V_d + A_c V_c ,
+  \label{p01:eq:reale}
+\end{equation}
+dove $A_d$ è l'amplificazione di modo differenza e $A_c$ quella di modo comune. Nell'amplificatore ideale $A_c = 0$, in un buon amplificatore $A_c \ll A_d$. Il rapporto fra le due dice quanto l'amplificatore è buono sotto questo aspetto, e si chiama \emph{Common Mode Rejection Ratio},
+\begin{equation}
+  \mathrm{CMRR} = \frac{A_d}{A_c} .
+  \label{p01:eq:cmrr}
+\end{equation}
+
+\begin{notabreve}
+Il modo comune è spesso un disturbo. Due fili che corrono vicini raccolgono più o meno la stessa tensione dai cavi di potenza che hanno accanto, e il segnale utile, che può essere di pochi millivolt, resta nella loro differenza. Con un CMRR elevato il disturbo si cancella nella sottrazione.
+\end{notabreve}
+
+\section{L'operazionale ideale}
+\label{p01:sec:operazionale}
+% ==================================================================
+
+L'amplificatore operazionale è un amplificatore differenziale con le caratteristiche spinte all'estremo. Per studiarlo si applicano agli ingressi le due componenti separate, come nella figura~\ref{p01:fig:ideale}. Il generatore $V_c$ solleva entrambi gli ingressi della stessa quantità, e i due generatori da $V_d/2$ ne portano uno più in alto e l'altro più in basso.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp, noinv input up](A){};
+    \coordinate (m) at (-2.6,0);
+    \draw (m) to[V, l_=$\frac{V_d}{2}$, invert] ++(0,1.5) coordinate(u) -- (-1.7,1.5) |- (A.+);
+    \draw ($(m)+(0,-1.5)$) coordinate(d) to[V, l_=$\frac{V_d}{2}$, invert] (m);
+    \draw (d) -- (-1.7,-1.5) |- (A.-);
+    \fill (m) circle (1.5pt);
+    \draw (m) -- ++(-1.6,0) coordinate(c);
+    \draw ($(c)+(0,-1.7)$) node[ground]{} to[V, l=$V_c$, invert] (c);
+    \draw (A.out) -- ++(0.8,0) node[ocirc]{} coordinate(o);
+    \draw ($(o)+(0,-1.4)$) node[ground]{} node[ocirc]{};
+    \draw[tens] ($(o)+(0,-1.25)$) -- node[right]{$V_o$} ($(o)+(0,-0.15)$);
+  \end{circuitikz}
+  \caption{L'operazionale con gli ingressi scomposti in modo differenza e modo comune.}
+  \label{p01:fig:ideale}
+\end{figure}
+
+Nel modello ideale la resistenza d'ingresso $R_{IN}$ è infinita, la resistenza d'uscita $R_o$ è nulla, il guadagno differenziale $A_d$ è infinito e quello di modo comune $A_c$ è nullo, per cui anche il CMRR è infinito. Sono ipotesi molto vicine al vero. Quanto alla prima, già il primo amplificatore operazionale assorbiva dagli ingressi correnti dell'ordine dei nanoampere.
+
+Un guadagno infinito sembra inservibile, perché la minima differenza fra gli ingressi porterebbe l'uscita a un valore enorme. Diventa prezioso quando una parte dell'uscita è riportata sull'ingresso $-$, cioè quando il circuito è in \emph{retroazione negativa}. Se $V^-$ è un po' più bassa di $V^+$, l'uscita sale e trascina verso l'alto anche $V^-$. Se è un po' più alta, l'uscita scende e la riporta giù. L'equilibrio si trova dove i due ingressi hanno praticamente lo stesso potenziale.%
+\footnote{Negli appunti le implicazioni sono scritte al contrario, da $V_d = 0$ a $A_d = \infty$ e da $I_{IN} = 0$ a $R_{IN} = \infty$. L'ipotesi è il guadagno infinito, e $V_d = 0$ ne è la conseguenza quando c'è retroazione negativa.}
+Tutti i circuiti di questo capitolo si risolvono con le due regole che ne seguono.
+
+\begin{risultato}[L'operazionale ideale in retroazione negativa]
+  Negli ingressi non entra corrente, $I_{IN} = 0$, perché $R_{IN} = \infty$.\\[2pt]
+  I due ingressi sono allo stesso potenziale, $V^- = V^+$, perché $A_d = \infty$ e $V_o$ è finita.
+\end{risultato}
+
+\section{L'invertente e il sommatore}
+\label{p01:sec:invertente}
+% ==================================================================
+
+\subsection{La configurazione invertente}
+
+Nel circuito della figura~\ref{p01:fig:invertente} l'ingresso $+$ è a massa. Per la seconda regola anche l'ingresso $-$ sta a zero volt, pur non essendo collegato a massa da nessun filo, e per questo si dice che è una \emph{massa virtuale}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \stadioinv{R, l=$R_1$, i>_=$I_1$}{R, l=$R_2$, i>_=$I_2$}{$V_1$}
+    \node[nodo, left] at ($(T)+(0,-0.6)$) {$V^-$};
+  \end{circuitikz}
+  \caption{La configurazione invertente. La linea in basso è la massa.}
+  \label{p01:fig:invertente}
+\end{figure}
+
+La resistenza $R_1$ ha allora un estremo a $V_1$ e l'altro a zero, e la corrente che vi scorre è fissata,
+\begin{equation}
+  I_1 = \frac{V_1 - V^-}{R_1} = \frac{V_1}{R_1} .
+  \label{p01:eq:i1}
+\end{equation}
+Arrivata al nodo, questa corrente non può entrare nell'operazionale e prosegue tutta in $R_2$,
+\begin{equation}
+  I_2 = I_1 - I_{IN} = I_1 = \frac{V_1}{R_1} .
+\end{equation}
+Attraversando $R_2$ da sinistra a destra, la corrente fa scendere il potenziale da zero a $V_o$, quindi
+\begin{equation}
+  V_o = V^- - R_2 I_2 = -\frac{R_2}{R_1}\,V_1 .
+  \label{p01:eq:invertente}
+\end{equation}
+Il guadagno dipende solo dal rapporto di due resistenze. Il segno meno dice che l'uscita è capovolta rispetto all'ingresso, e da qui viene il nome della configurazione.
+
+\textbf{Esempio.} Con $V_1 = \SI{2}{\volt}$, $R_1 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{3}{\kilo\ohm}$ si ottiene $V_o = \SI{-6}{\volt}$. Il guadagno dell'operazionale è così alto che la tensione $V_d$ fra i suoi ingressi si può considerare nulla.%
+\footnote{Negli appunti la tensione «considerabile 0» è indicata con $V_{IN}$, che però nell'esempio vale \SI{2}{\volt}. È trascurabile la tensione fra i due ingressi dell'operazionale.}
+
+\begin{notabreve}
+Quanto vale davvero $V_d$? Con un guadagno $A_d = 10^5$, un valore tipico, per avere in uscita \SI{-6}{\volt} bastano \SI{60}{\micro\volt} fra gli ingressi. Rispetto ai \SI{2}{\volt} del segnale sono trascurabili, e il valore esatto di $A_d$ non ha importanza, purché sia grande.
+\end{notabreve}
+
+\subsection{Il sommatore}
+
+La massa virtuale rende semplice aggiungere un secondo ingresso. Si collega al nodo $-$ un altro generatore $V_3$ attraverso una resistenza $R_3$ (figura~\ref{p01:fig:sommatore}). Poiché il nodo resta a zero volt qualunque cosa accada, le due sorgenti non si influenzano, e ciascuna vi manda la propria corrente come se fosse sola,
+\begin{equation}
+  I_1 = \frac{V_{IN} - V^-}{R_1} = \frac{V_{IN}}{R_1} ,
+  \qquad
+  I_3 = \frac{V_3 - V^-}{R_3} = \frac{V_3}{R_3} .
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp](A){};
+    \coordinate (n) at ($(A.-)+(-0.5,0)$);
+    \coordinate (T) at ($(n)+(0,1.2)$);
+    \coordinate (S) at ($(T)+(-4.2,0)$);
+    \coordinate (o) at ($(A.out)+(0.4,0)$);
+    \coordinate (B) at (0,-2.0);
+    \draw (A.-) -- (n) -- (T);
+    \draw (S) to[R, l=$R_1$, i>_=$I_1$] (T);
+    \draw (T) to[R, l=$R_2$, i>_=$I_2$] (T -| o) -- (o);
+    \draw (S |- B) to[V, l=$V_{IN}$, invert] (S);
+    \coordinate (s3) at ($(n)+(-2.3,0)$);
+    \draw (s3) to[R, l_=$R_3$, i>^=$I_3$] (n);
+    \draw (s3 |- B) to[V, l=$V_3$, invert] (s3);
+    \draw (A.+) -- ++(-0.5,0) coordinate(p) -- (p |- B);
+    \draw (S |- B) -- ($(o |- B)+(0.8,0)$) node[ocirc]{};
+    \draw (A.out) -- ($(o)+(0.8,0)$) node[ocirc]{};
+    \draw[tens] ($(o |- B)+(0.8,0.15)$) -- node[right]{$V_o$} ($(o)+(0.8,-0.15)$);
+    \fill (T) circle (1.5pt) (n) circle (1.5pt) (o) circle (1.5pt) (p |- B) circle (1.5pt) (s3 |- B) circle (1.5pt);
+  \end{circuitikz}
+  \caption{La configurazione sommatore.}
+  \label{p01:fig:sommatore}
+\end{figure}
+
+Le due correnti si sommano nel nodo e proseguono insieme in $R_2$,
+\begin{equation}
+  I_2 = I_1 + I_3 - I_{IN} = \frac{V_{IN}}{R_1} + \frac{V_3}{R_3} ,
+\end{equation}
+e l'uscita risulta
+\begin{equation}
+  V_o = V^- - R_2 I_2 = -\frac{R_2}{R_1}\,V_{IN} - \frac{R_2}{R_3}\,V_3 .
+  \label{p01:eq:sommatore}
+\end{equation}
+È una somma pesata, in cui ogni ingresso ha il peso stabilito dalla propria resistenza. Se $R_1 = R_3$ i pesi sono uguali e
+\begin{equation}
+  V_o = -\frac{R_2}{R_1}\,(V_{IN} + V_3) .
+\end{equation}
+
+\textbf{Esempio.} Siano $V_{IN} = \SI{2}{\volt}$, $V_3 = \SI{1}{\volt}$, $R_1 = R_3 = \SI{1}{\kilo\ohm}$ e $R_2 = \SI{3}{\kilo\ohm}$. Allora
+\[
+  V_o = -3\cdot\SI{2}{\volt} - 3\cdot\SI{1}{\volt} = \SI{-9}{\volt} .
+\]
+Se la seconda tensione cambia segno, $V_3 = \SI{-1}{\volt}$, le correnti sono $V_{IN}/R_1 = \SI{2}{\milli\ampere}$ e $V_3/R_3 = \SI{-1}{\milli\ampere}$, in $R_2$ ne resta \SI{1}{\milli\ampere} e l'uscita è \SI{-3}{\volt}. Dimezzando anche $R_3$, a \SI{500}{\ohm}, la seconda corrente diventa \SI{-2}{\milli\ampere}, compensa esattamente la prima e l'uscita si annulla.
+
+\section{L'integratore}
+\label{p01:sec:integratore}
+% ==================================================================
+
+Nell'invertente la resistenza d'ingresso trasforma la tensione in corrente, e l'elemento di retroazione trasforma la corrente di nuovo in tensione. Nulla obbliga questo secondo elemento a essere una resistenza. Mettendo al suo posto un condensatore (figura~\ref{p01:fig:integratore}\,(a)), la corrente $I_2 = I_1 = V_1/R_1$ va a caricarlo.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \stadioinv{R, l=$R_1$, i>_=$I_1$}{C, l=$C$, i>_=$I_2$}{$V_1$}
+    \end{circuitikz}
+    \caption{Il condensatore in retroazione.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \stadioinv{R, l=$R_1$}{C, l=$C$}{$V_1$}
+      \draw (T) -- ++(0,1.25) coordinate(q);
+      \coordinate (r) at (q -| o);
+      \coordinate (sa) at ($(q)!0.5!(r)+(-0.35,0)$);
+      \coordinate (sb) at ($(q)!0.5!(r)+(0.35,0)$);
+      \draw (q) -- (sa) node[ocirc]{} (sb) node[ocirc]{} -- (r) -- (T -| o);
+      \draw[thick] (sa) -- ++(27:0.72);
+      \node[above] at ($(q)!0.5!(r)+(-0.1,0.45)$) {$t=0$};
+      \fill (T -| o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{L'interruttore, che si apre in $t = 0$.}
+  \end{subfigure}
+  \caption{L'integratore.}
+  \label{p01:fig:integratore}
+\end{figure}
+
+Dalla legge del condensatore,
+\begin{equation}
+  I = C\,\frac{\mathrm{d}V}{\mathrm{d}t}
+  \quad\Longrightarrow\quad
+  V(t) = \frac{1}{C}\int_{-\infty}^{t} I\,\mathrm{d}\tau
+       = V(0) + \int_{0}^{t} \frac{I}{C}\,\mathrm{d}\tau .
+\end{equation}
+L'armatura di sinistra è a massa virtuale, quindi l'uscita è la tensione del condensatore cambiata di segno,%
+\footnote{Negli appunti si usa lo stesso simbolo $V(0)$ per il valore iniziale della tensione sul condensatore e per quello dell'uscita, che sono opposti. Qui il secondo è scritto $V_o(0)$.}
+\begin{equation}
+  V_o(t) = V_o(0) - \int_{0}^{t} \frac{I_2}{C}\,\mathrm{d}\tau
+         = V_o(0) - \frac{1}{R_1 C}\int_{0}^{t} V_1\,\mathrm{d}\tau .
+  \label{p01:eq:integratore}
+\end{equation}
+
+Resta da stabilire il valore iniziale. Un condensatore conserva memoria di tutta la corrente che lo ha attraversato, e senza altre informazioni $V_o(0)$ potrebbe essere qualunque. Si mette allora un interruttore in parallelo al condensatore (figura~\ref{p01:fig:integratore}\,(b)). Finché è chiuso, i due estremi del condensatore sono in cortocircuito e l'uscita è a zero. Aprendolo in $t = 0$ si parte da $V_o(0) = 0$, e con un ingresso costante
+\begin{equation}
+  V_o = -\int_{0}^{t} \frac{V_1}{R_1 C}\,\mathrm{d}\tau = -\frac{V_1}{R_1 C}\,t .
+\end{equation}
+
+\textbf{Esempio.} Con $V_1 = \SI{5}{\volt}$, $R_1 = \SI{5}{\kilo\ohm}$ e $C = \SI{1}{\micro\farad}$ la corrente è $V_1/R_1 = \SI{1}{\milli\ampere}$ e l'uscita scende con pendenza
+\[
+  -\frac{\SI{1}{\milli\ampere}}{\SI{1}{\micro\farad}} = \SI{-e3}{\volt\per\second} ,
+\]
+cioè di un volt ogni millisecondo (figura~\ref{p01:fig:rampa}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=7.2cm, height=4.8cm, axis lines=middle, xmin=-3, xmax=9, ymin=-7.5, ymax=2.5,
+      xlabel={$t$ [ms]}, ylabel={$V_o$ [V]}, xtick={2,4,6}, ytick={-6,-4,-2},
+      xticklabel style={font=\scriptsize, anchor=south, yshift=3pt}, yticklabel style={font=\scriptsize},
+      xlabel style={anchor=south east, font=\small, at={(axis description cs:1,0.78)}},
+      ylabel style={anchor=west, font=\small}, clip=false]
+      \addplot[very thick, rosso] coordinates {(-2.7,0) (0,0) (7,-7)};
+    \end{axis}
+    \begin{scope}[xshift=7.8cm]
+      \begin{axis}[width=7.2cm, height=4.8cm, axis lines=middle, xmin=-3, xmax=9, ymin=-0.6, ymax=1.9,
+        xlabel={$t$ [ms]}, ylabel={$I_2$ [mA]}, xtick={2,4,6}, ytick={1},
+        xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+        xlabel style={anchor=south east, font=\small, at={(axis description cs:1,0.27)}},
+        ylabel style={anchor=west, font=\small}, clip=false]
+        \addplot[very thick, rosso] coordinates {(-2.7,0) (0,0) (0,1) (7,1)};
+        \node[rosso, font=\small, above] at (axis cs:4,1) {$V_1/R_1$};
+      \end{axis}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Tensione d'uscita e corrente nel condensatore nell'esempio.}
+  \label{p01:fig:rampa}
+\end{figure}
+
+\begin{notabreve}
+Per $t<0$ la corrente $V_1/R_1$ passa nell'interruttore chiuso e quella del condensatore è nulla. Dopo l'apertura la rampa non può scendere all'infinito, e si ferma quando l'uscita arriva vicino alla tensione di alimentazione negativa. In questo esempio, con un'alimentazione di \SI{\pm 15}{\volt}, accade dopo circa \SI{15}{\milli\second}.
+\end{notabreve}
+
+\section{Gli operatori logaritmico ed esponenziale}
+\label{p01:sec:logexp}
+% ==================================================================
+
+Lo stesso ragionamento vale per un elemento non lineare. Si prenda un bipolo in cui la corrente cresce esponenzialmente con la tensione ai suoi capi (figura~\ref{p01:fig:logexp}\,(b)),
+\begin{equation}
+  I = I_0\,e^{V/V_T}
+  \quad\Longleftrightarrow\quad
+  V = V_T \ln\!\left(\frac{I}{I_0}\right) ,
+  \label{p01:eq:bipolo}
+\end{equation}
+dove $I_0$ e $V_T$ sono due parametri del bipolo.%
+\footnote{Negli appunti la legge nella scatola ha l'esponente $-V/V_t$, che è corretto se $V$ indica la tensione d'uscita. Qui $V$ è la tensione ai capi del bipolo, $V = V^- - V_o$. Inoltre la curva è disegnata a partire dall'origine, mentre la~\eqref{p01:eq:bipolo} in $V = 0$ vale $I_0$. La differenza non si vede quando $I \gg I_0$.}
+In retroazione lo attraversa la corrente $I = V_1/R$, imposta come sempre dalla massa virtuale. L'uscita è la tensione che il bipolo deve avere per lasciarla passare,
+\begin{equation}
+  V_o = V^- - V_T \ln\!\left(\frac{I}{I_0}\right) = -V_T \ln\!\left(\frac{V_1}{R I_0}\right) ,
+  \label{p01:eq:log}
+\end{equation}
+ed è proporzionale al logaritmo dell'ingresso, purché $V_1$ sia positiva.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.7, transform shape]
+      \stadioinv{R, l=$R$}{generic, l=$I_0 e^{V/V_T}$}{$V_1$}
+    \end{circuitikz}
+    \caption{Operatore logaritmico.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=4.7cm, height=4.4cm, axis lines=middle, xmin=-0.5, xmax=3.9, ymin=-2, ymax=25,
+        xtick=\empty, ytick=\empty, xlabel={$V$}, ylabel={$I$},
+        xlabel style={anchor=north east, font=\small}, ylabel style={anchor=north west, font=\small}, clip=false]
+        \addplot[very thick, blu, domain=0:3.05, samples=60] {exp(x)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il bipolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.7, transform shape]
+      \stadioinv{generic, l=$I_0 e^{V/V_T}$}{R, l=$R_2$}{$V_1$}
+    \end{circuitikz}
+    \caption{Operatore esponenziale.}
+  \end{subfigure}
+  \caption{Un bipolo con caratteristica esponenziale in retroazione oppure in ingresso.}
+  \label{p01:fig:logexp}
+\end{figure}
+
+Scambiando i due elementi si ottiene l'operazione inversa (figura~\ref{p01:fig:logexp}\,(c)). Ora la tensione $V_1$ cade tutta sul bipolo, che decide la corrente, e la resistenza la converte in tensione,
+\begin{equation}
+  I_1 = I_0\,e^{V_1/V_T} ,
+  \qquad
+  V_o = V^- - R_2 I_2 = -R_2 I_0\,e^{V_1/V_T} .
+  \label{p01:eq:exp}
+\end{equation}
+Il punto debole di entrambi i circuiti è che $V_T$ e $I_0$ sono sì costanti rispetto al segnale, ma dipendono fortemente dalla temperatura.
+
+A che serve un logaritmo? Quando gli amplificatori si usavano per fare i calcoli, un amplificatore moltiplicatore non esisteva. Si sapeva però sommare, e una somma di logaritmi è il logaritmo di un prodotto,
+\begin{equation}
+  ab = \exp(\ln a + \ln b) .
+\end{equation}
+Due operatori logaritmici, un sommatore e un operatore esponenziale messi in fila moltiplicano due tensioni.
+
+\begin{notabreve}
+Un bipolo con questa legge è il diodo, che si studia più avanti. La sua $I_0$ cresce rapidamente con la temperatura, mentre $V_T = k_BT/q$ le è soltanto proporzionale. Seguendo i segni e i coefficienti nella catena del prodotto si trova $V_o = -\frac{R_2}{R^2 I_0}\,V_a V_b$, se il sommatore ha guadagno unitario. $V_T$ si è semplificata, $I_0$ no, e il moltiplicatore va quindi compensato in temperatura.
+\end{notabreve}
+
+\section{Il derivatore}
+\label{p01:sec:derivatore}
+% ==================================================================
+
+Se il condensatore in retroazione integra, spostandolo all'ingresso ci si aspetta l'operazione inversa. Il circuito è quello della figura~\ref{p01:fig:derivatore}\,(a), e il suo studio è stato lasciato come esercizio per casa. Si può ottenere un derivatore anche dall'integratore, sostituendo il condensatore con un induttore (figura~\ref{p01:fig:derivatore}\,(b)), ma con gli operazionali gli induttori si usano poco.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \stadioinv{C, l=$C$, i>_=$I_1$}{R, l=$R$, i>_=$I_2$}{$V_1$}
+    \end{circuitikz}
+    \caption{Condensatore in ingresso.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \stadioinv{R, l=$R$, i>_=$I_1$}{L, l=$L$, i>_=$I_2$}{$V_1$}
+    \end{circuitikz}
+    \caption{Induttore in retroazione.}
+  \end{subfigure}
+  \caption{Due modi di ottenere un derivatore.}
+  \label{p01:fig:derivatore}
+\end{figure}
+
+\begin{notabreve}
+Lo svolgimento segue la stessa strada. Nel circuito~(a) il condensatore ha ai suoi capi tutta la tensione $V_1$, quindi $I_1 = C\,\mathrm{d}V_1/\mathrm{d}t$, e questa corrente attraversa $R$. Nel circuito~(b) la corrente è $V_1/R$, e la tensione dell'induttore è proporzionale alla sua derivata. Si ha dunque
+\[
+  V_o = -RC\,\frac{\mathrm{d}V_1}{\mathrm{d}t}
+  \qquad\text{e}\qquad
+  V_o = -\frac{L}{R}\,\frac{\mathrm{d}V_1}{\mathrm{d}t} .
+\]
+\end{notabreve}
+
+\section{Stadi in cascata}
+\label{p01:sec:cascata}
+% ==================================================================
+
+L'uscita di uno stadio può fare da ingresso al successivo. Nella figura~\ref{p01:fig:cascata} due invertenti sono collegati uno dopo l'altro.%
+\footnote{Negli appunti le resistenze del secondo stadio non hanno nome nello schema e la formula finale è rimasta in sospeso. I nomi $R_3$ e $R_4$ sono quelli usati nella formula.}
+La resistenza d'uscita di un operazionale ideale è nulla, quindi il blocco evidenziato si presenta a ciò che lo segue come un generatore ideale di tensione, di valore $-V_1 R_2/R_1$. La sua tensione non cambia quando gli si collega $R_3$, e i guadagni si moltiplicano senza correzioni,
+\begin{equation}
+  V_o = \left(-\frac{R_2}{R_1}\right)\left(-\frac{R_4}{R_3}\right) V_1 = \frac{R_2}{R_1}\,\frac{R_4}{R_3}\,V_1 .
+  \label{p01:eq:cascata}
+\end{equation}
+Due inversioni si annullano e il guadagno complessivo è positivo.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.92, transform shape]
+    \fill[sabbia] (-5.0,-1.95) rectangle (1.95,2.3);
+    \draw (0,0) node[op amp](A){};
+    \coordinate (n) at ($(A.-)+(-0.5,0)$);
+    \coordinate (B) at (0,-1.6);
+    \coordinate (o) at ($(A.out)+(0.4,0)$);
+    \draw (A.-) -- (n) -- ++(0,1.1) coordinate(f) to[R, l=$R_2$] (f -| o) -- (o);
+    \draw (n) ++(-2.4,0) coordinate(S) to[R, l=$R_1$] (n);
+    \draw (S |- B) to[V, l=$V_1$, invert] (S);
+    \draw (A.+) -- ++(-0.5,0) coordinate(p) -- (p |- B);
+    \draw (A.out) -- (o);
+    \coordinate (n2) at ($(o)+(2.3,0)$);
+    \draw (o) to[R, l=$R_3$] (n2) -- ++(0.5,0) node[op amp, anchor=-](D){};
+    \coordinate (o2) at ($(D.out)+(0.4,0)$);
+    \draw (n2) -- ++(0,1.59) coordinate(f2) to[R, l=$R_4$] (f2 -| o2) -- (o2);
+    \draw (D.out) -- ($(o2)+(0.5,0)$) node[ocirc]{} node[right]{$V_o$};
+    \draw (D.+) -- ++(-0.5,0) coordinate(p2) -- (p2 |- B);
+    \draw (S |- B) -- ($(p2 |- B)+(1.2,0)$);
+    \fill (n) circle (1.5pt) (o) circle (1.5pt) (n2) circle (1.5pt) (o2) circle (1.5pt) (p |- B) circle (1.5pt) (p2 |- B) circle (1.5pt);
+  \end{circuitikz}
+  \caption{Due invertenti in cascata. Il blocco evidenziato equivale a un generatore ideale di tensione $-V_1 R_2/R_1$.}
+  \label{p01:fig:cascata}
+\end{figure}
+
+\section{Il non invertente e il buffer}
+\label{p01:sec:noninv}
+% ==================================================================
+
+\subsection{La configurazione non invertente}
+
+Un guadagno positivo si ottiene anche con un solo operazionale, applicando il segnale all'ingresso $+$ e lasciando la retroazione sul $-$ (figura~\ref{p01:fig:noninv}\,(a)). Le resistenze $R_1$ e $R_2$ formano un partitore, che riporta all'ingresso $-$ una frazione dell'uscita. Poiché i due ingressi hanno lo stesso potenziale,
+\begin{equation}
+  V_1 = \frac{R_1}{R_1 + R_2}\,V_o .
+  \label{p01:eq:partitore}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \draw (0,0) node[op amp, noinv input up](A){};
+      \coordinate (B) at (0,-3.2);
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \coordinate (n) at ($(A.-)+(-0.4,-0.8)$);
+      \draw (A.+) -- ++(-1.9,0) coordinate(S);
+      \draw (S |- B) to[V, l=$V_1$, invert] (S);
+      \draw (A.-) -| (n);
+      \draw (n) to[R, l_=$R_2$] (n -| o) -- (o);
+      \draw (n) to[R, l_=$R_1$] (n |- B);
+      \draw (A.out) -- ($(o)+(0.7,0)$) node[ocirc]{};
+      \draw (S |- B) -- ($(o |- B)+(0.7,0)$) node[ocirc]{};
+      \draw[tens] ($(o |- B)+(0.7,0.15)$) -- node[right]{$V_o$} ($(o)+(0.7,-0.15)$);
+      \fill (n) circle (1.5pt) (o) circle (1.5pt) (n |- B) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il partitore in retroazione.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.51\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \draw (0,0) node[op amp](A){};
+      \coordinate (T) at ($(A.-)+(-0.5,1.0)$);
+      \coordinate (o) at ($(A.out)+(0.4,0)$);
+      \draw (A.-) -| (T);
+      \draw (T) to[R, l_=$R_1$, i>^=$I_1$] ++(-2.5,0) coordinate(S) -- ++(0,-1.6) node[ground]{};
+      \draw (o) -- (T -| o) to[R, l_=$R_2$, i>^=$I_2$] (T);
+      \draw (A.out) -- ($(o)+(0.5,0)$) node[ocirc]{} node[right]{$V_o$};
+      \draw (A.+) -- ++(-0.5,0) coordinate(p);
+      \draw ($(p)+(0,-1.5)$) node[ground]{} to[V, l=$V_1$, invert] (p);
+      \fill (T) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Le correnti.}
+  \end{subfigure}
+  \caption{La configurazione non invertente, disegnata in due modi.}
+  \label{p01:fig:noninv}
+\end{figure}
+
+Allo stesso risultato si arriva seguendo le correnti, come nella figura~\ref{p01:fig:noninv}\,(b). Il circuito è identico a un invertente in cui la sorgente è stata spostata dall'estremo di $R_1$ all'ingresso $+$. Ora $V^- = V_1$, quindi in $R_1$ scorre verso massa la corrente
+\begin{equation}
+  I_1 = \frac{V_1}{R_1} = I_2 ,
+\end{equation}
+che arriva dall'uscita attraverso $R_2$. Da $V_o - V_1 = R_2 I_2$ si ricava
+\begin{equation}
+  V_o = V_1\,\frac{R_1 + R_2}{R_1} = V_1\left(1 + \frac{R_2}{R_1}\right) .
+  \label{p01:eq:noninv}
+\end{equation}
+
+\textbf{Esempio.} Con $R_2 = \SI{4}{\kilo\ohm}$, $R_1 = \SI{1}{\kilo\ohm}$ e $V_1 = \SI{2}{\volt}$ si ha $V_o = \SI{2}{\volt}\cdot(1+4) = \SI{10}{\volt}$.
+
+\subsection{Il buffer}
+
+Se nella~\eqref{p01:eq:noninv} si toglie $R_1$ e si riduce $R_2$ a un filo, il guadagno diventa uno e l'uscita ripete l'ingresso (figura~\ref{p01:fig:buffer}). Il circuito si chiama \emph{buffer}. Perché usarlo, quando due semplici fili darebbero anch'essi $V_o = V_1$?
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp, noinv input up](A){};
+    \coordinate (B) at (0,-1.9);
+    \coordinate (o) at ($(A.out)+(0.3,0)$);
+    \draw (A.+) -- ++(-1.7,0) coordinate(S);
+    \draw (S |- B) to[V, l=$V_1$, invert] (S);
+    \draw (A.-) -- ++(-0.4,0) -- ++(0,-0.8) coordinate(q) -- (q -| o) -- (o);
+    \draw (A.out) -- ($(o)+(0.7,0)$) node[ocirc]{};
+    \draw (S |- B) -- ($(o |- B)+(0.7,0)$) node[ocirc]{};
+    \draw[tens] ($(o |- B)+(0.7,0.15)$) -- node[right]{$V_o$} ($(o)+(0.7,-0.15)$);
+    \fill (o) circle (1.5pt);
+  \end{circuitikz}
+  \caption{Il buffer, un non invertente con guadagno unitario.}
+  \label{p01:fig:buffer}
+\end{figure}
+
+La differenza sta nell'impedenza che la sorgente si trova davanti. L'ingresso del buffer ha impedenza infinita. Con due fili la sorgente vede direttamente il carico, qualunque esso sia.%
+\footnote{Negli appunti, per i semplici fili, l'impedenza d'ingresso è indicata come nulla. È nulla la resistenza del filo, ma la sorgente vede ciò che c'è all'altro capo.}
+Con due invertenti in cascata a guadagno $-1$, che pure danno in tutto un guadagno unitario, vede la resistenza $R$ d'ingresso del primo stadio. Una sorgente reale ha sempre una resistenza interna, e se deve fornire corrente ne perde una parte della tensione proprio lì. Il buffer non le fa scorrere corrente, quindi ne riporta in uscita la tensione intera, e la corrente che serve al carico la mette l'operazionale.
+
+\begin{notabreve}
+Si prenda una sorgente da \SI{1}{\volt} con resistenza interna di \SI{10}{\kilo\ohm}, e un carico di \SI{1}{\kilo\ohm}. Collegati con due fili formano un partitore, e al carico arrivano circa \SI{91}{\milli\volt}. Con il buffer in mezzo il carico riceve tutto il volt.
+\end{notabreve}
+
+\section{L'amplificatore differenziale}
+\label{p01:sec:differenziale}
+% ==================================================================
+
+Un operazionale da solo amplifica già la differenza fra i suoi ingressi, ma con un guadagno infinito. Per avere una differenza moltiplicata per un numero scelto da noi si usano insieme i due ingressi, come nella figura~\ref{p01:fig:differenziale}. La tensione $V_1$ segue la strada dell'invertente, $V_2$ quella del non invertente, ridotta prima dal partitore $R_3$, $R_4$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp](A){};
+    \coordinate (T) at ($(A.-)+(-0.5,1.0)$);
+    \coordinate (o) at ($(A.out)+(0.4,0)$);
+    \coordinate (B) at (0,-2.4);
+    \coordinate (S) at ($(T)+(-3.9,0)$);
+    \draw (A.-) -| (T);
+    \draw (S) to[R, l=$R_1$, i>_=$I_1$] (T);
+    \draw (T) to[R, l=$R_2$, i>_=$I_2$] (T -| o) -- (o);
+    \draw (S |- B) to[V, l=$V_1$, invert] (S);
+    \draw (A.+) -- ++(-0.5,0) coordinate(p);
+    \draw (p) to[R, l=$R_4$] (p |- B);
+    \draw (p) ++(-1.9,0) coordinate(s2) to[R, l=$R_3$] (p);
+    \draw (s2 |- B) to[V, l=$V_2$, invert] (s2);
+    \draw (S |- B) -- ($(o |- B)+(0.7,0)$) node[ocirc]{};
+    \draw (A.out) -- ($(o)+(0.7,0)$) node[ocirc]{};
+    \draw[tens] ($(o |- B)+(0.7,0.15)$) -- node[right]{$V_o$} ($(o)+(0.7,-0.15)$);
+    \fill (T) circle (1.5pt) (o) circle (1.5pt) (p) circle (1.5pt) (p |- B) circle (1.5pt) (s2 |- B) circle (1.5pt);
+  \end{circuitikz}
+  \caption{L'amplificatore differenziale.}
+  \label{p01:fig:differenziale}
+\end{figure}
+
+Nell'ingresso $+$ non entra corrente, quindi $R_3$ e $R_4$ sono in serie e
+\begin{equation}
+  V^- = V^+ = R_4 I_4 = \frac{R_4}{R_3 + R_4}\,V_2 .
+\end{equation}
+La corrente in $R_1$ prosegue in $R_2$,
+\begin{equation}
+  I_1 = \frac{V_1 - V^-}{R_1} = \frac{1}{R_1}\left(V_1 - \frac{R_4}{R_3+R_4}\,V_2\right) = I_2 ,
+\end{equation}
+e da $V^- - V_o = R_2 I_2$ segue
+\begin{align}
+  V_o = V^- - R_2 I_2
+  &= \frac{R_4}{R_3+R_4}\,V_2 - \frac{R_2}{R_1}\left(V_1 - \frac{R_4}{R_3+R_4}\,V_2\right) \notag\\
+  &= \frac{R_4}{R_3+R_4}\left(1 + \frac{R_2}{R_1}\right)V_2 - \frac{R_2}{R_1}\,V_1 .
+  \label{p01:eq:diff-generale}
+\end{align}
+Così com'è, il circuito pesa $V_1$ e $V_2$ in modo diverso. Per capire quando i pesi coincidono si divide per $R_3$ sopra e sotto,
+\begin{equation}
+  V_o = \frac{1 + \dfrac{R_2}{R_1}}{1 + \dfrac{R_4}{R_3}}\;\frac{R_4}{R_3}\,V_2 - \frac{R_2}{R_1}\,V_1 .
+\end{equation}
+Se i due rapporti sono uguali la prima frazione vale uno, e resta la differenza cercata,
+\begin{equation}
+  \frac{R_2}{R_1} = \frac{R_4}{R_3}
+  \quad\Longrightarrow\quad
+  V_o = \frac{R_2}{R_1}\,(V_2 - V_1) .
+  \label{p01:eq:differenziale}
+\end{equation}
+
+\begin{notabreve}
+Se la condizione sui rapporti non è rispettata esattamente, due ingressi uguali non danno zero in uscita, e ricompare il guadagno di modo comune $A_c$ della~\eqref{p01:eq:reale}, anche con un operazionale perfetto.
+\end{notabreve}
+
+\subsection{Un esercizio di ripasso}
+
+Dopo il differenziale è stato assegnato per casa un esercizio sulle reti lineari, senza operazionali, quello della figura~\ref{p01:fig:esercizio}\,(a). I dati sono $V_1 = \SI{6}{\volt}$, $V_2 = \SI{4}{\volt}$, $R_1 = R_2 = \SI{20}{\kilo\ohm}$, $R_3 = \SI{89}{\kilo\ohm}$, $R_4 = \SI{1}{\kilo\ohm}$. Negli appunti è svolto fino a trovare la tensione del nodo $N$, la corrente in $R_2$ e la tensione su $R_4$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \draw (0,0) coordinate(b) to[V, l_=$V_2$, invert] (0,1.6) coordinate(m) to[V, l_=$V_1$, invert] (0,3.2) coordinate(t);
+      \draw (t) to[R, l=$R_1$] (2.6,3.2) -- (2.6,1.6) coordinate(N) to[R, l_=$R_2$] (2.6,0) -- (b);
+      \draw (m) -- ++(-0.9,0) node[ground]{};
+      \draw (N) to[R, l=$R_3$] ++(2.3,0) to[R, l=$R_4$] ++(0,-1.5) node[ground]{};
+      \fill (m) circle (1.5pt) (N) circle (1.5pt);
+      \node[nodo, above left] at (t) {\SI{6}{\volt}};
+      \node[nodo, above left] at (m) {\SI{0}{\volt}};
+      \node[nodo, below left] at (b) {\SI{-4}{\volt}};
+      \node[nodo, above right] at (N) {$N$};
+    \end{circuitikz}
+    \caption{Il circuito assegnato.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \draw (0,0) to[V, l=$V_1$, invert] (0,3.2) to[R, l=$R_1$] (2.6,3.2) coordinate(N);
+      \draw (N) to[R, l_=$R_2$] (2.6,1.6) to[V, l_=$V_2$, invert] (2.6,0);
+      \draw (N) -- (4.9,3.2) to[R, l=$R_3$] (4.9,1.6) to[R, l=$R_4$] (4.9,0) -- (0,0);
+      \fill (N) circle (1.5pt) (2.6,0) circle (1.5pt);
+      \node[nodo, above] at (N) {$N$};
+    \end{circuitikz}
+    \caption{Ridisegnato con la massa in basso.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \draw (0,0) to[I, l=$\frac{V_1}{R_1}$] (0,2.2) -- (6.6,2.2);
+      \draw (1.6,2.2) to[R, l=$R_1$] (1.6,0);
+      \draw (3.5,2.2) to[I, l_=$\frac{V_2}{R_2}$] (3.5,0);
+      \draw (4.6,2.2) to[R, l=$R_2$] (4.6,0);
+      \draw (6.6,2.2) to[R, l=$R_3+R_4$] (6.6,0) -- (0,0);
+      \foreach \x in {1.6,3.5,4.6} \fill (\x,2.2) circle (1.5pt) (\x,0) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Con i generatori di corrente equivalenti.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape]
+      \draw (0,0) to[I, l=$I_S$] (0,2.2) -- (2.0,2.2) to[R, l=$R_P$] (2.0,0) -- (0,0);
+      \node[nodo, above] at (2.0,2.2) {\SI{0.9}{\volt}};
+      \fill (2.0,2.2) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il circuito ridotto.}
+  \end{subfigure}
+  \caption{L'esercizio per casa e i passaggi che lo riducono a una sola maglia.}
+  \label{p01:fig:esercizio}
+\end{figure}
+
+La massa è fra i due generatori, quindi il polo superiore di $V_1$ è a \SI{6}{\volt} e quello inferiore di $V_2$ a \SI{-4}{\volt}. Portando la massa in basso si vede meglio che il circuito è fatto di tre rami in parallelo fra il nodo $N$ e massa (figura~\ref{p01:fig:esercizio}\,(b)). I primi due contengono un generatore di tensione in serie a una resistenza, e si possono sostituire con un generatore di corrente in parallelo alla stessa resistenza (figura~\ref{p01:fig:esercizio}\,(c)). Il secondo ha verso opposto al primo, perché $V_2$ tira il nodo verso il basso. A questo punto tutto è in parallelo e si riduce a un generatore e a una resistenza,
+\begin{align}
+  I_S &= \frac{V_1}{R_1} - \frac{V_2}{R_2} = \SI{300}{\micro\ampere} - \SI{200}{\micro\ampere} = \SI{100}{\micro\ampere} , \\
+  \frac{1}{R_P} &= \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3+R_4}
+  \quad\Longrightarrow\quad R_P = \SI{9}{\kilo\ohm} ,
+\end{align}
+e la tensione del nodo è $\Delta V = R_P I_S = \SI{0.9}{\volt}$.
+
+Con questo valore si torna al circuito di partenza. Ai capi di $R_2$ ci sono $\Delta V + V_2 = \SI{4.9}{\volt}$, quindi vi scorrono $\SI{4.9}{\volt}/\SI{20}{\kilo\ohm} = \SI{245}{\micro\ampere}$. Nel ramo di $R_3$ e $R_4$, che in tutto vale \SI{90}{\kilo\ohm}, scorrono \SI{10}{\micro\ampere}, e su $R_4$ cade%
+\footnote{Negli appunti questa tensione è chiamata $V_2$, un nome già usato per il generatore.}
+\begin{equation}
+  V_{R4} = \SI{1}{\kilo\ohm}\cdot\SI{10}{\micro\ampere} = \SI{10}{\milli\volt} .
+\end{equation}
+
+\begin{notabreve}
+Il bilancio al nodo conferma i conti. In $R_1$ scorrono $(\SI{6}{\volt}-\SI{0.9}{\volt})/\SI{20}{\kilo\ohm} = \SI{255}{\micro\ampere}$, esattamente la somma dei \SI{245}{\micro\ampere} di $R_2$ e dei \SI{10}{\micro\ampere} di $R_3$.
+\end{notabreve}
+
+\section{L'amplificatore da strumentazione}
+\label{p01:sec:strumentazione}
+% ==================================================================
+
+\subsection{La resistenza interna delle sorgenti}
+
+Si torni a una sorgente reale, con la sua resistenza interna. Collegata a un invertente (figura~\ref{p01:fig:rs}\,(a)), questa resistenza si trova in serie a $R_1$ e si somma a essa, abbassando il guadagno di una quantità che di solito non si conosce. Il rimedio è già stato visto, perché con un buffer (figura~\ref{p01:fig:rs}\,(b)) nella sorgente non scorre corrente e la sua resistenza non ha effetto. Il differenziale ha lo stesso difetto dell'invertente (figura~\ref{p01:fig:rs}\,(c)), perché la corrente che attraversa $R_1$ e $R_3$ viene dalla sorgente e la resistenza interna si aggiunge a esse.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.35\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.72, transform shape]
+      \draw (0,0) node[op amp](A){};
+      \coordinate (T) at ($(A.-)+(-0.5,0.8)$);
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \draw (A.-) -| (T);
+      \draw (T) ++(-2.0,0) coordinate(S) to[R, l=$R_1$] (T);
+      \draw (T) to[R, l=$R_2$] (T -| o) -- (o);
+      \draw (S) to[R] ++(0,-1.4) coordinate(k);
+      \draw ($(k)+(0,-1.3)$) node[ground]{} to[V, invert] (k);
+      \draw (A.+) -- ++(-0.5,0) -- ++(0,-0.6) node[ground]{};
+      \draw (A.out) -- ($(o)+(0.4,0)$) node[ocirc]{};
+      \fill (T) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Invertente.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.27\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.72, transform shape]
+      \draw (0,0) node[op amp](A){};
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \draw (A.-) -- ++(-0.4,0) -- ++(0,0.8) coordinate(q) -- (q -| o) -- (o);
+      \draw (A.+) -- ++(-0.4,0) coordinate(S) to[R] ++(0,-1.4) coordinate(k);
+      \draw ($(k)+(0,-1.3)$) node[ground]{} to[V, invert] (k);
+      \draw (A.out) -- ($(o)+(0.4,0)$) node[ocirc]{};
+      \fill (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Buffer.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.72, transform shape]
+      \draw (0,0) node[op amp](A){};
+      \coordinate (T) at ($(A.-)+(-0.5,0.8)$);
+      \coordinate (o) at ($(A.out)+(0.3,0)$);
+      \draw (A.-) -| (T);
+      \draw (T) ++(-2.0,0) coordinate(S) to[R, l=$R_1$] (T);
+      \draw (T) to[R, l=$R_2$] (T -| o) -- (o);
+      \draw (A.+) -- ++(-0.5,0) coordinate(p);
+      \draw (S) to[R] ++(0,-1.25) coordinate(k);
+      \draw ($(k)+(0,-1.25)$) coordinate(e) to[V, invert] (k);
+      \draw (e) to[R, l_=$R_3$] (e -| p) coordinate(w) -- (p);
+      \draw (w) to[R, l=$R_4$] ++(0,-1.3) node[ground]{};
+      \draw (A.out) -- ($(o)+(0.4,0)$) node[ocirc]{};
+      \fill (T) circle (1.5pt) (o) circle (1.5pt) (w) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Differenziale.}
+  \end{subfigure}
+  \caption{La resistenza interna della sorgente, disegnata sopra il generatore, nei circuiti già visti.}
+  \label{p01:fig:rs}
+\end{figure}
+
+La cura è la stessa, un buffer su ciascun ingresso (figura~\ref{p01:fig:due-buffer}). Il circuito che ne risulta funziona, ma richiede ancora che $R_4/R_3 = R_2/R_1$. Per cambiare il guadagno bisogna quindi modificare due resistenze insieme, tenendo uguali i due rapporti. Da questa scomodità nasce l'amplificatore da strumentazione, in inglese \emph{instrumentation amplifier}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,1.6) node[op amp, noinv input up](U){};
+    \draw (0,-1.6) node[op amp, noinv input up](L){};
+    \foreach \a in {U,L} {
+      \draw (\a.-) -- ++(-0.3,0) -- ++(0,-0.65) coordinate(q) -- (q -| \a.out) -- (\a.out);
+      \fill (\a.out) circle (1.5pt);
+    }
+    \draw (U.+) -- ++(-1.9,0) coordinate(a) to[R] ++(0,-1.3) coordinate(k);
+    \draw ($(k)+(0,-1.3)$) node[ground]{} to[V, l=$V_1$, invert] (k);
+    \draw (L.+) -- ++(-0.9,0) coordinate(b) to[R] ++(0,-1.3) coordinate(j);
+    \draw ($(j)+(0,-1.3)$) node[ground]{} to[V, l=$V_2$, invert] (j);
+    \draw (6.0,0) node[op amp](D){};
+    \coordinate (c) at ($(D.-)+(-0.5,0)$);
+    \coordinate (d) at ($(D.+)+(-0.5,0)$);
+    \coordinate (o) at ($(D.out)+(0.4,0)$);
+    \draw (D.-) -- (c) -- (c |- U.out) coordinate(ct);
+    \draw (D.+) -- (d) -- (d |- L.out) coordinate(dt);
+    \draw (U.out) to[R, l=$R_1$] (ct) to[R, l=$R_2$] (ct -| o) -- (o);
+    \draw (L.out) to[R, l=$R_3$] (dt) to[R, l=$R_4$] ++(0,-1.5) node[ground]{};
+    \draw (D.out) -- ($(o)+(0.5,0)$) node[ocirc]{} node[right]{$V_o$};
+    \fill (ct) circle (1.5pt) (dt) circle (1.5pt) (o) circle (1.5pt);
+  \end{circuitikz}
+  \caption{Il differenziale preceduto da due buffer.}
+  \label{p01:fig:due-buffer}
+\end{figure}
+
+\subsection{Il primo stadio}
+
+I due buffer si sostituiscono con due non invertenti, le cui reti di retroazione non finiscono a massa e sono unite fra loro dalla resistenza $R_5$ (figura~\ref{p01:fig:strum}\,(a)). Le sorgenti restano collegate agli ingressi $+$, quindi non erogano corrente.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.39\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,2.1) node[op amp, noinv input up](U){};
+      \draw (0,-2.1) node[op amp](L){};
+      \coordinate (n1) at ($(U.-)+(-0.4,-0.8)$);
+      \coordinate (n2) at ($(L.-)+(-0.4,0.8)$);
+      \coordinate (o1) at ($(U.out)+(0.3,0)$);
+      \coordinate (o2) at ($(L.out)+(0.3,0)$);
+      \draw (U.-) -| (n1) to[R, l=$R_5$] (n2) |- (L.-);
+      \draw (n1) to[R, l_=$R_6$] (n1 -| o1) -- (o1);
+      \draw (n2) to[R, l=$R_7$] (n2 -| o2) -- (o2);
+      \draw (U.out) -- ($(o1)+(0.6,0)$) node[ocirc]{} coordinate(e1);
+      \draw (L.out) -- ($(o2)+(0.6,0)$) node[ocirc]{} coordinate(e2);
+      \draw[tens] ($(e2)+(0,0.15)$) -- node[right]{$V_{o1}$} ($(e1)+(0,-0.15)$);
+      \draw (U.+) -- ++(-1.9,0) to[R] ++(0,-1.3) coordinate(k);
+      \draw ($(k)+(0,-1.3)$) node[ground]{} to[V, l=$V_1$, invert] (k);
+      \draw (L.+) -- ++(-1.9,0) to[R] ++(0,-1.3) coordinate(j);
+      \draw ($(j)+(0,-1.3)$) node[ground]{} to[V, l=$V_2$, invert] (j);
+      \node[nodo, left] at (n1) {$V_1$};
+      \node[nodo, left] at (n2) {$V_2$};
+      \fill (n1) circle (1.5pt) (n2) circle (1.5pt) (o1) circle (1.5pt) (o2) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il primo stadio.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,2.1) node[op amp, noinv input up](U){};
+      \draw (0,-2.1) node[op amp](L){};
+      \coordinate (n1) at ($(U.-)+(-0.4,-0.8)$);
+      \coordinate (n2) at ($(L.-)+(-0.4,0.8)$);
+      \coordinate (o1) at ($(U.out)+(0.3,0)$);
+      \coordinate (o2) at ($(L.out)+(0.3,0)$);
+      \draw (U.-) -| (n1) to[R, l=$R_5$] (n2) |- (L.-);
+      \draw (n1) to[R, l_=$R_6$] (n1 -| o1) -- (o1);
+      \draw (n2) to[R, l=$R_7$] (n2 -| o2) -- (o2);
+      \draw (U.+) -- ++(-1.9,0) to[R] ++(0,-1.3) coordinate(k);
+      \draw ($(k)+(0,-1.3)$) node[ground]{} to[V, l=$V_1$, invert] (k);
+      \draw (L.+) -- ++(-1.9,0) to[R] ++(0,-1.3) coordinate(j);
+      \draw ($(j)+(0,-1.3)$) node[ground]{} to[V, l=$V_2$, invert] (j);
+      \draw[tens] ($(o2)+(0.5,0.15)$) -- node[right]{$V_{o1}$} ($(o1)+(0.5,-0.15)$);
+      \draw (5.4,0) node[op amp](D){};
+      \coordinate (c) at ($(D.-)+(-0.5,0)$);
+      \coordinate (d) at ($(D.+)+(-0.5,0)$);
+      \coordinate (o) at ($(D.out)+(0.4,0)$);
+      \draw (D.-) -- (c) -- (c |- U.out) coordinate(ct);
+      \draw (D.+) -- (d) -- (d |- L.out) coordinate(dt);
+      \draw (U.out) -- (o1) to[R, l=$R$] (ct) to[R, l=$R$] (ct -| o) -- (o);
+      \draw (L.out) -- (o2) to[R, l_=$R$] (dt) to[R, l_=$R$] (dt -| o) -- ++(0,-0.4) node[ground]{};
+      \draw (D.out) -- ($(o)+(0.4,0)$) node[ocirc]{} node[right]{$V_{o2}$};
+      \fill (n1) circle (1.5pt) (n2) circle (1.5pt) (o1) circle (1.5pt) (o2) circle (1.5pt) (ct) circle (1.5pt) (dt) circle (1.5pt) (o) circle (1.5pt);
+    \end{circuitikz}
+    \caption{Il circuito completo.}
+  \end{subfigure}
+  \caption{L'amplificatore da strumentazione.}
+  \label{p01:fig:strum}
+\end{figure}
+
+Ogni operazionale porta il proprio ingresso $-$ al potenziale del $+$, quindi gli estremi di $R_5$ sono a $V_1$ e a $V_2$, e la corrente che vi scorre è decisa soltanto dalle sorgenti,
+\begin{equation}
+  I_5 = \frac{V_1 - V_2}{R_5} .
+\end{equation}
+Negli ingressi non entra nulla, e la stessa corrente deve attraversare anche $R_6$ e $R_7$,
+\begin{equation}
+  V_6 = R_6 I_6 = R_6 I_5 ,
+  \qquad
+  V_7 = R_7 I_7 = R_7 I_5 .
+\end{equation}
+Dall'uscita superiore a quella inferiore ci sono quindi tre resistenze in serie percorse dalla stessa corrente,
+\begin{equation}
+  V_{o1} = (R_5 + R_6 + R_7)\,I_5 = \frac{R_5+R_6+R_7}{R_5}\,(V_1 - V_2) .
+  \label{p01:eq:vo1}
+\end{equation}
+È un amplificatore differenziale%
+\footnote{Negli appunti c'è scritto «amplificatore operazionale». Il guadagno però è finito e fissato dalle resistenze.}
+con guadagno
+\begin{equation}
+  A_d = 1 + \frac{R_6 + R_7}{R_5} ,
+  \label{p01:eq:ad-strum}
+\end{equation}
+che si regola cambiando la sola $R_5$, senza nessuna condizione sui rapporti.
+
+\subsection{Il riferimento a massa}
+
+La tensione $V_{o1}$ è presa fra due uscite, e nessuna delle due è a massa. Per averne una riferita a massa si aggiunge un differenziale con quattro resistenze uguali (figura~\ref{p01:fig:strum}\,(b)). La condizione sui rapporti c'è ancora, ma ora il secondo stadio ha guadagno unitario e non va più toccato. Il guadagno si regola tutto nel primo.
+
+\begin{notabreve}
+Negli appunti $V_{o2}$ è disegnata ma non calcolata. L'uscita superiore del primo stadio va al ramo invertente del secondo, quindi dalla~\eqref{p01:eq:differenziale} si ha $V_{o2} = -V_{o1}$, cioè
+\[
+  V_{o2} = \left(1 + \frac{R_6+R_7}{R_5}\right)(V_2 - V_1) .
+\]
+Un segnale di modo comune non fa scorrere corrente in $R_5$. Il primo stadio lo lascia passare con guadagno uno mentre amplifica la differenza, e il secondo ha così un compito più facile nel cancellarlo.
+\end{notabreve}
+
+\section{La rete a T in retroazione}
+\label{p01:sec:retet}
+% ==================================================================
+
+L'ultimo circuito è un invertente in cui la resistenza di retroazione è sostituita da tre resistenze disposte a T (figura~\ref{p01:fig:retet}). Lo si risolve seguendo la corrente dalla sorgente all'uscita, un nodo alla volta.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[op amp](A){};
+    \coordinate (T) at ($(A.-)+(-0.5,1.0)$);
+    \coordinate (S) at ($(T)+(-2.6,0)$);
+    \coordinate (X) at ($(T)+(2.4,0)$);
+    \coordinate (o) at ($(X |- A.out)+(2.4,0)$);
+    \coordinate (B) at (0,-1.8);
+    \draw (A.-) -| (T);
+    \draw (S) to[R, l=$R_1$, i>_=$I_1$] (T);
+    \draw (T) to[R, l=$R_2$, i>_=$I_2$] (X);
+    \draw (X) to[R, l_=$R_3$, i>_=$I_3$] ++(0,2.4) node[ground, yscale=-1]{};
+    \draw (X) to[R, l=$R_4$, i>_=$I_4$] (X -| o) -- (o);
+    \draw (S |- B) to[V, l=$V_1$, invert] (S);
+    \draw (A.+) -- ++(-0.5,0) coordinate(p) -- (p |- B) node[ground]{};
+    \draw (S |- B) -- ($(o |- B)+(0.8,0)$) node[ocirc]{};
+    \draw (A.out) -- ($(o)+(0.8,0)$) node[ocirc]{};
+    \draw[tens] ($(o |- B)+(0.8,0.15)$) -- node[right]{$V_o$} ($(o)+(0.8,-0.15)$);
+    \fill (T) circle (1.5pt) (X) circle (1.5pt) (o) circle (1.5pt) (p |- B) circle (1.5pt);
+    \node[nodo, above left, xshift=-1mm] at (X) {$V_3$};
+  \end{circuitikz}
+  \caption{Invertente con rete a T in retroazione. $V_3$ è il potenziale del nodo centrale della T.}
+  \label{p01:fig:retet}
+\end{figure}
+
+Fino al nodo centrale il circuito è un invertente qualsiasi,
+\begin{equation}
+  I_1 = \frac{V_1}{R_1} = I_2 ,
+  \qquad
+  V_3 = -R_2 I_2 = -\frac{R_2}{R_1}\,V_1 .
+\end{equation}
+Il potenziale $V_3$ è negativo, quindi la corrente di $R_3$ va in realtà da massa verso il nodo. Con il verso della figura è negativa,
+\begin{equation}
+  I_3 = \frac{V_3}{R_3} = -\frac{R_2}{R_3}\,I_1 = -\frac{R_2}{R_1 R_3}\,V_1 ,
+  \label{p01:eq:i3}
+\end{equation}
+e si aggiunge a quella che arriva da $R_2$,
+\begin{equation}
+  I_4 = I_2 - I_3 = I_1\left(1 + \frac{R_2}{R_3}\right) = V_1\,\frac{R_2+R_3}{R_1 R_3} .
+  \label{p01:eq:i4}
+\end{equation}
+L'uscita è quindi
+\begin{equation}
+  V_o = V_3 - R_4 I_4
+      = -\left[\frac{R_2}{R_1} + \frac{R_4}{R_1}\left(1 + \frac{R_2}{R_3}\right)\right] V_1 .
+  \label{p01:eq:retet}
+\end{equation}
+
+Il primo termine è il guadagno del solito invertente. Il secondo contiene il fattore $1 + R_2/R_3$, che con una $R_3$ piccola diventa grande. Si amplifica molto la tensione facendo passare correnti basse nella sorgente.%
+\footnote{Negli appunti si parla di correnti basse in generale. È bassa la corrente in $R_1$ e $R_2$, mentre in $R_3$ e $R_4$ ne scorre una mille volte maggiore, fornita dall'operazionale.}
+
+\textbf{Esempio.} Con $R_1 = R_2 = \SI{10}{\mega\ohm}$, $R_3 = \SI{10}{\kilo\ohm}$ e $R_4 = \SI{100}{\kilo\ohm}$ il guadagno è
+\[
+  \frac{V_o}{V_1} = -1 - \frac{\SI{100}{\kilo\ohm}}{\SI{10}{\mega\ohm}}\left(1 + \frac{\SI{10}{\mega\ohm}}{\SI{10}{\kilo\ohm}}\right)
+  = -1 - \frac{10^5}{10^7}\left(1 + \frac{10^7}{10^4}\right) \simeq -11 .
+\]
+Alla sorgente si chiedono soltanto \SI{0.1}{\micro\ampere} per ogni volt.
+
+\begin{notabreve}
+Il vantaggio si vede confrontando questo circuito con un invertente semplice. A parità di $R_1$ e di guadagno servirebbe una sola resistenza di retroazione da \SI{110}{\mega\ohm}, un valore difficile da realizzare con precisione. La rete a T ottiene lo stesso effetto con resistenze più comuni. L'uscita è collegata al nodo centrale da un partitore che ne riporta indietro circa un undicesimo, e per portare il nodo alla tensione $V_3$ l'uscita deve essere circa undici volte più grande.
+\end{notabreve}
+
+Poiché $I_3$ è proporzionale a $V_1$, negli appunti accanto alla~\eqref{p01:eq:i3} c'è una domanda. Si potrebbe usare questo ramo come generatore di corrente?
+
+\begin{notabreve}
+Un generatore di corrente deve dare una corrente che non dipende dal carico. Se il carico è al posto di $R_3$ la risposta è no, perché ai suoi capi c'è la tensione fissa $V_3$ e la corrente cambia con $R_3$. Il ramo adatto è quello di $R_4$. Nella~\eqref{p01:eq:i4} $R_4$ non compare, quindi un carico messo in quel punto è attraversato dalla corrente $V_1(R_2+R_3)/(R_1R_3)$ qualunque sia la sua resistenza, finché l'operazionale non satura. Il carico non ha però nessun morsetto a massa.
+\end{notabreve}

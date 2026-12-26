@@ -1,0 +1,801 @@
+% Segnali e reti lineari (lezioni precedenti al 29 ottobre 2026).
+% Fonte: Lezioni/Prima_del_29_ottobre/Lezione.pdf, p. 7 e 8.
+% Verifica e risposte di Marco in verifica_pre_03.md e stato_pre_03.json.
+% Le macro definite qui restano locali al capitolo.
+
+\lezione{Prima del 29 ottobre 2026}{Segnali e reti lineari}
+
+\ctikzset{bipoles/length=1.1cm}
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rect}{\operatorname{rect}}
+\newcommand{\Fou}[1]{\mathcal{F}\{#1\}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+
+\tikzset{
+  guida/.style={thin, grigio, dashed},
+  quota/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin},
+  freccia/.style={-{Stealth[length=2.4mm]}, very thick},
+}
+% aggiunte del redattore: in corsivo nel testo, senza riquadro
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+
+% funzioni usate nei grafici: sen(pi x)/(pi x), e la risposta di prova
+% h(t) = 2,25 t exp(-1,5 t), di area 1, con il suo integrale (risposta al gradino)
+\pgfkeys{/pgf/declare function={
+  seincard(\x)=less(abs(\x),0.01)+(1-less(abs(\x),0.01))*sin(180*\x)/(3.14159265*\x+less(abs(\x),0.01));
+  hprova(\x)=2.25*max(\x,0)*exp(-1.5*max(\x,0));
+  gprova(\x)=1-(1+1.5*max(\x,0))*exp(-1.5*max(\x,0));
+}}
+
+\pgfplotsset{
+  onda/.style={scale only axis, width=5.6cm, height=2.5cm, axis lines=middle, clip=false,
+    xtick=\empty, ytick=\empty, samples=241,
+    ticklabel style={font=\scriptsize},
+    /pgf/number format/use comma,
+    xlabel={$t$}, xlabel style={font=\small, anchor=west, at={(rel axis cs:1,0)}},
+    ylabel style={font=\small, anchor=south}},
+  segnale/.style={thick, blu, no marks},
+  uscita/.style={very thick, verde, no marks},
+  inviluppo/.style={thin, grigio, dashed, no marks},
+  righe/.style={ycomb, thick, blu, mark=*, mark size=1.1pt},
+}
+
+Nei due capitoli precedenti i segnali erano tensioni costanti, sinusoidi, onde quadre o triangolari, e di ciascuno si seguiva l'andamento istante per istante. Un segnale si può descrivere anche in un altro modo, dicendo di quali sinusoidi è fatto. Il vantaggio si vede quando il segnale attraversa una rete, perché una rete lineare tratta ogni sinusoide per conto suo, senza badare alle altre.
+
+\section{Che cos'è un segnale}
+\label{p03:sec:segnale}
+% ==================================================================
+
+Un \emph{segnale} è la variazione di una grandezza elettrica dovuta a una grandezza fisica esterna.%
+\footnote{Negli appunti la variazione è «dovuta ad un altro segnale fisico esterno», e la parola da definire compare anche nella definizione.}
+È ciò che esce dal trasduttore della figura~\ref{p01:fig:catena}. L'esempio più semplice è la sinusoide (figura~\ref{p03:fig:sinusoide}),
+\begin{equation}
+  x(t) = \cos(\omega t - \theta) = \cos\bigl(\omega(t-t_0)\bigr) ,
+  \qquad \theta = \omega t_0 .
+  \label{p03:eq:sinusoide}
+\end{equation}
+La stessa traslazione si può leggere come un angolo, la fase $\theta$, oppure come un tempo, il ritardo $t_0$.%
+\footnote{Negli appunti la fase è indicata con $\tau$, che più avanti è la durata di un impulso.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=6cm, height=2.4cm, xmin=0, xmax=1.12, ymin=-1.2, ymax=1.35, ylabel={$x(t)$},
+      xlabel style={at={(axis cs:1.12,0)}}, ylabel style={at={(axis cs:0,1.35)}}]
+      \addplot[segnale, domain=0:1] {sin(360*x)};
+      \draw[guida] (axis cs:0.25,1) -- (axis cs:0.25,0) node[below, font=\scriptsize, black]{$t_0$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Un periodo di sinusoide. Il massimo, che per $\cos\omega t$ sarebbe in $t = 0$, cade in $t_0$.}
+  \label{p03:fig:sinusoide}
+\end{figure}
+
+La formula di Eulero permette di scriverla come somma di due esponenziali,
+\begin{equation}
+  \cos(\omega t - \theta) = \tfrac12\,\e^{\,j(\omega t-\theta)} + \tfrac12\,\e^{-j(\omega t-\theta)} ,
+  \label{p03:eq:eulero}
+\end{equation}
+cioè di due vettori lunghi $\frac12$ che ruotano nel piano complesso alla stessa velocità, in versi opposti. In ogni istante le loro parti immaginarie si cancellano, e resta un numero reale. Il secondo vettore ruota con pulsazione $-\omega$, e questo è il significato delle frequenze negative che si incontrano negli spettri.
+
+Un segnale è \emph{periodico} se esiste un tempo $T_0$ tale che
+\begin{equation}
+  x(t) = x(t+T_0) \qquad \text{per ogni } t .
+\end{equation}
+Al periodo $T_0$ corrispondono la frequenza $f_0 = 1/T_0$ e la pulsazione $\omega_0 = 2\pi f_0$.%
+\footnote{Negli appunti il periodo è indicato anche con $T$ e con $t_0$. Qui $T_0$ è sempre un periodo, $t_0$ un ritardo e $T$ la durata di un rettangolo.}
+
+\section{La serie di Fourier}
+\label{p03:sec:serie}
+% ==================================================================
+
+Un segnale periodico si può scrivere come somma di infiniti termini sinusoidali,%
+\footnote{Negli appunti questo vale per un segnale periodico «qualsiasi esso sia». In matematica servono alcune condizioni, che i segnali dei circuiti soddisfano sempre.}
+\begin{equation}
+  x(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \bigl(a_n\cos\omega_n t + b_n\sen\omega_n t\bigr) ,
+  \qquad \omega_n = n\omega_0 = \frac{2\pi n}{T_0} .
+  \label{p03:eq:serie}
+\end{equation}
+Il primo termine è il valor medio. Gli altri si chiamano \emph{armoniche}, e la loro frequenza è un multiplo intero di quella del segnale. Un coseno e un seno della stessa frequenza si sommano in un solo coseno con una sua fase, e per la~\eqref{p03:eq:eulero} ogni coseno si divide in due esponenziali. Si arriva così a due forme più comode,
+\begin{equation}
+  x(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} c_n\cos(\omega_n t-\theta_n)
+       = \sum_{n=-\infty}^{+\infty} d_n\,\e^{\,j(\omega_n t-\theta_n)} .
+  \label{p03:eq:forme}
+\end{equation}
+Nella seconda ogni armonica è ripartita a metà fra $n$ e $-n$, quindi $d_n = d_{-n} = c_n/2$, con $\theta_{-n} = -\theta_n$. Il termine $d_0$ è il valor medio $a_0/2$.
+
+\begin{notabreve}
+I coefficienti si ricavano dal segnale. Si moltiplica $x(t)$ per $\e^{-j\omega_n t}$ e si fa la media su un periodo. Tutti i termini della somma compiono un numero intero di giri e hanno media nulla, tranne quello di indice $n$, che l'esponenziale ha reso costante. Rimane quindi soltanto
+\begin{equation}
+  d_n\,\e^{-j\theta_n} = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} x(t)\,\e^{-j\omega_n t}\,\diff t .
+  \label{p03:eq:coefficienti}
+\end{equation}
+\end{notabreve}
+
+\subsection{L'onda quadra}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[onda, width=10cm, height=4.2cm, xmin=-0.36, xmax=1.42, ymin=-1.5, ymax=1.65, ylabel={$x(t)$},
+      xlabel style={at={(axis cs:1.42,0)}}, ylabel style={at={(axis cs:0,1.65)}}]
+      \addplot[thick, black] coordinates {(-0.25,-1) (-0.25,1) (0.25,1) (0.25,-1) (0.75,-1) (0.75,1) (1.25,1) (1.25,-1)};
+      \addplot[thick, rosso, domain=-0.25:0.75] {1.27324*cos(360*x)};
+      \addplot[thick, azzurro, domain=-0.25:0.75] {-0.424413*cos(1080*x)};
+      \addplot[very thick, viola, domain=-0.25:0.75] {1.27324*cos(360*x)-0.424413*cos(1080*x)};
+      \draw[quota] (axis cs:1.33,-1) -- node[right, font=\small, pos=0.68]{$A$} (axis cs:1.33,1);
+      \draw[quota] (axis cs:-0.25,-1.36) -- node[below, font=\small]{$T_0$} (axis cs:0.75,-1.36);
+    \end{axis}
+    \legenda{\voce{thick, black}{onda quadra}\quad \voce{thick, rosso}{prima armonica}\quad \voce{thick, azzurro}{terza armonica}\quad \voce{very thick, viola}{somma delle due}}
+  \end{tikzpicture}
+  \caption{L'onda quadra e le sue prime due armoniche, disegnate per un periodo.}
+  \label{p03:fig:quadra}
+\end{figure}
+
+L'onda quadra della figura~\ref{p03:fig:quadra} ha ampiezza $A$ da picco a picco ed è simmetrica rispetto a $t=0$. Contiene le sole armoniche dispari, a segni alterni,%
+\footnote{Negli appunti davanti alla parentesi c'è $\frac{2}{\pi}\frac{a}{2}$. Il fattore $2/\pi$ moltiplica però l'ampiezza da picco a picco, e il secondo 2 è di troppo. Lo mostra anche lo schizzo, dove la prima armonica supera il livello dell'onda quadra.}
+\begin{equation}
+  x(t) = \frac{a_0}{2} + \frac{2A}{\pi}\left[\cos\omega_0 t - \frac13\cos 3\omega_0 t + \frac15\cos 5\omega_0 t - \dots\right] ,
+  \label{p03:eq:quadra}
+\end{equation}
+e qui $a_0 = 0$, perché l'onda passa metà del periodo a $+A/2$ e metà a $-A/2$. La prima armonica ha ampiezza $2A/\pi \simeq \num{0.64}\,A$ e supera il livello $A/2$. La terza al centro ha segno opposto e abbassa la cima, mentre ai lati la rialza. La somma delle due assomiglia già a un'onda quadra, con una conca in $t=0$, dove vale \num{0.85} volte $A/2$, e due gobbe che arrivano a \num{1.20} volte. Aggiungendo le armoniche successive le ondulazioni si infittiscono e i fronti diventano più ripidi.
+
+\subsection{Il treno di impulsi}
+
+Una forma d'onda impulsiva è una successione di rettangoli di altezza $A_0$ e durata $\tau$, che si ripetono con periodo $T_0$ (figura~\ref{p03:fig:treno}). I coefficienti della sua serie sono
+\begin{equation}
+  d_n = A_0\,\frac{\tau}{T_0}\,\frac{\sen x}{x} , \qquad x = \frac{n\pi\tau}{T_0} .
+  \label{p03:eq:treno}
+\end{equation}
+La funzione $\sen x/x$ vale 1 in $x=0$, si annulla per la prima volta in $x=\pi$ e poi oscilla con ampiezza sempre minore. Si incontra così spesso da avere un nome proprio, $\sinc u = \sen(\pi u)/(\pi u)$, con cui la~\eqref{p03:eq:treno} diventa $d_n = A_0(\tau/T_0)\sinc(n\tau/T_0)$.
+
+Il grafico dei $d_n$ in funzione della frequenza è lo \emph{spettro} del segnale. È formato da righe, distanti $1/T_0$ una dall'altra. Quella in $f=0$ è il valor medio $A_0\tau/T_0$, e il primo zero cade in $f = 1/\tau$. Per $f<0$ le righe sono uguali, quindi basta disegnare la metà di destra.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=2.6cm, xmin=0, xmax=2, ymin=0, ymax=1.5, ylabel={$x(t)$},
+        ytick={1}, yticklabels={$A_0$}, ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:2,0)}}]
+        \addplot[segnale] coordinates {(0,0) (0,1) (0.2,1) (0.2,0) (1,0) (1,1) (1.2,1) (1.2,0) (1.85,0)};
+        \draw[quota] (axis cs:0,1.16) -- node[above, font=\small]{$\tau$} (axis cs:0.2,1.16);
+        \draw[quota] (axis cs:0,-0.22) -- node[below, font=\small]{$T_0$} (axis cs:1,-0.22);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il segnale nel tempo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=3.2cm, xmin=0, xmax=9.7, ymin=-0.3, ymax=1.25, ylabel={$d_n$}, xlabel={$f$},
+        ytick={1}, yticklabels={$A_0\dfrac{\tau}{T_0}$}, ylabel style={at={(axis cs:0,1.25)}}, xlabel style={at={(axis cs:9.7,0)}}]
+        \addplot[inviluppo, domain=0:9.2] {seincard(x/5)};
+        \addplot[righe, samples at={0,1,...,9}] {seincard(x/5)};
+        \node[font=\scriptsize, below] at (axis cs:1,0) {$\frac{1}{T_0}$};
+        \node[font=\scriptsize, above] at (axis cs:5,0.03) {$\frac{1}{\tau}$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{righe $d_n$}\quad \voce{thin, grigio, dashed}{inviluppo}}
+    \end{tikzpicture}
+    \caption{Il suo spettro.}
+  \end{subfigure}
+  \caption{Un treno di impulsi con $\tau = T_0/5$. Lo zero dello spettro coincide con la quinta riga.}
+  \label{p03:fig:treno}
+\end{figure}
+
+\begin{notabreve}
+La~\eqref{p03:eq:treno} viene dalla~\eqref{p03:eq:coefficienti}, con l'impulso centrato nell'origine,
+\[
+  d_n = \frac{1}{T_0}\int_{-\tau/2}^{\tau/2} A_0\,\e^{-j\omega_n t}\,\diff t
+      = \frac{A_0}{T_0}\,\frac{\e^{\,j\omega_n\tau/2}-\e^{-j\omega_n\tau/2}}{j\omega_n}
+      = A_0\,\frac{\tau}{T_0}\,\frac{\sen(n\pi\tau/T_0)}{n\pi\tau/T_0} .
+\]
+Nella figura il primo impulso comincia in $t=0$, cioè il segnale è in ritardo di $\tau/2$. Le righe conservano la stessa altezza e cambia solo la loro fase. Nella forma con i coseni le ampiezze sono doppie, tranne il valor medio, perché $c_n = 2d_n$.
+\end{notabreve}
+
+La figura~\ref{p03:fig:durate} confronta due treni con lo stesso periodo e durate diverse. Le righe stanno alle stesse frequenze, perché la loro distanza dipende solo da $T_0$. Dimezzando la durata si dimezza la riga in $f=0$, e il primo zero passa dalla terza alla sesta riga. Un impulso più breve ha quindi uno spettro più basso, ma più esteso.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=3, ymin=0, ymax=1.4, ylabel={$x(t)$},
+        ytick={1}, yticklabels={$A_0$}, xtick={1,2}, xticklabels={$T_0$,$2T_0$},
+        ylabel style={at={(axis cs:0,1.4)}}, xlabel style={at={(axis cs:3,0)}}]
+        \addplot[segnale] coordinates {(0,0) (0,1) (0.3333,1) (0.3333,0) (1,0) (1,1) (1.3333,1) (1.3333,0) (2,0) (2,1) (2.3333,1) (2.3333,0) (2.85,0)};
+      \end{axis}
+      \begin{axis}[onda, yshift=-4.1cm, height=2.6cm, xmin=0, xmax=8.7, ymin=-0.1, ymax=0.39, ylabel={$d_n$}, xlabel={$f$},
+        ytick={0.3333}, yticklabels={$\frac{A_0}{3}$}, ylabel style={at={(axis cs:0,0.39)}}, xlabel style={at={(axis cs:8.7,0)}}]
+        \addplot[inviluppo, domain=0:8.3] {0.33333*seincard(x/3)};
+        \addplot[righe, samples at={0,1,...,8}] {0.33333*seincard(x/3)};
+        \node[font=\scriptsize, below] at (axis cs:1,0) {$\frac{1}{T_0}$};
+        \node[font=\scriptsize, above] at (axis cs:3.1,0.01) {$\frac{3}{T_0}$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x(t)$ e righe $d_n$}\quad \voce{thin, grigio, dashed}{inviluppo}}
+    \end{tikzpicture}
+    \caption{$\tau = T_0/3$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=3, ymin=0, ymax=1.4, ylabel={$x(t)$},
+        ytick={1}, yticklabels={$A_0$}, xtick={1,2}, xticklabels={$T_0$,$2T_0$},
+        ylabel style={at={(axis cs:0,1.4)}}, xlabel style={at={(axis cs:3,0)}}]
+        \addplot[segnale] coordinates {(0,0) (0,1) (0.16667,1) (0.16667,0) (1,0) (1,1) (1.16667,1) (1.16667,0) (2,0) (2,1) (2.16667,1) (2.16667,0) (2.85,0)};
+      \end{axis}
+      \begin{axis}[onda, yshift=-4.1cm, height=2.6cm, xmin=0, xmax=8.7, ymin=-0.1, ymax=0.39, ylabel={$d_n$}, xlabel={$f$},
+        ytick={0.16667}, yticklabels={$\frac{A_0}{6}$}, ylabel style={at={(axis cs:0,0.39)}}, xlabel style={at={(axis cs:8.7,0)}}]
+        \addplot[inviluppo, domain=0:8.3] {0.16667*seincard(x/6)};
+        \addplot[righe, samples at={0,1,...,8}] {0.16667*seincard(x/6)};
+        \node[font=\scriptsize, below] at (axis cs:1,0) {$\frac{1}{T_0}$};
+        \node[font=\scriptsize, above] at (axis cs:6.1,0.01) {$\frac{6}{T_0}$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x(t)$ e righe $d_n$}\quad \voce{thin, grigio, dashed}{inviluppo}}
+    \end{tikzpicture}
+    \caption{$\tau = T_0/6$.}
+  \end{subfigure}
+  \caption{Due treni con lo stesso periodo e i loro spettri, nella stessa scala. La curva tratteggiata passa per le punte delle righe.}
+  \label{p03:fig:durate}
+\end{figure}
+
+\needspace{7\baselineskip}
+I valori di $d_n$ sono disegnati con il loro segno. Se al loro posto si disegna il modulo, i tratti negativi si ribaltano sopra l'asse.%
+\footnote{Negli appunti i treni sono tre, con le etichette «5/3», «7/6» e «5/6», di cui non si ricostruisce il significato. I rapporti usati qui sono quelli che si leggono sugli spettri, dove le righe in zero sono $A/3$ e $A_0/6$. Il terzo treno, anch'esso «/6», è unito al secondo. Le righe oltre il primo zero vi sono disegnate in modulo, mentre nel primo spettro della stessa pagina hanno il segno. Lì però si allungano e si infittiscono, mentre le righe sono sempre equidistanti e dopo il primo zero $\sen x/x$ non scende mai sotto \num{-0.217}.}
+
+\section{La trasformata di Fourier}
+\label{p03:sec:trasformata}
+% ==================================================================
+
+Un segnale non periodico si può pensare come un segnale periodico con il periodo infinitamente lungo. Se nella figura~\ref{p03:fig:treno} si allontanano gli impulsi senza cambiarne la durata, le righe si avvicinano, perché la loro distanza è $\Delta f = 1/T_0$. Al limite $T_0\to\infty$ la distanza diventa infinitesima, le righe si uniscono in una curva continua e la somma sulle armoniche diventa un integrale sulla frequenza,%
+\footnote{Negli appunti il passaggio è riassunto con $\Delta T \to \diff t$, e nell'antitrasformata l'integrale è in $\diff t$. A diventare infinitesimo è il passo in frequenza, mentre il periodo cresce all'infinito.}
+\begin{equation}
+  \sum_n \;\longrightarrow\; \int , \qquad \Delta f \;\longrightarrow\; \diff f .
+\end{equation}
+Dalla serie si passa così alla \emph{trasformata di Fourier} e alla sua inversa,
+\begin{equation}
+  X(f) = \int_{-\infty}^{+\infty} x(t)\,\e^{-j2\pi f t}\,\diff t ,
+  \qquad
+  x(t) = \int_{-\infty}^{+\infty} X(f)\,\e^{\,j2\pi f t}\,\diff f .
+  \label{p03:eq:trasformata}
+\end{equation}
+La prima dice quanto pesa ogni frequenza nel segnale, la seconda ricompone il segnale a partire dalle sue frequenze.
+
+In generale $X(f)$ è complessa e si rappresenta con il modulo e la fase, $X(f) = |X(f)|\,\e^{\,j\varphi(f)}$. Se $x(t)$ è reale il modulo è una funzione pari e la fase una funzione dispari. L'andamento alle frequenze negative si ricava quindi da quello alle positive, e di solito si disegna solo quest'ultimo.%
+\footnote{Negli appunti l'andamento alle frequenze negative è detto uguale a quello alle positive. Vale per il modulo, mentre la fase cambia segno.}
+
+\subsection{Le proprietà}
+
+La trasformata è \emph{lineare}, cioè per due costanti qualunque $a_1$ e $a_2$
+\begin{equation}
+  \Fou{a_1x_1(t) + a_2x_2(t)} = a_1X_1(f) + a_2X_2(f) .
+  \label{p03:eq:linearita}
+\end{equation}
+Le altre due proprietà riguardano le traslazioni, una nel tempo e una in frequenza,
+\begin{equation}
+  \Fou{x(t-t_0)} = X(f)\,\e^{-j2\pi f t_0} ,
+  \qquad
+  \Fou{x(t)\,\e^{\,j2\pi f_0 t}} = X(f-f_0) .
+  \label{p03:eq:traslazioni}
+\end{equation}
+L'esponenziale ha modulo 1, quindi un ritardo lascia invariato il modulo dello spettro e aggiunge una fase proporzionale alla frequenza. Se invece l'esponenziale moltiplica il segnale nel tempo, è lo spettro a spostarsi, di $f_0$.
+
+Dalla seconda si ricava che cosa succede moltiplicando un segnale per un coseno. Basta scrivere il coseno come somma di due esponenziali,
+\begin{equation}
+  \Fou{x(t)\cos\omega_0 t}
+  = \mathcal{F}\left\{\frac{x(t)\,\e^{\,j\omega_0 t}}{2} + \frac{x(t)\,\e^{-j\omega_0 t}}{2}\right\}
+  = \frac12 X(f-f_0) + \frac12 X(f+f_0) .
+  \label{p03:eq:coseno}
+\end{equation}
+Lo spettro si sdoppia in due copie alte la metà, una intorno a $f_0$ e l'altra intorno a $-f_0$ (figura~\ref{p03:fig:copie}). Le due copie restano separate se $f_0$ è maggiore della massima frequenza contenuta in $x(t)$.%
+\footnote{Negli appunti accanto alle copie è scritto «ampiezza dimezzata», ma nel disegno sono alte quanto l'originale.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=4.2cm, height=2.6cm, xmin=-1.9, xmax=1.9, ymin=0, ymax=1.5, ylabel={$X(f)$}, xlabel={$f$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:1.9,0)}}]
+        \addplot[segnale, domain=-1:1] {(1+1.2*x^2)*(1-x^4)};
+        \node[below, font=\scriptsize] at (axis cs:0,0) {$\vphantom{f_0}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Lo spettro di $x(t)$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.6\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=8cm, height=2.6cm, xmin=-3.6, xmax=3.6, ymin=0, ymax=1.5, ylabel={$\Fou{x(t)\cos\omega_0t}$}, xlabel={$f$},
+        xtick={-2,2}, xticklabels={$-f_0$,$f_0$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:3.6,0)}}]
+        \addplot[segnale, domain=-3:-1] {0.5*(1+1.2*(x+2)^2)*(1-(x+2)^4)};
+        \addplot[segnale, domain=1:3] {0.5*(1+1.2*(x-2)^2)*(1-(x-2)^4)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Lo spettro di $x(t)\cos\omega_0 t$.}
+  \end{subfigure}
+  \caption{Il prodotto per un coseno, con uno spettro qualunque. La scala verticale è la stessa.}
+  \label{p03:fig:copie}
+\end{figure}
+
+\subsection{Il rettangolo}
+
+Il segnale $\rect(t/T)$ vale 1 per $|t|<T/2$ e 0 altrove. La sua trasformata (figura~\ref{p03:fig:rect}) è%
+\footnote{Negli appunti c'è solo il grafico.}
+\begin{equation}
+  X(f) = \int_{-T/2}^{T/2} \e^{-j2\pi f t}\,\diff t = \frac{\sen(\pi f T)}{\pi f} = T\sinc(fT) .
+  \label{p03:eq:rect}
+\end{equation}
+In $f=0$ vale $T$, cioè l'area del rettangolo, e si annulla in tutti gli altri multipli di $1/T$. Un rettangolo lungo ha uno spettro alto e stretto, uno breve lo ha basso e largo, come già si è visto per gli impulsi.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=4.6cm, height=2.6cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.5, ylabel={$x(t)$},
+        xtick={-0.5,0.5}, xticklabels={$-\frac{T}{2}$,$\frac{T}{2}$}, ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:1.2,0)}}]
+        \addplot[segnale] coordinates {(-1,0) (-0.5,0) (-0.5,1) (0.5,1) (0.5,0) (1,0)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il rettangolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=7.4cm, height=3.1cm, xmin=-3.8, xmax=3.9, ymin=-0.3, ymax=1.25, ylabel={$X(f)$}, xlabel={$f$},
+        ylabel style={at={(axis cs:0,1.25)}}, xlabel style={at={(axis cs:3.9,0)}}]
+        \addplot[segnale, domain=-3.6:3.6] {seincard(x)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0.05,1) {$T$};
+        \node[font=\scriptsize, above right, inner sep=1.5pt] at (axis cs:1,0) {$\frac{1}{T}$};
+        \node[font=\scriptsize, below right, inner sep=1.5pt] at (axis cs:2,0) {$\frac{2}{T}$};
+        \node[font=\scriptsize, above left, inner sep=1.5pt] at (axis cs:-1,0) {$-\frac{1}{T}$};
+        \node[font=\scriptsize, below left, inner sep=1.5pt] at (axis cs:-2,0) {$-\frac{2}{T}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La trasformata.}
+  \end{subfigure}
+  \caption{Il segnale $\rect(t/T)$ e il suo spettro.}
+  \label{p03:fig:rect}
+\end{figure}
+
+\begin{notabreve}
+La somiglianza con il treno di impulsi non è un caso. Confrontando la~\eqref{p03:eq:coefficienti} con la~\eqref{p03:eq:trasformata} si vede che le righe di un segnale periodico sono i valori della trasformata di un solo periodo, letti alle frequenze $n/T_0$ e divisi per $T_0$. La curva tratteggiata della figura~\ref{p03:fig:durate} è, a meno di quel fattore, la trasformata del singolo impulso. La durata dell'impulso decide la forma della curva, il periodo decide in quali punti la si legge.
+\end{notabreve}
+
+Il prodotto $\rect(t/T)\cos\omega_0 t$ è un'oscillazione che dura soltanto un tempo $T$ (figura~\ref{p03:fig:burst}). Per la~\eqref{p03:eq:coseno} il suo spettro è
+\begin{equation}
+  \Fou{\rect(t/T)\cos\omega_0 t} = \frac{T}{2}\Bigl[\sinc\bigl((f-f_0)T\bigr) + \sinc\bigl((f+f_0)T\bigr)\Bigr] ,
+  \label{p03:eq:burst}
+\end{equation}
+cioè lo spettro del rettangolo portato in $\pm f_0$, con i lobi alti $T/2$.%
+\footnote{Negli appunti l'altezza dei lobi è indicata con $1/2$, che è il fattore davanti alla trasformata. Il valore in zero della trasformata è però $T$. Nello schizzo, inoltre, l'oscillazione finisce con una coda, mentre il rettangolo la interrompe di netto.}
+Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-f_0$. Tagliandola se ne aggiungono altre lì intorno, in una fascia che fra i primi zeri è larga $2/T$. Più breve è l'oscillazione, meno precisa è la sua frequenza.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=4.8cm, height=3cm, xmin=-1, xmax=1.1, ymin=-1.35, ymax=1.6, ylabel={$x(t)$},
+        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:1.1,0)}}]
+        \addplot[segnale] coordinates {(-0.9,0) (-0.5,0)};
+        \addplot[segnale, domain=-0.5:0.5, samples=361] {cos(360*6*x)};
+        \addplot[segnale] coordinates {(-0.5,0) (-0.5,1)};
+        \addplot[segnale] coordinates {(0.5,1) (0.5,0) (0.9,0)};
+      \end{axis}
+      \path (0,-1.7);
+    \end{tikzpicture}
+    \caption{Il segnale nel tempo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=7.4cm, height=2.4cm, xmin=-9.4, xmax=9.6, ymin=-0.3, ymax=1.2, ylabel={$T\sinc(fT)$}, xlabel={$f$},
+        ylabel style={at={(axis cs:0,1.2)}}, xlabel style={at={(axis cs:9.6,0)}}]
+        \addplot[segnale, domain=-9:9, samples=401] {seincard(x)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0.2,0.85) {$T$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-3cm, width=7.4cm, height=2.4cm, xmin=-9.4, xmax=9.6, ymin=-0.3, ymax=1.2, xlabel={$f$},
+        xlabel style={at={(axis cs:9.6,0)}}]
+        \addplot[segnale, domain=-9:9, samples=601] {0.5*seincard(x-6)+0.5*seincard(x+6)};
+        \draw[guida] (axis cs:6,0.5) -- (axis cs:0,0.5);
+        \draw[guida] (axis cs:6,0.5) -- (axis cs:6,-0.2) node[below, font=\scriptsize, black, inner sep=1pt]{$f_0$};
+        \draw[guida] (axis cs:-6,0.5) -- (axis cs:-6,-0.2) node[below, font=\scriptsize, black, inner sep=1pt]{$-f_0$};
+        \node[font=\scriptsize, left, inner sep=2pt] at (axis cs:0,0.5) {$\frac{T}{2}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Gli spettri del rettangolo e del prodotto.}
+  \end{subfigure}
+  \caption{Il segnale $\rect(t/T)\cos\omega_0t$, disegnato per $f_0 = 6/T$.}
+  \label{p03:fig:burst}
+\end{figure}
+
+\section{Il gradino e la delta di Dirac}
+\label{p03:sec:delta}
+% ==================================================================
+
+Il \emph{gradino di Heaviside} è il segnale che si accende in $t=0$ e resta acceso (figura~\ref{p03:fig:delta}\,(a)),
+\begin{equation}
+  u(t) =
+  \begin{cases}
+    0 & \text{se } t<0 ,\\
+    \frac12 & \text{se } t=0 ,\\
+    1 & \text{se } t>0 .
+  \end{cases}
+  \label{p03:eq:gradino}
+\end{equation}
+La sua derivata si chiama \emph{delta di Dirac},
+\begin{equation}
+  \delta(t) = \frac{\diff u}{\diff t} .
+\end{equation}
+È nulla dappertutto tranne in $t=0$, dove è infinita, perché lì il gradino sale di 1 in un tempo nullo. Il suo integrale però rimane finito, ed è pari al salto del gradino,%
+\footnote{Negli appunti il secondo membro è rimasto in bianco.}
+\begin{equation}
+  \int_{-\infty}^{+\infty} \delta(t)\,\diff t = 1 .
+  \label{p03:eq:area}
+\end{equation}
+Per questo la si disegna come una freccia, la cui altezza indica l'area (figura~\ref{p03:fig:delta}\,(b)).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=3.7cm, height=2.3cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.5, ylabel={$u(t)$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:1.2,0)}}]
+        \addplot[segnale] coordinates {(-1,0) (0,0) (0,1) (1,1)};
+        \fill[blu] (axis cs:0,0.5) circle (1.5pt);
+        \node[font=\scriptsize, left] at (axis cs:0,0.5) {$\frac12$};
+        \node[font=\scriptsize, left] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il gradino.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=3.7cm, height=2.3cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.5, ylabel={$\delta(t)$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:1.2,0)}}]
+        \addplot[segnale] coordinates {(-1,0) (1,0)};
+        \draw[freccia, blu] (axis cs:0,0) -- (axis cs:0,1);
+        \node[font=\scriptsize, left] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La delta di Dirac.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.34\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=4.1cm, height=2.3cm, xmin=-0.8, xmax=2.3, ymin=0, ymax=1.5, ylabel={$x(t)$},
+        ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:2.3,0)}}]
+        \addplot[segnale, domain=-0.7:2.1] {0.75+0.22*x+0.05*sin(1000*x)+0.03*sin(2300*x)};
+        \draw[freccia, rosso] (axis cs:1.2,0) -- (axis cs:1.2,0.8);
+        \draw[guida] (axis cs:1.2,0.8) -- (axis cs:1.2,1.044);
+        \draw[guida] (axis cs:1.2,1.044) -- (axis cs:0,1.044);
+        \fill[rosso] (axis cs:1.2,1.044) circle (1.5pt);
+        \node[font=\scriptsize, below] at (axis cs:1.2,0) {$t_0$};
+        \node[font=\scriptsize, left, inner sep=2pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-0.05,1.1) {$x(t_0)$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x(t)$}\quad \voce{-{Stealth[length=1.5mm]}, thick, rosso}{delta in $t_0$}}
+    \end{tikzpicture}
+    \caption{La delta legge $x(t)$ in $t_0$.}
+  \end{subfigure}
+  \caption{Il gradino, la sua derivata e l'effetto di una delta su un segnale.}
+  \label{p03:fig:delta}
+\end{figure}
+
+\begin{notabreve}
+La delta si capisce meglio come limite. Si prenda un rettangolo di durata $\Delta\tau$ e altezza $1/\Delta\tau$, che ha area 1, e lo si restringa. L'altezza cresce, la durata si riduce e l'area non cambia. Nessun generatore produce una vera delta, ma un impulso molto più breve dei tempi con cui risponde il circuito ha quasi lo stesso effetto.
+\end{notabreve}
+
+Se si moltiplica un segnale per una delta posta in $t_0$ e si integra, conta soltanto ciò che accade in quell'istante (figura~\ref{p03:fig:delta}\,(c)),
+\begin{equation}
+  \int_{-\infty}^{+\infty} x(t)\,\delta(t-t_0)\,\diff t = x(t_0) .
+  \label{p03:eq:campionamento}
+\end{equation}
+Usando l'esponenziale come segnale, si trova subito la trasformata della delta,
+\begin{equation}
+  \Fou{\delta(t)} = \int_{-\infty}^{+\infty} \delta(t)\,\e^{-j2\pi f t}\,\diff t = 1 .
+  \label{p03:eq:Fdelta}
+\end{equation}
+Lo spettro è costante. Una delta contiene quindi tutte le frequenze, ciascuna nella stessa misura.
+
+\section{La convoluzione}
+\label{p03:sec:convoluzione}
+% ==================================================================
+
+La \emph{convoluzione} di due segnali è
+\begin{equation}
+  x_1(t) * x_2(t) = \int_{-\infty}^{+\infty} x_1(\tau)\,x_2(t-\tau)\,\diff\tau .
+  \label{p03:eq:convoluzione}
+\end{equation}
+La variabile d'integrazione è $\tau$, e il tempo $t$ fa da parametro. Rispetto a $\tau$ la funzione $x_2(t-\tau)$ è il secondo segnale ribaltato e poi spostato di $t$. Per ogni valore di $t$ si moltiplicano le due curve, e l'area del prodotto è il valore della convoluzione in quell'istante.
+
+\textbf{Esempio.} Siano $x_1$ un rettangolo fra $-T/2$ e $T/2$ e $x_2$ una rampa che sale da 0 a 1 nel tempo $T$ (figura~\ref{p03:fig:convoluzione}).%
+\footnote{Negli appunti durate e altezze non sono indicate. La scelta della stessa durata $T$ e di altezze pari a 1 è di chi scrive. Il quarto disegno porta la scritta $t=0$ al posto di $t=t_0$, e nel risultato la salita è molto più lunga della discesa, mentre con due durate uguali sono uguali anch'esse.}
+Per $t=0$ la rampa ribaltata sta fra $-T$ e 0. Al crescere di $t$ scorre verso destra ed entra nel rettangolo dalla parte sottile, per cui l'area comune cresce prima piano e poi in fretta. È massima in $t=T/2$, quando la rampa è tutta dentro, e vale $T/2$. Da lì in poi la rampa esce, ancora dalla parte sottile, e l'area diminuisce prima piano e poi in fretta, fino ad annullarsi in $t=3T/2$.
+
+\begin{figure}[htbp]
+  \centering
+  \pgfplotsset{conv/.style={onda, width=3.7cm, height=2.2cm, xmin=-1.25, xmax=1.35, ymin=0, ymax=1.45, xlabel={$\tau$},
+    ylabel style={at={(axis cs:0,1.45)}}, xlabel style={at={(axis cs:1.35,0)}}}}
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[conv, ylabel={$x_1(\tau)$}, xtick={-0.5,0.5}, xticklabels={$-\frac{T}{2}$,$\frac{T}{2}$}]
+        \addplot[segnale] coordinates {(-1.1,0) (-0.5,0) (-0.5,1) (0.5,1) (0.5,0) (1.1,0)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il rettangolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[conv, ylabel={$x_2(\tau)$}, xtick={1}, xticklabels={$T\vphantom{\frac{T}{2}}$}]
+        \addplot[segnale] coordinates {(-1.1,0) (0,0) (1,1) (1,0) (1.15,0)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La rampa.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[conv, ylabel={$x_2(-\tau)$}, xtick={-1}, xticklabels={$-T\vphantom{\frac{T}{2}}$}]
+        \addplot[segnale] coordinates {(-1.15,0) (-1,0) (-1,1) (0,0) (1.1,0)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La rampa ribaltata, $t=0$.}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[conv, width=4.6cm, height=2.6cm, ylabel={$x_2(t_0-\tau)$}, xtick={-0.75,0.25}, xticklabels={$t_0-T$,$t_0$}]
+        \fill[verde!25] (axis cs:-0.5,0) -- (axis cs:-0.5,0.75) -- (axis cs:0.25,0) -- cycle;
+        \addplot[thin, grigio, dashed] coordinates {(-0.5,0) (-0.5,1) (0.5,1) (0.5,0)};
+        \addplot[segnale] coordinates {(-1.15,0) (-0.75,0) (-0.75,1) (0.25,0) (1.1,0)};
+        \node[font=\scriptsize, grigio, right] at (axis cs:0.5,0.8) {$x_1(\tau)$};
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x_2(t_0-\tau)$}\quad \voce{thin, grigio, dashed}{$x_1(\tau)$}\\
+        \vocea{fill=verde!25}{area = valore in $t_0$}}
+    \end{tikzpicture}
+    \caption{La rampa ribaltata e spostata di $t_0$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[conv, width=6cm, height=2.6cm, xmin=-1, xmax=2, ymin=0, ymax=0.68, xlabel={$t$}, ylabel={$x_1(t)*x_2(t)$},
+        ylabel style={at={(axis cs:0,0.68)}}, xlabel style={at={(axis cs:2,0)}},
+        xtick={-0.5,0.25,0.5,1.5}, xticklabels={$-\frac{T}{2}$,$t_0\vphantom{\frac{T}{2}}$,$\frac{T}{2}$,$\frac{3T}{2}$}]
+        \addplot[uscita] coordinates {(-0.9,0) (-0.5,0)};
+        \addplot[uscita, domain=-0.5:0.5] {0.5*(x+0.5)^2};
+        \addplot[uscita, domain=0.5:1.5] {0.5*(1-(x-0.5)^2)};
+        \addplot[uscita] coordinates {(1.5,0) (1.85,0)};
+        \draw[guida] (axis cs:0.25,0) -- (axis cs:0.25,0.28125);
+        \draw[guida] (axis cs:0.5,0) -- (axis cs:0.5,0.5) -- (axis cs:0,0.5);
+        \fill[verde] (axis cs:0.25,0.28125) circle (1.6pt);
+        \node[font=\scriptsize, left, inner sep=2pt] at (axis cs:0,0.5) {$\frac{T}{2}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il risultato.}
+  \end{subfigure}
+  \caption{La convoluzione di un rettangolo e di una rampa. Il valore del risultato in $t_0$ è l'area colorata.}
+  \label{p03:fig:convoluzione}
+\end{figure}
+
+\begin{notabreve}
+In formule, l'integrale va calcolato fra $-T/2$ e $t$ mentre la rampa entra nel rettangolo, e fra $t-T$ e $T/2$ mentre ne esce. Si ottiene
+\begin{equation}
+  x_1(t) * x_2(t) =
+  \begin{cases}
+    \dfrac{(t+T/2)^2}{2T} & \text{per } -\dfrac{T}{2}\le t\le\dfrac{T}{2} ,\\[3mm]
+    \dfrac{T}{2}\left[1-\left(\dfrac{t-T/2}{T}\right)^{\!2}\right] & \text{per } \dfrac{T}{2}\le t\le\dfrac{3T}{2} .
+  \end{cases}
+\end{equation}
+Il risultato dura $2T$, la somma delle due durate. È una regola generale, perché le due curve si toccano da quando il bordo anteriore dell'una raggiunge l'altra a quando il bordo posteriore la lascia.
+\end{notabreve}
+
+Passando alle trasformate la convoluzione diventa un prodotto, e il prodotto diventa una convoluzione,%
+\footnote{Usando $\omega$ al posto di $f$, nella seconda comparirebbe un fattore $1/(2\pi)$.}
+\begin{equation}
+  \Fou{x_1(t)*x_2(t)} = X_1(f)\cdot X_2(f) ,
+  \qquad
+  \Fou{x_1(t)\cdot x_2(t)} = X_1(f)*X_2(f) .
+  \label{p03:eq:teoremi}
+\end{equation}
+
+\section{Il segnale in una rete lineare}
+\label{p03:sec:rete}
+% ==================================================================
+
+Che cosa succede a un segnale quando attraversa una rete? Da un amplificatore si vorrebbe
+\begin{equation}
+  y(t) = A\,x(t-t_0) ,
+  \label{p03:eq:ideale}
+\end{equation}
+cioè una copia ingrandita dell'ingresso, al più con un ritardo $t_0$. Nelle reti reali il guadagno dipende dalla frequenza e prende il nome di \emph{funzione di trasferimento}, $H(f)$. La stessa rete si può descrivere nel tempo con la \emph{risposta impulsiva} $h(t)$, l'uscita che si ottiene applicando all'ingresso una delta (figura~\ref{p03:fig:rete}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,0) rectangle (2,1.9);
+      \node[font=\small] at (1,1.35) {$h(t)$};
+      \node[font=\small] at (1,0.55) {$H(f)$};
+      \draw (-1.5,1.5) node[ocirc]{} -- (0,1.5) (-1.5,0.4) node[ocirc]{} -- (0,0.4);
+      \draw (2,1.5) -- (3.5,1.5) node[ocirc]{} (2,0.4) -- (3.5,0.4) node[ocirc]{};
+      \node[font=\small, left] at (-1.55,0.95) {$x(t)$};
+      \node[font=\small, right] at (3.55,0.95) {$y(t)$};
+    \end{tikzpicture}
+    \caption{La rete e le sue due descrizioni.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5cm, height=2cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.6, ylabel={$X(f)$}, xlabel={$f$},
+        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:1.2,0)}}]
+        \addplot[segnale] coordinates {(-1.05,1) (1.05,1)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Lo spettro dell'ingresso se $x(t)=\delta(t)$.}
+  \end{subfigure}
+  \caption{Il segnale che attraversa una rete.}
+  \label{p03:fig:rete}
+\end{figure}
+
+\begin{notabreve}
+Per la prima delle~\eqref{p03:eq:traslazioni} l'amplificatore ideale ha $H(f) = A\,\e^{-j2\pi f t_0}$, con modulo costante e fase proporzionale alla frequenza. Se il modulo non è costante, le armoniche di un'onda quadra escono amplificate in misura diversa, e la loro somma non è più un'onda quadra.
+\end{notabreve}
+
+\subsection{Le due ipotesi}
+
+Si suppone che la rete sia \emph{lineare}, cioè che la risposta a una somma di ingressi sia la somma delle singole risposte. Nella figura~\ref{p03:fig:ipotesi}\,(a) tre rettangoli in ingresso danno ciascuno la propria uscita, e la rete fornisce la somma. Si suppone anche che sia \emph{tempo-invariante}, cioè che non cambi mentre il segnale la attraversa.%
+\footnote{Negli appunti è scritta soltanto l'ipotesi di linearità. Senza la seconda la risposta a una delta dipenderebbe dall'istante in cui la delta arriva, e l'uscita non sarebbe una convoluzione.}
+Un ingresso ritardato di $t_0$ dà allora la stessa uscita, ritardata di $t_0$. Nella figura~\ref{p03:fig:ipotesi}\,(b) la delta $\delta(t)$ produce $h(t)$, e la delta $\delta(t-t_0)$ produce $h(t-t_0)$.%
+\footnote{Negli appunti sotto le due uscite è scritto $x(t)\delta(t)$ e $x(t)\delta(t-t_0)$, che sono espressioni dell'ingresso. La seconda freccia inoltre è più corta, mentre le due delta hanno la stessa area.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=6.4, ymin=0, ymax=1.45, ylabel={ingresso},
+        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
+        \addplot[segnale] coordinates {(0,0) (0,1) (0.6,1) (0.6,0) (0.6,0.85) (1.2,0.85) (1.2,0) (1.2,0.55) (1.8,0.55) (1.8,0) (6,0)};
+        \node[font=\scriptsize] at (axis cs:0.3,0.5) {$x_1$};
+        \node[font=\scriptsize] at (axis cs:0.9,0.42) {$x_2$};
+        \node[font=\scriptsize] at (axis cs:1.5,0.27) {$x_3$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=6.4, ymin=0, ymax=0.9, ylabel={uscita},
+        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
+        \addplot[segnale, domain=0:6] {gprova(x)-gprova(x-0.6)};
+        \addplot[segnale, domain=0:6] {0.85*(gprova(x-0.6)-gprova(x-1.2))};
+        \addplot[segnale, domain=0:6] {0.55*(gprova(x-1.2)-gprova(x-1.8))};
+        \addplot[uscita, domain=0:6] {gprova(x)-gprova(x-0.6)+0.85*(gprova(x-0.6)-gprova(x-1.2))+0.55*(gprova(x-1.2)-gprova(x-1.8))};
+        \node[font=\scriptsize, blu, below] at (axis cs:0.95,0) {$y_1$};
+        \node[font=\scriptsize, blu, below] at (axis cs:1.6,0) {$y_2$};
+        \node[font=\scriptsize, blu, below] at (axis cs:2.25,0) {$y_3$};
+        \node[font=\scriptsize, verde, anchor=west] at (axis cs:2.3,0.6) {$y_1+y_2+y_3$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La linearità.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=9.6, ymin=0, ymax=1.45, ylabel={ingresso},
+        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
+        \draw[freccia, blu] (axis cs:0.03,0) -- (axis cs:0.03,1);
+        \draw[freccia, blu] (axis cs:4.5,0) -- (axis cs:4.5,1);
+        \node[font=\scriptsize, right] at (axis cs:0.15,0.75) {$\delta(t)$};
+        \node[font=\scriptsize, right] at (axis cs:4.62,0.75) {$\delta(t-t_0)$};
+        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=9.6, ymin=0, ymax=0.9, ylabel={uscita},
+        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
+        \addplot[uscita, domain=0:4.4] {hprova(x)};
+        \addplot[uscita, domain=4.5:9.1] {hprova(x-4.5)};
+        \node[font=\scriptsize, right] at (axis cs:1.2,0.5) {$h(t)$};
+        \node[font=\scriptsize, right] at (axis cs:5.7,0.5) {$h(t-t_0)$};
+        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{L'invarianza nel tempo.}
+  \end{subfigure}
+  \caption{Le due ipotesi sulla rete, con una risposta impulsiva di esempio.}
+  \label{p03:fig:ipotesi}
+\end{figure}
+
+\subsection{L'uscita per un ingresso qualunque}
+
+Le due ipotesi bastano per ricavare l'uscita con qualunque ingresso. Si scompone $x(t)$ in una sequenza di rettangoli di uguale larghezza $\Delta\tau$ (figura~\ref{p03:fig:scomposizione}\,(a)).%
+\footnote{Negli appunti i rettangoli sono «di ampiezza uguale». Uguale è la larghezza, mentre l'altezza segue il segnale. Subito dopo, l'espressione di $x(t)$ è rimasta in bianco.}
+L'$n$-esimo comincia in $\tau_n$, è alto $x_n = x(\tau_n)$ e ha area $A_n = x_n\,\Delta\tau$. Se $p(t)$ è il rettangolo largo $\Delta\tau$ e di area 1, si ha
+\begin{equation}
+  x(t) \simeq \sum_n A_n\,p(t-\tau_n) = \sum_n x(\tau_n)\,p(t-\tau_n)\,\Delta\tau .
+  \label{p03:eq:gradinata}
+\end{equation}
+
+Applicando alla rete il solo impulso $p(t)$, che è breve ma non è una delta, si ottiene una risposta «quasi impulsiva» $h'(t)$, molto vicina ad $h(t)$ (figura~\ref{p03:fig:scomposizione}\,(b)). L'apice serve solo a distinguerla e non indica una derivata.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.8cm, height=3.4cm, xmin=0, xmax=8.2, ymin=0, ymax=1.55, ylabel={$x(t)$},
+        ylabel style={at={(axis cs:0,1.55)}}, xlabel style={at={(axis cs:8.2,0)}}]
+        \foreach \k in {0,...,12}{%
+          \pgfmathsetmacro\ta{0.6+0.5*\k}\pgfmathsetmacro\tb{\ta+0.5}%
+          \pgfmathsetmacro\al{0.3+0.95*exp(-((\ta-3.4)/1.45)^2)}%
+          \edef\disegna{\noexpand\draw[verde, fill=verde!10] (axis cs:\ta,0) rectangle (axis cs:\tb,\al);}\disegna}
+        \addplot[segnale, domain=0.3:7.7] {0.3+0.95*exp(-((x-3.4)/1.45)^2)};
+        \draw[thin] (axis cs:2.1,0) -- (axis cs:2.1,-0.1) node[below, font=\scriptsize, inner sep=1.5pt]{$\tau_n$};
+        \draw[{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}, thin] (axis cs:4.1,-0.1) -- node[below, font=\scriptsize, inner sep=2pt]{$\Delta\tau$} (axis cs:4.6,-0.1);
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x(t)$}\quad \vocea{draw=verde, fill=verde!10}{rettangoli}}
+    \end{tikzpicture}
+    \caption{Il segnale scomposto in rettangoli.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotsset{resp/.style={onda, height=1.35cm, xmin=0, ymin=0, xlabel style={at={(rel axis cs:1,0)}},
+        ylabel style={at={(rel axis cs:0,1)}, anchor=south west}}}
+      \begin{axis}[resp, width=1.9cm, xmax=2.2, ymax=3, ylabel={$\delta(t)$}]
+        \draw[freccia, blu] (axis cs:0.02,0) -- (axis cs:0.02,2.5);
+      \end{axis}
+      \begin{axis}[resp, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h(t)$}]
+        \addplot[uscita, domain=0:4.7] {hprova(x)};
+      \end{axis}
+      \begin{axis}[resp, yshift=-2.5cm, width=1.9cm, xmax=2.2, ymax=3, ylabel={$p(t)$}]
+        \addplot[segnale] coordinates {(0,0) (0,2.5) (0.4,2.5) (0.4,0) (2,0)};
+        \node[font=\scriptsize, below] at (axis cs:0.4,0) {$\Delta\tau$};
+      \end{axis}
+      \begin{axis}[resp, yshift=-2.5cm, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h'(t)$}]
+        \addplot[inviluppo, domain=0:4.7] {hprova(x)};
+        \addplot[uscita, domain=0:4.7] {(gprova(x)-gprova(x-0.4))/0.4};
+      \end{axis}
+      \draw[asse] (2.4,0.55) -- (3.1,0.55);
+      \draw[asse] (2.4,-1.95) -- (3.1,-1.95);
+      \legenda{\voce{thick, blu}{ingresso}\quad \voce{very thick, verde}{risposta}\quad \voce{thin, grigio, dashed}{$h(t)$, per confronto}}
+    \end{tikzpicture}
+    \caption{La risposta impulsiva e quella «quasi impulsiva».}
+  \end{subfigure}
+  \caption{Dalla scomposizione dell'ingresso alla risposta. La curva tratteggiata è $h(t)$.}
+  \label{p03:fig:scomposizione}
+\end{figure}
+
+Per l'invarianza nel tempo ogni rettangolo dà la stessa $h'$, spostata in $\tau_n$. Per la linearità la si moltiplica per l'area $A_n$ e si sommano tutti i contributi,
+\begin{equation}
+  y(t) \simeq A_1h'(t-\tau_1) + A_2h'(t-\tau_2) + \dots + A_Nh'(t-\tau_N)
+       = \sum_{n=1}^{N} x(\tau_n)\,h'(t-\tau_n)\,\Delta\tau .
+  \label{p03:eq:somma}
+\end{equation}
+Restringendo i rettangoli la gradinata si confonde con il segnale, $p$ tende alla delta e $h'$ tende ad $h$. La larghezza $\Delta\tau$ diventa $\diff\tau$ e le due somme diventano integrali,
+\begin{equation}
+  x(t) = \int_{-\infty}^{+\infty} x(\tau)\,\delta(t-\tau)\,\diff\tau ,
+  \qquad
+  y(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t-\tau)\,\diff\tau .
+  \label{p03:eq:uscita}
+\end{equation}
+Il secondo è la convoluzione dell'ingresso con la risposta impulsiva. Basta quindi conoscere come la rete risponde a una sola delta per sapere come risponde a qualunque segnale. In frequenza, per la prima delle~\eqref{p03:eq:teoremi}, lo spettro dell'uscita è quello dell'ingresso moltiplicato per la trasformata di $h(t)$. Questa trasformata è quindi la funzione di trasferimento $H(f)$.
+
+\begin{risultato}[L'uscita di una rete lineare e tempo-invariante]
+  \[
+    y(t) = x(t)*h(t)
+    \qquad\qquad
+    Y(f) = H(f)\cdot X(f)
+    \qquad\qquad
+    H(f) = \Fou{h(t)}
+  \]
+\end{risultato}
+
+Se l'ingresso è una delta, $X(f)=1$ e lo spettro dell'uscita è proprio $H(f)$. Un solo impulso contiene tutte le frequenze, e con una sola prova mostra come la rete le tratta tutte. Con un ingresso qualunque, invece dell'integrale da ricalcolare per ogni istante si ha un prodotto, e ogni frequenza del segnale esce moltiplicata per il valore che $H$ assume a quella frequenza.

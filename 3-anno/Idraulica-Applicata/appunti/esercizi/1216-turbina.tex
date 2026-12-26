@@ -1,0 +1,64 @@
+% Consegna dell'esempio l1216:es:turbina (lezione del 16/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una condotta forzata in acciaio porta l'acqua dal serbatoio A alla turbina T di un impianto idroelettrico. Dopo la turbina l'acqua scende in un tubo diffusore verticale, che si allarga e sbocca sotto il pelo libero del bacino di valle B.
+\begin{itemize}[nosep]
+  \item portata $Q=\qty{5}{\cubic\metre\per\second}$;
+  \item dislivello tra i peli liberi di A e di B $Y=\qty{320}{\metre}$;
+  \item condotta forzata $L_1=\qty{650}{\metre}$, $D_1=\qty{1.2}{\metre}$, coefficiente di frizione $f=\num{0.021}$;
+  \item imbocco a spigolo vivo, $k_{\mathrm{entrata}}=\num{0.5}$;
+  \item diffusore da $D_2=\qty{1}{\metre}$ a $D_3=\qty{1.5}{\metre}$, con la perdita della formula di Gibson $\hL=m\,(V_2-V_3)^2/2g$ e $m=\num{0.4}$;
+  \item sbocco nel bacino di valle, $k_{\mathrm{uscita}}=1$; i tratti corti tra la condotta, la turbina e il diffusore non danno perdite;
+  \item rendimento della turbina $\eta_T=\num{0.8}$;
+  \item manometro N sulla condotta forzata subito prima della turbina, $Y_N=z_A-z_N=\qty{300}{\metre}$ sotto il pelo libero di A.
+\end{itemize}
+
+\richiesta (a) La potenza della turbina. (b) La pressione letta dal manometro N.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % serbatoio A
+  \fill[acqua] (0,3.7) rectangle (1.8,5.0);
+  \draw[serbatoio] (0,5.4) -- (0,3.7) -- (1.8,3.7) -- (1.8,3.92);
+  \draw[serbatoio] (1.8,4.28) -- (1.8,5.4);
+  \draw[pelolibero] (0,5.0) -- (1.8,5.0);
+  \pic at (0.5,5.0) {pelo};
+  \node[font=\small] at (0.9,4.3) {A};
+  % condotta forzata
+  \draw[line width=1.2pt, double=acqua, double distance=5pt] (1.8,4.1) -- (2.3,4.1) -- (4.55,1.42);
+  \draw[flusso] (3.05,3.75) -- (3.6,3.1);
+  \node[etichetta, align=left, anchor=east] at (2.85,2.7) {$L_1=\qty{650}{\metre}$\\$D_1=\qty{1.2}{\metre}$};
+  % manometro N
+  \pic[rotate=40] at (4.33,1.68) {manometro};
+  \node[font=\small, anchor=south west] at (4.05,2.25) {N};
+  % turbina
+  \pic at (4.8,1.2) {turbina};
+  \node[font=\small, anchor=west] at (5.15,1.35) {T};
+  % bacino di valle
+  \fill[acqua] (3.2,-1.3) rectangle (7.6,0);
+  \draw[serbatoio] (3.2,0.4) -- (3.2,-1.3) -- (7.6,-1.3);
+  \draw[pelolibero] (3.2,0) -- (7.6,0);
+  \pic at (3.7,0) {pelo};
+  \node[sezione, label={[font=\small]above:B}] at (6.6,0) {};
+  % diffusore
+  \fill[white] (4.65,0.9) -- (4.65,0.35) -- (4.4,-0.75) -- (5.2,-0.75) -- (4.95,0.35) -- (4.95,0.9) -- cycle;
+  \fill[acqua] (4.65,0.9) -- (4.65,0.35) -- (4.4,-0.75) -- (5.2,-0.75) -- (4.95,0.35) -- (4.95,0.9) -- cycle;
+  \draw[condotta] (4.65,0.92) -- (4.65,0.35) -- (4.4,-0.75);
+  \draw[condotta] (4.95,0.92) -- (4.95,0.35) -- (5.2,-0.75);
+  \draw[flusso] (4.8,0.3) -- (4.8,-0.45);
+  \draw[freccia] (5.6,0.65) node[right, etichetta] {$D_2=\qty{1}{\metre}$} -- (4.98,0.65);
+  \draw[quota] (4.4,-1.0) -- (5.2,-1.0);
+  \node[etichetta, anchor=west] at (5.3,-1.0) {$D_3=\qty{1.5}{\metre}$};
+  % quote
+  \draw[richiamo] (1.8,5.0) -- (8.6,5.0);
+  \draw[richiamo] (7.6,0) -- (8.6,0);
+  \draw[quota] (8.4,0) -- node[right, etichetta] {$Y=\qty{320}{\metre}$} (8.4,5.0);
+  \draw[richiamo] (4.6,2.08) -- (6.9,2.08);
+  \draw[quota] (6.7,2.08) -- node[right, etichetta] {$Y_N=\qty{300}{\metre}$} (6.7,5.0);
+\end{tikzpicture}
+\captionof{figure}{Impianto idroelettrico: condotta forzata, turbina T, diffusore e bacino di valle B (non in scala).}
+\conslabel{l1216:fig:turbina-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1\simeq\qty{4.42}{\metre\per\second}$, $V_2\simeq\qty{6.37}{\metre\per\second}$, $V_3\simeq\qty{2.83}{\metre\per\second}$; perdite distribuite \qty{11.33}{\metre}, perdite concentrate \qty{1.16}{\metre} (imbocco \num{0.50}, diffusore \num{0.26}, sbocco \qty{0.41}{\metre}); salto utile $H_T\simeq\qty{307.5}{\metre}$; (a) $P\simeq\qty{12066}{\kilo\watt}\simeq\qty{12}{\mega\watt}$; (b) $p_N\simeq\qty{2.82e6}{\pascal}\simeq\qty{28.2}{bar}$ relativa, circa \qty{29.2}{bar} assoluta.}

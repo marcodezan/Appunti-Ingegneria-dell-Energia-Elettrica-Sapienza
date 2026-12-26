@@ -1,0 +1,34 @@
+% Consegna dell'esempio l1118:es:deflettore (lezione del 18/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un getto d'acqua esce da un ugello rettangolare e incontra un deflettore fermo, che lo devia verso l'alto.
+\begin{itemize}[nosep]
+  \item sezione dell'ugello \qty{2}{\milli\metre} per \qty{40}{\centi\metre};
+  \item portata massica $\dot m=\qty{32}{\kilo\gram\per\second}$;
+  \item angolo di deviazione $\alpha=\ang{30}$;
+  \item perdite di carico, differenza di quota tra ingresso e uscita e peso dell'acqua sul deflettore trascurabili.
+\end{itemize}
+
+\richiesta La forza $\vec F_{\mathrm D}$, di componenti $F_{\mathrm Dx}$ e $F_{\mathrm Dz}$, da applicare al deflettore perché rimanga nella sua posizione.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (P) at ($(2.5,4)+(-60:4)$);
+  \fill[acqua] (-1.6,0) rectangle (-0.3,0.25);
+  \draw[condotta] (-1.6,0) -- (-0.3,0) (-1.6,0.25) -- (-0.3,0.25);
+  \node[etichetta, above] at (-0.95,0.3) {ugello};
+  \fill[acqua] (-0.3,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(120:0.25) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=3.75] -- (-0.3,0.25) -- cycle;
+  \fill[pattern=north east lines, pattern color=colQuota] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0) -- ++(-60:0.2) -- ++(210:2.0) arc[start angle=-60, end angle=-90, radius=4.2] -- (0.8,-0.2) -- cycle;
+  \draw[parete] (0.8,0) -- (2.5,0) arc[start angle=-90, end angle=-60, radius=4] -- ++(30:2.0);
+  \draw[flusso] (0.6,0.6) -- (1.5,0.6);
+  \draw[flusso] ($(P)+(30:2.2)+(120:0.5)$) -- ++(30:0.9);
+  \draw[richiamo, dashed] (P) -- ++(3.0,0);
+  \draw[colQuota] ($(P)+(1.7,0)$) arc[start angle=0, end angle=30, radius=1.7];
+  \node[etichetta] at ($(P)+(15:2.0)$) {$\alpha$};
+\end{tikzpicture}
+\captionof{figure}{Getto d'acqua deviato da un deflettore fermo.}
+\conslabel{l1118:fig:deflettore-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_1=V_2=\qty{40}{\metre\per\second}$; $F_{\mathrm Dx}\simeq\qty{-172}{\newton}$ (controcorrente), $F_{\mathrm Dz}=\qty{640}{\newton}$ (verso l'alto), con $x$ nel verso del getto e $z$ verso l'alto.}

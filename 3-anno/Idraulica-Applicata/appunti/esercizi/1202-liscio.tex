@@ -1,0 +1,39 @@
+% Consegna dell'esempio l1202:es:liscio (lezione del 2/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio chiuso A è collegato da una tubazione orizzontale liscia a un serbatoio B; la tubazione esce da A con un imbocco a spigolo vivo e sbocca in B.
+\begin{itemize}[nosep]
+  \item superfici libere di A e di B rispettivamente \qty{1.2}{\metre} e \qty{0.8}{\metre} sopra l'asse della tubazione;
+  \item diametro $D=\qty{50}{\milli\metre}$, lunghezza $L=\qty{10}{\metre}$;
+  \item acqua con $\nu=\qty{1.3e-6}{\metre\squared\per\second}$, portata $Q=\qty{5}{\litre\per\second}$;
+  \item coefficienti delle perdite concentrate: imbocco $k_{\mathrm{entrata}}=\num{0.5}$, sbocco $k_{\mathrm{uscita}}=1$;
+  \item per i tubi lisci vale la formula di Blasius, $f=\num{0.316}\,\Rey^{-\num{0.25}}$.
+\end{itemize}
+
+\richiesta La differenza di pressione $p_A-p_B$ tra le superfici libere dei due serbatoi.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (2.4,2.1);
+  \fill[acqua] (2.4,0.3) rectangle (5.6,0.7);
+  \fill[acqua] (5.6,0) rectangle (8,1.7);
+  \draw[serbatoio, rounded corners=4pt] (2.4,0.7) -- (2.4,2.4) -- (0,2.4) -- (0,0) -- (2.4,0) -- (2.4,0.3);
+  \draw[condotta] (2.4,0.7) -- (5.6,0.7) (2.4,0.3) -- (5.6,0.3);
+  \draw[serbatoio] (5.6,0.7) -- (5.6,2.4) (5.6,0.3) -- (5.6,0) -- (8,0) -- (8,2.4);
+  \draw[pelolibero] (0,2.1) -- (2.4,2.1);
+  \draw[pelolibero] (5.6,1.7) -- (8,1.7); \pic at (7.2,1.7) {pelo};
+  \node[font=\small] at (1.2,1.2) {A};
+  \node[font=\small] at (6.8,1.0) {B};
+  \draw[asse] (-1.0,0.5) -- (9.0,0.5);
+  \draw[richiamo] (0,2.1) -- (-0.9,2.1) (8,1.7) -- (8.9,1.7);
+  \draw[quota] (-0.7,0.5) -- node[left, etichetta] {\qty{1.2}{\metre}} (-0.7,2.1);
+  \draw[quota] (8.7,0.5) -- node[right, etichetta] {\qty{0.8}{\metre}} (8.7,1.7);
+  \draw[flusso] (3.6,0.5) -- (4.4,0.5);
+  \node[etichetta, align=center, anchor=north] at (4,0.15) {$L=\qty{10}{\metre}$\\$D=\qty{50}{\milli\metre}$};
+\end{tikzpicture}
+\captionof{figure}{Serbatoio chiuso A e serbatoio B collegati da una tubazione liscia (lunghezze non in scala).}
+\conslabel{l1202:fig:liscio-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V\simeq\qty{2.55}{\metre\per\second}$, $\Rey\simeq\num{98000}$, $f\simeq\num{0.018}$; $\hL\simeq\qty{1.69}{\metre}$; $p_A-p_B\simeq\qty{12.7}{\kilo\pascal}$.}

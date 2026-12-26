@@ -1,0 +1,315 @@
+% =====================================================================
+%  Lezione del 12 novembre 2026 (non registrata)
+%  Fonti: "28 ott- 19 nov.pdf" (appunti: pagine 7-9, foto di fogli senza
+%         data), verifica in Lezione_12_Novembre/verifica_12_novembre.md
+%  Scritto il 4/12 dai soli appunti, nello stile del 28/10.
+%  Etichette con prefisso l1112:
+% =====================================================================
+\lezione{12 novembre}{Esercizi sui bilanci integrali}
+\label{l1112:cap}
+
+Questa lezione applica i bilanci in forma integrale ricavati l'11 novembre (\cref{l1111:cap}) a due problemi nuovi:
+\begin{enumerate}
+\item un serbatoio che si svuota, risolto con il bilancio della massa: il volume di controllo ha una superficie, il pelo libero, che si muove (\cref{l1112:sec:serbatoio});
+\item un gomito a \ang{180} in un piano verticale, risolto con il bilancio della quantità di moto (\cref{l1112:sec:gomito}).
+\end{enumerate}
+
+\begin{nota}
+La lezione non è registrata. Gli appunti sono le pagine 7--9 del file delle lezioni dal 28 ottobre al 19 novembre: tre fogli senza data, che seguono la lezione dell'11 novembre, conclusa con ``ci vediamo domani dopo il pranzo''. Formule, figure e numeri vengono dagli appunti; le spiegazioni sono mie, perché le parole della professoressa non sono disponibili.
+\end{nota}
+
+% =====================================================================
+\section{Richiamo: il bilancio della massa}
+\label{l1112:sec:richiamo}
+
+Il bilancio della massa si scrive in due forme (\cref{l1111:sec:massa}):
+\begin{equation}
+\int_{\mathcal V}\frac{\partial\rho}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,\vec V\cdot\vec n\,\dif A=0,
+\qquad
+\frac{\mathrm D\rho}{\mathrm Dt}+\rho\,\nabla\cdot\vec V=0 .
+\label{l1112:eq:massa}
+\end{equation}
+La forma differenziale, a destra, vale in ogni punto: la usiamo quando ci servono le grandezze punto per punto, e in quel caso il volume di controllo è un elemento infinitesimo (\cref{l1112:fig:richiamo}a). La forma integrale, a sinistra, vale per un volume finito e serve per le grandezze globali, come la portata.
+
+Nell'ugello dell'11 novembre (\cref{l1112:fig:richiamo}b, \cref{l1111:es:ugello}) la superficie del volume di controllo è fatta di tre parti, la sezione d'ingresso $A_1$, la sezione d'uscita $A_2$ e la parete $A_3$, e l'integrale di superficie si spezza in tre:
+\begin{equation}
+\int_{A_1}\rho_1\vec V_1\cdot\vec n_1\,\dif A+\int_{A_2}\rho_2\vec V_2\cdot\vec n_2\,\dif A+\int_{A_3}\rho_3\vec V_3\cdot\vec n_3\,\dif A .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.45cm,0.35cm)}]
+  \def\a{1.4}
+  \fill[acqua!70] (0,0,0) -- (\a,0,0) -- (\a,\a,0) -- (0,\a,0) -- cycle;
+  \fill[acqua!45] (0,\a,0) -- (\a,\a,0) -- (\a,\a,\a) -- (0,\a,\a) -- cycle;
+  \fill[acqua!55] (\a,0,0) -- (\a,0,\a) -- (\a,\a,\a) -- (\a,\a,0) -- cycle;
+  \draw[thick] (0,0,0) -- (\a,0,0) -- (\a,\a,0) -- (0,\a,0) -- cycle;
+  \draw[thick] (0,\a,0) -- (0,\a,\a) -- (\a,\a,\a) -- (\a,\a,0);
+  \draw[thick] (\a,0,0) -- (\a,0,\a) -- (\a,\a,\a);
+  \draw[richiamo] (1.2,1.85,0) -- (2.2,2.4,0) node[right, etichetta, align=left] {volume di\\controllo};
+  \node[font=\small] at (0.9,-0.6,0) {(a)};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[scale=0.8]
+  \path[fill=acqua] (0,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25) -- (5.6,0.25) -- (4.8,0.25) .. controls (3.6,0.25) and (3.2,1) .. (2,1) -- (0,1) -- cycle;
+  \draw[parete] (-0.4,-1) -- (2,-1) .. controls (3.2,-1) and (3.6,-0.25) .. (4.8,-0.25) -- (5.6,-0.25);
+  \draw[parete] (-0.4,1) -- (2,1) .. controls (3.2,1) and (3.6,0.25) .. (4.8,0.25) -- (5.6,0.25);
+  \draw[volumecontrollo] (0,-1) -- (0,1) (5.6,-0.25) -- (5.6,0.25);
+  \draw[freccia] (0,-0.5) -- (-0.7,-0.5) node[left, etichetta] {$\vec n_1$};
+  \draw[freccia] (5.6,0) -- (6.3,0) node[right, etichetta] {$\vec n_2$};
+  \draw[freccia] (2.9,0.74) -- (3.15,1.35) node[above, etichetta] {$\vec n_3$};
+  \node[etichetta] at (0.45,0) {$A_1$};
+  \node[etichetta, below] at (5.3,-0.3) {$A_2$};
+  \node[etichetta, above] at (1.4,1.0) {$A_3$};
+  \node[font=\small] at (2.8,-1.6) {(b)};
+\end{tikzpicture}
+\caption{(a) Volume di controllo elementare, per la forma differenziale del bilancio. (b) Volume di controllo dell'ugello, con la sezione d'ingresso $A_1$, quella d'uscita $A_2$, la parete $A_3$ e le normali uscenti. Ridisegnate dagli schizzi degli appunti.}
+\label{l1112:fig:richiamo}
+\end{figure}
+
+\begin{correzione}{N1}
+Negli appunti il volume è indicato con $V$ e le superfici con $S$; qui, come nella lezione precedente, $\mathcal V$ e $A$.
+\end{correzione}
+
+% =====================================================================
+\section{Un serbatoio che si svuota}
+\label{l1112:sec:serbatoio}
+
+\begin{esempio}[label=l1112:es:serbatoio]{livello in un serbatoio cilindrico}
+\consegna{1112-serbatoio}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % acqua nel serbatoio e nei tubi
+  \fill[acqua] (0,0) rectangle (3,2.4);
+  \fill[acqua] (0,0) arc[start angle=180, end angle=360, x radius=1.5, y radius=0.25] -- cycle;
+  \fill[acqua!60] (1.5,2.4) ellipse[x radius=1.5, y radius=0.25];
+  \draw[acquascura, thick] (1.5,2.4) ellipse[x radius=1.5, y radius=0.25];
+  \fill[acqua] (-1.4,0.35) rectangle (0,0.85);
+  \fill[acqua] (3,0.35) rectangle (4.4,0.85);
+  % pareti
+  \draw[parete] (0,0.85) -- (0,3.4);
+  \draw[parete] (0,0.35) -- (0,0);
+  \draw[parete] (3,0.85) -- (3,3.4);
+  \draw[parete] (3,0.35) -- (3,0);
+  \draw[parete] (0,0) arc[start angle=180, end angle=360, x radius=1.5, y radius=0.25];
+  \draw[thin, dashed] (0,0) arc[start angle=180, end angle=0, x radius=1.5, y radius=0.25];
+  \draw[thin] (1.5,3.4) ellipse[x radius=1.5, y radius=0.25];
+  \draw[parete] (-1.4,0.35) -- (0,0.35) (-1.4,0.85) -- (0,0.85);
+  \draw[parete] (3,0.35) -- (4.4,0.35) (3,0.85) -- (4.4,0.85);
+  % sezioni del volume di controllo
+  \draw[volumecontrollo] (-0.9,0.35) -- (-0.9,0.85);
+  \draw[volumecontrollo] (3.9,0.35) -- (3.9,0.85);
+  \draw[flusso, colLam] (-2.2,0.6) -- (-1.5,0.6) node[pos=0, left, etichetta, text=colLam] {$V_1$};
+  \draw[flusso, colLam] (4.5,0.6) -- (5.2,0.6) node[right, etichetta, text=colLam] {$Q_2$};
+  \node[etichetta, below] at (-0.9,0.3) {$A_1$};
+  \node[etichetta, below] at (3.9,0.3) {$A_2$};
+  \draw[freccia] (2.2,2.4) -- (2.2,3.05) node[above, etichetta] {$\vec n_3$};
+  \draw[richiamo] (2.75,2.45) -- (3.6,2.9) node[right, etichetta] {$A_3$ (pelo libero)};
+  \draw[richiamo] (3,1.6) -- (3.6,1.6) node[right, etichetta] {$A_4$ (parete)};
+  \draw[quota] (0.45,0) -- node[right, etichetta] {$h$} (0.45,2.4);
+  \draw[quota] (0,-0.65) -- node[below, etichetta] {$D$} (3,-0.65);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento. Il volume di controllo contiene solo l'acqua: è chiuso dalle sezioni $A_1$ e $A_2$ (tratteggiate), dal pelo libero $A_3$ e dalla parete $A_4$. Ridisegnata dallo schizzo degli appunti.}
+\label{l1112:fig:serbatoio}
+\end{minipage}\end{center}
+
+\textbf{Strategia.} Il livello cambia perché la portata che entra e quella che esce sono diverse. Lo si vede subito dai dati:
+\begin{equation}
+Q_1=V_1A_1=0{,}5\cdot0{,}1\,\unit{\cubic\metre\per\second}=\qty{0.05}{\cubic\metre\per\second}<Q_2=\qty{0.2}{\cubic\metre\per\second},
+\end{equation}
+quindi il serbatoio si svuota. Per trovare la legge $h(t)$ scriviamo il bilancio della massa in forma integrale, la prima delle~\eqref{l1112:eq:massa}. Qui $h$ è il livello dell'acqua, non il carico piezometrico.
+
+\textbf{Volume di controllo.} Lo prendiamo sempre nell'acqua: è chiuso dalle due sezioni delle tubazioni, $A_1$ e $A_2$, dalla parete del serbatoio $A_4$ e dal pelo libero $A_3$. Dentro c'è soltanto acqua, la cui densità è costante, quindi
+\begin{equation}
+\int_{\mathcal V}\frac{\partial\rho}{\partial t}\,\dif\mathcal V=0 .
+\end{equation}
+Negli appunti questo termine è scritto anche come $\frac{\dif}{\dif t}\int\rho\,\dif\mathcal V$: la variazione della massa contenuta non compare qui, ma nel flusso attraverso il pelo libero, come si vede al passo seguente.
+
+\textbf{I flussi attraverso le quattro superfici.} Il bilancio è
+\begin{equation}
+0=\int_{A_1}\rho\,\vec V_1\cdot\vec n_1\,\dif A+\int_{A_2}\rho\,\vec V_2\cdot\vec n_2\,\dif A+\int_{A_3}\rho\,\vec V_3\cdot\vec n_3\,\dif A+\int_{A_4}\rho\,\vec V_4\cdot\vec n_4\,\dif A .
+\end{equation}
+Superficie per superficie:
+\begin{itemize}
+\item su $A_1$ l'acqua entra: $\vec V_1\cdot\vec n_1=-V_1$, e l'integrale vale $-\rho V_1A_1$;
+\item su $A_2$ esce: l'integrale vale $+\rho V_2A_2=\rho Q_2$;
+\item su $A_4$, la parete, l'acqua non passa: l'integrale è nullo;
+\item su $A_3$ il pelo libero si muove con velocità verticale $\dif h/\dif t$, e con lui l'acqua che vi si trova. Con la normale verso l'alto, $\vec V_3\cdot\vec n_3=\dif h/\dif t$, e l'integrale vale $\rho\,\frac{\dif h}{\dif t}A_3$, con $A_3=\pi D^2/4$.
+\end{itemize}
+
+\textbf{Il livello.} Sommando e semplificando $\rho$,
+\begin{equation}
+-V_1A_1+Q_2+\frac{\dif h}{\dif t}A_3=0
+\quad\Longrightarrow\quad
+\frac{\dif h}{\dif t}=-\frac{Q_2-Q_1}{A_3}.
+\end{equation}
+Il secondo membro è costante, e integrando da un livello iniziale $h_0$:
+\begin{equation}
+h=h_0+\frac{Q_1-Q_2}{A_3}\,t
+=h_0+\frac{0{,}05-0{,}2}{\pi\cdot0{,}5^2/4}\,t
+=h_0-\left(\qty{0.764}{\metre\per\second}\right)t .
+\label{l1112:eq:livello}
+\end{equation}
+\end{esempio}
+
+\textbf{Che cosa dice.} Il risultato è intuitivo: in ogni secondo il serbatoio perde $Q_2-Q_1=\qty{0.15}{\cubic\metre}$ d'acqua, e questo volume, distribuito sulla sezione del serbatoio, abbassa il livello di $0{,}15/0{,}196\simeq\qty{0.76}{\metre}$. Il bilancio della massa in forma integrale è la versione rigorosa di questo conto. Il livello scende con legge lineare perché le due portate sono costanti; se l'uscita dipendesse dal livello, come in un foro sul fondo, l'equazione differenziale non avrebbe più il secondo membro costante.
+
+\textbf{Perché il pelo libero conta come una superficie attraversata.} Il volume di controllo è fermo e all'istante considerato coincide con l'acqua. Sul pelo libero l'acqua si muove, verso il basso perché il serbatoio si svuota, e attraversa il bordo del volume con velocità $\dif h/\dif t$. È lo stesso ragionamento delle sezioni delle tubazioni: conta la componente della velocità lungo la normale.
+
+\begin{correzione}{N5}
+Negli appunti il risultato è scritto $h=h_0-0{,}764\,t$ con ``m/s'' accanto a $t$: l'unità è quella del coefficiente di $t$, come nella~\eqref{l1112:eq:livello}.
+\end{correzione}
+
+% =====================================================================
+\section{Richiamo: il bilancio della quantità di moto per componenti}
+\label{l1112:sec:qdm}
+
+Il bilancio della quantità di moto in forma integrale (\cref{l1111:ris:qdm}) è un'equazione vettoriale, che nei problemi piani si scrive per le due componenti $x$ e $z$:
+\begin{equation}
+\begin{aligned}
+\sum F_x&=\int_{\mathcal V}\frac{\partial(\rho V_x)}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,V_x\,\vec V\cdot\vec n\,\dif A,\\
+\sum F_z&=\int_{\mathcal V}\frac{\partial(\rho V_z)}{\partial t}\,\dif\mathcal V+\int_{A}\rho\,V_z\,\vec V\cdot\vec n\,\dif A .
+\end{aligned}
+\label{l1112:eq:qdm}
+\end{equation}
+In ogni equazione cambia solo il primo fattore della velocità, $V_x$ o $V_z$; il prodotto scalare $\vec V\cdot\vec n$, che dice se il fluido entra o esce, resta lo stesso.
+
+% =====================================================================
+\section{Gomito a 180 gradi in un piano verticale}
+\label{l1112:sec:gomito}
+
+L'esercizio riprende il gomito dell'11 novembre (\cref{l1111:es:gomito}), con gli stessi dati, ma la curva ora è di \ang{180}: l'acqua entra in basso e, dopo aver percorso mezza circonferenza, esce in alto nel verso opposto.
+
+\begin{esempio}[label=l1112:es:gomito]{spinta su un gomito a \ang{180}}
+\consegna{1112-gomito}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \coordinate (C) at (0,1.75);
+  % acqua
+  \path[fill=acqua] (-2.6,-0.25) -- (0,-0.25) arc[start angle=-90, end angle=90, radius=2.0] -- (0,3.25) arc[start angle=90, end angle=-90, radius=1.5] -- (-2.6,0.25) -- cycle;
+  \fill[acqua!80] (-1.4,3.28) rectangle (0,3.72);
+  \draw[acquascura] (-1.4,3.28) -- (0,3.28) (-1.4,3.72) -- (0,3.72);
+  % pareti
+  \draw[parete] (-2.6,-0.25) -- (0,-0.25) arc[start angle=-90, end angle=90, radius=2.0];
+  \draw[parete] (-2.6,0.25) -- (0,0.25) arc[start angle=-90, end angle=90, radius=1.5];
+  \draw[asse] (-2.6,0) -- (0,0) arc[start angle=-90, end angle=90, radius=1.75] -- (-1.4,3.5);
+  % sezioni
+  \draw[volumecontrollo] (0,-0.25) -- (0,0.25) (0,3.25) -- (0,3.75);
+  \node[sezione] at (0,0) {};
+  \node[sezione] at (0,3.5) {};
+  \node[font=\small] at (-0.25,-0.45) {1};
+  \node[etichetta] at (0.35,-0.45) {$A_1$};
+  \node[font=\small] at (-0.25,3.97) {2};
+  \node[etichetta] at (0.35,3.97) {$A_2$};
+  % raggio
+  \draw[colQuota, dashed] (0,0) -- (C) -- (0,3.5);
+  \draw[quota] (C) -- node[above, etichetta, sloped] {$r_0$} ($(C)+(25:1.75)$);
+  % forze e velocita'
+  \draw[forza] (-1.0,0) -- (-0.08,0) node[pos=0.35, above=4pt, font=\small] {$\vec\Pi_1$};
+  \node[font=\small, align=center] at (-1.5,4.35) {$\Pi_2=0$ ($p_2=0$)};
+  \draw[forza] (0.9,1.9) -- (0.9,1.0) node[left, font=\small] {$\vec G$};
+  \draw[flusso, colLam] (-3.5,0) -- (-2.75,0) node[pos=0, left, etichetta, text=colLam] {$V_1$};
+  \draw[flusso, colLam] (-1.5,3.5) -- (-2.3,3.5) node[left, etichetta, text=colLam] {$V_2$};
+  \draw[quota] (-1.6,-0.25) -- node[left, etichetta] {$\phi$} (-1.6,0.25);
+  \begin{scope}[shift={(-3.4,1.6)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.8) node[above, etichetta] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: l'acqua entra in 1, in basso, ed esce in atmosfera da 2, in alto. Il volume di controllo è il fluido tra le sezioni $A_1$ e $A_2$. Sono disegnate la forza di pressione in ingresso e il peso; in uscita la forza di pressione è nulla. Ridisegnata dallo schizzo degli appunti.}
+\label{l1112:fig:gomito}
+\end{minipage}\end{center}
+
+\textbf{Strategia.} È lo stesso procedimento dell'11 novembre: si definisce il volume di controllo in modo che la parete del gomito ne faccia parte, si elencano le forze, si scrivono le~\eqref{l1112:eq:qdm} per componenti e se ne ricava la forza $\vec\Pi_3$ che la parete esercita sul fluido. La forza cercata è la reazione:
+\begin{equation}
+\vec\Pi_3=-\vec F .
+\end{equation}
+
+\textbf{Volume di controllo e forze.} Il volume di controllo è il fluido contenuto nel gomito, tra la sezione d'ingresso $A_1$ e quella d'uscita $A_2$. Su di esso agiscono:
+\begin{itemize}
+\item il peso, con modulo pari al peso specifico per l'area della sezione per la lunghezza dell'asse, mezza circonferenza di raggio $r_0$:
+\begin{equation}
+\lvert\vec G\rvert=\rho\,g\,\frac{\pi\phi^2}{4}\,\pi r_0 ;
+\end{equation}
+\item la forza di pressione in ingresso, $\lvert\vec\Pi_1\rvert=p_1A_1$, diretta verso l'interno del volume, cioè nel verso positivo di $x$;
+\item la forza di pressione in uscita, nulla perché l'acqua esce in atmosfera e la pressione relativa in 2 è zero: $\Pi_2=0$;
+\item la forza $\vec\Pi_3$ della parete, incognita.
+\end{itemize}
+
+\textbf{La pressione in ingresso.} Con il diametro costante, $V_1=V_2$. Il teorema di Bernoulli tra 1 e 2, con $p_2=0$ e i termini cinetici che si elidono, dà
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^2}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^2}{2g}
+\quad\Longrightarrow\quad
+p_1=(z_2-z_1)\,\gamma=2r_0\,\gamma ,
+\end{equation}
+perché l'uscita è più alta dell'ingresso di un diametro della curva, $2r_0$.
+
+\textbf{Il moto è stazionario.} I termini con $\partial/\partial t$ delle~\eqref{l1112:eq:qdm} sono nulli, e restano i flussi attraverso $A_1$ e $A_2$; sulla parete $\vec V\cdot\vec n=0$.
+
+\textbf{Componente $x$.} In 1 la velocità è nel verso di $x$, $V_{1x}=+V_1$, ed entra, $\vec V_1\cdot\vec n_1=-V_1$; in 2 è nel verso opposto, $V_{2x}=-V_2$, ed esce, $\vec V_2\cdot\vec n_2=+V_2$:
+\begin{equation}
+\int_{A_1}\rho\,V_{1x}(-V_1)\,\dif A+\int_{A_2}\rho\,V_{2x}V_2\,\dif A=-\rho V_1^2A_1-\rho V_2^2A_2 .
+\end{equation}
+I due flussi hanno lo stesso segno: la corrente entra andando verso destra ed esce andando verso sinistra, e in entrambe le sezioni porta via quantità di moto nel verso positivo di $x$. Tra le forze lungo $x$ ci sono solo $\Pi_1$ e $\Pi_{3x}$:
+\begin{equation}
+p_1A_1+\Pi_{3x}=-\rho V_1^2A_1-\rho V_2^2A_2
+\quad\Longrightarrow\quad
+F_x=-\Pi_{3x}=p_1A_1+\rho V_1^2A_1+\rho V_2^2A_2 .
+\label{l1112:eq:Fx}
+\end{equation}
+
+\textbf{Componente $z$.} Nelle due sezioni la velocità è orizzontale, $V_{1z}=V_{2z}=0$, e i flussi sono nulli:
+\begin{equation}
+\int_{A_1}\rho\,V_{1z}(-V_1)\,\dif A+\int_{A_2}\rho\,V_{2z}V_2\,\dif A=0 .
+\end{equation}
+Lungo $z$ agiscono solo il peso e la parete, quindi $-G+\Pi_{3z}=0$: la parete regge il peso dell'acqua, $\Pi_{3z}=G$, e il gomito riceve una forza verso il basso, $F_z=-G$.
+
+\textbf{Numeri.} La portata non è scritta negli appunti; i numeri della lezione corrispondono alla stessa portata dell'esercizio dell'11 novembre, $Q=\qty{25}{\litre\per\second}$. Con
+\begin{equation}
+A=\frac{\pi\phi^2}{4}=\qty{7.854e-3}{\square\metre},\qquad
+V=\frac{Q}{A}\simeq\qty{3.18}{\metre\per\second},\qquad
+\rho V^2A\simeq\qty{79.6}{\newton},
+\end{equation}
+\begin{gather}
+p_1A_1=2r_0\gamma A=2\cdot\num{0.35}\cdot9810\cdot\num{7.854e-3}\,\unit{\newton}\simeq\qty{53.9}{\newton},\\
+G=\gamma A\,\pi r_0=9810\cdot\num{7.854e-3}\cdot\pi\cdot\num{0.35}\,\unit{\newton}\simeq\qty{84.7}{\newton},
+\end{gather}
+si ottiene
+\begin{equation}
+F_x\simeq(\num{53.9}+2\cdot\num{79.6})\,\unit{\newton}\simeq\qty{213}{\newton},\qquad
+F_z\simeq\qty{-84.7}{\newton},\qquad
+\lvert\vec F\rvert=\sqrt{F_x^2+F_z^2}\simeq\qty{229}{\newton}.
+\end{equation}
+La forza è diretta verso destra, cioè verso l'esterno della curva, e un po' verso il basso, a circa \ang{22} sotto l'orizzontale.
+
+\begin{correzione}{V1, N2, N3}
+Negli appunti $F_x=\qty{218}{\newton}$, $F_z=\qty{-84.6}{\newton}$ e $\lvert\vec F\rvert=\qty{234}{\newton}$. Il valore di $F_x$ torna con $\rho V^2A=\qty{82.0}{\newton}$, lo stesso valore scritto alla lavagna l'11 novembre, che con $Q=\qty{25}{\litre\per\second}$ vale invece \qty{79.6}{\newton} (correzione V1 dell'11 novembre); $G$ viene \qty{84.6}{\newton} con $g=\qty{9.8}{\metre\per\second\squared}$. Negli appunti la componente $z$ è scritta $\Pi_{3z}=G_z$: la parete regge il peso, quindi $\Pi_{3z}=G=-G_z$.
+\end{correzione}
+\end{esempio}
+
+\begin{daverificare}
+La portata del gomito a \ang{180} non è negli appunti. $Q=\qty{25}{\litre\per\second}$ è dedotta: stessi $r_0$ e $\phi$ dell'11 novembre e stesso valore \qty{82}{\newton} del flusso di quantità di moto. Se la portata era un'altra, vanno rifatti i numeri; la procedura resta la stessa.
+\end{daverificare}
+
+\textbf{Confronto con il gomito a \ang{90}.} Nel gomito dell'11 novembre il flusso di quantità di moto in uscita era verticale e contribuiva alla componente $z$; qui l'uscita è orizzontale e opposta all'ingresso, e i due flussi si sommano lungo $x$. Per questo la forza orizzontale è circa il doppio e quella verticale si riduce al solo peso.
+
+\subsection{Un frammento sul bilancio lungo \texorpdfstring{$x$}{x}}
+\label{l1112:sec:frammento}
+
+L'ultima pagina degli appunti contiene solo due righe: il flusso di quantità di moto lungo $x$ quando l'uscita è ortogonale a $x$,
+\begin{equation}
+\int_A\rho\,V_x\,\vec V\cdot\vec n\,\dif A=\int_{A_1}\rho\,V_1(-V_1)\,\dif A+\int_{A_2}\rho\cdot0\cdot V_2\,\dif A=-\rho V_1^2A_1 ,
+\end{equation}
+e la conseguenza $\Pi_{3x}=-\rho V_1^2A_1$. È il bilancio lungo $x$ di un gomito a \ang{90} come quello dell'11 novembre, scritto senza forze di pressione sulle sezioni; la forza sul gomito è $F_x=-\Pi_{3x}=+\rho V_1^2A_1$.
+
+\begin{correzione}{N4}
+Negli appunti la riga è $\Pi_{3x}=-\rho V_1^2S_1=+F_x$. Con $\vec\Pi_3=-\vec F$, come scritto nella pagina precedente, è $F_x=-\Pi_{3x}=+\rho V_1^2A_1$.
+\end{correzione}
+
+\begin{daverificare}
+Il frammento non ha figura né dati, e senza registrazione non si sa a quale caso si riferisca. Se si tratta del gomito a \ang{90} dell'11 novembre, l'equazione completa contiene anche la forza di pressione in ingresso (\cref{l1111:es:gomito}).
+\end{daverificare}

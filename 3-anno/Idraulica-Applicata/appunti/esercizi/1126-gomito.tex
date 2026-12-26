@@ -1,0 +1,29 @@
+% Consegna dell'esempio l1126:es:gomito (lezione del 26/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un gomito riduttore a \ang{90} giace in un piano orizzontale e porta acqua da una sezione più grande a una più piccola.
+\begin{itemize}[nosep]
+  \item diametro d'ingresso $D_1=\qty{300}{\milli\metre}$; diametro d'uscita $D_2=\qty{150}{\milli\metre}$;
+  \item velocità in ingresso $V_1=\qty{2}{\metre\per\second}$; pressione in ingresso $p_1=\qty{300}{\kilo\pascal}$;
+  \item acqua, $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$; perdite di carico nel gomito trascurabili, moto stazionario, velocità uniforme sulle sezioni.
+\end{itemize}
+
+\richiesta La spinta $\vec S$ che l'acqua esercita sul gomito, nel piano orizzontale.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \path[fill=acqua] (0,-0.3) -- (1.5,-0.3) arc[start angle=-90, end angle=0, radius=2.9] -- (4.05,3.3) -- (4.05,4.2) -- (3.35,4.2) -- (3.35,3.3) -- (3.0,2.6) arc[start angle=0, end angle=-90, radius=1.5] -- (0,1.1) -- cycle;
+  \draw[parete] (0,-0.3) -- (1.5,-0.3) arc[start angle=-90, end angle=0, radius=2.9] -- (4.05,3.3) -- (4.05,4.2);
+  \draw[parete] (0,1.1) -- (1.5,1.1) arc[start angle=-90, end angle=0, radius=1.5] -- (3.35,3.3) -- (3.35,4.2);
+  \draw[flusso] (-1.5,0.4) -- (-0.25,0.4) node[midway, above, etichetta] {$V_1$};
+  \draw[flusso] (3.7,4.7) -- (3.7,5.6);
+  \draw[quota] (1.15,-0.3) -- node[right, etichetta] {$D_1$} (1.15,1.1);
+  \draw[richiamo] (4.05,4.2) -- (4.05,4.55) (3.35,4.2) -- (3.35,4.55);
+  \draw[quota] (3.35,4.45) -- (4.05,4.45) node[right, etichetta] {$D_2$};
+\end{tikzpicture}
+\captionof{figure}{Gomito riduttore a \ang{90} in un piano orizzontale, visto dall'alto.}
+\conslabel{l1126:fig:gomito-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$V_2=\qty{8}{\metre\per\second}$, $p_2=\qty{270}{\kilo\pascal}$; $S_x\simeq\qty{21.5}{\kilo\newton}$ nel verso della corrente in ingresso, $S_y\simeq\qty{-5.90}{\kilo\newton}$, opposta alla corrente in uscita; $\lvert\vec S\rvert\simeq\qty{22.3}{\kilo\newton}$, inclinata di circa \ang{15} rispetto alla direzione d'ingresso, dalla parte opposta all'uscita.}

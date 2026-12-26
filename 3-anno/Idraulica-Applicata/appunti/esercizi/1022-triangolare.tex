@@ -1,0 +1,50 @@
+% Consegna dell'esempio l1022:es:triangolare (lezione del 22/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una paratoia a forma di triangolo rettangolo chiude un'apertura in una parete piana inclinata che trattiene dell'acqua. La parete incontra il pelo libero nel punto O. Il vertice A del triangolo è il punto più alto della paratoia; il lato opposto, orizzontale, è il più profondo ed è incernierato. In A si applica una forza $\vec P$ perpendicolare alla parete, che tiene ferma la paratoia.
+\begin{itemize}[nosep]
+  \item inclinazione della parete sull'orizzontale $\theta=\ang{53}$;
+  \item distanza lungo la parete dal pelo libero al vertice, $OA=\qty{5}{\metre}$;
+  \item triangolo rettangolo di base $b=\qty{2}{\metre}$ (il lato incernierato) e altezza $h=\qty{3}{\metre}$, misurata lungo la parete; il cateto lungo $h$ è sul lato destro guardando la parete di fronte;
+  \item momento d'inerzia del triangolo rispetto all'asse baricentrico parallelo alla base: $I=\tfrac1{36}\,b\,h^3$; il baricentro è a $h/3$ dalla base;
+  \item acqua, $\gamma=\qty{9810}{\newton\per\cubic\metre}$; peso della paratoia trascurabile.
+\end{itemize}
+
+\richiesta Il modulo della forza $\vec P$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \fill[acqua] (0,0) -- (-8.2,0) -- (-8.2,-7.19) -- (-5.41,-7.19) -- cycle;
+  \draw[pelolibero] (-8.2,0) -- (0,0);
+  \pic at (-7.4,0) {pelo};
+  \draw[parete] (0.36,0.48) -- (-5.41,-7.19);
+  \draw[thick] (-8.2,-7.19) -- (-5.41,-7.19);
+  \draw[line width=2.8pt] (-3.01,-3.995) -- (-4.82,-6.39);
+  \fill (-3.01,-3.995) circle (3pt);
+  \node[font=\small] at (-2.55,-3.75) {A};
+  \draw[thick, fill=white] (-4.82,-6.39) circle (0.17);
+  \draw[richiamo] (-4.65,-6.5) -- (-3.6,-7.0) node[right, etichetta] {cerniera};
+  \node[font=\small] at (0.45,0.05) {O};
+  \draw[freccia] (-1.2,0) arc (180:233:1.2);
+  \node[font=\small] at (-1.75,-0.55) {$\theta$};
+  \draw[quota] ($(0,0)+(0.6,-0.45)$) -- node[right, etichetta] {\qty{5}{\metre}} ($(-3.01,-3.995)+(0.6,-0.45)$);
+  \draw[quota] ($(-3.01,-3.995)+(0.6,-0.45)$) -- node[right, etichetta] {$h=\qty{3}{\metre}$} ($(-4.82,-6.39)+(0.6,-0.45)$);
+  \node[font=\small] at (-4.2,-8.3) {vista laterale};
+  % vista frontale della paratoia
+  \begin{scope}[xshift=6.5cm, yshift=-6.4cm, scale=1.3]
+    \fill[gray!25] (0,3) -- (0,0) -- (-2,0) -- cycle;
+    \draw[thick] (0,3) -- (0,0) -- (-2,0) -- cycle;
+    \draw[thick] (0,0.25) -- (-0.25,0.25) -- (-0.25,0);
+    \fill (0,3) circle (2.3pt);
+    \node[font=\small, anchor=west] at (0.05,3.05) {A};
+    \draw[quota] (-2,-0.4) -- node[below, etichetta] {$b=\qty{2}{\metre}$} (0,-0.4);
+    \draw[quota] (0.45,0) -- node[right, etichetta] {$h=\qty{3}{\metre}$} (0.45,3);
+    \node[font=\small] at (-1,-1.45) {vista frontale};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{La paratoia triangolare vista di lato, con la parete inclinata, e di fronte (schizzi degli appunti; vista laterale in scala).}
+\conslabel{l1022:fig:triangolare-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\lvert\vec F_p\rvert=\qty{164.5}{\kilo\newton}$ (a lezione \qty{164}{\kilo\newton}), applicata a $y_p=\qty{7.071}{\metre}$ da O lungo la parete e a $x_p=\qty{0.690}{\metre}$ dal cateto verticale; $\lvert\vec P\rvert=\qty{50.9}{\kilo\newton}$.}

@@ -1,0 +1,31 @@
+% Consegna dell'esempio l0924:es:tau (lezione del 24/09).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una forza agisce su una superficie piana, inclinata rispetto alla normale alla superficie.
+\begin{itemize}[nosep]
+  \item modulo della forza $F=\qty{4200}{\newton}$;
+  \item area della superficie $A=\qty{250}{\centi\metre\squared}$;
+  \item angolo tra la forza e la normale alla superficie $\alpha=\ang{30}$.
+\end{itemize}
+
+\richiesta Lo sforzo tangenziale medio $\tau$ sulla superficie.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[gray!15] (0,0) -- (4,0) -- (5,1.2) -- (1,1.2) -- cycle;
+  \draw[thick] (0,0) -- (4,0) -- (5,1.2) -- (1,1.2) -- cycle;
+  \node[etichetta] at (1.2,0.3) {$A$};
+  \coordinate (P) at (2.5,0.6);
+  \draw[richiamo, dashed] (P) -- ++(0,2.4);
+  \node[etichetta, above] at (2.5,3.0) {normale};
+  \draw[forza] (P) -- ++(60:2.6) node[above right] {$\vec F$};
+  \draw[freccia] (2.5,1.6) arc (90:60:1.0);
+  \node[etichetta] at (2.82,1.85) {$\alpha$};
+  \fill (P) circle (1.5pt);
+\end{tikzpicture}
+\captionof{figure}{Figura aggiunta. La forza $\vec F$ sulla superficie piana di area $A$; l'angolo $\alpha$ è misurato dalla normale (negli appunti non c'è un disegno: la scelta è spiegata nello svolgimento).}
+\conslabel{l0924:fig:tau-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$F_t=F\sin\alpha=\qty{2100}{\newton}$; $\tau=F_t/A=\qty{84000}{\pascal}=\qty{0.084}{\mega\pascal}$.}

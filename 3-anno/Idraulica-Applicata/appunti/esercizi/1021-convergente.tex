@@ -1,0 +1,37 @@
+% Consegna dell'esempio l1021:es:convergente (lezione del 21/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Il moto di un fluido incomprimibile in un convergente piano, simmetrico rispetto all'asse $x$, è descritto dal campo di velocità
+\begin{equation*}
+\vec V=(u,v)=(v_0+b\,x)\,\vec i-b\,y\,\vec j ,
+\end{equation*}
+con $x$ e $y$ in metri e $x=0$ all'ingresso del convergente.
+\begin{itemize}[nosep]
+  \item velocità sull'asse all'ingresso $v_0=\qty{1.5}{\metre\per\second}$;
+  \item $b=\qty[per-mode=power]{4.6}{\second\tothe{-1}}$.
+\end{itemize}
+
+\richiesta
+\begin{enumerate}[nosep]
+  \item Il tipo di moto;
+  \item l'accelerazione delle particelle;
+  \item l'equazione delle linee di corrente, e quella della linea che passa per un punto $(x_1,y_1)$.
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=5.5cm, y=1.9cm]
+  \fill[acqua] plot[domain=0:1, samples=40] (\x,{1.2/(1.5+4.6*\x)}) -- plot[domain=1:0, samples=40] (\x,{-1.2/(1.5+4.6*\x)}) -- cycle;
+  \draw[parete] plot[domain=0:1, samples=40] (\x,{1.2/(1.5+4.6*\x)});
+  \draw[parete] plot[domain=0:1, samples=40] (\x,{-1.2/(1.5+4.6*\x)});
+  \draw[asse] (-0.08,0) -- (1.1,0);
+  \draw[-{Stealth[length=2mm]}] (0,-0.95) -- (0,0.95) node[above, font=\small] {$y$};
+  \draw[-{Stealth[length=2mm]}] (1.1,0) -- (1.16,0) node[right, font=\small] {$x$};
+  \draw[flusso] (0.12,0.2) -- (0.3,0.2);
+  \node[font=\small, anchor=east] at (-0.01,-0.12) {$O$};
+\end{tikzpicture}
+\captionof{figure}{Il convergente piano (schizzo degli appunti); le pareti sono disegnate con due linee di corrente del campo.}
+\conslabel{l1021:fig:convergente-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{Moto piano e stazionario; $\vec a=b\,(v_0+b\,x)\,\vec i+b^2y\,\vec j$, per esempio $a_x=\qty{6.9}{\metre\per\second\squared}$ all'ingresso sull'asse; linee di corrente $y=C/(v_0+b\,x)$, e per il punto $(x_1,y_1)$ $C=y_1\,(v_0+b\,x_1)$.}

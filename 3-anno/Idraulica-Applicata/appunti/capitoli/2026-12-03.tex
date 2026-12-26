@@ -1,0 +1,665 @@
+% =====================================================================
+%  Lezione del 3 dicembre 2026
+%  Fonti: "3 dic.pdf" (appunti: seconda metà della pagina 1 e inizio della
+%         pagina 2), "3 dic_registrazioni/3 dic parte 1.m4a" e "3 dic parte 2.m4a"
+%         trascritte su Colab (faster-whisper large-v3) e corrette
+%         (Lezione_3_Dicembre/), verifica_3_dicembre.md
+%  Etichette con prefisso l1203:
+% =====================================================================
+\lezione{3 dicembre}{Formule di Kutter e Strickler}
+\label{l1203:cap}
+
+La lezione è tutta di esercizi, e ognuno aggiunge un elemento nuovo al bilancio dell'energia o al calcolo delle perdite. Procede così:
+\begin{enumerate}
+\item il coefficiente di perdita di una valvola, ricavato da un manometro differenziale (\cref{l1203:sec:valvola});
+\item un serbatoio che scarica in atmosfera, dove allo sbocco non c'è perdita ma resta l'energia cinetica del getto (\cref{l1203:sec:atmosfera});
+\item una turbina seguita da un divergente (\cref{l1203:sec:turbina});
+\item la cadente calcolata con la formula di Kutter (\cref{l1203:sec:kutter}) e con quella di Gauckler--Strickler (\cref{l1203:sec:strickler}), invece che con il diagramma di Moody;
+\item la spinta di un getto deviato da una superficie curva (\cref{l1203:sec:getto}).
+\end{enumerate}
+
+\begin{nota}
+Le due registrazioni della lezione sono state trascritte con faster-whisper (modello \texttt{large-v3}) e corrette a mano. Tra la prima e la seconda manca un tratto: la pausa e l'inizio del problema dei tubi nuovi e usati (\cref{l1203:sec:strickler}), di cui quindi non c'è l'enunciato a voce. Negli appunti la lezione comincia a metà della stessa pagina del 2 dicembre, sotto il titolo ``3 dicembre 2026'', e finisce in cima alla pagina successiva.
+\end{nota}
+
+% =====================================================================
+\section{Coefficiente di perdita di una valvola}
+\label{l1203:sec:valvola}
+
+Le perdite di carico si dividono, come nelle lezioni precedenti, in distribuite e concentrate:
+\begin{equation}
+h_{\mathrm{L,dist}}=J\,L,
+\qquad\qquad
+h_{\mathrm{L,conc}}=k\,\frac{V^{2}}{2g}.
+\label{l1203:eq:perdite}
+\end{equation}
+Per la cadente $J$ esistono molte formule, e in questa lezione ne useremo due nuove; il coefficiente $k$ dipende dal tipo di discontinuità che provoca la perdita e moltiplica il carico cinetico. Il primo esercizio mostra come si ricava sperimentalmente il $k$ di una valvola, cioè di una discontinuità inserita nella condotta che riduce l'area disponibile al passaggio dell'acqua.
+
+\begin{esempio}[label=l1203:es:valvola]{coefficiente di perdita di una valvola}
+\consegna{1203-valvola}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % condotto
+  \fill[acqua] (0,0) rectangle (8,0.8);
+  \draw[condotta] (0,0.8) -- (8,0.8);
+  \draw[condotta] (0,0) -- (2.3,0) (2.5,0) -- (5.5,0) (5.7,0) -- (8,0);
+  % valvola (come nello schizzo: riquadro con le diagonali)
+  \draw[thick, fill=white] (3.8,0) rectangle (4.2,0.8);
+  \draw[thick] (3.8,0) -- (4.2,0.8) (3.8,0.8) -- (4.2,0);
+  \node[etichetta, above] at (4,0.85) {valvola};
+  % manometro a U: acqua nei rami, mercurio sotto
+  \fill[acqua] (2.3,0) rectangle (2.5,-1.6);
+  \fill[acqua] (5.5,0) rectangle (5.7,-0.9);
+  \fill[gray!55] (2.3,-1.6) -- (2.3,-2.4) -- (5.7,-2.4) -- (5.7,-0.9) -- (5.5,-0.9) -- (5.5,-2.2) -- (2.5,-2.2) -- (2.5,-1.6) -- cycle;
+  \draw[thick] (2.3,0) -- (2.3,-2.4) -- (5.7,-2.4) -- (5.7,0);
+  \draw[thick] (2.5,0) -- (2.5,-2.2) -- (5.5,-2.2) -- (5.5,0);
+  % punti
+  \node[sezione, label={[font=\small]above:1}] at (2.4,0.4) {};
+  \node[sezione, label={[font=\small]above:2}] at (5.6,0.4) {};
+  \node[sezione, label={[font=\small]left:$1'$}] at (2.4,0) {};
+  \node[sezione, label={[font=\small]right:$2'$}] at (5.6,0) {};
+  \node[sezione, label={[font=\small]left:A}] at (2.4,-1.6) {};
+  \node[sezione, label={[font=\small]left:B}] at (5.6,-0.9) {};
+  % dislivello
+  \draw[richiamo] (5.7,-1.6) -- (6.5,-1.6) (5.7,-0.9) -- (6.5,-0.9);
+  \draw[richiamo, dashed] (2.5,-1.6) -- (5.5,-1.6);
+  \draw[quota] (6.3,-1.6) -- node[right, etichetta] {$\Delta=\qty{8}{\centi\metre}$} (6.3,-0.9);
+  \node[etichetta] at (4,-2.75) {mercurio};
+  \node[etichetta, anchor=east] at (2.2,-0.8) {acqua};
+  % diametro e verso del moto
+  \draw[quota] (0.6,0) -- node[right, etichetta] {$D$} (0.6,0.8);
+  \draw[flusso] (1.2,0.4) -- (2.1,0.4);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento. I punti $1'$ e $2'$ stanno sulle stesse sezioni di 1 e 2, alle prese del manometro; A e B sono le superfici di separazione tra acqua e mercurio.}
+\label{l1203:fig:valvola}
+\end{minipage}\end{center}
+
+
+\textbf{Strategia.} Il bilancio dell'energia tra monte e valle della valvola dice che la differenza dei carichi piezometrici è la perdita della valvola, $k_{\mathrm{valvola}}V^2/2g$. La differenza dei carichi piezometrici la legge il manometro: per tradurre la lettura serve passare dal condotto, dove l'acqua si muove, al manometro, dove è ferma.
+
+\textbf{Bilancio dell'energia.} Tra le sezioni 1 e 2, a monte e a valle della valvola, applichiamo Bernoulli generalizzato:
+\begin{equation}
+z_1+\frac{p_1}{\gamma}+\frac{V_1^{2}}{2g}=z_2+\frac{p_2}{\gamma}+\frac{V_2^{2}}{2g}+\hL .
+\end{equation}
+I due punti sono alla stessa quota, ma in questo tipo di esercizi conviene tenere insieme quota e altezza di pressione nei carichi piezometrici $h_1$ e $h_2$. La sezione è costante, quindi $V_1=V_2=V$: i termini cinetici si semplificano, il che non vuol dire che le velocità siano nulle. Il tratto considerato intorno alla valvola è molto corto, quindi le perdite distribuite sono trascurabili e resta solo quella della valvola:
+\begin{equation}
+h_1-h_2=k_{\mathrm{valvola}}\,\frac{V^{2}}{2g},
+\qquad
+V=\frac{Q}{\pi D^{2}/4}=\frac{\num{6e-3}}{\pi\cdot\num{0.04}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{4.8}{\metre\per\second}.
+\label{l1203:eq:valvola-bilancio}
+\end{equation}
+
+\textbf{Lettura del manometro.} La corrente è lineare: le traiettorie sono rettilinee, il raggio di curvatura è infinito e nella sezione il carico piezometrico non cambia ($\dif h/\dif n=0$). Quindi $h_1=h_{1'}$ e $h_2=h_{2'}$. Da $1'$ ad A e da $2'$ a B l'acqua nei rami del manometro è ferma e vale la legge di Stevino:
+\begin{equation}
+h_1=h_{1'}=z_A+\frac{p_A}{\gamma_w},
+\qquad
+h_2=h_{2'}=z_B+\frac{p_B}{\gamma_w}.
+\end{equation}
+Tra A e B c'è il mercurio, anch'esso fermo:
+\begin{equation}
+z_A+\frac{p_A}{\gamma_{\mathrm{Hg}}}=z_B+\frac{p_B}{\gamma_{\mathrm{Hg}}}
+\quad\Longrightarrow\quad
+p_A-p_B=(z_B-z_A)\,\gamma_{\mathrm{Hg}}=\Delta\,\gamma_{\mathrm{Hg}} .
+\end{equation}
+Sostituendo, con $z_A-z_B=-\Delta$:
+\begin{equation}
+h_1-h_2=(z_A-z_B)+\frac{p_A-p_B}{\gamma_w}=-\Delta+\Delta\,\frac{\gamma_{\mathrm{Hg}}}{\gamma_w}=\Delta\,\frac{\gamma_{\mathrm{Hg}}-\gamma_w}{\gamma_w}.
+\label{l1203:eq:manometro}
+\end{equation}
+
+\textbf{Risultato.} Uguagliando la~\eqref{l1203:eq:manometro} alla~\eqref{l1203:eq:valvola-bilancio}:
+\begin{equation}
+k_{\mathrm{valvola}}=\Delta\,\frac{\gamma_{\mathrm{Hg}}-\gamma_w}{\gamma_w}\,\frac{2g}{V^{2}}\simeq\num{0.85}.
+\end{equation}
+Questo è il coefficiente da usare per la valvola.
+\end{esempio}
+
+\begin{osservazione}
+Uno studente ha chiesto se il passaggio per $1'$ e $2'$ sia davvero necessario, visto che il risultato è lo stesso che si otterrebbe applicando Stevino direttamente tra 1 e A. Lo è, perché tra 1 e $1'$ e tra $1'$ e A succedono due cose diverse. Tra 1 e $1'$ il fluido è in moto e Stevino, ricavato per un fluido in quiete, non vale: si usa la distribuzione idrostatica nella sezione, che è una proprietà delle correnti lineari. Il fluido è fermo solo dentro il manometro, tra $1'$ e A. Il ragionamento regge anche se la sezione non è costante ma varia gradualmente, perché la corrente resta lineare; non regge in un condotto curvo, dove le traiettorie sono curvilinee.
+
+I punti 1 e 2 li sceglie chi risolve il problema, e si mettono dove si fa la misura. Con un fluido perfetto la posizione sarebbe indifferente, perché il carico totale si conserva; con le perdite, tra un punto e l'altro ci sarebbe una caduta di pressione, e quindi conviene metterli in corrispondenza delle prese, anche se poi la piccola perdita distribuita del tratto si trascura.
+\end{osservazione}
+
+\textbf{Come si tara una valvola.} Il valore ottenuto vale per quella velocità, cioè per quella portata. Una vera taratura della valvola ripete la misura a portate diverse e riporta in un grafico $k_{\mathrm{valvola}}$ in funzione di $Q$, per vedere se il coefficiente dipende dalla portata, e quindi dal numero di Reynolds, oppure resta costante. I coefficienti delle perdite concentrate usati negli esercizi sono stati ricavati così.
+
+\begin{nota}
+Con $S_{\mathrm{Hg}}=\gamma_{\mathrm{Hg}}/\gamma_w=\num{13.6}$ si ha $h_1-h_2=\num{0.08}\cdot\num{12.6}\,\unit{\metre}\simeq\qty{1.01}{\metre}$. Con la velocità non arrotondata, $V=\qty{4.77}{\metre\per\second}$, il coefficiente viene $k_{\mathrm{valvola}}\simeq\num{0.87}$; con $V=\qty{4.8}{\metre\per\second}$ viene \num{0.86}. Il valore della lezione, \num{0.85}, differisce del 2\% per effetto degli arrotondamenti (N4).
+\end{nota}
+
+% =====================================================================
+\section{Serbatoio con uscita libera in atmosfera}
+\label{l1203:sec:atmosfera}
+
+Il secondo esercizio è un problema del secondo tipo (\cref{l1125:sec:tipo2}): la portata è incognita e il coefficiente di frizione si trova per iterazioni sul diagramma di Moody. La novità è lo sbocco, che non è in un serbatoio ma direttamente in atmosfera.
+
+\begin{esempio}[label=l1203:es:atmosfera]{serbatoio con due gomiti e uscita in atmosfera}
+\consegna{1203-atmosfera}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  % serbatoio A
+  \fill[acqua] (-2.2,2.0) rectangle (0,5.0);
+  \draw[serbatoio] (-2.2,5.6) -- (-2.2,2.0) -- (0,2.0) -- (0,2.42);
+  \draw[serbatoio] (0,2.58) -- (0,5.6);
+  \draw[pelolibero] (-2.2,5.0) -- (0,5.0); \pic at (-1.6,5.0) {pelo};
+  \node[font=\small] at (-1.1,2.3) {A};
+  % condotta
+  \fill[acqua] (0,2.58) -- (5.08,2.58) -- (5.08,0.08) -- (9,0.08) -- (9,-0.08) -- (4.92,-0.08) -- (4.92,2.42) -- (0,2.42) -- cycle;
+  \draw[condotta] (0,2.58) -- (5.08,2.58) -- (5.08,0.08) -- (9,0.08);
+  \draw[condotta] (0,2.42) -- (4.92,2.42) -- (4.92,-0.08) -- (9,-0.08);
+  % getto in uscita
+  \draw[acquascura, thick, -{Stealth[length=2mm]}] (9,0) .. controls (9.5,0) and (9.75,-0.25) .. (9.9,-0.75);
+  \node[font=\small] at (9.2,-0.45) {B};
+  % riferimento z = 0
+  \draw[richiamo, dashed] (-2.6,0) -- (4.92,0);
+  \node[etichetta, anchor=east] at (-2.6,0) {$z=0$};
+  % quote
+  \draw[quota] (-0.6,5.0) -- node[left, etichetta] {\qty{20}{\metre}} (-0.6,2.5);
+  \draw[quota] (4.4,2.42) -- node[left, etichetta, pos=0.75] {\qty{20}{\metre}} (4.4,0);
+  \draw[quota] (0,1.6) -- node[below, etichetta] {\qty{50}{\metre}} (5,1.6);
+  \draw[quota] (5,-0.7) -- node[below, etichetta] {\qty{40}{\metre}} (9,-0.7);
+  % linea dei carichi totali (rossa) e piezometrica (blu)
+  \draw[colTur, thick] (-1.0,5.0) -- (0,5.0) -- (0,4.85) -- (5,2.918) -- (5,1.845) -- (9,0.30);
+  \draw[piezometrica] (-1.0,5.0) -- (-0.6,5.0) .. controls (-0.2,5.0) and (-0.1,4.55) .. (0.1,4.511) -- (5,2.618) -- (5,1.545) -- (9,0);
+  \node[font=\small, text=colTur] at (4.5,3.4) {$H$};
+  \node[font=\small, text=colLam] at (4.68,1.95) {$h$};
+  % annotazioni
+  \node[etichetta, anchor=west] at (0.15,5.15) {imbocco \qty{0.32}{\metre}};
+  \draw[decorate, decoration={brace, amplitude=3pt}, colQuota] (5.25,2.918) -- (5.25,1.845);
+  \node[etichetta, align=left, anchor=west] at (5.4,2.38) {gomiti e tratto verticale:\\$\num{0.40}+\num{6.95}+\num{0.40}=\qty{7.76}{\metre}$};
+  \draw[decorate, decoration={brace, amplitude=2pt}, colQuota] (9.12,0.30) -- (9.12,0.02);
+  \node[etichetta, anchor=west] at (9.3,0.35) {$V^{2}/2g=\qty{0.63}{\metre}$};
+  \node[etichetta, anchor=south west, rotate=-21] at (1.0,4.58) {pendenza $J=\num{0.35}$};
+  \draw[flusso] (1.6,2.5) -- (2.6,2.5);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: serbatoio A che scarica in atmosfera nella sezione B attraverso una condotta con due gomiti, con la linea dei carichi totali $H$ (rossa) e la piezometrica $h$ (blu). Le linee sono quelle disegnate a lezione; i valori sono calcolati da me con la velocità non arrotondata. Le perdite lungo i tratti orizzontali, \qty{17.4}{\metre} e \qty{13.9}{\metre}, sono in scala; il carico cinetico e le perdite concentrate sono ingranditi.}
+\label{l1203:fig:atmosfera}
+\end{minipage}\end{center}
+
+
+\textbf{Strategia.} Il bilancio dell'energia va dal pelo libero del serbatoio alla sezione di sbocco. A differenza dello sbocco in un serbatoio, in B la velocità non è nulla: il carico cinetico del getto resta nel bilancio. La portata è incognita, quindi $f$ si trova per tentativi, partendo dal moto pienamente turbolento.
+
+\textbf{Bilancio dell'energia.} Prendiamo il volume di controllo con ingresso nella superficie libera A e uscita nella sezione B:
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^{2}}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^{2}}{2g}+\hL .
+\end{equation}
+Sul pelo libero del serbatoio $V_A=0$ e $p_A=0$; anche in B la pressione è quella atmosferica, $p_B=0$, ma la velocità non è nulla, perché l'acqua esce. La portata è costante e la sezione anche, quindi $V_B$ è la velocità $V$ nella condotta. Questo vale se la lunghezza d'ingresso $\LE$ è piccola rispetto alla lunghezza della condotta, così che il tratto in cui il moto non è ancora pienamente sviluppato sia trascurabile.
+
+\textbf{Perdite di carico.} La condotta ha diametro costante e un unico $f$ per tutta la lunghezza $L=50+20+40=\qty{110}{\metre}$. Le perdite concentrate sono all'imbocco ($k_{\mathrm{entrata}}=\num{0.5}$, imbocco a spigolo vivo) e nei due gomiti ($k_{\mathrm{gomito}}=\num{0.64}$, dato dalla professoressa):
+\begin{equation}
+\hL=f\,\frac{L}{D}\,\frac{V^{2}}{2g}+k_{\mathrm{entrata}}\,\frac{V^{2}}{2g}+2\,k_{\mathrm{gomito}}\,\frac{V^{2}}{2g}.
+\end{equation}
+Allo sbocco non c'è perdita, perché l'acqua esce in atmosfera e non in un fluido che oppone resistenza come quello di un serbatoio. Con $z_A-z_B=20+20=\qty{40}{\metre}$ (quote riferite all'asse della sezione B):
+\begin{gather}
+z_A-z_B=\frac{V^{2}}{2g}\left(1+f\,\frac{L}{D}+k_{\mathrm{entrata}}+2\,k_{\mathrm{gomito}}\right),
+\nonumber\\
+40=\frac{V^{2}}{2g}\left(1+f\,\frac{110}{\num{0.04}}+\num{0.5}+2\cdot\num{0.64}\right).
+\label{l1203:eq:atmosfera-bilancio}
+\end{gather}
+Le incognite sono due, $V$ e $f$.
+
+\textbf{Primo tentativo.} La scabrezza relativa è
+\begin{equation}
+\frac{\eps}{D}=\frac{\num{0.046}}{40}=\num{0.00115}
+\end{equation}
+(scabrezza e diametro nella stessa unità, millimetri). Nell'ipotesi di moto pienamente turbolento il diagramma di Moody (\cref{l1125:fig:moody}) dà $f=\num{0.02}$. Con questo valore la~\eqref{l1203:eq:atmosfera-bilancio} ha una sola incognita; mettendo in evidenza $V^2/2g$ e sommando i numeri tra parentesi otteniamo $V=\qty{3.7}{\metre\per\second}$.
+
+\textbf{Verifica.} Per l'acqua a \qty{20}{\degreeCelsius}, $\nu=\qty{e-6}{\square\metre\per\second}$:
+\begin{equation}
+\Rey=\frac{VD}{\nu}=\frac{\num{3.7}\cdot\num{0.04}}{\num{e-6}}=\num{148000}\simeq\num{1.5e5},
+\end{equation}
+a cui corrisponde $f=\num{0.022}$. Ripetiamo il calcolo: $V=\qty{3.5}{\metre\per\second}$, $\Rey\simeq\num{1.4e5}$ e ancora $f=\num{0.022}$. L'iterazione si ferma.
+
+\textbf{Risultato.}
+\begin{equation}
+Q=V\,\frac{\pi D^{2}}{4}=\num{3.5}\cdot\frac{\pi\cdot\num{0.04}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.0044}{\cubic\metre\per\second}.
+\end{equation}
+
+\textbf{Linee dei carichi.} Nel serbatoio la velocità è nulla e il carico totale coincide con la quota del pelo libero. All'imbocco la linea dei carichi totali scende di $\num{0.5}\,V^2/2g$; lungo il primo tratto orizzontale scende linearmente con pendenza $J$, poi c'è la caduta del tratto verticale, e lungo l'ultimo tratto la linea scende con la stessa pendenza, perché il diametro è lo stesso (a diametro più piccolo corrisponderebbero velocità e pendenza maggiori). Per fissare la linea serve un punto noto, e ce n'è uno: nella sezione B, con $z=0$ sull'asse e $p=0$, il carico totale è
+\begin{equation}
+H_B=\frac{V^{2}}{2g}.
+\end{equation}
+La linea arriva quindi a $V^2/2g$ sopra l'asse dello sbocco. La piezometrica corre $V^2/2g$ più in basso, parallela alla linea dei carichi totali, e nella sezione B passa per l'asse della condotta, dove $z=0$ e $p=0$.
+\end{esempio}
+
+\textbf{Il confronto con lo sbocco in un serbatoio.} Lo schema va confrontato con quello della condotta che sbocca in un serbatoio (\cref{l1202:fig:reale}). Lì allo sbocco c'è la perdita $k_{\mathrm{uscita}}V^2/2g$ con $k_{\mathrm{uscita}}=1$, il doppio di quella all'imbocco, e la linea dei carichi totali arriva al pelo libero di valle; qui l'energia cinetica $V^2/2g$ non si perde nella condotta ma esce con il getto. Le pendenze lungo la condotta sono le stesse nei due casi.
+
+\textbf{Una domanda.} Alla domanda di uno studente sul perché la piezometrica parta più in basso del pelo libero, pur essendo nulla la velocità nel serbatoio, la risposta è quella del 2 dicembre: la velocità non si annulla proprio all'imbocco, e la piezometrica si stacca dal pelo libero poco prima della bocca della condotta.
+
+\begin{nota}
+Con Colebrook~\eqref{l1126:eq:colebrook} l'iterazione converge a $f=\num{0.0221}$, $V=\qty{3.52}{\metre\per\second}$ e $Q=\qty{0.00442}{\cubic\metre\per\second}$: il risultato della lezione è confermato. I valori della \cref{l1203:fig:atmosfera} sono calcolati con $f=\num{0.022}$ e $V=\qty{3.52}{\metre\per\second}$: $V^2/2g=\qty{0.63}{\metre}$, perdita all'imbocco \qty{0.32}{\metre}, $J=\num{0.35}$, perdite distribuite di \qty{17.4}{\metre}, \qty{6.95}{\metre} e \qty{13.9}{\metre} nei tre tratti, \qty{0.40}{\metre} per ciascun gomito. Sommati al carico cinetico d'uscita danno i \qty{40}{\metre} disponibili; con $V$ arrotondato a \qty{3.5}{\metre\per\second} la somma è \qty{39.5}{\metre}.
+\end{nota}
+
+\begin{correzione}{N1, N7}
+Negli appunti la scabrezza è scritta ``e'': nel testo uso $\eps$. Nel calcolo del numero di Reynolds gli appunti scrivono $37\cdot\num{0.04}/\num{e-6}$: la velocità è \num{3.7}, come dà il risultato \num{1.5e5}.
+\end{correzione}
+
+% =====================================================================
+\section{Turbina con divergente}
+\label{l1203:sec:turbina}
+
+Il terzo esercizio, segnato negli appunti come ``esercizio completo'', viene dall'esonero dell'anno scorso. All'equazione dell'energia si aggiunge il carico sottratto da una turbina, e c'è una perdita concentrata nuova, quella di un divergente.
+
+\begin{esempio}[label=l1203:es:turbina]{potenza estraibile da una turbina}
+\consegna{1203-turbina}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  % serbatoio A
+  \fill[acqua] (-2.5,-1.2) rectangle (0,3.0);
+  \draw[serbatoio] (-2.5,3.6) -- (-2.5,-1.2) -- (0,-1.2) -- (0,-0.25);
+  \draw[serbatoio] (0,0.25) -- (0,3.6);
+  \draw[pelolibero] (-2.5,3.0) -- (0,3.0); \pic at (-1.2,3.0) {pelo};
+  \node[font=\small] at (-1.9,-0.8) {A};
+  % condotta, turbina, divergente
+  \fill[acqua] (0,-0.25) rectangle (2.05,0.25);
+  \fill[acqua] (2.65,-0.25) rectangle (3.65,0.25);
+  \fill[acqua] (3.65,0.25) -- (5.15,0.75) -- (5.15,-0.75) -- (3.65,-0.25) -- cycle;
+  \draw[condotta] (0,0.25) -- (2.05,0.25) (2.65,0.25) -- (3.65,0.25) -- (5.15,0.75);
+  \draw[condotta] (0,-0.25) -- (2.05,-0.25) (2.65,-0.25) -- (3.65,-0.25) -- (5.15,-0.75);
+  \pic at (2.35,0) {turbina};
+  \node[font=\small] at (2.35,0.55) {T};
+  % serbatoio B
+  \fill[acqua] (5.15,-1.2) rectangle (7.4,1.2);
+  \draw[serbatoio] (5.15,1.8) -- (5.15,0.75) (5.15,-0.75) -- (5.15,-1.2) -- (7.4,-1.2) -- (7.4,1.8);
+  \draw[pelolibero] (5.15,1.2) -- (7.4,1.2); \pic at (6.0,1.2) {pelo};
+  \node[font=\small] at (6.9,-0.9) {B};
+  % asse e quote
+  \draw[asse] (-2.5,0) -- (8.0,0);
+  \draw[quota] (-0.5,0) -- node[left, etichetta] {$h_1=\qty{10}{\metre}$} (-0.5,3.0);
+  \draw[richiamo] (7.4,1.2) -- (8.0,1.2);
+  \draw[quota] (7.8,0) -- node[right, etichetta] {$h_2=\qty{4}{\metre}$} (7.8,1.2);
+  \draw[quota] (5.45,-0.75) -- node[right, etichetta, pos=0.25] {$d_2=3D_1$} (5.45,0.75);
+  \draw[quota] (3.3,-0.25) -- (3.3,0.25) node[above, etichetta] {$D_1$};
+  \draw[richiamo] (0,-1.25) -- (0,-1.75) (2.05,-0.3) -- (2.05,-1.75) (2.65,-0.3) -- (2.65,-1.75) (3.65,-0.3) -- (3.65,-1.75) (5.15,-1.25) -- (5.15,-1.75);
+  \draw[quota] (0,-1.6) -- node[below, etichetta] {$L_1=\qty{2}{\metre}$} (2.05,-1.6);
+  \draw[quota] (2.65,-1.6) -- node[below, etichetta] {$L_2=\qty{1}{\metre}$} (3.65,-1.6);
+  \draw[quota] (3.65,-1.6) -- node[below, etichetta] {$3D_1$} (5.15,-1.6);
+  \draw[flusso] (0.5,0) -- (1.5,0);
+  \node[etichetta] at (1.0,0.45) {$V_1$};
+  \node[etichetta] at (6.3,0.35) {$V_2$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: $V_1$ nella condotta, $V_2$ allo sbocco del divergente. Le altezze $h_1$ e $h_2$ dei peli liberi sono misurate dall'asse della condotta. Lunghezze non in scala.}
+\label{l1203:fig:turbina}
+\end{minipage}\end{center}
+
+
+La perdita nel divergente si calcola con la formula di Gibson, data nel testo:
+\begin{equation}
+h_{\mathrm{L,div}}=m\,\frac{(V_1-V_2)^{2}}{2g},
+\qquad m=\num{0.5}.
+\label{l1203:eq:gibson}
+\end{equation}
+
+\textbf{Strategia.} La potenza dipende dal carico $H_T$ che la corrente cede alla turbina. Il bilancio dell'energia tra i due peli liberi lo dà come differenza tra il dislivello e le perdite; le perdite sono quattro, e per ciascuna serve la velocità giusta, $V_1$ nella condotta o $V_2$ allo sbocco del divergente.
+
+\textbf{Bilancio dell'energia.} Impostiamo il problema come i precedenti, tra il pelo libero di A e quello di B; in più c'è il carico $H_T$ che la corrente cede alla turbina, che compare nel secondo membro come una perdita, ma è quello che consente di calcolare la potenza:
+\begin{equation}
+z_A+\frac{p_A}{\gamma}+\frac{V_A^{2}}{2g}=z_B+\frac{p_B}{\gamma}+\frac{V_B^{2}}{2g}+\hL+H_T
+\quad\Longrightarrow\quad
+H_T=z_A-z_B-\hL ,
+\label{l1203:eq:HT}
+\end{equation}
+con pressioni e velocità nulle sui due peli liberi e $z_A-z_B=h_1-h_2=\qty{6}{\metre}$. La potenza estraibile è
+\begin{equation}
+P=\eta_T\,\gamma\,Q\,H_T .
+\label{l1203:eq:potenza}
+\end{equation}
+
+\textbf{Perdite di carico.} La cadente è data direttamente: non servono né la scabrezza né una formula per $f$, perché l'effetto del numero di Reynolds e della scabrezza è già contenuto in $J$. Le perdite distribuite si contano lungo $L_1$ e $L_2$; lungo il divergente no, perché la formula di Gibson comprende tutta la perdita del divergente. Le perdite nella turbina sono comprese nel rendimento. Restano l'imbocco, con la velocità $V_1$ nella condotta (non $V_A$ né $V_B$, che sono nulle), lo sbocco nel serbatoio B, con la velocità $V_2$ con cui la corrente esce dal divergente, e il divergente:
+\begin{equation}
+\hL=J\,(L_1+L_2)+k_{\mathrm{entrata}}\,\frac{V_1^{2}}{2g}+k_{\mathrm{uscita}}\,\frac{V_2^{2}}{2g}+m\,\frac{(V_1-V_2)^{2}}{2g},
+\label{l1203:eq:turbina-hL}
+\end{equation}
+con $k_{\mathrm{entrata}}=\num{0.5}$ e $k_{\mathrm{uscita}}=1$. Le velocità sono
+\begin{equation}
+V_1=\frac{Q}{\pi D_1^{2}/4}=\frac{\num{0.8}}{\pi\cdot\num{0.5}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{4.07}{\metre\per\second},
+\qquad
+V_2=\frac{Q}{\pi d_2^{2}/4}=\frac{\num{0.8}}{\pi\cdot\num{1.5}^{2}/4}\,\unit{\metre\per\second}\simeq\qty{0.45}{\metre\per\second},
+\end{equation}
+dove $V_2$ si calcola con il diametro $3D_1=\qty{1.5}{\metre}$ della sezione di sbocco, dopo l'allargamento.
+
+\textbf{Risultato.} La perdita di carico data a lezione è $\hL=\qty{0.67}{\metre}$ (la professoressa ha invitato a rifare i calcoli a casa), quindi
+\begin{gather}
+H_T=z_A-z_B-\hL=6-\num{0.67}=\qty{5.33}{\metre},
+\\
+P=\num{0.8}\cdot9810\cdot\num{5.33}\cdot\num{0.9}\,\unit{\watt}\simeq\qty{37.6}{\kilo\watt}.
+\end{gather}
+\end{esempio}
+
+\begin{nota}
+Rifacendo il calcolo con i quattro termini della~\eqref{l1203:eq:turbina-hL} e i dati dettati ($k_{\mathrm{entrata}}=\num{0.5}$, $k_{\mathrm{uscita}}=1$, $m=\num{0.5}$) si ottiene $\hL=(\num{0.030}+\num{0.423}+\num{0.010}+\num{0.334})\,\unit{\metre}\simeq\qty{0.80}{\metre}$, quindi $H_T=\qty{5.20}{\metre}$ e $P\simeq\qty{36.7}{\kilo\watt}$. Il valore \qty{0.67}{\metre} della lezione coincide con il solo termine $(V_1-V_2)^2/2g$. Nel testo restano i valori degli appunti (V1).
+\end{nota}
+
+\begin{esame}
+Un esercizio di questo tipo può capitare all'esame. Un errore da non fare è aggiungere le perdite distribuite lungo il divergente: la formula del divergente le comprende già. Le formule per le perdite nei divergenti e nei convergenti (Gibson, Borda e le altre) vengono sempre date nel testo, e non vanno ricordate: ce ne sono moltissime, e la professoressa dice quale usare.
+\end{esame}
+
+\begin{osservazione}
+Con $m=1$ la~\eqref{l1203:eq:gibson} diventa la formula di Borda~\eqref{l1202:eq:borda}. A lezione è nata una discussione sull'equivalenza tra la formula di Borda e il coefficiente $(1-A_1/A_2)^2$ della~\eqref{l1202:eq:k-allargamento}, che alcuni studenti non ritrovavano: portando $V_1$ dentro la parentesi, $V_1A_1/A_2$ è proprio $V_2$, e le due forme coincidono. Il coefficiente $m$ non è un indice di scabrezza: dipende dalla geometria del divergente, da come cambia il diametro e dal rapporto tra le aree. Sono tutte formule sperimentali, ottenute sintetizzando in una legge i risultati di prove di laboratorio, e ciascuna vale per un certo campo di rapporti tra le aree. In questi problemi la difficoltà concettuale è poca; il rischio vero sono gli errori di calcolo.
+\end{osservazione}
+
+% =====================================================================
+\section{Formula di Kutter: due condotte in serie}
+\label{l1203:sec:kutter}
+
+Negli esercizi precedenti la cadente veniva dalla formula di Darcy--Weisbach, con $f$ letto sul diagramma di Moody. Ora la calcoliamo con la formula di Chézy~\eqref{l1126:eq:chezy}, scritta come
+\begin{equation}
+J=\frac{V^{2}}{C^{2}\Rh},
+\label{l1203:eq:chezy-J}
+\end{equation}
+con il coefficiente di resistenza $C$ dato dalla formula di Kutter, riportata nei fogli distribuiti a lezione e disponibili su Moodle:
+\begin{equation}
+C=\frac{100}{1+m/\sqrt{\Rh}}\quad\left[\unit{\metre\tothe{1/2}\per\second}\right],
+\label{l1203:eq:kutter}
+\end{equation}
+dove $m$ è un coefficiente di scabrezza, in \unit{\metre\tothe{1/2}}, che dipende dal materiale (è un $m$ diverso da quello della formula di Gibson).
+
+\begin{definizione}[label=l1203:def:raggio-idraulico]{raggio idraulico}
+Il raggio idraulico $\Rh$ di una sezione è il rapporto tra l'area della sezione occupata dal fluido e il perimetro bagnato, cioè la parte del contorno della sezione a contatto con il fluido:
+\begin{equation}
+\Rh=\frac{A}{P_{\mathrm{bagnato}}}.
+\end{equation}
+Per una condotta circolare di raggio $R_0$ con moto in pressione, in cui l'acqua bagna tutto il contorno,
+\begin{equation}
+\Rh=\frac{\pi R_0^{2}}{2\pi R_0}=\frac{R_0}{2}=\frac{D}{4}.
+\label{l1203:eq:R-circolare}
+\end{equation}
+\end{definizione}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % (a) tratto di condotta, come nello schizzo degli appunti
+  \begin{scope}
+    \pic at (0,0) {cilindro={3.6}{0.75}};
+    \draw[colTur, thick, -{Latex[length=1.6mm]}] (0,0) -- (0,0.75);
+    \node[etichetta, text=colTur, anchor=east] at (-0.2,0.35) {$R_0$};
+    \node[etichetta, anchor=north] at (1.8,-1.45) {(a)};
+  \end{scope}
+  % (b) sezione: area e perimetro bagnato
+  \begin{scope}[xshift=7cm]
+    \fill[acqua] (0,-0.2) circle (1.1);
+    \draw[colTur, line width=1.6pt] (0,-0.2) circle (1.1);
+    \draw[quota] (-1.1,-0.05) -- node[above, etichetta, fill=acqua, inner sep=1pt] {$D$} (1.1,-0.05);
+    \node[etichetta, text=acquascura!80!black] at (0,-0.6) {$A=\pi R_0^{2}$};
+    \draw[richiamo] (0.78,0.58) -- (1.3,1.1) node[right, etichetta, text=colTur] {$P_{\mathrm{bagnato}}=2\pi R_0$};
+    \node[etichetta, anchor=north] at (0,-1.45) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Tratto di condotta circolare di raggio $R_0$, come nello schizzo degli appunti accanto alla definizione. (b) Figura aggiunta: nella sezione di una condotta in pressione l'acqua occupa tutta l'area $A$ e bagna tutto il contorno, per cui $\Rh=A/P_{\mathrm{bagnato}}=R_0/2=D/4$.}
+\label{l1203:fig:raggio-idraulico}
+\end{figure}
+
+\textbf{Non è il raggio della condotta.} Il raggio idraulico è la metà del raggio geometrico (\cref{l1203:fig:raggio-idraulico}): misura quanta sezione c'è per ogni metro di parete che frena la corrente. Tornerà spesso con le correnti a superficie libera, che verranno introdotte tra una o due lezioni: lì l'acqua non bagna tutto il contorno e il perimetro bagnato è solo la parte occupata dalla corrente.
+
+\begin{esempio}[label=l1203:es:kutter]{due condotte in serie con la formula di Kutter}
+\consegna{1203-kutter}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  \fill[acqua] (0,0) rectangle (2,3.6);
+  \fill[acqua] (2,0.30) rectangle (5,0.62);
+  \fill[acqua] (5,0.26) rectangle (8,0.66);
+  \fill[acqua] (8,0) rectangle (10,1.6);
+  \draw[serbatoio] (0,4.2) -- (0,0) -- (2,0) -- (2,0.30) -- (5,0.30) -- (5,0.26) -- (8,0.26) -- (8,0) -- (10,0) -- (10,2.4);
+  \draw[serbatoio] (2,4.2) -- (2,0.62) -- (5,0.62) -- (5,0.66) -- (8,0.66) -- (8,2.4);
+  \draw[pelolibero] (0,3.6) -- (2,3.6); \pic at (0.6,3.6) {pelo};
+  \draw[pelolibero] (8,1.6) -- (10,1.6); \pic at (8.6,1.6) {pelo};
+  \node[font=\small] at (1,2.4) {A};
+  \node[font=\small] at (9,0.9) {B};
+  \draw[richiamo] (2,3.6) -- (10.8,3.6) (10,1.6) -- (10.8,1.6);
+  \draw[quota] (10.6,3.6) -- node[right, etichetta] {$Y=\qty{16}{\metre}$} (10.6,1.6);
+  \node[etichetta, align=center, anchor=south] at (3.5,0.7) {$L_1=\qty{50}{\metre}$\\$D_1=\qty{0.16}{\metre}$};
+  \node[etichetta, align=center, anchor=south] at (6.5,0.75) {$L_2=\qty{80}{\metre}$\\$D_2=\qty{0.20}{\metre}$};
+  \draw[flusso] (2.9,0.46) -- (3.9,0.46);
+  \draw[flusso] (6.0,0.46) -- (7.0,0.46);
+  \node[etichetta, anchor=north] at (3.4,0.25) {$V_1$};
+  \node[etichetta, anchor=north] at (6.5,0.2) {$V_2$};
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: le velocità $V_1$ e $V_2$ nei due tratti. Nello schizzo le condotte scendono inclinate da A a B; qui sono orizzontali, il che non cambia il bilancio tra i peli liberi. Lunghezze non in scala.}
+\label{l1203:fig:kutter}
+\end{minipage}\end{center}
+
+
+\textbf{Strategia.} È lo schema delle due condotte in serie del 2 dicembre (\cref{l1202:es:allargamento}), con le cadenti date dalla formula di Chézy invece che da Darcy--Weisbach. Il dislivello è la somma delle perdite; la continuità lascia una sola velocità incognita.
+
+\textbf{Bilancio dell'energia.} Tra i peli liberi di A e di B, con pressioni e velocità nulle, $z_A-z_B=Y=\hL$. La perdita comprende le distribuite nei due tratti, con cadenti diverse perché sono diversi velocità e raggio idraulico, e le concentrate all'imbocco, allo sbocco e nell'allargamento, calcolata con la formula di Borda~\eqref{l1202:eq:borda}:
+\begin{equation}
+Y=J_1L_1+J_2L_2+k_{\mathrm{entrata}}\,\frac{V_1^{2}}{2g}+k_{\mathrm{uscita}}\,\frac{V_2^{2}}{2g}+\frac{(V_1-V_2)^{2}}{2g},
+\qquad
+J_i=\frac{V_i^{2}}{C_i^{2}\Rh_i}.
+\label{l1203:eq:kutter-bilancio}
+\end{equation}
+
+\textbf{Una sola incognita.} Per la continuità $V_1A_1=V_2A_2$, quindi
+\begin{equation}
+V_1=V_2\left(\frac{D_2}{D_1}\right)^{2}=V_2\,\ell^{2},
+\qquad
+\ell=\frac{D_2}{D_1}=\frac{\num{0.20}}{\num{0.16}}=\num{1.25}.
+\end{equation}
+Il rapporto vale $\ell^2=\num{1.5625}$, un numero scomodo: conviene tenerlo come parametro e sostituirlo solo alla fine. Lo stesso vale per i coefficienti di Chézy. I raggi idraulici sono $\Rh_1=D_1/4=\qty{0.04}{\metre}$ e $\Rh_2=D_2/4=\qty{0.05}{\metre}$, e dalla~\eqref{l1203:eq:kutter}
+\begin{equation}
+C_1=\frac{100}{1+\num{0.35}/\sqrt{\num{0.04}}}\simeq\qty{36.4}{\metre\tothe{1/2}\per\second},
+\qquad
+C_2=\frac{100}{1+\num{0.35}/\sqrt{\num{0.05}}}\simeq\qty{39}{\metre\tothe{1/2}\per\second}.
+\end{equation}
+Sostituendo $V_1=\ell^2V_2$ nella~\eqref{l1203:eq:kutter-bilancio} resta la sola incognita $V_2$:
+\begin{equation}
+Y=V_2^{2}\left[\frac{\ell^{4}L_1}{C_1^{2}\Rh_1}+\frac{L_2}{C_2^{2}\Rh_2}+\frac{k_{\mathrm{entrata}}\,\ell^{4}+k_{\mathrm{uscita}}+(\ell^{2}-1)^{2}}{2g}\right].
+\end{equation}
+
+\textbf{Risultato.}
+\begin{equation}
+V_2=\qty{2.14}{\metre\per\second},
+\qquad
+V_1=\ell^{2}V_2=\qty{3.35}{\metre\per\second},
+\qquad
+Q=V_2\,\frac{\pi D_2^{2}}{4}\simeq\qty{0.0673}{\cubic\metre\per\second}.
+\end{equation}
+La portata si può calcolare con l'una o con l'altra velocità, purché con l'area corrispondente.
+\end{esempio}
+
+\begin{esame}
+Il bilancio dell'energia tra i peli liberi dei due serbatoi, con le sue semplificazioni, ormai va scritto senza esitazioni: la professoressa ha detto che sbagliarlo, nella formula o nelle semplificazioni, è inaccettabile.
+\end{esame}
+
+\begin{osservazione}
+Le unità di $C$ e di $m$ hanno esponenti frazionari, mentre di solito le grandezze fondamentali compaiono elevate a potenze intere. Questa parte dell'idraulica si basa molto sugli esperimenti: prima di farli si esegue un'analisi dimensionale, cioè si combinano i parametri che contano nel fenomeno per ottenere una legge che lo descriva, e a volte, per riprodurre i dati, alcune grandezze devono avere unità non intere. Un'unità di misura con esponenti frazionari indica una legge ricavata da attività sperimentale.
+\end{osservazione}
+
+\begin{nota}
+Ricalcolando con $k_{\mathrm{entrata}}=\num{0.5}$ (imbocco a spigolo vivo) e $k_{\mathrm{uscita}}=1$, valori che a lezione non vengono detti esplicitamente, i tre addendi tra parentesi quadre valgono \num{2.31}, \num{1.05} e \num{0.13} (in \unit{\square\second\per\square\metre}), e si ritrovano $V_2=\qty{2.14}{\metre\per\second}$ e $Q=\qty{0.0673}{\cubic\metre\per\second}$. Con $k_{\mathrm{entrata}}$ tra 0 e 1 la portata cambia di meno dell'1\%: in questa condotta pesano soprattutto le perdite distribuite (\qty{10.6}{\metre} nel primo tratto, \qty{4.8}{\metre} nel secondo). In registrazione si sente ``acciaio, coefficiente di scabrezza 0,5'', ma negli appunti c'è $m=\qty{0.35}{\metre\tothe{1/2}}$, e solo con questo valore si ottengono i $C$ e la portata della lezione (T11).
+\end{nota}
+
+% =====================================================================
+\section{Formula di Gauckler--Strickler: tubi nuovi e tubi usati}
+\label{l1203:sec:strickler}
+
+Il terzo modo di calcolare la cadente visto finora, dopo Darcy--Weisbach e Kutter, è la formula di Chézy~\eqref{l1203:eq:chezy-J} con il coefficiente di Gauckler--Strickler:
+\begin{equation}
+C=k_{\mathrm{S}}\,\Rh^{1/6},
+\label{l1203:eq:strickler}
+\end{equation}
+dove $k_{\mathrm{S}}$, in \unit{\metreterzo\per\second}, è il coefficiente di Strickler. Sta al denominatore della cadente, quindi la resistenza al moto cresce quando $k_{\mathrm{S}}$ diminuisce. Anche qui le unità frazionarie indicano una legge sperimentale. Le formule sono tante, ma le perdite distribuite restano sempre $J\,L$: cambia solo il calcolo di $J$.
+
+L'enunciato di questo esercizio cade nel tratto non registrato; i dati sono quelli degli appunti, tranne il dislivello $Y$, che è detto a voce.
+
+\begin{esempio}[label=l1203:es:strickler]{tubi nuovi e tubi usati}
+\consegna{1203-strickler}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  % serbatoi
+  \fill[acqua] (0,2.6) rectangle (1.8,3.4);
+  \fill[acqua] (7,0) rectangle (8.8,0.9);
+  \draw[serbatoio] (0,3.9) -- (0,2.6) -- (1.8,2.6) -- (1.8,2.65);
+  \draw[serbatoio] (1.8,2.95) -- (1.8,3.9);
+  \draw[serbatoio] (7,1.4) -- (7,0.55) (7,0.25) -- (7,0) -- (8.8,0) -- (8.8,1.4);
+  \draw[pelolibero] (0,3.4) -- (1.8,3.4); \pic at (0.5,3.4) {pelo};
+  \draw[pelolibero] (7,0.9) -- (8.8,0.9); \pic at (8.2,0.9) {pelo};
+  \node[font=\small] at (0.9,2.9) {A};
+  \node[font=\small] at (7.9,0.4) {B};
+  % condotta
+  \draw[line width=1.2pt, double=acqua, double distance=3.5pt] (1.8,2.8) .. controls (2.8,1.2) and (4.2,0.4) .. (7,0.4);
+  % valvola (sulla condotta, a x = 4,6)
+  \path (1.8,2.8) .. controls (2.8,1.2) and (4.2,0.4) .. (7,0.4) node[pos=0.662, circle, draw, thick, fill=white, inner sep=0pt, minimum size=7pt] (v) {};
+  \draw[richiamo] (v.south) -- (4.6,0.25);
+  \node[etichetta, anchor=north] at (4.6,0.25) {valvola};
+  % linee dei carichi totali
+  \draw[colTur, thick] (1.8,3.4) -- (7,0.9);
+  \draw[lineacarichi] (1.8,3.4) -- (4.6,2.538) -- (4.6,1.638) -- (7,0.9);
+  \node[etichetta, text=colTur, anchor=south west] at (5.6,1.62) {tubi usati};
+  \node[etichetta, text=colTur, anchor=south west] at (2.3,3.47) {tubi nuovi e valvola};
+  \draw[richiamo] (2.95,3.47) -- (2.9,3.1);
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, colQuota] (4.4,2.538) -- (4.4,1.638);
+  \node[etichetta, anchor=east] at (4.25,1.95) {$\Delta H_{\mathrm{diss}}$};
+  \draw[richiamo] (1.8,3.4) -- (9.6,3.4) (8.8,0.9) -- (9.6,0.9);
+  \draw[quota] (9.4,3.4) -- node[right, etichetta] {$Y=\qty{60}{\metre}$} (9.4,0.9);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, con le linee dei carichi totali disegnate a lezione: con i tubi usati (linea continua) è la retta che unisce i peli liberi; con i tubi nuovi e la valvola parzialmente chiusa (linea tratteggiata) ha pendenza minore e un salto $\Delta H_{\mathrm{diss}}$ alla valvola. Il carico cinetico è trascurabile e le linee piezometriche coincidono praticamente con queste.}
+\label{l1203:fig:strickler}
+\end{minipage}\end{center}
+
+
+\textbf{Strategia.} La condotta è lunghissima, quindi il dislivello è tutto perdita distribuita, $Y=JL$. Con i tubi usati questa relazione dà la velocità, cioè la portata di progetto. Con i tubi nuovi la stessa portata dà una perdita distribuita minore, e la differenza rispetto al dislivello è ciò che la valvola deve dissipare.
+
+\textbf{Portata a regime.} La condotta è lunga \qty{9.6}{\kilo\metre}, quindi le perdite concentrate sono trascurabili e $Y=\hL=J\,L$. Con la~\eqref{l1203:eq:chezy-J} e la~\eqref{l1203:eq:strickler}, $C^2\Rh=k_{\mathrm{S}}^2\Rh^{1/3}\Rh=k_{\mathrm{S}}^2\Rh^{4/3}$, quindi
+\begin{equation}
+Y=\frac{V^{2}}{k_{\mathrm{S}}^{2}\Rh^{4/3}}\,L
+\quad\Longrightarrow\quad
+V=\sqrt{k_{\mathrm{S}}^{2}\Rh^{4/3}\,\frac{Y}{L}},
+\qquad
+Q=V\,\frac{\pi D^{2}}{4}.
+\label{l1203:eq:strickler-V}
+\end{equation}
+Con i tubi usati, $k_{\mathrm{S}}=80$, e $\Rh=D/4=\qty{0.1}{\metre}$:
+\begin{equation}
+V=\sqrt{80^{2}\cdot\num{0.1}^{4/3}\cdot\frac{60}{9600}}\,\unit{\metre\per\second}\simeq\qty{1.36}{\metre\per\second},
+\qquad
+Q=\num{1.36}\cdot\frac{\pi\cdot\num{0.4}^{2}}{4}\,\unit{\cubic\metre\per\second}\simeq\qty{0.17}{\cubic\metre\per\second}.
+\end{equation}
+Con i tubi nuovi, a valvola tutta aperta, nella stessa formula si metterebbe $k_{\mathrm{S}}=100$ e la portata sarebbe $Q_{\mathrm{TN}}=\qty{0.214}{\cubic\metre\per\second}$.
+
+\textbf{Carico da dissipare.} L'impianto è progettato per la portata di regime: con i tubi nuovi la valvola deve introdurre una perdita concentrata che riporti la portata a \qty{0.17}{\cubic\metre\per\second}. Il bilancio con i tubi nuovi e la valvola è
+\begin{equation}
+Y=J_{\mathrm{TN}}\,L+\Delta H_{\mathrm{diss}},
+\qquad
+J_{\mathrm{TN}}=\frac{V^{2}}{C_{\mathrm{TN}}^{2}\Rh},
+\end{equation}
+dove $V=\qty{1.36}{\metre\per\second}$ è la velocità della portata di progetto e $C_{\mathrm{TN}}=100\cdot\num{0.1}^{1/6}\simeq\qty{68.1}{\metre\tothe{1/2}\per\second}$ è il coefficiente di Chézy dei tubi nuovi. Si ottiene $J_{\mathrm{TN}}=\num{0.0040}$, $J_{\mathrm{TN}}L=\qty{38.4}{\metre}$ e
+\begin{equation}
+\Delta H_{\mathrm{diss}}=Y-J_{\mathrm{TN}}\,L=60-\num{38.4}=\qty{21.6}{\metre}.
+\end{equation}
+\end{esempio}
+
+\begin{correzione}{V2, N2, N3}
+Negli appunti la cadente è scritta $J=Q^2/(C^2\Rh)$ e la portata $Q=\sqrt{C_{\mathrm{TU}}^2\,\Rh\,Y/L}=\sqrt{k_{\mathrm{TU}}^2\Rh^{4/3}\,Y/L}=\num{0.17}$ (con $D/4$ al posto di $\Rh$). La formula di Chézy lega la cadente alla velocità, non alla portata: la radice vale \qty{1.36}{\metre\per\second}, che è $V$, e \qty{0.17}{\cubic\metre\per\second} è $V$ moltiplicato per l'area. Il numero finale è giusto. Allo stesso modo $J_{\mathrm{TN}}=Q_{\mathrm{TV}}/(C_{\mathrm{TN}}^2\Rh)$ va letta $V^2/(C_{\mathrm{TN}}^2\Rh)$ con la velocità di progetto. Infine, accanto a $\Delta H_{\mathrm{diss}}$ gli appunti scrivono ``$Y=\qty{38.4}{\metre}$'': è la perdita distribuita con i tubi nuovi, $J_{\mathrm{TN}}L$, mentre $Y$ resta \qty{60}{\metre}.
+\end{correzione}
+
+\textbf{Perché si progetta con i tubi usati.} Il progetto si fa a regime, con i tubi usati, perché la deposizione del calcare, o più in generale l'aumento della scabrezza, è rapida rispetto alla vita della condotta, che quindi lavora quasi sempre nelle condizioni dei tubi usati. Tutto l'impianto, compresa la posizione dei serbatoi, è dimensionato in modo che con quel dislivello passi la portata di progetto. All'inizio, con i tubi nuovi, la resistenza è minore e passerebbe una portata più grande; per evitarlo si mette una valvola, che strozza la sezione e crea la perdita concentrata necessaria. L'aumento della scabrezza è graduale, quindi la valvola, chiusa in parte all'inizio, si apre a poco a poco, finché a regime è completamente aperta e non introduce più perdite: il progetto è stato fatto con tutta la sezione disponibile. Negli appunti questo è riassunto in una riga: si regola la valvola in modo che le perdite con i tubi nuovi siano uguali a quelle con i tubi usati.
+
+\begin{osservazione}
+Uno studente ha chiesto perché nel calcolo di $J_{\mathrm{TN}}$ si usi la portata dei tubi usati. Perché si vuole che nella condotta passi la portata di progetto, ma con la scabrezza dei tubi nuovi: la perdita distribuita dipende dalla velocità, e quindi dalla portata, che deve essere proprio quella di progetto. Con la portata dei tubi nuovi si ritroverebbe semplicemente $J_{\mathrm{TN}}L=Y$, senza nulla da dissipare. La professoressa ha riconosciuto che il ragionamento è un po' articolato e ha detto che ci tornerà nella lezione successiva.
+\end{osservazione}
+
+\begin{nota}
+Con i tubi nuovi $C_{\mathrm{TN}}=\num{68.1}$ e con i tubi usati $C_{\mathrm{TU}}=\qty{54.5}{\metre\tothe{1/2}\per\second}$; la portata dei tubi nuovi senza valvola è $Q_{\mathrm{TN}}=\qty{0.214}{\cubic\metre\per\second}$. Poiché, a pari velocità, $J$ è inversamente proporzionale a $k_{\mathrm{S}}^2$, si ha anche $J_{\mathrm{TN}}L=Y\,(80/100)^2=\qty{38.4}{\metre}$.
+\end{nota}
+
+% =====================================================================
+\section{Spinta di un getto deviato}
+\label{l1203:sec:getto}
+
+L'ultimo esercizio torna all'equazione della quantità di moto in forma integrale, vista per il gomito il 26 novembre (\cref{l1126:fig:gomito}).
+
+\begin{esempio}[label=l1203:es:getto]{getto deviato di \ang{135}}
+\consegna{1203-getto}
+
+\svolgimento
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  % superficie solida (tratteggio) e getto
+  \fill[pattern=north east lines, pattern color=gray!70] (-0.5,-0.4) -- (0,-0.4) arc[start angle=-90, end angle=45, radius=1.8] -- ++(135:0.9) -- ++(45:0.3) -- ++(-45:0.9) arc[start angle=45, end angle=-90, radius=2.1] -- (-0.5,-0.7) -- cycle;
+  \fill[acqua] (-3,-0.4) -- (0,-0.4) arc[start angle=-90, end angle=45, radius=1.8] -- ++(135:0.9) -- (0.071,2.743) -- (0.707,2.107) arc[start angle=45, end angle=-90, radius=1.0] -- (0,0.4) -- (-3,0.4) -- cycle;
+  \draw[parete] (-0.5,-0.4) -- (0,-0.4) arc[start angle=-90, end angle=45, radius=1.8] -- ++(135:0.9);
+  \draw[acquascura, thin] (-3,0.4) -- (0,0.4) arc[start angle=-90, end angle=45, radius=1.0] -- (0.071,2.743);
+  \draw[acquascura, thin] (-3,-0.4) -- (-0.5,-0.4);
+  \draw[thick, fill=acqua!60!gray!40] (-3,0) ellipse (0.12 and 0.4);
+  % superfici del volume di controllo
+  \draw[volumecontrollo, thick] (-1.2,-0.4) -- (-1.2,0.4);
+  \draw[volumecontrollo, thick] (0.071,2.743) -- (0.636,3.309);
+  \node[font=\small] at (-1.2,0.65) {$S_1$};
+  \node[font=\small] at (-0.2,2.6) {$S_2$};
+  \draw[richiamo] (1.5,0.25) -- (2.3,-0.3) node[right, font=\small] {$S_3$};
+  \draw[richiamo] (0.55,1.05) -- (-0.2,1.3) node[left, font=\small] {$S_4$};
+  % velocità
+  \draw[flusso, colLam] (-4.4,0) -- (-3.25,0);
+  \node[etichetta, text=colLam, anchor=south] at (-4.05,0.15) {$V_1=\qty{40}{\metre\per\second}$};
+  \draw[flusso, colLam] (0.354,3.026) -- ++(135:0.9) node[above left, etichetta, text=colLam] {$V_2$};
+  % angolo di 135 gradi
+  \draw[richiamo, dashed] (0.354,3.026) -- (1.5,3.026);
+  \draw[richiamo] (0.854,3.026) arc[start angle=0, end angle=135, radius=0.5];
+  \node[etichetta] at (1.05,3.5) {\ang{135}};
+  % diametro
+  \draw[quota] (-2.3,-0.4) -- node[left, etichetta] {$D$} (-2.3,0.4);
+  % spinta
+  \draw[spinta] (1.663,0.711) -- ++(-22.5:1.4) node[right, font=\small, text=colTur] {$\vec S$};
+  % assi
+  \begin{scope}[shift={(3.2,2.2)}]
+    \draw[freccia] (0,0) -- (0.8,0) node[right, etichetta] {$x$};
+    \draw[freccia] (0,0) -- (0,0.8) node[above, etichetta] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento, con le superfici del volume di controllo: la sezione d'ingresso $S_1$, quella d'uscita $S_2$, la superficie $S_3$ a contatto con la parete e la superficie libera $S_4$ a contatto con l'atmosfera. La spinta $\vec S$ è disegnata con la direzione calcolata nell'esempio.}
+\label{l1203:fig:getto}
+\end{minipage}\end{center}
+
+
+\textbf{Strategia.} La spinta è la reazione della forza che la parete esercita sul fluido. Nel bilancio della quantità di moto sul volume di controllo che contiene il getto deviato, quella forza è l'unica che conta: le pressioni sono atmosferiche e il peso non ha componenti nel piano. Resta da scrivere il flusso di quantità di moto in ingresso e in uscita.
+
+\textbf{Equazione della quantità di moto.} Prendiamo un volume di controllo che comprende il fluido a contatto con la superficie, un po' prima e un po' dopo, e limitato dalla superficie libera del getto. L'equazione globale della dinamica si scrive
+\begin{equation}
+\vec G+\vec\Pi+\vec I+\vec M=0,
+\qquad
+\vec I=-\int_{W}\frac{\partial(\rho\vec V)}{\partial t}\,\dif W,
+\qquad
+\vec M=-\int_{S}\rho\,\vec V\,(\vec V\cdot\vec n)\,\dif S,
+\label{l1203:eq:globale}
+\end{equation}
+dove $\vec I$ è il termine d'inerzia, $\vec M$ il flusso della quantità di moto attraverso la superficie di controllo $S$ portato al primo membro (da qui il segno meno) e $\vec n$ la normale uscente. È la stessa equazione~\eqref{l1126:eq:qdm}, nella forma in cui la presenta il pacchetto di esercizi su Moodle. Il moto è stazionario, quindi $\vec I=0$; il getto sta in un piano orizzontale, quindi il peso $\vec G$ non ha componenti in $x$ e $y$ e non serve calcolarlo.
+
+\textbf{Le quattro superfici.} Su $S_3$ e su $S_4$ il flusso è nullo: o si considera nulla la velocità a contatto con la parete, oppure la si considera non nulla ma tangente alla superficie, e in entrambi i casi $\vec V\cdot\vec n=0$. Su $S_1$, $S_2$ e $S_4$ il fluido è a contatto con l'atmosfera e la pressione relativa è nulla, quindi $\vec\Pi_1=\vec\Pi_2=\vec\Pi_4=0$. Resta solo la forza $\vec\Pi_3$ della parete sul fluido, che è l'opposto della spinta: $\vec\Pi_3=-\vec S$. Con velocità uniformi nelle sezioni, $\vec V_1\cdot\vec n_1=-V_1$ e $\vec V_2\cdot\vec n_2=V_2$:
+\begin{equation}
+-\vec S=-\rho\,\vec V_1\,V_1S_1+\rho\,\vec V_2\,V_2S_2 .
+\end{equation}
+
+\textbf{Componenti.} $\vec V_1$ è diretta come $x$; $\vec V_2$ forma \ang{45} con il semiasse negativo delle $x$, quindi $V_{2x}=-V_2\cos\ang{45}$ e $V_{2y}=V_2\sin\ang{45}$. Questo è il passaggio in cui bisogna stare attenti ai segni, perché si passa dall'equazione vettoriale alle componenti:
+\begin{align}
+x)&\quad -S_x=-\rho V_1^{2}S_1-\rho V_2^{2}\cos\ang{45}\,S_2,\\
+y)&\quad -S_y=0+\rho V_2^{2}\sin\ang{45}\,S_2 .
+\end{align}
+
+\textbf{Velocità d'uscita.} Bernoulli tra 1 e 2, senza perdite di carico, con i due punti alla stessa quota e alla pressione atmosferica, dà $V_1=V_2$; per la continuità anche $S_1=S_2$. Quindi, con $S_1=\pi D^2/4=\qty{5.03e-3}{\square\metre}$,
+\begin{gather}
+S_x=\rho V_1^{2}S_1\,(1+\cos\ang{45})\simeq\qty{13.7}{\kilo\newton},
+\qquad
+S_y=-\rho V_1^{2}S_1\sin\ang{45}\simeq\qty{-5.68}{\kilo\newton},
+\\
+\lvert\vec S\rvert=\sqrt{S_x^{2}+S_y^{2}}\simeq\qty{14.8}{\kilo\newton},
+\qquad
+\theta=\arctan\frac{S_y}{S_x}=\ang{-22.5}.
+\end{gather}
+\end{esempio}
+
+\textbf{Che cosa dice.} La componente $x$ della spinta è positiva, nel verso del getto in arrivo, ed è la maggiore; la componente $y$ è negativa, opposta a quella della corrente in uscita. Se la superficie fosse una pala collegata a un rotore, la spinta calcolata, in modulo e direzione, sarebbe quella che il fluido le trasmette e che si può usare per produrre energia.
+
+\begin{nota}
+Con i valori non arrotondati $S_y=\qty{-5.69}{\kilo\newton}$ e $\lvert\vec S\rvert=\qty{14.86}{\kilo\newton}\simeq\qty{14.9}{\kilo\newton}$: gli appunti troncano invece di arrotondare (N5). L'angolo è esattamente $\ang{-22.5}$, metà dei \ang{45} che mancano ai \ang{180}: la spinta ha la direzione della bisettrice tra $\vec V_1$ e $-\vec V_2$. In registrazione si sente ``meno 25,5 gradi'': è un errore di dettatura o di trascrizione, perché negli appunti e nel calcolo l'angolo è \ang{-22.5}.
+\end{nota}

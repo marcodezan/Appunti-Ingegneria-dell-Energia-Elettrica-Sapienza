@@ -1,0 +1,38 @@
+% Consegna dell'esempio l1210:es:trapezio (lezione del 10/12).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un canale trapezio scavato in terra è percorso da acqua in condizioni di moto uniforme.
+\begin{itemize}[nosep]
+  \item larghezza del fondo $b=\qty{2}{\metre}$;
+  \item tirante $y=\qty{1.1}{\metre}$;
+  \item scarpe laterali uguali, con pendenza 1 : 1,5 (\num{1.5} in orizzontale per ogni metro in verticale);
+  \item pendenza del fondo $i_0=\num{0.0009}$;
+  \item coefficiente di scabrezza della terra $n=\qty{0.025}{\second\per\metreterzo}$;
+  \item velocità con la formula di Chézy, $V=C\sqrt{\Rh\,i_0}$, con $C=\Rh^{1/6}/n$.
+\end{itemize}
+
+\richiesta La portata che il canale convoglia in moto uniforme.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) -- (2.4,0) -- (4.38,1.32) -- (-1.98,1.32) -- cycle;
+  \draw[parete] (-2.58,1.72) -- (0,0) -- (2.4,0) -- (4.98,1.72);
+  \draw[pelolibero] (-1.98,1.32) -- (4.38,1.32);
+  \pic at (-0.9,1.32) {pelo};
+  % triangolo della scarpa (1 in verticale, 1,5 in orizzontale)
+  \draw[thin] (3.33,0.62) -- (3.78,0.62) -- (3.78,0.92);
+  \node[etichetta, anchor=west, font=\footnotesize] at (3.78,0.77) {1};
+  \node[etichetta, anchor=north, font=\footnotesize] at (3.555,0.62) {\num{1.5}};
+  % quote
+  \draw[quota] (0,-0.4) -- node[below, etichetta] {$b=\qty{2}{\metre}$} (2.4,-0.4);
+  \draw[richiamo] (4.38,1.32) -- (5.6,1.32) (2.4,0) -- (5.6,0);
+  \draw[quota] (5.4,0) -- node[right, etichetta] {$y=\qty{1.1}{\metre}$} (5.4,1.32);
+  \draw[quota] (-1.98,2.1) -- node[above, etichetta] {$B$} (4.38,2.1);
+  \draw[richiamo] (-1.98,1.32) -- (-1.98,2.25) (4.38,1.32) -- (4.38,2.25);
+\end{tikzpicture}
+\captionof{figure}{Sezione trasversale del canale trapezio in terra, con $i_0=\num{0.0009}$.}
+\conslabel{l1210:fig:trapezio-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$x=\qty{1.65}{\metre}$ (sporgenza orizzontale di ciascuna scarpa), lato bagnato $\qty{1.98}{\metre}$, $B=\qty{5.30}{\metre}$; $A\simeq\qty{4.02}{\square\metre}$, $P_{\mathrm{bagnato}}\simeq\qty{5.97}{\metre}$, $\Rh\simeq\qty{0.673}{\metre}$; $C\simeq\qty{37.4}{\metre\tothe{1/2}\per\second}$; $V\simeq\qty{0.922}{\metre\per\second}$; $Q\simeq\qty{3.70}{\cubic\metre\per\second}$.}

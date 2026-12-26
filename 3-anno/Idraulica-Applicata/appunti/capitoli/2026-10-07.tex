@@ -1,0 +1,529 @@
+% =====================================================================
+%  Lezione del 7 ottobre 2026
+%  Fonti: "24sett-22Ott.pdf", da pagina 4 al 70% circa ("dp = -rho a_x dx
+%         ...", dopo la paratoia a 40 gradi del 1/10) a pagina 5 in fondo
+%         (tre schizzi di pareti con F_p e S). La dimostrazione delle spinte
+%         in cima a pagina 6 e' dell'8/10 (la registrazione del 7/10 finisce
+%         con "domani ripartiamo dalla parte teorica").
+%         "7 Ott.mp4" trascritta su Colab (faster-whisper large-v3) e
+%         corretta, con 4 recuperi locali senza VAD (Lezione_7_Ottobre/);
+%         verifica_7_ottobre.md
+%  Etichette con prefisso l1007:
+% =====================================================================
+\lezione{7 ottobre}{Aeriformi e micromanometro}
+\label{l1007:cap}
+
+La lezione applica l'equazione fondamentale della statica (\cref{l1001:ris:statica}) a due situazioni nuove e torna sugli strumenti di misura:
+\begin{enumerate}
+\item un aeriforme, l'aria dell'atmosfera, la cui densità cambia con la pressione e la temperatura, con l'esercizio della pressione a \qty{10000}{\metre} di quota (\cref{l1007:sec:aeriformi});
+\item un manometro con due serbatoi e tre liquidi, costruito per misurare piccole variazioni di pressione, confrontato con il manometro semplice (\cref{l1007:sec:micro});
+\item un richiamo sulle spinte statiche, che apre la dimostrazione della lezione successiva (\cref{l1007:sec:spinte}).
+\end{enumerate}
+
+\begin{nota}
+La registrazione è stata trascritta con faster-whisper (modello \texttt{large-v3}) e corretta a mano; alcuni tratti con parlato debole sono stati ritrascritti senza filtro delle pause.
+\end{nota}
+
+% =====================================================================
+\section{Richiamo: la statica nei liquidi}
+\label{l1007:sec:richiamo}
+
+In statica l'unico sforzo è la pressione, e le situazioni possibili sono tre: fluido in quiete, contenitore con accelerazione lineare costante, contenitore in rotazione. Per tutte vale l'equazione fondamentale~\eqref{l1001:eq:statica}:
+\begin{equation}
+\dif p=-\rho\,a_x\dif x-\rho\,a_y\dif y-\rho\,(a_z+g)\dif z .
+\end{equation}
+Se il fluido è in quiete, $a_x=a_y=a_z=0$ e resta
+\begin{equation}
+\dif p=-\rho\,g\dif z .
+\label{l1007:eq:quiete}
+\end{equation}
+
+\textbf{Nei liquidi.} La densità è costante e la~\eqref{l1007:eq:quiete} si integra subito. Mettendo l'origine sul pelo libero, dove la pressione è quella atmosferica, un punto alla profondità $d$ (\cref{l1007:fig:liquido}) ha
+\begin{equation}
+p=\gamma\,d \quad\text{(pressione relativa)},
+\qquad
+p_{\mathrm{ass}}=\gamma\,d+p_{\mathrm{atm}} \quad\text{(pressione assoluta)},
+\end{equation}
+con $\gamma=\rho g$ peso specifico del liquido.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (3,1.2);
+  \draw[pelolibero] (0,1.2) -- (3,1.2);
+  \pic at (2.4,1.2) {pelo};
+  \node[etichetta, above] at (0.6,1.2) {atmosfera};
+  \node[etichetta] at (2.3,0.3) {liquido};
+  \fill (1.2,0.35) circle (1.4pt);
+  \draw[quota] (1.0,1.2) -- node[left, etichetta] {$d$} (1.0,0.35);
+\end{tikzpicture}
+\captionof{figure}{Un punto alla profondità $d$ sotto il pelo libero (schizzo degli appunti).}
+\label{l1007:fig:liquido}
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{La statica degli aeriformi}
+\label{l1007:sec:aeriformi}
+
+In un aeriforme la densità non è costante: dipende dalla pressione e dalla temperatura. Per integrare la~\eqref{l1007:eq:quiete} serve quindi sapere come varia $\rho$, e il caso che ci interessa è l'atmosfera.
+
+\subsection{L'atmosfera}
+
+L'atmosfera è divisa in strati. Lo strato in cui viviamo è la \textbf{troposfera}, che arriva a una decina di chilometri; sopra c'è la \textbf{stratosfera}, che si estende oltre i \qty{20}{\kilo\metre} (\cref{l1007:fig:atmosfera}). Nella troposfera la temperatura cala con la quota con buona approssimazione in modo lineare:
+\begin{equation}
+T(z)=T_0-\alpha\,z,
+\qquad
+T_0=\qty{288}{\kelvin},
+\qquad
+\alpha=\qty{0.0065}{\kelvin\per\metre},
+\label{l1007:eq:T}
+\end{equation}
+con $z$ quota sul livello del mare.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.5cm, y=0.2cm]
+  % T in K: x = (T-200)/10 ; z in km: y = z
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (11.5,0) node[below] {$T$ (\unit{\kelvin})};
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (0,22.5) node[left] {$z$};
+  \fill[acqua!35] (0,0) -- (8.8,0) -- (1.665,11) -- (0,11) -- cycle;
+  \draw[colTur, very thick] (8.8,0) -- (1.665,11) -- (1.665,20.5);
+  \draw[richiamo, dashed] (0,10) -- (2.3,10);
+  \draw[richiamo, dashed] (2.3,10) -- (2.3,0);
+  \draw (0,10) -- (-0.2,10) node[left, font=\small] {\qty{10}{\kilo\metre}};
+  \draw (0,20) -- (-0.2,20) node[left, font=\small] {\qty{20}{\kilo\metre}};
+  \draw (8.8,0) -- (8.8,-0.6) node[below, font=\small] {288};
+  \draw (2.3,0) -- (2.3,-0.6) node[below, font=\small] {223};
+  \node[font=\small] at (2.9,4.0) {troposfera};
+  \node[font=\small] at (5.6,16) {stratosfera};
+\end{tikzpicture}
+\captionof{figure}{La temperatura dell'atmosfera in funzione della quota: lineare nella troposfera, da \qty{288}{\kelvin} al suolo a circa \qty{223}{\kelvin} a \qty{10}{\kilo\metre}; quasi costante nella parte bassa della stratosfera (schizzo degli appunti; il tratto costante, da circa \qty{11}{\kilo\metre}, segue l'atmosfera standard).}
+\label{l1007:fig:atmosfera}
+\end{minipage}
+\end{center}
+
+\textbf{Da dove vengono 288 K.} A una domanda in aula la professoressa ha risposto che \qty{288}{\kelvin}, cioè \qty{15}{\celsius}, è la temperatura media al suolo alla latitudine di \ang{40}. $T_0$ e $\alpha$ dipendono quindi dalla latitudine: la~\eqref{l1007:eq:T} descrive un'atmosfera media, che si può specializzare per un luogo preciso.
+
+\textbf{L'aria come gas perfetto.} Alle pressioni dell'atmosfera l'aria si comporta come un gas ideale, e vale la legge dei gas perfetti
+\begin{equation}
+p=\rho\,R\,T
+\qquad\text{oppure}\qquad
+pV=nR_{\mathrm u}T,
+\label{l1007:eq:gas}
+\end{equation}
+dove nella prima forma $R=\qty{287}{\joule\per\kilo\gram\per\kelvin}$ è la costante specifica dell'aria e nella seconda $n$ è il numero di moli e $R_{\mathrm u}$ la costante universale dei gas. È la prima forma quella che serve, perché contiene la densità.
+
+\subsection{La pressione nella troposfera}
+
+\obiettivo{la pressione $p(z)$ nella troposfera, dove la temperatura segue la~\eqref{l1007:eq:T}.}
+
+\passo{densità dalla legge dei gas} Dalla~\eqref{l1007:eq:gas}, $\rho=p/(RT)$. Sostituendo nella~\eqref{l1007:eq:quiete}:
+\begin{equation}
+\dif p=-\frac{p}{R\,T}\,g\dif z .
+\end{equation}
+\passo{separazione delle variabili} La pressione compare a tutti e due i membri: dividiamo per $p$,
+\begin{equation}
+\frac{\dif p}{p}=-\frac{g}{R\,T}\dif z=-\frac{g}{R\,(T_0-\alpha z)}\dif z .
+\end{equation}
+\passo{integrazione} Integriamo dal livello del mare, dove $z_0=0$ e $p=p_0$, fino alla quota $z$. A sinistra si ottiene $\ln(p/p_0)$; a destra la primitiva di $1/(T_0-\alpha z)$ è $-\frac1\alpha\ln(T_0-\alpha z)$:
+\begin{equation}
+\ln\frac{p}{p_0}=\int_{0}^{z}-\frac{g}{R\,(T_0-\alpha z)}\dif z=\frac{g}{\alpha R}\ln\frac{T_0-\alpha z}{T_0} .
+\end{equation}
+\passo{esponenziale} Passando agli esponenziali:
+
+\begin{risultato}[label=l1007:ris:troposfera]{pressione nella troposfera}
+\begin{equation}
+p(z)=p_0\left(\frac{T_0-\alpha z}{T_0}\right)^{g/(\alpha R)},
+\label{l1007:eq:troposfera}
+\end{equation}
+con $p_0$ pressione al livello del mare. Con i valori della~\eqref{l1007:eq:T} l'esponente vale $g/(\alpha R)=\num{9.81}/(\num{0.0065}\cdot287)=\num{5.26}$.
+\end{risultato}
+
+\textbf{Che cosa dice.} La pressione cala con la quota più rapidamente di quanto calerebbe la temperatura da sola: il rapporto $T/T_0$ è elevato a una potenza di circa 5. La legge non è più la retta di Stevino dei liquidi, perché salendo l'aria diventa meno densa e ogni metro di colonna pesa meno del precedente.
+
+\subsection{L'atmosfera isoterma}
+
+Un modello più semplice considera la temperatura costante, uguale a un valore di riferimento $T_R$.
+
+\obiettivo{la pressione $p(z)$ in un'atmosfera isoterma.}
+\passo{equazione} Con $T=T_R$ costante, la stessa sostituzione di prima dà
+\begin{equation}
+\dif p=-\frac{p}{R\,T_R}\,g\dif z
+\qquad\Longrightarrow\qquad
+\frac{\dif p}{p}=-\frac{g}{R\,T_R}\dif z .
+\end{equation}
+\passo{integrazione} Ora il secondo membro ha un coefficiente costante:
+
+\begin{risultato}[label=l1007:ris:isoterma]{atmosfera isoterma}
+\begin{equation}
+p(z)=p_0\,e^{-g z/(R\,T_R)} .
+\label{l1007:eq:isoterma}
+\end{equation}
+\end{risultato}
+
+\begin{correzione}{N3}
+Negli appunti l'equazione di partenza dell'atmosfera isoterma è scritta $\dif p=\frac{p}{RT_R}g\dif z$, senza il segno meno, che invece compare nel risultato $e^{-gz/(RT_R)}$.
+\end{correzione}
+
+\begin{esempio}[label=l1007:es:atmosfera]{pressione a \qty{10000}{\metre} di quota}
+\consegna{1007-atmosfera}
+
+\svolgimento
+\textbf{Strategia.} Si applicano le due leggi appena ricavate alla stessa quota e si confrontano i risultati. Il modello lineare è il più realistico, quindi l'errore percentuale si calcola rispetto a esso.
+
+\obiettivo{la pressione a \qty{10000}{\metre} con i due modelli e l'errore percentuale del secondo.}
+\passo{temperatura lineare} Alla quota $z=\qty{10000}{\metre}$ la temperatura vale $T=288-\num{0.0065}\cdot10000=\qty{223}{\kelvin}$, cioè circa \qty{-50}{\celsius}. Dalla~\eqref{l1007:eq:troposfera}:
+\begin{equation}
+p=\num{101.3}\left(\frac{288-\num{0.0065}\cdot10000}{288}\right)^{\num{5.26}}\unit{\kilo\pascal}=\num{101.3}\cdot\left(\num{0.774}\right)^{\num{5.26}}\unit{\kilo\pascal}=\qty{26.4}{\kilo\pascal}.
+\end{equation}
+\passo{atmosfera isoterma} Come temperatura di riferimento prendiamo la media tra il suolo e la quota, $T_R=(288+223)/2=\qty{255.5}{\kelvin}$. Dalla~\eqref{l1007:eq:isoterma}:
+\begin{equation}
+p=\num{101.3}\,\exp\!\left(-\frac{\num{9.81}\cdot10000}{287\cdot\num{255.5}}\right)\unit{\kilo\pascal}=\qty{26.6}{\kilo\pascal}.
+\end{equation}
+\passo{errore percentuale} Con i valori non arrotondati,
+\begin{equation}
+\frac{\num{26.58}-\num{26.39}}{\num{26.39}}\simeq\qty{0.7}{\percent},
+\end{equation}
+
+\textbf{Il messaggio dell'esercizio.} I due valori sono molto vicini: l'ipotesi isoterma, con una temperatura media scelta bene, è accettabile. Le tabelle dell'atmosfera standard, che si trovano anche in rete, danno a \qty{10000}{\metre} il valore \qty{26.50}{\kilo\pascal}, simile a quelli calcolati: tabelle e relazioni sono affidabili per risolvere problemi pratici.
+\end{esempio}
+
+\begin{correzione}{N1, N2, N4, N5}
+Negli appunti il primo calcolo è preceduto da ``Se atmosfera è isoterma'', ma la formula è quella della temperatura lineare; l'atmosfera isoterma è il calcolo a destra (N1). Nella formula manca l'esponente $g/(\alpha R)=\num{5.26}$, con cui è stato calcolato il risultato (N2). I valori scritti in aula sono \qty{26.3}{\kilo\pascal} per il modello lineare e \qty{26.57}{\kilo\pascal} per quello isotermo, con un errore percentuale di \qty{1.03}{\percent}: ricalcolando si ottiene \qty{26.39}{\kilo\pascal}, cioè \qty{26.4}{\kilo\pascal}, quindi l'errore scende a \qty{0.7}{\percent} (N4). Il valore \qty{26.57}{\kilo\pascal} corrisponde a $T_R=\qty{255.4}{\kelvin}$, la temperatura media; a voce si sente ``abbiamo detto 256'', che darebbe \qty{26.65}{\kilo\pascal} (N5).
+\end{correzione}
+
+\begin{nota}
+A voce la professoressa cita anche una temperatura di \qty{-56.5}{\celsius}. Nell'atmosfera standard è la temperatura della tropopausa, a circa \qty{11}{\kilo\metre} di quota (\qty{216.65}{\kelvin}), oltre la quale la temperatura resta costante; a \qty{10}{\kilo\metre} la~\eqref{l1007:eq:T} dà \qty{-50}{\celsius}. Con $T_R=\qty{288}{\kelvin}$, la temperatura al suolo, l'atmosfera isoterma darebbe invece \qty{30.9}{\kilo\pascal}, il \qty{17}{\percent} in più: la scelta della temperatura media conta.
+\end{nota}
+
+% =====================================================================
+\section{Un manometro per le piccole variazioni di pressione}
+\label{l1007:sec:micro}
+
+\subsection{Richiamo: manometro semplice e manometro a due liquidi}
+
+Il manometro semplice (\cref{l1007:fig:richiamo}, a sinistra) contiene lo stesso fluido della tubazione. Lungo il fluido fermo l'altezza piezometrica è costante, $h=p/\gamma+z=\text{cost}$, e la pressione nel punto 1 è il peso specifico per la risalita $h_{\mathrm s}$ del menisco sopra il punto, $p_1=\gamma\,h_{\mathrm s}$ (\cref{l1001:eq:semplice}). Si può usare solo se le pressioni sono molto basse, altrimenti la colonna diventa troppo alta. Per pressioni elevate si usa un secondo liquido più pesante (a destra nella figura) e si scrive Stevino nei due liquidi:
+\begin{equation}
+\frac{p_1}{\gamma_1}+z_1=\frac{p_2}{\gamma_1}+z_2,
+\qquad
+\frac{p_2}{\gamma_2}+z_2=\frac{p_3}{\gamma_2}+z_3 ,
+\end{equation}
+da cui, con $p_3=0$ nel menisco, $p_2=(z_3-z_2)\gamma_2$ e
+\begin{equation}
+p_1=p_2+(z_2-z_1)\gamma_1=(z_3-z_2)\gamma_2+(z_2-z_1)\gamma_1=d_2\gamma_2-d_1\gamma_1 ,
+\end{equation}
+che è la~\eqref{l1001:eq:elevate}.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  % manometro semplice
+  \fill[acqua] (0,0) circle (0.6);
+  \draw[parete] (0,0) circle (0.6);
+  \fill[acqua] (0.55,-0.12) rectangle (1.45,0.12);
+  \fill[acqua] (1.2,0.12) rectangle (1.45,-1.6);
+  \fill[acqua] (1.2,-1.6) rectangle (2.65,-1.35);
+  \fill[acqua] (2.4,-1.35) rectangle (2.65,1.1);
+  \draw[thick] (0.58,0.12) -- (1.45,0.12) -- (1.45,-1.35) -- (2.4,-1.35) -- (2.4,1.6);
+  \draw[thick] (0.58,-0.12) -- (1.2,-0.12) -- (1.2,-1.6) -- (2.65,-1.6) -- (2.65,1.6);
+  \draw[acquascura, thick] (2.4,1.1) -- (2.65,1.1);
+  \node[sezione, label={[font=\small]left:1}] at (0,0) {};
+  \node[font=\small] at (-0.1,-0.32) {$\gamma$};
+  \draw[richiamo, dashed] (0,0) -- (3.3,0);
+  \draw[richiamo] (2.7,1.1) -- (3.3,1.1);
+  \draw[quota] (3.2,0) -- node[right, etichetta] {$h_{\mathrm s}$} (3.2,1.1);
+  % due liquidi
+  \begin{scope}[xshift=6cm]
+  \fill[acqua] (0,0) circle (0.6);
+  \draw[parete] (0,0) circle (0.6);
+  \fill[acqua] (0.55,-0.12) rectangle (1.45,0.12);
+  \fill[acqua] (1.2,0.12) rectangle (1.45,-0.7);
+  \fill[gray!50] (1.2,-0.7) rectangle (1.45,-1.6);
+  \fill[gray!50] (1.2,-1.6) rectangle (2.65,-1.35);
+  \fill[gray!50] (2.4,-1.35) rectangle (2.65,1.1);
+  \draw[thick] (0.58,0.12) -- (1.45,0.12) -- (1.45,-1.35) -- (2.4,-1.35) -- (2.4,1.6);
+  \draw[thick] (0.58,-0.12) -- (1.2,-0.12) -- (1.2,-1.6) -- (2.65,-1.6) -- (2.65,1.6);
+  \draw[acquascura, thick] (2.4,1.1) -- (2.65,1.1);
+  \node[sezione, label={[font=\small]left:1}] at (0,0) {};
+  \node[sezione, label={[font=\small]right:2}] at (1.325,-0.7) {};
+  \node[font=\small] at (2.15,1.25) {3};
+  \node[font=\small] at (-0.1,-0.32) {$\gamma_1$};
+  \node[font=\small] at (3.05,-1.5) {$\gamma_2$};
+  \draw[richiamo, dashed] (-0.9,-0.7) -- (1.1,-0.7);
+  \draw[richiamo, dashed] (-0.9,0) -- (-0.65,0);
+  \draw[quota] (-0.8,-0.7) -- node[left, etichetta] {$d_1$} (-0.8,0);
+  \draw[richiamo, dashed] (1.55,-0.7) -- (3.3,-0.7);
+  \draw[richiamo] (2.7,1.1) -- (3.3,1.1);
+  \draw[quota] (3.2,-0.7) -- node[right, etichetta] {$d_2$} (3.2,1.1);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Il manometro semplice, per pressioni basse, e il manometro con due liquidi, per pressioni elevate (schizzi degli appunti).}
+\label{l1007:fig:richiamo}
+\end{minipage}
+\end{center}
+
+\begin{correzione}{N6, N7}
+Negli appunti la seconda relazione di Stevino è scritta $\frac{p_2}{\gamma_2}+z_2=\frac{p_3}{\gamma_3}+z_3$ e poi $p_2=(z_3-z_2)\gamma$: il punto 3, menisco del ramo aperto, è nel liquido 2, quindi il peso specifico è $\gamma_2$ in tutti e due i termini (N6, lettura incerta). La risalita del manometro semplice è chiamata $d$ negli appunti: qui è $h_{\mathrm s}$, perché nel manometro della prossima sezione $d$ è il diametro dei tubicini (N7).
+\end{correzione}
+
+\subsection{Il manometro con due serbatoi}
+
+Per misurare con precisione una \emph{variazione} di pressione si usa un manometro con tre liquidi e due serbatoi (\cref{l1007:fig:micro}). La tubazione, che contiene il liquido $\gamma_1$, è collegata dall'alto a un serbatoio di diametro $D$; nel serbatoio, sotto il primo liquido, c'è un liquido più pesante $\gamma_2$, che scende in un tubicino di diametro $d$. Il fondo del tubo a U è pieno di un terzo liquido, ancora più pesante, $\gamma_3$, che risale nel tubicino di destra; sopra di esso c'è di nuovo $\gamma_2$, che riempie in parte il secondo serbatoio, aperto in alto con uno sfiato. I punti sono:
+\begin{itemize}[nosep]
+\item 1, nella tubazione;
+\item 2, la superficie di separazione tra $\gamma_1$ e $\gamma_2$ nel serbatoio di sinistra;
+\item 3, la superficie di separazione tra $\gamma_2$ e $\gamma_3$ nel tubicino di sinistra;
+\item 4, la superficie di separazione tra $\gamma_3$ e $\gamma_2$ nel tubicino di destra;
+\item 5, il pelo libero di $\gamma_2$ nel serbatoio di destra.
+\end{itemize}
+Chiamiamo $h=z_5-z_2$ il dislivello tra le superfici nei due serbatoi e $H=z_4-z_3$ quello tra le superfici nei due tubicini.
+
+% disegno del manometro: #1 y2, #2 y3, #3 y4, #4 y5 (quote in cm del disegno)
+\newcommand{\micromanometro}[4]{%
+  \fill[acqua] (1,5.5) circle (0.4);
+  \fill[acqua] (0.9,4) rectangle (1.1,5.2);
+  \fill[acqua] (0,#1) rectangle (2,4);
+  \fill[olio] (0,2.7) rectangle (2,#1);
+  \fill[olio] (0.85,#2) rectangle (1.15,2.7);
+  \fill[gray!50] (0.85,0.2) rectangle (1.15,#2);
+  \fill[gray!50] (0.85,0.2) rectangle (5.65,0.5);
+  \fill[gray!50] (5.35,0.2) rectangle (5.65,#3);
+  \fill[olio] (5.35,#3) rectangle (5.65,2.7);
+  \fill[olio] (4.5,2.7) rectangle (6.5,#4);
+  \draw[thick] (0.9,5.12) -- (0.9,4) -- (0,4) -- (0,2.7) -- (0.85,2.7) -- (0.85,0.2) -- (5.65,0.2) -- (5.65,2.7) -- (6.5,2.7) -- (6.5,4) -- (5.6,4) -- (5.6,4.6);
+  \draw[thick] (1.1,5.12) -- (1.1,4) -- (2,4) -- (2,2.7) -- (1.15,2.7) -- (1.15,0.5) -- (5.35,0.5) -- (5.35,2.7) -- (4.5,2.7) -- (4.5,4) -- (5.4,4) -- (5.4,4.6);
+  \draw[parete] (1,5.5) circle (0.4);
+  \draw[acquascura, thick] (4.5,#4) -- (6.5,#4);
+  \pic at (6.1,#4) {pelo};
+}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \micromanometro{3.0}{1.2}{2.0}{3.5}
+  \node[sezione] at (1,5.5) {};
+  \node[font=\small] at (0.38,5.5) {1};
+  \node[sezione, label={[font=\small]above right:2}] at (1.5,3.0) {};
+  \node[sezione, label={[font=\small]left:3}] at (1.0,1.2) {};
+  \node[sezione, label={[font=\small]right:4}] at (5.5,2.0) {};
+  \node[sezione, label={[font=\small]above left:5}] at (5.0,3.5) {};
+  \node[font=\small] at (1.75,5.5) {$\gamma_1$};
+  \draw[richiamo] (0.3,3.4) -- (-0.5,3.4) node[left, font=\small] {$\gamma_1$};
+  \draw[richiamo] (0.4,2.85) -- (-0.5,2.85) node[left, font=\small] {$\gamma_2$};
+  \draw[richiamo] (6.2,3.1) -- (7.0,3.1) node[right, font=\small] {$\gamma_2$};
+  \node[font=\small] at (3.25,-0.15) {$\gamma_3$};
+  % D e d
+  \draw[quota] (0,3.72) -- node[fill=acqua, inner sep=1pt, etichetta] {$D$} (2,3.72);
+  \draw[-{Latex[length=1.4mm]}] (0.35,1.8) -- (0.85,1.8);
+  \draw[-{Latex[length=1.4mm]}] (1.65,1.8) -- (1.15,1.8);
+  \node[etichetta] at (0.15,1.8) {$d$};
+  % h e H
+  \draw[richiamo, dashed] (2,3.0) -- (2.9,3.0);
+  \draw[richiamo, dashed] (3.6,3.5) -- (4.5,3.5);
+  \draw[quota] (2.8,3.0) -- (2.8,3.5);
+  \draw[richiamo, dashed] (2.8,3.5) -- (3.6,3.5);
+  \node[etichetta, right] at (2.85,3.25) {$h$};
+  \draw[richiamo, dashed] (1.15,1.2) -- (2.6,1.2);
+  \draw[richiamo, dashed] (2.6,2.0) -- (5.35,2.0);
+  \draw[quota] (2.5,1.2) -- node[right, etichetta] {$H$} (2.5,2.0);
+\end{tikzpicture}
+\captionof{figure}{Il manometro per le variazioni di pressione: tubazione (1), serbatoi di diametro $D$, tubicini di diametro $d$, tre liquidi con $\gamma_1<\gamma_2<\gamma_3$. Ridisegnato dallo schizzo a colori degli appunti; dislivelli non in scala.}
+\label{l1007:fig:micro}
+\end{minipage}
+\end{center}
+
+\obiettivo{la pressione $p_1$ in funzione dei due dislivelli $h$ e $H$.}
+
+\passo{Stevino tratto per tratto} Tra due punti dello stesso liquido fermo il carico piezometrico è costante. Procediamo da 1 a 5 cambiando liquido a ogni superficie di separazione:
+\begin{equation}
+\frac{p_1}{\gamma_1}+z_1=\frac{p_2}{\gamma_1}+z_2,
+\quad
+\frac{p_2}{\gamma_2}+z_2=\frac{p_3}{\gamma_2}+z_3,
+\quad
+\frac{p_3}{\gamma_3}+z_3=\frac{p_4}{\gamma_3}+z_4,
+\quad
+\frac{p_4}{\gamma_2}+z_4=\frac{p_5}{\gamma_2}+z_5 .
+\end{equation}
+\passo{dal pelo libero alla tubazione} In 5 la pressione relativa è nulla. Risalendo la catena all'indietro, ogni relazione dà la pressione di un punto da quella del successivo: $p_4=\gamma_2(z_5-z_4)$, $p_3=p_4+\gamma_3(z_4-z_3)$, $p_2=p_3+\gamma_2(z_3-z_2)$, $p_1=p_2+\gamma_1(z_2-z_1)$. Sommando,
+\begin{equation}
+p_1=\gamma_2(z_5-z_4)+\gamma_3(z_4-z_3)+\gamma_2(z_3-z_2)+\gamma_1(z_2-z_1) .
+\end{equation}
+\passo{i due dislivelli} Raccogliamo i termini in $\gamma_2$:
+\begin{equation}
+p_1=\gamma_1(z_2-z_1)+\gamma_2\,(z_5-z_4+z_3-z_2)+\gamma_3\,(z_4-z_3).
+\end{equation}
+Il coefficiente di $\gamma_3$ è $H$. Quello di $\gamma_2$ si riscrive aggiungendo e togliendo le quote: $z_5-z_4+z_3-z_2=(z_5-z_2)-(z_4-z_3)=h-H$.
+\passo{risultato}
+
+\begin{risultato}[label=l1007:ris:micro]{manometro con due serbatoi}
+\begin{equation}
+p_1=\gamma_1(z_2-z_1)+(h-H)\,\gamma_2+H\gamma_3=\gamma_1(z_2-z_1)+h\,\gamma_2+H\,(\gamma_3-\gamma_2).
+\label{l1007:eq:micro}
+\end{equation}
+\end{risultato}
+
+\begin{correzione}{N8}
+Nell'ultima riga degli appunti il primo termine è scritto $\gamma(z_2-z_1)$, senza pedice: il liquido tra 1 e 2 è il primo, quindi il peso specifico è $\gamma_1$.
+\end{correzione}
+
+\subsection{Che cosa succede se la pressione aumenta}
+
+Supponiamo ora che la pressione nella tubazione aumenti di $\Delta p_1>0$ (\cref{l1007:fig:variazione}). Il primo liquido spinge verso il basso la superficie 2, che scende di $\Delta z$ nel serbatoio di sinistra; il liquido $\gamma_2$ spinto via fa scendere la superficie 3 nel tubicino, il liquido $\gamma_3$ fa salire la superficie 4, e il pelo libero 5 sale di $\Delta z$ nel serbatoio di destra. I due tubicini hanno lo stesso diametro, quindi 3 scende e 4 sale della stessa quantità, $\Delta H/2$: il dislivello $H$ aumenta di $\Delta H$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \micromanometro{3.0}{1.2}{2.0}{3.5}
+  \draw[colTur, thick, dashed] (0,2.85) -- (2,2.85);
+  \draw[colTur, thick, dashed] (4.5,3.65) -- (6.5,3.65);
+  \draw[colTur, thick, dashed] (0.85,0.9) -- (1.15,0.9);
+  \draw[colTur, thick, dashed] (5.35,2.3) -- (5.65,2.3);
+  \node[font=\small] at (-0.3,3.0) {2};
+  \node[font=\small, colTur] at (-0.3,2.75) {$2'$};
+  \node[font=\small] at (6.85,3.4) {5};
+  \node[font=\small, colTur] at (6.85,3.75) {$5'$};
+  \node[font=\small] at (0.55,1.2) {3};
+  \node[font=\small, colTur] at (0.55,0.82) {$3'$};
+  \node[font=\small] at (5.95,1.95) {4};
+  \node[font=\small, colTur] at (5.95,2.35) {$4'$};
+  \draw[richiamo] (2,2.85) -- (2.4,2.85) (2,3.0) -- (2.4,3.0);
+  \draw[quota] (2.3,2.85) -- (2.3,3.0);
+  \node[etichetta, right] at (2.35,2.92) {$\Delta z$};
+  \draw[richiamo] (1.15,0.9) -- (2.1,0.9);
+  \draw[richiamo] (1.15,1.2) -- (2.1,1.2);
+  \draw[quota] (2.0,0.9) -- node[right, etichetta] {$\Delta H/2$} (2.0,1.2);
+  \draw[richiamo] (5.35,2.0) -- (4.3,2.0) (5.35,2.3) -- (4.3,2.3);
+  \draw[quota] (4.4,2.0) -- node[left, etichetta] {$\Delta H/2$} (4.4,2.3);
+  \node[font=\small, right] at (1.45,5.5) {$p_1+\Delta p_1$};
+\end{tikzpicture}
+\captionof{figure}{Dopo l'aumento di pressione: le superfici 2 e 3 scendono, 4 e 5 salgono (in rosso le nuove posizioni $2'$, $3'$, $4'$, $5'$; spostamenti esagerati). Ridisegnato dal secondo schizzo degli appunti.}
+\label{l1007:fig:variazione}
+\end{minipage}
+\end{center}
+
+\obiettivo{il legame tra la variazione di pressione $\Delta p_1$ e la variazione del dislivello letto, $\Delta H$.}
+
+\passo{conservazione dei volumi} Il liquido $\gamma_2$ che esce dal serbatoio di sinistra è quello che entra nel tubicino: il volume del cilindro di diametro $D$ e altezza $\Delta z$ uguaglia quello del cilindro di diametro $d$ e altezza $\Delta H/2$,
+\begin{equation}
+\Delta z\,\frac{\pi D^{2}}{4}=\frac{\Delta H}{2}\,\frac{\pi d^{2}}{4}
+\qquad\Longrightarrow\qquad
+\Delta H=2\,\Delta z\left(\frac{D}{d}\right)^{2}.
+\label{l1007:eq:volumi}
+\end{equation}
+\passo{come cambiano le quote} Nella~\eqref{l1007:eq:micro} cambiano tre termini: $z_2-z_1$ diminuisce di $\Delta z$ (2 scende, 1 è fermo); $h=z_5-z_2$ aumenta di $2\Delta z$ (5 sale e 2 scende); $H$ aumenta di $\Delta H$.
+\passo{variazione della pressione} Sottraendo la~\eqref{l1007:eq:micro} scritta prima e dopo:
+\begin{equation}
+\Delta p_1=p_{\mathrm{new}}-p_{\mathrm{old}}=-\Delta z\,\gamma_1+2\Delta z\,\gamma_2+(\gamma_3-\gamma_2)\,2\Delta z\,\frac{D^{2}}{d^{2}} ,
+\end{equation}
+dove nell'ultimo termine abbiamo messo la~\eqref{l1007:eq:volumi} al posto di $\Delta H$.
+\passo{rapporto} Dividiamo la~\eqref{l1007:eq:volumi} per questa espressione; $\Delta z$ si semplifica:
+
+\begin{risultato}[label=l1007:ris:variazione]{sensibilità del manometro}
+\begin{equation}
+\frac{\Delta H}{\Delta p_1}=\frac{2\,D^{2}/d^{2}}{-\gamma_1+2\gamma_2+2(\gamma_3-\gamma_2)\,D^{2}/d^{2}} .
+\label{l1007:eq:variazione}
+\end{equation}
+\end{risultato}
+
+\textbf{Perché i serbatoi.} Nei serbatoi il liquido si sposta poco, perché la sezione è grande: le superfici 2 e 5 restano quasi ferme e ``ammortizzano'' la variazione, mentre nei tubicini lo spostamento è amplificato dal rapporto $(D/d)^2$. Se il diametro dei serbatoi è molto più grande di quello dei tubicini, nel denominatore conta solo l'ultimo termine e la~\eqref{l1007:eq:variazione} diventa
+\begin{equation}
+\Delta H\simeq\frac{\Delta p_1}{\gamma_3-\gamma_2},
+\end{equation}
+cioè il manometro si comporta come un tubo a U con un liquido di peso specifico $\gamma_3-\gamma_2$, tanto più sensibile quanto più vicini sono i pesi specifici dei due liquidi.
+
+\begin{nota}
+La forma limite per $D\gg d$ è mia, non è stata scritta a lezione: serve a vedere da dove viene l'amplificazione.
+\end{nota}
+
+\begin{esempio}[label=l1007:es:micro]{misura di una piccola variazione di pressione}
+\consegna{1007-micromanometro}
+
+\svolgimento
+\textbf{Strategia.} La pressione iniziale si ottiene dalla~\eqref{l1007:eq:micro}, la variazione del dislivello dalla~\eqref{l1007:eq:variazione}. Per il confronto, nel manometro semplice la risalita è proporzionale alla pressione, con costante $1/\gamma$.
+
+\obiettivo{$p_1$, $\Delta H$ e la variazione di lettura del manometro semplice.}
+\passo{i dislivelli} $h=z_5-z_2=\num{0.72}-\num{0.70}=\qty{0.02}{\metre}$; $H=z_4-z_3=\num{0.65}-\num{0.52}=\qty{0.13}{\metre}$; $z_2-z_1=\num{0.70}-\num{0.95}=\qty{-0.25}{\metre}$.
+\passo{pressione nella tubazione} Dalla~\eqref{l1007:eq:micro}:
+\begin{equation}
+\begin{split}
+p_1&=\left[-\num{0.25}\cdot9810+\num{11500}\cdot\num{0.02}+\num{0.13}\,(14000-11500)\right]\unit{\pascal}\\
+&=(-\num{2452.5}+230+325)\,\unit{\pascal}=\qty{-1898}{\pascal}.
+\end{split}
+\end{equation}
+La pressione è negativa, cioè inferiore a quella atmosferica. Dopo l'aumento, $p_{1,\mathrm{new}}=-1898+100=\qty{-1798}{\pascal}$.
+\passo{variazione del dislivello} Con $D/d=20$, $(D/d)^2=400$:
+\begin{equation}
+\begin{split}
+\frac{\Delta H}{\Delta p_1}&=\frac{2\cdot400}{-9810+2\cdot11500+2\,(14000-11500)\cdot400}\ \unit{\metre\per\pascal}\\
+&=\frac{800}{\num{2013190}}\ \unit{\metre\per\pascal}=\qty{3.97e-4}{\metre\per\pascal},
+\end{split}
+\end{equation}
+quindi $\Delta H=\num{3.97e-4}\cdot100=\qty{0.0397}{\metre}\simeq\qty{4}{\centi\metre}$. Le superfici nei serbatoi si spostano di $\Delta z=\Delta H/[2(D/d)^2]=\qty{0.05}{\milli\metre}$, cioè restano praticamente ferme.
+\passo{manometro semplice} Con l'acqua e una lettura di \qty{0.5}{\metre}, $p_1=9810\cdot\num{0.5}=\qty{4905}{\pascal}$. Dopo l'aumento $p_{1,\mathrm{new}}=\qty{5005}{\pascal}$ e la nuova lettura è
+\begin{equation}
+h_{\mathrm s}=\frac{5005}{9810}\,\unit{\metre}=\qty{0.510}{\metre},
+\qquad
+\Delta h_{\mathrm s}=\frac{\Delta p_1}{\gamma}=\frac{100}{9810}\,\unit{\metre}=\qty{0.01}{\metre}.
+\end{equation}
+
+\textbf{Perché conviene.} La stessa variazione di pressione fa salire il manometro semplice di \qty{1}{\centi\metre} e fa cambiare il dislivello del manometro con i serbatoi di \qty{4}{\centi\metre}. La lettura la fa un operatore, ed è affetta da un errore che non dipende da quanto è grande la grandezza letta: sbagliare di un millimetro su \qty{4}{\centi\metre} pesa molto meno che su \qty{1}{\centi\metre}. Per questo apparati di questo tipo si usano davvero, dove servono misure accurate di variazioni di pressione.
+\end{esempio}
+
+\begin{nota}
+In alcuni punti della registrazione il peso specifico del secondo liquido è detto ``15.500''; negli appunti, nei calcoli e nelle altre frasi della professoressa è \qty{11500}{\newton\per\cubic\metre}, il valore usato qui.
+\end{nota}
+
+\begin{esame}
+``Sicuramente ci sarà qualcosa di questo nell'esonero'': la professoressa ha annunciato anche altri esercizi su un altro manometro nelle lezioni successive.
+\end{esame}
+
+% =====================================================================
+\section{Richiamo: le spinte statiche}
+\label{l1007:sec:spinte}
+
+La lezione si chiude riprendendo le spinte sulle superfici piane (\cref{l1001:sec:spinte}), che saranno ridimostrate nella lezione successiva. Le spinte statiche sono le forze che un fluido in quiete esercita su una parete con cui è a contatto; più avanti, con la cinematica e la dinamica, si calcoleranno anche le spinte dinamiche.
+
+La parete può essere inclinata, con il fluido sopra o sotto, oppure verticale (\cref{l1007:fig:pareti}). In tutti i casi la procedura comincia allo stesso modo: si trova il punto O in cui il piano della parete, eventualmente prolungato, interseca il pelo libero, e lì si mette l'origine dell'asse $y$, diretto lungo il piano. L'origine non si può scegliere dove si vuole: le formule della spinta e del centro di spinta (\cref{l1001:ris:spinta,l1001:ris:centro}) valgono solo con $y$ misurato da quel punto.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  % a) fluido sotto la parete inclinata
+  \fill[acqua] (0.9,0) -- (1.8,1.2) -- (3.2,1.2) -- (3.2,0) -- cycle;
+  \draw[thick] (-0.2,0) -- (3.2,0);
+  \draw[parete] (0.9,0) -- (2.1,1.6);
+  \draw[pelolibero] (1.8,1.2) -- (3.2,1.2);
+  \pic at (2.8,1.2) {pelo};
+  \node[font=\small] at (1.5,-0.4) {a)};
+  % b) fluido sopra la parete inclinata, con O e y
+  \begin{scope}[xshift=4.3cm]
+  \fill[acqua] (0,0) -- (0.9,0) -- (1.8,1.2) -- (0,1.2) -- cycle;
+  \draw[thick] (0,0) -- (0.9,0);
+  \draw[parete] (0.6,-0.4) -- (2.2,1.733);
+  \draw[pelolibero] (0,1.2) -- (1.8,1.2);
+  \pic at (0.5,1.2) {pelo};
+  \fill (1.8,1.2) circle (1.5pt) node[above left, font=\small] {O};
+  \draw[-{Stealth[length=2mm]}] (2.05,1.0) -- (1.55,0.333) node[right, font=\small] {$y$};
+  \foreach \t in {0.3,0.55,0.8} {
+    \coordinate (Q) at ($(1.8,1.2)!\t!(0.9,0)$);
+    \draw[-{Latex[length=1.4mm]}] ($(Q)+(-0.6*\t,0.45*\t)$) -- (Q);
+  }
+  \node[font=\small] at (1.1,-0.4) {b)};
+  \end{scope}
+  % c) parete verticale
+  \begin{scope}[xshift=8cm]
+  \fill[acqua] (0,0) rectangle (1.6,1.2);
+  \draw[thick] (0,0) -- (1.6,0);
+  \draw[parete] (1.6,0) -- (1.6,1.6);
+  \draw[pelolibero] (0,1.2) -- (1.6,1.2);
+  \pic at (0.5,1.2) {pelo};
+  \node[font=\small] at (0.8,-0.4) {c)};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Tre configurazioni: a) parete inclinata con il fluido sotto; b) parete inclinata con il fluido sopra, con l'origine O sul pelo libero, l'asse $y$ lungo il piano e le pressioni che crescono con la profondità; c) parete verticale (schizzi degli appunti).}
+\label{l1007:fig:pareti}
+\end{minipage}
+\end{center}
+
+\textbf{Che cosa si cerca.} La spinta si chiama $\vec F_p$, a volte $\vec S$, ed è un vettore: per conoscerla servono modulo, direzione, verso e retta d'azione. La direzione è nota in partenza: in statica ci sono solo sforzi normali, quindi la spinta è normale alla parete; il verso va dal fluido verso la parete. Restano il modulo e la posizione della retta d'azione, data dal centro di spinta: sono le due grandezze che dà la dimostrazione (\cref{l1001:sec:spinte}), ripresa nella lezione dell'8 ottobre (\cref{l1008:sec:spinta}).

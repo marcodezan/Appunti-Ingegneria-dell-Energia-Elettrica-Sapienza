@@ -1,0 +1,36 @@
+% Consegna dell'esempio l1104:es:543 (lezione del 4/11).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati I due rami di un manometro differenziale a mercurio sono collegati alle estremità di un convergente orizzontale in cui scorre acqua.
+\begin{itemize}[nosep]
+  \item diametro di monte $D_1=\qty{100}{\milli\metre}$, di valle $D_2=\qty{50}{\milli\metre}$;
+  \item portata $Q=\qty{5}{\litre\per\second}$;
+  \item densità relativa del mercurio $S=\num{13.6}$;
+  \item flusso inviscido, moto stazionario.
+\end{itemize}
+
+\richiesta Il dislivello $L$ segnato dal manometro.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5) -- (8,-0.5) -- (4.2,-0.5) -- (3,-1) -- (0,-1) -- cycle;
+  \draw[parete] (0,1) -- (3,1) -- (4.2,0.5) -- (8,0.5);
+  \draw[parete] (0,-1) -- (1.42,-1) (1.58,-1) -- (3,-1) -- (4.2,-0.5) -- (5.92,-0.5) (6.08,-0.5) -- (8,-0.5);
+  \draw[asse] (-0.3,0) -- (8.3,0);
+  \draw[flusso] (0.2,0.5) -- (1.0,0.5) node[above, font=\small] {$Q$};
+  \fill[acqua] (1.42,-1) rectangle (1.58,-2.35);
+  \fill[acqua] (5.92,-0.5) rectangle (6.08,-1.75);
+  \fill[gray!55] (1.42,-2.35) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-1.75) -- (5.92,-1.75) -- (5.92,-2.6) -- (1.58,-2.6) -- (1.58,-2.35) -- cycle;
+  \draw[thin] (1.42,-1) -- (1.42,-2.76) -- (6.08,-2.76) -- (6.08,-0.5);
+  \draw[thin] (1.58,-1) -- (1.58,-2.6) -- (5.92,-2.6) -- (5.92,-0.5);
+  \draw[richiamo, dashed] (1.58,-2.35) -- (7.0,-2.35);
+  \draw[richiamo, dashed] (6.08,-1.75) -- (7.0,-1.75);
+  \draw[quota] (6.85,-2.35) -- node[right, etichetta] {$L$} (6.85,-1.75);
+  \node[etichetta] at (3.75,-3.05) {mercurio};
+  \draw[quota] (-0.25,-1) -- node[left, etichetta] {$D_1$} (-0.25,1);
+  \draw[quota] (8.25,-0.5) -- node[right, etichetta] {$D_2$} (8.25,0.5);
+\end{tikzpicture}
+\captionof{figure}{Venturimetro con manometro differenziale a mercurio.}
+\conslabel{l1104:fig:venturi-consegna}
+\end{minipage}\end{center}
+
+\risultati{$V_1=\qty{0.64}{\metre\per\second}$, $V_2=\qty{2.55}{\metre\per\second}$; $L=15\,V_1^2/[2g(S-1)]\simeq\qty{0.0246}{\metre}$.}

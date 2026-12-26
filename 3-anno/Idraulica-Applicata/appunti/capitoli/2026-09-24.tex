@@ -1,0 +1,391 @@
+% =====================================================================
+%  Lezione del 24 settembre 2026 (prima lezione del corso)
+%  Fonti: "24sett-22Ott.pdf", pagina 1 (sfondo scuro, letta con i colori
+%         invertiti). Lezione non registrata: il capitolo si scrive dai soli
+%         appunti; verifica in Lezione_24_Settembre/verifica_24_settembre.md
+%  Etichette con prefisso l0924:
+% =====================================================================
+\lezione{24 settembre}{Grandezze e proprietà dei fluidi}
+\label{l0924:cap}
+
+La prima lezione fissa il vocabolario del corso. Prima di scrivere qualunque equazione bisogna sapere con che cosa si misura un fluido, in che senso si può parlare della pressione o della densità ``in un punto'' di una materia fatta di molecole, e quali proprietà distinguono un fluido da un altro. Gli argomenti sono:
+\begin{enumerate}
+\item grandezze, dimensioni e unità di misura, con un esempio di analisi dimensionale (\cref{l0924:sec:grandezze});
+\item il fluido come mezzo continuo: sforzi su una superficie, densità e ipotesi del continuo (\cref{l0924:sec:continuo});
+\item pressione assoluta e relativa (\cref{l0924:sec:pressione});
+\item peso specifico e gravità specifica (\cref{l0924:sec:gamma});
+\item tensione superficiale e capillarità (\cref{l0924:sec:capillarita}).
+\end{enumerate}
+
+\begin{nota}
+Questa lezione non è registrata: il capitolo è scritto dalla sola prima pagina degli appunti, e le spiegazioni sono mie. Che la pagina appartenga alla lezione del 24 settembre lo conferma l'inizio della registrazione del 30 settembre, dove la professoressa riassume ``la volta scorsa'' (unità di misura, grandezze, dimensioni), dice che la capillarità era stata iniziata e richiama l'esercizio del serbatoio in quota.
+\end{nota}
+
+% =====================================================================
+\section{Grandezze, dimensioni e unità di misura}
+\label{l0924:sec:grandezze}
+
+Una \textbf{grandezza} fisica è una proprietà che si può misurare: lunghezza, tempo, velocità, massa, temperatura. Ogni grandezza ha una \textbf{dimensione}, che dice di che tipo è (una lunghezza, un tempo, una lunghezza divisa per un tempo), e si misura in una \textbf{unità}, che è il campione scelto per confrontarla. La dimensione non dipende dal sistema di unità: una velocità è sempre una lunghezza divisa per un tempo, che la si misuri in \unit{\metre\per\second} o in \unit{\kilo\metre\per\hour}.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Grandezza & Dimensione & Unità nel Sistema Internazionale \\
+\midrule
+lunghezza & $\mathrm L$ & \unit{\metre} \\
+tempo & $\mathrm T$ & \unit{\second} \\
+velocità & $\mathrm{L\,T^{-1}}$ & \unit{\metre\per\second} \\
+massa & $\mathrm M$ & \unit{\kilo\gram} \\
+temperatura & $\Theta$ & \unit{\kelvin} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le \textbf{dimensioni fondamentali} della meccanica sono lunghezza, tempo e massa: tutte le altre grandezze meccaniche si ottengono combinandole. La velocità è $\mathrm{L\,T^{-1}}$; una forza, che per la seconda legge di Newton è una massa per un'accelerazione, è $\mathrm{M\,L\,T^{-2}}$. La temperatura si aggiunge quando entrano in gioco i fenomeni termici.
+
+\subsection{La portata e un esempio di analisi dimensionale}
+\label{l0924:sec:portata}
+
+\begin{definizione}[label=l0924:def:portata]{portata}
+La \textbf{portata} $Q$ è il volume di fluido che attraversa una superficie nell'unità di tempo. Ha le dimensioni di un volume diviso per un tempo, $[Q]=\mathrm{L^3\,T^{-1}}$, e si misura in \unit{\cubic\metre\per\second}.
+\end{definizione}
+
+\begin{correzione}{V1}
+Negli appunti la portata è definita come ``fluido passante per unità di superficie e tempo''. Diviso per la superficie, sarebbe un flusso per unità di area, che ha le dimensioni di una velocità. La portata è il volume che attraversa \emph{tutta} la superficie nell'unità di tempo: lo conferma l'analisi dimensionale scritta subito dopo negli appunti, dove $[Q]=\mathrm{L^3\,T^{-1}}$.
+\end{correzione}
+
+L'analisi dimensionale serve, tra l'altro, a capire che unità di misura abbia un coefficiente in una formula empirica. Negli appunti l'esempio è una formula per la portata di una corrente in un canale:
+\begin{equation}
+Q=80\,A\,\Rh^{2/3}\,i^{1/2},
+\label{l0924:eq:strickler}
+\end{equation}
+dove $A$ è l'area della sezione occupata dalla corrente, $\Rh$ il raggio idraulico (una lunghezza) e $i$ la pendenza del fondo, che è un numero puro. Una formula fisica deve avere le stesse dimensioni ai due membri. Chiamiamo $[?]$ le dimensioni incognite del coefficiente 80:
+\begin{equation}
+\mathrm{L^3\,T^{-1}}=[?]\cdot\mathrm{L^2}\cdot\mathrm{L^{2/3}}\cdot[\,\cdot\,]
+\quad\Longrightarrow\quad
+[?]=\mathrm{L^{1/3}\,T^{-1}} .
+\end{equation}
+Il numero 80 non è quindi un numero puro: vale \qty{80}{\metreterzo\per\second}, e cambierebbe valore se cambiassimo le unità di misura.
+
+\begin{nota}
+Negli appunti il raggio idraulico è $R$ e la pendenza $S$: qui sono $\Rh$ e $i$, perché nel documento $S$ è la gravità specifica, definita più avanti in questa stessa lezione (N1). La~\eqref{l0924:eq:strickler} è la formula di Gauckler--Strickler, $V=k_{\mathrm S}\Rh^{2/3}i^{1/2}$, moltiplicata per l'area, con $k_{\mathrm S}=\qty{80}{\metreterzo\per\second}$, un valore tipico del calcestruzzo. Il corso la riprende con le perdite di carico (\cref{l1203:es:strickler}) e con le correnti a superficie libera (\cref{l1210:cap}).
+\end{nota}
+
+% =====================================================================
+\section{Il fluido come mezzo continuo}
+\label{l0924:sec:continuo}
+
+\subsection{Sforzi su una superficie: pressione e sforzo tangenziale}
+
+Consideriamo una piccola superficie di area $\Delta A$ all'interno del fluido, o sulla parete di un solido bagnato dal fluido, e chiamiamo $\hat n$ il versore normale. Il fluido che sta da una parte esercita sulla superficie una forza $\vec F$, che in generale è inclinata rispetto a $\hat n$ (\cref{l0924:fig:sforzi}). La scomponiamo in una componente normale $F_N$, lungo $\hat n$, e una componente tangenziale $F_t$, nel piano della superficie.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick, fill=gray!12] plot[smooth cycle, tension=0.8] coordinates {(0,0) (1.6,-0.5) (3.2,0.1) (3.0,1.4) (1.4,1.8) (0.2,1.2)};
+  \coordinate (P) at (1.6,0.7);
+  \draw[forza] (P) -- ++(0,1.7) node[above] {$\hat n$};
+  \draw[forza, colTur] (P) -- ++(35:2.4) node[right] {$\vec F$};
+  \draw[richiamo, dashed] ($(P)+(35:2.4)$) -- ($(P)+(0,{2.4*sin(35)})$);
+  \draw[freccia, densely dashed] (P) -- ++(0,{2.4*sin(35)}) node[pos=0.55, left, etichetta] {$F_N$};
+  \draw[freccia, densely dashed] (P) -- ++({2.4*cos(35)},0) node[right, etichetta] {$F_t$};
+  \fill (P) circle (1.5pt);
+  \draw[richiamo] (0.5,0.2) -- (-0.3,-0.4) node[below, etichetta, text=black] {$\Delta A$};
+\end{tikzpicture}
+\captionof{figure}{La forza $\vec F$ che il fluido esercita sulla superficie $\Delta A$ di normale $\hat n$. Le due componenti $F_N$ e $F_t$, tratteggiate, sono aggiunte allo schizzo degli appunti.}
+\label{l0924:fig:sforzi}
+\end{minipage}
+\end{center}
+
+\begin{definizione}[label=l0924:def:sforzi]{pressione e sforzo tangenziale}
+La \textbf{pressione} è la componente normale della forza per unità di area, lo \textbf{sforzo tangenziale} la componente tangenziale per unità di area, nel limite di una superficie sempre più piccola intorno al punto:
+\begin{equation}
+p=\lim_{\Delta A\to0}\frac{F_N}{\Delta A},
+\qquad
+\tau=\lim_{\Delta A\to0}\frac{F_t}{\Delta A}.
+\label{l0924:eq:sforzi}
+\end{equation}
+Si misurano entrambi in pascal, \qty{1}{\pascal}=\qty{1}{\newton\per\square\metre}.
+\end{definizione}
+
+Il limite trasforma una media (la forza divisa per l'area) in una grandezza puntuale: la pressione \emph{in quel punto}. Che questo limite abbia senso in un materiale fatto di molecole è proprio la questione dell'ipotesi del continuo, nella \cref{l0924:sec:ipotesi}.
+
+\begin{esempio}[label=l0924:es:tau]{sforzo tangenziale su una superficie}
+\consegna{0924-tau}
+
+\svolgimento
+\textbf{Strategia.} Lo sforzo tangenziale è la componente della forza nel piano della superficie, divisa per l'area. Basta quindi proiettare $\vec F$ sul piano e dividere.
+
+\obiettivo{lo sforzo tangenziale medio $\tau=F_t/A$.}
+\passo{componente tangenziale} Se $\alpha$ è l'angolo tra la forza e la normale, la componente nel piano è $F_t=F\sin\alpha$:
+\begin{equation}
+F_t=\num{4200}\cdot\sin\ang{30}\,\unit{\newton}=\qty{2100}{\newton}.
+\end{equation}
+\passo{sforzo tangenziale} Con $A=\qty{250}{\centi\metre\squared}=\qty{0.025}{\square\metre}$:
+\begin{equation}
+\tau=\frac{F_t}{A}=\frac{\num{4200}\sin\ang{30}}{\num{0.025}}\,\unit{\pascal}=\qty{84000}{\pascal}=\qty{0.084}{\mega\pascal}.
+\end{equation}
+
+\textbf{Da dove si misura l'angolo.} Negli appunti l'esercizio non ha disegno e l'angolo è solo ``$\alpha=\ang{30}$''. Il calcolo scritto, $\num{4200}\sin\ang{30}/\num{0.025}$, è quello di un angolo misurato dalla normale. Se l'angolo fosse misurato dalla superficie, la componente tangenziale sarebbe $F\cos\ang{30}$ e lo sforzo verrebbe \qty{145}{\kilo\pascal}. Per lo stesso motivo la componente normale, che l'esercizio non chiede, darebbe una pressione media $F\cos\alpha/A\simeq\qty{145}{\kilo\pascal}$.
+\end{esempio}
+
+\subsection{La densità}
+
+La densità è la massa per unità di volume. Anche qui conviene partire da un volumetto $\Delta V$ intorno a un punto, con massa $m$, e passare al limite:
+\begin{equation}
+\rho=\lim_{\Delta V\to0}\frac{m}{\Delta V},
+\qquad [\rho]=\mathrm{M\,L^{-3}},
+\label{l0924:eq:rho}
+\end{equation}
+in \unit{\kilo\gram\per\cubic\metre}. Il grafico della \cref{l0924:fig:rho} mostra che cosa succede davvero quando il volume si riduce. Per volumi grandi il rapporto $m/\Delta V$ è stabile. Al di sotto di un certo volume $\Delta V^{*}$ il volumetto contiene così poche molecole che basta l'entrata o l'uscita di una sola per far cambiare la massa in modo sensibile: il rapporto oscilla e non tende a un valore preciso. Il ``limite'' della~\eqref{l0924:eq:rho} va quindi inteso come il valore che il rapporto assume per volumi piccoli rispetto al problema ma ancora grandi rispetto a $\Delta V^{*}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (5,0) node[below] {$\Delta V$};
+  \draw[-{Stealth[length=2mm]}] (0.4,-0.3) -- (0.4,2.6) node[left] {$\rho$};
+  \draw[thick, colLam] plot[smooth, tension=0.7] coordinates {(0.55,1.2) (0.7,1.9) (0.85,1.4) (1.0,2.0) (1.15,1.5) (1.3,1.95) (1.45,1.7) (1.6,1.8)};
+  \draw[thick, colLam] (1.6,1.8) -- (4.6,1.8);
+  \draw[richiamo, dashed] (1.6,0) -- (1.6,1.8);
+  \node[below] at (1.6,0) {$\Delta V^{*}$};
+  \draw[freccia] (1.0,-0.8) -- (1.0,1.0);
+  \node[etichetta, below, align=center] at (1.0,-0.8) {volumi molto piccoli};
+\end{tikzpicture}
+\captionof{figure}{Densità media $m/\Delta V$ al variare del volume (schizzo degli appunti): costante per $\Delta V>\Delta V^{*}$, oscillante per volumi molto piccoli. Negli appunti il volume limite è $\Delta\bar V$ (N6).}
+\label{l0924:fig:rho}
+\end{minipage}
+\end{center}
+
+Accanto a queste definizioni, negli appunti c'è una frase isolata: ``non dipende dalle coordinate spaziali = omogeneo''. Il senso più probabile è la definizione di fluido omogeneo: un fluido è \textbf{omogeneo} se la densità, e in generale le sue proprietà, non dipendono dalla posizione $(x,y,z)$, cioè sono le stesse in ogni punto.
+
+\begin{daverificare}
+La frase ``non dipende dalle coordinate spaziali = omogeneo'' è scritta senza soggetto. La lettura ``fluido omogeneo = densità indipendente dalla posizione'' è mia; la lezione non è registrata.
+\end{daverificare}
+
+\subsection{L'ipotesi del continuo}
+\label{l0924:sec:ipotesi}
+
+Un fluido è fatto di molecole separate da spazi vuoti. Per descriverlo con grandezze come $p(x,y,z,t)$ o $\rho(x,y,z,t)$, definite in ogni punto e derivabili, sostituiamo alla realtà discreta un mezzo continuo, che riempie tutto lo spazio. È l'\textbf{ipotesi del continuo}.
+
+\begin{risultato}[label=l0924:ris:continuo]{validità dell'ipotesi del continuo}
+L'ipotesi del continuo è applicabile se la dimensione caratteristica $\ell$ del problema è molto più grande del libero cammino medio $\lambda$ delle molecole, cioè dello spostamento medio di una molecola prima di urtarne un'altra:
+\begin{equation}
+\ell\gg\lambda=\num{0.225}\,\frac{m}{\rho\,d^{2}},
+\label{l0924:eq:lambda}
+\end{equation}
+con $m$ massa di una molecola, $d$ suo diametro e $\rho$ densità del fluido.
+\end{risultato}
+
+\textbf{Che cosa dice.} Se le dimensioni in gioco sono enormi rispetto a $\lambda$, ogni volumetto che per noi è ``un punto'' contiene moltissime molecole che si urtano di continuo, e le loro proprietà medie (la densità, la pressione) variano con regolarità da un punto all'altro. Per l'aria al livello del suolo $\lambda=\qty{0.064e-6}{\metre}$, un sesto di micrometro: per gli aeriformi sulla superficie terrestre possiamo sempre applicare l'ipotesi del continuo, e a maggior ragione per i liquidi. Le cose cambiano in quota, dove l'aria è rarefatta: a \qty{100}{\kilo\metre} $\lambda=\qty{10}{\centi\metre}$, a \qty{160}{\kilo\metre} $\lambda=\qty{50}{\metre}$.
+
+\begin{nota}
+Il coefficiente \num{0.225} della~\eqref{l0924:eq:lambda} è $1/(\sqrt2\,\pi)=\num{0.2251}$, quello della teoria cinetica dei gas. Con la massa di una molecola d'aria, $m=\num{28.97e-3}/\num{6.022e23}\,\unit{\kilo\gram}=\qty{4.81e-26}{\kilo\gram}$, un diametro molecolare $d\simeq\qty{3.7e-10}{\metre}$ e $\rho=\qty{1.225}{\kilo\gram\per\cubic\metre}$ si ottiene $\lambda=\qty{6.45e-8}{\metre}$, il valore degli appunti.
+\end{nota}
+
+% =====================================================================
+\section{Pressione assoluta e relativa}
+\label{l0924:sec:pressione}
+
+La pressione si può misurare a partire da due zeri diversi. La \textbf{pressione assoluta} parte dal vuoto assoluto, ed è sempre positiva. La \textbf{pressione relativa} parte dalla pressione dell'atmosfera, e può essere positiva o negativa. Le due sono legate da
+\begin{equation}
+p_{\text{assoluta}}=p_{\text{atmosferica standard}}+p_{\text{relativa}} .
+\label{l0924:eq:assoluta}
+\end{equation}
+L'atmosfera standard, al livello del mare e a \qty{15}{\celsius}, ha una pressione di \qty{101.3}{\kilo\pascal}. Salendo di quota la pressione atmosferica diminuisce: a \qty{2000}{\metre} vale \qty{79.48}{\kilo\pascal}. La relazione~\eqref{l0924:eq:assoluta} si usa con la pressione atmosferica del luogo in cui si fa la misura.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5.4,0);
+  \node[etichetta, below] at (2.7,0) {vuoto assoluto, $p_{\text{ass}}=0$};
+  \draw[richiamo, dashed] (0,1.6) -- (5.4,1.6);
+  \draw[thick, -{Latex[length=2mm]}] (0.6,0) -- (0.6,1.6) node[midway, left] {$p_{\mathrm{atm}}$};
+  \draw[very thick] (2.2,0) -- (2.2,2.6);
+  \fill (2.2,2.6) circle (1.5pt) node[above] {A};
+  \draw[very thick] (4.0,0) -- (4.0,0.7);
+  \fill (4.0,0.7) circle (1.5pt) node[left] {B};
+  \draw[quota] (2.6,1.6) -- node[right, etichetta] {$p_{\mathrm R,A}>0$} (2.6,2.6);
+  \draw[quota] (4.4,0.7) -- node[right, etichetta] {$p_{\mathrm R,B}<0$} (4.4,1.6);
+  \node[etichetta, above] at (1.4,1.6) {atmosfera};
+\end{tikzpicture}
+\captionof{figure}{Pressione assoluta e relativa di due punti A e B, il primo sopra e il secondo sotto la pressione atmosferica (schizzo degli appunti, che lo riferisce alla quota di \qty{2000}{\metre}). La linea tratteggiata dell'atmosfera e le quote delle pressioni relative sono aggiunte.}
+\label{l0924:fig:pressioni}
+\end{minipage}
+\end{center}
+
+\begin{esempio}[label=l0924:es:quota]{pressione assoluta in un serbatoio in quota}
+\consegna{0924-quota}
+
+\svolgimento
+\textbf{Strategia.} Il manometro misura la differenza tra la pressione dell'aria nel serbatoio e quella dell'atmosfera che lo circonda, cioè la pressione relativa. Per avere la pressione assoluta si somma la pressione atmosferica del luogo, quella a \qty{2000}{\metre}, non quella al livello del mare.
+
+\obiettivo{la pressione assoluta dell'aria nel serbatoio.}
+\passo{pressione assoluta} Dalla~\eqref{l0924:eq:assoluta}:
+\begin{equation}
+p_{\mathrm A}=p_{\mathrm{atm}}+p_{\mathrm R}=(\num{79.48}-\num{42})\,\unit{\kilo\pascal}=\qty{37.48}{\kilo\pascal}.
+\end{equation}
+La pressione relativa negativa vuol dire che nel serbatoio c'è una depressione rispetto all'esterno; quella assoluta resta positiva, come deve.
+\end{esempio}
+
+\begin{correzione}{N2}
+Negli appunti la pressione atmosferica standard a \qty{2000}{\metre} è scritta una volta ``\num{79.48} \unit{\pascal}'' e una volta ``\num{79.48} \unit{\kilo\pascal}''. L'unità giusta è il kilopascal: lo conferma il calcolo dell'esempio e il modello dell'atmosfera standard, che a quella quota dà \qty{79.49}{\kilo\pascal}.
+\end{correzione}
+
+% =====================================================================
+\section{Peso specifico e gravità specifica}
+\label{l0924:sec:gamma}
+
+Il \textbf{peso specifico} è il peso per unità di volume:
+\begin{equation}
+\gamma=\rho\,g,
+\qquad
+[\gamma]=\frac{\mathrm M}{\mathrm L^{3}}\cdot\frac{\mathrm L}{\mathrm T^{2}}=\frac{\mathrm M}{\mathrm L^{2}\,\mathrm T^{2}}=\frac{\mathrm M\,\mathrm L\,\mathrm T^{-2}}{\mathrm L^{3}},
+\label{l0924:eq:gamma}
+\end{equation}
+cioè una forza divisa per un volume, in \unit{\newton\per\cubic\metre}. Per l'acqua $\gamma\simeq\qty{9810}{\newton\per\cubic\metre}$.
+
+La \textbf{gravità specifica} (dall'inglese \emph{specific gravity}; nel documento anche densità relativa) è il rapporto tra la densità di un fluido e quella dell'acqua a \qty{4}{\celsius}, dove l'acqua ha la densità massima:
+\begin{equation}
+S=\frac{\rho}{\rho_{\text{acqua a }\qty{4}{\celsius}}}=\frac{\gamma}{\gamma_{\text{acqua a }\qty{4}{\celsius}}} .
+\label{l0924:eq:S}
+\end{equation}
+È un numero puro. Per il mercurio $S_{\mathrm{Hg}}=\num{13.6}$, cioè $\rho_{\mathrm{Hg}}=\num{13.6}\,\rho_{\text{acqua}}$: un litro di mercurio pesa come tredici litri e mezzo d'acqua.
+
+La densità dell'acqua dipende poco dalla temperatura. Negli appunti è data dalla formula approssimata
+\begin{equation}
+\rho_{\mathrm{H_2O}}=1000-\frac{(T-4)^{2}}{180}\qquad(\rho\text{ in }\unit{\kilo\gram\per\cubic\metre},\ T\text{ in }\unit{\celsius}),
+\label{l0924:eq:rhoT}
+\end{equation}
+che ha il massimo, \qty{1000}{\kilo\gram\per\cubic\metre}, a \qty{4}{\celsius}.
+
+\begin{nota}
+La~\eqref{l0924:eq:rhoT} dà \qty{998.6}{\kilo\gram\per\cubic\metre} a \qty{20}{\celsius} (valore di tabella \num{998.2}) e \qty{967.9}{\kilo\gram\per\cubic\metre} a \qty{80}{\celsius} (tabella \num{971.8}): è una buona approssimazione fino a qualche decina di gradi. Negli esercizi del corso si usa $\rho=\qty{1000}{\kilo\gram\per\cubic\metre}$ salvo dati diversi.
+\end{nota}
+
+\paragraph{Un richiamo: il prodotto vettoriale.} Negli appunti, a questo punto, c'è un richiamo di matematica che servirà con i momenti delle forze. Dati $\vec a=(a_x,a_y,a_z)$ e $\vec b=(b_x,b_y,b_z)$, il prodotto vettoriale si calcola come il determinante
+\begin{equation}
+\vec a\times\vec b=
+\begin{vmatrix}
+\hat\imath & \hat\jmath & \hat k\\
+a_x & a_y & a_z\\
+b_x & b_y & b_z
+\end{vmatrix}
+=\bigl(a_yb_z-a_zb_y,\; -a_xb_z+a_zb_x,\; a_xb_y-a_yb_x\bigr).
+\label{l0924:eq:vettoriale}
+\end{equation}
+
+% =====================================================================
+\section{Tensione superficiale e capillarità}
+\label{l0924:sec:capillarita}
+
+\subsection{Tensione superficiale}
+
+Una molecola all'interno di un liquido è circondata da altre molecole in tutte le direzioni, e le forze di attrazione che riceve si compensano. Una molecola sulla superficie di separazione con l'aria ha molecole di liquido solo da una parte: le manca l'attrazione dal lato dell'aria, e la risultante delle forze la tira verso l'interno (\cref{l0924:fig:molecole}). Per questo la superficie si comporta come una membrana tesa, che tende a ridurre la propria area. La \textbf{tensione superficiale} $\sigma$ misura questo effetto: è una forza per unità di lunghezza, $[\sigma]=\unit{\newton\per\metre}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (4,1.8);
+  \draw[serbatoio] (0,2.3) -- (0,0) -- (4,0) -- (4,2.3);
+  \draw[pelolibero] (0,1.8) -- (4,1.8);
+  % molecola in superficie
+  \fill[colTur] (1.2,1.65) circle (0.09);
+  \foreach \a in {180,225,270,315,0} \draw[-{Latex[length=1.3mm]}, thin] (1.2,1.65) -- ++(\a:0.45);
+  % molecola interna
+  \fill[colTur] (2.8,0.8) circle (0.09);
+  \foreach \a in {0,45,...,315} \draw[-{Latex[length=1.3mm]}, thin] (2.8,0.8) -- ++(\a:0.45);
+  \draw[richiamo] (1.3,1.75) -- (1.8,2.6) node[above, etichetta] {molecola in superficie};
+  \draw[richiamo] (2.9,0.7) -- (4.6,0.4) node[right, etichetta] {molecola interna};
+\end{tikzpicture}
+\captionof{figure}{Le molecole sulla superficie e all'interno del liquido, come nello schizzo degli appunti. Le frecce delle attrazioni sono aggiunte: in superficie manca l'attrazione dal lato dell'aria.}
+\label{l0924:fig:molecole}
+\end{minipage}
+\end{center}
+
+\subsection{Capillarità}
+
+\begin{definizione}[label=l0924:def:capillarita]{capillarità}
+La \textbf{capillarità} è l'effetto dell'affinità che un liquido ha con un solido, cioè della capacità di un fluido di aderire a una superficie solida con cui è a contatto.
+\end{definizione}
+
+In un tubicino sottile immerso in un liquido l'effetto si vede bene (\cref{l0924:fig:wetting}). Se il liquido ha affinità con il solido, lo bagna (\emph{wetting}): si attacca alla parete e risale nel tubicino sopra il pelo libero del recipiente. Se l'affinità è scarsa (\emph{non wetting}), il liquido nel tubicino resta più in basso del pelo libero esterno.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[acqua] (0,0) rectangle (3.2,0.9);
+    \draw[serbatoio] (0,1.6) -- (0,0) -- (3.2,0) -- (3.2,1.6);
+    \draw[pelolibero] (0,0.9) -- (1.47,0.9) (1.73,0.9) -- (3.2,0.9);
+    \fill[acqua] (1.5,0.3) rectangle (1.7,1.45);
+    \draw[thick] (1.47,0.3) -- (1.47,2.0) (1.73,0.3) -- (1.73,2.0);
+    \draw[acquascura, thick] (1.5,1.45) -- (1.7,1.45);
+    \node[font=\small] at (1.6,2.35) {wetting};
+  \end{scope}
+  \begin{scope}[xshift=4.4cm]
+    \fill[gray!45] (0,0) rectangle (3.2,0.9);
+    \draw[serbatoio] (0,1.6) -- (0,0) -- (3.2,0) -- (3.2,1.6);
+    \draw[thick, gray!70!black] (0,0.9) -- (1.47,0.9) (1.73,0.9) -- (3.2,0.9);
+    \fill[white] (1.5,0.55) rectangle (1.7,0.9);
+    \draw[thick] (1.47,0.3) -- (1.47,2.0) (1.73,0.3) -- (1.73,2.0);
+    \draw[thick, gray!70!black] (1.5,0.55) -- (1.7,0.55);
+    \node[font=\small] at (1.6,2.35) {non wetting};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Tubicino immerso in un liquido che bagna la parete (a sinistra: il liquido risale) e in uno che non la bagna (a destra: il liquido si abbassa), come negli schizzi degli appunti.}
+\label{l0924:fig:wetting}
+\end{minipage}
+\end{center}
+
+\begin{esempio}[label=l0924:es:capillare]{risalita capillare in un tubicino}
+\consegna{0924-capillare}
+
+\svolgimento
+\textbf{Strategia.} La colonnina d'acqua sollevata sopra il pelo libero del recipiente è in equilibrio: il suo peso è sostenuto dalla tensione superficiale, che agisce lungo tutto il bordo di contatto tra il menisco e il vetro. Scriviamo l'equilibrio delle forze verticali e ricaviamo $h$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \fill[acqua] (0,0) rectangle (4,1.2);
+  \draw[serbatoio] (0,1.9) -- (0,0) -- (4,0) -- (4,1.9);
+  \draw[pelolibero] (0,1.2) -- (1.82,1.2) (2.18,1.2) -- (4,1.2);
+  \fill[acqua] (1.85,0.4) rectangle (2.15,2.1);
+  \draw[thick] (1.82,0.4) -- (1.82,2.8) (2.18,0.4) -- (2.18,2.8);
+  \draw[acquascura, thick] (1.85,2.1) -- (2.15,2.1);
+  \draw[forza, colTur] (2.18,2.1) -- (2.18,2.75) node[right] {$F_\sigma$};
+  \draw[forza] (2.0,1.6) -- (2.0,0.95) node[below right, font=\small] {$P$};
+  \draw[richiamo] (2.25,2.1) -- (3.2,2.1);
+  \draw[quota] (3.1,1.2) -- node[right, etichetta] {$h$} (3.1,2.1);
+\end{tikzpicture}
+\captionof{figure}{Lo schema annotato per lo svolgimento: la forza di tensione superficiale $F_\sigma$ sul bordo del menisco, come nello schizzo degli appunti, e il peso $P$ della colonnina (aggiunto).}
+\label{l0924:fig:capillare}
+\end{minipage}
+\end{center}
+
+\obiettivo{l'altezza $h$ della colonnina d'acqua sopra il pelo libero del recipiente.}
+\passo{peso della colonnina} La colonnina sopra il pelo libero ha volume $h\,\pi D^2/4$, quindi
+\begin{equation}
+P=m g=\rho\,V_{\text{col}}\,g=\gamma\,h\,\frac{\pi D^{2}}{4}.
+\end{equation}
+\passo{forza della tensione superficiale} La tensione superficiale agisce lungo il bordo del menisco, una circonferenza di lunghezza $\pi D$, inclinata dell'angolo di contatto $\theta$ rispetto alla verticale. La sua componente verticale è
+\begin{equation}
+F_{\sigma,z}=\sigma\,\pi D\cos\theta .
+\end{equation}
+\passo{equilibrio} Uguagliando le due forze:
+\begin{equation}
+\gamma\,h\,\frac{\pi D^{2}}{4}=\sigma\,\pi D\cos\theta
+\quad\Longrightarrow\quad
+h=\frac{4\sigma\cos\theta}{\gamma D}.
+\label{l0924:eq:capillare}
+\end{equation}
+\passo{numeri} Con $\theta=0$:
+\begin{equation}
+h=\frac{4\cdot\num{7.26e-2}}{\num{9.79e3}\cdot\num{0.003}}\,\unit{\metre}=\qty{9.89e-3}{\metre}\simeq\qty{9.9}{\milli\metre}.
+\end{equation}
+
+\textbf{Che cosa dice la formula.} La risalita è inversamente proporzionale al diametro: dimezzando il diametro raddoppia. Per questo l'effetto conta solo nei tubi sottili, come quelli dei manometri, e lì va tenuto presente.
+\end{esempio}
+
+\begin{correzione}{N3, N4, N5}
+Negli appunti il peso è scritto $P=mg=\rho Vg=\gamma Vh\pi\phi^2/4$, con una $V$ di troppo (il volume è già $h\pi\phi^2/4$), e la forza di tensione superficiale $\lvert\vec F\rvert=\sigma\cdot\pi\theta$, senza il diametro e senza il coseno; la riga successiva usa già la forma giusta, $\gamma h\pi\phi^2/4=\sigma\pi\phi\cos\theta$. Nel calcolo finale è scritto $4\cdot\num{7.62e-2}$ invece di $4\cdot\num{7.26e-2}$: il risultato scritto, \qty{9.89e-3}{\metre}, è quello con $\sigma=\num{7.26e-2}$ dei dati (con \num{7.62e-2} verrebbe \qty{10.4}{\milli\metre}).
+\end{correzione}

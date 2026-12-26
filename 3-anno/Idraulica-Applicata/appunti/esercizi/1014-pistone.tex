@@ -1,0 +1,51 @@
+% Consegna dell'esempio l1014:es:pistone (lezione del 14/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Un serbatoio d'acqua ha tre aperture verso l'alto, separate da due setti che pescano nell'acqua. Le due laterali sono chiuse e contengono aria: A a sinistra, con il pelo libero C, e B a destra, con il pelo libero E. Quella centrale è un cilindro aperto in cui scorre un pistone, appoggiato sull'acqua in D.
+\begin{itemize}[nosep]
+  \item peso del pistone $P=\qty{25}{\newton}$, diametro $D=\qty{0.3}{\metre}$;
+  \item il pelo libero C sta \qty{0.25}{\metre} sotto D, il pelo libero E \qty{0.25}{\metre} sopra D;
+  \item acqua, $\gamma=\qty{9810}{\newton\per\cubic\metre}$; peso dell'aria trascurabile.
+\end{itemize}
+
+\richiesta Le pressioni $p_A$ e $p_B$ dell'aria nelle due camere.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+  % acqua
+  \fill[acqua] (0,0) rectangle (6,1.2);
+  \fill[acqua] (0,1.2) rectangle (2.6,1.9);
+  \fill[acqua] (2.6,1.2) rectangle (3.4,2.3);
+  \fill[acqua] (3.4,1.2) rectangle (6,2.7);
+  % pareti
+  \draw[parete] (2.6,1.2) -- (2.6,3.3) -- (0,3.3) -- (0,0) -- (6,0) -- (6,3.3) -- (3.4,3.3) -- (3.4,1.2);
+  % peli liberi
+  \draw[pelolibero] (0,1.9) -- (2.6,1.9);
+  \draw[pelolibero] (3.4,2.7) -- (6,2.7);
+  % pistone
+  \fill[gray!45] (2.62,2.3) rectangle (3.38,2.48);
+  \draw[thick] (2.62,2.3) rectangle (3.38,2.48);
+  \fill[gray!45] (2.93,2.48) rectangle (3.07,3.8);
+  \draw[thick] (2.93,2.48) rectangle (3.07,3.8);
+  % etichette
+  \node[font=\small] at (1.3,2.85) {A};
+  \node[font=\small] at (4.5,3.0) {B};
+  \node[font=\small] at (0.3,1.7) {C};
+  \node[font=\small] at (5.7,2.9) {E};
+  \node[font=\small] at (3.0,2.05) {D};
+  \node[font=\small] at (1.3,0.6) {acqua};
+  \draw[forza] (3,4.5) -- (3,3.85) node[pos=0, above, font=\small] {$P$};
+  % quote
+  \draw[richiamo, dashed] (3.4,2.3) -- (7.0,2.3);
+  \draw[richiamo] (6.1,2.7) -- (7.0,2.7);
+  \draw[richiamo] (0,1.9) -- (-0.7,1.9);
+  \draw[richiamo, dashed] (-0.7,2.3) -- (2.6,2.3);
+  \draw[quota] (-0.5,1.9) -- node[left, etichetta] {\qty{0.25}{\metre}} (-0.5,2.3);
+  \draw[quota] (6.8,2.3) -- node[right, etichetta] {\qty{0.25}{\metre}} (6.8,2.7);
+\end{tikzpicture}
+\captionof{figure}{Il serbatoio con le due camere d'aria e il pistone, come nello schizzo degli appunti (dislivelli non in scala).}
+\conslabel{l1014:fig:pistone-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$p_A=\qty{2806}{\pascal}$, $p_B=\qty{-2099}{\pascal}$ (pressioni relative).}

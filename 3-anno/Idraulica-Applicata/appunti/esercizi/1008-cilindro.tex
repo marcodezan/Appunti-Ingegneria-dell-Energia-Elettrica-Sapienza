@@ -1,0 +1,51 @@
+% Consegna dell'esempio l1008:es:cilindro (lezione dell'8/10).
+% Caricata nel capitolo e nella raccolta finale: non modificare una copia sola.
+\dati Una paratoia rettangolare verticale, incernierata sul fondo, trattiene dell'acqua. Alla sua estremità superiore è legata una corda orizzontale che passa su una carrucola e regge un peso cilindrico, parzialmente immerso nella stessa acqua.
+\begin{itemize}[nosep]
+  \item larghezza della paratoia (perpendicolare al foglio) $w=\qty{2}{\metre}$;
+  \item profondità dell'acqua $d=\qty{3}{\metre}$; la corda è attaccata \qty{0.5}{\metre} sopra il pelo libero;
+  \item peso del cilindro $W_p=\qty{70}{\kilo\newton}$, diametro $D=\qty{2}{\metre}$, asse verticale;
+  \item acqua, $\gamma=\qty{9810}{\newton\per\cubic\metre}$; attriti, peso della paratoia e della corda trascurabili.
+\end{itemize}
+
+\richiesta L'altezza $H$ della base del cilindro sopra il fondo perché la paratoia resti in equilibrio in posizione verticale.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+  \fill[acqua] (-6,0) rectangle (0,3);
+  \draw[pelolibero] (-6,3) -- (0,3);
+  \pic at (-5.4,3) {pelo};
+  \fill[pattern=north east lines, pattern color=gray!70] (-6,0) rectangle (1.2,-0.2);
+  \draw[thick] (-6,0) -- (1.2,0);
+  \draw[parete] (0,0) -- (0,3.5);
+  \draw[thick, fill=white] (0,0) circle (0.1);
+  % corda e carrucola
+  \draw[thick] (0,3.5) -- (-3.1,3.5);
+  \draw[thick, fill=white] (-3.1,3.32) circle (0.18);
+  \draw[thick] (-3.28,3.32) -- (-3.28,3.15);
+  % cilindro
+  \fill[gray!35] (-4.28,1.55) rectangle (-2.28,3.15);
+  \fill[gray!20] (-3.28,3.15) ellipse (1 and 0.13);
+  \draw[thick] (-4.28,3.15) -- (-4.28,1.55) (-2.28,3.15) -- (-2.28,1.55);
+  \draw[thick] (-3.28,3.15) ellipse (1 and 0.13);
+  \draw[thick] (-4.28,1.55) arc (180:360:1 and 0.13);
+  \draw[thick, dashed] (-4.28,1.55) arc (180:0:1 and 0.13);
+  \node[font=\small] at (-3.28,2.3) {$W_p$};
+  \draw[quota] (-4.28,1.1) -- node[below, etichetta] {$D$} (-2.28,1.1);
+  \draw[richiamo] (-4.28,1.45) -- (-4.28,1.0) (-2.28,1.45) -- (-2.28,1.0);
+  \draw[quota] (-4.8,0) -- node[left, etichetta] {$H$} (-4.8,1.55);
+  \draw[richiamo, dashed] (-4.9,1.55) -- (-4.28,1.55);
+  % quote a destra
+  \draw[richiamo, dashed] (0,3) -- (0.9,3);
+  \draw[richiamo] (0.05,3.5) -- (0.9,3.5);
+  \draw[quota] (0.7,0) -- node[right, etichetta] {$d=\qty{3}{\metre}$} (0.7,3);
+  \draw[quota] (0.7,3) -- node[right, etichetta] {\qty{0.5}{\metre}} (0.7,3.5);
+  \node[etichetta] at (0.15,-0.5) {cerniera};
+\end{tikzpicture}
+\captionof{figure}{La paratoia trattenuta dal cilindro attraverso la corda e la carrucola (in scala; l'altezza del cilindro non è data).}
+\conslabel{l1008:fig:cilindro-consegna}
+\end{minipage}
+\end{center}
+
+\risultati{$\lvert\vec F_p\rvert=\qty{88.3}{\kilo\newton}$ a \qty{1}{\metre} dalla cerniera; tensione della corda $T_1=\qty{25.2}{\kilo\newton}$; spinta di galleggiamento $F_{\mathrm B}=\qty{44.8}{\kilo\newton}$; $H=\qty{1.55}{\metre}$.}
