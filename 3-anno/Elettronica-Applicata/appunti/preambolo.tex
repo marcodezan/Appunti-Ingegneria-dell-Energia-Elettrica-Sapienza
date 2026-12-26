@@ -1,0 +1,199 @@
+% ==================================================================
+%  Preambolo comune degli appunti di Elettronica applicata
+%  Usato da appunti_elettronica_applicata.tex. Ogni capitolo (una
+%  lezione) sta in capitoli/AAAA-MM-GG.tex e definisce in testa le
+%  proprie macro, che restano locali al capitolo.
+% ==================================================================
+
+% ---------------------------------------------------------------- testo
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[final]{microtype}
+
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm,
+            headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------- matematica e unità
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, exponent-product=\cdot,
+         per-mode=symbol, group-minimum-digits=4, group-separator={\,},
+         range-phrase={\,--\,}}
+\usepackage{booktabs}
+\usepackage{array}
+
+% ---------------------------------------------------------------- figure
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,
+                decorations.pathreplacing,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Simboli americani, come negli appunti a mano: resistori a zig-zag,
+% generatori di tensione con + e -, generatori comandati a rombo.
+\usepackage[american]{circuitikz}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf,margin=1.2em}
+\captionsetup[sub]{font=small,labelfont=bf,margin=0pt}
+
+% ---------------------------------------------------------------- codice
+\usepackage{listings}
+
+% ---------------------------------------------------------------- colori
+\definecolor{blu}{HTML}{1F4E79}
+\definecolor{azzurro}{HTML}{2E86C1}
+\definecolor{rosso}{HTML}{B03A2E}
+\definecolor{verde}{HTML}{1E8449}
+\definecolor{arancio}{HTML}{CA6F1E}
+\definecolor{grigio}{HTML}{5D6D7E}
+\definecolor{sabbia}{HTML}{F4ECE1}
+\definecolor{viola}{HTML}{6E3C8C}
+% nomi usati nelle figure di alcune lezioni
+\colorlet{defcol}{blu}
+\colorlet{ossecol}{verde}
+\colorlet{osscol}{verde}
+\colorlet{esecol}{arancio}
+\colorlet{escol}{arancio}
+\colorlet{notacol}{grigio}
+\colorlet{esamecol}{rosso}
+
+\lstdefinestyle{matlab}{language=Matlab, basicstyle=\ttfamily\small,
+  keywordstyle=\color{blu}\bfseries, commentstyle=\color{verde}\itshape,
+  stringstyle=\color{rosso}, numbers=left, numberstyle=\tiny, frame=single,
+  breaklines=true, showstringspaces=false}
+\lstset{style=matlab}
+
+% ---------------------------------------------------------------- riquadri
+%  Tutti gli ambienti accettano un solo argomento opzionale: il titolo.
+%    definizione, risultato, esempio, osservazione   contenuto della lezione
+%    professore                                     frase o avvertenza del professore
+%    esame                                          indicazione o domanda d'esame
+%    nota                                           aggiunta del redattore (non detta a lezione)
+%    correzione                                     correzione rispetto agli appunti a mano
+%    daverificare                                   punto incerto, da controllare
+\usepackage[most]{tcolorbox}
+\tcbset{enhanced,breakable,boxrule=0.6pt,arc=2pt,
+        left=7pt,right=7pt,top=5pt,bottom=5pt,
+        fonttitle=\bfseries\small, before skip=9pt, after skip=9pt}
+\tcbset{titolato/.style={attach boxed title to top left={xshift=8pt,yshift=-2mm},
+        top=8pt}}
+\newcommand{\conTitolo}[2]{#1\if\relax\detokenize{#2}\relax\else\ (#2)\fi}
+\newcommand{\soloTitolo}[2]{\if\relax\detokenize{#2}\relax #1\else #2\fi}
+
+\newtcolorbox[auto counter, number within=chapter]{definizione}[1][]{%
+  titolato, colback=verde!4, colframe=verde!80!black,
+  boxed title style={colback=verde!80!black,arc=1pt},
+  title={\conTitolo{Definizione~\thetcbcounter}{#1}}}
+\newtcolorbox{risultato}[1][]{%
+  titolato, colback=blu!4, colframe=blu,
+  boxed title style={colback=blu,arc=1pt},
+  title={\soloTitolo{Risultato}{#1}}}
+\newtcolorbox[auto counter, number within=chapter]{esempio}[1][]{%
+  titolato, colback=sabbia, colframe=arancio!70!black,
+  boxed title style={colback=arancio!70!black,arc=1pt},
+  title={\conTitolo{Esempio~\thetcbcounter}{#1}}}
+\newtcolorbox[auto counter, number within=chapter]{osservazione}[1][]{%
+  blanker, breakable, borderline west={2pt}{0pt}{azzurro},
+  left=10pt, before skip=7pt, after skip=7pt,
+  coltitle=azzurro!70!black, fonttitle=\bfseries\small,
+  attach title to upper, after title={.\enspace},
+  title={\conTitolo{Osservazione~\thetcbcounter}{#1}}}
+\newtcolorbox{professore}[1][]{%
+  titolato, colback=arancio!8, colframe=arancio,
+  boxed title style={colback=arancio,arc=1pt},
+  title={\soloTitolo{Dal professore}{#1}}}
+\newtcolorbox{esame}[1][]{%
+  titolato, colback=rosso!4, colframe=rosso!85!black,
+  boxed title style={colback=rosso!85!black,arc=1pt},
+  title={\soloTitolo{Indicazione d'esame}{#1}}}
+\newtcolorbox{nota}[1][]{%
+  titolato, colback=grigio!7, colframe=grigio!80, fontupper=\small,
+  boxed title style={colback=grigio!80,arc=1pt},
+  title={\if\relax\detokenize{#1}\relax Nota del redattore\else Nota del redattore: #1\fi}}
+\newtcolorbox{correzione}[1][]{%
+  titolato, colback=viola!5, colframe=viola,
+  boxed title style={colback=viola,arc=1pt},
+  title={\soloTitolo{Correzione rispetto agli appunti}{#1}}}
+\newtcolorbox{daverificare}[1][]{%
+  titolato, colback=rosso!5, colframe=rosso,
+  boxed title style={colback=rosso,arc=1pt},
+  title={\soloTitolo{Da verificare}{#1}}}
+
+% ---------------------------------------------------------------- titoli
+\titleformat{\chapter}[display]
+  {\normalfont\color{blu}\raggedright}
+  {\small\color{grigio}\bfseries LEZIONE \thechapter\quad\textperiodcentered\quad\MakeUppercase{\datalezione}}
+  {6pt}
+  {\LARGE\bfseries}
+  [\vspace{2pt}{\color{grigio}\titlerule}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\Large\bfseries\color{blu}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blu!85!black}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\newcommand{\datalezione}{}
+% \lezione{data}{titolo}: apre il capitolo di una lezione
+\newcommand{\lezione}[2]{%
+  \renewcommand{\datalezione}{#1}%
+  \chapter[#1: #2]{#2}%
+  \markboth{#1}{#1}}
+
+% ---------------------------------------------------------------- testatine
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{grigio}Elettronica applicata}
+\fancyhead[R]{\small\color{grigio}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\needspace{12\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
+
+\usepackage[hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+
+% ---------------------------------------------------------------- stili TikZ comuni
+\tikzset{
+  asse/.style={-{Stealth[length=2.2mm]},thick},
+  banda/.style={very thick},
+  fermi/.style={dashed,thick,verde},
+  etich/.style={font=\small},
+  atomo/.style={circle,draw=blu,fill=blu!12,thick,minimum size=7mm,
+                inner sep=0pt,font=\small\bfseries},
+  elettrone/.style={circle,fill=azzurro,inner sep=0pt,minimum size=1.6mm},
+  lacuna/.style={circle,draw=rosso,thick,fill=white,inner sep=0pt,minimum size=1.8mm},
+  curvaeq/.style={thick,blu},
+  curvapol/.style={very thick,rosso},
+  regP/.style={fill=rosso!12},
+  regN/.style={fill=azzurro!12},
+  fotone/.style={thick,arancio,-{Stealth[length=2mm]},decorate,
+                 decoration={snake,amplitude=1.2pt,segment length=5pt,post length=2.5mm}},
+}
+
+% ---------------------------------------------------------------- legende dei grafici
+% \legenda{...}: ultima istruzione di un tikzpicture, mette la legenda sotto il
+% disegno. Le voci si separano con \quad e si va a capo con \\.
+%   \voce{stile}{testo}    campione di linea, con lo stesso stile della curva
+%   \vocep{colore}{testo}  punto
+%   \vocea{stile}{testo}   area
+\newcommand{\voce}[2]{\mbox{\tikz[baseline=-0.6ex]\draw[#1] (0,0) -- (5.5mm,0);\hspace{0.35em}#2}}
+\newcommand{\vocep}[2]{\mbox{\tikz[baseline=-0.6ex]\fill[#1] (0,0) circle[radius=0.65mm];\hspace{0.35em}#2}}
+\newcommand{\vocea}[2]{\mbox{\tikz[baseline=0.1ex]\path[#1] (0,0) rectangle (4.5mm,1.6ex);\hspace{0.35em}#2}}
+\newcommand{\legenda}[1]{%
+  \node[anchor=north, align=center, font=\footnotesize, text=black, inner sep=0pt, outer sep=0pt]
+    at ([yshift=-2.2mm]current bounding box.south) {#1};}
