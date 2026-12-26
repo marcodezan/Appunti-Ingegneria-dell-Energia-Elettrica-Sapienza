@@ -44,9 +44,29 @@ Le cartelle delle altre materie sono già predisposte e saranno completate nel t
 - [Idraulica Applicata](3-anno/Idraulica-Applicata/)
 - [Misure Elettriche](3-anno/Misure-Elettriche/)
 
-## Segnalazioni
+## Commentare e proporre materiale
 
-Chi dovesse individuare un errore o un passaggio poco chiaro può aprire una [segnalazione](https://github.com/marcodezan/Appunti-Ingegneria-dell-Energia-Elettrica-Sapienza/issues), indicando la materia e la pagina. Ogni correzione è benvenuta e giova a chi studierà dopo.
+Ogni contributo è benvenuto e giova a chi studierà dopo. Occorre soltanto un account GitHub, che è gratuito.
+
+### Segnalare un errore o lasciare un commento
+
+1. Aprire la scheda [Issues](https://github.com/marcodezan/Appunti-Ingegneria-dell-Energia-Elettrica-Sapienza/issues) e premere **New issue**.
+2. Indicare nel titolo la materia e, in breve, l'argomento, per esempio «Analisi Numerica, errore a pagina 12».
+3. Descrivere il problema o il suggerimento e confermare con il pulsante di invio.
+
+Per intervenire su una segnalazione già aperta basta scrivere nel riquadro dei commenti in fondo alla pagina.
+
+### Proporre nuovo materiale
+
+La via più semplice consiste nell'aprire una nuova segnalazione e trascinare il file nel riquadro del testo, specificando la materia e l'anno accademico. Sono adatti i file PDF e gli archivi ZIP (per i sorgenti LaTeX), fino a 25 MB ciascuno.
+
+Chi conosce Git può in alternativa creare un *fork* della repository, aggiungere i file nella cartella della materia e aprire una *pull request*.
+
+### Che cosa si può inviare
+
+È possibile proporre soltanto materiale di propria produzione, come appunti, esercizi svolti o schemi. Slide, dispense, libri e altri contenuti dei docenti o di terzi non possono essere accettati senza il loro consenso. Si raccomanda inoltre di rimuovere matricole, indirizzi e altri dati personali, poiché tutto ciò che viene caricato qui è pubblico.
+
+Le proposte vengono esaminate prima di essere inserite nella raccolta.
 
 Buono studio,  
 Marco De Zan
