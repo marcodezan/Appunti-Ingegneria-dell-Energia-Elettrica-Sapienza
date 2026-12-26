@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{preambolo}
+
+\newcommand{\campione}[1]{\textcolor{#1}{\rule[-0.15em]{1.1em}{1.1em}}}
+
+\begin{document}
+\frontmatter
+
+% ================================================================== frontespizio
+\begin{titlepage}
+  \centering
+  \vspace*{5cm}
+  {\color{grigio}\large Sapienza Università di Roma \textperiodcentered{} A.A.~2026/27\par}
+  \vspace{14pt}
+  {\color{blu}\Huge\bfseries Elettronica applicata\par}
+  \vspace{10pt}
+  {\Large Appunti delle lezioni\par}
+  \vspace{6pt}
+  {\color{grigio}\rule{0.5\textwidth}{0.4pt}\par}
+  \vspace{10pt}
+  {\large Marco De Zan\par}
+  \vfill
+  \begin{minipage}{0.82\textwidth}
+    \centering\small
+    Questi sono gli appunti personali di Marco De Zan, realizzati con Claude a partire dalle registrazioni delle lezioni e dagli appunti presi in classe. Non sono materiale ufficiale e non sono stati approvati dal docente.
+  \end{minipage}\par
+  \vspace{1.5cm}
+  {\small\color{grigio}Ultima compilazione: \today\par}
+\end{titlepage}
+
+% ================================================================== guida alla lettura
+\chapter*{Come leggere questi appunti}
+\markboth{Come leggere questi appunti}{}
+
+Ogni capitolo corrisponde a una lezione e ne segue l'ordine. Il testo riporta ciò che è stato detto a lezione e scritto alla lavagna, ricostruito dagli appunti a mano e dalla registrazione. I capitoli che precedono il 29 ottobre sono invece divisi per argomento e, come quelli del 5 e 9, dell'11 e del 18 novembre, vengono dai soli appunti a mano. In questi capitoli i riquadri sono pochi, le note del redattore sono in corsivo nel testo e le correzioni rispetto agli appunti sono a piè di pagina. I riquadri hanno lo stesso significato in tutto il documento.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c l p{0.62\textwidth}@{}}
+  \campione{verde!80!black}   & \textbf{Definizione}   & definizioni e risultati da ricordare, numerati per capitolo \\
+  \campione{blu}              & \textbf{Risultato}     & formule e conclusioni riassuntive \\
+  \campione{arancio!70!black} & \textbf{Esempio}       & esercizi ed esempi numerici svolti a lezione \\
+  \campione{azzurro}          & \textbf{Osservazione}  & precisazioni del professore su un passaggio o sul suo significato fisico \\
+  \campione{arancio}          & \textbf{Dal professore} & frasi o avvertenze del professore riportate quasi alla lettera \\
+  \campione{rosso!85!black}   & \textbf{Indicazione d'esame} & indicazioni e domande d'esame date a lezione \\
+  \campione{grigio!80}        & \textbf{Nota del redattore} & aggiunte di chi ha redatto gli appunti (passaggi esplicitati, verifiche, richiami di teoria), non dette a lezione \\
+  \campione{viola}            & \textbf{Correzione}    & correzioni rispetto a quanto scritto negli appunti a mano \\
+  \campione{rosso}            & \textbf{Da verificare} & punti in cui appunti e registrazione non coincidono, o in cui la registrazione è poco comprensibile \\
+\end{tabular}
+\end{center}
+
+Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizzazione ($V_{DS}$, $I_D$), lettera e pedice minuscoli per il piccolo segnale ($v_{ds}$, $i_d$) e lettera minuscola con pedice maiuscolo per le grandezze totali ($v_{DS} = V_{DS} + v_{ds}$). I circuiti usano gli stessi simboli degli appunti a mano.
+
+% Nell'indice i numeri come 10.13 e le pagine a tre cifre hanno bisogno di piu' spazio.
+\makeatletter
+\renewcommand*{\@pnumwidth}{2.2em}
+\renewcommand*{\@tocrmarg}{3em}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{2.9em}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{4.4em}{3.4em}}
+\makeatother
+\tableofcontents
+
+% ================================================================== lezioni
+% Ogni lezione e' in capitoli/AAAA-MM-GG.tex. Il gruppo rende locali le
+% macro definite in testa al capitolo. Per aggiungere una lezione basta
+% una nuova riga, in ordine di data.
+\mainmatter
+\begingroup\input{capitoli/pre_01}\endgroup
+\begingroup\input{capitoli/pre_02}\endgroup
+\begingroup\input{capitoli/pre_03}\endgroup
+\begingroup\input{capitoli/pre_04}\endgroup
+\begingroup\input{capitoli/pre_05}\endgroup
+\begingroup\input{capitoli/pre_06}\endgroup
+\begingroup\input{capitoli/2026-10-29}\endgroup
+\begingroup\input{capitoli/2026-11-02}\endgroup
+\begingroup\input{capitoli/2026-11-04}\endgroup
+\begingroup\input{capitoli/2026-11-05}\endgroup
+\begingroup\input{capitoli/2026-11-11}\endgroup
+\begingroup\input{capitoli/2026-11-12}\endgroup
+\begingroup\input{capitoli/2026-11-18}\endgroup
+\begingroup\input{capitoli/2026-11-19}\endgroup
+\begingroup\input{capitoli/2026-11-23}\endgroup
+\begingroup\input{capitoli/2026-11-25}\endgroup
+\begingroup\input{capitoli/2026-11-26}\endgroup
+\begingroup\input{capitoli/2026-11-30}\endgroup
+\begingroup\input{capitoli/2026-12-02}\endgroup
+\begingroup\input{capitoli/2026-12-03}\endgroup
+\begingroup\input{capitoli/2026-12-09}\endgroup
+\begingroup\input{capitoli/2026-12-10}\endgroup
+\begingroup\input{capitoli/2026-12-14}\endgroup
+\begingroup\input{capitoli/2026-12-17}\endgroup
+
+\end{document}

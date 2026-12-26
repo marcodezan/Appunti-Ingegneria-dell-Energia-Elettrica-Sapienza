@@ -16,7 +16,7 @@ Possono contenere errori, imprecisioni o lacune, e i programmi possono cambiare 
 | Elettronica Applicata | terzo | [PDF](3-anno/Elettronica-Applicata/appunti/appunti_elettronica_applicata.pdf) |
 | Idraulica Applicata | terzo | [PDF](3-anno/Idraulica-Applicata/appunti/appunti_idraulica_applicata.pdf) |
 
-Le cartelle delle altre materie sono già predisposte e saranno completate nel tempo.
+Accanto ai PDF si trovano i file LaTeX principali. Le cartelle delle altre materie sono già predisposte e saranno completate nel tempo.
 
 ## Indice delle materie
 

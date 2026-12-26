@@ -1,0 +1,250 @@
+\documentclass[12pt, a4paper, oneside]{book}
+
+% ─── Pacchetti ────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[table]{xcolor}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{float}
+\usepackage{pdflscape}
+% ─── Librerie e Colori per l'Etichetta Editoriale ─────────────────────────────
+\usetikzlibrary{shapes.geometric}
+
+\definecolor{bukgold}{RGB}{150, 115, 50}  % Oro classico scuro
+\definecolor{bukbg}{RGB}{253, 252, 248}   % Avorio molto chiaro per il fondo
+
+\usetikzlibrary{matrix, positioning, fit, backgrounds, calc}
+\pgfplotsset{compat=1.18}
+\graphicspath{{C:/Users/marco/MATLAB Drive/Esercizi casa/Immagini/}}
+
+% ─── Geometria ────────────────────────────────────────────────────────────────
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+
+% ─── Header / Footer ──────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{%
+  \vskip-\footruleskip\vskip-\footrulewidth
+  {\color{gray!35}\hrule height \footrulewidth width \headwidth}%
+  \vskip\footruleskip
+}
+
+\fancyfoot[L]{%
+  \tiny\color{gray!70}%
+  Questo testo non è stato prodotto o approvato dal docente,
+  non è da intendersi materiale ufficiale.%
+}
+\fancyfoot[R]{\small\color{black!60}\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{%
+    \vskip-\footruleskip\vskip-\footrulewidth
+    {\color{gray!35}\hrule height \footrulewidth width \headwidth}%
+    \vskip\footruleskip
+  }
+  \fancyfoot[L]{%
+    \tiny\color{gray!70}%
+    Questo testo non è stato prodotto o approvato dal docente,
+    non è da intendersi materiale ufficiale.%
+  }
+  \fancyfoot[R]{\small\color{black!60}\thepage}
+}
+
+% ─── Colori per il codice ─────────────────────────────────────────────────────
+\definecolor{codegreen}{rgb}{0.13,0.55,0.13}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.45,0.18,0.69}
+\definecolor{backcolor}{rgb}{0.97,0.97,0.97}
+\definecolor{codered}{rgb}{0.72,0.11,0.11}
+\definecolor{codeblue}{rgb}{0.13,0.29,0.68}
+
+% ─── Colori per le matrici ────────────────────────────────────────────────────
+\definecolor{colL}{RGB}{198, 224, 180}
+\definecolor{colD}{RGB}{189, 215, 238}
+\definecolor{colU}{RGB}{255, 217, 179}
+\definecolor{colZ}{RGB}{242, 242, 242}
+
+% ─── Macro TikZ per le celle delle matrici ────────────────────────────────────
+\newcommand{\mcell}[4]{%
+  \fill[#3] (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5);
+  \draw[gray!60, thin] (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5);
+  \node[font=\small] at (#1,#2) {#4};
+}
+
+% ─── Stile listings MATLAB ────────────────────────────────────────────────────
+\lstdefinestyle{matlab}{
+  backgroundcolor=\color{backcolor},
+  commentstyle=\color{codegreen}\itshape,
+  keywordstyle=\color{codeblue}\bfseries,
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codered},
+  basicstyle=\ttfamily\small,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=8pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  frame=single,
+  framerule=0.5pt,
+  rulecolor=\color{black!30},
+  xleftmargin=1.5em,
+  framexleftmargin=1.5em,
+  language=Matlab,
+  morekeywords={function, end, if, else, elseif, while, for, return, error,
+    disp, fprintf, input, true, false, inf, any, eig, norm,
+    tril, triu, diag, zeros, size, length, prod, sum, sqrt,
+    nan},
+  morecomment=[l]{\%},
+  literate=
+    {à}{{\`a}}1
+    {è}{{\`e}}1
+    {é}{{\'e}}1
+    {ì}{{\`i}}1
+    {ò}{{\`o}}1
+    {ù}{{\`u}}1
+    {'}{{'}}1,
+}
+\lstset{style=matlab}
+
+% ─── Ambienti teorema ─────────────────────────────────────────────────────────
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{corollario}[teorema]{Corollario}
+\newtheorem{definizione}[teorema]{Definizione}
+\newtheorem{osservazione}[teorema]{Osservazione}
+
+% ─── Comandi utili ────────────────────────────────────────────────────────────
+\newcommand{\norma}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\raggio}{\varrho}
+
+% ─── Titolo ───────────────────────────────────────────────────────────────────
+\title{Appunti di Analisi Numerica}
+\author{Marco De Zan}
+\date{\today}
+
+\usepackage{hyperref} % Caricato tassativamente per ultimo
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+  \frontmatter
+  
+  % ─── Copertina a Tutta Pagina ───────────────────────────────────────────────
+  \begin{titlepage}
+      % L'opzione overlay sgancia il disegno dall'ingombro del testo, 
+      % remember picture permette a TikZ di "vedere" i confini del foglio A4.
+      \begin{tikzpicture}[remember picture, overlay]
+          
+          % 1. SFONDO A VIVO
+          % Colora l'intera pagina estendendosi dal vertice in basso a sx a quello in alto a dx.
+          \fill[bukbg] (current page.south west) rectangle (current page.north east);
+          
+          % 2. COORDINATE DELLA CORNICE ESTERNA
+          % Impostiamo un margine fisso di 2.5 cm dai bordi fisici della pagina.
+          \coordinate (A) at ($(current page.north west) + (2.5cm, -2.5cm)$); % Alto Sx
+          \coordinate (B) at ($(current page.north east) + (-2.5cm, -2.5cm)$); % Alto Dx
+          \coordinate (C) at ($(current page.south east) + (-2.5cm, 2.5cm)$); % Basso Dx
+          \coordinate (D) at ($(current page.south west) + (2.5cm, 2.5cm)$); % Basso Sx
+          
+          % 3. TRACCIATO DELLE CORNICI CONCENTRICHE
+          % Un sistema a triplo bordo crea profondità ottica.
+          \draw[bukgold, line width=3pt] (A) rectangle (C);
+          \draw[bukgold, line width=1pt] ($(A) + (0.4cm, -0.4cm)$) rectangle ($(C) + (-0.4cm, 0.4cm)$);
+          \draw[bukgold, line width=0.5pt] ($(A) + (0.6cm, -0.6cm)$) rectangle ($(C) + (-0.6cm, 0.6cm)$);
+
+          % 4. GEOMETRIE ANGOLARI (Stelle ottagonali rinascimentali)
+          % Vengono disegnate in corrispondenza dei 4 vertici A, B, C, D.
+          \foreach \corner in {A, B, C, D} {
+              % Disco di base opaco: "cancella" visivamente le linee della cornice sottostante.
+              \node[circle, fill=bukbg, minimum size=3cm] at (\corner) {};
+              
+              % Intreccio di due quadrati sfalsati di 45 gradi
+              \node[regular polygon, regular polygon sides=4, draw=bukgold, fill=bukbg, line width=1.5pt, minimum size=2.8cm, rotate=45] at (\corner) {};
+              \node[regular polygon, regular polygon sides=4, draw=bukgold, line width=1.5pt, minimum size=2.8cm] at (\corner) {};
+              
+              % Nucleo centrale dell'angolo
+              \node[circle, draw=bukgold, fill=bukbg, line width=1pt, minimum size=1.2cm] at (\corner) {};
+              \node[diamond, fill=bukgold, minimum size=0.6cm] at (\corner) {};
+          }
+
+          % 5. FREGI SUI PUNTI MEDI DEI LATI
+          % Calcolo vettoriale per trovare l'esatta metà di ogni lato della cornice.
+          \coordinate (TopMid) at ($(A)!0.5!(B)$);
+          \coordinate (BotMid) at ($(D)!0.5!(C)$);
+          \coordinate (LeftMid) at ($(A)!0.5!(D)$);
+          \coordinate (RightMid) at ($(B)!0.5!(C)$);
+          
+          \foreach \midpt in {TopMid, BotMid, LeftMid, RightMid} {
+              \node[circle, fill=bukbg, minimum size=1.5cm] at (\midpt) {};
+              \node[diamond, draw=bukgold, fill=bukbg, line width=1.5pt, minimum size=1.4cm] at (\midpt) {};
+              \node[diamond, fill=bukgold, minimum size=0.5cm] at (\midpt) {};
+          }
+
+          % 6. IMPAGINAZIONE DEL TESTO
+          % Il testo non usa più i margini di LaTeX, ma viene posizionato in un unico
+          % nodo centrato esattamente al centro fisico della pagina (current page.center).
+          \node[align=center, text width=14cm] at (current page.center) {
+              
+              {\Large \textsc{BUK Edizioni}}\\[2cm]
+              
+              % Fregio divisorio superiore esteso
+              \tikz{
+                  \draw[bukgold, line width=1.2pt] (0,0) -- (8,0) 
+                  node[midway, fill=bukbg, draw=bukgold, diamond, minimum size=12pt, inner sep=0pt]{}
+                  node[pos=0.15, fill=bukgold, circle, minimum size=5pt, inner sep=0pt]{}
+                  node[pos=0.85, fill=bukgold, circle, minimum size=5pt, inner sep=0pt]{};
+              }\\[3cm]
+              
+              {\Huge \textbf{Appunti di Analisi Numerica}}\\[2.5cm]
+              
+              {\LARGE \textit{Marco De Zan}}\\[4cm]
+              
+              % Fregio divisorio inferiore contratto
+              \tikz{
+                  \draw[bukgold, line width=1.2pt] (0,0) -- (4,0) 
+                  node[midway, fill=bukgold, diamond, minimum size=8pt, inner sep=0pt]{};
+              }\\[1.5cm]
+              
+              {\Large \textit{\today}}
+          };
+          
+      \end{tikzpicture}
+  \end{titlepage}
+  \clearpage
+  % ────────────────────────────────────────────────────────────────────────────
+  % ────────────────────────────────────────────────────────────────────────────
+
+  \tableofcontents
+
+  \mainmatter
+
+  \include{Sezioni/Equazioni_non_lineari}
+  \include{Sezioni/Sistemi_lineari}
+  \include{Sezioni/Equazioni_differenziali}
+  \include{Sezioni/Interpolazione}
+  \include{Sezioni/Integrazione_numerica}
+  \include{Sezioni/Strumenti_Matlab}
+  \include{Sezioni/Simulazioni}
+
+\end{document}

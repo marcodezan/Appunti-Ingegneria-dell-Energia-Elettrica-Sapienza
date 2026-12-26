@@ -1,0 +1,310 @@
+% =====================================================================
+%  preambolo.tex -- Idraulica applicata, appunti delle lezioni
+%  Caricato da appunti_idraulica_applicata.tex con \input{preambolo}.
+%  Tutto cio' che serve a piu' di una lezione va qui, non nei capitoli.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 1. Pagina, lingua e caratteri
+% ---------------------------------------------------------------------
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}     % righe grigie sottili nelle tabelle del formulario
+\usepackage{capt-of}      % \captionof: figure dentro i riquadri (che non possono contenere float)
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% Intestazioni: titolo della lezione a sinistra, pagina a destra
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename\ \thechapter. #1}{}}
+
+% Le lezioni sono capitoli: "Lezione 1", "Lezione 2", ...
+\addto\captionsitalian{\renewcommand{\chaptername}{Lezione}}
+
+% ---------------------------------------------------------------------
+% 2. Matematica e unita' di misura
+% ---------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+% m^(1/3): con \tothe{1/3} siunitx stamperebbe l'esponente come 0,333...
+\DeclareSIUnit\metreterzo{\ensuremath{\mathrm{m}^{1/3}}}
+\sisetup{
+  output-decimal-marker = {,},
+  exponent-product      = \cdot,
+  per-mode              = symbol,
+  group-separator       = {\,},
+  group-minimum-digits  = 4,
+  group-digits          = integer,
+  range-phrase          = {\,--\,},
+  list-final-separator  = { e },
+  list-pair-separator   = { e },
+}
+\numberwithin{equation}{chapter}
+
+% ---------------------------------------------------------------------
+% 3. Macro di notazione (vedi la tabella in CLAUDE.md)
+% ---------------------------------------------------------------------
+\newcommand{\Rey}{\mathrm{Re}}                 % numero di Reynolds
+\newcommand{\hL}{h_{\mathrm{L}}}               % perdita di carico
+\newcommand{\LE}{L_{\mathrm{E}}}               % lunghezza d'ingresso
+\newcommand{\fPT}{f_{\mathrm{PT}}}             % f di moto pienamente turbolento
+\newcommand{\eps}{\varepsilon}                 % scabrezza assoluta
+\newcommand{\Rh}{\mathcal{R}}                 % raggio idraulico (R calligrafica, come la riluttanza; dal 12/12)
+\newcommand{\epsD}{\varepsilon/D}              % scabrezza relativa
+\newcommand{\dif}{\mathop{}\!\mathrm{d}}       % differenziale
+\newcommand{\media}[1]{\overline{#1}}          % media temporale
+\newcommand{\fluct}[1]{#1'}                    % fluttuazione turbolenta
+\newcommand{\carico}[1]{z_{#1}+\frac{p_{#1}}{\gamma}+\frac{V_{#1}^{2}}{2g}} % carico totale H della sezione #1
+
+% Struttura delle spiegazioni (dal 4/12, scelta di Marco):
+%   \obiettivo{...} apre una derivazione dicendo dove si vuole arrivare
+%                   e riparte da 1 con la numerazione dei passi;
+%   \passo{titolo}  apre un passo numerato ("Passo 2 -- titolo."), testo di seguito.
+\newcounter{passo}
+\newcommand{\obiettivo}[1]{\par\medskip\noindent\setcounter{passo}{0}%
+  {\color{colLam}\bfseries Obiettivo:}\enspace #1\par\medskip}
+\newcommand{\passo}[1]{\par\smallskip\noindent\stepcounter{passo}%
+  {\bfseries Passo~\thepasso\ -- #1.}\enspace\ignorespaces}
+
+% ---------------------------------------------------------------------
+% 4. Figure: TikZ e pgfplots, con stili riutilizzabili
+% ---------------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing,decorations.markings,calc,positioning,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+% Colori comuni
+\definecolor{acqua}{RGB}{214,232,248}      % riempimento del fluido
+\definecolor{acquascura}{RGB}{90,140,200}  % pelo libero, getti
+\definecolor{olio}{RGB}{240,226,180}       % riempimento per fluidi diversi dall'acqua
+\definecolor{colLam}{RGB}{31,78,140}       % curve "laminare" e piezometrica
+\definecolor{colTur}{RGB}{178,34,34}       % curve "turbolento" e carichi totali
+\definecolor{colQuota}{RGB}{90,90,90}      % quote e annotazioni
+\definecolor{colTinta}{RGB}{200,60,140}    % colorante dell'esperimento di Reynolds
+
+\tikzset{
+  % --- linee base
+  parete/.style      = {line width=1.2pt, line cap=round, line join=round},
+  condotta/.style    = {parete},
+  fluido/.style      = {fill=acqua, draw=none},
+  asse/.style        = {draw=gray!70, thin, dash dot},
+  flusso/.style      = {-{Stealth[length=2.6mm]}, thick},
+  quota/.style       = {{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, thin, colQuota},
+  freccia/.style     = {-{Latex[length=1.8mm]}, thin, colQuota},
+  richiamo/.style    = {thin, colQuota},
+  etichetta/.style   = {font=\small, text=colQuota},
+  sezione/.style     = {circle, fill=black, inner sep=0pt, minimum size=3.2pt},
+  pelolibero/.style  = {draw=acquascura, thick},
+  % --- linee dei carichi
+  lineacarichi/.style = {draw=colTur, thick, dashed},
+  piezometrica/.style = {draw=colLam, thick, dash dot},
+  % --- serbatoio: pareti spesse, fondo e pareti come una sola spezzata
+  serbatoio/.style   = {parete},
+  % --- parete scabra (asperita') e traiettorie
+  scabra/.style      = {decorate, decoration={random steps, segment length=2.2mm, amplitude=0.9mm}},
+  traiettoria/.style = {-{Stealth[length=2.2mm]}, thick, colTur},
+  % --- equazione della quantita' di moto: forze, spinte, volume di controllo
+  forza/.style       = {-{Latex[length=2.2mm]}, thick},
+  spinta/.style      = {-{Latex[length=2.6mm]}, very thick, colTur},
+  volumecontrollo/.style = {draw=colQuota, dashed, thin},
+  % --- pic: triangolino del pelo libero (punta sulla superficie)
+  pics/pelo/.style = {code={
+      \draw[acquascura, thin, fill=white] (0,0) -- (-0.11,0.19) -- (0.11,0.19) -- cycle;}},
+  % --- pic: linea di riferimento z = 0 con tratteggio (argomento: lunghezza)
+  pics/riferimento/.style = {code={
+      \fill[pattern=north east lines, pattern color=gray!70] (0,0) rectangle (#1,-0.18);
+      \draw[thick] (0,0) -- (#1,0);}},
+  % --- pic: manometro (bulbo con lancetta) sopra un punto della condotta
+  pics/manometro/.style = {code={
+      \draw[thick] (0,0) -- (0,0.35);
+      \draw[thick, fill=white] (0,0.55) circle (0.2);
+      \draw[-{Stealth[length=1mm]}] (0,0.55) -- (0.11,0.68);}},
+  % --- pic: piezometro (tubicino aperto con menisco; argomento: altezza del liquido)
+  pics/piezometro/.style = {code={
+      \fill[acqua] (-0.06,0) rectangle (0.06,#1);
+      \draw[thin] (-0.06,0) -- (-0.06,#1+0.4) (0.06,0) -- (0.06,#1+0.4);
+      \draw[acquascura, thick] (-0.06,#1) -- (0.06,#1);}},
+  % --- pic: pompa (cerchio con triangolo nel verso del moto)
+  pics/pompa/.style = {code={
+      \draw[thick, fill=white] (0,0) circle (0.3);
+      \fill (0.22,0) -- (-0.12,0.17) -- (-0.12,-0.17) -- cycle;}},
+  % --- pic: turbina (cerchio con triangolo controcorrente)
+  pics/turbina/.style = {code={
+      \draw[thick, fill=white] (0,0) circle (0.3);
+      \fill (-0.22,0) -- (0.12,0.17) -- (0.12,-0.17) -- cycle;}},
+  % --- pic: valvola (farfallino) su una condotta orizzontale
+  pics/valvola/.style = {code={
+      \draw[thick, fill=white] (-0.2,-0.15) -- (0.2,0.15) -- (0.2,-0.15) -- (-0.2,0.15) -- cycle;
+      \draw[thick] (0,0) -- (0,0.3) (-0.12,0.3) -- (0.12,0.3);}},
+  % --- pic: tratto di condotta "in prospettiva" (args: lunghezza, raggio)
+  pics/cilindro/.style 2 args = {code={
+      \fill[acqua] (0,-#2) rectangle (#1,#2);
+      \draw[parete] (0,#2) -- (#1,#2) (0,-#2) -- (#1,-#2);
+      \draw[thick, fill=acqua!60!gray!40] (0,0) ellipse ({0.28*#2} and #2);}},
+}
+
+% Grafici pgfplots
+\pgfplotsset{
+  grafico/.style = {
+    axis lines = left, axis line style = {-{Stealth[length=2mm]}},
+    tick label style = {font=\footnotesize}, label style = {font=\small},
+    every axis plot/.append style = {line join=round}},
+  laminare/.style    = {colLam, thick},
+  turbolento/.style  = {colTur, thick},
+  segnale/.style     = {black, thin, no marks, smooth},
+  valoremedio/.style = {colTur, thick, dashed},
+  moody/.style       = {black, thin, no marks, smooth},
+  confinePT/.style   = {colLam, thick, dashed, no marks, smooth},
+  lettura/.style     = {only marks, mark=*, mark size=1.8pt, colTur},
+}
+
+% ---------------------------------------------------------------------
+% 5. Codice: listings, stile matlab
+% ---------------------------------------------------------------------
+\usepackage{listings}
+\lstdefinestyle{matlab}{
+  language=Matlab, basicstyle=\ttfamily\small, keywordstyle=\color{colLam}\bfseries,
+  commentstyle=\color{green!40!black}\itshape, stringstyle=\color{colTur},
+  numbers=left, numberstyle=\tiny\color{gray}, frame=single, rulecolor=\color{gray!50},
+  breaklines=true, columns=fullflexible, keepspaces=true, showstringspaces=false,
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1,
+}
+
+% ---------------------------------------------------------------------
+% 6. Riferimenti incrociati
+% ---------------------------------------------------------------------
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle  = {Idraulica applicata -- Appunti delle lezioni},
+  pdfauthor = {Marco},
+  colorlinks = true, linkcolor = colLam, urlcolor = colLam, citecolor = colLam,
+}
+\usepackage[italian,nameinlink,noabbrev]{cleveref}
+\crefname{figure}{figura}{figure}
+\Crefname{figure}{Figura}{Figure}
+\crefname{table}{tabella}{tabelle}
+\Crefname{table}{Tabella}{Tabelle}
+\crefname{equation}{equazione}{equazioni}
+
+% ---------------------------------------------------------------------
+% 7. Intestazione delle lezioni
+%    \lezione{<data>}{<argomento>} apre il capitolo di una lezione.
+% ---------------------------------------------------------------------
+%    Il titolo (anche nell'indice e nelle intestazioni) e' "<data> -- <argomento>",
+%    con la data senza l'anno e l'argomento breve: \lezione{28 ottobre}{Equazioni di Eulero}.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\normalfont\large\scshape\chaptertitlename\ \thechapter}
+  {6pt}
+  {\LARGE}
+  [\vspace{6pt}\titlerule]
+\titlespacing*{\chapter}{0pt}{10pt}{28pt}
+\newcommand{\lezione}[2]{%
+  \chapter{#1 -- #2}%
+}
+
+% ---------------------------------------------------------------------
+% 8. Riquadri (tcolorbox)
+%    Numerati per capitolo: definizione, risultato, esempio.
+%    Non numerati: osservazione, professore, esame, nota, correzione, daverificare.
+%    Tutti indivisibili tranne gli esempi (lunghi), che si spezzano tra le pagine;
+%    per spezzare un altro riquadro lungo: \begin{nota}[breakable] ... \end{nota}.
+%    Uso: \begin{definizione}[label=l1125:def:scabrezza]{Titolo} ... \end{definizione}
+% ---------------------------------------------------------------------
+\usepackage[skins,breakable]{tcolorbox}
+
+\definecolor{cDef}{RGB}{31,78,140}     % definizione
+\definecolor{cRis}{RGB}{28,110,70}     % risultato
+\definecolor{cEs}{RGB}{75,85,100}      % esempio
+\definecolor{cOss}{RGB}{170,120,20}    % osservazione
+\definecolor{cProf}{RGB}{105,60,140}   % professoressa (riquadro "professore")
+\definecolor{cEsame}{RGB}{170,30,40}   % esame
+\definecolor{cNota}{RGB}{110,110,110}  % nota (aggiunte mie)
+\definecolor{cCorr}{RGB}{205,95,20}    % correzione rispetto agli appunti
+\definecolor{cVer}{RGB}{190,30,30}     % da verificare
+
+\tcbset{
+  riquadro/.style = {
+    enhanced, unbreakable, sharp corners, boxrule=0pt, leftrule=2.5pt,
+    colback=#1!5, colframe=#1, colbacktitle=#1!14, coltitle=#1!60!black,
+    fonttitle=\small\bfseries, toptitle=1.5pt, bottomtitle=1.5pt,
+    left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=10pt, after skip=10pt,
+    parbox=false, before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}}},
+}
+
+\newtcolorbox[auto counter, number within=chapter, crefname={definizione}{definizioni}, Crefname={Definizione}{Definizioni}]
+  {definizione}[2][]{riquadro=cDef, title={Definizione \thetcbcounter: #2}, #1}
+\newtcolorbox[auto counter, number within=chapter, crefname={risultato}{risultati}, Crefname={Risultato}{Risultati}]
+  {risultato}[2][]{riquadro=cRis, title={Risultato \thetcbcounter: #2}, #1}
+\newtcolorbox[auto counter, number within=chapter, crefname={esempio}{esempi}, Crefname={Esempio}{Esempi}]
+  {esempio}[2][]{riquadro=cEs, breakable, title={Esempio \thetcbcounter: #2}, #1}
+\newtcolorbox{osservazione}[1][]{riquadro=cOss, title={Osservazione}, #1}
+\newtcolorbox{professore}[1][]{riquadro=cProf, title={Dalla professoressa}, fontupper=\itshape, #1}
+\newtcolorbox{esame}[1][]{riquadro=cEsame, title={Indicazione d'esame}, #1}
+\newtcolorbox{nota}[1][]{riquadro=cNota, title={Nota (aggiunta mia, non detta a lezione)}, fontupper=\small, #1}
+\newtcolorbox{correzione}[2][]{riquadro=cCorr, title={Correzione rispetto agli appunti (#2)}, #1}
+\newtcolorbox{daverificare}[1][]{riquadro=cVer, title={Da verificare}, boxrule=0pt, leftrule=0pt,
+  borderline={0.8pt}{0pt}{cVer, dashed}, #1}
+
+% ---------------------------------------------------------------------
+% 8b. Esercizi: consegna condivisa tra capitolo e raccolta finale (dal 7/12)
+%    La consegna di ogni esercizio, in quest'ordine (Marco, 7/12): \dati, \richiesta,
+%    disegno pulito (senza punti, volumi di controllo, forze: solo cio' che si darebbe
+%    al compito), \risultati{...}
+%    sta in esercizi/<MMGG>-<nome>.tex e viene caricata due volte:
+%    nel capitolo, dentro l'esempio, seguita dallo svolgimento:
+%      \begin{esempio}[label=l1126:es:serbatoi]{titolo}
+%        \consegna{1126-serbatoi}
+%        \svolgimento  <disegno annotato, Strategia, passi>
+%      \end{esempio}
+%    e nella raccolta finale (capitoli/raccolta-esercizi.tex):
+%      \esercizio{l1126:es:serbatoi}{titolo}{1126-serbatoi}{26 novembre}
+%    Nel file della consegna: \conslabel{...} al posto di \label (nella raccolta
+%    non scrive l'etichetta), \dati, \richiesta, \risultati{...} (stampato solo
+%    nella raccolta).
+% ---------------------------------------------------------------------
+\newif\ifraccolta
+\newcommand{\consegna}[1]{\input{esercizi/#1}}
+\newcommand{\conslabel}[1]{\ifraccolta\else\label{#1}\fi}
+\newcommand{\dati}{\par\noindent\textbf{Dati.}\enspace\ignorespaces}
+\newcommand{\richiesta}{\par\noindent\textbf{Richiesta.}\enspace\ignorespaces}
+\newcommand{\risultati}[1]{\ifraccolta\par\noindent\textbf{Risultati.}\enspace #1\par\fi}
+\newcommand{\svolgimento}{\par\medskip\noindent{\color{cEs}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\bfseries Svolgimento}\par\nobreak\smallskip}
+\newtcolorbox[auto counter, number within=chapter, crefname={esercizio}{esercizi}, Crefname={Esercizio}{Esercizi}]
+  {esercizioraccolta}[2][]{riquadro=cEs, breakable, title={Esercizio \thetcbcounter: #2}, #1}
+\newcommand{\esercizio}[4]{%
+  \begin{esercizioraccolta}{#2}
+  \consegna{#3}
+  \par\smallskip\noindent\textit{Svolto nell'\cref{#1}, lezione del #4, pagina~\pageref{#1}.}
+  \end{esercizioraccolta}}
+
+% ---------------------------------------------------------------------
+% 9. Varie
+% ---------------------------------------------------------------------
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+% Pagine di soli float allineate in alto invece che centrate
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 1fil}
+\makeatother

@@ -1,0 +1,80 @@
+% =====================================================================
+%  Idraulica applicata -- Appunti delle lezioni (A.A. 2026/27)
+%  Compilazione:  latexmk -pdf appunti_idraulica_applicata.tex
+% =====================================================================
+\documentclass[a4paper,11pt,oneside]{book}
+\input{preambolo}
+
+% Dati del frontespizio
+\newcommand{\docente}{\textit{(nome del docente da inserire)}}
+\newcommand{\annoaccademico}{2026/27}
+
+\begin{document}
+
+\frontmatter
+\pagenumbering{Alph}% evita ancore di pagina duplicate tra frontespizio e indice
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\scshape\large Sapienza Università di Roma\par}
+  \vspace{4pt}
+  {\large Corso di laurea in Ingegneria dell'Energia Elettrica\par}
+  \vspace{3.5cm}
+  {\Huge\bfseries Idraulica applicata\par}
+  \vspace{10pt}
+  {\Large Appunti delle lezioni\par}
+  \vspace{2.5cm}
+  {\large Docente: \docente\par}
+  \vspace{10pt}
+  {\large Marco De Zan\par}
+  \vfill
+  \begin{minipage}{0.82\textwidth}
+    \centering\small
+    Questi sono gli appunti personali di Marco De Zan, realizzati con Claude a partire dalle registrazioni delle lezioni e dagli appunti presi in classe. Non sono materiale ufficiale e non sono stati approvati dalla docente.
+  \end{minipage}\par
+  \vspace{1.5cm}
+  {\large Anno accademico \annoaccademico\par}
+  \vspace{4pt}
+  {\small\color{colQuota}Ultima compilazione: \today\par}
+  \vspace{1cm}
+\end{titlepage}
+\pagenumbering{roman}
+
+\tableofcontents
+
+\mainmatter
+
+% ---------------------------------------------------------------------
+% Lezioni, in ordine di data. Ogni lezione e' un file capitoli/AAAA-MM-GG.tex
+% e si aggiunge con una riga come questa, sotto l'ultima presente:
+%   \begingroup\input{capitoli/AAAA-MM-GG}\endgroup
+% ---------------------------------------------------------------------
+\begingroup\input{capitoli/2026-09-24}\endgroup
+\begingroup\input{capitoli/2026-09-30}\endgroup
+\begingroup\input{capitoli/2026-10-01}\endgroup
+\begingroup\input{capitoli/2026-10-07}\endgroup
+\begingroup\input{capitoli/2026-10-08}\endgroup
+\begingroup\input{capitoli/2026-10-14}\endgroup
+\begingroup\input{capitoli/2026-10-15}\endgroup
+\begingroup\input{capitoli/2026-10-21}\endgroup
+\begingroup\input{capitoli/2026-10-22}\endgroup
+\begingroup\input{capitoli/2026-10-28}\endgroup
+\begingroup\input{capitoli/2026-11-04}\endgroup
+\begingroup\input{capitoli/2026-11-11}\endgroup
+\begingroup\input{capitoli/2026-11-12}\endgroup
+\begingroup\input{capitoli/2026-11-18}\endgroup
+\begingroup\input{capitoli/2026-11-19}\endgroup
+\begingroup\input{capitoli/2026-11-25}\endgroup
+\begingroup\input{capitoli/2026-11-26}\endgroup
+\begingroup\input{capitoli/2026-12-02}\endgroup
+\begingroup\input{capitoli/2026-12-03}\endgroup
+\begingroup\input{capitoli/2026-12-10}\endgroup
+\begingroup\input{capitoli/2026-12-16}\endgroup
+% <-- inserire qui le lezioni successive, in ordine di data
+
+% Raccolta finale degli esercizi (appendice): resta sempre in fondo.
+\appendix
+\begingroup\input{capitoli/formulario}\endgroup
+\begingroup\input{capitoli/raccolta-esercizi}\endgroup
+
+\end{document}
