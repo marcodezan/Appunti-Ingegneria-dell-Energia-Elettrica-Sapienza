@@ -59,7 +59,7 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 \renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{2.9em}}
 \renewcommand*{\l@subsection}{\@dottedtocline{2}{4.4em}{3.4em}}
 \makeatother
-\tableofcontents
+{\setlength{\parskip}{0pt}\tableofcontents}
 
 % ================================================================== lezioni
 % Ogni lezione e' in capitoli/AAAA-MM-GG.tex. Il gruppo rende locali le
@@ -70,10 +70,6 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 \begingroup\input{capitoli/pre_02}\endgroup
 \begingroup\input{capitoli/pre_03}\endgroup
 \begingroup\input{capitoli/pre_04}\endgroup
-% Dal capitolo dei diodi in poi le figure sono fissate con [H] accanto alla
-% spiegazione. \needspace favorirebbe interruzioni anche a meta' pagina, quindi
-% da qui si usa la versione esatta, che va a capo solo se manca davvero lo spazio.
-\renewcommand{\needspace}[1]{\Needspace*{#1}}
 \begingroup\input{capitoli/pre_05}\endgroup
 \begingroup\input{capitoli/pre_06}\endgroup
 \begingroup\input{capitoli/2026-10-29}\endgroup

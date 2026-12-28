@@ -26,7 +26,7 @@
 
 Anche con i bipolari si incontra la degenerazione d'emettitore, come accade per il MOSFET con la resistenza di source. Il circuito è quello di figura~\ref{l1210:fig:degenere}, lo stesso della figura~\ref{l1209:fig:pol} della lezione precedente.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.4,2.8) node[npn](Q){};
@@ -109,7 +109,7 @@ Verificata la regione attiva, dalla corrente di collettore nel punto di lavoro s
 
 Per tener conto anche della resistenza d'uscita, il professore sostituisce al transistor il modello che negli appunti si chiama ``modello a T'' (figura~\ref{l1209:fig:pithevenin}), con $r_\pi$ tra base ed emettitore e, tra emettitore e collettore, il generatore di tensione $\mu v_{be}$ in serie a $r_o$, con il negativo dal lato del collettore. La ragione è la stessa che il 26 novembre aveva portato all'equivalente di Thévenin per il source comune con resistenza di source (figura~\ref{l1126:fig:ro}), perché con il generatore di tensione in serie a $r_o$ il circuito d'uscita diventa una maglia sola, da scrivere «senza tante acrobazie». Il circuito per piccoli segnali è quello di figura~\ref{l1210:fig:t}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) to[V, invert, l=$v_{bb}$] (0,2.8) to[R, l=$R_B$, i>_=$i_b$] (2.4,2.8) to[R, l_=$r_\pi$, v^>=$v_{be}$] (2.4,1.2);
@@ -174,7 +174,7 @@ Fin qui il conto è semplice, ma le due maglie non si separano. Negli appunti la
 
 Con $r_o = \infty$ il transistor si rappresenta con il modello a $\pi$, e il circuito è quello di figura~\ref{l1210:fig:pi}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) to[V, invert, l=$v_{bb}$] (0,2.8) to[R, l=$R_B$, i>_=$i_b$] (2.4,2.8) to[R, l_=$r_\pi$, v^>=$v_{be}$] (2.4,1.2);
@@ -298,7 +298,7 @@ Negli appunti, accanto a $A_v \simeq -5$, c'è una domanda su quanto pesi l'appr
 
 La coppia differenziale si realizza anche con i bipolari (figura~\ref{l1210:fig:diff}), e il circuito è estremamente simile a quello studiato con i MOSFET il 30 novembre (figura~\ref{l1130:fig:cella}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.82, transform shape]
     \draw (2.6,2.0) node[npn](T1){};
@@ -423,7 +423,7 @@ e $V_{C2}$ ha raggiunto il suo valore massimo.
 
 I risultati si riportano in funzione di $V_1 - V_2$ (figura~\ref{l1210:fig:caratteristiche}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
 \begin{tikzpicture}
   \begin{axis}[width=12.5cm, height=5.6cm, axis x line=bottom, axis y line=middle,
@@ -447,7 +447,7 @@ I risultati si riportano in funzione di $V_1 - V_2$ (figura~\ref{l1210:fig:carat
 
 Le tensioni dei collettori si incrociano nell'origine, dove $V_1 = V_2$, e si raccordano ai livelli $V_{CC}$ e $V_{CC} - R_C\alpha\Iq$. L'uscita va da $-R_C\alpha\Iq$ a $R_C\alpha\Iq$ passando per lo zero (figura~\ref{l1210:fig:uscita}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
 \begin{tikzpicture}
   \begin{axis}[width=12.5cm, height=5.6cm, axis lines=middle,
@@ -487,7 +487,7 @@ Il raccordo tra i tratti orizzontali si potrebbe scrivere analiticamente con le 
 
 Il circuito per piccoli segnali è quello di figura~\ref{l1210:fig:diffps}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     % ingressi
@@ -558,7 +558,7 @@ Il guadagno differenziale è la pendenza della caratteristica nell'origine, calc
 \end{equation}
 Con $v_c = 0$ la~\eqref{l1210:eq:ve} dà $v_e = 0$. Il nodo degli emettitori ha allora un potenziale costante e, nel modello per piccoli segnali, è a massa. $R_E$ sparisce e le due metà del circuito diventano indipendenti (figura~\ref{l1210:fig:mezzo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (-0.6,0) -- (11.0,0);
@@ -623,7 +623,7 @@ Le correnti dei due generatori scorrono nei rispettivi $R_C$ dalla massa verso i
 
 Lo specchio di corrente parte da un transistor con il collettore collegato alla base (figura~\ref{l1210:fig:diodo}\,(a)), che si dice \emph{collegato a diodo}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -679,7 +679,7 @@ che è più di quanto serve per uscire dalla saturazione (\SI{0.2}{V}). Il trans
 
 Se alla base di questo transistor, $T_1$, si collega la base di un secondo transistor uguale, $T_2$, con l'emettitore anch'esso a massa, si ottiene lo specchio di corrente di figura~\ref{l1210:fig:specchio}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) node[npn, xscale=-1](T1){};

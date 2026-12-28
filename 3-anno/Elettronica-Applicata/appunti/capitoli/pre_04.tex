@@ -65,7 +65,7 @@ e per capire che cosa fa una rete basta guardare la sua funzione di trasferiment
 
 Le funzioni di trasferimento più interessanti sono di tre tipi (figura~\ref{p04:fig:ideali}). Il \emph{passa-basso} (in inglese \emph{low-pass}, L.P.) lascia passare le frequenze fino a $f_1$ e ferma le altre. Il \emph{passa-alto} (\emph{high-pass}, H.P.) fa il contrario, e lascia passare quelle da $f_2$ in su. Il \emph{passa-banda} ferma tutto, tranne ciò che sta fra $f_1$ e $f_2$. In ciascuno il modulo vale 1 nella banda che passa e 0 altrove, e il passaggio dall'uno all'altro valore è netto. Il modulo di $H(f)$ è una funzione pari, quindi ogni banda compare anche alle frequenze negative.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{ideale/.style={onda, width=5.2cm, height=1.9cm, xmin=-3.3, xmax=3.4, ymin=0, ymax=1.5, xlabel={$f$}, ylabel={$|H(f)|$},
     ylabel style={at={(axis cs:0,1.5)}}, xlabel style={at={(axis cs:3.4,0)}}}}
@@ -128,7 +128,7 @@ Si prenda un treno di impulsi di altezza $A$, che resta alto per metà del perio
 Nello spettro ogni coseno diventa una coppia di righe alte la metà della sua ampiezza. Alla riga del valor medio, alta $A/2$, seguono quelle in $\pm f_0$, alte $A/\pi$, e poi quelle in $\pm 3f_0$, tre volte più basse. Le armoniche pari mancano.%
 \footnote{Negli appunti gli assi dello spettro sono vuoti, e qui le righe sono calcolate. L'etichetta è $|X(f)|$, quindi sono disegnate in modulo, mentre nella figura~\ref{p03:fig:treno} hanno il loro segno.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -167,7 +167,7 @@ Nello spettro ogni coseno diventa una coppia di righe alte la metà della sua am
 Il segnale entra ora in ciascuno dei tre filtri (figura~\ref{p04:fig:uscite}). Le uscite si trovano senza integrali, perché basta tenere i termini della~\eqref{p04:eq:treno} che cadono nella banda e cancellare gli altri.%
 \footnote{I filtri degli appunti hanno solo il modulo. Qui la loro fase è nulla. Con una fase proporzionale alla frequenza le uscite avrebbero la stessa forma, e sarebbero soltanto in ritardo.}
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{
     filtro/.style={onda, width=5cm, height=2.5cm, xmin=-6.3, xmax=6.6, ymin=0, ymax=1.45, xlabel={$f$}, ylabel={$|H(f)|$},
@@ -279,7 +279,7 @@ Un filtro ideale non si può costruire. La risposta impulsiva è l'antitrasforma
 
 Il passa-basso più semplice è formato da un resistore e da un condensatore (figura~\ref{p04:fig:rc}). L'ingresso è applicato alla serie dei due, e l'uscita si prende ai capi del condensatore.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.2) -- (0.8,2.2) to[R, l=$R$, o-o] (2.7,2.2) -- (4.9,2.2) node[ocirc]{};
@@ -344,7 +344,7 @@ Oltre la frequenza di taglio il modulo è circa $f_1/f$. Prendendo i logaritmi s
 
 L'asse verticale passa per $\log f = 0$, cioè per $f = \SI{1}{\hertz}$. Alla sua sinistra ci sono le frequenze fra 0 e \SI{1}{\hertz}, mentre quelle negative non compaiono e $f=0$ è infinitamente lontana.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -402,7 +402,7 @@ e qui c'è un solo condensatore.
 
 La fase va da 0 a $-90^\circ$ e nella frequenza di taglio vale $-45^\circ$ (figura~\ref{p04:fig:fase}). Il segno meno indica che la sinusoide in uscita è in ritardo su quella in ingresso. Quasi tutta la variazione avviene nelle due decadi intorno a $f_1$. A $f_1/10$ la fase è ancora $-\ang{5.7}$, a $10f_1$ è già $-\ang{84.3}$, per cui nel disegno rapido la si prende nulla prima di $f_1/10$ e pari a $-90^\circ$ dopo $10f_1$. A un decimo della frequenza di taglio il modulo vale \num{0.995} e non mostra ancora niente. La fase risente del taglio una decade prima.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[onda, width=8cm, height=3cm, xmin=-1.1, xmax=4.7, ymin=-105, ymax=28, xlabel={$\log f$}, ylabel={$\varphi$},
@@ -439,7 +439,7 @@ Il ruolo della frequenza di taglio lo ha ora $f_1$, che corrisponde alla pulsazi
 \footnote{Negli appunti sull'asse delle frequenze è segnato $1/\sqrt{LC}$, che è la pulsazione. Nel capitolo del 14 dicembre la stessa frequenza si chiama $f_0$, si veda la~\eqref{l1214:eq:f0}. Qui $f_0$ è già la frequenza del segnale periodico.}
 Molto al di sotto di $f_1$ il modulo è circa 1. Molto al di sopra è circa $(f_1/f)^2$ e scende come $1/f^2$, con una pendenza doppia rispetto a prima. A $10f_1$ l'uscita è già ridotta a un centesimo, mentre con il filtro RC era un decimo.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.38\textwidth}
     \centering
@@ -527,7 +527,7 @@ Il filtro di \emph{Bessel} dà il miglior comportamento in fase. Fino a $f_1$, e
 \footnote{Nello schizzo la fase di Bessel è una retta e quella di Butterworth una S che la attraversa. Le due curve hanno però scale diverse, perché la prima è una retta se la frequenza è in scala lineare e la seconda ha quella forma in scala logaritmica. Con la stessa scala, lo stesso ordine e lo stesso taglio partono insieme da 0, tendono entrambe a $-450^\circ$ e non si incrociano.}
 Il modulo invece scende piano, e a $2f_1$ vale ancora \num{0.20}.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{fam/.style={onda, width=5.9cm, height=2.5cm, xmin=0, xmax=2.7, ymin=0, ymax=1.4, xlabel={$f$}, ylabel={$|H(f)|$},
     xtick={1}, xticklabels={$f_1$},
@@ -620,7 +620,7 @@ Il decibel è nato per confrontare due potenze, $P_1$ e $P_2$,
   \left(\frac{P_2}{P_1}\right)_{\!\mathrm{dB}} = 10\log_{10}\frac{P_2}{P_1} .
   \label{p04:eq:dBpotenze}
 \end{equation}
-\begin{figure}[!t]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[onda, width=8.6cm, height=3.7cm, xmin=-1.1, xmax=4.7, ymin=-50, ymax=13, xlabel={$\log f$}, ylabel={$|H(f)|_{\mathrm{dB}}$},
@@ -671,7 +671,7 @@ Il filtro LC, che scende come $1/f^2$, perde \SI{40}{dB} per decade.
 Con i decibel i prodotti diventano somme, e questo è comodo quando più stadi sono in cascata. I tre amplificatori della figura~\ref{p04:fig:catena} hanno guadagni 10, 100 e 2, e la catena guadagna $10\cdot100\cdot2 = 2000$. Se sono guadagni di potenza, in decibel valgono 10, 20 e 3, e il totale è \SI{33}{dB}. Se sono guadagni di tensione valgono il doppio, 20, 40 e 6, e il totale è \SI{66}{dB}.%
 \footnote{Negli appunti le due righe sono una sotto l'altra, ma sono due letture alternative dello stesso schema. I valori sono arrotondati. Un fattore 2 vale \SI{3.01}{dB} in potenza e \SI{6.02}{dB} in tensione.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[font=\small]
     \draw[thick] (-0.3,0) -- (1.2,0);
@@ -702,7 +702,7 @@ La delta di Dirac ha uno spettro costante, detto anche \emph{spettro bianco}, co
 un altro pettine. Nel tempo e in frequenza si vede la stessa figura, ma i due passi sono uno l'inverso dell'altro. Più le delta sono fitte nel tempo, più le righe sono lontane.%
 \footnote{Negli appunti le righe non hanno un valore e sono disegnate con altezze diverse, mentre sono tutte uguali.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -772,7 +772,7 @@ Il segnale sia \emph{limitato in banda}, cioè con uno spettro nullo per $|f| > 
 \end{equation}
 Lo spettro del segnale campionato è formato da infinite \emph{repliche} dello spettro di partenza, tutte uguali, centrate nei multipli di $1/T_s$ (figura~\ref{p04:fig:repliche}).
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}{\textwidth}
     \centering
@@ -822,7 +822,7 @@ Campionando sembra di buttare via quasi tutto il segnale, e invece dai soli camp
 Se i campioni sono troppo radi le repliche si avvicinano, e quando $1/T_s < 2f_1$ si sovrappongono (figura~\ref{p04:fig:aliasing}\,(a)). Nelle zone comuni i loro valori si sommano, e nessun filtro può più separarli. Nel segnale filtrato si trovano così frequenze indesiderate, che appartengono alle repliche vicine. Questo disturbo si chiama \emph{aliasing}.%
 \footnote{Nello schizzo anche la replica di sinistra è centrata in $1/T_s$, senza il segno meno, e la somma delle parti sovrapposte non è disegnata.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.49\textwidth}
     \centering
@@ -895,7 +895,7 @@ Cosa succede a un segnale quando cambiano le caratteristiche del filtro? Si pren
 Il filtro è un RC con frequenza di taglio $f_1$.%
 \footnote{Negli appunti il filtro è disegnato ideale, ma le uscite hanno salite e code esponenziali, che sono quelle di un RC. Con un filtro ideale sarebbero simmetriche e comincerebbero prima dell'impulso. Qui si sono tenute le uscite, e le bande sono scelte in modo da ottenerle. Rispetto allo schizzo quelle dei due filtri più lenti sono più strette.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.4\textwidth}
     \centering

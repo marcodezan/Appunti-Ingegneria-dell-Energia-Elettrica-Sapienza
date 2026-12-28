@@ -35,7 +35,7 @@
 
 Un segnale fisico, che sia una temperatura, un suono o una pressione, per essere elaborato deve prima diventare una tensione. Se ne occupa un trasduttore, che converte il segnale fisico in segnale elettrico. La tensione che ne esce attraversa un blocco di elaborazione, dove può essere amplificata, combinata con altre o filtrata, e un secondo trasduttore la riporta nel mondo fisico (figura~\ref{p01:fig:catena}). I blocchi hanno bisogno di una sorgente di alimentazione, perché l'energia del segnale d'uscita non viene da quello d'ingresso.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \node[blocco] (t1) at (0,0) {trasduttore};
@@ -52,7 +52,7 @@ Un segnale fisico, che sia una temperatura, un suono o una pressione, per essere
       \draw[-{Stealth[length=1.6mm]}] (-0.1,0) -- (1.7,0) node[below, font=\scriptsize]{$t$};
       \draw[blu, thick, domain=0:1.45, samples=120, smooth] plot (\x,{0.5+0.22*sin(250*\x)+0.09*sin(2300*\x)});
     \end{scope}
-    \begin{scope}[shift={(7.35,-1.75)}]
+    \begin{scope}[shift={(7.35,0.45)}]
       \draw[-{Stealth[length=1.6mm]}] (0,-0.1) -- (0,1.3) node[right, font=\scriptsize]{$V$};
       \draw[-{Stealth[length=1.6mm]}] (-0.1,0) -- (1.7,0) node[below, font=\scriptsize]{$t$};
       \draw[blu, thick, domain=0:1.45, samples=60, smooth] plot (\x,{0.6+0.4*sin(250*\x)});
@@ -72,7 +72,7 @@ Questo capitolo riguarda il blocco centrale, e in particolare il componente con 
 
 Il simbolo dell'amplificatore è un triangolo con un ingresso e un'uscita (figura~\ref{p01:fig:simboli}\,(a)). Una tensione però è sempre una differenza di potenziale fra due punti, e il triangolo con due soli fili non dice quali. Disegnandolo per esteso, l'ingresso ha due morsetti, segnati $+$ e $-$, e anche l'uscita è una tensione fra due morsetti (figura~\ref{p01:fig:simboli}\,(b)). Chi fa allora da riferimento per il potenziale? Di solito si sceglie un nodo comune a tutto il circuito, la \emph{massa}, e si misurano rispetto a esso sia la tensione d'ingresso sia quella d'uscita (figura~\ref{p01:fig:simboli}\,(c)). Con questa convenzione un solo filo basta di nuovo a indicare una tensione.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.28\textwidth}
     \centering
@@ -130,7 +130,7 @@ e ignorare tutto il resto. Quello che dovrebbe ignorare è la parte che i due in
   \label{p01:eq:modi}
 \end{equation}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp, noinv input up](A){};
@@ -170,7 +170,7 @@ Il modo comune è spesso un disturbo. Due fili che corrono vicini raccolgono pi�
 
 L'amplificatore operazionale è un amplificatore differenziale con le caratteristiche spinte all'estremo. Per studiarlo si applicano agli ingressi le due componenti separate, come nella figura~\ref{p01:fig:ideale}. Il generatore $V_c$ solleva entrambi gli ingressi della stessa quantità, e i due generatori da $V_d/2$ ne portano uno più in alto e l'altro più in basso.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp, noinv input up](A){};
@@ -208,7 +208,7 @@ Tutti i circuiti di questo capitolo si risolvono con le due regole che ne seguon
 
 Nel circuito della figura~\ref{p01:fig:invertente} l'ingresso $+$ è a massa. Per la seconda regola anche l'ingresso $-$ sta a zero volt, pur non essendo collegato a massa da nessun filo, e per questo si dice che è una \emph{massa virtuale}.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \stadioinv{R, l=$R_1$, i>_=$I_1$}{R, l=$R_2$, i>_=$I_2$}{$V_1$}
@@ -250,7 +250,7 @@ La massa virtuale rende semplice aggiungere un secondo ingresso. Si collega al n
   I_3 = \frac{V_3 - V^-}{R_3} = \frac{V_3}{R_3} .
 \end{equation}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp](A){};
@@ -302,7 +302,7 @@ Se la seconda tensione cambia segno, $V_3 = \SI{-1}{\volt}$, le correnti sono $V
 
 Nell'invertente la resistenza d'ingresso trasforma la tensione in corrente, e l'elemento di retroazione trasforma la corrente di nuovo in tensione. Nulla obbliga questo secondo elemento a essere una resistenza. Mettendo al suo posto un condensatore (figura~\ref{p01:fig:integratore}\,(a)), la corrente $I_2 = I_1 = V_1/R_1$ va a caricarlo.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.49\textwidth}
     \centering
@@ -356,7 +356,7 @@ Resta da stabilire il valore iniziale. Un condensatore conserva memoria di tutta
 \]
 cioè di un volt ogni millisecondo (figura~\ref{p01:fig:rampa}).
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=7.2cm, height=4.8cm, axis lines=middle, xmin=-3, xmax=9, ymin=-7.5, ymax=2.5,
@@ -405,7 +405,7 @@ In retroazione lo attraversa la corrente $I = V_1/R$, imposta come sempre dalla 
 \end{equation}
 ed è proporzionale al logaritmo dell'ingresso, purché $V_1$ sia positiva.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -461,7 +461,7 @@ Un bipolo con questa legge è il diodo, che si studia più avanti. La sua $I_0$ 
 
 Se il condensatore in retroazione integra, spostandolo all'ingresso ci si aspetta l'operazione inversa. Il circuito è quello della figura~\ref{p01:fig:derivatore}\,(a), e il suo studio è stato lasciato come esercizio per casa. Si può ottenere un derivatore anche dall'integratore, sostituendo il condensatore con un induttore (figura~\ref{p01:fig:derivatore}\,(b)), ma con gli operazionali gli induttori si usano poco.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.49\textwidth}
     \centering
@@ -503,7 +503,7 @@ La resistenza d'uscita di un operazionale ideale è nulla, quindi il blocco evid
 \end{equation}
 Due inversioni si annullano e il guadagno complessivo è positivo.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.92, transform shape]
     \fill[sabbia] (-5.0,-1.95) rectangle (1.95,2.3);
@@ -541,7 +541,7 @@ Un guadagno positivo si ottiene anche con un solo operazionale, applicando il se
   \label{p01:eq:partitore}
 \end{equation}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.47\textwidth}
     \centering
@@ -598,7 +598,7 @@ che arriva dall'uscita attraverso $R_2$. Da $V_o - V_1 = R_2 I_2$ si ricava
 
 Se nella~\eqref{p01:eq:noninv} si toglie $R_1$ e si riduce $R_2$ a un filo, il guadagno diventa uno e l'uscita ripete l'ingresso (figura~\ref{p01:fig:buffer}). Il circuito si chiama \emph{buffer}. Perché usarlo, quando due semplici fili darebbero anch'essi $V_o = V_1$?
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp, noinv input up](A){};
@@ -630,7 +630,7 @@ Si prenda una sorgente da \SI{1}{\volt} con resistenza interna di \SI{10}{\kilo\
 
 Un operazionale da solo amplifica già la differenza fra i suoi ingressi, ma con un guadagno infinito. Per avere una differenza moltiplicata per un numero scelto da noi si usano insieme i due ingressi, come nella figura~\ref{p01:fig:differenziale}. La tensione $V_1$ segue la strada dell'invertente, $V_2$ quella del non invertente, ridotta prima dal partitore $R_3$, $R_4$.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp](A){};
@@ -690,7 +690,7 @@ Se la condizione sui rapporti non è rispettata esattamente, due ingressi uguali
 
 Dopo il differenziale è stato assegnato per casa un esercizio sulle reti lineari, senza operazionali, quello della figura~\ref{p01:fig:esercizio}\,(a). I dati sono $V_1 = \SI{6}{\volt}$, $V_2 = \SI{4}{\volt}$, $R_1 = R_2 = \SI{20}{\kilo\ohm}$, $R_3 = \SI{89}{\kilo\ohm}$, $R_4 = \SI{1}{\kilo\ohm}$. Negli appunti è svolto fino a trovare la tensione del nodo $N$, la corrente in $R_2$ e la tensione su $R_4$.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -771,7 +771,7 @@ Il bilancio al nodo conferma i conti. In $R_1$ scorrono $(\SI{6}{\volt}-\SI{0.9}
 
 Si torni a una sorgente reale, con la sua resistenza interna. Collegata a un invertente (figura~\ref{p01:fig:rs}\,(a)), questa resistenza si trova in serie a $R_1$ e si somma a essa, abbassando il guadagno di una quantità che di solito non si conosce. Il rimedio è già stato visto, perché con un buffer (figura~\ref{p01:fig:rs}\,(b)) nella sorgente non scorre corrente e la sua resistenza non ha effetto. Il differenziale ha lo stesso difetto dell'invertente (figura~\ref{p01:fig:rs}\,(c)), perché la corrente che attraversa $R_1$ e $R_3$ viene dalla sorgente e la resistenza interna si aggiunge a esse.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.35\textwidth}
     \centering
@@ -828,7 +828,7 @@ Si torni a una sorgente reale, con la sua resistenza interna. Collegata a un inv
 
 La cura è la stessa, un buffer su ciascun ingresso (figura~\ref{p01:fig:due-buffer}). Il circuito che ne risulta funziona, ma richiede ancora che $R_4/R_3 = R_2/R_1$. Per cambiare il guadagno bisogna quindi modificare due resistenze insieme, tenendo uguali i due rapporti. Da questa scomodità nasce l'amplificatore da strumentazione, in inglese \emph{instrumentation amplifier}.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,1.6) node[op amp, noinv input up](U){};
@@ -860,7 +860,7 @@ La cura è la stessa, un buffer su ciascun ingresso (figura~\ref{p01:fig:due-buf
 
 I due buffer si sostituiscono con due non invertenti, le cui reti di retroazione non finiscono a massa e sono unite fra loro dalla resistenza $R_5$ (figura~\ref{p01:fig:strum}\,(a)). Le sorgenti restano collegate agli ingressi $+$, quindi non erogano corrente.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.39\textwidth}
     \centering
@@ -963,7 +963,7 @@ Un segnale di modo comune non fa scorrere corrente in $R_5$. Il primo stadio lo 
 
 L'ultimo circuito è un invertente in cui la resistenza di retroazione è sostituita da tre resistenze disposte a T (figura~\ref{p01:fig:retet}). Lo si risolve seguendo la corrente dalla sorgente all'uscita, un nodo alla volta.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[op amp](A){};

@@ -30,7 +30,7 @@
 
 La lezione del 26 novembre si era chiusa con lo schema della porta CMOS (figura~\ref{l1126:fig:cmos}), rimandandone lo studio. CMOS sta per \emph{complementary MOS}: il circuito contiene un MOS a canale P verso l'alimentazione e un MOS a canale N verso massa, con i gate collegati all'ingresso e i drain all'uscita (figura~\ref{l1202:fig:cmos}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (2,3.0) node[pmos](P){};
@@ -60,7 +60,7 @@ La lezione del 26 novembre si era chiusa con lo schema della porta CMOS (figura~
 
 Siamo nel mondo digitale. Come si è visto nella lezione del 26 novembre, le tensioni in gioco sono scelte in modo che i transistor passino dallo spegnimento al triodo, e la tensione d'ingresso assume due soli valori, bassa ($V_{in} = 0$) e alta ($V_{in} = V_{CC}$). La tensione applicata al gate seleziona la caratteristica di ciascun transistor (figura~\ref{l1202:fig:carcmos}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{
     cmos/.style={width=4.7cm, height=4.6cm, axis lines=left, xmin=0, xmax=5.9,
@@ -159,7 +159,7 @@ La potenza si dissipa nel transitorio. I due punti di lavoro descrivono che cosa
 
 Se si rappresentano le grandezze nel tempo si ottiene la figura~\ref{l1202:fig:transitorio}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=9cm, height=3.4cm, axis lines=left, xmin=0, xmax=4.2, ymin=0, ymax=6.2,
@@ -205,7 +205,7 @@ Con l'invertitore CMOS si chiude la lunga storia dei transistor a effetto di cam
 
 Il MOSFET non è l'unico transistor disponibile. Un altro tipo, popolarissimo in passato e oggi un po' meno, ma che trova ancora applicazione, è il \emph{transistor bipolare}, o BJT (\emph{bipolar junction transistor}). Il suo simbolo è quello di figura~\ref{l1202:fig:simboli}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,0) node[npn](Q){};
@@ -254,7 +254,7 @@ Le sigle NPN e PNP ricordano il diodo, e in effetti nel transistor bipolare ci s
 
 Si consideri prima il caso in cui le due giunzioni sono lontane, cioè la base è lunga (figura~\ref{l1202:fig:baselunga}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=1cm, y=1cm]
     \fill[regN] (0,2.2) rectangle (2.5,3.4);
@@ -291,7 +291,7 @@ e più grande è la tensione, più grande è la corrente. Gli elettroni diffondo
 
 Le cose cambiano se lo spessore della base si riduce al punto che la condizione di concentrazione nulla imposta dalla giunzione inversa interviene prima che gli elettroni iniettati dall'emettitore si siano esauriti. Con la base corta (figura~\ref{l1202:fig:basecorta}) il profilo degli elettroni nella base, che si può rappresentare con buona approssimazione come rettilineo, va dal valore imposto dalla giunzione diretta a zero sulla giunzione inversa.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[x=1cm, y=1cm]
     % sezione
@@ -356,7 +356,7 @@ dove $\beta$ è il guadagno di corrente del transistor. Dalla~\eqref{l1202:eq:co
 \end{equation}
 Se nella base si inserisce un generatore di corrente che impone $I_B$ (figura~\ref{l1202:fig:comando}), si fissa anche la corrente di collettore, che, se il transistor è in questo regime di funzionamento, vale $\beta I_B$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) node[npn](Q){};
@@ -402,7 +402,7 @@ Il professore mostrerà un'altra volta l'andamento dei portatori quando il trans
 
 Le caratteristiche d'uscita del bipolare hanno l'aspetto solito (figura~\ref{l1202:fig:uscita}): in ordinata la corrente di collettore $I_C$, in ascissa la tensione tra i due elettrodi di potenza, che stavolta è $V_{CE}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=8.5cm, height=5.2cm, axis lines=left, xmin=0, xmax=10.5, ymin=0, ymax=4.3,
@@ -435,7 +435,7 @@ Per mandare a zero la corrente di base basta $V_{BE} = 0$. Se si vuole semplific
 
 Nella regione in cui fa il generatore di corrente, il bipolare ne è un'ottima approssimazione. Il modello per grandi segnali è quello di figura~\ref{l1202:fig:modelli}\,(a): tra base ed emettitore un diodo, tra collettore ed emettitore un generatore di corrente controllato.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.42\textwidth}
     \centering
@@ -469,7 +469,7 @@ Il fattore $\beta$ dipende dalla geometria del transistor, da quanto è spesso l
 
 La corrente di collettore si può allora rappresentare in due modi (figura~\ref{l1202:fig:trasferimento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{tre/.style={width=5.0cm, height=4.4cm, axis lines=left, ymin=0,
       xtick=\empty, ytick=\empty, clip=false,
@@ -556,7 +556,7 @@ Se nella base si impone una corrente maggiore di quella che il circuito esterno 
 
 Si consideri il circuito di figura~\ref{l1202:fig:retta}\,(a), con l'alimentazione $V_{CC}$, la resistenza $R_C$ sul collettore e un generatore di corrente che impone $I_B$ nella base.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -637,7 +637,7 @@ un valore leggermente più piccolo di $\Isc$, perché l'intersezione non è sull
 
 Il primo esempio con i bipolari riguarda il circuito di figura~\ref{l1202:fig:esempio}\,(a), con la base polarizzata da un partitore.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -779,7 +779,7 @@ Il vantaggio è che questo conto è così facile che lo può fare anche un sasso
 
 La scatoletta più semplice somma due bit $A$ e $B$ e ha due uscite: la somma $S$ (\emph{sum}) e il riporto $C$ (\emph{carry}). Si chiama \emph{mezzo sommatore} (\emph{half adder}), perché non prevede la possibilità di ricevere un riporto in ingresso. Se bisogna gestire anche quello, gli ingressi diventano tre, $A$, $B$ e il riporto $C_{n-1}$ generato dalla colonna precedente, e la scatoletta è il \emph{sommatore completo} (\emph{full adder}, figura~\ref{l1202:fig:blocchi}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \node[blocco, minimum width=2.4cm] (ha) at (0,0) {half adder};
@@ -829,7 +829,7 @@ Il riporto vale 1 solo se $A$ e $B$ valgono entrambi 1:
 \end{equation}
 cioè il riporto si genera con un AND. Nella logica RTL della lezione del 26 novembre la porta più vicina è la NAND, con i due transistor in serie collegati alle due linee d'ingresso (figura~\ref{l1202:fig:rtl}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.45\textwidth}
     \centering
@@ -876,7 +876,7 @@ La somma è un po' più complicata: vale 1 se $A$ vale 1 e $B$ vale 0, oppure se
 \end{equation}
 La rete corrispondente si disegna a partire dai due conduttori collegati ai generatori di $A$ e di $B$ (figura~\ref{l1202:fig:ha}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,3.4) node[above]{$A$} -- (0,-1.6);
@@ -933,7 +933,7 @@ Ciascuna di queste tabelle si può rappresentare con una catena di AND, OR e NOT
 \end{equation}
 Servono tre linee d'ingresso e quattro AND a tre ingressi, che confluiscono in un OR a quattro ingressi (figura~\ref{l1202:fig:fa}); i dettagli, ha detto il professore, sono elementari.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (-0.4,4.0) node[above]{$A$} -- (-0.4,-2.9);
@@ -981,7 +981,7 @@ Si risparmia una porta logica, perché uno degli AND sparisce, e un altro non è
 
 Fin qui si sono sommati due soli bit. In un computer, dove le informazioni viaggiano su 64 bit, da qualche parte nel processore ci sono dei registri che contengono i due numeri, con i bit da $A_0$ ad $A_{63}$ e da $B_0$ a $B_{63}$ (figura~\ref{l1202:fig:ripple}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=1cm, y=1cm]
     \tikzset{blocco/.append style={minimum width=2cm}}

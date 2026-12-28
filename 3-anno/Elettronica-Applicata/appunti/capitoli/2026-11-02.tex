@@ -23,7 +23,7 @@ nanometro come in un reticolo, i due elettroni non possono occupare
 esattamente lo stesso livello: uno si sistema un pelino sopra, l'altro un
 pelino sotto (figura~\ref{sc:fig:bande}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.95]
   \draw[asse] (-0.6,0) -- (-0.6,3.4) node[above]{$E$};
@@ -73,20 +73,20 @@ Per descrivere un numero così grande di livelli si usa la \emph{densità degli
 stati} $N(E)$, cioè il numero di stati disponibili per l'elettrone a una data
 energia (figura~\ref{sc:fig:dos}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[asse] (0,0) -- (4.2,0) node[right]{$N(E)$};
   \draw[asse] (0,0) -- (0,4.2) node[above]{$E$};
   \draw[very thick,arancio,domain=0:1.6,samples=40,smooth]
      plot ({1.6*sqrt(\x)},{2.6+\x});
-  \draw[very thick,blu,domain=0:1.6,samples=40,smooth]
+  \draw[very thick,blu,domain=0:1.5,samples=40,smooth]
      plot ({1.6*sqrt(\x)},{1.5-\x});
   \draw[dashed,grigio] (0,2.6) -- (3.6,2.6) node[right,etich]{$\Ec$};
   \draw[dashed,grigio] (0,1.5) -- (3.6,1.5) node[right,etich]{$\Ev$};
   \draw[<->,thick,rosso] (-0.35,1.5) -- node[left,etich]{$\Eg$} (-0.35,2.6);
-  \node[etich,arancio] at (2.7,3.85) {banda di conduzione};
-  \node[etich,blu] at (2.7,0.25) {banda di valenza};
+  \node[etich,arancio,anchor=west] at (2.1,3.95) {banda di conduzione};
+  \node[etich,blu,anchor=west] at (1.95,0.4) {banda di valenza};
 \end{tikzpicture}
 \caption{Densità degli stati $N(E)$ nei semiconduttori: due bande separate
 dall'energy gap.}
@@ -122,7 +122,7 @@ occupato, disegnata nella figura~\ref{sc:fig:FD}, è
   \label{sc:eq:FD}
 \end{equation}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=6.4cm,height=6.2cm,axis lines=left,
@@ -180,7 +180,7 @@ della probabilità di occupazione per la densità degli stati,
 La curva che ne risulta ha una forma \emph{a naso} (figura~\ref{sc:fig:naso}): la coda dell'esponenziale moltiplicata per la
 parabola della banda.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[yscale=1,xscale=1]
   \def\Ecc{2.6}\def\Evv{1.4}\def\EFF{2.0}\def\kk{0.13}
@@ -260,7 +260,7 @@ il passaggio di un elettrone.
 L'energy gap non va confuso con l'\emph{energia di ionizzazione}, che è molto
 più grande (figura~\ref{sc:fig:ionizzazione}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[asse] (0,0) -- (0,4.4) node[above]{$E$};
@@ -303,7 +303,7 @@ valore non è negli appunti: va controllato.
 In un materiale drogato con fosforo (tipo N) ci sono, poco sotto $\Ec$, i
 livelli legati agli elettroni del fosforo, che si staccano con poca energia (figura~\ref{sc:fig:drogati}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \def\kk{0.14}
@@ -369,7 +369,7 @@ più in basso, tra il livello del fosforo e $\Ec$.
 Il professore ha proposto un paragone con una bottiglia riempita per metà
 d'acqua, dove il potenziale in gioco è quello gravitazionale (figura~\ref{sc:fig:bottiglie}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.85]
   % bottiglia tonda agitata
@@ -426,7 +426,7 @@ diverse a sinistra e a destra.
 La stessa descrizione permette di distinguere tre tipi di materiale in base
 alla struttura delle bande (figura~\ref{sc:fig:materiali}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.9]
   \foreach \xs/\Ecc/\Evv/\lab in {0/1.8/2.3/{conduttore\\bande sovrapposte},
@@ -486,7 +486,7 @@ la propria scala.
 Quando li si mette a contatto, i livelli devono raccordarsi, e il raccordo
 parte dal livello di ionizzazione, non dalle bande (figura~\ref{sc:fig:AB}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[asse] (-0.5,0) -- (-0.5,4.2) node[above]{$E$};
@@ -569,7 +569,7 @@ Considerando il problema unidimensionale, lungo la coordinata $x$, la densità
 di carica $\rho(x)$ è negativa nel tratto di regione svuotata nel lato P e
 positiva nel tratto nel lato N (figura~\ref{sc:fig:giunzione}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.25,yscale=1]
   \def\xp{1.2}\def\xn{1.8}
@@ -644,7 +644,7 @@ circuito, le cariche si ridistribuiscono e tutto torna neutro.
 
 Il motivo è che anche i contatti metallici formano potenziali di contatto (figura~\ref{sc:fig:contatti}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[thick,fill=arancio!25] (-2.6,0) rectangle (-1.4,1.2) node[midway,etich]{rame};
@@ -697,7 +697,7 @@ del portatore; per l'elettrone la carica è negativa, quindi il gradino di
 potenziale di figura~\ref{sc:fig:giunzione} diventa, in energia, una discesa
 andando dal lato P al lato N (figura~\ref{sc:fig:bandePN}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.25,yscale=1.15]
   % s(x): raccordo liscio tra -1 e 1
@@ -788,7 +788,7 @@ lasciata in sospeso: dopo aver raddrizzato una forma d'onda, se serve una
 tensione continua, quale circuito tra quelli visti si può usare? La risposta è
 un diodo Zener.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}[scale=0.95,transform shape]
   \draw (0,0) to[sV,l=$v_s$] (0,3)

@@ -23,7 +23,7 @@
 
 La lezione si apre con un riepilogo di quanto si è visto finora sulla polarizzazione del bipolare, applicato al circuito di figura~\ref{l1209:fig:pol}: un transistor NPN con la resistenza $R_C$ verso l'alimentazione, una resistenza $R_E$ tra l'emettitore e la massa e la base pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.4,2.8) node[npn](Q){};
@@ -95,6 +95,7 @@ La relazione $I_E = I_C + I_B$ è sempre vera, ma non c'è più il legame di dir
 
 A differenza dell'inseguitore, questo circuito va in saturazione abbastanza facilmente. La base stabilisce un valore di corrente $I_B$, che il transistor moltiplica per $\beta$, e bisogna solo sperare che $V_{CC}$ sia abbastanza alta da non far cadere su $R_C$ (e su $R_E$) tutta la tensione, spingendo $V_{CE}$ verso zero. Il collettore comune, invece, si manda in saturazione con difficoltà: serve una tensione di base superiore a $V_{CC}$, come si è visto il 3 dicembre con la~\eqref{l1203:eq:satcc}.
 
+\Needspace*{10\baselineskip}
 \section{Il modello per piccoli segnali del bipolare}
 \label{l1209:sec:modello}
 % ==================================================================
@@ -105,7 +106,7 @@ Il prossimo argomento è il modello per piccoli segnali del transistor bipolare,
 
 L'impostazione è sempre la stessa (figura~\ref{l1209:fig:segnale}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.4,3.0) node[npn](Q){};
@@ -140,7 +141,7 @@ Nella~\eqref{l1209:eq:ictot} c'è una sottigliezza. Per la parte di segnale il v
 
 La differenza tra i due si vede guardando la corrente di collettore in funzione della corrente di base su molti ordini di grandezza, dai nanoampere agli ampere (figura~\ref{l1209:fig:beta}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=9cm, height=6.2cm, axis lines=left, xmin=-11.3, xmax=-1.6, ymin=-10, ymax=0.6,
@@ -185,7 +186,7 @@ La prima parentesi è la legge di Kirchhoff scritta per le sole tensioni e corre
 
 La tensione $V_{BE0}$ è costante, fissata dalla polarizzazione; $v_{be}$ invece no. La caratteristica d'ingresso è quella di un diodo, con il suo andamento esponenziale, e non la si può forzare in verticale come nel modello per grandi segnali (figura~\ref{l1209:fig:esponenziali}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=5.8cm, height=5cm, axis lines=left, xmin=0, xmax=0.95, ymin=0, ymax=5.5,
@@ -220,7 +221,7 @@ In uscita c'è un generatore di corrente controllato, il cui valore dipende da $
 
 Accanto al generatore c'è la resistenza d'uscita $r_o$, che descrive l'effetto Early (figura~\ref{l1209:fig:pi}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -252,7 +253,7 @@ Accanto al generatore c'è la resistenza d'uscita $r_o$, che descrive l'effetto 
 
 Anche se l'origine fisica è molto diversa da quella del MOSFET, il bipolare finisce per comportarsi allo stesso modo: i tratti delle caratteristiche d'uscita che si erano descritti come a corrente costante hanno una pendenza, e i loro prolungamenti si incontrano tutti nello stesso punto dell'asse delle ascisse, $-V_A$ (figura~\ref{l1209:fig:early}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=9cm, height=5.6cm, axis lines=middle, xmin=-3.5, xmax=5.6, ymin=0, ymax=5.6,
@@ -300,7 +301,7 @@ La derivata della corrente di collettore rispetto a $V_{CE}$, calcolata nel punt
 
 Per completare il quadro bisogna ridisegnare la caratteristica d'ingresso, questa volta per la corrente di collettore (figura~\ref{l1209:fig:espcollettore}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=5.8cm, height=5cm, axis lines=left, xmin=0, xmax=0.95, ymin=0, ymax=5.5,
@@ -373,7 +374,7 @@ Queste definizioni ripetono ciò che si è visto per il MOSFET; cambiano solo le
 
 Anche per il bipolare, come per il MOSFET, si può definire un modello alternativo. Negli appunti è disegnato con il titolo ``modello a T'' (figura~\ref{l1209:fig:pithevenin}): all'ingresso resta $r_\pi$, mentre tra collettore ed emettitore c'è un generatore di tensione comandato in serie a $r_o$, con il negativo dal lato del collettore.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.66, transform shape]
     \draw (0,2.4) node[ocirc]{} node[left]{$B$} -- (1.1,2.4) to[R, l_=$r_\pi$, v^>=$v_{be}$] (1.1,0);
@@ -402,7 +403,7 @@ Il professore ha precisato a che cosa serve: se si vuole tener conto della resis
 
 Scelto il punto di lavoro e ricavati da questo i parametri per piccolo segnale secondo le~\eqref{l1209:eq:parametri}, il modello si sostituisce nel circuito di figura~\ref{l1209:fig:segnale}. L'emettitore è a massa. Tra collettore e massa ci sono il generatore di corrente e, in parallelo, la resistenza $r_o$; dalla parte della base c'è il generatore di segnale $v_{bb}$, con in serie le resistenze $R_B$ e $r_\pi$. Il collettore è collegato alla resistenza $R_C$, che dall'altra parte ha un generatore di tensione costante: nel mondo dei piccoli segnali è un cortocircuito, e quindi $R_C$ va a massa e si ritrova in parallelo a $r_o$ (figura~\ref{l1209:fig:ceps}), come si sapeva dalle lezioni precedenti.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) to[V, invert, l=$v_{bb}$] (0,2.6) to[R, l=$R_B$, i>_=$i_b$] (2.4,2.6) to[R, l_=$r_\pi$] (2.4,0);
@@ -465,7 +466,7 @@ Le due espressioni coincidono, perché $g_m r_\pi = h_{fe}$ per la~\eqref{l1209:
 \label{l1209:sec:esercizio}
 % ==================================================================
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.6,3.0) node[npn](Q){};
@@ -536,7 +537,7 @@ Se non è data la tensione di Early, vuol dire che la resistenza d'uscita non in
 
 Dopo la pausa si torna al collettore comune del 3 dicembre (figura~\ref{l1209:fig:cc}\,(a)): il collettore è collegato all'alimentazione, sull'emettitore c'è la resistenza $R_S$ verso massa, e la base è pilotata dal generatore di segnale $v_{bb}$ in serie alla polarizzazione $V_{BB0}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.4\textwidth}
     \centering
@@ -576,7 +577,7 @@ Si suppone di aver studiato il circuito e verificato che il transistor è in reg
 
 Il circuito si può ridisegnare come nella figura~\ref{l1209:fig:ccrid}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) to[V, invert, l=$v_{bb}$] (0,3.4) -- (1.4,3.4) to[R, l=$r_\pi$, v_=$v_{be}$] (1.4,1.8) -- (5.4,1.8);
@@ -675,7 +676,7 @@ molto simile alla precedente. La condizione da considerare è che il termine $(R
 
 L'ultima parte della lezione torna all'elettronica digitale, con il metodo per semplificare il sommatore annunciato il 3 dicembre. Il sommatore a 64 bit della lezione del 2 dicembre (figura~\ref{l1202:fig:ripple}) risolveva il problema di sommare due numeri in un certo tempo, ma era una rete complessissima, formata da 64 sommatori. Qui ci si accontenta di un solo sommatore completo e di tre registri a scorrimento (figura~\ref{l1209:fig:seriale}): il registro $A$ contiene uno degli addendi, il registro $B$ l'altro, e nel registro $S$ alla fine si troverà la somma.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[x=1cm, y=1cm]
     % registri degli addendi

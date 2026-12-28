@@ -22,7 +22,7 @@
 
 La cella differenziale è uno degli ultimi circuiti con i MOSFET che si studiano nel corso. È lo stadio che si trova all'ingresso dell'amplificatore operazionale, e permette di ottenere un segnale proporzionale alla differenza tra due segnali. Ridotto all'essenziale è il circuito di figura~\ref{l1130:fig:cella}\,(a): due MOSFET con i source uniti, collegati a un generatore di corrente $\Iq$ che ha in parallelo una resistenza $R_E$, e due carichi $R_D$ sui drain.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.70\textwidth}
     \centering
@@ -203,7 +203,7 @@ $V_{D2}$ è massima e $V_{D1}$ è minima, quindi
 
 I risultati si riportano su un piano cartesiano con $V_1 - V_2$ in ascissa. Nella figura~\ref{l1130:fig:grafici}\,(a) ci sono le tensioni dei drain: per $V_1 = V_2$ le due curve si incrociano a $V_{DD} - R_D\Iq/2$; a destra, quando tutta la corrente è in $T_1$, $V_{D2}$ arriva a $V_{DD}$ e $V_{D1}$ scende a $V_{DD} - R_D\Iq$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -295,7 +295,7 @@ Il punto $V_1 = V_2$ è anche quello in cui il circuito lavora quasi sempre. Se 
 
 Il circuito per piccoli segnali è quello di figura~\ref{l1130:fig:piccoli}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     % ingressi
@@ -406,7 +406,7 @@ e il guadagno di modo differenza si ottiene imponendo che la tensione di modo co
 
 Con $v_c = 0$ la~\eqref{l1130:eq:vs-somma} dà $v_s = 0$, perché $v_s$ dipende solo da $v_c$. Un nodo che non subisce variazioni sta a potenziale costante, e per i piccoli segnali si può collegare a massa: il circuito diventa quello di figura~\ref{l1130:fig:semplice}, in cui $R_E$ è sparita e le due metà non si influenzano più.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.1,3.0) to[cI, l_=$g_m v_{gs1}$] (4.1,1.2) -- (6.5,1.2);
@@ -481,7 +481,7 @@ che si annulla per $v_c = 0$, come si era usato. La~\eqref{l1130:eq:vs-finale} d
 
 La parte sui MOSFET si chiude con un circuito utile nelle applicazioni. Come si è visto il 12 novembre, il MOSFET può bloccare una $V_{DS}$ positiva, ma quando $V_{DS}$ è negativa e arriva a $-V_\gamma$ il diodo di body comincia a far scorrere una corrente non controllata (figura~\ref{l1130:fig:mos-interruttore}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.60\textwidth}
     \centering
@@ -523,7 +523,7 @@ Per molte applicazioni basta lavorare nel primo quadrante. Se però si ha a che 
 
 La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che hanno i source in comune.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (3.0,4.2) node[nmos](T2){};

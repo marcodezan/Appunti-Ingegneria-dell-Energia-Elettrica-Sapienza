@@ -29,7 +29,7 @@ Un diodo conduce o non conduce secondo la tensione che il circuito gli impone, e
 
 Nel modello con la soglia, dopo $V_\gamma$ la caratteristica sale in verticale (sezione~\ref{p05:sec:modelli}), come se la corrente potesse crescere senza limite a tensione costante. Un diodo vero ha anche una piccola resistenza $r_d$, che si disegna in serie alla giunzione (figura~\ref{l1105:fig:diodo}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.27\textwidth}
     \centering
@@ -94,7 +94,7 @@ Lo strato in più si paga con una resistenza serie più alta, perché la corrent
 
 Il \emph{transistor} è un componente a tre terminali. La corrente principale scorre fra il terminale di potenza e quello di riferimento, e il terzo terminale, quello di controllo, stabilisce quanta ne passa (figura~\ref{l1105:fig:simbolo}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.27\textwidth}
     \centering
@@ -169,7 +169,7 @@ Può sembrare strano che la sorgente degli elettroni sia il terminale da cui la 
 
 Prendendo il source come riferimento, le tensioni da scegliere sono due, $V_{GS}$ e $V_{DS}$. Teniamo ferma $V_{DS}$ a un valore $V_{DS1}$ piccolo e facciamo crescere $V_{GS}$ (figura~\ref{l1105:fig:ohmica}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, V_t = 2 V, V_DS1 = 0,4 V, V_GS1 = 6 V, V_GS2 = 4 V
   \begin{subfigure}[b]{0.42\textwidth}
@@ -236,7 +236,7 @@ La condizione su $V_{DS}$ delimita la \emph{zona ohmica}. Se $V_{DS}$ cresce anc
 
 In zona ohmica il transistor, insieme al generatore che fissa $V_{GS}$, equivale dunque a un bipolo formato da una sola resistenza. Nella figura~\ref{l1105:fig:bipolo} è la parte racchiusa fra le due linee tratteggiate, e ciò che sta a sinistra è il circuito esterno.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (5,1.35) node[nmos, arrowmos] (M) {};
@@ -260,7 +260,7 @@ Se $R_{DS}$ è molto più piccola delle altre resistenze si può semplificare an
 
 Nel circuito della figura~\ref{l1105:fig:circuito} ci sono due maglie.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (4.2,1.75) node[nmos, arrowmos] (M) {};
@@ -302,7 +302,7 @@ La tensione che resta sul transistor è $V_{DS} = R_{DS}\,I_D \simeq \SI{0.12}{\
 
 Il punto di lavoro si può trovare anche per via grafica (figura~\ref{l1105:fig:carico}\,(a)), come si è fatto con il diodo (sezione~\ref{p05:sec:carico}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -368,7 +368,7 @@ Nei due esempi si è usata $R_{DS}$ prima di sapere se il transistor fosse davve
 
 L'andamento completo della corrente al crescere di $V_{DS}$ è quello della figura~\ref{l1105:fig:caratteristica}\,(a).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, V_t = 2 V; stessa scala verticale nei due grafici
   \begin{subfigure}[b]{0.56\textwidth}
@@ -459,7 +459,7 @@ La zona ohmica è la parte del triodo con $V_{DS} \ll V_{GS}-V_t$, dove $I_D \si
 
 Il transistor visto finora è un MOSFET a canale N, o NMOS, e il suo funzionamento è basato sul trasporto di elettroni. Esiste anche il MOSFET a canale P, o PMOS, in cui a muoversi sono le lacune. Nel simbolo del PMOS il source sta in alto e la freccia punta verso il canale (figura~\ref{l1105:fig:np}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.35\textwidth}
     \centering
@@ -513,7 +513,7 @@ Molti testi, fra cui quello di Sedra e Smith, lasciano il fattore $\tfrac12$ fuo
 
 Si parte da un blocco di silicio drogato P, il \emph{substrato} o \emph{body}. In superficie si ricavano due zone drogate N, il source e il drain, e il tratto di silicio che le separa è il \emph{canale} (figura~\ref{l1105:fig:struttura}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.47\textwidth}
     \centering
@@ -580,7 +580,7 @@ Finché $V_{GS}$ è minore di $V_t$ la resistenza $R_{DS}$ è infinita, perché 
 
 Mettiamo in corto anche gate e source, in modo che sia $V_{GS} = 0$, e applichiamo una $V_{DS}$ positiva. Il canale non c'è, ma le due zone N formano con il substrato P due giunzioni, e quindi due diodi con l'anodo in comune nel substrato (figura~\ref{l1105:fig:spento}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -648,7 +648,7 @@ Dentro il MOSFET c'è quindi un diodo, con l'anodo sul source e il catodo sul dr
 
 Il gate e il substrato, con l'ossido in mezzo, sono le due armature di un condensatore (figura~\ref{l1105:fig:carica}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % profondità in scala: N_A = 1e17 cm^-3, ossido 24 nm, V_t = 2 V; 1 cm = 77 nm
   % regione svuotata: 36 nm (0,5 V), 72 nm (1,2 V), 104 nm (da 2 V in su)
@@ -724,7 +724,7 @@ In un substrato drogato P gli elettroni liberi sono pochissimi. Quelli del canal
 
 Con $V_{GS} > V_t$ il canale c'è, e una $V_{DS}$ positiva vi fa scorrere una corrente (figura~\ref{l1105:fig:acceso}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.50\textwidth}
     \centering
@@ -832,7 +832,7 @@ La sua caduta di tensione è $dV_{XS} = I_D\,dR$. Separando le variabili e somma
 
 Teniamo ferma $V_{GS}$ e aumentiamo $V_{DS}$. Nella figura~\ref{l1105:fig:strozzamento}\,(a) il source è a potenziale zero, il gate è la linea in alto e le curve sono il potenziale del canale per valori crescenti di $V_{DS}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % V_GS = 6 V, V_t = 2 V, u = 4 V; V_XS = u - sqrt(u^2 - (2u V_DS - V_DS^2) x/L)
   \begin{subfigure}[b]{0.56\textwidth}
@@ -917,7 +917,7 @@ ha una resistenza un po' minore. La corrente cresce quindi leggermente con $V_{D
 
 La figura~\ref{l1105:fig:uscita} riporta tutto sulle caratteristiche.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, u = 2, 3, 4 V, pendenza in saturazione con V_A = 45 V
   \begin{tikzpicture}[x=1.0cm, y=0.24cm]
@@ -950,7 +950,7 @@ Con una $V_{GS}$ maggiore la saturazione arriva più tardi, perché $V_{GS}-V_t$
 
 Riprendiamo il circuito della figura~\ref{l1105:fig:circuito}, questa volta con il transistor in saturazione. Lo schema si chiama \emph{source comune}, perché il source appartiene sia alla maglia del gate sia a quella del drain (figura~\ref{l1105:fig:sourcecomune}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.33\textwidth}
     \centering
@@ -1024,7 +1024,7 @@ Il punto è quasi in fondo alla retta.%
 \footnote{Negli appunti il risultato è \SI{9.90}{\volt}. La caduta sulla resistenza è di \SI{10}{\milli\volt}, scritta giusta accanto al conto.}
 Se $V_{GS}$ aumenta la corrente cresce, $V_{DS}$ scende e il punto risale lungo la retta (figura~\ref{l1105:fig:punti}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, V_t = 2 V, V_DD = 10 V, R_D = 1 kohm
   \begin{tikzpicture}[x=0.98cm, y=0.40cm]

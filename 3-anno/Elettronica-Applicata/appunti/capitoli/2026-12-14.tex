@@ -23,7 +23,7 @@
 
 La lezione riprende i transistor bipolari con una configurazione a due transistor, il Darlington di figura~\ref{l1214:fig:darlington}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[npn](T1){};
@@ -94,7 +94,7 @@ perché $T_1$ può arrivare al massimo in saturazione, mentre la giunzione base-
 
 Il punto di partenza è la commutazione del diodo, vista il 4 novembre (sezione~\ref{sc:sec:4n-transitori}) e ripresa il 12 novembre a proposito del recupero inverso. Quando la giunzione P-N conduce in diretta, ai due lati della regione di svuotamento si accumulano i portatori minoritari iniettati dall'altra parte, elettroni nella zona P e lacune nella zona N, con il profilo di figura~\ref{l1214:fig:diodo}\,(a).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.5\textwidth}
     \centering
@@ -149,7 +149,7 @@ Se per spegnere il diodo si inverte la tensione applicata, la corrente non si an
 
 Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comporta come quella del diodo e inietta elettroni nella base. La base però è così stretta che il profilo degli elettroni diventa un triangolo, alto dal lato dell'emettitore e nullo dal lato del collettore, dove la giunzione base--collettore in inversa li raccoglie (figura~\ref{l1214:fig:profili}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.49\textwidth}
     \centering
@@ -199,7 +199,7 @@ Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comport
 
 Quando si dà il comando di spegnimento, portando $V_{BE}$ a un valore negativo, il transistor non risponde subito (figura~\ref{l1214:fig:spegnimento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[scale=0.9]
     \draw[asse] (0,3.05) -- (6.0,3.05) node[right]{$t$};
@@ -248,7 +248,7 @@ Nel Darlington il problema si aggrava. Per spegnerlo bisogna portare via la cari
 
 Il MOSFET risolve il problema dello spegnimento, ma ad alta potenza il bipolare conserva un vantaggio, che si vede confrontando le due curve di figura~\ref{l1214:fig:confronto}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=8.5cm, height=5.5cm, axis lines=left, xmin=0, xmax=10, ymin=0, ymax=0.85,
@@ -282,7 +282,7 @@ Per correnti piccole conviene il MOSFET, che grazie al comportamento resistivo h
 
 L'evoluzione è stata mettere insieme le due tecnologie in un solo componente, in cui un MOSFET a canale N pilota un bipolare PNP (figura~\ref{l1214:fig:igbt}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (3.2,0) node[pnp](Q){};
@@ -316,7 +316,7 @@ L'IGBT è quindi l'evoluzione del Darlington nei circuiti a commutazione, mentre
 
 Commutare più in fretta serve soprattutto a ridurre le dimensioni dei componenti, a cominciare dal filtro passa-basso che toglie dall'onda quadra prodotta dall'interruttore i residui della commutazione. Il filtro tipico è il filtro LC di figura~\ref{l1214:fig:filtro}\,(a), con in ingresso un'onda quadra e in uscita una tensione il più possibile continua.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -378,7 +378,7 @@ Un segnale binario si protegge dalla degradazione indotta dal rumore molto più 
 
 Da qui la catena di figura~\ref{l1214:fig:catena}, che riprende lo schema del primo giorno di lezione.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[node distance=6mm]
     \node[blocco] (s) {Sensore};
@@ -404,7 +404,7 @@ Il sensore fornisce un segnale analogico, definito in ogni istante e con un valo
 
 Le operazioni fondamentali della conversione analogico-digitale sono due, il campionamento e la quantizzazione. Il campionamento stabilisce quando generare i numeri. Il segnale, che nel mondo analogico può assumere qualsiasi valore in qualsiasi istante, si osserva in una sequenza di istanti caratteristici e se ne prelevano i campioni (figura~\ref{l1214:fig:campionamento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[scale=0.9, declare function={sg(\t)=1.3+0.5*sin(75*\t)+0.3*sin(190*\t);}]
     \draw[asse] (0,0) -- (6.6,0) node[right]{$t$};
@@ -435,7 +435,7 @@ Il criterio è stabilire quale incertezza si vuole accettare. Se un condizionato
 
 Si supponga che il segnale vari tra $x_{min}$ e $x_{max}$. L'intervallo di variazione si divide in $M$ intervalli uguali, per comodità in numero pari a una potenza di 2, e a ogni intervallo si associa un livello d'uscita. Nella quantizzazione più naturale, detta asimmetrica, tutti i valori del primo intervallo sono rappresentati dal livello $y_1$, che corrisponde a $x_{min}$, tutti i valori del secondo da $y_2$, e così via (figura~\ref{l1214:fig:asimm}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[name=sopra, width=9cm, height=5cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
@@ -511,7 +511,7 @@ Che il logaritmo valga 6,1 o 6,9, si prende sempre 7. Il convertitore che ne ris
 
 Con lo stesso numero di livelli si può fare meglio scegliendo come valore rappresentativo di ciascun intervallo il suo valore centrale invece di un estremo. Nell'esempio dei \SI{10}{V} i valori tra \SI{0}{V} e \SI{2.5}{V} non si rappresentano più con \SI{0}{V} ma con \SI{1.25}{V}. La banda di incertezza resta la stessa, ma l'errore ora può essere positivo o negativo e sta tra $-q/2$ e $+q/2$ (figura~\ref{l1214:fig:simm}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[name=sopra, width=9cm, height=6.4cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
@@ -580,7 +580,7 @@ Dei due convertitori il più semplice è il digitale-analogico, che a partire da
 
 Le correnti dei quattro rami devono stare tra loro come 1, 2, 4 e 8. Così con tutti i bit a 1 (il numero 15) la corrente vale 15 volte quella del bit meno significativo, con il solo $D_0$ a 1 vale una volta, e ogni combinazione di bit dà una corrente diversa, per 16 valori possibili da 0 a $15 I_0$. Il nodo d'arrivo è a massa virtuale e $V_{CC}$ è nota, quindi basta scegliere le resistenze (figura~\ref{l1214:fig:pesati}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (-0.9,4.6) node[vcc]{$V_{CC}$} -- (-0.9,4.0) -- (5.4,4.0);
@@ -619,7 +619,7 @@ La precisione del convertitore sta tutta nella precisione dei rapporti tra le re
 
 La soluzione più conveniente usa due soli valori di resistenza, $R$ e $2R$, nella rete a scala di figura~\ref{l1214:fig:scala}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,4.1) node[vcc]{$V_{CC}$} -- (0,3.4);
@@ -676,7 +676,7 @@ qualunque sia lo stato dei deviatori. Le correnti nei rami $2R$ sono $8I_0$, $4I
 
 C'è un altro modo per realizzare un convertitore digitale-analogico, oggi il più usato, e non è una rete di resistenze ma un sistema elettronico. Si genera un'onda rettangolare tra 0 e $V_{CC}$, di periodo $T$, che resta alta per un tempo $T_{on}$ (figura~\ref{l1214:fig:pwm}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering

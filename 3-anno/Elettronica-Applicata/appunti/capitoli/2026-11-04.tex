@@ -46,7 +46,7 @@ Se la barretta viene chiusa in corto circuito (figura~\ref{sc:fig:4n-tre-schemi}
 vede: è compensato dai potenziali di contatto tra il rame e il materiale P e
 tra il materiale N e il rame (figura~\ref{sc:fig:contatti}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.8]
   % blocchetto P|N con terminali
@@ -107,7 +107,7 @@ livello dell'acqua, sulla quale agisce solo il potenziale gravitazionale.
 Si prende una vaschetta asimmetrica, con una parte profonda e una parte
 bassissima: da un lato un millimetro d'acqua, dall'altro mezzo metro (figura~\ref{sc:fig:4n-vaschetta}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.62]
   \def\interno{(0,2.4) -- (0,0) -- (1.4,0) -- (1.4,1.5) -- (3.2,1.5) -- (3.2,2.4)}
@@ -178,7 +178,7 @@ schema completo ci sarebbero anche i potenziali di contatto rame--P e N--rame.
 Un generatore esterno in serie alla giunzione può sommarsi a $V_0$ oppure
 sottrarsi (figura~\ref{sc:fig:4n-bande-pol}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.9]
   % -------- schema circuitale: #1 = yshift, #2 = 1 se + su N, 0 se + su P
@@ -313,7 +313,7 @@ una convenzione: $V$ è positiva quando il lato P è positivo rispetto al lato
 N ($V=V_{PN}$). La figura~\ref{sc:fig:4n-iv} mostra la corrente che si misura con
 questa convenzione, e i due casi che seguono spiegano da dove viene.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.2cm,height=5.2cm,axis lines=middle,
@@ -376,7 +376,7 @@ ampere, è dell'ordine dei \unit{nA/cm^2}: piccola ma misurabile. A
 \qty{0}{V} la corrente è effettivamente zero, ma in polarizzazione inversa
 una piccola corrente scorre (figura~\ref{sc:fig:4n-i0}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,
@@ -427,7 +427,7 @@ Il potenziale è l'integrale del campo, ma vale anche il contrario: il campo è
 la derivata del potenziale. Se la tensione inversa ha aumentato il dislivello
 di potenziale, deve essere aumentato anche il campo elettrico (figura~\ref{sc:fig:4n-allargamento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.12,yscale=0.95]
   \def\xpe{1.2}\def\xne{1.8}     % equilibrio
@@ -524,7 +524,7 @@ aggiuntiva, e più grande è la tensione più grande è la carica che si stabili
 ai capi della giunzione. Una carica accumulata che dipende da una tensione è,
 nel linguaggio dell'elettrotecnica, un condensatore (figura~\ref{sc:fig:4n-c0}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}[scale=0.9,transform shape]
   \draw (-1,1) to[short,o-*] (0,1) -- (0,2) to[D*] (3,2) -- (3,1)
@@ -599,7 +599,7 @@ dove $V$ è la tensione applicata, positiva quando P è positivo rispetto a N.
 Con la polarizzazione diretta si iniettano quindi elettroni nel lato P e
 lacune nel lato N, in quantità che dipende dalla tensione applicata (figura~\ref{sc:fig:4n-profili}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.25,yscale=1.3]
   \def\npz{0.35}\def\npo{1.4}\def\pnz{0.55}\def\pno{2.2}
@@ -734,7 +734,7 @@ Dentro $n_{p0}$ e $p_{n0}$, e quindi dentro $J_0$, è nascosto un termine
 $e^{-\Eg/\kT}$. È il più potente dei termini che compaiono in $J_0$ e dice che
 la corrente inversa dipende fortemente dalla temperatura (figura~\ref{sc:fig:4n-temperatura}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,
@@ -789,7 +789,7 @@ della giunzione ci sono elettroni in eccesso e a destra lacune in eccesso:
 sono due cariche consistenti, di segno opposto, a una distanza di poche decine
 di nanometri l'una dall'altra, e interagiscono elettricamente (figura~\ref{sc:fig:4n-modello-capacita}a).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{minipage}[b]{0.56\textwidth}
 \centering
@@ -928,7 +928,7 @@ capacità di diffusione $C_D$ descritta nella sezione~\ref{sc:sec:4n-cd}.
 Il circuito è il più semplice possibile: un generatore, un diodo e una
 resistenza $R$ in serie (figura~\ref{sc:fig:4n-circuito-rr}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}[scale=0.9,transform shape]
   % (a) circuito di prova
@@ -1003,7 +1003,7 @@ Molto tempo dopo la commutazione la corrente è zero, perché il diodo è
 polarizzato in inversa. La domanda è cosa succede negli istanti subito
 successivi, e la risposta è nella figura~\ref{sc:fig:4n-rr}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.18,yscale=0.95]
   \def\IR{1.2}
@@ -1182,7 +1182,7 @@ Non esistono solo diodi a giunzione PN. Uno dei più usati è il diodo
 \emph{Schottky}. Il suo simbolo ha la barra del catodo con i due ricci a
 «S» (figura~\ref{sc:fig:4n-simboli}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}
   \draw (0,0) to[D] (2,0);
@@ -1204,7 +1204,7 @@ quando il disegno viene ribaltato.
 L'asimmetria su cui si basa il potere raddrizzante, qui, nasce in un modo
 completamente diverso: da un \emph{contatto metallo--semiconduttore} (figura~\ref{sc:fig:4n-schottky-struttura}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=1.1]
   % blocco
@@ -1259,7 +1259,7 @@ portatori minoritari, che sono pochi e lenti da smaltire, ma i portatori
 tantissimi. A parità di tensione applicata la corrente è più alta, e la curva
 cresce prima (figura~\ref{sc:fig:4n-iv-schottky}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=3.8,yscale=1.0]
   \draw[asse] (-0.85,0) -- (0.95,0) node[right]{$V$};
@@ -1305,7 +1305,7 @@ trascurabile e resta solo $C_0$, che è piccola.
 Quando si spegne uno Schottky la corrente va a zero rapidissimamente
 (figura~\ref{sc:fig:4n-rr-schottky}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[xscale=0.9,yscale=1.0]
   \draw[asse] (0,0) -- (5.2,0) node[right]{$t$};
@@ -1336,7 +1336,7 @@ componente e non si può togliere. Per evitare che quel diodo vada in
 conduzione, e che poi abbia il suo transitorio di recovery, gli si mette
 spesso uno Schottky in parallelo (figura~\ref{sc:fig:4n-body}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}
   \node[nigfete,bodydiode] (M) at (0,0) {};
@@ -1363,6 +1363,7 @@ tensione si inverte parte prima lo Schottky, a \qty{0.4}{V} invece che a
 \qty{0.6}{V}, e si prende lui la corrente; il diodo interno non entra in
 conduzione.
 
+\senzabarriera
 \subsection{Limiti}
 
 Le correnti più alte dello Schottky valgono in diretta ma anche in inversa
@@ -1427,7 +1428,7 @@ semiconduttore intrinseco, ricevono abbastanza energia per saltare dalla
 banda di valenza alla banda di conduzione. C'è un altro modo per generarli:
 far entrare luce nel materiale (figura~\ref{sc:fig:4n-fotone}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[asse] (-0.5,0) -- (-0.5,4.6) node[above]{$E$};
@@ -1479,7 +1480,7 @@ generano altri elettroni liberi e la resistenza diminuisce, come nella
 figura~\ref{sc:fig:4n-fotoconduttore} (negli appunti:
 $n\uparrow\ \Rightarrow\ R\downarrow$).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \draw[thick,fill=grigio!15] (0,0) rectangle (1.4,2.0);
@@ -1518,7 +1519,7 @@ nell'altro.
 Nelle celle solari più usate oggi c'è una regione P molto spessa e una
 regione N molto sottile (figura~\ref{sc:fig:4n-cella}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   % (a) blocchetto
@@ -1630,7 +1631,7 @@ $I$ è presa positiva quando esce dal terminale positivo.
 
 La figura~\ref{sc:fig:4n-cella-iv} mostra la caratteristica e, sotto, la potenza.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=iv,width=10cm,height=5.2cm,
