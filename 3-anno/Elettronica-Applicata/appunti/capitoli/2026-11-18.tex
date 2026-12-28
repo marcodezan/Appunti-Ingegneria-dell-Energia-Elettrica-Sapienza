@@ -23,13 +23,9 @@ Un transistor in saturazione è un generatore di corrente, ma la corrente dipend
 \label{l1118:sec:specchio}
 % ==================================================================
 
-Nel circuito della figura~\ref{l1118:fig:specchio}\,(a) un generatore impone la corrente $I_0$ al transistor $T_1$, che è collegato a diodo. I gate non assorbono corrente, quindi $I_0$ passa tutta nel canale di $T_1$ e $I_{D1} = I_0$. Un transistor collegato a diodo è sempre in saturazione, e la sua tensione si adatta da sola alla corrente che riceve. Per la~\eqref{l1111:eq:diodo}
-\begin{equation}
-  V_{GS1} = V_{t1}+\sqrt{\frac{I_0}{k_1}} .
-  \label{l1118:eq:vgs1}
-\end{equation}
+Nel circuito della figura~\ref{l1118:fig:specchio}\,(a) un generatore impone la corrente $I_0$ al transistor $T_1$, che è collegato a diodo.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.53\textwidth}
     \centering
@@ -85,6 +81,12 @@ Nel circuito della figura~\ref{l1118:fig:specchio}\,(a) un generatore impone la 
   \label{l1118:fig:specchio}
 \end{figure}
 
+I gate non assorbono corrente, quindi $I_0$ passa tutta nel canale di $T_1$ e $I_{D1} = I_0$. Un transistor collegato a diodo è sempre in saturazione, e la sua tensione si adatta da sola alla corrente che riceve. Per la~\eqref{l1111:eq:diodo}
+\begin{equation}
+  V_{GS1} = V_{t1}+\sqrt{\frac{I_0}{k_1}} .
+  \label{l1118:eq:vgs1}
+\end{equation}
+
 Il transistor $T_2$ ha il gate e il source sugli stessi nodi di $T_1$, e perciò $V_{GS2} = V_{GS1}$. Se i due transistor sono uguali, cioè $k_1 = k_2 = k$ e $V_{t1} = V_{t2} = V_t$, la corrente che ne risulta in saturazione è%
 \footnote{Negli appunti sotto la radice della~\eqref{l1118:eq:vgs1} c'è $I_D$. È la corrente di $T_1$, che coincide con $I_0$.}
 \begin{equation*}
@@ -120,20 +122,9 @@ Nella figura~\ref{l1118:fig:specchio}\,(b) $R_{\max}$ vale \SI{2}{\kilo\ohm}. Co
 \label{l1118:sec:cascata}
 % ==================================================================
 
-La corrente di $T_2$ può diventare a sua volta l'ingresso di un secondo specchio, fatto con transistor a canale P (figura~\ref{l1118:fig:cascata}\,(a)). $T_3$ è collegato a diodo e ha il drain in comune con $T_2$, quindi le due correnti sono uguali.%
-\footnote{Negli appunti il drain di $T_2$ è disegnato aperto. Senza quel collegamento in $T_3$ non passerebbe corrente, mentre le formule accanto usano $I_{D3} = I_{D2}$.}
-La sua tensione è
-\begin{equation}
-  V_{SG3} = |V_{t3}|+\sqrt{\frac{I_{D2}}{k}} ,
-  \label{l1118:eq:vsg3}
-\end{equation}
-e la stessa tensione si trova fra source e gate di $T_4$. Se $T_4$ è uguale a $T_3$, e se la resistenza di carico $R$ non lo manda in triodo,
-\begin{equation}
-  I_{D4} = I_{D3} = I_{D2} = I_0 .
-  \label{l1118:eq:cascata}
-\end{equation}
+La corrente di $T_2$ può diventare a sua volta l'ingresso di un secondo specchio, fatto con transistor a canale P (figura~\ref{l1118:fig:cascata}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.50\textwidth}
     \centering
@@ -187,6 +178,19 @@ e la stessa tensione si trova fra source e gate di $T_4$. Se $T_4$ è uguale a $
   \label{l1118:fig:cascata}
 \end{figure}
 
+$T_3$ è collegato a diodo e ha il drain in comune con $T_2$, quindi le due correnti sono uguali.%
+\footnote{Negli appunti il drain di $T_2$ è disegnato aperto. Senza quel collegamento in $T_3$ non passerebbe corrente, mentre le formule accanto usano $I_{D3} = I_{D2}$.}
+La sua tensione è
+\begin{equation}
+  V_{SG3} = |V_{t3}|+\sqrt{\frac{I_{D2}}{k}} ,
+  \label{l1118:eq:vsg3}
+\end{equation}
+e la stessa tensione si trova fra source e gate di $T_4$. Se $T_4$ è uguale a $T_3$, e se la resistenza di carico $R$ non lo manda in triodo,
+\begin{equation}
+  I_{D4} = I_{D3} = I_{D2} = I_0 .
+  \label{l1118:eq:cascata}
+\end{equation}
+
 Il secondo specchio serve a cambiare il verso in cui la corrente viene consegnata. Un transistor N ha il source a massa e può solo assorbire corrente dal nodo di drain, quindi il carico va appeso all'alimentazione. Un transistor P ha il source su $V_{DD}$ e la corrente la eroga, quindi il carico può avere un terminale a massa, come nella figura. Partendo da un solo generatore $I_0$ si ottengono così tutte le copie che servono, nell'uno e nell'altro verso (figura~\ref{l1118:fig:cascata}\,(b)).%
 \footnote{Negli appunti questo secondo disegno è incompleto. Ci sono quattro generatori, due appesi a una linea in alto e due rivolti verso il basso, senza collegamenti e senza scritte. I carichi e le etichette sono stati aggiunti qui.}
 
@@ -196,9 +200,9 @@ Le uguaglianze~\eqref{l1118:eq:cascata} valgono nel caso ideale. In un transisto
 \label{l1118:sec:carico}
 % ==================================================================
 
-I due circuiti della figura~\ref{l1118:fig:configurazioni} si somigliano molto. Il carico è una resistenza verso massa in entrambi, e cambia solo il tipo di transistor che la alimenta. Il comportamento però è opposto.
+I due circuiti della figura~\ref{l1118:fig:configurazioni} si somigliano molto.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.42\textwidth}
     \centering
@@ -228,6 +232,8 @@ I due circuiti della figura~\ref{l1118:fig:configurazioni} si somigliano molto. 
   \label{l1118:fig:configurazioni}
 \end{figure}
 
+Il carico è una resistenza verso massa in entrambi, e cambia solo il tipo di transistor che la alimenta. Il comportamento però è opposto.
+
 Nel primo il carico è sul source di un NMOS, e il circuito è un drain comune. La tensione d'uscita la stabilisce il gate attraverso la~\eqref{l1111:eq:vs}, e la corrente è quella che la resistenza richiede. Nel secondo il carico è sul drain di un PMOS, quindi il circuito è un source comune. Il source è fermo a $V_{DD}$, la tensione $V_{SG} = V_{DD}-V_{GG}$ non dipende dal carico, e in saturazione la corrente è
 \begin{equation*}
   I_D = k\,(V_{DD}-V_{GG}-|V_t|)^2 .
@@ -238,23 +244,9 @@ Il transistor si comporta da generatore di corrente, e la tensione $R\,I_D$ la d
 \label{l1118:sec:rdrs}
 % ==================================================================
 
-Mettiamo ora una resistenza da tutte e due le parti (figura~\ref{l1118:fig:rdrs}\,(a)). La maglia del gate contiene solo $V_{GG}$, $V_{GS}$ e $R_S$, le stesse grandezze del circuito dell'11 novembre (sezione~\ref{l1111:sec:rs}). Finché il transistor è in saturazione $R_D$ non cambia niente, e vale ancora%
-\footnote{Negli appunti sotto la radice c'è $(V_{GS}-V_t)^2$. Sarebbe la stessa incognita che sta a sinistra. Nel conto numerico è usata la formula giusta, con $V_{GG}-V_t$ e senza quadrato.}
-\begin{equation}
-  V_{GS}-V_t = \frac{-1+\sqrt{1+4\,R_S\,k\,(V_{GG}-V_t)}}{2\,R_S\,k} .
-  \label{l1118:eq:overdrive}
-\end{equation}
-Da qui si ricavano la tensione del source, la corrente e la tensione del drain,
-\begin{equation}
-  V_S = V_{GG}-V_{GS} ,
-  \qquad
-  I_D = I_S = \frac{V_S}{R_S} ,
-  \qquad
-  V_D = V_{DD}-R_D\,I_D .
-  \label{l1118:eq:tensioni}
-\end{equation}
+Mettiamo ora una resistenza da tutte e due le parti (figura~\ref{l1118:fig:rdrs}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.29\textwidth}
     \centering
@@ -302,6 +294,22 @@ Da qui si ricavano la tensione del source, la corrente e la tensione del drain,
   \label{l1118:fig:rdrs}
 \end{figure}
 
+La maglia del gate contiene solo $V_{GG}$, $V_{GS}$ e $R_S$, le stesse grandezze del circuito dell'11 novembre (sezione~\ref{l1111:sec:rs}). Finché il transistor è in saturazione $R_D$ non cambia niente, e vale ancora%
+\footnote{Negli appunti sotto la radice c'è $(V_{GS}-V_t)^2$. Sarebbe la stessa incognita che sta a sinistra. Nel conto numerico è usata la formula giusta, con $V_{GG}-V_t$ e senza quadrato.}
+\begin{equation}
+  V_{GS}-V_t = \frac{-1+\sqrt{1+4\,R_S\,k\,(V_{GG}-V_t)}}{2\,R_S\,k} .
+  \label{l1118:eq:overdrive}
+\end{equation}
+Da qui si ricavano la tensione del source, la corrente e la tensione del drain,
+\begin{equation}
+  V_S = V_{GG}-V_{GS} ,
+  \qquad
+  I_D = I_S = \frac{V_S}{R_S} ,
+  \qquad
+  V_D = V_{DD}-R_D\,I_D .
+  \label{l1118:eq:tensioni}
+\end{equation}
+
 L'ipotesi di saturazione è giusta se $V_{DS} = V_D-V_S$ risulta maggiore di $V_{GS}-V_t$, cioè se%
 \footnote{Negli appunti a sinistra della disuguaglianza c'è $V_{DD}$, che sarebbe la tensione del drain se $R_D$ non ci fosse. Con $V_{GG} = \SI{20}{\volt}$ quella condizione sarebbe soddisfatta, perché $20 > 18$, e invece il transistor è in triodo.}
 \begin{equation}
@@ -335,7 +343,23 @@ Con $V_{GG} = \SI{10}{\volt}$ la~\eqref{l1118:eq:overdrive} dà $V_{GS}-V_t = \S
 Portiamo $V_{GG}$ a \SI{20}{\volt}. La~\eqref{l1118:eq:overdrive} dà $V_{GS}-V_t = \SI{3.77}{\volt}$, da cui $V_{GS} = \SI{5.77}{\volt}$ e $V_S = \SI{14.23}{\volt}$. La corrente sarebbe $I_D^* = \SI{14.23}{\milli\ampere}$, e su $R_D$ cadrebbero \SI{28.46}{\volt}, più di tutta l'alimentazione. La saturazione è impossibile e il transistor è in triodo.%
 \footnote{Negli appunti la corrente è \SI{14.21}{\milli\ampere} e la caduta \SI{28.42}{\volt}, perché si eleva al quadrato 3,77 già arrotondato. La conclusione è la stessa.}
 
-Al posto del transistor si mette allora la resistenza del canale (figura~\ref{l1118:fig:triodo}\,(a)), e la corrente è
+Al posto del transistor si mette allora la resistenza del canale (figura~\ref{l1118:fig:triodo}).
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[V, l=\SI{20}{\volt}, invert] (0,4.2) -- (2.6,4.2)
+          to[R, l_=$R_D$, a^=\SI{2}{\kilo\ohm}] (2.6,2.8)
+          to[R, l_=$R_{DS}$, a^=\SI{43}{\ohm}] (2.6,1.4)
+          to[R, l_=$R_S$, a^=\SI{1}{\kilo\ohm}] (2.6,0) -- (0,0);
+    \draw[tens] (0.9,4.4) -- node[above, nome, inner sep=2pt]{$I_D$} (1.7,4.4);
+    \path (0,-0.3);
+  \end{circuitikz}
+  \caption{Il circuito equivalente in triodo, nell'esempio con $V_{GG} = \SI{20}{\volt}$.}
+  \label{l1118:fig:triodo}
+\end{figure}
+
+La corrente è
 \begin{equation}
   I_D = \frac{V_{DD}}{R_D+R_{DS}+R_S} ,
   \qquad
@@ -357,36 +381,6 @@ Con questa corrente il source è a \SI{6.38}{\volt} e non a \SI{14.23}{\volt}. L
 e un altro giro non cambia più niente.%
 \footnote{Negli appunti $R_{DS}$ è \SI{147.7}{\ohm}, perché $2\cdot3{,}77$ è scritto 6,77 invece di 7,54. Nel circuito equivalente, poi, al posto di $R_S$ c'è un generatore da \SI{14.23}{\volt}, cioè la tensione del source calcolata in saturazione, l'ipotesi appena scartata. Con quel generatore passerebbero \SI{2.69}{\milli\ampere}, che su $R_S$ fanno \SI{2.69}{\volt} e non \SI{14.23}{\volt}.}
 La tensione $V_{DS}$ è circa \SI{0.29}{\volt}, molto meno di $V_{GS}-V_t = \SI{11.4}{\volt}$, e quindi l'approssimazione lineare va bene.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.42\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) to[V, l=\SI{20}{\volt}, invert] (0,4.2) -- (2.6,4.2)
-            to[R, l_=$R_D$, a^=\SI{2}{\kilo\ohm}] (2.6,2.8)
-            to[R, l_=$R_{DS}$, a^=\SI{43}{\ohm}] (2.6,1.4)
-            to[R, l_=$R_S$, a^=\SI{1}{\kilo\ohm}] (2.6,0) -- (0,0);
-      \draw[tens] (0.9,4.4) -- node[above, nome, inner sep=2pt]{$I_D$} (1.7,4.4);
-      \path (0,-0.3);
-    \end{circuitikz}
-    \caption{L'esempio con $V_{GG} = \SI{20}{\volt}$.}
-  \end{subfigure}\hspace{0.05\textwidth}
-  \begin{subfigure}[b]{0.42\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (2.9,2.1) node[pmos, arrowmos] (M) {};
-      \draw (0,0) to[V, l=$V_{DD}$, invert] (0,4.4) -- (2.9,4.4) to[R, l=$R_S$] (M.S);
-      \draw (M.D) to[R, l=$R_D$] (2.9,0) -- (0,0);
-      \draw (M.G) -| (1.5,2.0) coordinate (g);
-      \draw (1.5,0) to[V, l=$V_{GG}$, invert, *-] (g);
-      \path (0,-0.3);
-    \end{circuitikz}
-    \caption{L'esercizio per casa.}
-  \end{subfigure}
-  \caption{Il circuito equivalente in triodo e l'esercizio con il PMOS.}
-  \label{l1118:fig:triodo}
-\end{figure}
 
 \begin{notabreve}
 La prima stima sbagliava $V_{GS}$ di molto, 5,77 contro \SI{13.43}{\volt}, ma la corrente solo del 3\,\%. In serie ai \SI{3}{\kilo\ohm} del circuito un canale da 133 o da \SI{43}{\ohm} pesa poco. Se la resistenza del canale fosse confrontabile con quelle del circuito, il primo passo non basterebbe. L'equazione completa del triodo~\eqref{l1105:eq:triodo} porta agli stessi \SI{6.57}{\milli\ampere}.
@@ -414,8 +408,23 @@ La tabella~\ref{l1118:tab:esempio} riassume i tre casi. Fra il secondo e il terz
 \subsection{L'esercizio per casa}
 \label{l1118:sec:casa}
 
-L'esercizio lasciato per casa è lo stesso circuito con un PMOS (figura~\ref{l1118:fig:triodo}\,(b)), e i dati sono $k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_{DD} = \SI{20}{\volt}$ e $|V_t| = \SI{2}{\volt}$.%
+L'esercizio lasciato per casa è lo stesso circuito con un PMOS (figura~\ref{l1118:fig:triodocasa}), e i dati sono $k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_{DD} = \SI{20}{\volt}$ e $|V_t| = \SI{2}{\volt}$.%
 \footnote{Negli appunti mancano $V_{GG}$ e i valori delle due resistenze, e non c'è la soluzione. Quelli usati qui sono scelti dal redattore, come lo svolgimento.}
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}
+    \draw (2.9,2.1) node[pmos, arrowmos] (M) {};
+    \draw (0,0) to[V, l=$V_{DD}$, invert] (0,4.4) -- (2.9,4.4) to[R, l=$R_S$] (M.S);
+    \draw (M.D) to[R, l=$R_D$] (2.9,0) -- (0,0);
+    \draw (M.G) -| (1.5,2.0) coordinate (g);
+    \draw (1.5,0) to[V, l=$V_{GG}$, invert, *-] (g);
+    \path (0,-0.3);
+  \end{circuitikz}
+  \caption{L'esercizio per casa, con il PMOS.}
+  \label{l1118:fig:triodocasa}
+\end{figure}
+
 Prendiamo ancora $R_S = \SI{1}{\kilo\ohm}$ e $R_D = \SI{2}{\kilo\ohm}$. Il source ora è in alto, e la maglia che passa per il gate è
 \begin{equation}
   V_{DD}-V_{GG} = R_S\,I_D+V_{SG} .
@@ -441,7 +450,7 @@ più di $V_{SG}-|V_t| = \SI{2.37}{\volt}$, quindi saturazione. Con il gate a mas
 
 Finora il canale si formava solo con $V_{GS} > V_t$, e a gate e source uniti il transistor era spento. Nei transistor \emph{a svuotamento} il canale c'è già quando $V_{GS} = 0$. Per toglierlo bisogna portare il gate dalla parte opposta, quindi in un NMOS a svuotamento la soglia $V_t$ è negativa e in un PMOS è positiva. Nel simbolo il canale presente dall'inizio si indica ingrossando il tratto fra drain e source (figura~\ref{l1118:fig:svuotamento}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.27\textwidth}
     \centering
@@ -513,9 +522,9 @@ Con un transistor a svuotamento si può quindi fare a meno del generatore sul ga
 \label{l1118:sec:attivo}
 % ==================================================================
 
-Mettiamo questo componente al posto della resistenza sul drain (figura~\ref{l1118:fig:attivo}\,(a)). $T_1$ è un NMOS ad arricchimento comandato da $V_{GS1}$. $T_2$, a svuotamento, ha il gate collegato al source, quindi $V_{GS2} = 0$, e nel ramo passa una sola corrente, comune ai due transistor. L'uscita si prende nel punto in mezzo. Finché $T_2$ è in saturazione equivale a un generatore $I_0 = k_2\,V_{t2}^2$ (figura~\ref{l1118:fig:attivo}\,(b)).
+Mettiamo questo componente al posto della resistenza sul drain (figura~\ref{l1118:fig:attivo}\,(a)).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -554,9 +563,11 @@ Mettiamo questo componente al posto della resistenza sul drain (figura~\ref{l111
   \label{l1118:fig:attivo}
 \end{figure}
 
+$T_1$ è un NMOS ad arricchimento comandato da $V_{GS1}$. $T_2$, a svuotamento, ha il gate collegato al source, quindi $V_{GS2} = 0$, e nel ramo passa una sola corrente, comune ai due transistor. L'uscita si prende nel punto in mezzo. Finché $T_2$ è in saturazione equivale a un generatore $I_0 = k_2\,V_{t2}^2$ (figura~\ref{l1118:fig:attivo}\,(b)).
+
 Per trovare il punto di lavoro si ragiona come con la retta di carico. La maglia esterna dà $V_{DS2} = V_{DD}-V_{DS1}$. Nel piano di $I_D$ e $V_{DS1}$ il carico è quindi rappresentato dalla caratteristica di $T_2$ per $V_{GS2} = 0$, ribaltata e con l'origine in $V_{DD}$. Il punto di lavoro è dove questa curva incontra quella di $T_1$ (figura~\ref{l1118:fig:puntolavoro}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   % V_DD = 10 V, k = 1 mA/V^2, V_t1 = 2 V, V_t2 = -2 V, I_0 = 4 mA; V_GS1 = 3,5 V e 4,5 V
   \begin{subfigure}[b]{0.48\textwidth}

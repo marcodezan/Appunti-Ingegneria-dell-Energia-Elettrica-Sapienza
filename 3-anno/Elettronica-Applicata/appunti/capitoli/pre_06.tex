@@ -60,21 +60,9 @@ Nei circuiti con il solo diodo e le resistenze la corrente dipendeva dalla tensi
 
 \subsection{Un ingresso a rampa}
 
-Nel circuito della figura~\ref{p06:fig:rampa}\,(a) il generatore carica un condensatore attraverso un diodo. Le equazioni sono
-\begin{equation}
-  V_1 = v_D + v_C ,
-  \qquad
-  I_C = C\,\frac{dv_C}{dt} .
-  \label{p06:eq:condensatore}
-\end{equation}
-Se $V_1$ cresce a rampa, finché resta sotto $V_\gamma$ il diodo è spento e il condensatore non si carica. Superata la soglia il diodo conduce, e la tensione sul condensatore segue l'ingresso a distanza fissa,
-\begin{equation}
-  v_C = V_1 - V_\gamma .
-  \label{p06:eq:segue}
-\end{equation}
-La corrente è proporzionale alla pendenza della rampa, quindi resta costante per tutta la salita (figura~\ref{p06:fig:rampa}\,(b)).
+Nel circuito della figura~\ref{p06:fig:rampa}\,(a) il generatore carica un condensatore attraverso un diodo.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.32\textwidth}
     \centering
@@ -116,22 +104,27 @@ La corrente è proporzionale alla pendenza della rampa, quindi resta costante pe
   \label{p06:fig:rampa}
 \end{figure}
 
+Le equazioni sono
+\begin{equation}
+  V_1 = v_D + v_C ,
+  \qquad
+  I_C = C\,\frac{dv_C}{dt} .
+  \label{p06:eq:condensatore}
+\end{equation}
+Se $V_1$ cresce a rampa, finché resta sotto $V_\gamma$ il diodo è spento e il condensatore non si carica. Superata la soglia il diodo conduce, e la tensione sul condensatore segue l'ingresso a distanza fissa,
+\begin{equation}
+  v_C = V_1 - V_\gamma .
+  \label{p06:eq:segue}
+\end{equation}
+La corrente è proporzionale alla pendenza della rampa, quindi resta costante per tutta la salita (figura~\ref{p06:fig:rampa}\,(b)).
+
 Quando $V_1$ comincia a scendere, il condensatore si oppone alla variazione di tensione e prova a far scorrere corrente nel verso contrario, ma il diodo glielo impedisce. La tensione $v_C$ resta quindi ferma al valore raggiunto, qualunque cosa faccia l'ingresso nel frattempo. Il condensatore riprende a caricarsi soltanto quando $V_1$ supera il suo vecchio massimo. In ogni istante $v_C$ è il massimo che l'ingresso ha toccato fino a quel momento, meno una soglia, e per questo il circuito si chiama \emph{rivelatore di picco}.
 
 \subsection{Un ingresso sinusoidale}
 
-Con $V_1 = V_P\sin\omega t$ il condensatore si carica durante il primo quarto di periodo e poi resta a $V_P - V_\gamma$ (figura~\ref{p06:fig:seno}). La tensione che avanza cade tutta sul diodo,
-\begin{equation}
-  v_D = V_1 - v_C = V_P\sin\omega t - (V_P - V_\gamma) ,
-\end{equation}
-ed è una sinusoide spostata verso il basso, che torna a toccare $V_\gamma$ solo nei picchi. Il punto più delicato è il minimo dell'ingresso, dove generatore e condensatore si sommano e sul diodo si ha%
-\footnote{Nel grafico degli appunti il minimo è segnato come $-2V_{max}-V_\gamma$. Il condensatore è carico a $V_{max}-V_\gamma$, quindi la soglia si toglie dal modulo. La formula numerica che segue negli appunti, $-2\cdot 325+\num{0.6}$, ha infatti il segno giusto. Il picco, che negli appunti è chiamato $V_{max}$ in queste pagine e $V_P$ nelle successive, qui è sempre $V_P$.}
-\begin{equation}
-  v_{D,min} = -V_P - (V_P - V_\gamma) = -(2V_P - V_\gamma) .
-  \label{p06:eq:inversa}
-\end{equation}
+Con $V_1 = V_P\sin\omega t$ il condensatore si carica durante il primo quarto di periodo e poi resta a $V_P - V_\gamma$ (figura~\ref{p06:fig:seno}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=0.0225cm]
     \begin{scope}[y=1.2cm]
@@ -161,6 +154,17 @@ ed è una sinusoide spostata verso il basso, che torna a toccare $V_\gamma$ solo
   \label{p06:fig:seno}
 \end{figure}
 
+La tensione che avanza cade tutta sul diodo,
+\begin{equation}
+  v_D = V_1 - v_C = V_P\sin\omega t - (V_P - V_\gamma) ,
+\end{equation}
+ed è una sinusoide spostata verso il basso, che torna a toccare $V_\gamma$ solo nei picchi. Il punto più delicato è il minimo dell'ingresso, dove generatore e condensatore si sommano e sul diodo si ha%
+\footnote{Nel grafico degli appunti il minimo è segnato come $-2V_{max}-V_\gamma$. Il condensatore è carico a $V_{max}-V_\gamma$, quindi la soglia si toglie dal modulo. La formula numerica che segue negli appunti, $-2\cdot 325+\num{0.6}$, ha infatti il segno giusto. Il picco, che negli appunti è chiamato $V_{max}$ in queste pagine e $V_P$ nelle successive, qui è sempre $V_P$.}
+\begin{equation}
+  v_{D,min} = -V_P - (V_P - V_\gamma) = -(2V_P - V_\gamma) .
+  \label{p06:eq:inversa}
+\end{equation}
+
 Il diodo va quindi scelto con una tensione di breakdown maggiore, in modulo, di quasi due volte il picco. Con la tensione di rete il valore efficace è \SI{230}{\volt}, il picco è $V_P = \sqrt2\cdot\SI{230}{\volt} = \SI{325}{\volt}$, e il diodo deve reggere%
 \footnote{Negli appunti è scritto $V_{breakdown} > \SI{-650}{\volt}$. Con i valori negativi la disuguaglianza andrebbe rovesciata, perché anche \SI{-10}{\volt} è maggiore di \SI{-650}{\volt}. Scritta con il modulo non lascia dubbi.}
 \begin{equation}
@@ -185,17 +189,9 @@ La corrente dura pochi millisecondi, ma diodo e generatore la devono sopportare 
 \label{p06:sec:or}
 % ==================================================================
 
-Due generatori possono alimentare lo stesso carico, ciascuno attraverso il proprio diodo (figura~\ref{p06:fig:or}\,(a)). Per capire quale dei due diodi conduce si apre il ramo di $V_2$ e si guarda che cosa vede da solo l'altro. Se $V_1 > V_\gamma$ il diodo $D_1$ è acceso, equivale a un generatore $V_\gamma$ e porta l'uscita a $V_1 - V_\gamma$ (figura~\ref{p06:fig:or}\,(b)). Ricollegando $V_2$, il diodo $D_2$ conduce solo se la sua tensione arriva alla soglia, cioè se $V_2 - (V_1 - V_\gamma) > V_\gamma$. Le due soglie si semplificano e resta il confronto diretto fra i generatori,%
-\footnote{Negli appunti la condizione perché $D_2$ sia spento è $V_2 < V_1 - V_\gamma$. È sufficiente ma non necessaria. Con $V_1 = \SI{5}{\volt}$ e $V_2 = \SI{4.7}{\volt}$ non è rispettata, eppure $D_2$ è spento, perché ai suoi capi ci sono solo \SI{0.3}{\volt}. La seconda condizione è quella degli appunti. Nel primo disegno il diodo $D_2$ sembra arrivare a metà di $R_L$, nel secondo arriva al nodo d'uscita come qui.}
-\begin{equation}
-  \begin{cases}
-    V_2 < V_1 \quad\Longrightarrow\quad D_2 \text{ spento}, & V_o = V_1 - V_\gamma ,\\
-    V_2 > V_1 \quad\Longrightarrow\quad D_1 \text{ spento}, & V_o = V_2 - V_\gamma .
-  \end{cases}
-  \label{p06:eq:or}
-\end{equation}
+Due generatori possono alimentare lo stesso carico, ciascuno attraverso il proprio diodo (figura~\ref{p06:fig:or}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -221,6 +217,16 @@ Due generatori possono alimentare lo stesso carico, ciascuno attraverso il propr
   \label{p06:fig:or}
 \end{figure}
 
+Per capire quale dei due diodi conduce si apre il ramo di $V_2$ e si guarda che cosa vede da solo l'altro. Se $V_1 > V_\gamma$ il diodo $D_1$ è acceso, equivale a un generatore $V_\gamma$ e porta l'uscita a $V_1 - V_\gamma$ (figura~\ref{p06:fig:or}\,(b)). Ricollegando $V_2$, il diodo $D_2$ conduce solo se la sua tensione arriva alla soglia, cioè se $V_2 - (V_1 - V_\gamma) > V_\gamma$. Le due soglie si semplificano e resta il confronto diretto fra i generatori,%
+\footnote{Negli appunti la condizione perché $D_2$ sia spento è $V_2 < V_1 - V_\gamma$. È sufficiente ma non necessaria. Con $V_1 = \SI{5}{\volt}$ e $V_2 = \SI{4.7}{\volt}$ non è rispettata, eppure $D_2$ è spento, perché ai suoi capi ci sono solo \SI{0.3}{\volt}. La seconda condizione è quella degli appunti. Nel primo disegno il diodo $D_2$ sembra arrivare a metà di $R_L$, nel secondo arriva al nodo d'uscita come qui.}
+\begin{equation}
+  \begin{cases}
+    V_2 < V_1 \quad\Longrightarrow\quad D_2 \text{ spento}, & V_o = V_1 - V_\gamma ,\\
+    V_2 > V_1 \quad\Longrightarrow\quad D_1 \text{ spento}, & V_o = V_2 - V_\gamma .
+  \end{cases}
+  \label{p06:eq:or}
+\end{equation}
+
 Vince il generatore con la tensione più alta, e l'altro resta isolato dal proprio diodo. Il circuito si chiama \emph{OR cablato}, perché l'uscita è alta se lo è almeno uno degli ingressi.
 
 \textbf{Esempio.} Con $V_1 = \SI{3}{\volt}$ e $V_2 = \SI{5}{\volt}$ conduce $D_2$ e l'uscita è $V_o = 5 - \num{0.6} = \SI{4.4}{\volt}$. Ai capi di $D_1$ restano $3 - \num{4.4} = \SI{-1.4}{\volt}$, che lo tengono spento.%
@@ -230,9 +236,9 @@ Vince il generatore con la tensione più alta, e l'altro resta isolato dal propr
 \label{p06:sec:traslatore}
 % ==================================================================
 
-Scambiando di posto il diodo e il condensatore del rivelatore di picco si ottiene il circuito della figura~\ref{p06:fig:traslatore}\,(a). La maglia è la stessa e il condensatore si carica nello stesso modo, ma ora l'uscita è la tensione sul diodo.
+Scambiando di posto il diodo e il condensatore del rivelatore di picco si ottiene il circuito della figura~\ref{p06:fig:traslatore}\,(a).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.32\textwidth}
     \centering
@@ -274,6 +280,8 @@ Scambiando di posto il diodo e il condensatore del rivelatore di picco si ottien
   \label{p06:fig:traslatore}
 \end{figure}
 
+La maglia è la stessa e il condensatore si carica nello stesso modo, ma ora l'uscita è la tensione sul diodo.
+
 Finché $V_{IN} < V_\gamma$ il diodo è spento, il condensatore è scarico e l'uscita coincide con l'ingresso. Quando il diodo si accende l'uscita si ferma a $V_\gamma$ e il condensatore si prende la differenza, fino a $V_P - V_\gamma$. Dopo il primo picco il diodo si spegne e il condensatore, non potendosi scaricare, si comporta come una batteria in serie all'ingresso,
 \begin{equation}
   V_o = V_{IN} - (V_P - V_\gamma) .
@@ -287,14 +295,9 @@ La forma dell'onda non cambia. Il massimo è bloccato a $V_\gamma$ e il minimo a
 
 \subsection{Il duplicatore}
 
-Un'onda che scende fino a $-2V_P + V_\gamma$ si può mandare a un secondo rivelatore di picco, rivolto verso le tensioni negative (figura~\ref{p06:fig:duplicatore}\,(a)). Il diodo $D_2$ ha il catodo sull'uscita $A$ del traslatore e conduce quando $v_A$ scende sotto $v_{C2}$ di una soglia. Il condensatore $C_2$ registra quindi il minimo di $v_A$ e, a transitorio finito,
-\begin{equation}
-  v_{C2} = (-2V_P + V_\gamma) + V_\gamma = -(2V_P - 2V_\gamma) .
-  \label{p06:eq:duplicatore}
-\end{equation}
-A meno delle due soglie si ottiene una tensione continua doppia del picco dell'ingresso.
+Un'onda che scende fino a $-2V_P + V_\gamma$ si può mandare a un secondo rivelatore di picco, rivolto verso le tensioni negative (figura~\ref{p06:fig:duplicatore}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -343,6 +346,13 @@ A meno delle due soglie si ottiene una tensione continua doppia del picco dell'i
   \label{p06:fig:duplicatore}
 \end{figure}
 
+Il diodo $D_2$ ha il catodo sull'uscita $A$ del traslatore e conduce quando $v_A$ scende sotto $v_{C2}$ di una soglia. Il condensatore $C_2$ registra quindi il minimo di $v_A$ e, a transitorio finito,
+\begin{equation}
+  v_{C2} = (-2V_P + V_\gamma) + V_\gamma = -(2V_P - 2V_\gamma) .
+  \label{p06:eq:duplicatore}
+\end{equation}
+A meno delle due soglie si ottiene una tensione continua doppia del picco dell'ingresso.
+
 La tensione ai capi di $D_2$, presa dal catodo all'anodo, resta a $-V_\gamma$ mentre il diodo conduce e poi oscilla fino a $2V_P - V_\gamma$. Anche questo diodo deve quindi sopportare in inversa quasi il doppio del picco.%
 \footnote{Negli appunti questa curva è disegnata in viola senza un nome. L'interpretazione è del redattore, e si basa sul fatto che la forma coincide con quella calcolata.}
 
@@ -355,9 +365,9 @@ Il grafico degli appunti, dove $v_{C2}$ arriva al valore finale già nel primo m
 
 \subsection{Il moltiplicatore}
 
-La cella formata da due diodi e due condensatori si può ripetere. Con $N$ celle si ha il \emph{moltiplicatore di tensione}, e la figura~\ref{p06:fig:moltiplicatore} ne mostra uno con $N = 2$. I diodi sono rivolti alternativamente verso il basso e verso l'alto. Il primo condensatore si carica a $V_P$, come nel traslatore, mentre tutti gli altri si trovano ai capi di un'oscillazione larga $2V_P$ e si caricano a questo valore.
+La cella formata da due diodi e due condensatori si può ripetere. Con $N$ celle si ha il \emph{moltiplicatore di tensione}, e la figura~\ref{p06:fig:moltiplicatore} ne mostra uno con $N = 2$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[sV, l=$V_{IN}$] (0,2.4) to[C, l=$C_1$] (2.4,2.4) to[Do, l=$D_1$] (2.4,0) -- (0,0);
@@ -380,6 +390,8 @@ La cella formata da due diodi e due condensatori si può ripetere. Con $N$ celle
   \label{p06:fig:moltiplicatore}
 \end{figure}
 
+I diodi sono rivolti alternativamente verso il basso e verso l'alto. Il primo condensatore si carica a $V_P$, come nel traslatore, mentre tutti gli altri si trovano ai capi di un'oscillazione larga $2V_P$ e si caricano a questo valore.
+
 Le tensioni si leggono sommando quelle dei condensatori lungo le due file. In basso ci sono $N$ condensatori carichi a $2V_P$, e l'uscita vale $2N\,V_P$, che con $N=2$ fa $4V_P$. In alto il primo contribuisce con $V_P$ e gli altri $N-1$ con $2V_P$ ciascuno, quindi
 \begin{equation}
   V_P + (N-1)\,2V_P = (2N-1)\,V_P ,
@@ -393,20 +405,26 @@ La fila di sotto dà i multipli pari e quella di sopra i dispari. Tenendo conto 
 \label{p06:sec:semionda}
 % ==================================================================
 
-Un \emph{raddrizzatore} trasforma una tensione alternata in una che ha sempre lo stesso segno. Il più semplice è il raddrizzatore \emph{a semionda}, o a mezz'onda, cioè un rivelatore di picco con un carico $R_L$ in parallelo al condensatore (figura~\ref{p06:fig:semionda}\,(a)). Il condensatore ora ha una via per scaricarsi.
+Un \emph{raddrizzatore} trasforma una tensione alternata in una che ha sempre lo stesso segno. Il più semplice è il raddrizzatore \emph{a semionda}, o a mezz'onda, cioè un rivelatore di picco con un carico $R_L$ in parallelo al condensatore (figura~\ref{p06:fig:semionda}).
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[sV, l=$V_{IN}$] (0,2.6) to[Do, i>^=$I_D$] (2.2,2.6) -- (3.6,2.6) to[short, i=$I_L$] (3.6,1.9) to[R, l=$R_L$] (3.6,0) -- (0,0);
+    \draw (2.2,2.6) to[short, i=$I_C$] (2.2,1.8) to[C, l_=$C$] (2.2,0);
+    \fill (2.2,2.6) circle (1.5pt) (2.2,0) circle (1.5pt);
+  \end{circuitikz}
+  \caption{Il raddrizzatore a semionda, cioè un rivelatore di picco con un carico $R_L$ in parallelo al condensatore.}
+  \label{p06:fig:semionda}
+\end{figure}
+
+Il condensatore ora ha una via per scaricarsi.
 
 \subsection{La carica e la scarica di un condensatore}
 
-Quando un interruttore collega un generatore costante $V_1$ a una resistenza e a un condensatore scarico (figura~\ref{p06:fig:rc}), la tensione sul condensatore sale verso $V_1$ sempre più lentamente, e la corrente si spegne con la stessa legge,
-\begin{equation}
-  v_C = V_1\left(1 - e^{-t/RC}\right) ,
-  \qquad
-  I = \frac{V_1}{R}\,e^{-t/RC} .
-  \label{p06:eq:rc}
-\end{equation}
-Il prodotto $RC$ dà la scala dei tempi. Se il condensatore è carico a $V_0$ e si scarica su una resistenza, l'esponenziale è lo stesso e la tensione scende come $V_0\,e^{-t/RC}$.
+Quando un interruttore collega un generatore costante $V_1$ a una resistenza e a un condensatore scarico (figura~\ref{p06:fig:rc}), la tensione sul condensatore sale verso $V_1$ sempre più lentamente.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.32\textwidth}
     \centering
@@ -445,59 +463,54 @@ Il prodotto $RC$ dà la scala dei tempi. Se il condensatore è carico a $V_0$ e 
   \label{p06:fig:rc}
 \end{figure}
 
+La corrente si spegne con la stessa legge,
+\begin{equation}
+  v_C = V_1\left(1 - e^{-t/RC}\right) ,
+  \qquad
+  I = \frac{V_1}{R}\,e^{-t/RC} .
+  \label{p06:eq:rc}
+\end{equation}
+Il prodotto $RC$ dà la scala dei tempi. Se il condensatore è carico a $V_0$ e si scarica su una resistenza, l'esponenziale è lo stesso e la tensione scende come $V_0\,e^{-t/RC}$.
+
 \subsection{Tensioni e correnti}
 
-Nel raddrizzatore la carica è rapida, perché avviene attraverso il diodo, e la scarica è lenta, perché avviene su $R_L$. Finché il diodo conduce si ha ancora $v_C = V_{IN} - V_\gamma$. Dopo il picco l'ingresso scende più in fretta del condensatore, il diodo si spegne e $v_C$ segue l'esponenziale di costante di tempo $R_LC$. La nuova carica comincia quando l'ingresso, risalendo, supera di nuovo $v_C$ di una soglia (figura~\ref{p06:fig:semionda}\,(b)).
+Nel raddrizzatore la carica è rapida, perché avviene attraverso il diodo, e la scarica è lenta, perché avviene su $R_L$. Finché il diodo conduce si ha ancora $v_C = V_{IN} - V_\gamma$. Dopo il picco l'ingresso scende più in fretta del condensatore, il diodo si spegne e $v_C$ segue l'esponenziale di costante di tempo $R_LC$. La nuova carica comincia quando l'ingresso, risalendo, supera di nuovo $v_C$ di una soglia (figura~\ref{p06:fig:semiondaonde}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.36\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) to[sV, l=$V_{IN}$] (0,2.6) to[Do, i>^=$I_D$] (2.2,2.6) -- (3.6,2.6) to[short, i=$I_L$] (3.6,1.9) to[R, l=$R_L$] (3.6,0) -- (0,0);
-      \draw (2.2,2.6) to[short, i=$I_C$] (2.2,1.8) to[C, l_=$C$] (2.2,0);
-      \fill (2.2,2.6) circle (1.5pt) (2.2,0) circle (1.5pt);
-      \path (0,-1.6);
-    \end{circuitikz}
-    \caption{Il circuito.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.62\textwidth}
-    \centering
-    \begin{tikzpicture}[x=1.28cm]
-      \begin{scope}[y=1.45cm]
-        \draw[asse] (-0.15,0) -- (6.2,0) node[nome, right]{$t$};
-        \draw[asse] (0,-1.1) -- (0,1.3) node[nome, right]{$V$};
-        \draw[guida] (0.2,0.2) -- (0.2,-2.76) (1,1) -- (1,-2.76) (4.405,0.405) -- (4.405,-2.76) (5,1) -- (5,-2.76);
-        \draw[ingr] (0,0) -- (1,1) -- (3,-1) -- (5,1) -- (5.8,0.2);
-        \begin{scope}
-          \clip (0,-0.75) rectangle (5.9,1.3);
-          \draw[diod] (0.000,0.000) -- (0.200,0.200) -- (1.000,0.200) -- (1.452,-0.120) -- (1.933,-0.484) -- (2.446,-0.895) -- (3.000,-1.359) -- (3.670,-0.605) -- (4.405,0.200) -- (5.000,0.200) -- (5.389,-0.074) -- (5.800,-0.381);
-        \end{scope}
-        \draw[cond] (0.000,0.000) -- (0.200,0.000) -- (1.000,0.800) -- (1.350,0.695) -- (1.718,0.600) -- (2.105,0.514) -- (2.512,0.437) -- (2.942,0.368) -- (3.399,0.306) -- (3.885,0.252) -- (4.405,0.205) -- (5.000,0.800) -- (5.390,0.684) -- (5.800,0.581);
-        \node[tacca, left] at (0,0.2) {$V_\gamma$};
-        \node[tacca, left] at (0,1) {$V_P$};
-        \draw[guida] (0,1) -- (1,1) (0,0.2) -- (0.2,0.2);
-        \node[tacca, blu, right] at (1.12,0.95) {$V_{IN}$};
-        \node[tacca, verde, right] at (1.9,0.68) {$v_C$};
-        \node[tacca, rosso, left] at (1.5,-0.35) {$v_D$};
+  \begin{tikzpicture}[x=1.28cm]
+    \begin{scope}[y=1.45cm]
+      \draw[asse] (-0.15,0) -- (6.2,0) node[nome, right]{$t$};
+      \draw[asse] (0,-1.1) -- (0,1.3) node[nome, right]{$V$};
+      \draw[guida] (0.2,0.2) -- (0.2,-2.76) (1,1) -- (1,-2.76) (4.405,0.405) -- (4.405,-2.76) (5,1) -- (5,-2.76);
+      \draw[ingr] (0,0) -- (1,1) -- (3,-1) -- (5,1) -- (5.8,0.2);
+      \begin{scope}
+        \clip (0,-0.75) rectangle (5.9,1.3);
+        \draw[diod] (0.000,0.000) -- (0.200,0.200) -- (1.000,0.200) -- (1.452,-0.120) -- (1.933,-0.484) -- (2.446,-0.895) -- (3.000,-1.359) -- (3.670,-0.605) -- (4.405,0.200) -- (5.000,0.200) -- (5.389,-0.074) -- (5.800,-0.381);
       \end{scope}
-      \begin{scope}[yshift=-4.0cm, y=1.2cm]
-        \draw[asse] (-0.15,0) -- (6.2,0) node[nome, right]{$t$};
-        \draw[asse] (0,-0.45) -- (0,1.7) node[nome, left]{$I$};
-        \draw[diod] (0.000,0.000) -- (0.200,0.000) -- (0.200,1.000) -- (1.000,1.320) -- (1.000,0.000) -- (4.405,0.000) -- (4.405,1.082) -- (5.000,1.320) -- (5.000,0.000) -- (5.800,0.000);
-        \draw[cari] (0.000,0.000) -- (0.200,0.000) -- (1.000,0.320) -- (1.718,0.240) -- (2.512,0.175) -- (3.399,0.123) -- (4.405,0.082) -- (5.000,0.320) -- (5.800,0.232);
-        \draw[cond] (0.000,0.000) -- (0.200,0.000) -- (0.200,1.000) -- (1.000,1.000) -- (1.000,-0.320) -- (1.718,-0.240) -- (2.512,-0.175) -- (3.399,-0.123) -- (4.405,-0.082) -- (4.405,1.000) -- (5.000,1.000) -- (5.000,-0.320) -- (5.800,-0.232);
-        \node[tacca, rosso, right] at (1.02,1.35) {$I_D = I_C + I_L$};
-        \node[tacca, arancio, right] at (1.55,0.42) {$I_L = v_C/R_L$};
-        \node[tacca, verde, below right] at (1.7,-0.2) {$I_C = -I_L$};
-      \end{scope}
-      \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, arancio}{$I_L$ (carico)}\\
-        \voce{very thick, verde}{$v_C$, $I_C$ (condensatore)}\quad \voce{very thick, rosso}{$v_D$, $I_D$ (diodo)}}
-    \end{tikzpicture}
-    \caption{Tensioni e correnti.}
-  \end{subfigure}
-  \caption{Il raddrizzatore a semionda con un'onda triangolare. Fra una carica e la successiva il diodo è spento, e la corrente del carico viene dal condensatore.}
-  \label{p06:fig:semionda}
+      \draw[cond] (0.000,0.000) -- (0.200,0.000) -- (1.000,0.800) -- (1.350,0.695) -- (1.718,0.600) -- (2.105,0.514) -- (2.512,0.437) -- (2.942,0.368) -- (3.399,0.306) -- (3.885,0.252) -- (4.405,0.205) -- (5.000,0.800) -- (5.390,0.684) -- (5.800,0.581);
+      \node[tacca, left] at (0,0.2) {$V_\gamma$};
+      \node[tacca, left] at (0,1) {$V_P$};
+      \draw[guida] (0,1) -- (1,1) (0,0.2) -- (0.2,0.2);
+      \node[tacca, blu, right] at (1.12,0.95) {$V_{IN}$};
+      \node[tacca, verde, right] at (1.9,0.68) {$v_C$};
+      \node[tacca, rosso, left] at (1.5,-0.35) {$v_D$};
+    \end{scope}
+    \begin{scope}[yshift=-4.0cm, y=1.2cm]
+      \draw[asse] (-0.15,0) -- (6.2,0) node[nome, right]{$t$};
+      \draw[asse] (0,-0.45) -- (0,1.7) node[nome, left]{$I$};
+      \draw[diod] (0.000,0.000) -- (0.200,0.000) -- (0.200,1.000) -- (1.000,1.320) -- (1.000,0.000) -- (4.405,0.000) -- (4.405,1.082) -- (5.000,1.320) -- (5.000,0.000) -- (5.800,0.000);
+      \draw[cari] (0.000,0.000) -- (0.200,0.000) -- (1.000,0.320) -- (1.718,0.240) -- (2.512,0.175) -- (3.399,0.123) -- (4.405,0.082) -- (5.000,0.320) -- (5.800,0.232);
+      \draw[cond] (0.000,0.000) -- (0.200,0.000) -- (0.200,1.000) -- (1.000,1.000) -- (1.000,-0.320) -- (1.718,-0.240) -- (2.512,-0.175) -- (3.399,-0.123) -- (4.405,-0.082) -- (4.405,1.000) -- (5.000,1.000) -- (5.000,-0.320) -- (5.800,-0.232);
+      \node[tacca, rosso, right] at (1.02,1.35) {$I_D = I_C + I_L$};
+      \node[tacca, arancio, right] at (1.55,0.42) {$I_L = v_C/R_L$};
+      \node[tacca, verde, below right] at (1.7,-0.2) {$I_C = -I_L$};
+    \end{scope}
+    \legenda{\voce{thick, blu}{$V_{IN}$ (ingresso)}\quad \voce{very thick, arancio}{$I_L$ (carico)}\\
+      \voce{very thick, verde}{$v_C$, $I_C$ (condensatore)}\quad \voce{very thick, rosso}{$v_D$, $I_D$ (diodo)}}
+  \end{tikzpicture}
+  \caption{Tensioni e correnti del raddrizzatore a semionda con un'onda triangolare. Fra una carica e la successiva il diodo è spento, e la corrente del carico viene dal condensatore.}
+  \label{p06:fig:semiondaonde}
 \end{figure}
 
 Durante la carica la corrente nel condensatore è costante, come nel rivelatore di picco, quella nel carico cresce insieme a $v_C$, e il diodo le porta entrambe,
@@ -509,13 +522,9 @@ A diodo spento $I_D = 0$, quindi $I_C = -I_L$, cioè tutta la corrente del caric
 
 \subsection{Il ripple}
 
-Con un ingresso sinusoidale e una scarica più lenta la tensione d'uscita diventa quasi continua (figura~\ref{p06:fig:ripple}). Si può scrivere come somma di un valore medio e di una piccola oscillazione, che in inglese si chiama \emph{ripple},%
-\footnote{Negli appunti $v_C$ tocca il picco dell'ingresso. Si ferma invece una soglia più in basso, come nella figura, e torna a salire quando l'ingresso la supera di $V_\gamma$.}
-\begin{equation}
-  v_C(t) = \langle v_C\rangle + v_r(t) .
-\end{equation}
+Con un ingresso sinusoidale e una scarica più lenta la tensione d'uscita diventa quasi continua (figura~\ref{p06:fig:ripple}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=0.0165cm, y=1.35cm]
     \draw[asse] (-12,0) -- (800,0) node[nome, right]{$t$};
@@ -531,6 +540,12 @@ Con un ingresso sinusoidale e una scarica più lenta la tensione d'uscita divent
   \caption{L'uscita del raddrizzatore a semionda con un ingresso sinusoidale, disegnata per $R_LC = 3T$.}
   \label{p06:fig:ripple}
 \end{figure}
+
+Si può scrivere come somma di un valore medio e di una piccola oscillazione, che in inglese si chiama \emph{ripple},%
+\footnote{Negli appunti $v_C$ tocca il picco dell'ingresso. Si ferma invece una soglia più in basso, come nella figura, e torna a salire quando l'ingresso la supera di $V_\gamma$.}
+\begin{equation}
+  v_C(t) = \langle v_C\rangle + v_r(t) .
+\end{equation}
 
 \begin{notabreve}
 Se $R_LC$ è molto più grande del periodo $T$ la scarica è quasi rettilinea. Il carico assorbe circa $(V_P-V_\gamma)/R_L$ per tutto un periodo, e la tensione scende di
@@ -550,7 +565,7 @@ Come nel rivelatore di picco, nel minimo dell'ingresso il diodo sopporta la tens
 
 Il raddrizzatore a semionda usa solo metà dell'ingresso. Con i quattro diodi della figura~\ref{p06:fig:ponte} si sfruttano entrambe le semionde, perché il carico è collegato in modo che la corrente lo attraversi sempre nello stesso verso, da sinistra a destra.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -587,16 +602,9 @@ Quando l'ingresso è positivo la corrente percorre $D_1$, il carico e $D_4$. Ris
 \end{equation}
 Per tensioni negative conducono $D_2$ e $D_3$, e ai capi del carico si trova $-V_{IN} - 2V_\gamma$, di nuovo positiva. In entrambi i casi la corrente attraversa due diodi, quindi si perdono due soglie.
 
-Senza condensatore l'uscita è l'ingresso con la semionda negativa ribaltata e abbassato di $2V_\gamma$ (figura~\ref{p06:fig:formeponte}\,(a)). Con il condensatore, inizialmente scarico, la ricarica avviene due volte per periodo (figura~\ref{p06:fig:formeponte}\,(b)). Le tensioni sulle due coppie di diodi si ricavano dalle maglie,
-\begin{equation}
-  v_{D1} + v_{D4} = V_{IN} - v_C ,
-  \qquad
-  v_{D2} + v_{D3} = -V_{IN} - v_C ,
-  \label{p06:eq:coppie}
-\end{equation}
-e durante la conduzione ciascuna somma vale $2V_\gamma$.
+Senza condensatore l'uscita è l'ingresso con la semionda negativa ribaltata e abbassato di $2V_\gamma$ (figura~\ref{p06:fig:formeponte}\,(a)).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -658,6 +666,15 @@ e durante la conduzione ciascuna somma vale $2V_\gamma$.
   \label{p06:fig:formeponte}
 \end{figure}
 
+Con il condensatore, inizialmente scarico, la ricarica avviene due volte per periodo (figura~\ref{p06:fig:formeponte}\,(b)). Le tensioni sulle due coppie di diodi si ricavano dalle maglie,
+\begin{equation}
+  v_{D1} + v_{D4} = V_{IN} - v_C ,
+  \qquad
+  v_{D2} + v_{D3} = -V_{IN} - v_C ,
+  \label{p06:eq:coppie}
+\end{equation}
+e durante la conduzione ciascuna somma vale $2V_\gamma$.
+
 \subsection{La corrente nel condensatore}
 
 Il primo impulso di corrente, da solo, porta il condensatore dalla tensione nulla al picco. Se $t_1$ è l'istante del primo massimo,
@@ -688,9 +705,9 @@ circa la metà di quello che serve nel raddrizzatore a semionda.
 \label{p06:sec:centrale}
 % ==================================================================
 
-A volte fra la rete e il raddrizzatore c'è un trasformatore. Se il suo secondario è diviso in due metà uguali, con il punto comune a massa, si possono raddrizzare entrambe le semionde con due soli diodi (figura~\ref{p06:fig:centrale}). La metà di sopra con il diodo $D_1$ è un raddrizzatore a mezz'onda. Quella di sotto è identica, ma prende la tensione dal capo opposto dell'avvolgimento e quindi lavora con l'onda capovolta. Quando una conduce l'altra è spenta, e le due correnti si sommano sullo stesso carico. Per questo il circuito si comporta come un sommatore di corrente.
+A volte fra la rete e il raddrizzatore c'è un trasformatore. Se il suo secondario è diviso in due metà uguali, con il punto comune a massa, si possono raddrizzare entrambe le semionde con due soli diodi (figura~\ref{p06:fig:centrale}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0.3) to[sV] (0,2.9) -- (1.5,2.9) to[L] (1.5,0.3) -- (0,0.3);
@@ -708,6 +725,8 @@ A volte fra la rete e il raddrizzatore c'è un trasformatore. Se il suo secondar
   \caption{Il raddrizzatore a presa centrale. I punti segnano i capi degli avvolgimenti che hanno la stessa polarità.}
   \label{p06:fig:centrale}
 \end{figure}
+
+La metà di sopra con il diodo $D_1$ è un raddrizzatore a mezz'onda. Quella di sotto è identica, ma prende la tensione dal capo opposto dell'avvolgimento e quindi lavora con l'onda capovolta. Quando una conduce l'altra è spenta, e le due correnti si sommano sullo stesso carico. Per questo il circuito si comporta come un sommatore di corrente.
 
 La corrente attraversa un solo diodo, e indicando con $V_P$ il picco di mezzo secondario l'uscita arriva a $V_P - V_\gamma$. Si perde una soglia invece di due, un vantaggio sensibile quando la tensione da raddrizzare è di pochi volt. Il diodo spento, invece, ha sul catodo l'uscita e sull'anodo il picco negativo dell'altra metà, quindi deve reggere $2V_P - V_\gamma$ come nella semionda. Per tutte e due le ragioni questo schema si usa con le tensioni basse.
 
@@ -738,11 +757,11 @@ Se il segnale da raddrizzare è di pochi decimi di volt il diodo non si accende 
 
 \subsection{Una sola semionda}
 
-Il circuito della figura~\ref{p06:fig:precisione}\,(a) è un invertente con due diodi in più, e l'uscita si prende dopo $D_2$. L'ingresso $+$ è a massa, quindi finché uno dei due diodi chiude la retroazione il nodo $-$ è una massa virtuale.
+Il circuito della figura~\ref{p06:fig:precisione}\,(a) è un invertente con due diodi in più, e l'uscita si prende dopo $D_2$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.49\textwidth}
+  \begin{subfigure}[b]{0.47\textwidth}
     \centering
     \begin{circuitikz}[scale=0.86, transform shape]
       \semiprecisa{(Nd) to[Do, l=$D_1$] (Nd -| P)}{(P) to[Do, l=$D_2$] (O)}
@@ -755,42 +774,9 @@ Il circuito della figura~\ref{p06:fig:precisione}\,(a) è un invertente con due 
       \draw[cpos] ($(Nd)+(1.2,-0.36)$) -- ++(0.65,0);
       \node[nodo, below] at ($(P)+(0,-0.08)$) {$V_{OP}$};
     \end{circuitikz}
-    \caption{Uscita positiva.}
+    \caption{Il circuito.}
   \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.49\textwidth}
-    \centering
-    \begin{circuitikz}[scale=0.86, transform shape]
-      \semiprecisa{(Nd -| P) to[Do, l_=$D_1$] (Nd)}{(O) to[Do, l_=$D_2$] (P)}
-      \draw (O) -- ++(0.35,0) node[ocirc]{} node[right]{$V_o$};
-      \draw (S) node[ocirc]{} node[above]{$V_{IN}$};
-      \draw[cpos] ($(N)+(-1.3,-0.4)$) -- ++(0.65,0);
-      \draw[cpos] ($(Nr)+(2.1,-0.38)$) -- ++(0.65,0);
-      \draw[cpos] ($(P)+(1.1,-0.4)$) -- ++(-0.6,0);
-      \draw[cneg] ($(N)+(-0.65,-0.62)$) -- ++(-0.65,0);
-      \draw[cneg] ($(Nd)+(1.85,-0.36)$) -- ++(-0.65,0);
-      \node[nodo, below] at ($(P)+(0,-0.08)$) {$V_{OP}$};
-    \end{circuitikz}
-    \caption{Uscita negativa.}
-  \end{subfigure}
-  \caption{I due raddrizzatori di precisione a una semionda. Le frecce sono le correnti per $V_{IN}<0$ (rosso) e per $V_{IN}>0$ (azzurro).}
-  \label{p06:fig:precisione}
-\end{figure}
-
-Se $V_{IN} < 0$ la corrente va dal nodo $-$ verso il generatore, e può arrivare solo dall'uscita attraverso $R_2$. Conduce $D_2$, mentre in $D_1$ non passa corrente,%
-\footnote{Negli appunti è scritto $I_1 = V_{IN}/R_1$, che con $V_{IN}<0$ sarebbe negativa. Il modulo è nella foto della lavagna, da cui vengono anche il caso $V_{IN}>0$ e i valori di $V_{OP}$. Sempre negli appunti alcune frecce indicano una corrente nel diodo spento, e nel secondo circuito quelle rosse sono rimaste come nel primo. Qui sono ridisegnate secondo le formule.}
-\begin{equation}
-  I_1 = \frac{|V_{IN}|}{R_1} = I_2 = I_{D2} ,
-  \qquad
-  V_o = R_2 I_1 = \frac{R_2}{R_1}\,|V_{IN}| .
-  \label{p06:eq:precisione}
-\end{equation}
-L'uscita dell'operazionale si porta a $V_{OP} = V_o + V_\gamma$. A fornire la soglia è quindi l'operazionale, e l'uscita $V_o$ non ne risente.
-
-Se $V_{IN} > 0$ la corrente entra nel nodo $-$ e prosegue in $D_1$, con $V_{OP} = -V_\gamma$. Il diodo $D_2$ è spento, in $R_2$ non scorre nulla e l'uscita resta alla tensione del nodo $-$, cioè $V_o = 0$. La caratteristica è quella della figura~\ref{p06:fig:caratteristiche}\,(a), con lo spigolo esattamente nell'origine.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.52\textwidth}
+  \begin{subfigure}[b]{0.51\textwidth}
     \centering
     \begin{tikzpicture}
       \begin{scope}[x=1.2cm, y=1.2cm]
@@ -811,9 +797,46 @@ Se $V_{IN} > 0$ la corrente entra nel nodo $-$ e prosegue in $D_1$, con $V_{OP} 
         \draw[diod] (0,0) -- (2,0) -- (3,1) -- (4,0);
       \end{scope}
     \end{tikzpicture}
-    \caption{Uscita positiva.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.23\textwidth}
+    \caption{La caratteristica.}
+  \end{subfigure}
+  \caption{Il raddrizzatore di precisione con l'uscita positiva. Le frecce sono le correnti per $V_{IN}<0$ (rosso) e per $V_{IN}>0$ (azzurro). In~(b) c'è anche la risposta a un ingresso triangolare, disegnato con l'asse dei tempi verso il basso.}
+  \label{p06:fig:precisione}
+\end{figure}
+
+L'ingresso $+$ è a massa, quindi finché uno dei due diodi chiude la retroazione il nodo $-$ è una massa virtuale.
+
+Se $V_{IN} < 0$ la corrente va dal nodo $-$ verso il generatore, e può arrivare solo dall'uscita attraverso $R_2$. Conduce $D_2$, mentre in $D_1$ non passa corrente,%
+\footnote{Negli appunti è scritto $I_1 = V_{IN}/R_1$, che con $V_{IN}<0$ sarebbe negativa. Il modulo è nella foto della lavagna, da cui vengono anche il caso $V_{IN}>0$ e i valori di $V_{OP}$. Sempre negli appunti alcune frecce indicano una corrente nel diodo spento, e nel secondo circuito quelle rosse sono rimaste come nel primo. Qui sono ridisegnate secondo le formule.}
+\begin{equation}
+  I_1 = \frac{|V_{IN}|}{R_1} = I_2 = I_{D2} ,
+  \qquad
+  V_o = R_2 I_1 = \frac{R_2}{R_1}\,|V_{IN}| .
+  \label{p06:eq:precisione}
+\end{equation}
+L'uscita dell'operazionale si porta a $V_{OP} = V_o + V_\gamma$. A fornire la soglia è quindi l'operazionale, e l'uscita $V_o$ non ne risente.
+
+Se $V_{IN} > 0$ la corrente entra nel nodo $-$ e prosegue in $D_1$, con $V_{OP} = -V_\gamma$. Il diodo $D_2$ è spento, in $R_2$ non scorre nulla e l'uscita resta alla tensione del nodo $-$, cioè $V_o = 0$. La caratteristica è quella della figura~\ref{p06:fig:precisione}\,(b), con lo spigolo esattamente nell'origine.
+
+Girando entrambi i diodi si scambiano i ruoli delle due semionde (figura~\ref{p06:fig:precisioneneg}).
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.86, transform shape]
+      \semiprecisa{(Nd -| P) to[Do, l_=$D_1$] (Nd)}{(O) to[Do, l_=$D_2$] (P)}
+      \draw (O) -- ++(0.35,0) node[ocirc]{} node[right]{$V_o$};
+      \draw (S) node[ocirc]{} node[above]{$V_{IN}$};
+      \draw[cpos] ($(N)+(-1.3,-0.4)$) -- ++(0.65,0);
+      \draw[cpos] ($(Nr)+(2.1,-0.38)$) -- ++(0.65,0);
+      \draw[cpos] ($(P)+(1.1,-0.4)$) -- ++(-0.6,0);
+      \draw[cneg] ($(N)+(-0.65,-0.62)$) -- ++(-0.65,0);
+      \draw[cneg] ($(Nd)+(1.85,-0.36)$) -- ++(-0.65,0);
+      \node[nodo, below] at ($(P)+(0,-0.08)$) {$V_{OP}$};
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hspace{0.05\textwidth}
+  \begin{subfigure}[b]{0.36\textwidth}
     \centering
     \begin{tikzpicture}[x=1.0cm, y=1.0cm]
       \draw[asse] (-1.2,0) -- (1.3,0) node[nome, above]{$V_{IN}$};
@@ -822,23 +845,13 @@ Se $V_{IN} > 0$ la corrente entra nel nodo $-$ e prosegue in $D_1$, con $V_{OP} 
       \node[tacca, right] at (0.6,-0.5) {$-\frac{R_2}{R_1}$};
       \path (0,-1.6);
     \end{tikzpicture}
-    \caption{Uscita negativa.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.23\textwidth}
-    \centering
-    \begin{tikzpicture}[x=1.0cm, y=1.0cm]
-      \draw[asse] (-1.2,0) -- (1.3,0) node[nome, below]{$V_{IN}$};
-      \draw[asse] (0,-0.3) -- (0,1.4) node[nome, right]{$V_{o2}$};
-      \draw[diod] (-1.1,1.1) -- (0,0) -- (1.1,1.1);
-      \path (0,-1.1);
-    \end{tikzpicture}
-    \caption{Doppia semionda.}
+    \caption{La caratteristica.}
   \end{subfigure}
-  \caption{Le caratteristiche dei raddrizzatori di precisione. Nel primo grafico c'è anche la risposta a un ingresso triangolare, disegnato con l'asse dei tempi verso il basso.}
-  \label{p06:fig:caratteristiche}
+  \caption{Il raddrizzatore di precisione con l'uscita negativa. Le frecce sono le correnti per $V_{IN}<0$ (rosso) e per $V_{IN}>0$ (azzurro).}
+  \label{p06:fig:precisioneneg}
 \end{figure}
 
-Girando entrambi i diodi si scambiano i ruoli delle due semionde (figure~\ref{p06:fig:precisione}\,(b) e~\ref{p06:fig:caratteristiche}\,(b)). Per $V_{IN}>0$ conduce $D_2$ e
+Per $V_{IN}>0$ conduce $D_2$ e
 \begin{equation}
   V_o = -\frac{R_2}{R_1}\,V_{IN} ,
   \qquad
@@ -853,13 +866,9 @@ La soglia non è scomparsa. Per accendere un diodo l'uscita dell'operazionale de
 
 \subsection{La doppia semionda}
 
-Sommando all'ingresso l'uscita del raddrizzatore precedente, pesata due volte, si ottiene il valore assoluto. Nella figura~\ref{p06:fig:assoluto} il secondo operazionale è un sommatore, a cui $V_{IN}$ arriva attraverso $R_2$ e l'uscita $V_{o1}$ del primo stadio attraverso $R_2/2$. Per la~\eqref{p01:eq:sommatore},
-\begin{equation}
-  V_{o2} = -\frac{R_2}{R_2/2}\,V_{o1} - \frac{R_2}{R_2}\,V_{IN} = -2V_{o1} - V_{IN} .
-  \label{p06:eq:somma}
-\end{equation}
+Sommando all'ingresso l'uscita del raddrizzatore precedente, pesata due volte, si ottiene il valore assoluto. Nella figura~\ref{p06:fig:assoluto} il secondo operazionale è un sommatore, a cui $V_{IN}$ arriva attraverso $R_2$ e l'uscita $V_{o1}$ del primo stadio attraverso $R_2/2$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.92, transform shape]
     \semiprecisa{(Nd -| P) to[Do, l_=$D_1$] (Nd)}{(O) to[Do, l_=$D_2$] (P)}
@@ -880,10 +889,29 @@ Sommando all'ingresso l'uscita del raddrizzatore precedente, pesata due volte, s
   \label{p06:fig:assoluto}
 \end{figure}
 
+Per la~\eqref{p01:eq:sommatore},
+\begin{equation}
+  V_{o2} = -\frac{R_2}{R_2/2}\,V_{o1} - \frac{R_2}{R_2}\,V_{IN} = -2V_{o1} - V_{IN} .
+  \label{p06:eq:somma}
+\end{equation}
+
 Il primo stadio deve avere guadagno $-1$, quindi $R_1 = R_2$. Se $V_{IN}>0$ si ha $V_{o1} = -V_{IN}$ e l'uscita è $2V_{IN} - V_{IN} = V_{IN}$. Se $V_{IN}<0$ il primo stadio dà zero e resta $V_{o2} = -V_{IN}$.%
 \footnote{Negli appunti questo secondo caso è scritto $-V_{IN}\,R_2/R_1$, ma l'ingresso arriva al sommatore attraverso $R_2$. Il risultato è lo stesso perché $R_1 = R_2$, condizione che negli appunti non è scritta. Con $R_2 = 2R_1$ un ingresso di \SI{2}{\volt} darebbe \SI{6}{\volt} invece di 2.}
 In un'unica formula,
 \begin{equation}
   V_{o2} = |V_{IN}| ,
 \end{equation}
-ed è il comportamento di un raddrizzatore ideale (figura~\ref{p06:fig:caratteristiche}\,(c)). Il fattore 2 viene dalla resistenza fra i due stadi, che deve essere la metà di quella di retroazione, come sottolineano gli appunti. Con un valore diverso le due semionde uscirebbero con ampiezze diverse.
+ed è il comportamento di un raddrizzatore ideale (figura~\ref{p06:fig:valoreassoluto}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1.0cm, y=1.0cm]
+    \draw[asse] (-1.2,0) -- (1.3,0) node[nome, below]{$V_{IN}$};
+    \draw[asse] (0,-0.3) -- (0,1.4) node[nome, right]{$V_{o2}$};
+    \draw[diod] (-1.1,1.1) -- (0,0) -- (1.1,1.1);
+  \end{tikzpicture}
+  \caption{La caratteristica del raddrizzatore di precisione a doppia semionda.}
+  \label{p06:fig:valoreassoluto}
+\end{figure}
+
+Il fattore 2 viene dalla resistenza fra i due stadi, che deve essere la metà di quella di retroazione, come sottolineano gli appunti. Con un valore diverso le due semionde uscirebbero con ampiezze diverse.

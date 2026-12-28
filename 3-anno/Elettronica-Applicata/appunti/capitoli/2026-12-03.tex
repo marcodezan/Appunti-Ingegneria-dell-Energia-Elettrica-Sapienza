@@ -39,9 +39,9 @@
 
 \subsection{Il generatore di coda}
 
-La registrazione comincia a spiegazione avviata, con una domanda: con che cosa si realizza, in pratica, il generatore di corrente della cella differenziale della lezione del 30 novembre? Per esempio con un transistor in saturazione. Un MOSFET polarizzato in saturazione impone una corrente continua che non dipende dalla tensione ai suoi capi, cioè fa proprio il generatore di corrente (figura~\ref{l1203:fig:coda}\,(b)). Quando si passa ai piccoli segnali, però, il transistor ha anche una resistenza d'uscita $r_o$, e questa resistenza si trova in parallelo al generatore: è la $R_E$ che nella cella del 30 novembre era disegnata accanto a $I_Q$ (figura~\ref{l1203:fig:coda}\,(a)), e che per i piccoli segnali era l'unico collegamento del nodo dei source verso massa.
+La registrazione comincia a spiegazione avviata, con una domanda: con che cosa si realizza, in pratica, il generatore di corrente della cella differenziale della lezione del 30 novembre? Per esempio con un transistor in saturazione. Un MOSFET polarizzato in saturazione impone una corrente continua che non dipende dalla tensione ai suoi capi, cioè fa proprio il generatore di corrente (figura~\ref{l1203:fig:coda}\,(b)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -93,6 +93,8 @@ La registrazione comincia a spiegazione avviata, con una domanda: con che cosa s
   \label{l1203:fig:coda}
 \end{figure}
 
+Quando si passa ai piccoli segnali, però, il transistor ha anche una resistenza d'uscita $r_o$, e questa resistenza si trova in parallelo al generatore: è la $R_E$ che nella cella del 30 novembre era disegnata accanto a $I_Q$ (figura~\ref{l1203:fig:coda}\,(a)), e che per i piccoli segnali era l'unico collegamento del nodo dei source verso massa.
+
 \begin{esame}
   All'esame può capitare una cella differenziale in cui il generatore di corrente è dato in questo modo, come un transistor, e bisogna calcolare quanto vale la corrente, verificando che le tensioni siano sufficienti a lasciare in saturazione i transistor della coppia.
 \end{esame}
@@ -102,7 +104,7 @@ La registrazione comincia a spiegazione avviata, con una domanda: con che cosa s
 
 La cella differenziale è lo stadio d'ingresso dell'amplificatore operazionale, e l'operazionale deve avere un guadagno il più grande possibile. Con le resistenze di carico $R_D$ il guadagno cresce con $R_D$, ma resistenze troppo grandi non si possono realizzare: in un circuito integrato non si montano resistori. Al loro posto si usano transistor, e in particolare il carico si realizza con uno specchio di corrente: è il \emph{carico attivo} di figura~\ref{l1203:fig:attivo}, in cui anche il generatore di coda è ottenuto con uno specchio.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     % specchio di carico e ramo di polarizzazione (PMOS)
@@ -203,9 +205,9 @@ Queste relazioni valgono solo nella regione attiva. Quando il transistor ne esce
 
 \subsection{Il circuito e il punto di lavoro}
 
-Il circuito è quello di figura~\ref{l1203:fig:cc}\,(a): il collettore è collegato direttamente all'alimentazione, il carico $R_L$ è sull'emettitore e l'uscita $V_o$ si prende ai suoi capi. La base è pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$, perché non conviene mai collegare un generatore di tensione direttamente a un altro generatore (qui il diodo base--emettitore, che in conduzione è un generatore $V_\gamma$). Si dimostrerà tra poco che in questo circuito la resistenza in serie alla base non è necessaria.
+Il circuito è quello di figura~\ref{l1203:fig:cc}\,(a): il collettore è collegato direttamente all'alimentazione, il carico $R_L$ è sull'emettitore e l'uscita $V_o$ si prende ai suoi capi.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -243,6 +245,8 @@ Il circuito è quello di figura~\ref{l1203:fig:cc}\,(a): il collettore è colleg
   \caption{Transistor bipolare NPN a collettore comune. In (b) il transistor è sostituito dal modello in regione attiva: il diodo base--emettitore e il generatore comandato $\beta I_B$ tra collettore ed emettitore.}
   \label{l1203:fig:cc}
 \end{figure}
+
+La base è pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$, perché non conviene mai collegare un generatore di tensione direttamente a un altro generatore (qui il diodo base--emettitore, che in conduzione è un generatore $V_\gamma$). Si dimostrerà tra poco che in questo circuito la resistenza in serie alla base non è necessaria.
 
 L'analisi parte, come sempre, dal circuito d'ingresso. Nella maglia di base ci sono il generatore $V_{BB}$, la resistenza $R_B$, il diodo che rappresenta la giunzione base--emettitore e la resistenza $R_L$. Attenzione però: in $R_L$ non scorre solo la corrente di base, ma anche quella che entra dal collettore. La legge di Kirchhoff dà
 \begin{equation}
@@ -288,16 +292,9 @@ Finché $V_{BB}$ è inferiore a $V_{CC}$, il circuito non può entrare in satura
 \subsection{Serve la resistenza di base?}
 \label{l1203:sec:rb}
 
-A questo punto il professore ha chiesto alla classe, con una votazione, se il circuito possa funzionare senza $R_B$. La risposta è sì (figura~\ref{l1203:fig:rb}\,(a)). La corrente di base deve essere fissata da una resistenza che sviluppa una tensione proporzionale alla corrente che la attraversa, e senza $R_B$ questa resistenza c'è ancora: è $R_L$, vista attraverso il fattore $\beta+1$. Scrivendo la maglia di base con $R_B = 0$,
-\begin{equation}
-  V_{BB} - V_{BE} - R_L\, (\beta+1)\, I_B = 0
-  \qquad\Longrightarrow\qquad
-  I_B = \frac{V_{BB} - V_{BE}}{(\beta+1)\, R_L} ,
-  \label{l1203:eq:senzarb}
-\end{equation}
-la corrente è fissata, e con essa il funzionamento del transistor.
+A questo punto il professore ha chiesto alla classe, con una votazione, se il circuito possa funzionare senza $R_B$. La risposta è sì (figura~\ref{l1203:fig:rb}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -330,6 +327,15 @@ la corrente è fissata, e con essa il funzionamento del transistor.
   \caption{Il collettore comune senza resistenza di base. In (a) la corrente di base è fissata da $R_L$, vista moltiplicata per $\beta+1$; in (b) il generatore $V_{BB}$ è applicato direttamente alla giunzione base--emettitore e la corrente non è più determinata.}
   \label{l1203:fig:rb}
 \end{figure}
+
+La corrente di base deve essere fissata da una resistenza che sviluppa una tensione proporzionale alla corrente che la attraversa, e senza $R_B$ questa resistenza c'è ancora: è $R_L$, vista attraverso il fattore $\beta+1$. Scrivendo la maglia di base con $R_B = 0$,
+\begin{equation}
+  V_{BB} - V_{BE} - R_L\, (\beta+1)\, I_B = 0
+  \qquad\Longrightarrow\qquad
+  I_B = \frac{V_{BB} - V_{BE}}{(\beta+1)\, R_L} ,
+  \label{l1203:eq:senzarb}
+\end{equation}
+la corrente è fissata, e con essa il funzionamento del transistor.
 
 \begin{correzione}
   Negli appunti il circuito ``può funzionare'' è disegnato con la resistenza $R_B$. La domanda in aula riguardava però proprio la possibilità di toglierla, e la formula scritta subito dopo, $I_B = (V_{BB}-V_{BE})/((\beta+1)R_L)$, è quella senza $R_B$: nella figura il circuito è stato disegnato di conseguenza.
@@ -388,7 +394,7 @@ Il risultato dice anche un'altra cosa. La base si trova a $V_o + V_\gamma = \SI{
 
 Il dispositivo complementare dell'NPN è il PNP, e non c'è da essere sorpresi: anche per il MOSFET si è già visto il complementare del canale N. Facendo le giuste convenzioni sui versi delle correnti, si ottiene un funzionamento che rispetta abbastanza fedelmente quello già descritto. I versi che conviene considerare sono una corrente uscente dalla base, una corrente entrante nell'emettitore e una uscente dal collettore; le tensioni di controllo sono $V_{EB}$ e $V_{EC}$ (figura~\ref{l1203:fig:pnp}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.28\textwidth}
     \centering
@@ -471,9 +477,9 @@ Nella prima riga il professore preferisce ``molto minore'' a ``minore'': se $I_B
 \subsection{Il PNP a collettore comune}
 \label{l1203:sec:pnpcc}
 
-L'unica differenza rispetto ai circuiti già studiati è che l'elemento in comune tra il circuito d'ingresso e il circuito d'uscita è ora il positivo dell'alimentazione, e non più la massa. Nel circuito di figura~\ref{l1203:fig:pnpcc} la resistenza $R_E$ collega l'alimentazione all'emettitore, il collettore è a massa e la base è pilotata dal generatore $V_{BB}$ verso massa. Se il generatore di base fosse collegato tra la base e l'alimentazione, si sarebbe esattamente nella situazione del circuito NPN appena visto; collegandolo verso massa serve un passaggio in più, ma l'analisi si ripete allo stesso modo.
+L'unica differenza rispetto ai circuiti già studiati è che l'elemento in comune tra il circuito d'ingresso e il circuito d'uscita è ora il positivo dell'alimentazione, e non più la massa. Nel circuito di figura~\ref{l1203:fig:pnpcc} la resistenza $R_E$ collega l'alimentazione all'emettitore, il collettore è a massa e la base è pilotata dal generatore $V_{BB}$ verso massa.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.6,1.6) node[pnp](Q){};
@@ -490,6 +496,8 @@ L'unica differenza rispetto ai circuiti già studiati è che l'elemento in comun
   \caption{Transistor PNP a collettore comune. La corrente $I_1$ è la corrente della maglia di base, che coincide con $I_B$; in $R_E$ scorre anche la corrente di collettore, che si richiude attraverso il collettore.}
   \label{l1203:fig:pnpcc}
 \end{figure}
+
+Se il generatore di base fosse collegato tra la base e l'alimentazione, si sarebbe esattamente nella situazione del circuito NPN appena visto; collegandolo verso massa serve un passaggio in più, ma l'analisi si ripete allo stesso modo.
 
 Si studia per primo il circuito d'ingresso. La maglia che comprende l'alimentazione, $R_E$, la giunzione emettitore--base e il generatore $V_{BB}$ è percorsa dalla corrente $I_1$, che coincide con la corrente di base; in $R_E$ scorre però, insieme a questa, anche la corrente di collettore, e se il transistor è in regione attiva la corrente totale è $(\beta+1)I_1$:
 \begin{equation}
@@ -532,9 +540,9 @@ Se la tensione del generatore scende sotto \SI{-0.4}{V}, l'emettitore arriverebb
 
 \subsection{La sincronizzazione}
 
-Si torna al problema della velocità con cui il 2 dicembre si era chiuso il discorso sul sommatore (sezione~\ref{l1202:sec:propagazione}). Le reti combinatorie, cioè matrici di AND, OR e invertitori, danno i risultati in maniera più o meno istantanea, ma serve un elemento di sincronizzazione che faccia usare i risultati di un'operazione solo quando sono stabili. Il segnale di sincronizzazione è il \emph{clock}, un'onda quadra generata da un oscillatore esterno con impulsi regolarmente spaziati (figura~\ref{l1203:fig:clock}): il periodo $t_{clock}$ è il tempo che si concede al sistema per svolgere tutta l'operazione, in modo che al fronte successivo le uscite siano stabili e disponibili. Dato il circuito, c'è un tempo di clock minimo, e quindi una frequenza massima, sotto il quale il risultato verrebbe utilizzato prima di essere pronto.
+Si torna al problema della velocità con cui il 2 dicembre si era chiuso il discorso sul sommatore (sezione~\ref{l1202:sec:propagazione}). Le reti combinatorie, cioè matrici di AND, OR e invertitori, danno i risultati in maniera più o meno istantanea, ma serve un elemento di sincronizzazione che faccia usare i risultati di un'operazione solo quando sono stabili. Il segnale di sincronizzazione è il \emph{clock}, un'onda quadra generata da un oscillatore esterno con impulsi regolarmente spaziati (figura~\ref{l1203:fig:clock}): il periodo $t_{clock}$ è il tempo che si concede al sistema per svolgere tutta l'operazione, in modo che al fronte successivo le uscite siano stabili e disponibili.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1cm]
     \orologio{0}{3}{3.8}
@@ -544,14 +552,16 @@ Si torna al problema della velocità con cui il 2 dicembre si era chiuso il disc
   \label{l1203:fig:clock}
 \end{figure}
 
+Dato il circuito, c'è un tempo di clock minimo, e quindi una frequenza massima, sotto il quale il risultato verrebbe utilizzato prima di essere pronto.
+
 C'è una famiglia piuttosto ampia di componenti che servono a questo scopo, e che vanno sotto il nome di \emph{flip-flop}. Normalmente, per come sono costruiti, danno entrambe le uscite $Q$ e $\nega{Q}$; per definizione $\nega{Q}$ è esattamente il complemento di $Q$.
 
 \subsection{Il flip-flop D}
 \label{l1203:sec:ffd}
 
-Il flip-flop più semplice è il flip-flop D (figura~\ref{l1203:fig:ffd}\,(a)), con un ingresso di dato $D$ e un ingresso di clock. Legge il dato in corrispondenza del fronte del clock e lo presenta in uscita: è un elemento che viene aggiornato solo sul fronte. Se all'ingresso si applica un segnale $x_{in}$ che fa tutte le sue evoluzioni, l'uscita viene aggiornata solo in corrispondenza degli istanti caratteristici, i fronti, e ignora tutto quello che accade nel frattempo (figura~\ref{l1203:fig:ffd}\,(b)). In mezzo l'ingresso potrebbe anche impazzire: quello che conta è che al successivo istante caratteristico venga letto, e l'uscita aggiornata di conseguenza.
+Il flip-flop più semplice è il flip-flop D (figura~\ref{l1203:fig:ffd}\,(a)), con un ingresso di dato $D$ e un ingresso di clock.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.26\textwidth}
     \centering
@@ -577,6 +587,8 @@ Il flip-flop più semplice è il flip-flop D (figura~\ref{l1203:fig:ffd}\,(a)), 
   \caption{Il flip-flop D. (a) Il simbolo: il triangolo indica l'ingresso di clock, il pallino che l'aggiornamento avviene sul fronte di discesa. (b) L'uscita copia l'ingresso solo sui fronti di discesa del clock (linee tratteggiate); la breve discesa di $x_{in}$ tra il primo e il secondo fronte, e il suo impulso a cavallo del secondo, non hanno effetto oltre il valore letto sul fronte.}
   \label{l1203:fig:ffd}
 \end{figure}
+
+Legge il dato in corrispondenza del fronte del clock e lo presenta in uscita: è un elemento che viene aggiornato solo sul fronte. Se all'ingresso si applica un segnale $x_{in}$ che fa tutte le sue evoluzioni, l'uscita viene aggiornata solo in corrispondenza degli istanti caratteristici, i fronti, e ignora tutto quello che accade nel frattempo (figura~\ref{l1203:fig:ffd}\,(b)). In mezzo l'ingresso potrebbe anche impazzire: quello che conta è che al successivo istante caratteristico venga letto, e l'uscita aggiornata di conseguenza.
 
 \begin{correzione}[Correzione: il diagramma temporale]
   Negli appunti il diagramma del flip-flop D ha l'ingresso $x_{in}$ e, sotto, due tracce senza etichetta e senza il clock allineato; in alto c'è anche un $\nega{Q}$ che non corrisponde a nessuna traccia. La figura è stata ridisegnata con il clock, l'ingresso e l'uscita allineati, mantenendo l'idea dello schizzo. Negli appunti il simbolo ha il triangolo semplice; il pallino, che indica il fronte di discesa usato in tutta la lezione, è quello della lavagna.
@@ -609,7 +621,23 @@ Nella tabella di verità (tabella~\ref{l1203:tab:ffd}) finché il clock è costa
 \subsection{Il flip-flop JK}
 \label{l1203:sec:ffjk}
 
-Un flip-flop più generale è il JK (figura~\ref{l1203:fig:jkt}\,(a)), con due ingressi $J$ e $K$. Avendo capito che è inutile riportare quello che fa il circuito finché il clock non cambia, nella tabella (tabella~\ref{l1203:tab:jk}) si riportano solo le combinazioni di $J$ e $K$ trovate dal fronte. Se quando arriva il fronte entrambi gli ingressi sono a zero, il dato rimane invariato. I due ingressi hanno significati diversi: $K$ forza l'uscita a zero, $J$ la forza a uno, qualunque fosse lo stato precedente. Quando sono entrambi a uno, lo stato viene complementato: se l'uscita era zero diventa uno, se era uno diventa zero.
+Un flip-flop più generale è il JK (figura~\ref{l1203:fig:jk}), con due ingressi $J$ e $K$.
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[flipflop JK, flipflop def={n2=1}](F){};
+    \draw (F.pin 1) -- ++(-0.3,0) node[left]{$J$};
+    \draw (F.pin 3) -- ++(-0.3,0) node[left]{$K$};
+    \draw (F.pin 2) -- ++(-0.3,0) node[left]{$Ck$};
+    \draw (F.pin 6) -- ++(0.3,0) node[right]{$Q$};
+    \draw (F.pin 4) -- ++(0.3,0) node[right]{$\nega{Q}$};
+  \end{circuitikz}
+  \caption{Il flip-flop JK.}
+  \label{l1203:fig:jk}
+\end{figure}
+
+Avendo capito che è inutile riportare quello che fa il circuito finché il clock non cambia, nella tabella (tabella~\ref{l1203:tab:jk}) si riportano solo le combinazioni di $J$ e $K$ trovate dal fronte. Se quando arriva il fronte entrambi gli ingressi sono a zero, il dato rimane invariato. I due ingressi hanno significati diversi: $K$ forza l'uscita a zero, $J$ la forza a uno, qualunque fosse lo stato precedente. Quando sono entrambi a uno, lo stato viene complementato: se l'uscita era zero diventa uno, se era uno diventa zero.
 
 \begin{table}[htbp]
   \centering
@@ -633,26 +661,11 @@ Un flip-flop più generale è il JK (figura~\ref{l1203:fig:jkt}\,(a)), con due i
 
 \subsection{Il flip-flop T}
 
-La funzione di complemento è così utilizzata che il flip-flop JK con i due ingressi collegati a uno viene considerato un tipo di flip-flop a sé, il flip-flop T (figura~\ref{l1203:fig:jkt}\,(b) e~(c)). Ha la curiosa proprietà di cambiare stato ogni volta che arriva il fronte:
-\begin{equation}
-  Ck = \giu \quad\Longrightarrow\quad Q_N = \nega{Q}_{N-1} .
-\end{equation}
+La funzione di complemento è così utilizzata che il flip-flop JK con i due ingressi collegati a uno viene considerato un tipo di flip-flop a sé, il flip-flop T (figura~\ref{l1203:fig:jkt}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.3\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) node[flipflop JK, flipflop def={n2=1}](F){};
-      \draw (F.pin 1) -- ++(-0.3,0) node[left]{$J$};
-      \draw (F.pin 3) -- ++(-0.3,0) node[left]{$K$};
-      \draw (F.pin 2) -- ++(-0.3,0) node[left]{$Ck$};
-      \draw (F.pin 6) -- ++(0.3,0) node[right]{$Q$};
-      \draw (F.pin 4) -- ++(0.3,0) node[right]{$\nega{Q}$};
-    \end{circuitikz}
-    \caption{Flip-flop JK.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.34\textwidth}
+  \begin{subfigure}[b]{0.4\textwidth}
     \centering
     \begin{circuitikz}
       \draw (0,0) node[flipflop JK, flipflop def={n2=1}](F){};
@@ -664,7 +677,7 @@ La funzione di complemento è così utilizzata che il flip-flop JK con i due ing
     \end{circuitikz}
     \caption{JK con $J = K = 1$.}
   \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.3\textwidth}
+  \begin{subfigure}[b]{0.4\textwidth}
     \centering
     \begin{circuitikz}
       \draw (0,0) node[flipflop, flipflop def={t6=Q, t4={\ctikztextnot{Q}}, c3=1, n3=1}](F){};
@@ -674,9 +687,14 @@ La funzione di complemento è così utilizzata che il flip-flop JK con i due ing
     \end{circuitikz}
     \caption{Flip-flop T.}
   \end{subfigure}
-  \caption{Il flip-flop JK e il flip-flop T, che si ottiene collegando a uno i due ingressi del JK e cambia stato a ogni fronte di discesa del clock.}
+  \caption{Il flip-flop T, che si ottiene collegando a uno i due ingressi del JK e cambia stato a ogni fronte di discesa del clock.}
   \label{l1203:fig:jkt}
 \end{figure}
+
+Ha la curiosa proprietà di cambiare stato ogni volta che arriva il fronte:
+\begin{equation}
+  Ck = \giu \quad\Longrightarrow\quad Q_N = \nega{Q}_{N-1} .
+\end{equation}
 
 Progettando la rete che pilota gli ingressi $J$ e $K$ si può far dipendere lo stato futuro da qualunque combinazione di condizioni, purché tradotte in linguaggio binario. Il professore ha accennato all'esempio di un semaforo: se sono passati tre minuti dal precedente cambio e un pedone ha premuto il pulsante, la rete combinatoria presenta agli ingressi la combinazione che fa cambiare stato al semaforo al successivo fronte del clock.
 
@@ -685,7 +703,7 @@ Progettando la rete che pilota gli ingressi $J$ e $K$ si può far dipendere lo s
 
 Un'applicazione molto interessante del flip-flop T è la catena di figura~\ref{l1203:fig:contatore}: il primo flip-flop riceve il clock esterno, mentre il clock di ciascuno dei successivi è fornito dall'uscita del precedente.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \foreach \i/\x in {1/0, 2/3.2, 3/6.4} {
@@ -745,9 +763,9 @@ Il circuito si chiama per questo \emph{divisore di frequenza}. Ma è anche un \e
 \subsection{Dentro il flip-flop}
 \label{l1203:sec:latch}
 
-Per mostrare che anche questi blocchetti sono fatti di transistor, il professore è tornato al latch della lezione del 26 novembre (figura~\ref{l1126:fig:latch}), riportato negli appunti nella figura~\ref{l1203:fig:latch}\,(a). Ciascuna metà del circuito è una NOR: due transistor in parallelo con la resistenza verso l'alimentazione, la cui uscita va a zero non appena uno degli ingressi va a uno. Le due NOR hanno le uscite incrociate sugli ingressi, e il circuito si può rappresentare con due porte, come nella figura~\ref{l1203:fig:latch}\,(b).
+Per mostrare che anche questi blocchetti sono fatti di transistor, il professore è tornato al latch della lezione del 26 novembre (figura~\ref{l1126:fig:latch}), riportato negli appunti nella figura~\ref{l1203:fig:latch}\,(a).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -817,6 +835,8 @@ Per mostrare che anche questi blocchetti sono fatti di transistor, il professore
   \label{l1203:fig:latch}
 \end{figure}
 
+Ciascuna metà del circuito è una NOR: due transistor in parallelo con la resistenza verso l'alimentazione, la cui uscita va a zero non appena uno degli ingressi va a uno. Le due NOR hanno le uscite incrociate sugli ingressi, e il circuito si può rappresentare con due porte, come nella figura~\ref{l1203:fig:latch}\,(b).
+
 Questo circuito assomiglia vagamente al flip-flop JK: è un latch S-R, che non ha le funzioni di sincronizzazione, ma in cui si può scrivere una qualunque informazione utilizzando propriamente gli ingressi. Si può dimostrare che la stessa funzione si ottiene con porte NAND incrociate al posto delle NOR (figura~\ref{l1203:fig:latch}\,(c)): anche così il circuito mantiene per un tempo indeterminato l'informazione che vi si è scritta.
 
 \begin{nota}[le uscite e la versione con le NAND]
@@ -832,9 +852,9 @@ Lo scopo era mostrare che, anche se si stanno disegnando blocchetti, sotto ci so
 \subsection{Il contatore ad anello}
 \label{l1203:sec:anello}
 
-Negli ultimi minuti il professore ha mostrato che cosa si può fare con una catena di flip-flop D che ricevono tutti lo stesso clock, chiudendo l'uscita dell'ultimo sull'ingresso del primo (figura~\ref{l1203:fig:anello}). Si supponga di partire con un uno nel primo flip-flop e zeri negli altri. A ogni fronte ciascun flip-flop legge ciò che gli sta fornendo il precedente: il primo legge lo zero del terzo, il secondo l'uno del primo, il terzo lo zero del secondo. L'uno passa così al secondo flip-flop, poi al terzo, poi torna al primo: si ha una sequenza circolare, e su ciascuna uscita compare un impulso ogni tre cicli di clock.
+Negli ultimi minuti il professore ha mostrato che cosa si può fare con una catena di flip-flop D che ricevono tutti lo stesso clock, chiudendo l'uscita dell'ultimo sull'ingresso del primo (figura~\ref{l1203:fig:anello}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \foreach \i/\x in {1/0, 2/3.0, 3/6.0} {
@@ -870,14 +890,16 @@ Negli ultimi minuti il professore ha mostrato che cosa si può fare con una cate
   \label{l1203:fig:anello}
 \end{figure}
 
+Si supponga di partire con un uno nel primo flip-flop e zeri negli altri. A ogni fronte ciascun flip-flop legge ciò che gli sta fornendo il precedente: il primo legge lo zero del terzo, il secondo l'uno del primo, il terzo lo zero del secondo. L'uno passa così al secondo flip-flop, poi al terzo, poi torna al primo: si ha una sequenza circolare, e su ciascuna uscita compare un impulso ogni tre cicli di clock.
+
 Con il contatore asincrono si contava solo fino alle potenze di 2; con questo circuito, invece, prendendo l'uscita del terzo flip-flop si ottiene un uno ogni tre cicli di clock, e allungando la catena si può contare fino a qualunque numero. Combinando le due strutture si può arrivare a qualunque conteggio. Il circuito, con l'uscita chiusa sull'ingresso, si chiama \emph{contatore ad anello}.
 
 \subsection{Lo shift register}
 \label{l1203:sec:shift}
 
-Con la stessa catena si può fare qualcosa di molto più importante. Senza chiudere l'anello, a ogni fronte del clock il contenuto di ciascun flip-flop passa al successivo: il dato scorre lungo la catena (figura~\ref{l1203:fig:shift}). Questa funzione si chiama \emph{scorrimento}, e il circuito \emph{registro a scorrimento}, o \emph{shift register}.
+Con la stessa catena si può fare qualcosa di molto più importante. Senza chiudere l'anello, a ogni fronte del clock il contenuto di ciascun flip-flop passa al successivo: il dato scorre lungo la catena (figura~\ref{l1203:fig:shift}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \foreach \i in {0,...,3} \draw[thick, fill=grigio!15] (\i*1.2,0) rectangle ++(1.2,1.0);
@@ -887,6 +909,8 @@ Con la stessa catena si può fare qualcosa di molto più importante. Senza chiud
   \caption{Lo shift register: quattro celle, ciascuna un flip-flop D, in cui il dato entra da un lato e a ogni fronte del clock scorre di una posizione.}
   \label{l1203:fig:shift}
 \end{figure}
+
+Questa funzione si chiama \emph{scorrimento}, e il circuito \emph{registro a scorrimento}, o \emph{shift register}.
 
 Per capire a che cosa serve, si torni alle operazioni binarie: dopo la somma, la moltiplicazione. Si voglia calcolare $10 \times 10$, sia in decimale sia in binario; nel primo caso il risultato atteso è 100, nel secondo $2 \times 2 = 4$. Con la procedura della terza elementare si moltiplica il primo numero per ciascuna cifra del secondo, e ogni risultato parziale si incolonna spostato di una posizione verso sinistra:
 \begin{equation}
@@ -904,9 +928,9 @@ Nel mondo decimale, appena i numeri non sono potenze di dieci, la vita si compli
 
 \subsection{Un flip-flop D da un JK}
 
-Il flip-flop D si ottiene immediatamente da un JK, imponendo che $K$ sia la negazione di $J$ (figura~\ref{l1203:fig:dajk}). Così le combinazioni 00 e 11 non si presentano mai: se $D = 1$ si ha $J = 1$, $K = 0$ e l'uscita va a uno; se $D = 0$ si ha $J = 0$, $K = 1$ e l'uscita va a zero. È proprio il comportamento del flip-flop D.
+Il flip-flop D si ottiene immediatamente da un JK, imponendo che $K$ sia la negazione di $J$ (figura~\ref{l1203:fig:dajk}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[c]{0.48\textwidth}
     \centering
@@ -935,5 +959,7 @@ Il flip-flop D si ottiene immediatamente da un JK, imponendo che $K$ sia la nega
   \caption{Flip-flop D ottenuto da un JK con un invertitore tra $J$ e $K$. A destra le uniche due combinazioni che si presentano al fronte di discesa del clock.}
   \label{l1203:fig:dajk}
 \end{figure}
+
+Così le combinazioni 00 e 11 non si presentano mai: se $D = 1$ si ha $J = 1$, $K = 0$ e l'uscita va a uno; se $D = 0$ si ha $J = 0$, $K = 1$ e l'uscita va a zero. È proprio il comportamento del flip-flop D.
 
 Ciascuno di questi flip-flop è fatto di qualche decina di transistor, e con poche centinaia di transistor si costruisce un circuito capace di fare moltiplicazioni. Nella prossima lezione il professore mostrerà un metodo che semplifica in maniera drastica la rete del sommatore.

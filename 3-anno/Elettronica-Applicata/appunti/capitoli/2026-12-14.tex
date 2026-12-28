@@ -21,9 +21,9 @@
 
 \subsection{Il guadagno di corrente}
 
-La lezione riprende i transistor bipolari con una configurazione a due transistor, il Darlington di figura~\ref{l1214:fig:darlington}. I collettori di $T_1$ e $T_2$ sono collegati insieme, la corrente di base entra in $T_1$ e l'emettitore di $T_1$ pilota direttamente la base di $T_2$. Dall'esterno il circuito ha tre terminali, come un transistor singolo, con l'emettitore che è quello di $T_2$.
+La lezione riprende i transistor bipolari con una configurazione a due transistor, il Darlington di figura~\ref{l1214:fig:darlington}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[npn](T1){};
@@ -52,6 +52,8 @@ La lezione riprende i transistor bipolari con una configurazione a due transisto
   \caption{La configurazione Darlington. Dall'esterno ha i tre terminali di un transistor singolo, e l'emettitore di $T_1$ porta la corrente di base di $T_2$.}
   \label{l1214:fig:darlington}
 \end{figure}
+
+I collettori di $T_1$ e $T_2$ sono collegati insieme, la corrente di base entra in $T_1$ e l'emettitore di $T_1$ pilota direttamente la base di $T_2$. Dall'esterno il circuito ha tre terminali, come un transistor singolo, con l'emettitore che è quello di $T_2$.
 
 Supponendo entrambi i transistor in regione attiva, la corrente di emettitore di $T_1$, cioè $(\beta_1+1)I_{B1}$, è la corrente di base di $T_2$, e quindi
 \begin{equation}
@@ -90,11 +92,9 @@ perché $T_1$ può arrivare al massimo in saturazione, mentre la giunzione base-
 
 \subsection{Il richiamo sul diodo}
 
-Il punto di partenza è la commutazione del diodo, vista il 4 novembre (sezione~\ref{sc:sec:4n-transitori}) e ripresa il 12 novembre a proposito del recupero inverso. Quando la giunzione P-N conduce in diretta, ai due lati della regione di svuotamento si accumulano i portatori minoritari iniettati dall'altra parte, elettroni nella zona P e lacune nella zona N, con il profilo di figura~\ref{l1214:fig:diodo}\,(a). In prima approssimazione questa carica si comporta come quella di un condensatore carico. Il professore avverte che l'immagine è approssimativa e serve solo a rendere l'idea.
+Il punto di partenza è la commutazione del diodo, vista il 4 novembre (sezione~\ref{sc:sec:4n-transitori}) e ripresa il 12 novembre a proposito del recupero inverso. Quando la giunzione P-N conduce in diretta, ai due lati della regione di svuotamento si accumulano i portatori minoritari iniettati dall'altra parte, elettroni nella zona P e lacune nella zona N, con il profilo di figura~\ref{l1214:fig:diodo}\,(a).
 
-Se per spegnere il diodo si inverte la tensione applicata, la corrente non si annulla subito. Prima di arrivare alla distribuzione che corrisponde alla polarizzazione inversa, la carica immagazzinata va smaltita, e per farlo scorre nel circuito esterno come una corrente negativa (figura~\ref{l1214:fig:diodo}\,(b)). Il condensatore, per restare nell'immagine, va scaricato.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.5\textwidth}
     \centering
@@ -137,15 +137,19 @@ Se per spegnere il diodo si inverte la tensione applicata, la corrente non si an
   \label{l1214:fig:diodo}
 \end{figure}
 
+In prima approssimazione questa carica si comporta come quella di un condensatore carico. Il professore avverte che l'immagine è approssimativa e serve solo a rendere l'idea.
+
+Se per spegnere il diodo si inverte la tensione applicata, la corrente non si annulla subito. Prima di arrivare alla distribuzione che corrisponde alla polarizzazione inversa, la carica immagazzinata va smaltita, e per farlo scorre nel circuito esterno come una corrente negativa (figura~\ref{l1214:fig:diodo}\,(b)). Il condensatore, per restare nell'immagine, va scaricato.
+
 \begin{correzione}
   Negli appunti la tensione disegnata sotto la corrente è indicata con $V_{BE}$. Qui però si parla ancora del diodo, e la tensione è quella ai suoi capi, $v_D$. $V_{BE}$ e $I_C$ entrano nel paragrafo successivo, con la figura~\ref{l1214:fig:spegnimento}.
 \end{correzione}
 
 \subsection{Lo spegnimento in regione attiva}
 
-Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comporta come quella del diodo e inietta elettroni nella base. La base però è così stretta che il profilo degli elettroni diventa un triangolo, alto dal lato dell'emettitore e nullo dal lato del collettore, dove la giunzione base--collettore in inversa li raccoglie (figura~\ref{l1214:fig:profili}\,(a)). È il profilo della base corta visto il 2 dicembre (figura~\ref{l1202:fig:basecorta}). Anche dentro la base, quindi, c'è una carica da smaltire.
+Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comporta come quella del diodo e inietta elettroni nella base. La base però è così stretta che il profilo degli elettroni diventa un triangolo, alto dal lato dell'emettitore e nullo dal lato del collettore, dove la giunzione base--collettore in inversa li raccoglie (figura~\ref{l1214:fig:profili}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.49\textwidth}
     \centering
@@ -191,9 +195,11 @@ Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comport
   \label{l1214:fig:profili}
 \end{figure}
 
-Quando si dà il comando di spegnimento, portando $V_{BE}$ a un valore negativo, il transistor non risponde subito (figura~\ref{l1214:fig:spegnimento}). La corrente di collettore è regolata dalla concentrazione di elettroni nella base al bordo dell'emettitore, e finché questa non si esaurisce $I_C$ resta praticamente quella di prima. Il ritardo è tanto più lungo quanto più tempo ci mette il circuito esterno a togliere la carica. Il professore lo indica come il motivo principale per cui nei circuiti di commutazione il bipolare non si usa quasi più e si preferisce il MOSFET, che è immune da questo effetto di immagazzinamento.
+È il profilo della base corta visto il 2 dicembre (figura~\ref{l1202:fig:basecorta}). Anche dentro la base, quindi, c'è una carica da smaltire.
 
-\begin{figure}[htbp]
+Quando si dà il comando di spegnimento, portando $V_{BE}$ a un valore negativo, il transistor non risponde subito (figura~\ref{l1214:fig:spegnimento}).
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=0.9]
     \draw[asse] (0,3.05) -- (6.0,3.05) node[right]{$t$};
@@ -210,6 +216,8 @@ Quando si dà il comando di spegnimento, portando $V_{BE}$ a un valore negativo,
   \caption{Spegnimento del transistor bipolare. Dopo il comando la corrente di collettore resta quasi invariata per un certo tempo, finché il circuito esterno non ha tolto la carica immagazzinata nella base.}
   \label{l1214:fig:spegnimento}
 \end{figure}
+
+La corrente di collettore è regolata dalla concentrazione di elettroni nella base al bordo dell'emettitore, e finché questa non si esaurisce $I_C$ resta praticamente quella di prima. Il ritardo è tanto più lungo quanto più tempo ci mette il circuito esterno a togliere la carica. Il professore lo indica come il motivo principale per cui nei circuiti di commutazione il bipolare non si usa quasi più e si preferisce il MOSFET, che è immune da questo effetto di immagazzinamento.
 
 \subsection{La saturazione}
 
@@ -238,11 +246,9 @@ Nel Darlington il problema si aggrava. Per spegnerlo bisogna portare via la cari
 
 \subsection{Il vantaggio del bipolare ad alta corrente}
 
-Il MOSFET risolve il problema dello spegnimento, ma ad alta potenza il bipolare conserva un vantaggio, che si vede confrontando le due curve di figura~\ref{l1214:fig:confronto}. Il bipolare in saturazione si comporta come un generatore di tensione, e qualunque sia la corrente di collettore la tensione ai suoi capi resta circa $\Vsat$. Un po' di resistenza in serie c'è sempre, ma la tensione cresce poco. Il MOSFET acceso, nella sua approssimazione migliore, è invece una resistenza, e la sua $V_{DS}$ cresce in proporzione alla corrente.
+Il MOSFET risolve il problema dello spegnimento, ma ad alta potenza il bipolare conserva un vantaggio, che si vede confrontando le due curve di figura~\ref{l1214:fig:confronto}.
 
-Per correnti piccole conviene il MOSFET, che grazie al comportamento resistivo ha ai capi una tensione più bassa e dissipa meno. Oltre un certo valore di corrente la retta del MOSFET supera la tensione del bipolare, e per correnti molto forti il preferito resta il bipolare, con la sua caduta bassa e circa costante.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=8.5cm, height=5.5cm, axis lines=left, xmin=0, xmax=10, ymin=0, ymax=0.85,
@@ -264,15 +270,19 @@ Per correnti piccole conviene il MOSFET, che grazie al comportamento resistivo h
   \label{l1214:fig:confronto}
 \end{figure}
 
+Il bipolare in saturazione si comporta come un generatore di tensione, e qualunque sia la corrente di collettore la tensione ai suoi capi resta circa $\Vsat$. Un po' di resistenza in serie c'è sempre, ma la tensione cresce poco. Il MOSFET acceso, nella sua approssimazione migliore, è invece una resistenza, e la sua $V_{DS}$ cresce in proporzione alla corrente.
+
+Per correnti piccole conviene il MOSFET, che grazie al comportamento resistivo ha ai capi una tensione più bassa e dissipa meno. Oltre un certo valore di corrente la retta del MOSFET supera la tensione del bipolare, e per correnti molto forti il preferito resta il bipolare, con la sua caduta bassa e circa costante.
+
 \begin{nota}
   A lezione il professore ha indicato per il bipolare in conduzione circa \SI{0.1}{V}. Qui si tiene $\Vsat \simeq \SI{0.2}{V}$, il valore degli appunti e dei capitoli precedenti, usato per esempio nella~\eqref{l1202:eq:regioni} e nella~\eqref{l1209:eq:sat}.
 \end{nota}
 
 \subsection{L'IGBT}
 
-L'evoluzione è stata mettere insieme le due tecnologie in un solo componente, in cui un MOSFET a canale N pilota un bipolare PNP (figura~\ref{l1214:fig:igbt}). Le due parti stanno nello stesso semiconduttore e dal punto di vista costruttivo non sono possibili troppe acrobazie. Un'unica diffusione di materiale N appartiene da un lato al MOSFET e dall'altro, stretta fra due regioni P, fa da base del bipolare. Il componente è l'IGBT (\emph{Insulated Gate Bipolar Transistor}), che il professore presenta come il compagno di viaggio preferito di chi si occuperà di elettronica di potenza.
+L'evoluzione è stata mettere insieme le due tecnologie in un solo componente, in cui un MOSFET a canale N pilota un bipolare PNP (figura~\ref{l1214:fig:igbt}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (3.2,0) node[pnp](Q){};
@@ -294,6 +304,8 @@ L'evoluzione è stata mettere insieme le due tecnologie in un solo componente, i
   \label{l1214:fig:igbt}
 \end{figure}
 
+Le due parti stanno nello stesso semiconduttore e dal punto di vista costruttivo non sono possibili troppe acrobazie. Un'unica diffusione di materiale N appartiene da un lato al MOSFET e dall'altro, stretta fra due regioni P, fa da base del bipolare. Il componente è l'IGBT (\emph{Insulated Gate Bipolar Transistor}), che il professore presenta come il compagno di viaggio preferito di chi si occuperà di elettronica di potenza.
+
 Lo stadio d'ingresso è il MOSFET. Si applica una $V_{GS}$ sufficientemente più grande della tensione di soglia, anche due, tre o quattro volte, e il MOSFET si accende. La sua corrente di drain è la corrente di base del bipolare, che a sua volta si accende senza difficoltà. Cambia anche la tensione minima. Il MOSFET acceso può arrivare a circa \SI{0}{V} ai suoi capi, e la tensione minima ai capi del dispositivo scende a circa \SI{0.6}{V} invece degli \SI{0.8}{V} del Darlington. Si risparmia così un quarto della tensione presente ai capi dell'interruttore, cioè della potenza che vi si dissipa.
 
 L'IGBT è quindi l'evoluzione del Darlington nei circuiti a commutazione, mentre il Darlington resta molto usato negli amplificatori lineari. Con una tecnologia abbastanza semplice gestisce tensioni di centinaia di volt. Fino a circa \SI{200}{V} si può ancora scegliere tra un MOSFET e un altro interruttore, sopra i \SI{600}{V} la scelta è sicuramente l'IGBT, che si trova per esempio, a \SI{800}{V}, nei caricatori delle automobili e negli impianti fotovoltaici.
@@ -304,7 +316,7 @@ L'IGBT è quindi l'evoluzione del Darlington nei circuiti a commutazione, mentre
 
 Commutare più in fretta serve soprattutto a ridurre le dimensioni dei componenti, a cominciare dal filtro passa-basso che toglie dall'onda quadra prodotta dall'interruttore i residui della commutazione. Il filtro tipico è il filtro LC di figura~\ref{l1214:fig:filtro}\,(a), con in ingresso un'onda quadra e in uscita una tensione il più possibile continua.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -364,47 +376,49 @@ Con il filtro si chiude la parte analogica del corso. Il resto della lezione rig
 
 Un segnale binario si protegge dalla degradazione indotta dal rumore molto più facilmente di uno analogico. Se una tensione di \SI{5}{V} rappresenta otto livelli, per conservare l'informazione bisogna garantire che il segnale non esca da una fascia larga un ottavo della tensione, altrimenti un livello viene letto come quello vicino. Con due soli livelli e la soglia a metà, a \SI{2.5}{V}, tutto ciò che sta sopra è 1 e tutto ciò che sta sotto è 0, e a parità di tensione il disturbo deve essere molto più grande per cambiare un bit. C'è poi la memoria. Un numero si conserva senza perdite con gli strumenti digitali, mentre un livello analogico memorizzato su un condensatore dura qualche secondo o qualche minuto, per via delle inevitabili correnti di perdita.
 
-Da qui la catena di figura~\ref{l1214:fig:catena}\,(a), che riprende lo schema del primo giorno di lezione. Il sensore fornisce un segnale analogico, definito in ogni istante e con un valore qualsiasi compreso tra il minimo e il massimo. Un convertitore analogico-digitale (A/D) lo trasforma in una sequenza di numeri, su cui il sistema di elaborazione fa tutte le operazioni che servono, compresa la trasmissione a grande distanza. All'uscita un convertitore digitale-analogico (D/A) riporta il risultato nel mondo analogico, per esempio per pilotare un altoparlante che restituisce, all'altro capo della città o del mondo, la voce entrata nel microfono.
+Da qui la catena di figura~\ref{l1214:fig:catena}, che riprende lo schema del primo giorno di lezione.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{\textwidth}
-    \centering
-    \begin{tikzpicture}[node distance=6mm]
-      \node[blocco] (s) {Sensore};
-      \node[blocco, minimum width=10mm, right=of s] (ad) {A/D};
-      \node[blocco, right=of ad, minimum width=22mm] (el) {Elaborazione};
-      \node[blocco, minimum width=10mm, right=of el] (da) {D/A};
-      \node[blocco, right=of da] (at) {Attuatore};
-      \draw[-{Stealth}, thick] (s) -- (ad);
-      \draw[-{Stealth}, thick] (ad) -- (el);
-      \draw[-{Stealth}, thick] (el) -- (da);
-      \draw[-{Stealth}, thick] (da) -- (at);
-      \node[etich, rosso, below=2mm of s, align=center] {segnale\\analogico};
-      \node[etich, rosso, below=2mm of el, align=center] {segnale\\digitale};
-      \node[etich, rosso, below=2mm of at, align=center] {uscita analogica\\(la voce)};
-    \end{tikzpicture}
-    \caption{}
-  \end{subfigure}\\[4pt]
-  \begin{subfigure}[b]{\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.9, declare function={sg(\t)=1.3+0.5*sin(75*\t)+0.3*sin(190*\t);}]
-      \draw[asse] (0,0) -- (6.6,0) node[right]{$t$};
-      \draw[asse] (0,0) -- (0,2.4) node[above]{$x$};
-      \draw[curva] plot[domain=0:6.2, samples=120, smooth] (\x,{sg(\x)});
-      \foreach \t in {0.5,1.2,...,5.8} \draw[-{Stealth[length=2mm]}, thick, rosso] (\t,0) -- (\t,{sg(\t)});
-      \node[etich, anchor=west, align=left] at (6.4,1.7) {campioni negli\\istanti caratteristici};
-      \legenda{\voce{thick, blu}{segnale}\quad \voce{-{Stealth[length=1.5mm]}, thick, rosso}{campioni}}
-    \end{tikzpicture}
-    \caption{}
-  \end{subfigure}
-  \caption{(a) La catena di elaborazione. Il segnale del sensore viene convertito in numeri, elaborato e riportato in forma analogica all'attuatore. (b) Il campionamento osserva il segnale in una sequenza di istanti.}
+  \begin{tikzpicture}[node distance=6mm]
+    \node[blocco] (s) {Sensore};
+    \node[blocco, minimum width=10mm, right=of s] (ad) {A/D};
+    \node[blocco, right=of ad, minimum width=22mm] (el) {Elaborazione};
+    \node[blocco, minimum width=10mm, right=of el] (da) {D/A};
+    \node[blocco, right=of da] (at) {Attuatore};
+    \draw[-{Stealth}, thick] (s) -- (ad);
+    \draw[-{Stealth}, thick] (ad) -- (el);
+    \draw[-{Stealth}, thick] (el) -- (da);
+    \draw[-{Stealth}, thick] (da) -- (at);
+    \node[etich, rosso, below=2mm of s, align=center] {segnale\\analogico};
+    \node[etich, rosso, below=2mm of el, align=center] {segnale\\digitale};
+    \node[etich, rosso, below=2mm of at, align=center] {uscita analogica\\(la voce)};
+  \end{tikzpicture}
+  \caption{La catena di elaborazione. Il segnale del sensore viene convertito in numeri, elaborato e riportato in forma analogica all'attuatore.}
   \label{l1214:fig:catena}
 \end{figure}
 
+Il sensore fornisce un segnale analogico, definito in ogni istante e con un valore qualsiasi compreso tra il minimo e il massimo. Un convertitore analogico-digitale (A/D) lo trasforma in una sequenza di numeri, su cui il sistema di elaborazione fa tutte le operazioni che servono, compresa la trasmissione a grande distanza. All'uscita un convertitore digitale-analogico (D/A) riporta il risultato nel mondo analogico, per esempio per pilotare un altoparlante che restituisce, all'altro capo della città o del mondo, la voce entrata nel microfono.
+
 \subsection{Il campionamento}
 
-Le operazioni fondamentali della conversione analogico-digitale sono due, il campionamento e la quantizzazione. Il campionamento stabilisce quando generare i numeri. Il segnale, che nel mondo analogico può assumere qualsiasi valore in qualsiasi istante, si osserva in una sequenza di istanti caratteristici e se ne prelevano i campioni (figura~\ref{l1214:fig:catena}\,(b)). Formalmente è il prodotto del segnale per un pettine di delta di Dirac, visto nelle prime settimane del corso. L'operazione non perde informazione se rispetta il teorema del campionamento, cioè se la frequenza di campionamento $f_c$ supera il doppio della banda $B$ del segnale,
+Le operazioni fondamentali della conversione analogico-digitale sono due, il campionamento e la quantizzazione. Il campionamento stabilisce quando generare i numeri. Il segnale, che nel mondo analogico può assumere qualsiasi valore in qualsiasi istante, si osserva in una sequenza di istanti caratteristici e se ne prelevano i campioni (figura~\ref{l1214:fig:campionamento}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.9, declare function={sg(\t)=1.3+0.5*sin(75*\t)+0.3*sin(190*\t);}]
+    \draw[asse] (0,0) -- (6.6,0) node[right]{$t$};
+    \draw[asse] (0,0) -- (0,2.4) node[above]{$x$};
+    \draw[curva] plot[domain=0:6.2, samples=120, smooth] (\x,{sg(\x)});
+    \foreach \t in {0.5,1.2,...,5.8} \draw[-{Stealth[length=2mm]}, thick, rosso] (\t,0) -- (\t,{sg(\t)});
+    \node[etich, anchor=west, align=left] at (6.4,1.7) {campioni negli\\istanti caratteristici};
+    \legenda{\voce{thick, blu}{segnale}\quad \voce{-{Stealth[length=1.5mm]}, thick, rosso}{campioni}}
+  \end{tikzpicture}
+  \caption{Il campionamento osserva il segnale in una sequenza di istanti.}
+  \label{l1214:fig:campionamento}
+\end{figure}
+
+Formalmente è il prodotto del segnale per un pettine di delta di Dirac, visto nelle prime settimane del corso. L'operazione non perde informazione se rispetta il teorema del campionamento, cioè se la frequenza di campionamento $f_c$ supera il doppio della banda $B$ del segnale,
 \begin{equation}
   f_c > 2B ,
   \label{l1214:eq:nyquist}
@@ -419,13 +433,9 @@ Il criterio è stabilire quale incertezza si vuole accettare. Se un condizionato
 
 \subsection{La quantizzazione asimmetrica}
 
-Si supponga che il segnale vari tra $x_{min}$ e $x_{max}$. L'intervallo di variazione si divide in $M$ intervalli uguali, per comodità in numero pari a una potenza di 2, e a ogni intervallo si associa un livello d'uscita. Nella quantizzazione più naturale, detta asimmetrica, tutti i valori del primo intervallo sono rappresentati dal livello $y_1$, che corrisponde a $x_{min}$, tutti i valori del secondo da $y_2$, e così via (figura~\ref{l1214:fig:asimm}). L'ampiezza di ciascun intervallo è il \emph{quanto}
-\begin{equation}
-  q = \frac{x_{max} - x_{min}}{M} .
-  \label{l1214:eq:quanto}
-\end{equation}
+Si supponga che il segnale vari tra $x_{min}$ e $x_{max}$. L'intervallo di variazione si divide in $M$ intervalli uguali, per comodità in numero pari a una potenza di 2, e a ogni intervallo si associa un livello d'uscita. Nella quantizzazione più naturale, detta asimmetrica, tutti i valori del primo intervallo sono rappresentati dal livello $y_1$, che corrisponde a $x_{min}$, tutti i valori del secondo da $y_2$, e così via (figura~\ref{l1214:fig:asimm}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[name=sopra, width=9cm, height=5cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
@@ -451,6 +461,12 @@ Si supponga che il segnale vari tra $x_{min}$ e $x_{max}$. L'intervallo di varia
   \caption{Quantizzazione asimmetrica con $M = 4$. Sopra, un segnale che cresce da $x_{min}$ a $x_{max}$ e il livello che lo rappresenta, cioè l'estremo inferiore dell'intervallo in cui cade. Sotto, l'errore, sempre dello stesso segno e al massimo pari al quanto $q$.}
   \label{l1214:fig:asimm}
 \end{figure}
+
+L'ampiezza di ciascun intervallo è il \emph{quanto}
+\begin{equation}
+  q = \frac{x_{max} - x_{min}}{M} .
+  \label{l1214:eq:quanto}
+\end{equation}
 
 L'errore $\varepsilon = x - y$ ha sempre lo stesso segno, ed è per questo che la quantizzazione si chiama asimmetrica. Quando il segnale arriva a un soffio dalla prima linea di demarcazione è ancora rappresentato con il livello più basso, quindi l'errore massimo è pari al quanto. Riferito all'intervallo di variazione, in percentuale,
 \begin{equation}
@@ -493,14 +509,9 @@ Che il logaritmo valga 6,1 o 6,9, si prende sempre 7. Il convertitore che ne ris
 
 \subsection{La quantizzazione simmetrica}
 
-Con lo stesso numero di livelli si può fare meglio scegliendo come valore rappresentativo di ciascun intervallo il suo valore centrale invece di un estremo. Nell'esempio dei \SI{10}{V} i valori tra \SI{0}{V} e \SI{2.5}{V} non si rappresentano più con \SI{0}{V} ma con \SI{1.25}{V}. La banda di incertezza resta la stessa, ma l'errore ora può essere positivo o negativo e sta tra $-q/2$ e $+q/2$ (figura~\ref{l1214:fig:simm}). L'errore massimo si è dimezzato,
-\begin{equation}
-  \varepsilon_{max} = \frac{q}{2} , \qquad \varepsilon_{max}\,\% = \frac{100}{2M} .
-  \label{l1214:eq:epssim}
-\end{equation}
-A parità di incertezza servono quindi metà dei livelli, cioè un bit in meno. Per un'incertezza dell'\SI{1}{\percent} bastano 50 livelli, quindi 64, cioè 6 bit invece di 7. I convertitori reali, aggiunge il professore, danno di solito la quantizzazione asimmetrica.
+Con lo stesso numero di livelli si può fare meglio scegliendo come valore rappresentativo di ciascun intervallo il suo valore centrale invece di un estremo. Nell'esempio dei \SI{10}{V} i valori tra \SI{0}{V} e \SI{2.5}{V} non si rappresentano più con \SI{0}{V} ma con \SI{1.25}{V}. La banda di incertezza resta la stessa, ma l'errore ora può essere positivo o negativo e sta tra $-q/2$ e $+q/2$ (figura~\ref{l1214:fig:simm}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[name=sopra, width=9cm, height=6.4cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
@@ -527,6 +538,13 @@ A parità di incertezza servono quindi metà dei livelli, cioè un bit in meno. 
   \caption{Quantizzazione simmetrica con $M = 4$. Ogni intervallo è rappresentato dal suo valore centrale, codificato con due bit. L'errore va da $-q/2$ a $q/2$, la metà di quello della figura~\ref{l1214:fig:asimm}.}
   \label{l1214:fig:simm}
 \end{figure}
+
+L'errore massimo si è dimezzato,
+\begin{equation}
+  \varepsilon_{max} = \frac{q}{2} , \qquad \varepsilon_{max}\,\% = \frac{100}{2M} .
+  \label{l1214:eq:epssim}
+\end{equation}
+A parità di incertezza servono quindi metà dei livelli, cioè un bit in meno. Per un'incertezza dell'\SI{1}{\percent} bastano 50 livelli, quindi 64, cioè 6 bit invece di 7. I convertitori reali, aggiunge il professore, danno di solito la quantizzazione asimmetrica.
 
 \subsection{La codifica}
 
@@ -560,15 +578,9 @@ Dei due convertitori il più semplice è il digitale-analogico, che a partire da
 
 \subsection{Il convertitore a resistori pesati}
 
-Le correnti dei quattro rami devono stare tra loro come 1, 2, 4 e 8. Così con tutti i bit a 1 (il numero 15) la corrente vale 15 volte quella del bit meno significativo, con il solo $D_0$ a 1 vale una volta, e ogni combinazione di bit dà una corrente diversa, per 16 valori possibili da 0 a $15 I_0$. Il nodo d'arrivo è a massa virtuale e $V_{CC}$ è nota, quindi basta scegliere le resistenze (figura~\ref{l1214:fig:pesati}). Al bit più significativo va $R$, agli altri $2R$, $4R$ e $8R$. Con il solo $D_0$ chiuso scorre $I_0 = V_{CC}/8R$, con il solo $D_3$ scorre $V_{CC}/R = 8 I_0$, e in generale
-\begin{equation}
-  I = D_3\frac{V_{CC}}{R} + D_2\frac{V_{CC}}{2R} + D_1\frac{V_{CC}}{4R} + D_0\frac{V_{CC}}{8R}
-    = \left(D_3 + \frac{D_2}{2} + \frac{D_1}{4} + \frac{D_0}{8}\right)\frac{V_{CC}}{R} ,
-  \label{l1214:eq:pesati}
-\end{equation}
-che con tutti i bit a 1 vale $15 I_0$.
+Le correnti dei quattro rami devono stare tra loro come 1, 2, 4 e 8. Così con tutti i bit a 1 (il numero 15) la corrente vale 15 volte quella del bit meno significativo, con il solo $D_0$ a 1 vale una volta, e ogni combinazione di bit dà una corrente diversa, per 16 valori possibili da 0 a $15 I_0$. Il nodo d'arrivo è a massa virtuale e $V_{CC}$ è nota, quindi basta scegliere le resistenze (figura~\ref{l1214:fig:pesati}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (-0.9,4.6) node[vcc]{$V_{CC}$} -- (-0.9,4.0) -- (5.4,4.0);
@@ -589,6 +601,14 @@ che con tutti i bit a 1 vale $15 I_0$.
   \label{l1214:fig:pesati}
 \end{figure}
 
+Al bit più significativo va $R$, agli altri $2R$, $4R$ e $8R$. Con il solo $D_0$ chiuso scorre $I_0 = V_{CC}/8R$, con il solo $D_3$ scorre $V_{CC}/R = 8 I_0$, e in generale
+\begin{equation}
+  I = D_3\frac{V_{CC}}{R} + D_2\frac{V_{CC}}{2R} + D_1\frac{V_{CC}}{4R} + D_0\frac{V_{CC}}{8R}
+    = \left(D_3 + \frac{D_2}{2} + \frac{D_1}{4} + \frac{D_0}{8}\right)\frac{V_{CC}}{R} ,
+  \label{l1214:eq:pesati}
+\end{equation}
+che con tutti i bit a 1 vale $15 I_0$.
+
 \begin{nota}[la tensione d'uscita]
   L'ingresso invertente dell'operazionale è a massa virtuale, quindi la corrente $I$ passa tutta in $R_f$ e l'uscita vale $V_o = -R_f I$, proporzionale al dato. Negli appunti le correnti dei rami sono indicate con $I, 2I, 4I, 8I$, qui con $I_0, \dots, 8I_0$ come nella rete a scala.
 \end{nota}
@@ -597,9 +617,9 @@ La precisione del convertitore sta tutta nella precisione dei rapporti tra le re
 
 \subsection{Il convertitore a scala R-2R}
 
-La soluzione più conveniente usa due soli valori di resistenza, $R$ e $2R$, nella rete a scala di figura~\ref{l1214:fig:scala}. Gli interruttori sono deviatori, che mandano la corrente del proprio ramo o a massa o all'ingresso invertente dell'operazionale. Qualunque sia la sua posizione, il deviatore ha l'estremo a \SI{0}{V}, perché è collegato direttamente a massa oppure alla massa virtuale dell'operazionale. La rete vede sempre lo stesso carico, e le correnti dei rami non dipendono dal dato.
+La soluzione più conveniente usa due soli valori di resistenza, $R$ e $2R$, nella rete a scala di figura~\ref{l1214:fig:scala}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,4.1) node[vcc]{$V_{CC}$} -- (0,3.4);
@@ -635,6 +655,8 @@ La soluzione più conveniente usa due soli valori di resistenza, $R$ e $2R$, nel
   \label{l1214:fig:scala}
 \end{figure}
 
+Gli interruttori sono deviatori, che mandano la corrente del proprio ramo o a massa o all'ingresso invertente dell'operazionale. Qualunque sia la sua posizione, il deviatore ha l'estremo a \SI{0}{V}, perché è collegato direttamente a massa oppure alla massa virtuale dell'operazionale. La rete vede sempre lo stesso carico, e le correnti dei rami non dipendono dal dato.
+
 Le tensioni dei nodi si ricavano partendo da destra. L'ultimo nodo ha verso massa due resistenze $2R$ in parallelo, cioè $2R \pll 2R = R$. Con la resistenza $R$ in serie, il nodo precedente vede verso destra $R + (2R \pll 2R) = 2R$, di nuovo in parallelo a un $2R$ verso massa, e così via. A ogni nodo la rete a destra vale $R$, quindi la tensione si dimezza passando da un nodo al successivo. Chiamando $V_0$ la tensione dell'ultimo nodo,
 \begin{equation}
   V_{CC} = 8V_0 , \quad 4V_0 , \quad 2V_0 , \quad V_0 ,
@@ -652,14 +674,9 @@ qualunque sia lo stato dei deviatori. Le correnti nei rami $2R$ sono $8I_0$, $4I
 
 \subsection{Il convertitore PWM}
 
-C'è un altro modo per realizzare un convertitore digitale-analogico, oggi il più usato, e non è una rete di resistenze ma un sistema elettronico. Si genera un'onda rettangolare tra 0 e $V_{CC}$, di periodo $T$, che resta alta per un tempo $T_{on}$ (figura~\ref{l1214:fig:pwm}\,(a)). Il suo valor medio è
-\begin{equation}
-  \langle V \rangle = V_{CC}\,\frac{T_{on}}{T} ,
-  \label{l1214:eq:pwm}
-\end{equation}
-e si controlla con il rapporto $T_{on}/T$. Per estrarre il valor medio basta un filtro passa-basso. La tecnica si chiama \emph{Pulse Width Modulation} (PWM), e il convertitore è formato da un generatore PWM e da un filtro passa-basso (figura~\ref{l1214:fig:pwm}\,(b)).
+C'è un altro modo per realizzare un convertitore digitale-analogico, oggi il più usato, e non è una rete di resistenze ma un sistema elettronico. Si genera un'onda rettangolare tra 0 e $V_{CC}$, di periodo $T$, che resta alta per un tempo $T_{on}$ (figura~\ref{l1214:fig:pwm}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -703,6 +720,13 @@ e si controlla con il rapporto $T_{on}/T$. Per estrarre il valor medio basta un 
   \caption{Il convertitore PWM. (a) Onda rettangolare di periodo $T$ e durata $T_{on}$, con il suo valor medio. (b) Il dato $D$ comanda il generatore PWM, e il filtro passa-basso ne estrae il valor medio $y$. (c) Tre forme d'onda con lo stesso periodo e $T_{on}$ diversi, quindi valori medi diversi.}
   \label{l1214:fig:pwm}
 \end{figure}
+
+Il suo valor medio è
+\begin{equation}
+  \langle V \rangle = V_{CC}\,\frac{T_{on}}{T} ,
+  \label{l1214:eq:pwm}
+\end{equation}
+e si controlla con il rapporto $T_{on}/T$. Per estrarre il valor medio basta un filtro passa-basso. La tecnica si chiama \emph{Pulse Width Modulation} (PWM), e il convertitore è formato da un generatore PWM e da un filtro passa-basso (figura~\ref{l1214:fig:pwm}\,(b)).
 
 Il dato digitale in ingresso al generatore controlla il rapporto $T_{on}/T$ attraverso un contatore, che genera tutti i possibili livelli di durata (figura~\ref{l1214:fig:pwm}\,(c)). Con $n$ bit le durate possibili sono $2^n$, a passi uguali,
 \begin{equation}

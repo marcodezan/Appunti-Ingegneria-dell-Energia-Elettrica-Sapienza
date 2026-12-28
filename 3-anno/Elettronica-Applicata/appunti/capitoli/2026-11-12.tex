@@ -275,14 +275,6 @@ molto minore.
 Tuttavia, quando vado a spegnere il diodo, il diodo ha una fase di \emph{recovery} (recupero
 inverso) che corrisponde ad un picco di corrente, che svuota la regione dagli elettroni.
 
-\begin{correzione}
-Più precisamente: quando il diodo conduce in diretta, nelle zone neutre vicino alla giunzione si
-accumula una carica di \emph{portatori minoritari} (lacune nella zona $n$, elettroni nella zona
-$p$). Per spegnere il diodo questa carica (\emph{carica di recupero} $Q_{rr}$) deve essere
-rimossa: per un breve tempo $t_{rr}$ scorre quindi una corrente \emph{inversa}, il picco
-$I_{RR}$, prima che il diodo torni a bloccare.
-\end{correzione}
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -301,6 +293,14 @@ $I_{RR}$, prima che il diodo torni a bloccare.
 \caption{Andamento qualitativo della corrente nel diodo durante lo spegnimento: picco di
 corrente inversa $I_{RR}$ e tempo di recupero $t_{rr}$.}
 \end{figure}
+
+\begin{correzione}
+Più precisamente: quando il diodo conduce in diretta, nelle zone neutre vicino alla giunzione si
+accumula una carica di \emph{portatori minoritari} (lacune nella zona $n$, elettroni nella zona
+$p$). Per spegnere il diodo questa carica (\emph{carica di recupero} $Q_{rr}$) deve essere
+rimossa: per un breve tempo $t_{rr}$ scorre quindi una corrente \emph{inversa}, il picco
+$I_{RR}$, prima che il diodo torni a bloccare.
+\end{correzione}
 
 Posso anche mettere in parallelo a DS un \textbf{diodo Schottky}, che si attiva a tensioni minori
 e ha meno correnti di spike.
