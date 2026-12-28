@@ -28,7 +28,7 @@ Un MOSFET acceso si comporta come una resistenza oppure come un generatore di co
 
 Nel circuito della figura~\ref{l1111:fig:metodo}\,(a) il generatore $V_{GG}$ fissa la tensione $V_{GS}$, e quindi la curva del transistor.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, V_t = 2 V, V_GS = 5 V, V_DD = 8 V; R_D = 0,3 - 0,8 - 4 kohm
   \begin{subfigure}[b]{0.32\textwidth}
@@ -111,7 +111,7 @@ Conviene calcolare subito anche la \emph{corrente di cortocircuito}, che è il p
 
 In zona ohmica fra drain e source si vede la resistenza del canale, $R_{DS} = 1/[2k(V_{GS}-V_t)]$. In un transistor vero la corrente attraversa anche i contatti e le due zone drogate, che hanno una resistenza propria e indipendente da $V_{GS}$ (figura~\ref{l1111:fig:rds0}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 0,5 A/V^2, V_t = 2 V, R_DS0 = 1 ohm: R_DS = 1/(V_GS - 2) ohm
   \begin{subfigure}[b]{0.36\textwidth}
@@ -195,7 +195,7 @@ Nel piano della corrente e di $V_{DS}$ si vede la stessa cosa. Le rette si adden
 \end{equation*}
 Il transistor non può essere in saturazione. La retta di carico è così bassa rispetto alla curva che la incontra vicinissimo all'origine (figura~\ref{l1111:fig:equivalente}\,(b)), quindi si può passare direttamente al circuito equivalente della figura~\ref{l1111:fig:equivalente}\,(a).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -260,7 +260,7 @@ Per ridurre ancora la resistenza si può alzare $V_{GS}$ fino a $V_{DD} = \SI{10
 
 Il LED (\emph{light emitting diode}) è un diodo che emette luce quando conduce. Il flusso luminoso $\Phi$ aumenta con la corrente, prima quasi in proporzione e poi sempre meno (figura~\ref{l1111:fig:led}\,(b)), quindi per decidere quanta luce fare bisogna decidere la corrente.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.22\textwidth}
     \centering
@@ -304,7 +304,7 @@ Vogliamo far passare \SI{500}{\milli\ampere} in un LED con una soglia $V_{\gamma
 
 Nel primo modo il transistor deve somigliare il più possibile a un cortocircuito, e la corrente viene stabilita da una resistenza in serie (figura~\ref{l1111:fig:ledcircuiti}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (3.6,1.35) node[nmos, arrowmos] (M) {};
@@ -347,7 +347,7 @@ Sul transistor cade \SI{1}{\volt}, un decimo di $V_{GS}-V_t$, quindi l'approssim
 
 Nel secondo modo la resistenza in serie non c'è più. Il transistor lavora in saturazione e la corrente la fissa $V_{GS}$, che si ricava dall'alimentazione con un partitore (figura~\ref{l1111:fig:ledcorrente}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (3.9,1.9) node[nmos, arrowmos] (M) {};
@@ -385,7 +385,7 @@ I due circuiti fanno la stessa luce e consumano la stessa potenza. La differenza
 
 Spostiamo ora la resistenza dal drain al source (figura~\ref{l1111:fig:rs}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.38\textwidth}
     \centering
@@ -482,7 +482,7 @@ Con un gate che non supera l'alimentazione la saturazione è sempre verificata. 
 
 I due circuiti visti finora sono le due configurazioni di base del transistor (figura~\ref{l1111:fig:configurazioni}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -553,7 +553,7 @@ I numeri della sezione~\ref{l1111:sec:rs} danno un'idea di quanto sia piccola. T
 
 Nel PMOS il source sta in alto e la corrente entra dal source ed esce dal drain (figura~\ref{l1111:fig:pmos}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.25\textwidth}
     \centering
@@ -630,7 +630,7 @@ Le caratteristiche sono quindi quelle già viste, con $V_{SD}$ e $V_{SG}$ al pos
 
 Anche nel PMOS c'è un diodo interno (figura~\ref{l1111:fig:pmosdiodo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[pmos, arrowmos] (M) {};
@@ -655,7 +655,7 @@ Le zone drogate sono P e il body è N, collegato al source, perciò rispetto al 
 
 Mettiamo il PMOS in un circuito, con il source sull'alimentazione e la resistenza fra drain e massa (figura~\ref{l1111:fig:pmoscircuiti}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (2.75,2.6) node[pmos, arrowmos] (M) {};
@@ -694,7 +694,7 @@ Che $I_{sc}$ superi $I_D^*$ quindi non basta.\footnote{Negli appunti $I_{SC} > I
 
 I tre esempi che seguono si leggono tutti sulla figura~\ref{l1111:fig:carico}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % k = 1 mA/V^2, |V_t| = 1 V, V_DD = 12 V
   \begin{tikzpicture}[x=0.78cm, y=0.36cm]
@@ -738,7 +738,7 @@ il 5\,\% in meno di $I_{sc}$. La tensione sul transistor è \SI{0.63}{\volt}. No
 
 Di solito il gate non ha un generatore riferito al source, ma è comandato da una tensione $V_{GG}$ verso massa (figura~\ref{l1111:fig:pmosgate}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (2.75,2.6) node[pmos, arrowmos] (M) {};
@@ -771,7 +771,7 @@ quindi per accendere di più il transistor bisogna \emph{abbassare} $V_{GG}$.
 
 Se si collega il gate al drain, il transistor resta con due soli terminali (figura~\ref{l1111:fig:diodo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
@@ -835,7 +835,7 @@ La caratteristica è la parabola della figura~\ref{l1111:fig:diodo}\,(c), con la
 
 Mettiamo ora in serie una resistenza verso l'alimentazione (figura~\ref{l1111:fig:stessa}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -869,15 +869,16 @@ Mettiamo ora in serie una resistenza verso l'alimentazione (figura~\ref{l1111:fi
 
 La maglia dà $V_{DD}-R\,I_D-V_{GS} = 0$. Nel circuito con la resistenza sul source, che la figura riporta accanto, era $V_{GG}-V_{GS}-R\,I_D = 0$. È la stessa equazione con $V_{DD}$ al posto di $V_{GG}$, e quindi vale la stessa soluzione~\eqref{l1111:eq:overdrive}.
 
+\senzabarriera
 \section{Un esercizio con due transistor}
 \label{l1111:sec:esercizio}
 % ==================================================================
 
 Il circuito della figura~\ref{l1111:fig:duetransistor} mette insieme quasi tutto ciò che si è visto.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
-  \begin{circuitikz}
+  \begin{circuitikz}[scale=0.72, transform shape]
     \draw (2.6,3.75) node[nmos, arrowmos] (A) {};
     \draw (5.0,2.95) node[pmos, arrowmos] (B) {};
     \draw (0,0) to[V, l=$V_{DD}$, invert] (0,5.0) -- (5.0,5.0) -- (B.S);

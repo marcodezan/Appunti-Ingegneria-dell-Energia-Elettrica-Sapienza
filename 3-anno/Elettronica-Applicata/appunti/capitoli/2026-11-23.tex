@@ -16,7 +16,7 @@
 
 Riprendiamo l'amplificatore a source comune della lezione precedente (figura~\ref{l23:fig:sc-nmos}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -135,7 +135,7 @@ e la corrente di polarizzazione richiesta non può più scorrere: il transistor 
 
 Scegliamo allora $V_{DD} = \SI{100}{\volt}$ (figura~\ref{l23:fig:retta-100}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -176,7 +176,7 @@ e, dato che il punto di lavoro è al centro, altrettanti sul transistor: $P_T = 
 
 Ricapitoliamo. Per avere un guadagno elevato servono due cose: una $r_o$ molto grande, che dipende dalla tecnologia del transistor, e una tensione di alimentazione abbastanza alta da mantenere il circuito in saturazione nel punto di lavoro. La seconda condizione costa potenza. Quello che vorremmo è una retta di carico quasi orizzontale, cioè con la pendenza $-1/R_L$ di una resistenza molto grande, che passi per il punto di lavoro senza richiedere una $V_{DD}$ enorme (figura~\ref{l23:fig:retta-desiderata}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -215,7 +215,7 @@ Il modo per ottenerla, già visto qualche lezione fa, è non realizzare il caric
 
 La curva per $V_{GS} = 0$ è quindi una delle tante della caratteristica d'uscita (figura~\ref{l23:fig:svuotamento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -263,7 +263,7 @@ Al di sotto ci sono le curve per $V_{GS}$ negative ma ancora maggiori di $V_t$, 
 
 Nel circuito di figura~\ref{l23:fig:carico-svuot} il transistor $T_1$, ad arricchimento, fa da amplificatore, mentre $T_2$, a svuotamento e con gate e source cortocircuitati, fa da carico.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -315,7 +315,7 @@ Il punto di lavoro si trova dunque all'intersezione tra la caratteristica di $T_
 
 Il transistor $T_1$ si rappresenta con il modello già noto (figura~\ref{l23:fig:ps-svuot}), cioè il generatore $g_{m1} v_{gs1}$ in parallelo a $r_{o1}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -383,7 +383,7 @@ Ottenere due resistenze d'uscita uguali non è banale; il risultato~\eqref{l23:e
 
 Lo stesso risultato si ottiene usando come carico un PMOS (figura~\ref{l23:fig:carico-pmos}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -467,7 +467,7 @@ Nella~\eqref{l23:eq:av-carico-attivo} il punto di lavoro non compare in modo esp
 \end{equation}
 e per un NMOS l'espressione analoga è $I_D = k\Vov^2 (1 + V_{DS}/V_A)$. La tensione $V_A$ è la tensione di Early: prolungando i tratti di saturazione delle caratteristiche, questi si incontrano tutti nel punto $V_{DS} = -V_A$ dell'asse delle tensioni (figura~\ref{l23:fig:early}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -521,7 +521,7 @@ Entrambi i parametri dipendono quindi da $V_{GS0}$: $g_m$ linearmente, $r_o$ att
 
 Il circuito di figura~\ref{l23:fig:sc-pmos}\,(a) è un source comune: il source è collegato a uno dei morsetti del generatore $V_{DD}$, cioè a un potenziale costante, mentre il drain varia in base alla corrente impressa dal transistor.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -604,7 +604,7 @@ Prima di calcolare il guadagno con la~\eqref{l23:eq:av-pmos}, o con qualunque fo
 
 Finora abbiamo detto che, per i segnali in continua, il circuito di gate si comporta come un circuito aperto. In realtà tra i terminali del transistor sono presenti tre capacità: $C_{GS}$ tra gate e source, $C_{GD}$ tra gate e drain e $C_{DS}$ tra drain e source. Il modello completo del transistor è quello di figura~\ref{l23:fig:capacita}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -648,7 +648,7 @@ Le capacità $C_{GD}$ e $C_{DS}$ finiscono per rallentare le commutazioni, un ar
 
 Supponiamo di pilotare il transistor in commutazione, accendendolo e spegnendolo periodicamente con frequenza $f_0$. La tensione di gate passa da \SI{0}{\volt} a \SI{10}{\volt} (figura~\ref{l23:fig:pilotaggio}): con una tensione di soglia di qualche volt, il transistor entra tranquillamente in conduzione.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[

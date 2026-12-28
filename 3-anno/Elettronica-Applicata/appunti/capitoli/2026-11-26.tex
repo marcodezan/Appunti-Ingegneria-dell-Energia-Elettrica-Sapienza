@@ -25,7 +25,7 @@
 
 La lezione riprende il source comune, con una modifica: tra il source e la massa si inserisce una resistenza $R_S$ (figura~\ref{l1126:fig:circuito}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -112,7 +112,7 @@ La relazione è esattamente quella del 25 novembre; allora si cercava il guadagn
 
 Confrontiamo la~\eqref{l1126:eq:av} con il guadagno del source comune senza $R_S$ (figura~\ref{l1126:fig:sc-semplice}), che vale $A_v = -g_m R_D$ (lezione del 23 novembre, equazione~\eqref{l23:eq:av-senza-ro}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (3.6,1.6) node[nmos](M){};
@@ -153,7 +153,7 @@ Il transistor resta indispensabile, ma la specifica di un guadagno esattamente d
 
 Il circuito è un amplificatore controreazionato (figura~\ref{l1126:fig:controreazione}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -211,7 +211,7 @@ cioè la solita forma $A/(1+A\beta)$ con $A = g_m$ e $\beta = R_S$. È il caso, 
 
 Si aggiunge ora la resistenza d'uscita $r_o$ del transistor, in parallelo al generatore comandato (figura~\ref{l1126:fig:ro}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -383,7 +383,7 @@ Il guadagno è parecchio più basso del valore $-R_D/R_S = -20$, per due motivi.
 
 Nella seconda parte della lezione si comincia a vedere come gli zeri e gli uni vengono realizzati fisicamente dentro un circuito. Se si parla di circuiti, gli stati vanno codificati con valori di tensione ben riconoscibili: si ha un nodo, e si vuole che questo nodo possa trovarsi a un potenziale riconosciuto come basso o a uno riconosciuto come alto. Se la tensione minima è \SI{0}{V} e quella massima \SI{5}{V} (nei circuiti di oggi si va anche tra \SI{0}{} e \SI{1}{V}), non basta assegnare ``0'' a \SI{0}{V} e ``1'' a \SI{5}{V}: servono due fasce di valori chiaramente distinte, una sotto una certa tensione massima che si riconosce come zero, e una sopra una certa tensione minima che si riconosce come uno (figura~\ref{l1126:fig:livelli}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[font=\small]
     \draw[asse] (0,-0.2) -- (0,4.4) node[above]{$v$};
@@ -408,7 +408,7 @@ Queste informazioni binarie, codificate con simboli che possono assumere uno sol
 
 L'elemento più semplice, non quello che si usa nei circuiti che portiamo a miliardi in tasca ma il più semplice da raccontare, è il classico transistor con il source a massa e una resistenza $R$ verso l'alimentazione, che risponde a un segnale d'ingresso generato da un altro transistor della stessa famiglia e fornisce un'uscita ancora riconoscibile come zero o come uno (figura~\ref{l1126:fig:invertitore}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -498,7 +498,7 @@ Un circuito di questa forma definisce una famiglia logica, che si potrebbe chiam
 
 La porta che si usa normalmente, e che nel cellulare è ripetuta milioni di volte, è quella di figura~\ref{l1126:fig:cmos}: al posto del resistore c'è un altro transistor.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (2,3.0) node[pmos](P){};
@@ -527,7 +527,7 @@ La porta che si usa normalmente, e che nel cellulare è ripetuta milioni di volt
 
 Rimanendo nella famiglia con il resistore, si mettono due transistor in parallelo, con i drain sul nodo d'uscita, che va a $V_{CC}$ attraverso $R_L$, e i source a massa (figura~\ref{l1126:fig:nor}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -634,9 +634,9 @@ I simboli logici, che si trovano in tutti i testi, sono quelli della tabella. L'
 
 In questa famiglia logica, che si basa sostanzialmente sull'inversione, la porta più semplice è la NOR. Si può però costruire anche la NAND, mettendo i due transistor in serie tra il nodo d'uscita e la massa (figura~\ref{l1126:fig:nand}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
-  \begin{circuitikz}[scale=0.85, transform shape]
+  \begin{circuitikz}[scale=0.75, transform shape]
     \draw (2,0.8) node[nmos](MA){};
     \draw (MA.S) node[ground]{};
     \draw (MA.D) -- ++(0,0.2) node[nmos, anchor=S](MB){};
@@ -668,7 +668,7 @@ Questa è una prima rassegna delle porte logiche elementari con cui si costruisc
 
 Negli ultimi minuti il professore ha mostrato il circuito di figura~\ref{l1126:fig:bistabile}: due invertitori uguali, in cui il drain di ciascun transistor pilota il gate dell'altro attraverso uno strano incrocio.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (1.2,1.0) node[nmos, xscale=-1](T1){};
@@ -711,9 +711,9 @@ Uno dei due nodi è a zero e l'altro a uno, e se uno va a zero costringe l'altro
 
 Una memoria in cui non si può scrivere serve a poco: all'accensione sono i criteri costruttivi dei transistor a decidere quale parte in conduzione, e quindi che cosa viene memorizzato. Per avere una cella di memoria elementare bisogna aggiungere qualcosa che permetta di scriverci un'informazione. Bastano altri due transistor, $T_3$ in parallelo a $T_1$ e $T_4$ in parallelo a $T_2$, pilotati dalle tensioni $V_A$ e $V_B$ (figura~\ref{l1126:fig:latch}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
-  \begin{circuitikz}[scale=0.8, transform shape]
+  \begin{circuitikz}[scale=0.7, transform shape]
     \draw (2.6,1.0) node[nmos, xscale=-1](T1){};
     \draw (5.6,1.0) node[nmos](T2){};
     \draw (0.8,1.0) node[nmos](T3){};

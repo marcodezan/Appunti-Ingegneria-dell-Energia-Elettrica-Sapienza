@@ -39,7 +39,7 @@ Che cosa si può fare, allora, quando la rete $A\beta$ che si ha a disposizione 
 
 La prima strada consiste nell'inserire nell'anello una rete con un'opportuna funzione di trasferimento $H_C(f)$, in serie alla rete di retroazione (figura~\ref{l1125:fig:schema-hc}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[>=Stealth]
     \node[nodosomma] (s) at (0,0) {};
@@ -67,7 +67,7 @@ Il segnale che percorre l'anello viene ora moltiplicato per $A$, per $\beta$ e p
 
 Si sceglie una $H_C$ che abbia modulo circa unitario, cioè logaritmo nullo, e una fase che a una certa frequenza si sollevi in una ``gobba'', anticipando il segnale di una quantità nota (figura~\ref{l1125:fig:bode-hc}\,(b)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -141,7 +141,7 @@ Di reti compensatrici ce ne sono molte, e ciascuna modifica il guadagno d'anello
 
 Se i segnali in gioco sono tensioni, la funzione compensatrice si ottiene con un amplificatore operazionale in configurazione invertente (figura~\ref{l1125:fig:compensatrice}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (6,0) node[op amp](oa){};
@@ -187,7 +187,7 @@ C'è un approccio ancora più semplice. L'instabilità nasce dal fatto che l'ane
 
 Rallentare la rete significa aggiungere un polo a frequenza molto bassa, nel circuito reale banalmente un condensatore, in modo che il nuovo guadagno d'anello sia quello colorato della figura~\ref{l1125:fig:polo-dominante}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[l1125mod, name=m, width=11cm, height=4.6cm, xmin=-4.6, xmax=3.4,
@@ -247,7 +247,7 @@ Dei vantaggi della controreazione ne manca uno: l'effetto sulle impedenze d'ingr
 
 Per lo studio si usa il modello di figura~\ref{l1125:fig:modello}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,4.0) to[V, l_=$V_{RIF}$] (0,0);
@@ -279,7 +279,7 @@ L'amplificatore misura una tensione, e un misuratore di tensione dovrebbe avere 
 
 Per non ripetere il conto per ogni configurazione d'uscita, si studia il circuito di figura~\ref{l1125:fig:zin-serie}, che a sinistra è disegnato in dettaglio e a destra solo a livello funzionale.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,4.0) to[V, l_=$V_{RIF}$] (0,0);
@@ -322,7 +322,7 @@ La controreazione aumenta quindi l'impedenza già presente all'ingresso dello st
 
 Con un'astrazione simile si studia l'uscita. Si tiene il circuito d'uscita effettivo, con la rete $\beta$ che ne misura la tensione con impedenza infinita, e si rende generico l'ingresso: ciò che torna dall'uscita è un segnale $x_F$ di natura qualsiasi, confrontato con il riferimento per dare l'errore $x_\varepsilon$ (figura~\ref{l1125:fig:zout-tensione}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,2.4) to[cV, l_=$A x_\varepsilon$] (0,0);
@@ -378,7 +378,7 @@ serve un collegamento in parallelo, in cui la rete $\beta$ è un generatore di c
 
 Se la grandezza d'uscita che interessa è una corrente, conviene rappresentare l'uscita dell'amplificatore con un generatore di corrente $I_o = A x_\varepsilon$ in parallelo alla resistenza $R_o$, e la rete $\beta$ misura la corrente che scorre nel circuito d'uscita (figura~\ref{l1125:fig:zout-corrente}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,0) to[cI, l_={$I_o = A x_\varepsilon$}] (0,2.4);
@@ -425,7 +425,7 @@ Ha funzionato, e nella direzione giusta. La resistenza $R_o$ rappresenta la non 
 
 Resta l'ultimo caso, il confronto in parallelo all'ingresso (figura~\ref{l1125:fig:zin-parallelo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,0) to[I, l=$I_{RIF}$] (0,2.8);
@@ -492,7 +492,7 @@ Il risultato promette bene: la corrente che arriva su $Z_{i0}$ è ridotta di $1+
 
 Il modello per piccoli segnali usato finora rappresenta l'uscita del transistor con un generatore di corrente $g_m v_{gs}$ in parallelo alla resistenza $r_o$, cioè con un equivalente di Norton. Per alcune connessioni conviene invece l'equivalente di Thévenin: gate e source restano come sono, mentre tra drain e source si mette un generatore di tensione comandato $\mu v_{gs}$ in serie a $r_o$ (figura~\ref{l1125:fig:thevenin}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -547,7 +547,7 @@ Avere entrambe le rappresentazioni è comodo: a seconda del tipo di connessione 
 
 Finora si è studiato per piccoli segnali solo il source comune; ora tocca al drain comune (figura~\ref{l1125:fig:dc-circuito}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -627,7 +627,7 @@ Il fattore $g_m R_L$ compare sia al numeratore sia al denominatore. Se la resist
 
 Il professore ha richiamato la caratteristica per grandi segnali di questo circuito (figura~\ref{l1125:fig:dc-caratteristica}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=9cm, height=6cm, axis lines=left, xmin=0, xmax=6.3, ymin=0, ymax=5.2,
@@ -694,7 +694,7 @@ Questo circuito si può quindi usare come buffer a guadagno unitario: è un inse
 
 Per dimostrare che l'impedenza d'uscita è bassa si mette il circuito ``dentro una scatoletta'', si spegne il generatore d'ingresso, si toglie $R_L$ e si applica all'uscita un generatore di prova, guardando la corrente che fa scorrere (figura~\ref{l1125:fig:dc-zout}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,3.6) -- (0,0);

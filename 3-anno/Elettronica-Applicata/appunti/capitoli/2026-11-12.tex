@@ -30,7 +30,7 @@ sezione~\ref{l12:sec:esercizio}). Aumentando $\VDS$ oltre $\VGS-\Vt$ il canale v
 $\ID$ è indipendente da $\VDS$ $\Rightarrow$ il MOSFET agisce da \textbf{generatore di corrente
 controllato} (controllato dalla tensione $\VGS$).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{subfigure}[b]{0.38\textwidth}
 \centering
@@ -72,7 +72,7 @@ In realtà la corrente di saturazione cresce leggermente con $\VDS$:
 \end{equation}
 dove $V_A$ è una tensione normalmente grande (\emph{tensione di Early}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=6.5cm,axis lines=middle,
@@ -153,7 +153,7 @@ solo da $\VGS$ e non da $\ID$ e $\VDS$.
 
 Quando invece applico $\VGS=0$ (cortocircuito tra gate e source):
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}[scale=0.85,transform shape]
   % substrato p
@@ -194,7 +194,7 @@ $\VDS<0$, appena $|\VDS|$ supera la tensione di soglia $V_\gamma$ del diodo, con
 Ma se c'è tensione tra G e S ($\VGS>\Vt$) ci sono degli elettroni (il canale) che possono
 scorrere in qualsiasi senso.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=6.5cm,height=5.5cm,axis lines=middle,xmin=-2,xmax=2,ymin=-2,ymax=2,
@@ -219,7 +219,7 @@ il dispositivo si comporta come una resistenza.
 A tensioni inverse si ha che la curva si sviluppa in maniera \textbf{asimmetrica} ($\VDS$!).
 Tuttavia, a causa del diodo, ad una certa $V_\gamma$ il diodo entra in conduzione.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=7cm,axis lines=middle,
@@ -275,7 +275,7 @@ molto minore.
 Tuttavia, quando vado a spegnere il diodo, il diodo ha una fase di \emph{recovery} (recupero
 inverso) che corrisponde ad un picco di corrente, che svuota la regione dagli elettroni.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5cm,axis lines=middle,xmin=0,xmax=7,ymin=-1.3,ymax=1.5,
@@ -305,7 +305,7 @@ $I_{RR}$, prima che il diodo torni a bloccare.
 Posso anche mettere in parallelo a DS un \textbf{diodo Schottky}, che si attiva a tensioni minori
 e ha meno correnti di spike.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}
   \draw (0,0) node[nigfetebulk] (M) {};
@@ -341,7 +341,7 @@ dissipata sia limitata (nei datasheet: \emph{avalanche energy}, $E_{AS}$). Ogni 
 stressa e degrada il dispositivo, quindi va evitato nel funzionamento normale.
 \end{nota}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \foreach \x in {0,1.4,2.8,4.2}{
@@ -380,7 +380,7 @@ danneggia il componente.
 \section{Simboli del MOSFET}
 % =====================================================================
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{subfigure}[b]{0.4\textwidth}
 \centering
@@ -417,7 +417,7 @@ body che punta verso il canale indica un dispositivo a canale $n$. Il simbolo se
 \section{Esercizio}\label{l12:sec:esercizio}
 % =====================================================================
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}
   \draw (4,2.2) node[nmos] (M) {};
@@ -436,6 +436,7 @@ body che punta verso il canale indica un dispositivo a canale $n$. Il simbolo se
 \caption{Circuito dell'esercizio.}
 \end{figure}
 
+\Needspace*{10\baselineskip}
 \paragraph{Dati.}
 \begin{center}
 \begin{tabular}{ll@{\hspace{2cm}}ll}
@@ -530,7 +531,7 @@ $\VGG>\VDD$: sì; \quad $\VGG-\VDD=\qty{7}{\volt}>\Vt$: sì $\Rightarrow$ il MOS
 
 In triodo il MOSFET si comporta come una resistenza, e il circuito diventa:
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}
   \draw (0,4.5) to[V, l_=$\VDD$] (0,0) -- (2.5,0)
@@ -635,7 +636,7 @@ ohm: quasi tutta la tensione di alimentazione cade su $R_S$.
 
 L'\textbf{errore} pilota l'amplificatore affinché venga raggiunto il \textbf{riferimento}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{subfigure}[b]{0.42\textwidth}
 \centering
@@ -708,7 +709,7 @@ sono precise e stabili), e non più da $A$, che invece è impreciso e variabile.
 $A_f\to 1/\beta = 1+R_2/R_1$.
 \end{nota}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6cm,axis lines=middle,xmin=-3.2,xmax=3.4,ymin=-2.4,ymax=2.6,
@@ -814,7 +815,7 @@ e si divide sopra e sotto per esso. Il risultato ha la stessa forma di $A(\omega
 \]
 \end{nota}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{loglogaxis}[width=12cm,height=7cm,

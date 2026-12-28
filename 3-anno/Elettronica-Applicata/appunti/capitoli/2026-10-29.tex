@@ -18,7 +18,7 @@
 
 Si parte da un blocchetto di materiale omogeneo collegato a un generatore (figura~\ref{sc:fig:ohm}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{circuitikz}[scale=0.95,transform shape]
   % blocchetto in prospettiva
@@ -82,7 +82,7 @@ elettrico. Se in una regione del materiale gli elettroni sono più concentrati
 che altrove, si spostano dal punto in cui sono accumulati verso i punti in cui
 ce ne sono meno. Il moto è guidato dal \emph{gradiente di concentrazione}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.95]
   % particelle
@@ -134,7 +134,7 @@ distanza in modo esponenziale (figura~\ref{sc:fig:LN}):
   n(x)=n(0)\,e^{-x/L_N}.
 \end{equation}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8.2cm,height=4.6cm,axis lines=left,
@@ -191,7 +191,7 @@ In un semiconduttore come il silicio ci sono elettroni legati debolmente agli
 atomi. Con un po' di energia termica alcuni si staccano e lasciano dietro di
 sé un posto vuoto.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=1]
   \foreach \p/\e in {{(0,1.6)}/{(0.35,1.35)},{(1.6,1.4)}/{(1.15,1.4)},
@@ -220,7 +220,7 @@ Quando un elettrone si stacca, l'atomo resta ionizzato. Se poi un elettrone di
 un atomo vicino si sposta per occupare quel posto, la carica positiva si trova
 sull'atomo da cui l'elettrone è partito (figura~\ref{sc:fig:quindici}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.9]
   \foreach \row/\h in {0/1,1/2,2/3}{
@@ -311,7 +311,7 @@ $\qty{1}{eV}=\qty{1.6e-19}{J}$.
 
 Il fosforo è nel quinto gruppo e ha cinque elettroni esterni (figura~\ref{sc:fig:reticolo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.92]
   \newcommand{\reticolo}[3]{% centro: #1, etichetta: #2, tipo: #3
@@ -409,7 +409,7 @@ come il boro. Il boro ha tre elettroni esterni: ne usa uno per ciascuno dei
 primi tre legami, mentre il quarto atomo di silicio vicino resta con un
 elettrone che non trova un compagno (figura~\ref{sc:fig:reticolo-b}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[scale=0.92]
   \newcommand{\reticolo}[3]{% centro: #1, etichetta: #2, tipo: #3

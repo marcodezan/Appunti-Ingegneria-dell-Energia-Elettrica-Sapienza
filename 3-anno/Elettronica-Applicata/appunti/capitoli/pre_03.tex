@@ -61,7 +61,7 @@ Un \emph{segnale} è la variazione di una grandezza elettrica dovuta a una grand
 La stessa traslazione si può leggere come un angolo, la fase $\theta$, oppure come un tempo, il ritardo $t_0$.%
 \footnote{Negli appunti la fase è indicata con $\tau$, che più avanti è la durata di un impulso.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[onda, width=6cm, height=2.4cm, xmin=0, xmax=1.12, ymin=-1.2, ymax=1.35, ylabel={$x(t)$},
@@ -121,7 +121,7 @@ Una volta scomposto, il segnale è descritto dall'elenco delle sue armoniche. L'
 
 \subsection{L'onda quadra}
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[onda, width=10cm, height=4.2cm, xmin=-0.36, xmax=1.42, ymin=-1.5, ymax=1.65, ylabel={$x(t)$},
@@ -158,7 +158,7 @@ La funzione $\sen x/x$ vale 1 in $x=0$, si annulla per la prima volta in $x=\pi$
 
 Il grafico dei $d_n$ in funzione della frequenza è lo \emph{spettro} del segnale. È formato da righe, distanti $1/T_0$ una dall'altra. Quella in $f=0$ è il valor medio $A_0\tau/T_0$, e il primo zero cade in $f = 1/\tau$. Per $f<0$ le righe sono uguali, quindi basta disegnare la metà di destra.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -202,7 +202,7 @@ Nella figura il primo impulso comincia in $t=0$, cioè il segnale è in ritardo 
 
 La figura~\ref{p03:fig:durate} confronta due treni con lo stesso periodo e durate diverse. Le righe stanno alle stesse frequenze, perché la loro distanza dipende solo da $T_0$. Dimezzando la durata si dimezza la riga in $f=0$, e il primo zero passa dalla terza alla sesta riga. Un impulso più breve ha quindi uno spettro più basso, ma più esteso.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -300,7 +300,7 @@ Dalla seconda si ricava che cosa succede moltiplicando un segnale per un coseno.
 Lo spettro si sdoppia in due copie alte la metà, una intorno a $f_0$ e l'altra intorno a $-f_0$ (figura~\ref{p03:fig:copie}). Le due copie restano separate se $f_0$ è maggiore della massima frequenza contenuta in $x(t)$.%
 \footnote{Negli appunti accanto alle copie è scritto «ampiezza dimezzata», ma nel disegno sono alte quanto l'originale.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -339,7 +339,7 @@ Il primo segnale non periodico da trasformare è un solo impulso del treno, cio�
 \end{equation}
 In $f=0$ vale $T$, cioè l'area del rettangolo, e si annulla in tutti gli altri multipli di $1/T$. Un rettangolo lungo ha uno spettro alto e stretto, uno breve lo ha basso e largo, come già si è visto per gli impulsi.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.4\textwidth}
     \centering
@@ -384,7 +384,7 @@ cioè lo spettro del rettangolo portato in $\pm f_0$, con i lobi alti $T/2$.%
 \footnote{Negli appunti l'altezza dei lobi è indicata con $1/2$, che è il fattore davanti alla trasformata. Il valore in zero della trasformata è però $T$. Nello schizzo, inoltre, l'oscillazione finisce con una coda, mentre il rettangolo la interrompe di netto.}
 Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-f_0$. Tagliandola se ne aggiungono altre lì intorno, in una fascia che fra i primi zeri è larga $2/T$. Più breve è l'oscillazione, meno precisa è la sua frequenza. È la stessa regola trovata per gli impulsi, secondo cui un segnale che dura poco occupa molte frequenze.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.4\textwidth}
     \centering
@@ -423,11 +423,7 @@ Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-
   \label{p03:fig:burst}
 \end{figure}
 
-% qui \needspace manderebbe a capo pagina lasciandone vuota meta'
-\let\needspaceorig\needspace
-\renewcommand{\needspace}[1]{}
 \section{Il gradino e la delta di Dirac}
-\let\needspace\needspaceorig
 \label{p03:sec:delta}
 % ==================================================================
 
@@ -455,7 +451,7 @@ La sua derivata si chiama \emph{delta di Dirac},
 \end{equation}
 Per questo la si disegna come una freccia, la cui altezza indica l'area (figura~\ref{p03:fig:delta}\,(b)).
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.31\textwidth}
     \centering
@@ -536,7 +532,7 @@ Con la sinusoide e con la delta si può tornare alla domanda iniziale, che cosa 
 \end{equation}
 cioè una copia ingrandita dell'ingresso, al più con un ritardo $t_0$. Nelle reti reali il guadagno dipende dalla frequenza e prende il nome di \emph{funzione di trasferimento}, $H(f)$. La stessa rete si può descrivere nel tempo con la \emph{risposta impulsiva} $h(t)$, l'uscita che si ottiene applicando all'ingresso una delta (figura~\ref{p03:fig:rete}). La prima descrizione corrisponde a scomporre il segnale in sinusoidi, la seconda a scomporlo in impulsi. Restano da trovare l'uscita a partire da $h(t)$ e il legame fra $h(t)$ e $H(f)$.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -577,7 +573,7 @@ La risposta a una delta è utile se permette di risalire alla risposta a un segn
 Un ingresso ritardato di $t_0$ dà allora la stessa uscita, ritardata di $t_0$. Nella figura~\ref{p03:fig:ipotesi}\,(b) la delta $\delta(t)$ produce $h(t)$, e la delta $\delta(t-t_0)$ produce $h(t-t_0)$.%
 \footnote{Negli appunti sotto le due uscite è scritto $x(t)\delta(t)$ e $x(t)\delta(t-t_0)$, che sono espressioni dell'ingresso. La seconda freccia inoltre è più corta, mentre le due delta hanno la stessa area.}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -641,7 +637,7 @@ L'$n$-esimo comincia in $\tau_n$, è alto $x_n = x(\tau_n)$ e ha area $A_n = x_n
 
 Applicando alla rete il solo impulso $p(t)$, che è breve ma non è una delta, si ottiene una risposta «quasi impulsiva» $h'(t)$, molto vicina ad $h(t)$ (figura~\ref{p03:fig:scomposizione}\,(b)). L'apice serve solo a distinguerla e non indica una derivata.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.47\textwidth}
     \centering
@@ -723,7 +719,7 @@ In una rete il ribaltamento ha un significato semplice. L'uscita nell'istante $t
 \footnote{Negli appunti durate e altezze non sono indicate. La scelta della stessa durata $T$ e di altezze pari a 1 è di chi scrive. Il quarto disegno porta la scritta $t=0$ al posto di $t=t_0$, e nel risultato la salita è molto più lunga della discesa, mentre con due durate uguali sono uguali anch'esse.}
 Per $t=0$ la rampa ribaltata sta fra $-T$ e 0. Al crescere di $t$ scorre verso destra ed entra nel rettangolo dalla parte sottile, per cui l'area comune cresce prima piano e poi in fretta. È massima in $t=T/2$, quando la rampa è tutta dentro, e vale $T/2$. Da lì in poi la rampa esce, ancora dalla parte sottile, e l'area diminuisce prima piano e poi in fretta, fino ad annullarsi in $t=3T/2$.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \pgfplotsset{conv/.style={onda, width=3.7cm, height=2.2cm, xmin=-1.25, xmax=1.35, ymin=0, ymax=1.45, xlabel={$\tau$},
     ylabel style={at={(axis cs:0,1.45)}}, xlabel style={at={(axis cs:1.35,0)}}}}

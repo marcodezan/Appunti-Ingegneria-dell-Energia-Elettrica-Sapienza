@@ -18,7 +18,7 @@ La lezione riprende il circuito con resistenza di degenerazione sul source visto
 nella lezione precedente, mostrato in Figura~\ref{l18:fig:degenerazione}, nel caso in
 cui il transistor non resti in saturazione ma finisca in zona di triodo.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[nmos, arrowmos] (M) {};
@@ -104,7 +104,7 @@ perché la tensione sul source era ancora quella calcolata in saturazione,
 
 Consideriamo il transistor a source comune di Figura~\ref{l18:fig:sourcecomune}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[nmos, arrowmos] (M) {};
@@ -140,7 +140,7 @@ ricaviamo ora.
 In saturazione la corrente di drain dipende da $V_{GS}$ secondo la parabola
 $I_D = k(V_{GS}-\Vt)^2$ (Figura~\ref{l18:fig:parabola}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -221,7 +221,7 @@ invertente}: a un aumento di $v_{gs}$ corrisponde un aumento di $i_d$ e quindi u
 diminuzione di $V_{DS}$. Il circuito equivalente corrispondente è in
 Figura~\ref{l18:fig:circuito-piccoli}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[american voltage source, l^=$v_{gs}$, invert] (0,2)
@@ -249,7 +249,7 @@ Figura~\ref{l18:fig:circuito-piccoli}.
 Il transistor in saturazione si rappresenta con due modelli distinti
 (Figura~\ref{l18:fig:modelli}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     % simbolo
@@ -313,7 +313,7 @@ $r_o$ la resistenza di uscita.
 Il circuito per grandi segnali e quello per piccoli segnali sono quindi circuiti
 diversi (Figura~\ref{l18:fig:grandi-piccoli}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \begin{scope}
@@ -460,7 +460,7 @@ Con la transconduttanza il modello per piccoli segnali assume la forma con cui l
 useremo d'ora in poi (Figura~\ref{l18:fig:modello-gm}): il generatore controllato vale
 $g_m v_{gs}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,1.6) node[left]{$G$} to[short, o-] (0.5,1.6);
@@ -645,7 +645,7 @@ operazionale controreazionato. Da qui riparte la seconda parte della lezione.
 
 Lo schema di un sistema controreazionato è in Figura~\ref{l18:fig:blocchi}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[>=Latex, font=\small,
       blk/.style={draw, thick, minimum width=1.2cm, minimum height=0.8cm}]
@@ -688,7 +688,7 @@ controreazionato tende a diventare instabile.
 L'instabilità nasce dai ritardi che il segnale accumula percorrendo l'anello
 (Figura~\ref{l18:fig:ritardi}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \pgfplotsset{tplot/.style={width=11cm, height=3.4cm, axis lines=middle,
@@ -835,7 +835,7 @@ nella realtà non accade. I valori numerici sugli assi sono indicativi.
 Il caso più semplice è quello di un guadagno d'anello con un solo polo, come quello di
 una rete $RC$ con un unico elemento reattivo (Figura~\ref{l18:fig:bode1}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-0.5, ymax=3.5,
@@ -872,7 +872,7 @@ Ogni polo introduce una rotazione di fase di $90^\circ$, quindi con tre poli la 
 può arrivare asintoticamente a $-270^\circ$ e passa necessariamente per $-180^\circ$
 (Figura~\ref{l18:fig:bode3}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
@@ -903,13 +903,14 @@ modulo del guadagno d'anello è ancora maggiore di uno: il segnale torna all'ing
 in fase e amplificato, e il sistema è \textbf{instabile}. Non c'è alcuna speranza di
 farlo lavorare come amplificatore.
 
+\senzabarriera
 \subsection{Due poli e margine di fase}
 \label{l18:sec:due-poli}
 
 Con due soli poli la fase tende a $-180^\circ$, ma ci arriva solo asintoticamente, a
 frequenza infinita, dove ormai non interessa (Figura~\ref{l18:fig:bode2}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
@@ -966,7 +967,7 @@ Per capire che cosa significhi in pratica, applichiamo un gradino al riferimento
 guardiamo come risponde il segnale riportato all'ingresso, $\beta V_o$, che a regime
 deve raggiungere $V_{RIF}$ (Figura~\ref{l18:fig:gradino}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=11cm, height=6cm, axis lines=left,
@@ -1064,7 +1065,7 @@ Concentriamoci sui moduli. La funzione da studiare è il guadagno d'anello $A\be
 che non coincide con il guadagno $A$ della catena diretta né con il guadagno $A_f$ del
 sistema controreazionato (Figura~\ref{l18:fig:beta}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=12cm, height=8cm, axis lines=left,

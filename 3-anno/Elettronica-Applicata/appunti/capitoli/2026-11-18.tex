@@ -25,7 +25,7 @@ Un transistor in saturazione è un generatore di corrente, ma la corrente dipend
 
 Nel circuito della figura~\ref{l1118:fig:specchio}\,(a) un generatore impone la corrente $I_0$ al transistor $T_1$, che è collegato a diodo.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.53\textwidth}
     \centering
@@ -124,7 +124,7 @@ Nella figura~\ref{l1118:fig:specchio}\,(b) $R_{\max}$ vale \SI{2}{\kilo\ohm}. Co
 
 La corrente di $T_2$ può diventare a sua volta l'ingresso di un secondo specchio, fatto con transistor a canale P (figura~\ref{l1118:fig:cascata}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.50\textwidth}
     \centering
@@ -196,13 +196,14 @@ Il secondo specchio serve a cambiare il verso in cui la corrente viene consegnat
 
 Le uguaglianze~\eqref{l1118:eq:cascata} valgono nel caso ideale. In un transistor vero la corrente di saturazione aumenta un poco con la tensione fra drain e source (sezione~\ref{l1105:sec:strozzamento}), e due transistor non sono mai identici, perciò a ogni passaggio la copia perde un po' di precisione.
 
+\senzabarriera
 \section{Chi decide la tensione sul carico}
 \label{l1118:sec:carico}
 % ==================================================================
 
 I due circuiti della figura~\ref{l1118:fig:configurazioni} si somigliano molto.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.42\textwidth}
     \centering
@@ -246,7 +247,7 @@ Il transistor si comporta da generatore di corrente, e la tensione $R\,I_D$ la d
 
 Mettiamo ora una resistenza da tutte e due le parti (figura~\ref{l1118:fig:rdrs}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.29\textwidth}
     \centering
@@ -345,7 +346,7 @@ Portiamo $V_{GG}$ a \SI{20}{\volt}. La~\eqref{l1118:eq:overdrive} dà $V_{GS}-V_
 
 Al posto del transistor si mette allora la resistenza del canale (figura~\ref{l1118:fig:triodo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[V, l=\SI{20}{\volt}, invert] (0,4.2) -- (2.6,4.2)
@@ -411,7 +412,7 @@ La tabella~\ref{l1118:tab:esempio} riassume i tre casi. Fra il secondo e il terz
 L'esercizio lasciato per casa è lo stesso circuito con un PMOS (figura~\ref{l1118:fig:triodocasa}), e i dati sono $k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_{DD} = \SI{20}{\volt}$ e $|V_t| = \SI{2}{\volt}$.%
 \footnote{Negli appunti mancano $V_{GG}$ e i valori delle due resistenze, e non c'è la soluzione. Quelli usati qui sono scelti dal redattore, come lo svolgimento.}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (2.9,2.1) node[pmos, arrowmos] (M) {};
@@ -450,7 +451,7 @@ più di $V_{SG}-|V_t| = \SI{2.37}{\volt}$, quindi saturazione. Con il gate a mas
 
 Finora il canale si formava solo con $V_{GS} > V_t$, e a gate e source uniti il transistor era spento. Nei transistor \emph{a svuotamento} il canale c'è già quando $V_{GS} = 0$. Per toglierlo bisogna portare il gate dalla parte opposta, quindi in un NMOS a svuotamento la soglia $V_t$ è negativa e in un PMOS è positiva. Nel simbolo il canale presente dall'inizio si indica ingrossando il tratto fra drain e source (figura~\ref{l1118:fig:svuotamento}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.27\textwidth}
     \centering
@@ -524,7 +525,7 @@ Con un transistor a svuotamento si può quindi fare a meno del generatore sul ga
 
 Mettiamo questo componente al posto della resistenza sul drain (figura~\ref{l1118:fig:attivo}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -567,7 +568,7 @@ $T_1$ è un NMOS ad arricchimento comandato da $V_{GS1}$. $T_2$, a svuotamento, 
 
 Per trovare il punto di lavoro si ragiona come con la retta di carico. La maglia esterna dà $V_{DS2} = V_{DD}-V_{DS1}$. Nel piano di $I_D$ e $V_{DS1}$ il carico è quindi rappresentato dalla caratteristica di $T_2$ per $V_{GS2} = 0$, ribaltata e con l'origine in $V_{DD}$. Il punto di lavoro è dove questa curva incontra quella di $T_1$ (figura~\ref{l1118:fig:puntolavoro}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   % V_DD = 10 V, k = 1 mA/V^2, V_t1 = 2 V, V_t2 = -2 V, I_0 = 4 mA; V_GS1 = 3,5 V e 4,5 V
   \begin{subfigure}[b]{0.48\textwidth}

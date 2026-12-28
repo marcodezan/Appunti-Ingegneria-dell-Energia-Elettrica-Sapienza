@@ -28,7 +28,7 @@ Il convertitore flash è quello che esegue alla lettera l'operazione di quantizz
 
 I livelli si ricavano da un partitore resistivo collegato tra $V_{CC}$ e massa (figura~\ref{l1217:fig:flash}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
 \begin{circuitikz}[y=0.76cm]
   % partitore
@@ -76,7 +76,7 @@ quindi ogni nodo tra due resistori si trova a una tensione diversa, compresa tra
 
 Per capire se la tensione d'ingresso è maggiore o minore di ciascun livello, la si porta all'ingresso di una serie di comparatori, uno per ogni nodo del partitore. Se $V_{IN}$ è minore di $\tfrac14 V_{CC}$, tutti i comparatori danno un'uscita bassa, mentre se supera $\tfrac34 V_{CC}$, tutti danno un'uscita alta. In mezzo, alcuni sono a 0 e altri a 1. Con $V_{IN}$ compresa fra metà e tre quarti di $V_{CC}$, come nella figura~\ref{l1217:fig:codici}\,(a), il comparatore più in alto resta a 0 e gli altri due vanno a 1.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -145,7 +145,7 @@ Il convertitore flash mette quindi un comparatore a presidiare ogni livello di d
 
 Il secondo convertitore rinuncia alla velocità del flash per usare un solo comparatore. Invece di confrontare $V_{IN}$ con tutti i livelli nello stesso istante, procede per tentativi, e a ogni passo dimezza l'intervallo in cui il segnale può trovarsi (figura~\ref{l1217:fig:albero}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=1.3cm, y=0.62cm]
     \fill[rosso!10] (0,5) rectangle (7.4,6);
@@ -184,7 +184,7 @@ Al primo passo si vede se $V_{IN}$ è maggiore o minore di $V_{CC}/2$, cioè si 
 
 Lo schema del convertitore è quello della figura~\ref{l1217:fig:sar}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -243,7 +243,7 @@ Il professore indica il modo giusto di raccontare i due clock. CK.2 è impostato
 
 Prima del comparatore c'è un blocco che fotografa il segnale nell'istante di campionamento e lo mantiene costante per un periodo di campionamento $T_S$, fino al campione successivo (figura~\ref{l1217:fig:sh}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1.1cm]
     \draw[asse] (0,0) -- (9.0,0) node[right]{$t$};
@@ -287,7 +287,7 @@ C'è poi un vantaggio meno evidente. Con un solo comparatore ci si può permette
 
 Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simile al precedente (figura~\ref{l1217:fig:inseguimento}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -328,7 +328,7 @@ Al posto della rete ad approssimazioni successive c'è un contatore avanti/indie
 
 Si parte da 0000. A ogni ciclo di clock il D/A propone un livello, e il comparatore dice se il segnale è più grande o più piccolo. Nel primo caso il contatore sale di uno, nel secondo scende di uno. L'uscita del D/A insegue così il segnale a gradini, un quanto alla volta (figura~\ref{l1217:fig:inseguimento-t}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=0.78cm, y=0.62cm]
     \foreach \k in {1,...,13} \draw[fronte] (\k,-3.3) -- (\k,4.4);
@@ -396,7 +396,7 @@ I convertitori visti finora danno il risultato in due modi. Il flash e quello ad
 
 Lo schema è quello della figura~\ref{l1217:fig:deltasigma}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     % integratore, come alla lavagna: + in alto a massa, - in basso
@@ -495,7 +495,7 @@ Le rampe sono uguali soltanto quando $V_{IN} = 0$. In quel caso le correnti sono
 
 Le forme d'onda sono quelle della figura~\ref{l1217:fig:deltasigma-t}.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1cm]
     \foreach \k in {0,...,10} \draw[fronte] (\k,-6.3) -- (\k,0.9);

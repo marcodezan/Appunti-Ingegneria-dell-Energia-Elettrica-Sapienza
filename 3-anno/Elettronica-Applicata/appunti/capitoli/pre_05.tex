@@ -62,7 +62,7 @@ Fra gli elementi in retroazione usati per calcolare il logaritmo di una tensione
 
 I due terminali del diodo si chiamano \emph{anodo} e \emph{catodo}. La freccia del simbolo va dal primo al secondo e indica il verso in cui la corrente può scorrere. La tensione $V_D$ si prende positiva sull'anodo (figura~\ref{p05:fig:modelli}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
@@ -135,7 +135,7 @@ Per ogni corrente positiva il diodo si comporta quindi come un generatore di ten
 
 Nel circuito della figura~\ref{p05:fig:carico} il generatore, la resistenza e il diodo formano una sola maglia, percorsa dalla corrente $I$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{minipage}[c]{0.40\textwidth}
     \centering
@@ -187,7 +187,7 @@ altrimenti avviene su quello orizzontale e la corrente è zero.
 
 Se il diodo viene girato (figura~\ref{p05:fig:rovesciato}), l'anodo sta in basso.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{minipage}[c]{0.40\textwidth}
     \centering
@@ -229,11 +229,12 @@ Conviene lasciare sull'asse la tensione del nodo in alto, che vale $V = -V_D$. I
 \end{equation}
 La corrente è negativa perché attraversa la resistenza nel verso opposto a quello scelto.
 
+\senzabarriera
 \subsection{La resistenza a valle del diodo}
 
 Lo stesso metodo funziona se interessa la tensione sulla resistenza (figura~\ref{p05:fig:valle}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{minipage}[c]{0.40\textwidth}
     \centering
@@ -282,7 +283,7 @@ La curva del diodo reale ha un'espressione semplice,
 \end{equation}
 dove $V_T$ dipende solo dalla temperatura, e a \SI{300}{\kelvin} vale circa \SI{26}{\milli\volt}. La figura~\ref{p05:fig:esponenziale} la mostra a tre scale diverse.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.28\textwidth}
     \centering
@@ -358,7 +359,7 @@ Che un solo numero basti per correnti molto diverse si capisce dalla~\eqref{p05:
 
 In certi problemi c'è un altro generatore in serie al diodo, e da lui dipende se il diodo si accende, come nel circuito della figura~\ref{p05:fig:secondo}\,(a).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -434,7 +435,7 @@ Con un solo diodo la condizione~\eqref{p05:eq:condizione} si scrive a vista. Qua
 
 Se la tensione del generatore varia nel tempo, la pendenza della retta di carico resta $-1/R$ e cambia solo il punto in cui taglia l'asse, che è $v(t)$. La retta si sposta quindi parallelamente a sé stessa. Disegnando l'onda sotto la caratteristica, con l'asse dei tempi verso il basso, le due figure hanno in comune l'asse delle tensioni e la corrente si legge istante per istante (figura~\ref{p05:fig:onda}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \proiezione[below left]{0.4}{2}{$V_\gamma$}{}{1}
@@ -478,7 +479,7 @@ quindi la corrente riproduce la parte dell'onda che sta sopra la soglia, con il 
 
 Si aggiunga ora un generatore continuo $V_2$ in serie al diodo (figura~\ref{p05:fig:continuo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \proiezione{0.7}{2}{}{}{1}
@@ -519,7 +520,7 @@ Se in parallelo al diodo se ne mette un secondo, girato nel verso opposto,%
 \footnote{Negli appunti il titolo è «caso 2 diodi in parallelo». Poiché sono rivolti in versi opposti si dice che sono in \emph{antiparallelo}.}
 la caratteristica dell'insieme ha due tratti verticali, uno in $V_\gamma$ e uno in $-V_\gamma$ (figura~\ref{p05:fig:antiparallelo}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \renewcommand{\sotto}{0.75}\renewcommand{\altopiano}{0.75}
@@ -557,7 +558,7 @@ Nella semionda positiva conduce il primo diodo, in quella negativa il secondo. L
 In un diodo comune il breakdown è una condizione da evitare. Il diodo \emph{Zener} è costruito apposta per lavorarci, con una tensione di breakdown $V_Z$ nota. Il simbolo ha la barra del catodo piegata alle estremità. In breakdown il catodo è positivo rispetto all'anodo e la corrente entra dal catodo, al contrario di quanto accade in un diodo che conduce in diretta (figura~\ref{p05:fig:zener}\,(a)).%
 \footnote{Negli appunti la freccia sotto il simbolo è chiamata $V_Z$. Nelle altre figure però la punta di una freccia di tensione sta dalla parte del $+$, e qui il $+$ è a sinistra. I segni sono giusti e sono rimasti quelli, mentre la freccia, che ha il verso della corrente in breakdown, è diventata $I_Z$.}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -598,7 +599,7 @@ fissa la corrente, mentre fra i terminali d'uscita c'è una tensione nota che no
 Nei grafici lo Zener si tratta come i due diodi in antiparallelo, con la differenza che le due soglie non sono uguali. Nel circuito della figura~\ref{p05:fig:zeneronda} l'anodo è in alto, quindi la soglia positiva è $V_\gamma$ e quella negativa $-V_Z$.%
 \footnote{Il circuito con l'anodo in alto non c'è negli appunti, dove accanto alla caratteristica è disegnato quello della figura~\ref{p05:fig:zener}\,(b). È quello che corrisponde alle due soglie segnate, $-V_Z$ e $V_\gamma$.}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \renewcommand{\sotto}{0.65}\renewcommand{\altopiano}{0.9}
@@ -631,7 +632,7 @@ L'onda comincia con la semionda negativa. In $t_1$ arriva a $-V_Z$ e lo Zener en
 
 Per casa è stato lasciato lo stesso esercizio con lo Zener al contrario (figura~\ref{p05:fig:zenercasa}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \renewcommand{\sotto}{0.85}\renewcommand{\altopiano}{0.6}
@@ -671,7 +672,7 @@ Girando lo Zener la caratteristica ruota di mezzo giro, e le soglie diventano $-
 
 Lo Zener si usa per alimentare circuiti che non sopportano tensioni troppo alte, oppure quando la tensione disponibile non è costante. Il carico, rappresentato da una resistenza $R_L$, si mette in parallelo allo Zener, e fra questi e l'ingresso c'è una resistenza $R_1$ (figura~\ref{p05:fig:stabilizzatore}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[V, l=$V_{IN}$, invert] (0,2.6) to[R, l=$R_1$] (2.6,2.6) to[short, i=$I_1$] (3.6,2.6) -- (5.8,2.6);
@@ -724,11 +725,11 @@ Risolvendo rispetto a $V_{IN}$ si ottiene la condizione cercata.%
 
 Si immagini di far crescere $V_{IN}$ a rampa, partendo da zero (figura~\ref{p05:fig:rampa}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{tikzpicture}[x=2.3cm]
     % unità: V_Z per le tensioni, V_Z/R per le correnti, con R_1 = R_L = R. Rampa V_IN = t
-    \begin{scope}[y=0.72cm]
+    \begin{scope}[y=0.6cm]
       \draw[asse] (-0.15,0) -- (3.6,0) node[nome, right]{$t$};
       \draw[asse] (0,-0.2) -- (0,3.5) node[nome, right]{$V_{IN}$};
       \draw[carico] (0,0) -- (3.2,3.2);
@@ -787,7 +788,7 @@ Si potrebbe pensare che lo Zener si accenda appena l'ingresso arriva a $V_Z$, ci
 
 Se $V_{IN}$ oscilla fra un minimo e un massimo, l'uscita resta costante purché anche il minimo stia sopra la soglia (figura~\ref{p05:fig:ondulazione}\,(a)).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -840,7 +841,7 @@ Quando il diodo è collegato a una rete con più resistenze e più generatori co
 
 \textbf{Esempio.} Nel circuito della figura~\ref{p05:fig:thevenin}\,(a) si ha $V_1 = \SI{2}{\volt}$, $R_1 = R_2 = \SI{1}{\kilo\ohm}$, e la soglia è $V_\gamma = \SI{0.6}{\volt}$.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \begin{subfigure}[b]{0.55\textwidth}
     \centering
@@ -894,7 +895,7 @@ Un secondo circuito da ridurre allo stesso modo è quello della figura~\ref{p05:
 
 \begin{figure}[H]
   \centering
-  \begin{circuitikz}
+  \begin{circuitikz}[scale=0.85, transform shape]
     \draw (0,0) to[V, l_=\SI{7}{\volt}, invert] (0,1.6) to[V, l_=\SI{3}{\volt}, invert] (0,3.2);
     \draw (0,3.2) to[R, l=\SI{10}{\kilo\ohm}] (2.8,3.2) -- (2.8,1.6);
     \draw (0,0) to[R, l_=\SI{10}{\kilo\ohm}] (2.8,0) -- (2.8,1.6) to[Do] (5.2,1.6) -- (5.2,-0.9) coordinate(m);
