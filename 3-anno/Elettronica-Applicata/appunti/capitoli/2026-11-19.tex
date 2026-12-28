@@ -16,11 +16,9 @@
 
 La lezione riprende il circuito con resistenza di degenerazione sul source visto
 nella lezione precedente, mostrato in Figura~\ref{l18:fig:degenerazione}, nel caso in
-cui il transistor non resti in saturazione ma finisca in zona di triodo. Lo studio
-in saturazione era stato svolto per intero; per il triodo erano state fatte alcune
-approssimazioni senza dichiararle, e il professore ha voluto renderle esplicite.
+cui il transistor non resti in saturazione ma finisca in zona di triodo.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[nmos, arrowmos] (M) {};
@@ -37,6 +35,10 @@ approssimazioni senza dichiararle, e il professore ha voluto renderle esplicite.
   qui considerato il transistor lavora in zona di triodo.}
   \label{l18:fig:degenerazione}
 \end{figure}
+
+Lo studio
+in saturazione era stato svolto per intero; per il triodo erano state fatte alcune
+approssimazioni senza dichiararle, e il professore ha voluto renderle esplicite.
 
 \begin{definizione}[{Il MOS in triodo profondo come resistore}]\label{l18:def:triodo}
 Quando $V_{DS}$ è piccola, cioè in \emph{triodo profondo}, il canale si comporta tra
@@ -100,23 +102,9 @@ perché la tensione sul source era ancora quella calcolata in saturazione,
 
 \subsection{Polarizzazione e piccola perturbazione}
 
-Consideriamo il transistor a source comune di Figura~\ref{l18:fig:sourcecomune} e
-applichiamo tra gate e source una tensione composta da un valore di polarizzazione
-$V_{GS0}$ e da una piccola perturbazione $v_{gs}$. Le grandezze totali si scrivono
-in maiuscolo con pedice maiuscolo, quelle di polarizzazione con pedice $0$ e quelle di
-segnale in minuscolo:
-\begin{equation}
-  V_{GS} = V_{GS0} + v_{gs}, \qquad
-  I_D = I_{D0} + i_d, \qquad
-  V_{DS} = V_{DS0} + v_{ds}.
-  \label{l18:eq:scomposizione}
-\end{equation}
-La perturbazione su $V_{GS}$ produce una variazione della corrente di drain e quindi
-anche della tensione $V_{DS}$. Il legame tra le grandezze di polarizzazione lo
-conosciamo già; quello tra le grandezze di segnale segue una logica diversa, che
-ricaviamo ora.
+Consideriamo il transistor a source comune di Figura~\ref{l18:fig:sourcecomune}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0) node[nmos, arrowmos] (M) {};
@@ -132,24 +120,27 @@ ricaviamo ora.
   \label{l18:fig:sourcecomune}
 \end{figure}
 
+Applichiamo tra gate e source una tensione composta da un valore di polarizzazione
+$V_{GS0}$ e da una piccola perturbazione $v_{gs}$. Le grandezze totali si scrivono
+in maiuscolo con pedice maiuscolo, quelle di polarizzazione con pedice $0$ e quelle di
+segnale in minuscolo:
+\begin{equation}
+  V_{GS} = V_{GS0} + v_{gs}, \qquad
+  I_D = I_{D0} + i_d, \qquad
+  V_{DS} = V_{DS0} + v_{ds}.
+  \label{l18:eq:scomposizione}
+\end{equation}
+La perturbazione su $V_{GS}$ produce una variazione della corrente di drain e quindi
+anche della tensione $V_{DS}$. Il legame tra le grandezze di polarizzazione lo
+conosciamo già; quello tra le grandezze di segnale segue una logica diversa, che
+ricaviamo ora.
+
 \subsection{Linearizzazione intorno al punto di lavoro}
 
 In saturazione la corrente di drain dipende da $V_{GS}$ secondo la parabola
-$I_D = k(V_{GS}-\Vt)^2$ (Figura~\ref{l18:fig:parabola}). La tensione $V_{GS0}$ seleziona
-il punto di lavoro, con $I_{D0} = k\Vov^2$. Applicando la perturbazione $v_{gs}$ ci
-si sposta su un altro punto della curva. Si potrebbe rifare l'intero calcolo con il
-nuovo valore di $V_{GS}$, ma è più semplice \emph{linearizzare} la caratteristica
-nell'intorno del punto di lavoro e stimare la variazione di $I_D$ con la tangente:
-\begin{equation}
-  \boxed{\;I_D \simeq I_{D0} + \dIdV\, v_{gs}\;}
-  \qquad\Longrightarrow\qquad
-  i_d = \dIdV\, v_{gs}.
-  \label{l18:eq:linearizzazione}
-\end{equation}
-La linearizzazione vale solo per perturbazioni abbastanza piccole da poter confondere
-la tangente con la curva; è questo che definisce i \emph{piccoli segnali}.
+$I_D = k(V_{GS}-\Vt)^2$ (Figura~\ref{l18:fig:parabola}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -176,6 +167,20 @@ la tangente con la curva; è questo che definisce i \emph{piccoli segnali}.
   nell'intorno del punto di lavoro.}
   \label{l18:fig:parabola}
 \end{figure}
+
+La tensione $V_{GS0}$ seleziona
+il punto di lavoro, con $I_{D0} = k\Vov^2$. Applicando la perturbazione $v_{gs}$ ci
+si sposta su un altro punto della curva. Si potrebbe rifare l'intero calcolo con il
+nuovo valore di $V_{GS}$, ma è più semplice \emph{linearizzare} la caratteristica
+nell'intorno del punto di lavoro e stimare la variazione di $I_D$ con la tangente:
+\begin{equation}
+  \boxed{\;I_D \simeq I_{D0} + \dIdV\, v_{gs}\;}
+  \qquad\Longrightarrow\qquad
+  i_d = \dIdV\, v_{gs}.
+  \label{l18:eq:linearizzazione}
+\end{equation}
+La linearizzazione vale solo per perturbazioni abbastanza piccole da poter confondere
+la tangente con la curva; è questo che definisce i \emph{piccoli segnali}.
 
 Sostituendo nella legge della maglia di uscita si ottiene
 \begin{equation}
@@ -216,7 +221,7 @@ invertente}: a un aumento di $v_{gs}$ corrisponde un aumento di $i_d$ e quindi u
 diminuzione di $V_{DS}$. Il circuito equivalente corrispondente è in
 Figura~\ref{l18:fig:circuito-piccoli}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,0) to[american voltage source, l^=$v_{gs}$, invert] (0,2)
@@ -242,15 +247,9 @@ Figura~\ref{l18:fig:circuito-piccoli}.
 \subsection{Modelli del transistor per grandi e per piccoli segnali}
 
 Il transistor in saturazione si rappresenta con due modelli distinti
-(Figura~\ref{l18:fig:modelli}). Nel \textbf{modello per grandi segnali} il gate è
-isolato e tra drain e source c'è un generatore di corrente controllato dalla tensione
-$V_{GS}$, che vale $k(V_{GS}-\Vt)^2$ e nel punto di lavoro si riduce a
-$k\Vov^2 = I_{D0}$; in parallelo c'è la resistenza di uscita. Il
-\textbf{modello per piccoli segnali} ha la stessa topologia, ma il generatore non ha
-più l'espressione quadratica: vale la derivata calcolata nel punto di lavoro moltiplicata
-per $v_{gs}$. Questo modello prende il nome di \textbf{modello ibrido a $\pi$}.
+(Figura~\ref{l18:fig:modelli}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     % simbolo
@@ -286,6 +285,14 @@ per $v_{gs}$. Questo modello prende il nome di \textbf{modello ibrido a $\pi$}.
   \label{l18:fig:modelli}
 \end{figure}
 
+Nel \textbf{modello per grandi segnali} il gate è
+isolato e tra drain e source c'è un generatore di corrente controllato dalla tensione
+$V_{GS}$, che vale $k(V_{GS}-\Vt)^2$ e nel punto di lavoro si riduce a
+$k\Vov^2 = I_{D0}$; in parallelo c'è la resistenza di uscita. Il
+\textbf{modello per piccoli segnali} ha la stessa topologia, ma il generatore non ha
+più l'espressione quadratica: vale la derivata calcolata nel punto di lavoro moltiplicata
+per $v_{gs}$. Questo modello prende il nome di \textbf{modello ibrido a $\pi$}.
+
 \begin{osservazione}[{La resistenza di uscita}]\label{l18:oss:ro}
 La resistenza in parallelo al generatore è la resistenza di uscita $r_o$ del
 transistor, legata alla pendenza delle caratteristiche di uscita in saturazione,
@@ -304,14 +311,9 @@ $r_o$ la resistenza di uscita.
 \end{nota}
 
 Il circuito per grandi segnali e quello per piccoli segnali sono quindi circuiti
-diversi (Figura~\ref{l18:fig:grandi-piccoli}). Nel primo c'è tutto ciò che abbiamo sempre
-considerato: l'alimentazione $V_{DD}$, la resistenza $R_D$ e il generatore
-$k(V_{GS}-\Vt)^2$. Nel secondo l'alimentazione scompare: $V_{DD}$ è costante per
-definizione, quindi la sua perturbazione è nulla e non può comparire in un modello che
-descrive solo variazioni. Ciò che resta è il generatore controllato con $R_D$ in
-parallelo.
+diversi (Figura~\ref{l18:fig:grandi-piccoli}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \begin{scope}
@@ -332,6 +334,13 @@ parallelo.
   resta, con il valore $g_m v_{gs}$ introdotto nella Sezione~\ref{l18:sec:gm}.}
   \label{l18:fig:grandi-piccoli}
 \end{figure}
+
+Nel primo c'è tutto ciò che abbiamo sempre
+considerato: l'alimentazione $V_{DD}$, la resistenza $R_D$ e il generatore
+$k(V_{GS}-\Vt)^2$. Nel secondo l'alimentazione scompare: $V_{DD}$ è costante per
+definizione, quindi la sua perturbazione è nulla e non può comparire in un modello che
+descrive solo variazioni. Ciò che resta è il generatore controllato con $R_D$ in
+parallelo.
 
 \begin{definizione}[{Generatori indipendenti nel circuito per piccoli segnali}]\label{l18:def:generatori}
 Un generatore di tensione indipendente fornisce una tensione che non cambia, quindi la
@@ -451,7 +460,7 @@ Con la transconduttanza il modello per piccoli segnali assume la forma con cui l
 useremo d'ora in poi (Figura~\ref{l18:fig:modello-gm}): il generatore controllato vale
 $g_m v_{gs}$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \draw (0,1.6) node[left]{$G$} to[short, o-] (0.5,1.6);
@@ -529,19 +538,7 @@ effettivamente in saturazione. Il punto di lavoro sta al centro della retta di c
 che interseca l'asse delle correnti in $I_{sc} = V_{DD}/R_D = \SI{2}{\milli\ampere}$
 (Figura~\ref{l18:fig:retta-carico}).
 
-\smallskip
-Transconduttanza e guadagno:
-\begin{align}
-  g_m &= 2k\Vov = 2\cdot\SI{1e-3}{\ampere\per\volt\squared}\cdot\SI{1}{\volt}
-       = \SI{2}{\milli\siemens}, \\
-  A_v &= -R_D\, g_m = -\SI{10e3}{\ohm}\cdot\SI{2e-3}{\siemens} = -20\ \si{\volt\per\volt}.
-  \label{l18:eq:es-Av}
-\end{align}
-Il guadagno si scrive in volt su volt anche se è adimensionale, così la verifica
-dimensionale resta esplicita.
-\end{esempio}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -575,6 +572,18 @@ dimensionale resta esplicita.
   ($V_{GS0} = \SI{3}{\volt}$); $Q'$ è il punto raggiunto con $v_{gs} = \SI{0.1}{\volt}$.}
   \label{l18:fig:retta-carico}
 \end{figure}
+
+\smallskip
+Transconduttanza e guadagno:
+\begin{align}
+  g_m &= 2k\Vov = 2\cdot\SI{1e-3}{\ampere\per\volt\squared}\cdot\SI{1}{\volt}
+       = \SI{2}{\milli\siemens}, \\
+  A_v &= -R_D\, g_m = -\SI{10e3}{\ohm}\cdot\SI{2e-3}{\siemens} = -20\ \si{\volt\per\volt}.
+  \label{l18:eq:es-Av}
+\end{align}
+Il guadagno si scrive in volt su volt anche se è adimensionale, così la verifica
+dimensionale resta esplicita.
+\end{esempio}
 
 \begin{osservazione}[{Limiti del modello}]\label{l18:oss:limiti}
 Il guadagno dice che, fissato il punto di lavoro, una variazione di $V_{GS}$ si
@@ -634,22 +643,9 @@ operazionale controreazionato. Da qui riparte la seconda parte della lezione.
 
 \subsection{Richiamo: il guadagno ad anello chiuso}
 
-Lo schema di un sistema controreazionato è in Figura~\ref{l18:fig:blocchi}. Il segnale di
-riferimento $V_{RIF}$ viene confrontato con il segnale di retroazione $V_f$; la
-differenza $V_E$ (segnale errore) entra nell'amplificatore $A$, e una frazione $\beta$
-dell'uscita $V_o$ torna al nodo sommatore. Il guadagno ad anello chiuso è
-\begin{equation}
-  \frac{V_o}{V_{RIF}} = \frac{A}{1+A\beta} \simeq \frac{1}{\beta}
-  \qquad (A\beta \gg 1).
-  \label{l18:eq:anello-chiuso}
-\end{equation}
-Se l'amplificatore guadagna molto, il guadagno complessivo dipende solo da $\beta$,
-che nel caso delle tensioni è un partitore resistivo realizzabile con una precisione
-molto maggiore di quella con cui si conosce il guadagno di un amplificatore. Il
-problema di avere un guadagno preciso diventa quello, più semplice, di avere un
-guadagno grande.
+Lo schema di un sistema controreazionato è in Figura~\ref{l18:fig:blocchi}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[>=Latex, font=\small,
       blk/.style={draw, thick, minimum width=1.2cm, minimum height=0.8cm}]
@@ -669,27 +665,30 @@ guadagno grande.
   \label{l18:fig:blocchi}
 \end{figure}
 
+Il segnale di
+riferimento $V_{RIF}$ viene confrontato con il segnale di retroazione $V_f$; la
+differenza $V_E$ (segnale errore) entra nell'amplificatore $A$, e una frazione $\beta$
+dell'uscita $V_o$ torna al nodo sommatore. Il guadagno ad anello chiuso è
+\begin{equation}
+  \frac{V_o}{V_{RIF}} = \frac{A}{1+A\beta} \simeq \frac{1}{\beta}
+  \qquad (A\beta \gg 1).
+  \label{l18:eq:anello-chiuso}
+\end{equation}
+Se l'amplificatore guadagna molto, il guadagno complessivo dipende solo da $\beta$,
+che nel caso delle tensioni è un partitore resistivo realizzabile con una precisione
+molto maggiore di quella con cui si conosce il guadagno di un amplificatore. Il
+problema di avere un guadagno preciso diventa quello, più semplice, di avere un
+guadagno grande.
+
 Questi vantaggi hanno un prezzo: se non è progettato con criteri adeguati, un circuito
 controreazionato tende a diventare instabile.
 
 \subsection{L'origine dell'instabilità: i ritardi lungo l'anello}
 
 L'instabilità nasce dai ritardi che il segnale accumula percorrendo l'anello
-(Figura~\ref{l18:fig:ritardi}). Supponiamo che il segnale errore $v_E$ sia sinusoidale.
-All'uscita dell'amplificatore troviamo un segnale $v_o$ più ampio, ma anche traslato nel
-tempo: lungo l'amplificatore ci sono capacità che devono caricarsi prima che la
-tensione si presenti in uscita, e questo richiede tempo. Il segnale $v_o$ viene poi
-riportato all'ingresso dalla rete $\beta$, attenuato e con un ulteriore ritardo: $v_f$
-è in ritardo rispetto a $v_o$, che a sua volta era in ritardo rispetto a $v_E$. Infine
-$v_f$ attraversa il nodo sommatore con il segno meno, quindi cambia di segno.
+(Figura~\ref{l18:fig:ritardi}).
 
-Se il ritardo complessivo accumulato lungo l'anello è di mezzo periodo, il cambio di
-segno lo compensa e il segnale torna all'ingresso identico a quello di partenza.
-A questo punto si può anche togliere $V_{RIF}$: il segnale continua a circolare senza
-che nessuno lo alimenti dall'esterno. Il circuito si \textbf{autosostiene e oscilla},
-cioè è instabile, e genera da sé un'oscillazione permanente.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \pgfplotsset{tplot/.style={width=11cm, height=3.4cm, axis lines=middle,
@@ -723,6 +722,20 @@ cioè è instabile, e genera da sé un'oscillazione permanente.
   in fase con il segnale di partenza.}
   \label{l18:fig:ritardi}
 \end{figure}
+
+Supponiamo che il segnale errore $v_E$ sia sinusoidale.
+All'uscita dell'amplificatore troviamo un segnale $v_o$ più ampio, ma anche traslato nel
+tempo: lungo l'amplificatore ci sono capacità che devono caricarsi prima che la
+tensione si presenti in uscita, e questo richiede tempo. Il segnale $v_o$ viene poi
+riportato all'ingresso dalla rete $\beta$, attenuato e con un ulteriore ritardo: $v_f$
+è in ritardo rispetto a $v_o$, che a sua volta era in ritardo rispetto a $v_E$. Infine
+$v_f$ attraversa il nodo sommatore con il segno meno, quindi cambia di segno.
+
+Se il ritardo complessivo accumulato lungo l'anello è di mezzo periodo, il cambio di
+segno lo compensa e il segnale torna all'ingresso identico a quello di partenza.
+A questo punto si può anche togliere $V_{RIF}$: il segnale continua a circolare senza
+che nessuno lo alimenti dall'esterno. Il circuito si \textbf{autosostiene e oscilla},
+cioè è instabile, e genera da sé un'oscillazione permanente.
 
 Dal punto di vista analitico lo stesso fenomeno si legge nella
 \eqref{l18:eq:anello-chiuso}. Se esistono condizioni per cui
@@ -806,17 +819,6 @@ a spezzata la fase di due poli raggiungerebbe $-180^\circ$ a frequenza finita, c
 nella realtà non accade. I valori numerici sugli assi sono indicativi.
 \end{nota}
 
-\subsection{Un solo polo}
-
-Il caso più semplice è quello di un guadagno d'anello con un solo polo, come quello di
-una rete $RC$ con un unico elemento reattivo (Figura~\ref{l18:fig:bode1}). Il modulo resta
-costante fino alla frequenza del polo e poi scende con pendenza unitaria (come $1/f$);
-nell'approssimazione asintotica lo spigolo è netto, mentre il valore vero alla
-frequenza del polo è più basso di un fattore $\sqrt2$, circa $707$ se il guadagno in
-continua è $1000$. La fase passa da $0^\circ$ a $-90^\circ$, con $-45^\circ$ alla
-frequenza del polo, e la rotazione comincia già una decade prima. Con un solo polo la
-fase non raggiunge mai $-180^\circ$: il circuito è \textbf{sempre stabile}.
-
 \pgfplotsset{
   bodemag/.style={width=7.6cm, height=4.6cm, axis x line=middle, axis y line=left, xmin=0, xmax=6.3, x label style={at={(current axis.right of origin)}, anchor=west},
     xtick={0,...,6}, xticklabels={1,10,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
@@ -828,7 +830,12 @@ fase non raggiunge mai $-180^\circ$: il circuito è \textbf{sempre stabile}.
     ylabel style={rotate=-90, at={(0,1)}, anchor=south}, tick label style={font=\scriptsize}},
 }
 
-\begin{figure}[htbp]
+\subsection{Un solo polo}
+
+Il caso più semplice è quello di un guadagno d'anello con un solo polo, come quello di
+una rete $RC$ con un unico elemento reattivo (Figura~\ref{l18:fig:bode1}).
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-0.5, ymax=3.5,
@@ -851,16 +858,21 @@ fase non raggiunge mai $-180^\circ$: il circuito è \textbf{sempre stabile}.
   \label{l18:fig:bode1}
 \end{figure}
 
+Il modulo resta
+costante fino alla frequenza del polo e poi scende con pendenza unitaria (come $1/f$);
+nell'approssimazione asintotica lo spigolo è netto, mentre il valore vero alla
+frequenza del polo è più basso di un fattore $\sqrt2$, circa $707$ se il guadagno in
+continua è $1000$. La fase passa da $0^\circ$ a $-90^\circ$, con $-45^\circ$ alla
+frequenza del polo, e la rotazione comincia già una decade prima. Con un solo polo la
+fase non raggiunge mai $-180^\circ$: il circuito è \textbf{sempre stabile}.
+
 \subsection{Tre poli}
 
 Ogni polo introduce una rotazione di fase di $90^\circ$, quindi con tre poli la fase
 può arrivare asintoticamente a $-270^\circ$ e passa necessariamente per $-180^\circ$
-(Figura~\ref{l18:fig:bode3}). Alla frequenza alla quale la fase vale $-180^\circ$ il
-modulo del guadagno d'anello è ancora maggiore di uno: il segnale torna all'ingresso
-in fase e amplificato, e il sistema è \textbf{instabile}. Non c'è alcuna speranza di
-farlo lavorare come amplificatore.
+(Figura~\ref{l18:fig:bode3}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
@@ -886,15 +898,18 @@ farlo lavorare come amplificatore.
   \label{l18:fig:bode3}
 \end{figure}
 
+Alla frequenza alla quale la fase vale $-180^\circ$ il
+modulo del guadagno d'anello è ancora maggiore di uno: il segnale torna all'ingresso
+in fase e amplificato, e il sistema è \textbf{instabile}. Non c'è alcuna speranza di
+farlo lavorare come amplificatore.
+
 \subsection{Due poli e margine di fase}
 \label{l18:sec:due-poli}
 
 Con due soli poli la fase tende a $-180^\circ$, ma ci arriva solo asintoticamente, a
-frequenza infinita, dove ormai non interessa (Figura~\ref{l18:fig:bode2}). Alla
-frequenza $f_T$ alla quale il modulo del guadagno d'anello vale uno, la fase non è
-ancora arrivata a $-180^\circ$: il sistema è \textbf{stabile}.
+frequenza infinita, dove ormai non interessa (Figura~\ref{l18:fig:bode2}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
@@ -921,6 +936,10 @@ ancora arrivata a $-180^\circ$: il sistema è \textbf{stabile}.
   \label{l18:fig:bode2}
 \end{figure}
 
+Alla
+frequenza $f_T$ alla quale il modulo del guadagno d'anello vale uno, la fase non è
+ancora arrivata a $-180^\circ$: il sistema è \textbf{stabile}.
+
 La condizione di Barkhausen, guadagno uno con fase $-180^\circ$, è però così critica
 che il comportamento del circuito peggiora già quando $A\beta$ si limita ad
 avvicinarsi a $-1$. Quello che interessa non è soltanto se la fase raggiunga
@@ -945,16 +964,9 @@ definizione scritta in forma esplicita.
 
 Per capire che cosa significhi in pratica, applichiamo un gradino al riferimento e
 guardiamo come risponde il segnale riportato all'ingresso, $\beta V_o$, che a regime
-deve raggiungere $V_{RIF}$ (Figura~\ref{l18:fig:gradino}). L'andamento che tutti ci
-aspetteremmo, una salita senza superare il valore finale, si ottiene solo con un
-margine di fase di almeno $90^\circ$: è una risposta sicura ma lenta, che raggiunge il
-valore imposto con un ritardo importante. Con un margine minore di $60^\circ$ il
-sistema è ancora stabile, ma la risposta raggiunge velocemente il valore imposto, lo
-supera, rimbalza sotto e oscilla attorno ad esso più volte prima di assestarsi, con
-sovraelongazioni importanti; le oscillazioni sono tanto più ampie e persistenti quanto
-più il margine è piccolo, e con margine nullo il circuito oscilla da solo.
+deve raggiungere $V_{RIF}$ (Figura~\ref{l18:fig:gradino}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=11cm, height=6cm, axis lines=left,
@@ -982,6 +994,15 @@ più il margine è piccolo, e con margine nullo il circuito oscilla da solo.
   margine di fase (andamenti qualitativi).}
   \label{l18:fig:gradino}
 \end{figure}
+
+L'andamento che tutti ci
+aspetteremmo, una salita senza superare il valore finale, si ottiene solo con un
+margine di fase di almeno $90^\circ$: è una risposta sicura ma lenta, che raggiunge il
+valore imposto con un ritardo importante. Con un margine minore di $60^\circ$ il
+sistema è ancora stabile, ma la risposta raggiunge velocemente il valore imposto, lo
+supera, rimbalza sotto e oscilla attorno ad esso più volte prima di assestarsi, con
+sovraelongazioni importanti; le oscillazioni sono tanto più ampie e persistenti quanto
+più il margine è piccolo, e con margine nullo il circuito oscilla da solo.
 
 \begin{definizione}[{Condizione di progetto}]\label{l18:def:progetto}
 Il valore a cui si punta nel progetto è un margine di fase di circa
@@ -1041,20 +1062,9 @@ aggiustamenti di fase per migliorare il margine di fase.
 
 Concentriamoci sui moduli. La funzione da studiare è il guadagno d'anello $A\beta$,
 che non coincide con il guadagno $A$ della catena diretta né con il guadagno $A_f$ del
-sistema controreazionato. I tre sono legati da
-\begin{equation}
-  A_f \simeq \frac{1}{\beta}, \qquad
-  A = A\beta\cdot\frac{1}{\beta},
-  \label{l18:eq:catena-diretta}
-\end{equation}
-e per la catena diretta consideriamo un amplificatore con un polo,
-\begin{equation}
-  A(j\omega) = \frac{A_0}{1 + j\,\omega/\omega_0},
-  \label{l18:eq:A-polo}
-\end{equation}
-con frequenza di taglio $f_0 = \omega_0/2\pi$.
+sistema controreazionato (Figura~\ref{l18:fig:beta}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=12cm, height=8cm, axis lines=left,
@@ -1094,6 +1104,19 @@ con frequenza di taglio $f_0 = \omega_0/2\pi$.
   oltre $f_{p2}$ rappresenta il secondo polo discusso nella nota in fondo alla sezione.}
   \label{l18:fig:beta}
 \end{figure}
+
+I tre sono legati da
+\begin{equation}
+  A_f \simeq \frac{1}{\beta}, \qquad
+  A = A\beta\cdot\frac{1}{\beta},
+  \label{l18:eq:catena-diretta}
+\end{equation}
+e per la catena diretta consideriamo un amplificatore con un polo,
+\begin{equation}
+  A(j\omega) = \frac{A_0}{1 + j\,\omega/\omega_0},
+  \label{l18:eq:A-polo}
+\end{equation}
+con frequenza di taglio $f_0 = \omega_0/2\pi$.
 
 Nella Figura~\ref{l18:fig:beta} il guadagno d'anello sta sotto la curva di $A$ di un
 fattore $1/\beta$, che in scala logaritmica è una distanza costante, e il guadagno ad

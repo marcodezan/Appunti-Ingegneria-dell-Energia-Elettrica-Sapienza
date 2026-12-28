@@ -26,50 +26,58 @@ Il convertitore flash è quello che esegue alla lettera l'operazione di quantizz
 
 \subsection{Il partitore e i livelli di demarcazione}
 
-I livelli si ricavano da un partitore resistivo collegato tra $V_{CC}$ e massa (figura~\ref{l1217:fig:flash}\,(a)). Nel partitore scorre la corrente costante
+I livelli si ricavano da un partitore resistivo collegato tra $V_{CC}$ e massa (figura~\ref{l1217:fig:flash}).
+
+\begin{figure}[H]
+  \centering
+\begin{circuitikz}[y=0.76cm]
+  % partitore
+  \draw (0,8.3) node[vcc]{$V_{CC}$} -- (0,8.0) to[R, l=$R$] (0,6.0) to[R, l=$R$] (0,4.0)
+        to[R, l=$R$] (0,2.0) to[R, l=$R$] (0,0) node[ground]{};
+  \foreach \y/\lab in {6.0/{\tfrac34 V_{CC}}, 4.0/{\tfrac12 V_{CC}}, 2.0/{\tfrac14 V_{CC}}} {
+    \fill (0,\y) circle (1.4pt);
+    \node[etich, rosso, left] at (-0.15,\y) {$\lab$};
+  }
+  % comparatori, con l'ingresso - sul livello di demarcazione
+  \draw (3.6,6.0) node[op amp, scale=0.82, anchor=-](C3){};
+  \draw (3.6,4.0) node[op amp, scale=0.82, anchor=-](C2){};
+  \draw (3.6,2.0) node[op amp, scale=0.82, anchor=-](C1){};
+  \draw (0,6.0) -- (C3.-);
+  \draw (0,4.0) -- (2.25,4.0) arc[start angle=180, end angle=0, radius=0.15] -- (C2.-);
+  \draw (0,2.0) -- (2.25,2.0) arc[start angle=180, end angle=0, radius=0.15] -- (C1.-);
+  % ingresso V_IN sugli ingressi +
+  \draw (2.4,-0.5) node[ocirc]{} node[below]{$V_{IN}$} -- (2.4,0 |- C3.+) -- (C3.+);
+  \draw (2.4,0 |- C2.+) -- (C2.+);
+  \draw (2.4,0 |- C1.+) -- (C1.+);
+  \fill (2.4,0 |- C2.+) circle (1.4pt) (2.4,0 |- C1.+) circle (1.4pt);
+  % rete di codifica
+  \node[blocco, minimum width=19mm, minimum height=52mm] (cod) at (7.4,3.5) {rete di\\codifica};
+  \foreach \c/\b in {C3/0, C2/1, C1/1} {
+    \draw (\c.out) -- (\c.out -| cod.west);
+    \node[etich, rosso, above] at ($(\c.out)+(0.45,0)$) {\b};
+  }
+  \draw (cod.east |- 0,4.1) -- ++(0.8,0) node[right]{$B_1$};
+  \draw (cod.east |- 0,2.9) -- ++(0.8,0) node[right]{$B_0$};
+  \node[etich, rosso, above] at ($(cod.east |- 0,4.1)+(0.35,0)$) {1};
+  \node[etich, rosso, above] at ($(cod.east |- 0,2.9)+(0.35,0)$) {0};
+\end{circuitikz}
+  \caption{Il convertitore flash a 2 bit. Il partitore genera i tre livelli di demarcazione, e ogni comparatore confronta $V_{IN}$ con uno di essi. Con $V_{IN}$ fra $\tfrac12 V_{CC}$ e $\tfrac34 V_{CC}$ le uscite sono, dall'alto, 0, 1 e 1, e la rete di codifica le traduce nel codice 10.}
+  \label{l1217:fig:flash}
+\end{figure}
+
+Nel partitore scorre la corrente costante
 \begin{equation}
   I = \frac{V_{CC}}{\sum_i R_i} ,
   \label{l1217:eq:partitore}
 \end{equation}
 quindi ogni nodo tra due resistori si trova a una tensione diversa, compresa tra $V_{CC}$ e 0. Con quattro resistori uguali la corrente vale $V_{CC}/4R$ e i nodi sono a $\tfrac34 V_{CC}$, $\tfrac12 V_{CC}$ e $\tfrac14 V_{CC}$, che sono i livelli di demarcazione e dividono l'intervallo da 0 a $V_{CC}$ in quattro quanti uguali. Prendere resistori uguali è la scelta più semplice ma non l'unica, e ci si tornerà alla fine della sezione.
 
-\begin{figure}[htbp]
+\subsection{I comparatori e il codice termometrico}
+
+Per capire se la tensione d'ingresso è maggiore o minore di ciascun livello, la si porta all'ingresso di una serie di comparatori, uno per ogni nodo del partitore. Se $V_{IN}$ è minore di $\tfrac14 V_{CC}$, tutti i comparatori danno un'uscita bassa, mentre se supera $\tfrac34 V_{CC}$, tutti danno un'uscita alta. In mezzo, alcuni sono a 0 e altri a 1. Con $V_{IN}$ compresa fra metà e tre quarti di $V_{CC}$, come nella figura~\ref{l1217:fig:codici}\,(a), il comparatore più in alto resta a 0 e gli altri due vanno a 1.
+
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{\textwidth}
-    \centering
-    \begin{circuitikz}
-      % partitore
-      \draw (0,8.3) node[vcc]{$V_{CC}$} -- (0,8.0) to[R, l=$R$] (0,6.0) to[R, l=$R$] (0,4.0)
-            to[R, l=$R$] (0,2.0) to[R, l=$R$] (0,0) node[ground]{};
-      \foreach \y/\lab in {6.0/{\tfrac34 V_{CC}}, 4.0/{\tfrac12 V_{CC}}, 2.0/{\tfrac14 V_{CC}}} {
-        \fill (0,\y) circle (1.4pt);
-        \node[etich, rosso, left] at (-0.15,\y) {$\lab$};
-      }
-      % comparatori, con l'ingresso - sul livello di demarcazione
-      \draw (3.6,6.0) node[op amp, anchor=-](C3){};
-      \draw (3.6,4.0) node[op amp, anchor=-](C2){};
-      \draw (3.6,2.0) node[op amp, anchor=-](C1){};
-      \draw (0,6.0) -- (C3.-);
-      \draw (0,4.0) -- (2.25,4.0) arc[start angle=180, end angle=0, radius=0.15] -- (C2.-);
-      \draw (0,2.0) -- (2.25,2.0) arc[start angle=180, end angle=0, radius=0.15] -- (C1.-);
-      % ingresso V_IN sugli ingressi +
-      \draw (2.4,-0.5) node[ocirc]{} node[below]{$V_{IN}$} -- (2.4,0 |- C3.+) -- (C3.+);
-      \draw (2.4,0 |- C2.+) -- (C2.+);
-      \draw (2.4,0 |- C1.+) -- (C1.+);
-      \fill (2.4,0 |- C2.+) circle (1.4pt) (2.4,0 |- C1.+) circle (1.4pt);
-      % rete di codifica
-      \node[blocco, minimum width=19mm, minimum height=52mm] (cod) at (7.4,3.5) {rete di\\codifica};
-      \foreach \c/\b in {C3/0, C2/1, C1/1} {
-        \draw (\c.out) -- (\c.out -| cod.west);
-        \node[etich, rosso, above] at ($(\c.out)+(0.45,0)$) {\b};
-      }
-      \draw (cod.east |- 0,4.1) -- ++(0.8,0) node[right]{$B_1$};
-      \draw (cod.east |- 0,2.9) -- ++(0.8,0) node[right]{$B_0$};
-      \node[etich, rosso, above] at ($(cod.east |- 0,4.1)+(0.35,0)$) {1};
-      \node[etich, rosso, above] at ($(cod.east |- 0,2.9)+(0.35,0)$) {0};
-    \end{circuitikz}
-    \caption{}
-  \end{subfigure}\\[8pt]
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
     \begin{tikzpicture}[y=0.75cm]
@@ -100,21 +108,17 @@ quindi ogni nodo tra due resistori si trova a una tensione diversa, compresa tra
     \vspace{14pt}
     \caption{}
   \end{subfigure}
-  \caption{Il convertitore flash a 2 bit. (a) Il partitore genera i tre livelli di demarcazione, e ogni comparatore confronta $V_{IN}$ con uno di essi. Con $V_{IN}$ fra $\tfrac12 V_{CC}$ e $\tfrac34 V_{CC}$ le uscite sono, dall'alto, 0, 1 e 1, e la rete di codifica le traduce nel codice 10. (b) Le quattro fasce con i loro codici; il livello più basso è la massa, indicata negli appunti come $V_0$. (c) Uscite dei comparatori, lette dall'alto verso il basso, e codice binario corrispondente.}
-  \label{l1217:fig:flash}
+  \caption{I codici del convertitore flash a 2 bit. (a) Le quattro fasce con i loro codici; il livello più basso è la massa, indicata negli appunti come $V_0$. (b) Uscite dei comparatori, lette dall'alto verso il basso, e codice binario corrispondente.}
+  \label{l1217:fig:codici}
 \end{figure}
-
-\subsection{I comparatori e il codice termometrico}
-
-Per capire se la tensione d'ingresso è maggiore o minore di ciascun livello, la si porta all'ingresso di una serie di comparatori, uno per ogni nodo del partitore. Se $V_{IN}$ è minore di $\tfrac14 V_{CC}$, tutti i comparatori danno un'uscita bassa, mentre se supera $\tfrac34 V_{CC}$, tutti danno un'uscita alta. In mezzo, alcuni sono a 0 e altri a 1. Con $V_{IN}$ compresa fra metà e tre quarti di $V_{CC}$, come nella figura~\ref{l1217:fig:flash}\,(b), il comparatore più in alto resta a 0 e gli altri due vanno a 1.
 
 Resta da fissare la polarità dei comparatori. L'uscita deve essere alta quando la tensione d'ingresso supera il livello di demarcazione, quindi $V_{IN}$ va sull'ingresso $+$ e il livello del partitore sull'ingresso $-$.
 
 \begin{nota}[il comparatore]
-  Il comparatore non ha avuto finora una trattazione a sé. È un amplificatore differenziale senza controreazione, la cui uscita sta su uno dei due livelli estremi, alta se $v_+ > v_-$ e bassa altrimenti. Il 10 dicembre, a proposito della coppia differenziale, si è visto che un comparatore lavora nei tratti saturati della caratteristica, dove contano i due livelli (figura~\ref{l1210:fig:caratteristiche}). È l'elemento che fa da interfaccia tra il mondo analogico e quello digitale. Nella sezione~\ref{l1217:sec:deltasigma} il professore accennerà al fatto che un comparatore reale ha anche un'isteresi.
+  Il comparatore non ha avuto finora una trattazione a sé. È un amplificatore differenziale senza controreazione, la cui uscita sta su uno dei due livelli estremi, alta se $v_+ > v_-$ e bassa altrimenti. Il 10 dicembre, a proposito della coppia differenziale, si è visto che un comparatore lavora nei tratti saturati della caratteristica, dove contano i due livelli (figura~\ref{l1210:fig:uscita}). È l'elemento che fa da interfaccia tra il mondo analogico e quello digitale. Nella sezione~\ref{l1217:sec:deltasigma} il professore accennerà al fatto che un comparatore reale ha anche un'isteresi.
 \end{nota}
 
-Facendo crescere $V_{IN}$ da 0 a $V_{CC}$, le uscite dei comparatori, lette dall'alto, passano per 000, 001, 011 e 111 (figura~\ref{l1217:fig:flash}\,(c)). È un codice termometrico, simile a quello delle barre di led di certi apparati audio, dove più alto è il volume e più led sono accesi. Il codice va ancora tradotto in un numero binario, e per farlo basta una semplice rete di codifica che associ alle quattro configurazioni i numeri 00, 01, 10 e 11. Quattro livelli sono $2^2$, e si rappresentano con 2 bit.
+Facendo crescere $V_{IN}$ da 0 a $V_{CC}$, le uscite dei comparatori, lette dall'alto, passano per 000, 001, 011 e 111 (figura~\ref{l1217:fig:codici}\,(b)). È un codice termometrico, simile a quello delle barre di led di certi apparati audio, dove più alto è il volume e più led sono accesi. Il codice va ancora tradotto in un numero binario, e per farlo basta una semplice rete di codifica che associ alle quattro configurazioni i numeri 00, 01, 10 e 11. Quattro livelli sono $2^2$, e si rappresentano con 2 bit.
 
 \subsection{Velocità e complessità}
 
@@ -141,9 +145,7 @@ Il convertitore flash mette quindi un comparatore a presidiare ogni livello di d
 
 Il secondo convertitore rinuncia alla velocità del flash per usare un solo comparatore. Invece di confrontare $V_{IN}$ con tutti i livelli nello stesso istante, procede per tentativi, e a ogni passo dimezza l'intervallo in cui il segnale può trovarsi (figura~\ref{l1217:fig:albero}).
 
-Al primo passo si vede se $V_{IN}$ è maggiore o minore di $V_{CC}/2$, cioè si prova il codice 100. Se $V_{IN} > V_{CC}/2$ il bit più significativo resta a 1, e all'istante successivo si confronta $V_{IN}$ con la metà dell'intervallo superiore, provando 110. Se invece $V_{IN} < V_{CC}/2$ il bit torna a 0 e si prova 010. Con $V_{IN}$ nella fascia 101, come in figura, al primo tentativo, 100, la tensione risulta sopra $\tfrac48 V_{CC}$ e il primo bit resta a 1. Al secondo, 110, risulta sotto $\tfrac68 V_{CC}$, e il secondo bit torna a 0. Al terzo, 101, è di nuovo sopra, perché supera $\tfrac58 V_{CC}$, e il terzo bit resta a 1. Dopo tre passi il risultato è 101. A ogni passo si fissa un bit, quindi con $n$ bit servono $n$ passi, e il convertitore attraversa una sequenza di $n$ stati prima di dare il risultato. È più lento del flash, che risponde in un colpo solo, ma usa un comparatore invece di 1023. Si perde un po' di tempo e si guadagna in modo esponenziale sulla complessità.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.3cm, y=0.62cm]
     \fill[rosso!10] (0,5) rectangle (7.4,6);
@@ -176,11 +178,13 @@ Al primo passo si vede se $V_{IN}$ è maggiore o minore di $V_{CC}/2$, cioè si 
   \label{l1217:fig:albero}
 \end{figure}
 
+Al primo passo si vede se $V_{IN}$ è maggiore o minore di $V_{CC}/2$, cioè si prova il codice 100. Se $V_{IN} > V_{CC}/2$ il bit più significativo resta a 1, e all'istante successivo si confronta $V_{IN}$ con la metà dell'intervallo superiore, provando 110. Se invece $V_{IN} < V_{CC}/2$ il bit torna a 0 e si prova 010. Con $V_{IN}$ nella fascia 101, come in figura, al primo tentativo, 100, la tensione risulta sopra $\tfrac48 V_{CC}$ e il primo bit resta a 1. Al secondo, 110, risulta sotto $\tfrac68 V_{CC}$, e il secondo bit torna a 0. Al terzo, 101, è di nuovo sopra, perché supera $\tfrac58 V_{CC}$, e il terzo bit resta a 1. Dopo tre passi il risultato è 101. A ogni passo si fissa un bit, quindi con $n$ bit servono $n$ passi, e il convertitore attraversa una sequenza di $n$ stati prima di dare il risultato. È più lento del flash, che risponde in un colpo solo, ma usa un comparatore invece di 1023. Si perde un po' di tempo e si guadagna in modo esponenziale sulla complessità.
+
 \subsection{Il circuito}
 
-Lo schema del convertitore è quello della figura~\ref{l1217:fig:sar}. Il cuore è una rete logica, la rete ad approssimazioni successive, che a ogni ciclo del suo clock CK.1 presenta in uscita un tentativo. Un convertitore digitale-analogico, come quelli della sezione~\ref{l1214:sec:da}, trasforma il tentativo nella tensione $V_D$, che un solo comparatore confronta con la tensione da convertire. L'uscita del comparatore torna alla rete, che in base all'esito decide se tenere il bit appena provato o rimetterlo a 0 e passare al bit successivo.
+Lo schema del convertitore è quello della figura~\ref{l1217:fig:sar}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -219,6 +223,8 @@ Lo schema del convertitore è quello della figura~\ref{l1217:fig:sar}. Il cuore 
   \label{l1217:fig:sar}
 \end{figure}
 
+Il cuore è una rete logica, la rete ad approssimazioni successive, che a ogni ciclo del suo clock CK.1 presenta in uscita un tentativo. Un convertitore digitale-analogico, come quelli della sezione~\ref{l1214:sec:da}, trasforma il tentativo nella tensione $V_D$, che un solo comparatore confronta con la tensione da convertire. L'uscita del comparatore torna alla rete, che in base all'esito decide se tenere il bit appena provato o rimetterlo a 0 e passare al bit successivo.
+
 Negli appunti il comparatore ha $V_{IN}^*$ sull'ingresso $-$ e $V_D$ sull'ingresso $+$, quindi dà 1 se $V_D > V_{IN}^*$, cioè quando il tentativo è troppo alto e il bit va rimesso a 0. La scelta della polarità è libera, purché la rete sia costruita di conseguenza. La rete stessa non ha niente di misterioso, e la si potrebbe sintetizzare con una tabella di verità e qualche flip-flop.
 
 Durante la conversione le uscite della rete passano per valori intermedi, nell'esempio 100 e 110, che non vanno presentati all'esterno. Per questo a valle c'è un latch. Al fronte di CK.2, quando la conversione è finita, il latch acquisisce l'ultimo risultato e lo tiene in memoria finché non viene aggiornato, mentre la rete riparte con la conversione successiva. A ogni nuova conversione la rete viene azzerata e riparte da 100, e l'azzeramento non costa un ciclo di clock.
@@ -235,9 +241,9 @@ Il professore indica il modo giusto di raccontare i due clock. CK.2 è impostato
 
 \subsection{Il sample and hold}
 
-Prima del comparatore c'è un blocco che fotografa il segnale nell'istante di campionamento e lo mantiene costante per un periodo di campionamento $T_S$, fino al campione successivo (figura~\ref{l1217:fig:sh}). È il sample and hold (S/H). Senza, un segnale che cambiasse durante la conversione falserebbe l'esito dei confronti successivi, perché ogni passo lo troverebbe a un valore diverso. La tensione che arriva al comparatore è quindi il campione tenuto, e si indica con $V_{IN}^*$.
+Prima del comparatore c'è un blocco che fotografa il segnale nell'istante di campionamento e lo mantiene costante per un periodo di campionamento $T_S$, fino al campione successivo (figura~\ref{l1217:fig:sh}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1.1cm]
     \draw[asse] (0,0) -- (9.0,0) node[right]{$t$};
@@ -261,6 +267,8 @@ Prima del comparatore c'è un blocco che fotografa il segnale nell'istante di ca
   \label{l1217:fig:sh}
 \end{figure}
 
+È il sample and hold (S/H). Senza, un segnale che cambiasse durante la conversione falserebbe l'esito dei confronti successivi, perché ogni passo lo troverebbe a un valore diverso. La tensione che arriva al comparatore è quindi il campione tenuto, e si indica con $V_{IN}^*$.
+
 \begin{osservazione}[il disegno della lavagna]
   Nel segnale disegnato a lezione, e riportato negli appunti, fra due campioni la curva compie quasi un ciclo intero. Il professore fa notare che un segnale così è campionato troppo lentamente, perché la sua frequenza massima è ben più alta di quella consentita dal teorema del campionamento~\eqref{l1214:eq:nyquist}. Nella figura~\ref{l1217:fig:sh} il segnale varia più lentamente, come deve.
 \end{osservazione}
@@ -277,9 +285,9 @@ C'è poi un vantaggio meno evidente. Con un solo comparatore ci si può permette
 
 \subsection{Lo schema}
 
-Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simile al precedente (figura~\ref{l1217:fig:inseguimento}). Al posto della rete ad approssimazioni successive c'è un contatore avanti/indietro, e non serve il latch, perché il clock va direttamente al contatore. Il comparatore confronta il segnale del sample and hold, sull'ingresso $+$, con quello del D/A, sull'ingresso $-$. La sua uscita, che negli appunti si chiama $V_c$, comanda il verso del conteggio. Se il segnale è più grande del livello proposto dal D/A il contatore conta in avanti, altrimenti all'indietro. Il pedice minuscolo di $V_c$ è quello della lavagna e non indica un piccolo segnale.
+Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simile al precedente (figura~\ref{l1217:fig:inseguimento}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -310,6 +318,8 @@ Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simi
   \label{l1217:fig:inseguimento}
 \end{figure}
 
+Al posto della rete ad approssimazioni successive c'è un contatore avanti/indietro, e non serve il latch, perché il clock va direttamente al contatore. Il comparatore confronta il segnale del sample and hold, sull'ingresso $+$, con quello del D/A, sull'ingresso $-$. La sua uscita, che negli appunti si chiama $V_c$, comanda il verso del conteggio. Se il segnale è più grande del livello proposto dal D/A il contatore conta in avanti, altrimenti all'indietro. Il pedice minuscolo di $V_c$ è quello della lavagna e non indica un piccolo segnale.
+
 \begin{nota}[il contatore avanti/indietro]
   Un contatore avanti/indietro è una rete sequenziale che a ogni fronte del clock aumenta o diminuisce di uno il numero presente sulle sue uscite, a seconda del livello dell'ingresso di comando U/$\overline{\mathrm{D}}$ (\emph{up/down}). Il professore lo usa come blocco noto, e nei capitoli precedenti non è stato trattato.
 \end{nota}
@@ -318,7 +328,7 @@ Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simi
 
 Si parte da 0000. A ogni ciclo di clock il D/A propone un livello, e il comparatore dice se il segnale è più grande o più piccolo. Nel primo caso il contatore sale di uno, nel secondo scende di uno. L'uscita del D/A insegue così il segnale a gradini, un quanto alla volta (figura~\ref{l1217:fig:inseguimento-t}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=0.78cm, y=0.62cm]
     \foreach \k in {1,...,13} \draw[fronte] (\k,-3.3) -- (\k,4.4);
@@ -384,9 +394,9 @@ I convertitori visti finora danno il risultato in due modi. Il flash e quello ad
 
 \subsection{Il circuito}
 
-Lo schema è quello della figura~\ref{l1217:fig:deltasigma}. Si fa l'ipotesi che $V_{IN}$ resti costante durante la conversione, e per questo all'ingresso c'è un sample and hold, che fornisce $V_{IN}^*$. Nel seguito si scrive semplicemente $V_{IN}$.
+Lo schema è quello della figura~\ref{l1217:fig:deltasigma}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}
     % integratore, come alla lavagna: + in alto a massa, - in basso
@@ -419,6 +429,8 @@ Lo schema è quello della figura~\ref{l1217:fig:deltasigma}. Si fa l'ipotesi che
   \caption{Il convertitore delta-sigma del primo ordine. L'integratore riceve $V_{IN}^*$ attraverso $R_2$ e la tensione di retroazione $V_C$ attraverso $R_1$. Il comparatore dà $V_D = 1$ se $V_I > 0$ e $V_D = 0$ altrimenti; il flip-flop D lo copia in $Q$ ai fronti di salita del clock. Il D/A a un bit restituisce $V_C = +V_{CC}$ se $Q = 1$ e $V_C = -V_{CC}$ se $Q = 0$. L'uscita è $\overline{Q}$.}
   \label{l1217:fig:deltasigma}
 \end{figure}
+
+Si fa l'ipotesi che $V_{IN}$ resti costante durante la conversione, e per questo all'ingresso c'è un sample and hold, che fornisce $V_{IN}^*$. Nel seguito si scrive semplicemente $V_{IN}$.
 
 Il primo blocco è un integratore. L'operazionale è controreazionato attraverso il condensatore, quindi il suo ingresso invertente è a massa virtuale, come nei convertitori digitale-analogico (figura~\ref{l1214:fig:pesati}). In $R_2$ passa la corrente $V_{IN}/R_2$, in $R_1$ la corrente $V_C/R_1$, e la loro somma
 \begin{equation}
@@ -481,9 +493,9 @@ Le rampe sono uguali soltanto quando $V_{IN} = 0$. In quel caso le correnti sono
 
 \subsection{Il ritardo del flip-flop e le forme d'onda}
 
-Le forme d'onda sono quelle della figura~\ref{l1217:fig:deltasigma-t}. Mentre $Q = 1$ il D/A presenta $+V_{CC}$ e $V_I$ scende. Quando la rampa attraversa lo zero il comparatore cambia stato, ma il flip-flop non viene aggiornato subito, ma solo in corrispondenza del primo fronte di clock. La rampa quindi non si ferma allo zero, ma prosegue per un intervallo che dipende dalle condizioni. Al fronte $Q$ va a 0, il D/A presenta $-V_{CC}$ e la rampa comincia a salire. Quando riattraversa lo zero il comparatore torna a 1, e al fronte successivo $Q$ torna a 1. Il ciclo si ripete, e $Q$ è 1 quando la rampa decresce e 0 quando cresce.
+Le forme d'onda sono quelle della figura~\ref{l1217:fig:deltasigma-t}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1cm]
     \foreach \k in {0,...,10} \draw[fronte] (\k,-6.3) -- (\k,0.9);
@@ -516,6 +528,8 @@ Le forme d'onda sono quelle della figura~\ref{l1217:fig:deltasigma-t}. Mentre $Q
   \caption{Le forme d'onda del delta-sigma, nell'ordine della lavagna e tracciate per $V_{IN} = 0{,}4\,V_{CC}$, il rapporto dell'esempio. In alto $V_C$ e $V_{IN}$ sullo stesso asse. Le linee tratteggiate sono i fronti di salita del clock. Il comparatore cambia stato quando $V_I$ attraversa lo zero, ma $Q$, e con lui $V_C$, cambia solo al fronte successivo, e intanto la rampa prosegue oltre lo zero. La rampa scende mentre $Q = 1$ e sale mentre $Q = 0$, con pendenze nel rapporto 7 a 3.}
   \label{l1217:fig:deltasigma-t}
 \end{figure}
+
+Mentre $Q = 1$ il D/A presenta $+V_{CC}$ e $V_I$ scende. Quando la rampa attraversa lo zero il comparatore cambia stato, ma il flip-flop non viene aggiornato subito, ma solo in corrispondenza del primo fronte di clock. La rampa quindi non si ferma allo zero, ma prosegue per un intervallo che dipende dalle condizioni. Al fronte $Q$ va a 0, il D/A presenta $-V_{CC}$ e la rampa comincia a salire. Quando riattraversa lo zero il comparatore torna a 1, e al fronte successivo $Q$ torna a 1. Il ciclo si ripete, e $Q$ è 1 quando la rampa decresce e 0 quando cresce.
 
 \subsection{L'informazione nel duty cycle}
 

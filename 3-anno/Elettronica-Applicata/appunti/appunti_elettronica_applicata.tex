@@ -70,6 +70,10 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 \begingroup\input{capitoli/pre_02}\endgroup
 \begingroup\input{capitoli/pre_03}\endgroup
 \begingroup\input{capitoli/pre_04}\endgroup
+% Dal capitolo dei diodi in poi le figure sono fissate con [H] accanto alla
+% spiegazione. \needspace favorirebbe interruzioni anche a meta' pagina, quindi
+% da qui si usa la versione esatta, che va a capo solo se manca davvero lo spazio.
+\renewcommand{\needspace}[1]{\Needspace*{#1}}
 \begingroup\input{capitoli/pre_05}\endgroup
 \begingroup\input{capitoli/pre_06}\endgroup
 \begingroup\input{capitoli/2026-10-29}\endgroup

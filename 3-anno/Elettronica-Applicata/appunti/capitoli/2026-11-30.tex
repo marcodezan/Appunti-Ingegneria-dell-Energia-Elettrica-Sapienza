@@ -20,14 +20,9 @@
 
 \subsection{Il circuito e le ipotesi}
 
-La cella differenziale è uno degli ultimi circuiti con i MOSFET che si studiano nel corso. È lo stadio che si trova all'ingresso dell'amplificatore operazionale, e permette di ottenere un segnale proporzionale alla differenza tra due segnali. Ridotto all'essenziale è il circuito di figura~\ref{l1130:fig:cella}\,(a): due MOSFET con i source uniti, collegati a un generatore di corrente $\Iq$ che ha in parallelo una resistenza $R_E$, e due carichi $R_D$ sui drain. Il circuito è alimentato tra $+V_{DD}$ e $-V_{DD}$, cioè con due generatori $V_{DD}$ in serie il cui punto comune è la massa (figura~\ref{l1130:fig:cella}\,(b)); l'alimentazione in basso è schermata dal generatore di corrente, e quindi il suo valore conta poco. I due segnali $V_1$ e $V_2$ si applicano ai gate, e l'uscita si prende a cavallo dei due drain:
-\begin{equation}
-  V_o = V_{D2} - V_{D1} ,
-  \label{l1130:eq:vo-def}
-\end{equation}
-dove $V_{D1}$ e $V_{D2}$ sono le tensioni dei due drain rispetto a massa.
+La cella differenziale è uno degli ultimi circuiti con i MOSFET che si studiano nel corso. È lo stadio che si trova all'ingresso dell'amplificatore operazionale, e permette di ottenere un segnale proporzionale alla differenza tra due segnali. Ridotto all'essenziale è il circuito di figura~\ref{l1130:fig:cella}\,(a): due MOSFET con i source uniti, collegati a un generatore di corrente $\Iq$ che ha in parallelo una resistenza $R_E$, e due carichi $R_D$ sui drain.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.70\textwidth}
     \centering
@@ -85,6 +80,13 @@ dove $V_{D1}$ e $V_{D2}$ sono le tensioni dei due drain rispetto a massa.
   \caption{La cella differenziale. $S$ è il nodo comune dei due source; $R_E$ è la resistenza in parallelo al generatore $\Iq$ e tiene conto della sua non idealità.}
   \label{l1130:fig:cella}
 \end{figure}
+
+Il circuito è alimentato tra $+V_{DD}$ e $-V_{DD}$, cioè con due generatori $V_{DD}$ in serie il cui punto comune è la massa (figura~\ref{l1130:fig:cella}\,(b)); l'alimentazione in basso è schermata dal generatore di corrente, e quindi il suo valore conta poco. I due segnali $V_1$ e $V_2$ si applicano ai gate, e l'uscita si prende a cavallo dei due drain:
+\begin{equation}
+  V_o = V_{D2} - V_{D1} ,
+  \label{l1130:eq:vo-def}
+\end{equation}
+dove $V_{D1}$ e $V_{D2}$ sono le tensioni dei due drain rispetto a massa.
 
 Tutto lo studio si regge sull'ipotesi che i due carichi siano uguali e che i due rami del circuito siano perfettamente simmetrici. Dire che $T_1$ è uguale a $T_2$ vuol dire prima di tutto che sono costruiti allo stesso modo,
 \begin{equation}
@@ -199,9 +201,9 @@ $V_{D2}$ è massima e $V_{D1}$ è minima, quindi
 
 \subsection{Le caratteristiche della cella}
 
-I risultati si riportano su un piano cartesiano con $V_1 - V_2$ in ascissa. Nella figura~\ref{l1130:fig:grafici}\,(a) ci sono le tensioni dei drain: per $V_1 = V_2$ le due curve si incrociano a $V_{DD} - R_D\Iq/2$; a destra, quando tutta la corrente è in $T_1$, $V_{D2}$ arriva a $V_{DD}$ e $V_{D1}$ scende a $V_{DD} - R_D\Iq$. Per $V_2$ molto maggiore di $V_1$ la corrente entra tutta nel secondo ramo e i ruoli si scambiano.
+I risultati si riportano su un piano cartesiano con $V_1 - V_2$ in ascissa. Nella figura~\ref{l1130:fig:grafici}\,(a) ci sono le tensioni dei drain: per $V_1 = V_2$ le due curve si incrociano a $V_{DD} - R_D\Iq/2$; a destra, quando tutta la corrente è in $T_1$, $V_{D2}$ arriva a $V_{DD}$ e $V_{D1}$ scende a $V_{DD} - R_D\Iq$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -257,6 +259,8 @@ I risultati si riportano su un piano cartesiano con $V_1 - V_2$ in ascissa. Nell
   \label{l1130:fig:grafici}
 \end{figure}
 
+Per $V_2$ molto maggiore di $V_1$ la corrente entra tutta nel secondo ramo e i ruoli si scambiano.
+
 Nella regione intermedia le due tensioni si raccordano, con una legge ancora da determinare, ai livelli costanti che si raggiungono quando il differenziale è saturato. La differenza tra le due curve è l'uscita (figura~\ref{l1130:fig:grafici}\,(b)), che va da $-R_D\Iq$ a $R_D\Iq$ passando per lo zero. Secondo il professore un'espressione analitica del raccordo non si può ricavare: ne ha visto un tentativo su un solo testo, e alla fine anche lì si ricorreva ai metodi numerici.
 
 \begin{nota}[il raccordo in forma chiusa]
@@ -289,23 +293,9 @@ Il punto $V_1 = V_2$ è anche quello in cui il circuito lavora quasi sempre. Se 
 
 \subsection{Il modello}
 
-Il circuito per piccoli segnali è quello di figura~\ref{l1130:fig:piccoli}. I source dei due transistor sono uniti nel nodo $S$, e ogni transistor è un generatore comandato; le resistenze d'uscita $r_o$ si trascurano, perché il circuito è già abbastanza complicato senza. I due generatori si chiudono sulle rispettive $R_D$ verso l'alimentazione, che è una tensione costante e quindi per i piccoli segnali è massa.
+Il circuito per piccoli segnali è quello di figura~\ref{l1130:fig:piccoli}.
 
-Anche il generatore $\Iq$ è costante, e per i piccoli segnali diventa un circuito aperto. A questo punto il nodo $S$ rimarrebbe appeso, se in parallelo non ci fosse $R_E$: per quanto grande sia, in parallelo a un circuito aperto comincia a contare. La resistenza che si era trascurata nella polarizzazione è qui l'unico collegamento di $S$ verso massa.
-
-Per gli ingressi conviene la scomposizione in modo comune e modo differenza:
-\begin{equation}
-  \begin{cases}
-    v_1 = v_c + \dfrac{v_d}{2} \\[2ex]
-    v_2 = v_c - \dfrac{v_d}{2}
-  \end{cases}
-  \qquad\text{con}\qquad
-  v_d = v_1 - v_2 , \quad v_c = \frac{v_1 + v_2}{2} .
-  \label{l1130:eq:modi}
-\end{equation}
-I tre generatori a sinistra nella figura realizzano questa definizione: il loro nodo comune è a $v_c$, il gate $G_1$ sta $v_d/2$ più in alto e il gate $G_2$ sta $v_d/2$ più in basso.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     % ingressi
@@ -335,6 +325,22 @@ I tre generatori a sinistra nella figura realizzano questa definizione: il loro 
   \caption{La cella differenziale per piccoli segnali, con $r_o = \infty$. $\Iq$ è diventato un circuito aperto e l'alimentazione è massa; il filo di $G_2$ passa sotto il circuito, senza toccare il ramo di $R_E$.}
   \label{l1130:fig:piccoli}
 \end{figure}
+
+I source dei due transistor sono uniti nel nodo $S$, e ogni transistor è un generatore comandato; le resistenze d'uscita $r_o$ si trascurano, perché il circuito è già abbastanza complicato senza. I due generatori si chiudono sulle rispettive $R_D$ verso l'alimentazione, che è una tensione costante e quindi per i piccoli segnali è massa.
+
+Anche il generatore $\Iq$ è costante, e per i piccoli segnali diventa un circuito aperto. A questo punto il nodo $S$ rimarrebbe appeso, se in parallelo non ci fosse $R_E$: per quanto grande sia, in parallelo a un circuito aperto comincia a contare. La resistenza che si era trascurata nella polarizzazione è qui l'unico collegamento di $S$ verso massa.
+
+Per gli ingressi conviene la scomposizione in modo comune e modo differenza:
+\begin{equation}
+  \begin{cases}
+    v_1 = v_c + \dfrac{v_d}{2} \\[2ex]
+    v_2 = v_c - \dfrac{v_d}{2}
+  \end{cases}
+  \qquad\text{con}\qquad
+  v_d = v_1 - v_2 , \quad v_c = \frac{v_1 + v_2}{2} .
+  \label{l1130:eq:modi}
+\end{equation}
+I tre generatori a sinistra nella figura realizzano questa definizione: il loro nodo comune è a $v_c$, il gate $G_1$ sta $v_d/2$ più in alto e il gate $G_2$ sta $v_d/2$ più in basso.
 
 Il circuito si studia nell'intorno del punto in cui $V_o = 0$, dove i due transistor portano la stessa corrente:
 \begin{equation}
@@ -400,11 +406,7 @@ e il guadagno di modo differenza si ottiene imponendo che la tensione di modo co
 
 Con $v_c = 0$ la~\eqref{l1130:eq:vs-somma} dà $v_s = 0$, perché $v_s$ dipende solo da $v_c$. Un nodo che non subisce variazioni sta a potenziale costante, e per i piccoli segnali si può collegare a massa: il circuito diventa quello di figura~\ref{l1130:fig:semplice}, in cui $R_E$ è sparita e le due metà non si influenzano più.
 
-\begin{professore}[Dal professore: una domanda in aula]
-  Uno studente chiede se collegare $S$ a massa sia una semplificazione. Il professore risponde di no: svolgendo il conto fino in fondo si trova che $v_s$ non è più funzione di $v_d$, quindi si può variare $v_d$ quanto si vuole e quel nodo resta fermo. Se un nodo ha un potenziale costante, per definizione di circuito per piccoli segnali è considerato a massa.
-\end{professore}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.1,3.0) to[cI, l_=$g_m v_{gs1}$] (4.1,1.2) -- (6.5,1.2);
@@ -427,6 +429,10 @@ Con $v_c = 0$ la~\eqref{l1130:eq:vs-somma} dà $v_s = 0$, perché $v_s$ dipende 
   \caption{La cella differenziale con $v_c = 0$: il nodo $S$ è a massa, $v_{gs1} = v_d/2$ e $v_{gs2} = -v_d/2$. Il generatore di destra ha il $+$ verso $G_2$ e valore $-v_d/2$.}
   \label{l1130:fig:semplice}
 \end{figure}
+
+\begin{professore}[Dal professore: una domanda in aula]
+  Uno studente chiede se collegare $S$ a massa sia una semplificazione. Il professore risponde di no: svolgendo il conto fino in fondo si trova che $v_s$ non è più funzione di $v_d$, quindi si può variare $v_d$ quanto si vuole e quel nodo resta fermo. Se un nodo ha un potenziale costante, per definizione di circuito per piccoli segnali è considerato a massa.
+\end{professore}
 
 Le tensioni che interessano sono quelle dei due drain, $v_{d1}$ e $v_{d2}$, che non vanno confuse con $v_d$: la loro differenza è l'uscita, mentre $v_d$ è la differenza degli ingressi. Ogni metà è un source comune:
 \begin{equation}
@@ -473,9 +479,9 @@ che si annulla per $v_c = 0$, come si era usato. La~\eqref{l1130:eq:vs-finale} d
 
 \subsection{Un interruttore con un diodo in parallelo}
 
-La parte sui MOSFET si chiude con un circuito utile nelle applicazioni. Come si è visto il 12 novembre, il MOSFET può bloccare una $V_{DS}$ positiva, ma quando $V_{DS}$ è negativa e arriva a $-V_\gamma$ il diodo di body comincia a far scorrere una corrente non controllata (figura~\ref{l1130:fig:mos-interruttore}\,(a)). Come interruttore, quindi, il MOSFET ha sempre un diodo in parallelo (figura~\ref{l1130:fig:mos-interruttore}\,(b)).
+La parte sui MOSFET si chiude con un circuito utile nelle applicazioni. Come si è visto il 12 novembre, il MOSFET può bloccare una $V_{DS}$ positiva, ma quando $V_{DS}$ è negativa e arriva a $-V_\gamma$ il diodo di body comincia a far scorrere una corrente non controllata (figura~\ref{l1130:fig:mos-interruttore}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.60\textwidth}
     \centering
@@ -509,13 +515,15 @@ La parte sui MOSFET si chiude con un circuito utile nelle applicazioni. Come si 
   \label{l1130:fig:mos-interruttore}
 \end{figure}
 
+Come interruttore, quindi, il MOSFET ha sempre un diodo in parallelo (figura~\ref{l1130:fig:mos-interruttore}\,(b)).
+
 Per molte applicazioni basta lavorare nel primo quadrante. Se però si ha a che fare con una batteria, spegnere il MOSFET permette di evitare che si scarichi, ma non può impedire che qualcuno la carichi; e se lo si monta nell'altro verso, in modo che impedisca la carica, non impedisce più la scarica. Come si ottiene un interruttore che blocchi la corrente in entrambi i versi?
 
 \subsection{Lo switch bidirezionale}
 
-La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che hanno i source in comune. Il nodo centrale $X$ non è collegato ad altro; un drain si affaccia a massa, l'altro verso il circuito di carico, e i gate sono uniti e pilotati dalla stessa tensione $V_G$.
+La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che hanno i source in comune.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (3.0,4.2) node[nmos](T2){};
@@ -541,6 +549,8 @@ La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che
   \caption{Lo switch bidirezionale: due MOSFET con i source in comune nel nodo $X$. $D_1$ e $D_2$ sono i diodi di body di $T_1$ e $T_2$.}
   \label{l1130:fig:switch}
 \end{figure}
+
+Il nodo centrale $X$ non è collegato ad altro; un drain si affaccia a massa, l'altro verso il circuito di carico, e i gate sono uniti e pilotati dalla stessa tensione $V_G$.
 
 Quando i due MOS sono spenti restano due diodi contrapposti, collegati dorso a dorso. La corrente non può scorrere in un verso perché è bloccata da $D_2$, né nell'altro perché è bloccata da $D_1$: i due diodi si neutralizzano a vicenda e il terzo quadrante scompare. Con una batteria, se si riesce a spegnere i MOSFET non si può né caricarla né scaricarla.
 

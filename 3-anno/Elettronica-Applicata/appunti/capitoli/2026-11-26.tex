@@ -23,18 +23,9 @@
 
 \subsection{Il circuito e il risultato}
 
-La lezione riprende il source comune, con una modifica: tra il source e la massa si inserisce una resistenza $R_S$ (figura~\ref{l1126:fig:circuito}\,(a)). Lo schema ha due morsetti, uno sul drain e uno sul source: prendendo l'uscita sul source si usa il circuito come l'inseguitore della lezione del 25 novembre, qui interessa l'uscita $v_O$ sul drain. Il professore ha anticipato subito il risultato: questo circuito ha un guadagno di tensione molto più stabile di quello che ci si può aspettare da un source comune semplice, e il guadagno, cioè il rapporto tra le variazioni della tensione d'uscita e le variazioni della tensione d'ingresso, è dell'ordine di
-\begin{equation}
-  A_v = \frac{v_o}{v_{in}} \simeq -\frac{R_D}{R_S} .
-  \label{l1126:eq:av-approx}
-\end{equation}
-In realtà il guadagno è sempre un po' inferiore, per colpa di un fattore di correzione che si ricaverà tra poco; ma il cuore del comportamento sta nella~\eqref{l1126:eq:av-approx}.
+La lezione riprende il source comune, con una modifica: tra il source e la massa si inserisce una resistenza $R_S$ (figura~\ref{l1126:fig:circuito}\,(a)).
 
-\begin{esame}
-  Se all'esame capita questo circuito, la formula completa, che si dimostra con un po' di lavoro, è molto apprezzata; una risposta come la~\eqref{l1126:eq:av-approx} è comunque accettabile, perché dal punto di vista applicativo è quella che conta.
-\end{esame}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -74,6 +65,17 @@ In realtà il guadagno è sempre un po' inferiore, per colpa di un fattore di co
   \label{l1126:fig:circuito}
 \end{figure}
 
+Lo schema ha due morsetti, uno sul drain e uno sul source: prendendo l'uscita sul source si usa il circuito come l'inseguitore della lezione del 25 novembre, qui interessa l'uscita $v_O$ sul drain. Il professore ha anticipato subito il risultato: questo circuito ha un guadagno di tensione molto più stabile di quello che ci si può aspettare da un source comune semplice, e il guadagno, cioè il rapporto tra le variazioni della tensione d'uscita e le variazioni della tensione d'ingresso, è dell'ordine di
+\begin{equation}
+  A_v = \frac{v_o}{v_{in}} \simeq -\frac{R_D}{R_S} .
+  \label{l1126:eq:av-approx}
+\end{equation}
+In realtà il guadagno è sempre un po' inferiore, per colpa di un fattore di correzione che si ricaverà tra poco; ma il cuore del comportamento sta nella~\eqref{l1126:eq:av-approx}.
+
+\begin{esame}
+  Se all'esame capita questo circuito, la formula completa, che si dimostra con un po' di lavoro, è molto apprezzata; una risposta come la~\eqref{l1126:eq:av-approx} è comunque accettabile, perché dal punto di vista applicativo è quella che conta.
+\end{esame}
+
 \subsection{L'analisi per piccoli segnali}
 
 Si suppone di aver già studiato il circuito per grandi segnali e di conoscere il punto di lavoro, cioè $I_{D0}$ e $V_{GS0}$. Da questi valori si ricavano i parametri del modello, $g_m$ e $r_o$. A questo punto si prende il modello a $\pi$ del transistor e lo si inserisce nel circuito, facendo attenzione a mantenere corrette le connessioni (figura~\ref{l1126:fig:circuito}\,(b)): il source è collegato a massa tramite $R_S$, il drain tramite $R_D$ e il generatore $V_{DD}$, che è una tensione costante e per i piccoli segnali è morto. Il generatore comandato impone la corrente $g_m v_{gs}$, e l'uscita è prelevata tra il drain e la massa, ai capi di $R_D$. L'analisi si fa prima senza la resistenza d'uscita del transistor; la si aggiunge nella sezione~\ref{l1126:sec:ro}.
@@ -108,13 +110,9 @@ La relazione è esattamente quella del 25 novembre; allora si cercava il guadagn
 
 \subsection{Perché aggiungere una resistenza}
 
-Confrontiamo la~\eqref{l1126:eq:av} con il guadagno del source comune senza $R_S$ (figura~\ref{l1126:fig:sc-semplice}), che vale $A_v = -g_m R_D$ (lezione del 23 novembre, equazione~\eqref{l23:eq:av-senza-ro}). Nessuno vieta di ottenere un guadagno 3 scegliendo $g_m = \SI{1}{mS}$ e $R_D = \SI{3}{k\ohm}$.
+Confrontiamo la~\eqref{l1126:eq:av} con il guadagno del source comune senza $R_S$ (figura~\ref{l1126:fig:sc-semplice}), che vale $A_v = -g_m R_D$ (lezione del 23 novembre, equazione~\eqref{l23:eq:av-senza-ro}).
 
-\begin{professore}
-  Perché devo impegnarmi a mettere una resistenza $R_D$ da \SI{3}{k\ohm} e una $R_S$ da \SI{1}{k\ohm} per ottenere lo stesso risultato, per di più affetto da questa piccola perturbazione dovuta a $g_m$? Perché sono così masochista da aggiungere un'altra resistenza?
-\end{professore}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (3.6,1.6) node[nmos](M){};
@@ -126,6 +124,12 @@ Confrontiamo la~\eqref{l1126:eq:av} con il guadagno del source comune senza $R_S
   \caption{Source comune semplice: il guadagno $-g_m R_D$ dipende da $g_m = 2k\,(V_{GS0}-V_t)$.}
   \label{l1126:fig:sc-semplice}
 \end{figure}
+
+Nessuno vieta di ottenere un guadagno 3 scegliendo $g_m = \SI{1}{mS}$ e $R_D = \SI{3}{k\ohm}$.
+
+\begin{professore}
+  Perché devo impegnarmi a mettere una resistenza $R_D$ da \SI{3}{k\ohm} e una $R_S$ da \SI{1}{k\ohm} per ottenere lo stesso risultato, per di più affetto da questa piccola perturbazione dovuta a $g_m$? Perché sono così masochista da aggiungere un'altra resistenza?
+\end{professore}
 
 La risposta sta nell'espressione di $g_m$:
 \begin{equation}
@@ -147,17 +151,9 @@ Il transistor resta indispensabile, ma la specifica di un guadagno esattamente d
 
 \subsection{Una lettura come controreazione}
 
-Il circuito è un amplificatore controreazionato (figura~\ref{l1126:fig:controreazione}). La resistenza $R_S$ misura la corrente d'uscita $i_o$ e la riporta all'ingresso come una tensione,
-\begin{equation}
-  v_f = R_S\, i_o ,
-\end{equation}
-che si confronta con la tensione d'ingresso: il segnale d'errore è $v_\varepsilon = v_{in} - v_f = v_{gs}$. L'errore viene amplificato dal parametro di guadagno $g_m$, che lo trasforma nella corrente $i_o = g_m v_\varepsilon$, e moltiplicato per $R_D$ dà la tensione d'uscita $-g_m R_D\, v_\varepsilon$. Chiudendo l'anello, la corrente d'uscita è
-\begin{equation}
-  i_o = \frac{g_m}{1 + g_m R_S}\, v_{in} \simeq \frac{v_{in}}{R_S} ,
-\end{equation}
-cioè la solita forma $A/(1+A\beta)$ con $A = g_m$ e $\beta = R_S$. È il caso, visto il 25 novembre, del prelievo in serie di una corrente, con il confronto in serie all'ingresso, dove $v_f$ si mette in serie al circuito di gate. La controreazione riduce il guadagno complessivo, ma in cambio lo rende stabile e prevedibile, cosa che per il source comune semplice non si sarebbe saputo ottenere entro limiti abbastanza stretti.
+Il circuito è un amplificatore controreazionato (figura~\ref{l1126:fig:controreazione}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -200,12 +196,22 @@ cioè la solita forma $A/(1+A\beta)$ con $A = g_m$ e $\beta = R_S$. È il caso, 
   \label{l1126:fig:controreazione}
 \end{figure}
 
+La resistenza $R_S$ misura la corrente d'uscita $i_o$ e la riporta all'ingresso come una tensione,
+\begin{equation}
+  v_f = R_S\, i_o ,
+\end{equation}
+che si confronta con la tensione d'ingresso: il segnale d'errore è $v_\varepsilon = v_{in} - v_f = v_{gs}$. L'errore viene amplificato dal parametro di guadagno $g_m$, che lo trasforma nella corrente $i_o = g_m v_\varepsilon$, e moltiplicato per $R_D$ dà la tensione d'uscita $-g_m R_D\, v_\varepsilon$. Chiudendo l'anello, la corrente d'uscita è
+\begin{equation}
+  i_o = \frac{g_m}{1 + g_m R_S}\, v_{in} \simeq \frac{v_{in}}{R_S} ,
+\end{equation}
+cioè la solita forma $A/(1+A\beta)$ con $A = g_m$ e $\beta = R_S$. È il caso, visto il 25 novembre, del prelievo in serie di una corrente, con il confronto in serie all'ingresso, dove $v_f$ si mette in serie al circuito di gate. La controreazione riduce il guadagno complessivo, ma in cambio lo rende stabile e prevedibile, cosa che per il source comune semplice non si sarebbe saputo ottenere entro limiti abbastanza stretti.
+
 \subsection{L'effetto della resistenza d'uscita}
 \label{l1126:sec:ro}
 
-Si aggiunge ora la resistenza d'uscita $r_o$ del transistor, in parallelo al generatore comandato (figura~\ref{l1126:fig:ro}\,(a)). Non è un circuito che possa mettere in difficoltà un elettrotecnico, ha osservato il professore, ma è meno semplice di quello che si ottiene usando il modello di Thévenin al posto del modello a $\pi$ (figura~\ref{l1126:fig:ro}\,(b)). È per situazioni come questa che si è sviluppato anche il secondo modello: con il generatore di tensione $\mu v_{gs}$ in serie a $r_o$ si scrive direttamente l'equazione della maglia d'uscita.
+Si aggiunge ora la resistenza d'uscita $r_o$ del transistor, in parallelo al generatore comandato (figura~\ref{l1126:fig:ro}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -240,6 +246,8 @@ Si aggiunge ora la resistenza d'uscita $r_o$ del transistor, in parallelo al gen
   \caption{Il source comune con resistenza di source tenendo conto di $r_o$. Con il modello di Thévenin il circuito d'uscita diventa un'unica maglia con $\mu v_{gs}$, $r_o$, $R_D$ e $R_S$ in serie.}
   \label{l1126:fig:ro}
 \end{figure}
+
+Non è un circuito che possa mettere in difficoltà un elettrotecnico, ha osservato il professore, ma è meno semplice di quello che si ottiene usando il modello di Thévenin al posto del modello a $\pi$ (figura~\ref{l1126:fig:ro}\,(b)). È per situazioni come questa che si è sviluppato anche il secondo modello: con il generatore di tensione $\mu v_{gs}$ in serie a $r_o$ si scrive direttamente l'equazione della maglia d'uscita.
 
 Il generatore $\mu v_{gs}$ fa scorrere nella maglia una corrente che attraversa $r_o$, $R_D$ e $R_S$ in serie; la tensione su $R_D$ si ottiene con il partitore, e il segno è di nuovo negativo, come nella~\eqref{l1125:eq:mu}:
 \begin{equation}
@@ -375,7 +383,7 @@ Il guadagno è parecchio più basso del valore $-R_D/R_S = -20$, per due motivi.
 
 Nella seconda parte della lezione si comincia a vedere come gli zeri e gli uni vengono realizzati fisicamente dentro un circuito. Se si parla di circuiti, gli stati vanno codificati con valori di tensione ben riconoscibili: si ha un nodo, e si vuole che questo nodo possa trovarsi a un potenziale riconosciuto come basso o a uno riconosciuto come alto. Se la tensione minima è \SI{0}{V} e quella massima \SI{5}{V} (nei circuiti di oggi si va anche tra \SI{0}{} e \SI{1}{V}), non basta assegnare ``0'' a \SI{0}{V} e ``1'' a \SI{5}{V}: servono due fasce di valori chiaramente distinte, una sotto una certa tensione massima che si riconosce come zero, e una sopra una certa tensione minima che si riconosce come uno (figura~\ref{l1126:fig:livelli}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[font=\small]
     \draw[asse] (0,-0.2) -- (0,4.4) node[above]{$v$};
@@ -398,9 +406,9 @@ Queste informazioni binarie, codificate con simboli che possono assumere uno sol
 \subsection{L'invertitore con NMOS e resistore}
 \label{l1126:sec:invertitore}
 
-L'elemento più semplice, non quello che si usa nei circuiti che portiamo a miliardi in tasca ma il più semplice da raccontare, è il classico transistor con il source a massa e una resistenza $R$ verso l'alimentazione, che risponde a un segnale d'ingresso generato da un altro transistor della stessa famiglia e fornisce un'uscita ancora riconoscibile come zero o come uno (figura~\ref{l1126:fig:invertitore}\,(a)). È chiaro che si ha tutto l'interesse a standardizzare questi circuiti, e quindi a definire due condizioni molto riconoscibili. Il nodo d'ingresso può avere un potenziale abbastanza basso da garantire che il transistor sia spento, oppure abbastanza alto da garantire che sia acceso: i due livelli di progetto si cercano così.
+L'elemento più semplice, non quello che si usa nei circuiti che portiamo a miliardi in tasca ma il più semplice da raccontare, è il classico transistor con il source a massa e una resistenza $R$ verso l'alimentazione, che risponde a un segnale d'ingresso generato da un altro transistor della stessa famiglia e fornisce un'uscita ancora riconoscibile come zero o come uno (figura~\ref{l1126:fig:invertitore}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -445,6 +453,8 @@ L'elemento più semplice, non quello che si usa nei circuiti che portiamo a mili
   \label{l1126:fig:invertitore}
 \end{figure}
 
+È chiaro che si ha tutto l'interesse a standardizzare questi circuiti, e quindi a definire due condizioni molto riconoscibili. Il nodo d'ingresso può avere un potenziale abbastanza basso da garantire che il transistor sia spento, oppure abbastanza alto da garantire che sia acceso: i due livelli di progetto si cercano così.
+
 Se il transistor è spento, nel resistore non scorre corrente e il nodo d'uscita si porta alla tensione di alimentazione: è una delle due condizioni, quella in cui si vuole che l'uscita sia alta. Per il livello basso si vorrebbe un cortocircuito verso massa, che in questo schema non c'è, ma qualcosa che gli somiglia si può ottenere: si forza il transistor in triodo, dove la tensione $V_{DS}$ diventa molto piccola. Se il transistor è in triodo e la corrente che il resistore e il generatore consentono di far scorrere è molto minore di quella che si cerca di imporre con il pilotaggio del gate, il punto di lavoro si porta di sicuro a una tensione molto piccola (figura~\ref{l1126:fig:invertitore}\,(b)). Una tensione piccola su questo nodo viene riconosciuta come zero dallo stadio successivo, perché se è minore della tensione di soglia il transistor successivo è spento:
 \begin{equation}
   \text{``0'' logico:}\quad V_{on} < V_t .
@@ -486,9 +496,9 @@ con valore nominale dell'uno pari a $V_{CC}$. Il circuito realizza la negazione,
 
 Un circuito di questa forma definisce una famiglia logica, che si potrebbe chiamare RTL, \emph{resistor--transistor logic}. Il professore ha precisato che è \emph{una} possibile logica RTL, non la RTL vera, quella che, forse negli anni Sessanta, si usava per realizzare le macchine di calcolo e i componenti montati sui primi satelliti, che non era fatta così.
 
-La porta che si usa normalmente, e che nel cellulare è ripetuta milioni di volte, è quella di figura~\ref{l1126:fig:cmos}: al posto del resistore c'è un altro transistor. È la porta di base della famiglia logica CMOS, dove C sta per \emph{complementary}, perché ogni porta contiene sia un MOS a canale N sia un MOS a canale P. Il corso le dedicherà una lezione; non è difficile, e la si potrebbe studiare anche da soli.
+La porta che si usa normalmente, e che nel cellulare è ripetuta milioni di volte, è quella di figura~\ref{l1126:fig:cmos}: al posto del resistore c'è un altro transistor.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (2,3.0) node[pmos](P){};
@@ -507,15 +517,17 @@ La porta che si usa normalmente, e che nel cellulare è ripetuta milioni di volt
   \label{l1126:fig:cmos}
 \end{figure}
 
+È la porta di base della famiglia logica CMOS, dove C sta per \emph{complementary}, perché ogni porta contiene sia un MOS a canale N sia un MOS a canale P. Il corso le dedicherà una lezione; non è difficile, e la si potrebbe studiare anche da soli.
+
 \section{Le porte logiche elementari}
 \label{l1126:sec:porte}
 % ==================================================================
 
 \subsection{La porta NOR}
 
-Rimanendo nella famiglia con il resistore, si mettono due transistor in parallelo, con i drain sul nodo d'uscita, che va a $V_{CC}$ attraverso $R_L$, e i source a massa (figura~\ref{l1126:fig:nor}\,(a)). Gli ingressi $A$ e $B$ pilotano i due gate. Basta che uno dei due transistor sia acceso perché l'uscita vada bassa; l'uscita è alta solo se entrambi gli ingressi sono zero (tabella~\ref{l1126:tab:nor}). È la negazione della funzione OR, cioè la NOR (NOT--OR).
+Rimanendo nella famiglia con il resistore, si mettono due transistor in parallelo, con i drain sul nodo d'uscita, che va a $V_{CC}$ attraverso $R_L$, e i source a massa (figura~\ref{l1126:fig:nor}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.44\textwidth}
     \centering
@@ -558,6 +570,8 @@ Rimanendo nella famiglia con il resistore, si mettono due transistor in parallel
   \caption{La porta NOR con due NMOS in parallelo e, a destra, la porta OR ottenuta mettendo in cascata un invertitore.}
   \label{l1126:fig:nor}
 \end{figure}
+
+Gli ingressi $A$ e $B$ pilotano i due gate. Basta che uno dei due transistor sia acceso perché l'uscita vada bassa; l'uscita è alta solo se entrambi gli ingressi sono zero (tabella~\ref{l1126:tab:nor}). È la negazione della funzione OR, cioè la NOR (NOT--OR).
 
 \begin{table}[htbp]
   \centering
@@ -618,9 +632,9 @@ I simboli logici, che si trovano in tutti i testi, sono quelli della tabella. L'
 
 \subsection{La porta NAND}
 
-In questa famiglia logica, che si basa sostanzialmente sull'inversione, la porta più semplice è la NOR. Si può però costruire anche la NAND, mettendo i due transistor in serie tra il nodo d'uscita e la massa (figura~\ref{l1126:fig:nand}). Le scelte di progetto devono essere un po' più spinte di quelle viste finora. Le tensioni $V_A$ e $V_B$ sono riferite alla massa, come tutte le altre.
+In questa famiglia logica, che si basa sostanzialmente sull'inversione, la porta più semplice è la NOR. Si può però costruire anche la NAND, mettendo i due transistor in serie tra il nodo d'uscita e la massa (figura~\ref{l1126:fig:nand}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (2,0.8) node[nmos](MA){};
@@ -636,6 +650,8 @@ In questa famiglia logica, che si basa sostanzialmente sull'inversione, la porta
   \label{l1126:fig:nand}
 \end{figure}
 
+Le scelte di progetto devono essere un po' più spinte di quelle viste finora. Le tensioni $V_A$ e $V_B$ sono riferite alla massa, come tutte le altre.
+
 Se uno dei gate è collegato a massa, il transistor corrispondente è spento, qualunque dei due sia: la corrente nel ramo della resistenza è nulla e il nodo $Y$ si porta a $V_{CC}$. Perché il nodo vada a tensione bassa è necessario che entrambi i transistor siano accesi. Allora ciascuno diventa una resistenza molto piccola, e si trovano due di queste resistenze in serie a $R$; se i parametri sono scelti bene, il nodo resta comunque sotto la tensione di soglia dell'eventuale porta collegata a valle, e quindi è uno zero. La rete svolge davvero la funzione NAND, e se serve un AND basta mettere in cascata un invertitore, che trasforma tutti gli uni in zeri e viceversa.
 
 \begin{nota}[l'uscita bassa della NAND]
@@ -650,9 +666,9 @@ Questa è una prima rassegna delle porte logiche elementari con cui si costruisc
 
 \subsection{Il multivibratore bistabile}
 
-Negli ultimi minuti il professore ha mostrato il circuito di figura~\ref{l1126:fig:bistabile}: due invertitori uguali, in cui il drain di ciascun transistor pilota il gate dell'altro attraverso uno strano incrocio. Ha un nome bellissimo, multivibratore bistabile, che il professore preferirebbe abbreviare in \emph{bistabile}.
+Negli ultimi minuti il professore ha mostrato il circuito di figura~\ref{l1126:fig:bistabile}: due invertitori uguali, in cui il drain di ciascun transistor pilota il gate dell'altro attraverso uno strano incrocio.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (1.2,1.0) node[nmos, xscale=-1](T1){};
@@ -679,6 +695,8 @@ Negli ultimi minuti il professore ha mostrato il circuito di figura~\ref{l1126:f
   \label{l1126:fig:bistabile}
 \end{figure}
 
+Ha un nome bellissimo, multivibratore bistabile, che il professore preferirebbe abbreviare in \emph{bistabile}.
+
 Se i componenti sono scelti come visto finora, il circuito ha due soli stati stabili:
 \begin{equation}
   V_{DS1} = 1,\ V_{DS2} = 0
@@ -691,9 +709,9 @@ Uno dei due nodi è a zero e l'altro a uno, e se uno va a zero costringe l'altro
 
 \subsection{Il latch S-R}
 
-Una memoria in cui non si può scrivere serve a poco: all'accensione sono i criteri costruttivi dei transistor a decidere quale parte in conduzione, e quindi che cosa viene memorizzato. Per avere una cella di memoria elementare bisogna aggiungere qualcosa che permetta di scriverci un'informazione. Bastano altri due transistor, $T_3$ in parallelo a $T_1$ e $T_4$ in parallelo a $T_2$, pilotati dalle tensioni $V_A$ e $V_B$ (figura~\ref{l1126:fig:latch}). Il circuito si chiama \emph{latch}, e l'uscita $Y$ è la tensione sul drain di $T_2$.
+Una memoria in cui non si può scrivere serve a poco: all'accensione sono i criteri costruttivi dei transistor a decidere quale parte in conduzione, e quindi che cosa viene memorizzato. Per avere una cella di memoria elementare bisogna aggiungere qualcosa che permetta di scriverci un'informazione. Bastano altri due transistor, $T_3$ in parallelo a $T_1$ e $T_4$ in parallelo a $T_2$, pilotati dalle tensioni $V_A$ e $V_B$ (figura~\ref{l1126:fig:latch}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.8, transform shape]
     \draw (2.6,1.0) node[nmos, xscale=-1](T1){};
@@ -736,6 +754,8 @@ Una memoria in cui non si può scrivere serve a poco: all'accensione sono i crit
   \caption{Latch S-R: al bistabile si aggiungono $T_3$ in parallelo a $T_1$ e $T_4$ in parallelo a $T_2$. $V_A$ è l'ingresso di set, $V_B$ quello di reset; l'uscita è $Y = V_{D2}$.}
   \label{l1126:fig:latch}
 \end{figure}
+
+Il circuito si chiama \emph{latch}, e l'uscita $Y$ è la tensione sul drain di $T_2$.
 
 \begin{table}[htbp]
   \centering

@@ -14,20 +14,9 @@
 
 \subsection{L'effetto della resistenza d'uscita}
 
-Riprendiamo l'amplificatore a source comune della lezione precedente (figura~\ref{l23:fig:sc-nmos}). La resistenza di carico $R_L$ collega il drain al nodo $V_{DD}$, che si trova a potenziale costante: le sue variazioni sono nulle, per cui nel circuito per piccoli segnali quel nodo diventa un cortocircuito verso massa. Trascurando la resistenza d'uscita del transistor avevamo ottenuto
-\begin{equation}
-  A_v = \frac{v_{ds}}{v_{gs}} = -g_m R_L .
-  \label{l23:eq:av-senza-ro}
-\end{equation}
+Riprendiamo l'amplificatore a source comune della lezione precedente (figura~\ref{l23:fig:sc-nmos}).
 
-Vediamo ora che cosa cambia se si tiene conto della resistenza d'uscita $r_o$, scritta con la lettera minuscola proprio per distinguerla dalle resistenze del circuito di grande segnale. Il problema resta semplice. Il generatore comandato impone la corrente $i_d = g_m v_{gs}$, che scorre nel parallelo di $r_o$ e $R_L$; poiché esce dal nodo di drain, produce una tensione negativa, $v_{ds} = -g_m v_{gs}\,(r_o \pll R_L)$, e il guadagno diventa
-\begin{equation}
-  A_v = \frac{v_{ds}}{v_{gs}} = -g_m \,(r_o \pll R_L) .
-  \label{l23:eq:av-con-ro}
-\end{equation}
-La resistenza d'uscita si limita dunque a mettersi in parallelo al carico, e la~\eqref{l23:eq:av-senza-ro} non è altro che il caso limite della~\eqref{l23:eq:av-con-ro} per $r_o \to \infty$. Se il transistor ha una $r_o$ piccola, il guadagno ne risente.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -59,6 +48,19 @@ La resistenza d'uscita si limita dunque a mettersi in parallelo al carico, e la~
   \label{l23:fig:sc-nmos}
 \end{figure}
 
+La resistenza di carico $R_L$ collega il drain al nodo $V_{DD}$, che si trova a potenziale costante: le sue variazioni sono nulle, per cui nel circuito per piccoli segnali quel nodo diventa un cortocircuito verso massa. Trascurando la resistenza d'uscita del transistor avevamo ottenuto
+\begin{equation}
+  A_v = \frac{v_{ds}}{v_{gs}} = -g_m R_L .
+  \label{l23:eq:av-senza-ro}
+\end{equation}
+
+Vediamo ora che cosa cambia se si tiene conto della resistenza d'uscita $r_o$, scritta con la lettera minuscola proprio per distinguerla dalle resistenze del circuito di grande segnale. Il problema resta semplice. Il generatore comandato impone la corrente $i_d = g_m v_{gs}$, che scorre nel parallelo di $r_o$ e $R_L$; poiché esce dal nodo di drain, produce una tensione negativa, $v_{ds} = -g_m v_{gs}\,(r_o \pll R_L)$, e il guadagno diventa
+\begin{equation}
+  A_v = \frac{v_{ds}}{v_{gs}} = -g_m \,(r_o \pll R_L) .
+  \label{l23:eq:av-con-ro}
+\end{equation}
+La resistenza d'uscita si limita dunque a mettersi in parallelo al carico, e la~\eqref{l23:eq:av-senza-ro} non è altro che il caso limite della~\eqref{l23:eq:av-con-ro} per $r_o \to \infty$. Se il transistor ha una $r_o$ piccola, il guadagno ne risente.
+
 \subsection{Il guadagno massimo di un transistor}
 
 \begin{esempio}[peso della resistenza d'uscita]\label{l23:es:ro}
@@ -86,7 +88,32 @@ L'idea di aumentare $R_L$ per alzare il guadagno ha però una conseguenza sulla 
   \[
     I^* = k\Vov^2 = \SI{1}{\milli\ampere},
   \]
-  la tensione drain--source vale $V_{DS} = V_{DD} - R_L I^* = \SI{10}{\volt}$ e la retta di carico interseca l'asse delle correnti in $I_{sc} = V_{DD}/R_L = \SI{2}{\milli\ampere}$ (figura~\ref{l23:fig:retta-20}). La transconduttanza e il guadagno, trascurando $r_o$, sono
+  la tensione drain--source vale $V_{DS} = V_{DD} - R_L I^* = \SI{10}{\volt}$ e la retta di carico interseca l'asse delle correnti in $I_{sc} = V_{DD}/R_L = \SI{2}{\milli\ampere}$ (figura~\ref{l23:fig:retta-20}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=8.5cm, height=5.2cm,
+      axis lines=left, xmin=0, xmax=23, ymin=0, ymax=2.5,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={10,20}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
+      \addplot[thick, domain=1:19] {1};
+      \addplot[thick, defcol, domain=0:20] {2 - x/10};
+      \fill (axis cs:10,1) circle (1.6pt) node[above right] {$Q$};
+      \draw[densely dotted] (axis cs:10,0) -- (axis cs:10,1);
+    \end{axis}
+    \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
+  \end{tikzpicture}
+  \caption{Caratteristica d'uscita del transistor per $V_{GS}-V_t = \SI{1}{\volt}$ (in nero) e retta di carico (in blu), con $V_{DD} = \SI{20}{\volt}$ e $R_L = \SI{10}{\kilo\ohm}$.}
+  \label{l23:fig:retta-20}
+\end{figure}
+
+La transconduttanza e il guadagno, trascurando $r_o$, sono
   \[
     g_m = 2k\Vov = \SI{2}{\milli\ampere\per\volt}, \qquad A_v = -g_m R_L = -20 .
   \]
@@ -95,56 +122,6 @@ L'idea di aumentare $R_L$ per alzare il guadagno ha però una conseguenza sulla 
 \begin{nota}
   Negli appunti il dato è scritto $k = \SI{2}{\milli\ampere\per\volt}$. Con la convenzione $I_D = k\Vov^2$, però, questo valore darebbe $I_D = \SI{2}{\milli\ampere}$, quindi $V_{DS} = 0$ (transistor fuori saturazione) e $g_m = \SI{4}{\milli\ampere\per\volt}$. Gli altri risultati dell'esempio ($g_m = \SI{2}{\milli\ampere\per\volt}$, $A_v = -20$, punto di lavoro a \SI{10}{\volt}, $I^* = \SI{1}{\milli\ampere}$) tornano invece con $k = \SI{1}{\milli\ampere\per\square\volt}$, che è anche l'unità corretta.
 \end{nota}
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=\linewidth, height=5.2cm,
-        axis lines=left, xmin=0, xmax=23, ymin=0, ymax=2.5,
-        xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
-        xtick={10,20}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
-        every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
-        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
-        clip=false]
-        \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
-        \addplot[thick, domain=1:19] {1};
-        \addplot[thick, defcol, domain=0:20] {2 - x/10};
-        \fill (axis cs:10,1) circle (1.6pt) node[above right] {$Q$};
-        \draw[densely dotted] (axis cs:10,0) -- (axis cs:10,1);
-      \end{axis}
-      \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
-    \end{tikzpicture}
-    \caption{$V_{DD} = \SI{20}{\volt}$, $R_L = \SI{10}{\kilo\ohm}$.}
-    \label{l23:fig:retta-20}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=\linewidth, height=5.2cm,
-        axis lines=left, xmin=0, xmax=112, ymin=0, ymax=2.5,
-        xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
-        xtick={50,100}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
-        every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
-        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
-        clip=false]
-        \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
-        \addplot[thick, domain=1:90] {1};
-        \addplot[thick, defcol, domain=0:100] {2 - x/50};
-        \fill (axis cs:50,1) circle (1.6pt) node[above right] {$Q$};
-        \draw[densely dotted] (axis cs:50,0) -- (axis cs:50,1);
-      \end{axis}
-      \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
-    \end{tikzpicture}
-    \caption{$V_{DD} = \SI{100}{\volt}$, $R_L = \SI{50}{\kilo\ohm}$.}
-    \label{l23:fig:retta-100}
-  \end{subfigure}
-  \caption{Caratteristica d'uscita del transistor per $V_{GS}-V_t = \SI{1}{\volt}$ (in nero) e retta di carico (in blu). Moltiplicando per cinque sia $R_L$ sia $V_{DD}$, il punto di lavoro resta a $I^* = \SI{1}{\milli\ampere}$ e si sposta al centro della caratteristica.}
-  \label{l23:fig:rette}
-\end{figure}
 
 Per ottenere un guadagno maggiore, per esempio $\lvert A_v\rvert = 100$, le strade sono due: polarizzare il transistor con una $g_m$ più grande oppure usare una $R_L$ più grande. Seguiamo la seconda e poniamo $R_L = \SI{50}{\kilo\ohm}$. Il modello per piccoli segnali dà $A_v = -g_m R_L = -2 \cdot 50 = -100$, ma se la tensione di alimentazione resta $V_{DD} = \SI{20}{\volt}$ la retta di carico interseca l'asse delle correnti in
 \[
@@ -156,7 +133,32 @@ e la corrente di polarizzazione richiesta non può più scorrere: il transistor 
   La condizione $I_{sc} > I^*$ assicura soltanto che la retta di carico raggiunga la corrente $I^*$, cioè che il punto di lavoro abbia $V_{DS} > 0$. Perché il transistor sia anche in saturazione serve $V_{DS} = V_{DD} - R_L I^* \ge V_{GS} - V_t$, ossia $V_{DD} \ge \SI{50}{\volt} + \SI{1}{\volt} = \SI{51}{\volt}$. La scelta di \SI{100}{\volt} che segue lascia quindi un ampio margine.
 \end{nota}
 
-Scegliamo allora $V_{DD} = \SI{100}{\volt}$ (figura~\ref{l23:fig:retta-100}). La corrente di cortocircuito torna a $I_{sc} = \SI{2}{\milli\ampere}$ e la tensione nel punto di lavoro è
+Scegliamo allora $V_{DD} = \SI{100}{\volt}$ (figura~\ref{l23:fig:retta-100}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=8.5cm, height=5.2cm,
+      axis lines=left, xmin=0, xmax=112, ymin=0, ymax=2.5,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={50,100}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
+      \addplot[thick, domain=1:90] {1};
+      \addplot[thick, defcol, domain=0:100] {2 - x/50};
+      \fill (axis cs:50,1) circle (1.6pt) node[above right] {$Q$};
+      \draw[densely dotted] (axis cs:50,0) -- (axis cs:50,1);
+    \end{axis}
+    \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
+  \end{tikzpicture}
+  \caption{La stessa caratteristica con $V_{DD} = \SI{100}{\volt}$ e $R_L = \SI{50}{\kilo\ohm}$. Moltiplicando per cinque sia $R_L$ sia $V_{DD}$, il punto di lavoro resta a $I^* = \SI{1}{\milli\ampere}$ e si sposta al centro della caratteristica.}
+  \label{l23:fig:retta-100}
+\end{figure}
+
+La corrente di cortocircuito torna a $I_{sc} = \SI{2}{\milli\ampere}$ e la tensione nel punto di lavoro è
 \[
   V_{DS} = V_{DD} - R_L I^* = \SI{100}{\volt} - \SI{50}{\kilo\ohm}\cdot\SI{1}{\milli\ampere} = \SI{50}{\volt},
 \]
@@ -172,7 +174,9 @@ e, dato che il punto di lavoro è al centro, altrettanti sul transistor: $P_T = 
   Nel circuito di partenza le stesse grandezze valevano $\SI{10}{\volt}\cdot\SI{1}{\milli\ampere} = \SI{10}{\milli\watt}$ sulla resistenza e \SI{10}{\milli\watt} sul transistor. Si tratta di potenza dissipata nel punto di lavoro, cioè anche in assenza di segnale, quando il circuito non sta facendo nulla di utile. Il primo circuito aveva un guadagno cinque volte più basso, ma consumava un quinto della potenza: a parità di batteria, sarebbe durato cinque volte di più.
 \end{osservazione}
 
-\begin{figure}[htbp]
+Ricapitoliamo. Per avere un guadagno elevato servono due cose: una $r_o$ molto grande, che dipende dalla tecnologia del transistor, e una tensione di alimentazione abbastanza alta da mantenere il circuito in saturazione nel punto di lavoro. La seconda condizione costa potenza. Quello che vorremmo è una retta di carico quasi orizzontale, cioè con la pendenza $-1/R_L$ di una resistenza molto grande, che passi per il punto di lavoro senza richiedere una $V_{DD}$ enorme (figura~\ref{l23:fig:retta-desiderata}).
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -197,9 +201,7 @@ e, dato che il punto di lavoro è al centro, altrettanti sul transistor: $P_T = 
   \label{l23:fig:retta-desiderata}
 \end{figure}
 
-Ricapitoliamo. Per avere un guadagno elevato servono due cose: una $r_o$ molto grande, che dipende dalla tecnologia del transistor, e una tensione di alimentazione abbastanza alta da mantenere il circuito in saturazione nel punto di lavoro. La seconda condizione costa potenza. Quello che vorremmo è una retta di carico quasi orizzontale, cioè con la pendenza $-1/R_L$ di una resistenza molto grande, che passi per il punto di lavoro senza richiedere una $V_{DD}$ enorme (figura~\ref{l23:fig:retta-desiderata}). Il modo per ottenerla, già visto qualche lezione fa, è non realizzare il carico con una resistenza, ma con un transistor usato come carico.
-
-
+Il modo per ottenerla, già visto qualche lezione fa, è non realizzare il carico con una resistenza, ma con un transistor usato come carico.
 
 % ==================================================================
 \section{Il transistor come carico attivo}
@@ -211,9 +213,9 @@ Ricapitoliamo. Per avere un guadagno elevato servono due cose: una $r_o$ molto g
   Un MOS a svuotamento è un transistor con tensione di soglia negativa, $V_t < 0$. La corrente di drain è nulla per $V_{GS} < V_t$ e cresce con legge parabolica per $V_{GS} > V_t$; in particolare, con $V_{GS} = 0$ il transistor conduce.
 \end{definizione}
 
-La curva per $V_{GS} = 0$ è quindi una delle tante della caratteristica d'uscita (figura~\ref{l23:fig:svuotamento}). Al di sotto ci sono le curve per $V_{GS}$ negative ma ancora maggiori di $V_t$, al di sopra quelle per $V_{GS}$ positive. Cortocircuitando gate e source si impone $V_{GS} = 0$ e si seleziona proprio quella curva.
+La curva per $V_{GS} = 0$ è quindi una delle tante della caratteristica d'uscita (figura~\ref{l23:fig:svuotamento}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.46\textwidth}
     \centering
@@ -255,16 +257,13 @@ La curva per $V_{GS} = 0$ è quindi una delle tante della caratteristica d'uscit
   \label{l23:fig:svuotamento}
 \end{figure}
 
+Al di sotto ci sono le curve per $V_{GS}$ negative ma ancora maggiori di $V_t$, al di sopra quelle per $V_{GS}$ positive. Cortocircuitando gate e source si impone $V_{GS} = 0$ e si seleziona proprio quella curva.
+
 \subsection{Il carico a svuotamento e il punto di lavoro}
 
-Nel circuito di figura~\ref{l23:fig:carico-svuot} il transistor $T_1$, ad arricchimento, fa da amplificatore, mentre $T_2$, a svuotamento e con gate e source cortocircuitati, fa da carico. La maglia che comprende il generatore di alimentazione dà
-\begin{equation}
-  V_{DD} - V_{DS2} = V_{DS1} .
-  \label{l23:eq:kvl-svuot}
-\end{equation}
-Il punto di lavoro si trova dunque all'intersezione tra la caratteristica di $T_1$, per la $V_{GS1}$ che gli si assegna, e la caratteristica di $T_2$ per $V_{GS2} = 0$, ribaltata e traslata di $V_{DD}$ secondo la~\eqref{l23:eq:kvl-svuot}. Nell'intorno del punto di lavoro la curva di $T_2$ è quasi orizzontale: è esattamente la retta di carico di figura~\ref{l23:fig:retta-desiderata}, ottenuta senza alzare la tensione di alimentazione.
+Nel circuito di figura~\ref{l23:fig:carico-svuot} il transistor $T_1$, ad arricchimento, fa da amplificatore, mentre $T_2$, a svuotamento e con gate e source cortocircuitati, fa da carico.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
@@ -305,15 +304,18 @@ Il punto di lavoro si trova dunque all'intersezione tra la caratteristica di $T_
   \label{l23:fig:carico-svuot}
 \end{figure}
 
+La maglia che comprende il generatore di alimentazione dà
+\begin{equation}
+  V_{DD} - V_{DS2} = V_{DS1} .
+  \label{l23:eq:kvl-svuot}
+\end{equation}
+Il punto di lavoro si trova dunque all'intersezione tra la caratteristica di $T_1$, per la $V_{GS1}$ che gli si assegna, e la caratteristica di $T_2$ per $V_{GS2} = 0$, ribaltata e traslata di $V_{DD}$ secondo la~\eqref{l23:eq:kvl-svuot}. Nell'intorno del punto di lavoro la curva di $T_2$ è quasi orizzontale: è esattamente la retta di carico di figura~\ref{l23:fig:retta-desiderata}, ottenuta senza alzare la tensione di alimentazione.
+
 \subsection{Il modello per piccoli segnali}
 
-Il transistor $T_1$ si rappresenta con il modello già noto, cioè il generatore $g_{m1} v_{gs1}$ in parallelo a $r_{o1}$. Per $T_2$ il ragionamento è il seguente. Il suo drain è collegato a $V_{DD}$, un generatore costante che non subisce perturbazioni: nel mondo dei piccoli segnali quel nodo è a massa. Anche $v_{gs2}$ è nulla, perché gate e source sono cortocircuitati, e quindi il generatore comandato di $T_2$ eroga corrente nulla. Rimane soltanto $r_{o2}$, che collega l'uscita a massa e si ritrova in parallelo a $r_{o1}$ (figura~\ref{l23:fig:ps-svuot}).
+Il transistor $T_1$ si rappresenta con il modello già noto (figura~\ref{l23:fig:ps-svuot}), cioè il generatore $g_{m1} v_{gs1}$ in parallelo a $r_{o1}$.
 
-\begin{osservazione}
-  La tensione $v_{gs2}$ è nulla per due motivi. Lo è perché il cortocircuito tra gate e source impone $V_{GS2} = 0$ in ogni istante; ma lo sarebbe anche se al posto del cortocircuito ci fosse un generatore di tensione costante, perché una tensione costante non ha componente di segnale. Questo secondo punto torna utile con il carico PMOS del paragrafo~\ref{l23:sec:carico-pmos}.
-\end{osservazione}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
@@ -355,6 +357,12 @@ Il transistor $T_1$ si rappresenta con il modello già noto, cioè il generatore
   \label{l23:fig:ps-svuot}
 \end{figure}
 
+Per $T_2$ il ragionamento è il seguente. Il suo drain è collegato a $V_{DD}$, un generatore costante che non subisce perturbazioni: nel mondo dei piccoli segnali quel nodo è a massa. Anche $v_{gs2}$ è nulla, perché gate e source sono cortocircuitati, e quindi il generatore comandato di $T_2$ eroga corrente nulla. Rimane soltanto $r_{o2}$, che collega l'uscita a massa e si ritrova in parallelo a $r_{o1}$ (figura~\ref{l23:fig:ps-svuot}).
+
+\begin{osservazione}
+  La tensione $v_{gs2}$ è nulla per due motivi. Lo è perché il cortocircuito tra gate e source impone $V_{GS2} = 0$ in ogni istante; ma lo sarebbe anche se al posto del cortocircuito ci fosse un generatore di tensione costante, perché una tensione costante non ha componente di segnale. Questo secondo punto torna utile con il carico PMOS del paragrafo~\ref{l23:sec:carico-pmos}.
+\end{osservazione}
+
 La corrente del generatore di $T_1$ esce dal nodo d'uscita e vi produce una tensione negativa, per cui
 \[
   \frac{v_{ds1}}{v_{in}} = -\frac{g_{m1} v_{gs1}\,(r_{o1}\pll r_{o2})}{v_{in}} ,
@@ -373,14 +381,9 @@ Ottenere due resistenze d'uscita uguali non è banale; il risultato~\eqref{l23:e
 
 \subsection{Il carico PMOS}\label{l23:sec:carico-pmos}
 
-Lo stesso risultato si ottiene usando come carico un PMOS (figura~\ref{l23:fig:carico-pmos}). Questa volta il transistor di carico è ad arricchimento, e una tensione di polarizzazione costante $V_{SG0} > \lvert V_t\rvert$ va applicata, altrimenti non scorrerebbe corrente. Le condizioni e le equazioni sono quelle di prima; la maglia che comprende il generatore e i due transistor è descritta da
-\begin{equation}
-  V_{DD} - V_{SD2} = V_{DS1} ,
-  \label{l23:eq:kvl-pmos}
-\end{equation}
-e il punto di lavoro è ancora l'intersezione tra la caratteristica di $T_1$ e quella di $T_2$, ribaltata e traslata di $V_{DD}$.
+Lo stesso risultato si ottiene usando come carico un PMOS (figura~\ref{l23:fig:carico-pmos}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -438,6 +441,13 @@ e il punto di lavoro è ancora l'intersezione tra la caratteristica di $T_1$ e q
   \label{l23:fig:carico-pmos}
 \end{figure}
 
+Questa volta il transistor di carico è ad arricchimento, e una tensione di polarizzazione costante $V_{SG0} > \lvert V_t\rvert$ va applicata, altrimenti non scorrerebbe corrente. Le condizioni e le equazioni sono quelle di prima; la maglia che comprende il generatore e i due transistor è descritta da
+\begin{equation}
+  V_{DD} - V_{SD2} = V_{DS1} ,
+  \label{l23:eq:kvl-pmos}
+\end{equation}
+e il punto di lavoro è ancora l'intersezione tra la caratteristica di $T_1$ e quella di $T_2$, ribaltata e traslata di $V_{DD}$.
+
 Nel modello per piccoli segnali il generatore di $T_1$ ha valore $g_{m1} v_{gs1}$ e, come prima, è in parallelo a $r_{o1}$. Il source di $T_2$ è collegato a un potenziale costante, e anche il suo gate lo è, attraverso il generatore $V_{SG0}$. Una costante, nel mondo dei piccoli segnali, è zero: dunque $v_{sg2} = 0$ e il generatore comandato di $T_2$ eroga corrente nulla. Ridisegnando il circuito si ritrova esattamente la figura~\ref{l23:fig:ps-svuot}\,(b), e il guadagno non cambia:
 \[
   A_v = -g_{m1}\,(r_{o1}\pll r_{o2}) ,
@@ -457,11 +467,7 @@ Nella~\eqref{l23:eq:av-carico-attivo} il punto di lavoro non compare in modo esp
 \end{equation}
 e per un NMOS l'espressione analoga è $I_D = k\Vov^2 (1 + V_{DS}/V_A)$. La tensione $V_A$ è la tensione di Early: prolungando i tratti di saturazione delle caratteristiche, questi si incontrano tutti nel punto $V_{DS} = -V_A$ dell'asse delle tensioni (figura~\ref{l23:fig:early}).
 
-\begin{nota}
-  Negli appunti la~\eqref{l23:eq:id-early} è scritta senza il quadrato sul termine $(V_{SG2}-\lvert V_t\rvert)$ e con una generica $V$ al posto di $V_{SD2}$. Il quadrato è necessario, e la formula di $1/r_o$ scritta subito dopo lo contiene.
-\end{nota}
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -483,6 +489,10 @@ e per un NMOS l'espressione analoga è $I_D = k\Vov^2 (1 + V_{DS}/V_A)$. La tens
   \caption{Effetto Early: le caratteristiche in saturazione hanno pendenza non nulla, e i loro prolungamenti convergono nel punto $-V_A$.}
   \label{l23:fig:early}
 \end{figure}
+
+\begin{nota}
+  Negli appunti la~\eqref{l23:eq:id-early} è scritta senza il quadrato sul termine $(V_{SG2}-\lvert V_t\rvert)$ e con una generica $V$ al posto di $V_{SD2}$. Il quadrato è necessario, e la formula di $1/r_o$ scritta subito dopo lo contiene.
+\end{nota}
 
 La resistenza d'uscita è l'inverso della pendenza della caratteristica nel punto di lavoro. Derivando l'espressione per l'NMOS rispetto a $V_{DS}$ si ottiene
 \begin{equation}
@@ -509,11 +519,9 @@ Entrambi i parametri dipendono quindi da $V_{GS0}$: $g_m$ linearmente, $r_o$ att
 
 \subsection{Il modello per piccoli segnali del PMOS}
 
-Il circuito di figura~\ref{l23:fig:sc-pmos}\,(a) è un source comune: il source è collegato a uno dei morsetti del generatore $V_{DD}$, cioè a un potenziale costante, mentre il drain varia in base alla corrente impressa dal transistor. La resistenza di carico è collegata tra drain e massa.
+Il circuito di figura~\ref{l23:fig:sc-pmos}\,(a) è un source comune: il source è collegato a uno dei morsetti del generatore $V_{DD}$, cioè a un potenziale costante, mentre il drain varia in base alla corrente impressa dal transistor.
 
-Nel modello per piccoli segnali il source va a massa, insieme al nodo $V_{DD}$ e al morsetto inferiore di $R_L$. Il generatore comandato eroga la corrente $g_m v_{sg}$, che esce dalla massa e va verso il nodo comune di drain. Poiché $v_{sg} = -v_{gs}$, un generatore che spinge verso l'alto una corrente $g_m v_{sg}$ è identico a uno che spinge verso il basso una corrente $g_m v_{gs}$; le resistenze sono componenti passivi e restano dove sono. Si ottiene così lo stesso circuito dell'NMOS (figura~\ref{l23:fig:sc-pmos}\,(c)): i modelli per piccoli segnali dell'NMOS e del PMOS coincidono.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -559,6 +567,10 @@ Nel modello per piccoli segnali il source va a massa, insieme al nodo $V_{DD}$ e
   \label{l23:fig:sc-pmos}
 \end{figure}
 
+La resistenza di carico è collegata tra drain e massa.
+
+Nel modello per piccoli segnali il source va a massa, insieme al nodo $V_{DD}$ e al morsetto inferiore di $R_L$. Il generatore comandato eroga la corrente $g_m v_{sg}$, che esce dalla massa e va verso il nodo comune di drain. Poiché $v_{sg} = -v_{gs}$, un generatore che spinge verso l'alto una corrente $g_m v_{sg}$ è identico a uno che spinge verso il basso una corrente $g_m v_{gs}$; le resistenze sono componenti passivi e restano dove sono. Si ottiene così lo stesso circuito dell'NMOS (figura~\ref{l23:fig:sc-pmos}\,(c)): i modelli per piccoli segnali dell'NMOS e del PMOS coincidono.
+
 C'è però un'attenzione da avere. Il generatore di segnale è normalmente riferito a massa e collegato al gate, e la tensione d'uscita si prende ai capi della resistenza, verso massa. La tensione di comando non è quindi applicata direttamente, ma si ottiene per differenza. Se la tensione d'ingresso sale di \SI{1}{\milli\volt}, la tensione source--gate scende di \SI{1}{\milli\volt}, perché il source è fisso; analogamente, se il nodo di drain sale, la tensione source--drain diminuisce, perché anche qui il source è fissato dal generatore esterno. In formule:
 \begin{equation}
   v_{sg} = -v_{in} \;\Longrightarrow\; v_{in} = v_{gs}, \qquad
@@ -592,7 +604,7 @@ Prima di calcolare il guadagno con la~\eqref{l23:eq:av-pmos}, o con qualunque fo
 
 Finora abbiamo detto che, per i segnali in continua, il circuito di gate si comporta come un circuito aperto. In realtà tra i terminali del transistor sono presenti tre capacità: $C_{GS}$ tra gate e source, $C_{GD}$ tra gate e drain e $C_{DS}$ tra drain e source. Il modello completo del transistor è quello di figura~\ref{l23:fig:capacita}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -634,9 +646,9 @@ Le capacità $C_{GD}$ e $C_{DS}$ finiscono per rallentare le commutazioni, un ar
 
 \subsection{La corrente di pilotaggio}
 
-Supponiamo di pilotare il transistor in commutazione, accendendolo e spegnendolo periodicamente con frequenza $f_0$. La tensione di gate passa da \SI{0}{\volt} a \SI{10}{\volt}: con una tensione di soglia di qualche volt, il transistor entra tranquillamente in conduzione. Quando è spento la resistenza tra drain e source è praticamente infinita, quando è acceso è bassa. Nei transitori, però, la corrente di gate deve caricare il condensatore $C_{GS}$: a ogni gradino di tensione corrisponde un picco di corrente, positivo all'accensione e negativo allo spegnimento (figura~\ref{l23:fig:pilotaggio}).
+Supponiamo di pilotare il transistor in commutazione, accendendolo e spegnendolo periodicamente con frequenza $f_0$. La tensione di gate passa da \SI{0}{\volt} a \SI{10}{\volt} (figura~\ref{l23:fig:pilotaggio}): con una tensione di soglia di qualche volt, il transistor entra tranquillamente in conduzione.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
@@ -663,6 +675,8 @@ Supponiamo di pilotare il transistor in commutazione, accendendolo e spegnendolo
   \caption{Tensione di pilotaggio del gate e corrente di gate: ogni fronte carica o scarica $C_{GS}$ e produce un picco di corrente.}
   \label{l23:fig:pilotaggio}
 \end{figure}
+
+Quando è spento la resistenza tra drain e source è praticamente infinita, quando è acceso è bassa. Nei transitori, però, la corrente di gate deve caricare il condensatore $C_{GS}$: a ogni gradino di tensione corrisponde un picco di corrente, positivo all'accensione e negativo allo spegnimento (figura~\ref{l23:fig:pilotaggio}).
 
 \begin{esempio}[stima della corrente di pilotaggio]\label{l23:es:pilotaggio}
   Sia $f_0 = \SI{100}{\kilo\hertz}$, cioè un periodo $T_0 = 1/f_0 = \SI{10}{\micro\second}$, e sia $C_{GS} = \SI{1}{\nano\farad}$. A ogni accensione il gate viene portato a \SI{10}{\volt} e la capacità accumula la carica

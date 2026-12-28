@@ -42,18 +42,11 @@ bande la parte più alta è a sinistra e quella più bassa a destra
 disegnato molto vicino alla banda di conduzione nel lato N e molto vicino alla
 banda di valenza nel lato P.
 
-Se la barretta viene chiusa in corto circuito, il potenziale $V_0$ non si
+Se la barretta viene chiusa in corto circuito (figura~\ref{sc:fig:4n-tre-schemi}a), il potenziale $V_0$ non si
 vede: è compensato dai potenziali di contatto tra il rame e il materiale P e
-tra il materiale N e il rame (figura~\ref{sc:fig:contatti}). Non succede niente,
-e non potrebbe essere altrimenti: una corrente dissipa, e per sostenerla serve
-una sorgente di energia che qui non c'è. La corrente è nulla.
+tra il materiale N e il rame (figura~\ref{sc:fig:contatti}).
 
-Le cose cambiano se nel circuito si inserisce un generatore, e il risultato è
-diverso a seconda della polarità: portare il silicio P a un potenziale più
-positivo del silicio N produce un effetto completamente diverso dal caso
-opposto (figura~\ref{sc:fig:4n-tre-schemi}).
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.8]
   % blocchetto P|N con terminali
@@ -96,6 +89,15 @@ casi danno risultati diversi.}
 \label{sc:fig:4n-tre-schemi}
 \end{figure}
 
+Non succede niente,
+e non potrebbe essere altrimenti: una corrente dissipa, e per sostenerla serve
+una sorgente di energia che qui non c'è. La corrente è nulla.
+
+Le cose cambiano se nel circuito si inserisce un generatore, e il risultato è
+diverso a seconda della polarità: portare il silicio P a un potenziale più
+positivo del silicio N produce un effetto completamente diverso dal caso
+opposto (figura~\ref{sc:fig:4n-tre-schemi}).
+
 \subsection{La vaschetta asimmetrica}
 
 Prima di disegnare i diagrammi a bande il professore ha ripreso l'analogia
@@ -103,19 +105,9 @@ gravitazionale della bottiglia (sezione~6.2): il livello di Fermi è come il
 livello dell'acqua, sulla quale agisce solo il potenziale gravitazionale.
 
 Si prende una vaschetta asimmetrica, con una parte profonda e una parte
-bassissima: da un lato un millimetro d'acqua, dall'altro mezzo metro. Senza
-energia dall'esterno il livello dell'acqua è lo stesso ovunque, a prescindere
-dalla profondità che c'è sotto, e l'asimmetria non si vede.
+bassissima: da un lato un millimetro d'acqua, dall'altro mezzo metro (figura~\ref{sc:fig:4n-vaschetta}).
 
-Se si inclina la vaschetta in modo da sollevare la parte profonda, tutta
-l'acqua che stava lì si riversa dall'altra parte: c'è uno spostamento di massa
-nella nuova direzione. Dopo un po' si raggiunge un nuovo equilibrio, ma se si
-continua ad aggiungere acqua da un lato e a toglierla dall'altro si ottiene un
-flusso continuo. Se invece la si inclina nell'altro verso, dalla parte che si
-solleva l'acqua era pochissima: esaurito un breve transitorio, il livello si
-sposta e da lì non scorre più niente.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.62]
   \def\interno{(0,2.4) -- (0,0) -- (1.4,0) -- (1.4,1.5) -- (3.2,1.5) -- (3.2,2.4)}
@@ -153,6 +145,18 @@ che possa scorrere.}
 \label{sc:fig:4n-vaschetta}
 \end{figure}
 
+Senza
+energia dall'esterno il livello dell'acqua è lo stesso ovunque, a prescindere
+dalla profondità che c'è sotto, e l'asimmetria non si vede.
+
+Se si inclina la vaschetta in modo da sollevare la parte profonda, tutta
+l'acqua che stava lì si riversa dall'altra parte: c'è uno spostamento di massa
+nella nuova direzione. Dopo un po' si raggiunge un nuovo equilibrio, ma se si
+continua ad aggiungere acqua da un lato e a toglierla dall'altro si ottiene un
+flusso continuo. Se invece la si inclina nell'altro verso, dalla parte che si
+solleva l'acqua era pochissima: esaurito un breve transitorio, il livello si
+sposta e da lì non scorre più niente.
+
 All'equilibrio tutto è bilanciato e le differenze tra i due lati restano
 nascoste; le asimmetrie vengono fuori quando si perturba il sistema. Lo stesso
 accade quando si polarizza la giunzione PN. Il professore ha precisato che il
@@ -172,42 +176,9 @@ Ai capi della giunzione c'è il potenziale interno $V_0$, con il positivo dal
 lato N (per ora va preso come atto di fede). Non è un potenziale esterno; nello
 schema completo ci sarebbero anche i potenziali di contatto rame--P e N--rame.
 Un generatore esterno in serie alla giunzione può sommarsi a $V_0$ oppure
-sottrarsi.
+sottrarsi (figura~\ref{sc:fig:4n-bande-pol}).
 
-\begin{itemize}
-  \item \textbf{Caso 1, polarizzazione inversa.} Il positivo del generatore è
-        collegato al lato N. Percorrendo la maglia si trova
-        $V_0+V_{\mathrm{ext}}$, e il dislivello tra le bande dei due lati, che
-        all'equilibrio era $qV_0$, si amplifica e diventa
-        $q(V_0+V_{\mathrm{ext}})$. Si parla di energie, non di potenziali,
-        per questo compare $q$.
-  \item \textbf{Caso 2, polarizzazione diretta.} Il positivo del generatore è
-        collegato al lato P. Nella maglia si trova $V_0-V_{\mathrm{ext}}$ e il
-        dislivello delle bande diventa $q(V_0-V_{\mathrm{ext}})$.
-\end{itemize}
-
-Completando il diagramma a bande compare una cosa difficile da accettare: il
-livello di Fermi non è più continuo. Nelle regioni neutre resta dov'era
-rispetto alle bande (vicino a $\Ev$ nel lato P, vicino a $\Ec$ nel lato N), ma
-tra i due lati c'è ora un dislivello, che vale proprio $qV_{\mathrm{ext}}$.
-Nel secondo caso il dislivello è capovolto, ma la sua ampiezza è sempre
-$qV_{\mathrm{ext}}$.
-
-\begin{definizione}[{Quasi-livelli di Fermi}]
-Con una sorgente esterna applicata non esiste più un unico livello di Fermi:
-si è sdoppiato in due \emph{quasi-livelli di Fermi}, uno per lato. Nel
-materiale neutro le cose vanno come all'equilibrio; il dislivello tra i due
-si manifesta nella regione di carica spaziale, dove si concentrano tutte le
-variazioni indotte dall'esterno, ed è sostenuto dal generatore. Si disegnano
-tratteggiati.
-\end{definizione}
-
-Il professore li ha aggiunti per completare il disegno, che si ritrova in
-qualunque testo sull'argomento. Il fatto che il livello non sia più uniforme
-corrisponde alla vaschetta inclinata: si sta sostenendo una situazione di non
-equilibrio.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
   % -------- schema circuitale: #1 = yshift, #2 = 1 se + su N, 0 se + su P
@@ -285,6 +256,39 @@ approssimati con segmenti, come fa il professore.}
 \label{sc:fig:4n-bande-pol}
 \end{figure}
 
+\begin{itemize}
+  \item \textbf{Caso 1, polarizzazione inversa.} Il positivo del generatore è
+        collegato al lato N. Percorrendo la maglia si trova
+        $V_0+V_{\mathrm{ext}}$, e il dislivello tra le bande dei due lati, che
+        all'equilibrio era $qV_0$, si amplifica e diventa
+        $q(V_0+V_{\mathrm{ext}})$. Si parla di energie, non di potenziali,
+        per questo compare $q$.
+  \item \textbf{Caso 2, polarizzazione diretta.} Il positivo del generatore è
+        collegato al lato P. Nella maglia si trova $V_0-V_{\mathrm{ext}}$ e il
+        dislivello delle bande diventa $q(V_0-V_{\mathrm{ext}})$.
+\end{itemize}
+
+Completando il diagramma a bande compare una cosa difficile da accettare: il
+livello di Fermi non è più continuo. Nelle regioni neutre resta dov'era
+rispetto alle bande (vicino a $\Ev$ nel lato P, vicino a $\Ec$ nel lato N), ma
+tra i due lati c'è ora un dislivello, che vale proprio $qV_{\mathrm{ext}}$.
+Nel secondo caso il dislivello è capovolto, ma la sua ampiezza è sempre
+$qV_{\mathrm{ext}}$.
+
+\begin{definizione}[{Quasi-livelli di Fermi}]
+Con una sorgente esterna applicata non esiste più un unico livello di Fermi:
+si è sdoppiato in due \emph{quasi-livelli di Fermi}, uno per lato. Nel
+materiale neutro le cose vanno come all'equilibrio; il dislivello tra i due
+si manifesta nella regione di carica spaziale, dove si concentrano tutte le
+variazioni indotte dall'esterno, ed è sostenuto dal generatore. Si disegnano
+tratteggiati.
+\end{definizione}
+
+Il professore li ha aggiunti per completare il disegno, che si ritrova in
+qualunque testo sull'argomento. Il fatto che il livello non sia più uniforme
+corrisponde alla vaschetta inclinata: si sta sostenendo una situazione di non
+equilibrio.
+
 \begin{osservazione}
 Il disegno è coerente con quello all'equilibrio. Se nelle regioni neutre
 $\EF$ sta a una distanza $\delta$ da $\Ev$ nel lato P e da $\Ec$ nel lato N,
@@ -306,7 +310,27 @@ $qV_{\mathrm{ext}}$ con verso opposto nei due casi.
 
 Al di là delle rappresentazioni, resta la sostanza. Per la tensione si fissa
 una convenzione: $V$ è positiva quando il lato P è positivo rispetto al lato
-N ($V=V_{PN}$).
+N ($V=V_{PN}$). La figura~\ref{sc:fig:4n-iv} mostra la corrente che si misura con
+questa convenzione, e i due casi che seguono spiegano da dove viene.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.2cm,axis lines=middle,
+  xmin=-2.2,xmax=1.5,ymin=-0.5,ymax=2.7,xtick=\empty,ytick=\empty,
+  xlabel={$V_{PN}$},ylabel={$I$},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.above origin)},anchor=south},
+  clip=false]
+  \addplot[curvaeq,very thick,domain=-2.1:1.2,samples=120]{0.02*(exp(4*x)-1)};
+  \node[etich,anchor=north] at (axis cs:-1.3,-0.08) {quasi nulla};
+  \node[etich,anchor=east,align=right] at (axis cs:-0.15,1.6) {cresce in modo\\esponenziale};
+\end{axis}
+\end{tikzpicture}
+\caption{Caratteristica corrente--tensione della giunzione: esponenziale per
+$V_{PN}>0$, quasi nulla per $V_{PN}<0$.}
+\label{sc:fig:4n-iv}
+\end{figure}
 
 \textbf{Polarizzazione inversa.} Applicando la tensione in questo verso si è
 aumentato il potenziale che rimanda indietro i portatori che diffondono: gli
@@ -340,25 +364,6 @@ polarizzazione inversa è quasi nulla. È il comportamento che si descrive con
 il diodo.
 \end{risultato}
 
-\begin{figure}[!htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=7.2cm,height=5.2cm,axis lines=middle,
-  xmin=-2.2,xmax=1.5,ymin=-0.5,ymax=2.7,xtick=\empty,ytick=\empty,
-  xlabel={$V_{PN}$},ylabel={$I$},
-  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
-  every axis y label/.style={at={(current axis.above origin)},anchor=south},
-  clip=false]
-  \addplot[curvaeq,very thick,domain=-2.1:1.2,samples=120]{0.02*(exp(4*x)-1)};
-  \node[etich,anchor=north] at (axis cs:-1.3,-0.08) {quasi nulla};
-  \node[etich,anchor=east,align=right] at (axis cs:-0.15,1.6) {cresce in modo\\esponenziale};
-\end{axis}
-\end{tikzpicture}
-\caption{Caratteristica corrente--tensione della giunzione: esponenziale per
-$V_{PN}>0$, quasi nulla per $V_{PN}<0$.}
-\label{sc:fig:4n-iv}
-\end{figure}
-
 % =====================================================================
 \section{Polarizzazione inversa}
 \label{sc:sec:4n-inversa}
@@ -369,10 +374,9 @@ Nel racconto intuitivo il professore ha tralasciato alcuni dettagli. Il primo:
 anche con la giunzione contropolarizzata un po' di corrente c'è. Non è zero
 ampere, è dell'ordine dei \unit{nA/cm^2}: piccola ma misurabile. A
 \qty{0}{V} la corrente è effettivamente zero, ma in polarizzazione inversa
-una piccola corrente scorre (figura~\ref{sc:fig:4n-i0}). Negli appunti la
-domanda è scritta in rosso: \emph{da dove viene questa $I$?}
+una piccola corrente scorre (figura~\ref{sc:fig:4n-i0}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,
@@ -392,6 +396,9 @@ domanda è scritta in rosso: \emph{da dove viene questa $I$?}
 polarizzazione inversa la corrente si assesta sul valore negativo $-I_0$.}
 \label{sc:fig:4n-i0}
 \end{figure}
+
+Negli appunti la
+domanda è scritta in rosso: \emph{da dove viene questa $I$?}
 
 Per rispondere si torna alla prima lezione sui semiconduttori. La vita di un
 elettrone libero è brevissima, microsecondi o meno. La concentrazione
@@ -418,29 +425,9 @@ elettrico, e rimandati dal campo nei rispettivi lati.
 
 Il potenziale è l'integrale del campo, ma vale anche il contrario: il campo è
 la derivata del potenziale. Se la tensione inversa ha aumentato il dislivello
-di potenziale, deve essere aumentato anche il campo elettrico.
+di potenziale, deve essere aumentato anche il campo elettrico (figura~\ref{sc:fig:4n-allargamento}).
 
-Il campo, però, è sostenuto da una carica spaziale fissata: nel lato P la
-densità è quella degli accettori, $-qN_A$, nel lato N quella dei donatori,
-$+qN_D$. La carica è la derivata del campo, quindi le pendenze del campo
-nei due lati sono fissate dai drogaggi. Non si può accumulare carica più
-densa: l'unico modo di avere più carica è scoprire altri ioni, svuotando dai
-portatori liberi un'altra porzione di materiale. Il triangolo del campo
-diventa quindi più profondo mantenendo le stesse pendenze, e la sua base si
-allarga (figura~\ref{sc:fig:4n-allargamento}).
-
-\begin{risultato}
-La polarizzazione inversa allarga la regione di carica spaziale. Per
-bilanciare un potenziale maggiore serve una carica più grande, e la si trova
-estendendo la regione svuotata verso l'esterno; lontano dalla giunzione il
-materiale torna neutro.
-\end{risultato}
-
-In questa regione non restano portatori liberi: elettroni e lacune generati
-termicamente vengono trasportati via subito dal campo, e nessuno resta a
-girare intorno all'atomo da cui è stato generato.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=1.12,yscale=0.95]
   \def\xpe{1.2}\def\xne{1.8}     % equilibrio
@@ -502,6 +489,26 @@ stessi livelli $-qN_A$ e $+qN_D$, ma i rettangoli si estendono verso l'esterno
 \label{sc:fig:4n-allargamento}
 \end{figure}
 
+Il campo, però, è sostenuto da una carica spaziale fissata: nel lato P la
+densità è quella degli accettori, $-qN_A$, nel lato N quella dei donatori,
+$+qN_D$. La carica è la derivata del campo, quindi le pendenze del campo
+nei due lati sono fissate dai drogaggi. Non si può accumulare carica più
+densa: l'unico modo di avere più carica è scoprire altri ioni, svuotando dai
+portatori liberi un'altra porzione di materiale. Il triangolo del campo
+diventa quindi più profondo mantenendo le stesse pendenze, e la sua base si
+allarga (figura~\ref{sc:fig:4n-allargamento}).
+
+\begin{risultato}
+La polarizzazione inversa allarga la regione di carica spaziale. Per
+bilanciare un potenziale maggiore serve una carica più grande, e la si trova
+estendendo la regione svuotata verso l'esterno; lontano dalla giunzione il
+materiale torna neutro.
+\end{risultato}
+
+In questa regione non restano portatori liberi: elettroni e lacune generati
+termicamente vengono trasportati via subito dal campo, e nessuno resta a
+girare intorno all'atomo da cui è stato generato.
+
 \begin{osservazione}
 Negli appunti il livello positivo della densità di carica è etichettato
 $N_B$: si tratta di $N_D$, la concentrazione dei donatori.
@@ -515,17 +522,9 @@ ordine} ma che servirà nel seguito: la larghezza della regione svuotata
 cambia con la tensione. All'aumentare della tensione inversa si scopre carica
 aggiuntiva, e più grande è la tensione più grande è la carica che si stabilisce
 ai capi della giunzione. Una carica accumulata che dipende da una tensione è,
-nel linguaggio dell'elettrotecnica, un condensatore.
+nel linguaggio dell'elettrotecnica, un condensatore (figura~\ref{sc:fig:4n-c0}).
 
-\begin{definizione}[{Capacità di transizione}]
-Nel diodo reale, oltre alla giunzione con il suo potere raddrizzante, c'è in
-parallelo una capacità $C_0$, detta \emph{capacità di transizione}. È legata
-alla giunzione ed è presente a prescindere dal fatto che scorra corrente:
-anche con la tensione applicata in inversa una carica si accumula ai capi
-della giunzione.
-\end{definizione}
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{circuitikz}[scale=0.9,transform shape]
   \draw (-1,1) to[short,o-*] (0,1) -- (0,2) to[D*] (3,2) -- (3,1)
@@ -536,6 +535,14 @@ della giunzione.
 $C_0$, presente anche quando la giunzione è polarizzata inversamente.}
 \label{sc:fig:4n-c0}
 \end{figure}
+
+\begin{definizione}[{Capacità di transizione}]
+Nel diodo reale, oltre alla giunzione con il suo potere raddrizzante, c'è in
+parallelo una capacità $C_0$, detta \emph{capacità di transizione}. È legata
+alla giunzione ed è presente a prescindere dal fatto che scorra corrente:
+anche con la tensione applicata in inversa una carica si accumula ai capi
+della giunzione.
+\end{definizione}
 
 Fino a qui si sono considerate condizioni statiche. Se ai capi di un diodo
 polarizzato inversamente si applica una tensione variabile, la carica ai capi
@@ -590,40 +597,9 @@ dove $V$ è la tensione applicata, positiva quando P è positivo rispetto a N.
 \end{risultato}
 
 Con la polarizzazione diretta si iniettano quindi elettroni nel lato P e
-lacune nel lato N, in quantità che dipende dalla tensione applicata. Quello
-che conta, a rigore, non è la concentrazione assoluta ma l'eccesso rispetto
-all'equilibrio:
-\begin{equation}
-  n_p'(0)=n_p(0)-n_{p0}=n_{p0}\left(e^{V/V_T}-1\right),\qquad
-  p_n'(0)=p_n(0)-p_{n0}=p_{n0}\left(e^{V/V_T}-1\right).
-\end{equation}
-Il professore ha detto che si tratta di un dettaglio e che il discorso si può
-seguire anche senza specificarlo. L'esponenziale $e^{V/V_T}$ della legge del
-diodo è l'eco proprio di questa quantità di portatori minoritari iniettati
-che compare alla giunzione per effetto della tensione applicata.
+lacune nel lato N, in quantità che dipende dalla tensione applicata (figura~\ref{sc:fig:4n-profili}).
 
-\begin{daverificare}
-Negli appunti le due relazioni sono scritte
-$n_p(0)=n_{p0}\,e^{V_0/V_T}-n_p$ e $p_n(0)=p_{n0}\,e^{V_0/V_T}-p_n$:
-mescolano la concentrazione totale e l'eccesso, e all'esponente sembra di
-leggere $V_0$ (la grafia non è chiara). Le righe con $n'$ e $p'$ sono
-cancellate. Dalla registrazione $V$ è la tensione esterna applicata,
-$n_p(0)=n_{p0}e^{V/V_T}$ e l'eccesso è $n_{p0}(e^{V/V_T}-1)$; analogamente per
-le lacune.
-\end{daverificare}
-
-Gli elettroni iniettati nel lato P hanno vita difficile: trovano moltissime
-lacune e si ricombinano rapidamente, ma intanto si muovono. Diffondono per una
-lunghezza di diffusione (figura~\ref{sc:fig:LN}) e lontano dalla giunzione la
-loro concentrazione tende al valore di equilibrio $n_{p0}$. Lo stesso fanno le
-lacune iniettate nel lato N. Gli elettroni diffondono verso le $x$ negative,
-le lacune verso le $x$ positive:
-\begin{equation}
-  n_p'(x)=\bigl(n_p(0)-n_{p0}\bigr)\,e^{x/L_N}\quad(x<0),\qquad
-  p_n'(x)=\bigl(p_n(0)-p_{n0}\bigr)\,e^{-x/L_P}\quad(x>0).
-\end{equation}
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=1.25,yscale=1.3]
   \def\npz{0.35}\def\npo{1.4}\def\pnz{0.55}\def\pno{2.2}
@@ -656,6 +632,39 @@ a $n_{p0}$ lontano da essa; a destra le lacune nel lato N, che decadono da
 $p_n(0)$ verso $p_{n0}$. Le frecce indicano il verso della diffusione.}
 \label{sc:fig:4n-profili}
 \end{figure}
+
+Quello
+che conta, a rigore, non è la concentrazione assoluta ma l'eccesso rispetto
+all'equilibrio:
+\begin{equation}
+  n_p'(0)=n_p(0)-n_{p0}=n_{p0}\left(e^{V/V_T}-1\right),\qquad
+  p_n'(0)=p_n(0)-p_{n0}=p_{n0}\left(e^{V/V_T}-1\right).
+\end{equation}
+Il professore ha detto che si tratta di un dettaglio e che il discorso si può
+seguire anche senza specificarlo. L'esponenziale $e^{V/V_T}$ della legge del
+diodo è l'eco proprio di questa quantità di portatori minoritari iniettati
+che compare alla giunzione per effetto della tensione applicata.
+
+\begin{daverificare}
+Negli appunti le due relazioni sono scritte
+$n_p(0)=n_{p0}\,e^{V_0/V_T}-n_p$ e $p_n(0)=p_{n0}\,e^{V_0/V_T}-p_n$:
+mescolano la concentrazione totale e l'eccesso, e all'esponente sembra di
+leggere $V_0$ (la grafia non è chiara). Le righe con $n'$ e $p'$ sono
+cancellate. Dalla registrazione $V$ è la tensione esterna applicata,
+$n_p(0)=n_{p0}e^{V/V_T}$ e l'eccesso è $n_{p0}(e^{V/V_T}-1)$; analogamente per
+le lacune.
+\end{daverificare}
+
+Gli elettroni iniettati nel lato P hanno vita difficile: trovano moltissime
+lacune e si ricombinano rapidamente, ma intanto si muovono. Diffondono per una
+lunghezza di diffusione (figura~\ref{sc:fig:LN}) e lontano dalla giunzione la
+loro concentrazione tende al valore di equilibrio $n_{p0}$. Lo stesso fanno le
+lacune iniettate nel lato N. Gli elettroni diffondono verso le $x$ negative,
+le lacune verso le $x$ positive:
+\begin{equation}
+  n_p'(x)=\bigl(n_p(0)-n_{p0}\bigr)\,e^{x/L_N}\quad(x<0),\qquad
+  p_n'(x)=\bigl(p_n(0)-p_{n0}\bigr)\,e^{-x/L_P}\quad(x>0).
+\end{equation}
 
 \subsection{Dalla diffusione alla legge del diodo}
 \label{sc:sec:4n-legge-diodo}
@@ -723,16 +732,9 @@ derivazioni rigorose di queste relazioni si fanno in corsi specialistici.
 
 Dentro $n_{p0}$ e $p_{n0}$, e quindi dentro $J_0$, è nascosto un termine
 $e^{-\Eg/\kT}$. È il più potente dei termini che compaiono in $J_0$ e dice che
-la corrente inversa dipende fortemente dalla temperatura. Se il diodo viene
-portato ad alta temperatura più portatori riescono a fare il salto, le
-concentrazioni crescono e $I_0$ aumenta; più grande è il gap, meno portatori
-ci sono.
+la corrente inversa dipende fortemente dalla temperatura (figura~\ref{sc:fig:4n-temperatura}).
 
-La caratteristica di conseguenza si sposta: a pari corrente, la tensione ai
-capi del diodo \emph{diminuisce} quando la temperatura aumenta
-(figura~\ref{sc:fig:4n-temperatura}).
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,
@@ -755,6 +757,15 @@ corrente la tensione sul diodo è minore.}
 \label{sc:fig:4n-temperatura}
 \end{figure}
 
+Se il diodo viene
+portato ad alta temperatura più portatori riescono a fare il salto, le
+concentrazioni crescono e $I_0$ aumenta; più grande è il gap, meno portatori
+ci sono.
+
+La caratteristica di conseguenza si sposta: a pari corrente, la tensione ai
+capi del diodo \emph{diminuisce} quando la temperatura aumenta
+(figura~\ref{sc:fig:4n-temperatura}).
+
 \begin{esempio}[Con i numeri della lezione]
 Se a temperatura ambiente l'approssimazione giusta per la tensione del diodo è
 \qty{0.6}{V}, portando il diodo a \qty{-40}{\celsius} si trovano
@@ -776,33 +787,9 @@ si corregge più volte. Negli appunti non c'è nessun numero.
 C'è un ultimo aspetto del diodo reale. In polarizzazione diretta, a sinistra
 della giunzione ci sono elettroni in eccesso e a destra lacune in eccesso:
 sono due cariche consistenti, di segno opposto, a una distanza di poche decine
-di nanometri l'una dall'altra, e interagiscono elettricamente. È la
-situazione di un condensatore, con
-\begin{equation}
-  C=\frac{\varepsilon A}{d}
-\end{equation}
-e $d$ piccolissima.
+di nanometri l'una dall'altra, e interagiscono elettricamente (figura~\ref{sc:fig:4n-modello-capacita}a).
 
-Perché ci sia una capacità la carica deve variare con la tensione. Se si
-cambia la corrente, cambia la tensione applicata alla giunzione e i profili
-dei minoritari si alzano con $e^{V/V_T}$: la carica accumulata non solo c'è,
-ma dipende dalla tensione o, che è lo stesso, dalla corrente che scorre (la
-corrente si ottiene proprio dalla derivata di queste concentrazioni).
-
-\begin{definizione}[{Capacità di diffusione}]
-La carica dei portatori minoritari iniettati ai lati della giunzione dà luogo
-alla \emph{capacità di diffusione} $C_D$. Non è costante, cresce con la
-corrente ed è molto più grande della capacità di transizione:
-$C_D\gg C_0$.
-\end{definizione}
-
-Se la corrente non c'è, come in polarizzazione inversa, domina $C_0$, che è
-sempre presente. In polarizzazione diretta, più corrente scorre e maggiore è
-la carica accumulata ai capi della giunzione. Nel riepilogo dopo la pausa il
-professore l'ha detto così: con un nanofarad in parallelo a un picofarad,
-comanda il nanofarad.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}[b]{0.56\textwidth}
 \centering
@@ -845,6 +832,32 @@ transizione $C_0$ e la capacità di diffusione $C_D(I)$, variabile con la
 corrente.}
 \label{sc:fig:4n-modello-capacita}
 \end{figure}
+
+È la
+situazione di un condensatore, con
+\begin{equation}
+  C=\frac{\varepsilon A}{d}
+\end{equation}
+e $d$ piccolissima.
+
+Perché ci sia una capacità la carica deve variare con la tensione. Se si
+cambia la corrente, cambia la tensione applicata alla giunzione e i profili
+dei minoritari si alzano con $e^{V/V_T}$: la carica accumulata non solo c'è,
+ma dipende dalla tensione o, che è lo stesso, dalla corrente che scorre (la
+corrente si ottiene proprio dalla derivata di queste concentrazioni).
+
+\begin{definizione}[{Capacità di diffusione}]
+La carica dei portatori minoritari iniettati ai lati della giunzione dà luogo
+alla \emph{capacità di diffusione} $C_D$. Non è costante, cresce con la
+corrente ed è molto più grande della capacità di transizione:
+$C_D\gg C_0$.
+\end{definizione}
+
+Se la corrente non c'è, come in polarizzazione inversa, domina $C_0$, che è
+sempre presente. In polarizzazione diretta, più corrente scorre e maggiore è
+la carica accumulata ai capi della giunzione. Nel riepilogo dopo la pausa il
+professore l'ha detto così: con un nanofarad in parallelo a un picofarad,
+comanda il nanofarad.
 
 \begin{daverificare}
 Nello schema degli appunti le due capacità in parallelo al diodo sembrano
@@ -896,7 +909,6 @@ l'espressione di $J_0$ in~\eqref{sc:eq:4n-diodo} è scritta in termini di
 diffusione dei minoritari. Le due descrizioni vanno riconciliate sul libro.
 \end{daverificare}
 
-
 % =====================================================================
 %  Lezione del 4 novembre - PARTE B: transitori, Schottky, luce
 % =====================================================================
@@ -914,30 +926,9 @@ capacità di diffusione $C_D$ descritta nella sezione~\ref{sc:sec:4n-cd}.
 \label{sc:sec:4n-rr}
 
 Il circuito è il più semplice possibile: un generatore, un diodo e una
-resistenza $R$ in serie (figura~\ref{sc:fig:4n-circuito-rr}). La tensione del
-generatore vale $V_1>0$ da abbastanza tempo, così che il transitorio di
-accensione per ora non interessa; a un certo istante la tensione passa a
-$-V_2$.
+resistenza $R$ in serie (figura~\ref{sc:fig:4n-circuito-rr}).
 
-Su due situazioni non ci sono dubbi. Finché la tensione resta $V_1$ il diodo
-conduce e, con il modello a tratti,
-\begin{equation}
-  I=\frac{V_1-V_\gamma}{R}.
-  \label{sc:eq:4n-If}
-\end{equation}
-Molto tempo dopo la commutazione la corrente è zero, perché il diodo è
-polarizzato in inversa. La domanda è cosa succede negli istanti subito
-successivi.
-
-In conduzione ai bordi della giunzione si era accumulata una carica di
-portatori minoritari: elettroni iniettati nel lato P e lacune iniettate nel
-lato N, con i profili della figura~\ref{sc:fig:4n-profili}. È la carica della
-capacità $C_D$. La relazione~\eqref{sc:eq:4n-iniezione} vale sempre: un attimo
-dopo la commutazione la tensione è negativa e la concentrazione ai bordi va
-praticamente a zero. Tutta la carica accumulata deve sparire, e per portarla
-via deve scorrere nel circuito una corrente \emph{negativa}.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{circuitikz}[scale=0.9,transform shape]
   % (a) circuito di prova
@@ -997,40 +988,22 @@ due gobbe che possono solo ricombinarsi.}
 \label{sc:fig:4n-circuito-rr}
 \end{figure}
 
-Nel diodo veramente reale ci sono anche una piccola resistenza e un po' di
-induttanza (figura~\ref{sc:fig:4n-circuito-rr}b). Anche se il generatore cambia
-la tensione istantaneamente, l'induttanza impedisce alla corrente di cambiare
-istantaneamente: il condensatore trattiene la carica e l'induttanza rallenta
-la variazione della corrente. Senza induttanza la corrente salterebbe subito
-al suo valore negativo massimo e poi decadrebbe; con l'induttanza scende con
-una pendenza finita, raggiunge un massimo negativo dopo un tempo breve e poi
-ha una coda (figura~\ref{sc:fig:4n-rr}).
+La tensione del
+generatore vale $V_1>0$ da abbastanza tempo, così che il transitorio di
+accensione per ora non interessa; a un certo istante la tensione passa a
+$-V_2$.
 
-L'area dell'impulso negativo è l'integrale di una corrente, quindi una
-carica:
+Su due situazioni non ci sono dubbi. Finché la tensione resta $V_1$ il diodo
+conduce e, con il modello a tratti,
 \begin{equation}
-  Q=\int i\,\dd t .
+  I=\frac{V_1-V_\gamma}{R}.
+  \label{sc:eq:4n-If}
 \end{equation}
-Finché la carica accumulata non è stata portata via tutta, nel circuito la
-corrente scorre al contrario. La quantità di carica dipende dalla corrente
-diretta da cui si è partiti: partendo da \qty{2}{A} invece che da \qty{1}{A}
-i portatori immagazzinati sono il doppio, e doppia è la carica da estrarre.
+Molto tempo dopo la commutazione la corrente è zero, perché il diodo è
+polarizzato in inversa. La domanda è cosa succede negli istanti subito
+successivi, e la risposta è nella figura~\ref{sc:fig:4n-rr}.
 
-Durante la scarica il circuito equivale a un generatore $-V_2$, una capacità
-carica e una resistenza. Il generatore cerca di far scorrere corrente nel
-verso inverso, la capacità è carica con il positivo dal lato P, e la corrente
-si esaurisce quando il condensatore si è scaricato del tutto.
-
-La coda ha una spiegazione precisa. Una parte dei portatori viene estratta
-dalla corrente: è la prima parte dell'impulso, quella forte. A forza di
-svuotare si arriva a una configurazione intermedia in cui ai bordi della
-giunzione la concentrazione è già zero, ma più lontano restano i portatori
-che stavano diffondendo e che non si riescono a richiamare: sono le due gobbe
-della figura~\ref{sc:fig:4n-circuito-rr}c. Questi possono solo ricombinarsi, e
-bisogna aspettare tempi dell'ordine dei microsecondi, oppure ridurre apposta
-la vita media dei portatori per smaltirli prima.
-
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=1.18,yscale=0.95]
   \def\IR{1.2}
@@ -1099,6 +1072,47 @@ tratteggiata è la carica $Q$ portata via.}
 \label{sc:fig:4n-rr}
 \end{figure}
 
+In conduzione ai bordi della giunzione si era accumulata una carica di
+portatori minoritari: elettroni iniettati nel lato P e lacune iniettate nel
+lato N, con i profili della figura~\ref{sc:fig:4n-profili}. È la carica della
+capacità $C_D$. La relazione~\eqref{sc:eq:4n-iniezione} vale sempre: un attimo
+dopo la commutazione la tensione è negativa e la concentrazione ai bordi va
+praticamente a zero. Tutta la carica accumulata deve sparire, e per portarla
+via deve scorrere nel circuito una corrente \emph{negativa}.
+
+Nel diodo veramente reale ci sono anche una piccola resistenza e un po' di
+induttanza (figura~\ref{sc:fig:4n-circuito-rr}b). Anche se il generatore cambia
+la tensione istantaneamente, l'induttanza impedisce alla corrente di cambiare
+istantaneamente: il condensatore trattiene la carica e l'induttanza rallenta
+la variazione della corrente. Senza induttanza la corrente salterebbe subito
+al suo valore negativo massimo e poi decadrebbe; con l'induttanza scende con
+una pendenza finita, raggiunge un massimo negativo dopo un tempo breve e poi
+ha una coda (figura~\ref{sc:fig:4n-rr}).
+
+L'area dell'impulso negativo è l'integrale di una corrente, quindi una
+carica:
+\begin{equation}
+  Q=\int i\,\dd t .
+\end{equation}
+Finché la carica accumulata non è stata portata via tutta, nel circuito la
+corrente scorre al contrario. La quantità di carica dipende dalla corrente
+diretta da cui si è partiti: partendo da \qty{2}{A} invece che da \qty{1}{A}
+i portatori immagazzinati sono il doppio, e doppia è la carica da estrarre.
+
+Durante la scarica il circuito equivale a un generatore $-V_2$, una capacità
+carica e una resistenza. Il generatore cerca di far scorrere corrente nel
+verso inverso, la capacità è carica con il positivo dal lato P, e la corrente
+si esaurisce quando il condensatore si è scaricato del tutto.
+
+La coda ha una spiegazione precisa. Una parte dei portatori viene estratta
+dalla corrente: è la prima parte dell'impulso, quella forte. A forza di
+svuotare si arriva a una configurazione intermedia in cui ai bordi della
+giunzione la concentrazione è già zero, ma più lontano restano i portatori
+che stavano diffondendo e che non si riescono a richiamare: sono le due gobbe
+della figura~\ref{sc:fig:4n-circuito-rr}c. Questi possono solo ricombinarsi, e
+bisogna aspettare tempi dell'ordine dei microsecondi, oppure ridurre apposta
+la vita media dei portatori per smaltirli prima.
+
 Il fenomeno conta perché nei circuiti che spengono il diodo \num{100000}
 volte al secondo questa carica va portata via \num{100000} volte al secondo.
 Se la carica è grande, a ogni commutazione corrisponde una corrente impulsiva
@@ -1166,11 +1180,9 @@ commutano rapidamente correnti.
 
 Non esistono solo diodi a giunzione PN. Uno dei più usati è il diodo
 \emph{Schottky}. Il suo simbolo ha la barra del catodo con i due ricci a
-«S» (figura~\ref{sc:fig:4n-simboli}). Lo Zener ha già una barra con i
-baffetti: i ricci a «S» servono a non confondere i due simboli, anche
-quando il disegno viene ribaltato.
+«S» (figura~\ref{sc:fig:4n-simboli}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{circuitikz}
   \draw (0,0) to[D] (2,0);
@@ -1185,21 +1197,14 @@ Il catodo è a destra.}
 \label{sc:fig:4n-simboli}
 \end{figure}
 
+Lo Zener ha già una barra con i
+baffetti: i ricci a «S» servono a non confondere i due simboli, anche
+quando il disegno viene ribaltato.
+
 L'asimmetria su cui si basa il potere raddrizzante, qui, nasce in un modo
-completamente diverso: da un \emph{contatto metallo--semiconduttore}. Il
-professore ha detto che non intende entrare nei dettagli. Il metallo, per
-emissione termoionica, riesce a mandare elettroni dall'altra parte; il
-semiconduttore non ha questa emissione e ne rimanda indietro molto pochi.
-All'equilibrio la regione svuotata sta tutta nel semiconduttore (di tipo N),
-mentre nel metallo la carica è concentrata in uno strato sottilissimo
-(figura~\ref{sc:fig:4n-schottky-struttura}). Anche tra metallo e semiconduttore
-nasce così un potenziale di contatto.
+completamente diverso: da un \emph{contatto metallo--semiconduttore} (figura~\ref{sc:fig:4n-schottky-struttura}).
 
-Questo potenziale di contatto si sbilancia facilmente portando il metallo
-positivo rispetto al semiconduttore; nel verso opposto no. È lo stesso
-comportamento raddrizzante della giunzione PN.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=1.1]
   % blocco
@@ -1224,6 +1229,19 @@ carica è uno strato sottilissimo. Le due aree sono uguali.}
 \label{sc:fig:4n-schottky-struttura}
 \end{figure}
 
+Il
+professore ha detto che non intende entrare nei dettagli. Il metallo, per
+emissione termoionica, riesce a mandare elettroni dall'altra parte; il
+semiconduttore non ha questa emissione e ne rimanda indietro molto pochi.
+All'equilibrio la regione svuotata sta tutta nel semiconduttore (di tipo N),
+mentre nel metallo la carica è concentrata in uno strato sottilissimo
+(figura~\ref{sc:fig:4n-schottky-struttura}). Anche tra metallo e semiconduttore
+nasce così un potenziale di contatto.
+
+Questo potenziale di contatto si sbilancia facilmente portando il metallo
+positivo rispetto al semiconduttore; nel verso opposto no. È lo stesso
+comportamento raddrizzante della giunzione PN.
+
 \begin{daverificare}
 Il verso dello scambio di elettroni non è chiaro. Nella registrazione è il
 metallo che manda elettroni nel semiconduttore; negli appunti lo strato
@@ -1241,16 +1259,7 @@ portatori minoritari, che sono pochi e lenti da smaltire, ma i portatori
 tantissimi. A parità di tensione applicata la corrente è più alta, e la curva
 cresce prima (figura~\ref{sc:fig:4n-iv-schottky}).
 
-Nel modello a tratti questo si traduce in una $V_\gamma$ più bassa. A
-seconda dei metalli usati si può arrivare a \qty{0.2}{V}; la scelta più
-frequente dà \qty{0.4}{V}, contro gli \qty{0.6}{V} della giunzione PN:
-\begin{equation}
-  V_{\gamma S}<V_{\gamma PN}.
-\end{equation}
-
-\begin{figure}[!htbp]
-\centering
-\begin{minipage}[b]{0.52\textwidth}
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=3.8,yscale=1.0]
   \draw[asse] (-0.85,0) -- (0.95,0) node[right]{$V$};
@@ -1270,31 +1279,18 @@ frequente dà \qty{0.4}{V}, contro gli \qty{0.6}{V} della giunzione PN:
   \node[etich,rosso,align=center] (ci) at (-0.45,-1.15) {corrente inversa maggiore};
   \draw[-{Stealth},rosso] (ci.north) -- (-0.45,-0.45);
 \end{tikzpicture}
-\captionof{figure}{Caratteristiche a confronto: lo Schottky (rosso) conduce
+\caption{Caratteristiche a confronto: lo Schottky (rosso) conduce
 a tensioni più basse, ma in inversa lascia passare una corrente maggiore del
 diodo a giunzione (blu). Il ramo inverso è esagerato per renderlo visibile.}
 \label{sc:fig:4n-iv-schottky}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.44\textwidth}
-\centering
-\begin{tikzpicture}[xscale=0.9,yscale=1.0]
-  \draw[asse] (0,0) -- (5.2,0) node[right]{$t$};
-  \draw[asse] (0,-1.0) -- (0,1.6) node[above]{$i$};
-  \draw[dotted,grigio] (1.8,-0.9) -- (1.8,1.3);
-  \draw[curvapol] (0,1) -- (1.8,1)
-     -- plot[domain=1.8:2.25,samples=30] (\x,{1-1.18*0.5*(1-cos(180*(\x-1.8)/0.45))})
-     -- plot[domain=2.25:4.8,samples=60] (\x,{-0.18*(1+(\x-2.25)/0.12)*ex(-(\x-2.25)/0.12)});
-  \node[etich,anchor=west] (c0) at (2.9,-0.65) {solo $C_0$};
-  \draw[-{Stealth}] (c0.west) to[bend left=20] (2.3,-0.2);
-  \node[etich,anchor=north] at (1.8,-1.0) {spegnimento};
-\end{tikzpicture}
-\vspace{11pt}
-\captionof{figure}{Spegnimento dello Schottky: la corrente va a zero
-rapidissimamente, con solo un piccolo guizzo negativo dovuto alla scarica di
-$C_0$. Il reverse recovery è molto basso.}
-\label{sc:fig:4n-rr-schottky}
-\end{minipage}
 \end{figure}
+
+Nel modello a tratti questo si traduce in una $V_\gamma$ più bassa. A
+seconda dei metalli usati si può arrivare a \qty{0.2}{V}; la scelta più
+frequente dà \qty{0.4}{V}, contro gli \qty{0.6}{V} della giunzione PN:
+\begin{equation}
+  V_{\gamma S}<V_{\gamma PN}.
+\end{equation}
 
 \subsection{Nessun reverse recovery}
 \label{sc:sec:4n-schottky-rr}
@@ -1307,7 +1303,28 @@ della giunzione: la capacità di diffusione $C_D$ dello Schottky è
 trascurabile e resta solo $C_0$, che è piccola.
 
 Quando si spegne uno Schottky la corrente va a zero rapidissimamente
-(figura~\ref{sc:fig:4n-rr-schottky}). Si scarica una capacità di picofarad: una
+(figura~\ref{sc:fig:4n-rr-schottky}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=0.9,yscale=1.0]
+  \draw[asse] (0,0) -- (5.2,0) node[right]{$t$};
+  \draw[asse] (0,-1.0) -- (0,1.6) node[above]{$i$};
+  \draw[dotted,grigio] (1.8,-0.9) -- (1.8,1.3);
+  \draw[curvapol] (0,1) -- (1.8,1)
+     -- plot[domain=1.8:2.25,samples=30] (\x,{1-1.18*0.5*(1-cos(180*(\x-1.8)/0.45))})
+     -- plot[domain=2.25:4.8,samples=60] (\x,{-0.18*(1+(\x-2.25)/0.12)*ex(-(\x-2.25)/0.12)});
+  \node[etich,anchor=west] (c0) at (2.9,-0.65) {solo $C_0$};
+  \draw[-{Stealth}] (c0.west) to[bend left=20] (2.3,-0.2);
+  \node[etich,anchor=north] at (1.8,-1.0) {spegnimento};
+\end{tikzpicture}
+\caption{Spegnimento dello Schottky: la corrente va a zero
+rapidissimamente, con solo un piccolo guizzo negativo dovuto alla scarica di
+$C_0$. Il reverse recovery è molto basso.}
+\label{sc:fig:4n-rr-schottky}
+\end{figure}
+
+Si scarica una capacità di picofarad: una
 corrente inversa c'è, ma è assolutamente trascurabile. Rispondendo a una
 domanda, il professore ha detto che lo Schottky si spegne in tempi
 dell'ordine dei nanosecondi.
@@ -1317,12 +1334,9 @@ diodi. Un tipo di transistor che si studierà a partire dalla lezione
 successiva contiene al suo interno un diodo a giunzione che fa parte del
 componente e non si può togliere. Per evitare che quel diodo vada in
 conduzione, e che poi abbia il suo transitorio di recovery, gli si mette
-spesso uno Schottky in parallelo (figura~\ref{sc:fig:4n-body}). Quando la
-tensione si inverte parte prima lo Schottky, a \qty{0.4}{V} invece che a
-\qty{0.6}{V}, e si prende lui la corrente; il diodo interno non entra in
-conduzione.
+spesso uno Schottky in parallelo (figura~\ref{sc:fig:4n-body}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{circuitikz}
   \node[nigfete,bodydiode] (M) at (0,0) {};
@@ -1343,6 +1357,11 @@ disegno è ricostruito dalla registrazione: negli appunti non c'è, e il simbolo
 del transistor verrà spiegato dalla lezione successiva.}
 \label{sc:fig:4n-body}
 \end{figure}
+
+Quando la
+tensione si inverte parte prima lo Schottky, a \qty{0.4}{V} invece che a
+\qty{0.6}{V}, e si prende lui la corrente; il diodo interno non entra in
+conduzione.
 
 \subsection{Limiti}
 
@@ -1406,19 +1425,9 @@ Finora gli elettroni in banda di conduzione venivano dall'agitazione termica
 del reticolo: la statistica di Fermi dice quanti elettroni, in un
 semiconduttore intrinseco, ricevono abbastanza energia per saltare dalla
 banda di valenza alla banda di conduzione. C'è un altro modo per generarli:
-far entrare luce nel materiale.
+far entrare luce nel materiale (figura~\ref{sc:fig:4n-fotone}).
 
-I fotoni sono radiazione elettromagnetica che trasporta energia. Quando un
-fotone incontra un elettrone l'interazione può non avvenire; se avviene, il
-fotone scompare e cede all'elettrone tutta la sua energia (negli appunti:
-\emph{il fotone muore e cede energia}). Un fotone da \qty{0.5}{eV} dà
-all'elettrone \qty{0.5}{eV} in più. Un fotone da \qty{2}{eV} gliene dà
-\qty{2}{eV}: l'elettrone, che era legato all'atomo, fa il salto ed entra in
-banda di conduzione. Ne bastava circa uno; un istante dopo l'elettrone è
-sceso al livello più basso disponibile della banda di conduzione
-(figura~\ref{sc:fig:4n-fotone}).
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1]
   \draw[asse] (-0.5,0) -- (-0.5,4.6) node[above]{$E$};
@@ -1445,6 +1454,16 @@ banda di conduzione.}
 \label{sc:fig:4n-fotone}
 \end{figure}
 
+I fotoni sono radiazione elettromagnetica che trasporta energia. Quando un
+fotone incontra un elettrone l'interazione può non avvenire; se avviene, il
+fotone scompare e cede all'elettrone tutta la sua energia (negli appunti:
+\emph{il fotone muore e cede energia}). Un fotone da \qty{0.5}{eV} dà
+all'elettrone \qty{0.5}{eV} in più. Un fotone da \qty{2}{eV} gliene dà
+\qty{2}{eV}: l'elettrone, che era legato all'atomo, fa il salto ed entra in
+banda di conduzione. Ne bastava circa uno; un istante dopo l'elettrone è
+sceso al livello più basso disponibile della banda di conduzione
+(figura~\ref{sc:fig:4n-fotone}).
+
 \begin{risultato}
 Con la luce si può alterare il numero di elettroni liberi in un
 semiconduttore.
@@ -1456,16 +1475,11 @@ Questo si sfrutta in due modi: i fotoconduttori e l'effetto fotovoltaico.
 
 Un blocchetto omogeneo di semiconduttore ha una certa concentrazione di
 elettroni liberi, e quindi una certa resistenza. Se lo si espone alla luce si
-generano altri elettroni liberi e la resistenza diminuisce (negli appunti:
+generano altri elettroni liberi e la resistenza diminuisce, come nella
+figura~\ref{sc:fig:4n-fotoconduttore} (negli appunti:
 $n\uparrow\ \Rightarrow\ R\downarrow$).
 
-Se il fotoconduttore è inserito in un circuito con un generatore e una
-resistenza, in presenza di luce la corrente nel circuito aumenta. Misurando
-la tensione ai capi del fotoconduttore si può comandare, per esempio, una
-pompa di irrigazione o un lampione stradale. È un'applicazione storica: i
-fotoconduttori si usano da molti decenni.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   \draw[thick,fill=grigio!15] (0,0) rectangle (1.4,2.0);
@@ -1485,6 +1499,12 @@ generatore e una resistenza, più luce significa più corrente.}
 \label{sc:fig:4n-fotoconduttore}
 \end{figure}
 
+Se il fotoconduttore è inserito in un circuito con un generatore e una
+resistenza, in presenza di luce la corrente nel circuito aumenta. Misurando
+la tensione ai capi del fotoconduttore si può comandare, per esempio, una
+pompa di irrigazione o un lampione stradale. È un'applicazione storica: i
+fotoconduttori si usano da molti decenni.
+
 \subsection{Effetto fotovoltaico}
 
 Un modo più recente di usare i portatori generati dalla luce è l'effetto
@@ -1496,15 +1516,9 @@ separi le cariche e renda possibile il passaggio in un verso e improbabile
 nell'altro.
 
 Nelle celle solari più usate oggi c'è una regione P molto spessa e una
-regione N molto sottile. La luce entra attraverso la regione N, che è così
-sottile che lì vengono generati pochi portatori; la generazione avviene
-nella regione P. Un fotone, a forza di attraversare materiale, prima o poi
-incontra un atomo, lo ionizza e fa saltare un elettrone in banda di
-conduzione. I fotoni sono moltissimi: in \qty{1}{W} di luce, con \qty{2}{eV}
-per fotone, ce ne sono tantissimi, perché \qty{2}{eV} convertiti in joule
-sono pochissimo.
+regione N molto sottile (figura~\ref{sc:fig:4n-cella}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   % (a) blocchetto
@@ -1558,6 +1572,14 @@ generatore.}
 \label{sc:fig:4n-cella}
 \end{figure}
 
+La luce entra attraverso la regione N, che è così
+sottile che lì vengono generati pochi portatori; la generazione avviene
+nella regione P. Un fotone, a forza di attraversare materiale, prima o poi
+incontra un atomo, lo ionizza e fa saltare un elettrone in banda di
+conduzione. I fotoni sono moltissimi: in \qty{1}{W} di luce, con \qty{2}{eV}
+per fotone, ce ne sono tantissimi, perché \qty{2}{eV} convertiti in joule
+sono pochissimo.
+
 L'elettrone generato nella regione P diffonde. Se raggiunge la giunzione
 viene accelerato dal campo elettrico e «rotola» nella regione N; molti
 elettroni vanno invece dall'altra parte e si perdono. A questo punto la
@@ -1606,28 +1628,7 @@ dove $I(\Phi)$ è la corrente legata al flusso luminoso $\Phi$ e la corrente
 $I$ è presa positiva quando esce dal terminale positivo.
 \end{risultato}
 
-A $V=0$ tutti i portatori generati seguono il percorso descritto sopra e si
-misura la \emph{corrente di corto circuito} $I(\Phi)$. Al crescere della
-tensione entra in gioco la corrente del diodo, che si oppone a quella
-fotogenerata sempre di più. Alla \emph{tensione di circuito aperto} $V_{oc}$
-le due correnti si bilanciano e $I=0$ (figura~\ref{sc:fig:4n-cella-iv}).
-
-\begin{daverificare}
-Nella registrazione la frase su quale corrente si opponga a quella
-fotogenerata è confusa: il professore parla di un processo legato alla
-conduzione \emph{per trasporto} che si oppone alle correnti \emph{di
-diffusione}, e subito dopo dice \emph{questa è una corrente di diffusione},
-senza che si capisca a quale delle due si riferisca. Qui si è parlato solo di
-corrente del diodo, cioè del termine $I_0(e^{V/V_T}-1)$.
-\end{daverificare}
-
-La potenza fornita è $P=VI$. In corto circuito $V=0$, quindi $P=0$; a
-circuito aperto $I=0$, quindi di nuovo $P=0$. Nelle regioni intermedie la
-potenza è positiva. Finché la corrente è costante la potenza cresce
-linearmente con la tensione, con una pendenza pari alla corrente. Arrivati al
-ginocchio, a un aumento di tensione corrisponde un calo della corrente, e la
-potenza ha un massimo alla \emph{tensione di massima potenza} $V_{MP}$, che
-individua le condizioni ottimali di funzionamento del pannello.
+La figura~\ref{sc:fig:4n-cella-iv} mostra la caratteristica e, sotto, la potenza.
 
 \begin{figure}[H]
 \centering
@@ -1670,6 +1671,29 @@ $P=VI$, nulla in corto circuito e a circuito aperto, con il massimo alla
 tensione $V_{MP}$, al ginocchio della caratteristica.}
 \label{sc:fig:4n-cella-iv}
 \end{figure}
+
+A $V=0$ tutti i portatori generati seguono il percorso descritto sopra e si
+misura la \emph{corrente di corto circuito} $I(\Phi)$. Al crescere della
+tensione entra in gioco la corrente del diodo, che si oppone a quella
+fotogenerata sempre di più. Alla \emph{tensione di circuito aperto} $V_{oc}$
+le due correnti si bilanciano e $I=0$ (figura~\ref{sc:fig:4n-cella-iv}).
+
+\begin{daverificare}
+Nella registrazione la frase su quale corrente si opponga a quella
+fotogenerata è confusa: il professore parla di un processo legato alla
+conduzione \emph{per trasporto} che si oppone alle correnti \emph{di
+diffusione}, e subito dopo dice \emph{questa è una corrente di diffusione},
+senza che si capisca a quale delle due si riferisca. Qui si è parlato solo di
+corrente del diodo, cioè del termine $I_0(e^{V/V_T}-1)$.
+\end{daverificare}
+
+La potenza fornita è $P=VI$. In corto circuito $V=0$, quindi $P=0$; a
+circuito aperto $I=0$, quindi di nuovo $P=0$. Nelle regioni intermedie la
+potenza è positiva. Finché la corrente è costante la potenza cresce
+linearmente con la tensione, con una pendenza pari alla corrente. Arrivati al
+ginocchio, a un aumento di tensione corrisponde un calo della corrente, e la
+potenza ha un massimo alla \emph{tensione di massima potenza} $V_{MP}$, che
+individua le condizioni ottimali di funzionamento del pannello.
 
 Il pannello è formato da un certo numero di celle collegate in serie, e
 ciascuna cella è un generatore.

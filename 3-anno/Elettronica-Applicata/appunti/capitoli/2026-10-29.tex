@@ -16,14 +16,9 @@
 
 \subsection{Legge di Ohm in un materiale omogeneo}
 
-Si parte da un blocchetto di materiale omogeneo collegato a un generatore. Vale
-la legge di Ohm, e la resistenza dipende dalla geometria attraverso la
-resistività~$\rho$:
-\begin{equation}
-  I=\frac{V}{R},\qquad R=\rho\,\frac{l}{S}.
-\end{equation}
+Si parte da un blocchetto di materiale omogeneo collegato a un generatore (figura~\ref{sc:fig:ohm}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{circuitikz}[scale=0.95,transform shape]
   % blocchetto in prospettiva
@@ -45,6 +40,13 @@ alimentato da un generatore. Il campo elettrico interno mette in moto le
 cariche.}
 \label{sc:fig:ohm}
 \end{figure}
+
+Vale
+la legge di Ohm, e la resistenza dipende dalla geometria attraverso la
+resistività~$\rho$:
+\begin{equation}
+  I=\frac{V}{R},\qquad R=\rho\,\frac{l}{S}.
+\end{equation}
 
 A livello microscopico la corrente è dovuta agli elettroni che si muovono sotto
 l'azione del campo elettrico. La densità di corrente è proporzionale alla
@@ -80,7 +82,7 @@ elettrico. Se in una regione del materiale gli elettroni sono più concentrati
 che altrove, si spostano dal punto in cui sono accumulati verso i punti in cui
 ce ne sono meno. Il moto è guidato dal \emph{gradiente di concentrazione}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.95]
   % particelle
@@ -127,18 +129,12 @@ Gran parte della corrente che scorre in un diodo è corrente di diffusione.
 Gli elettroni che diffondono non vanno avanti all'infinito: prima o poi
 incontrano un atomo che ha perso un elettrone e si ricombinano. Se si
 iniettano elettroni da un'interfaccia, la loro concentrazione cala con la
-distanza in modo esponenziale:
+distanza in modo esponenziale (figura~\ref{sc:fig:LN}):
 \begin{equation}
   n(x)=n(0)\,e^{-x/L_N}.
 \end{equation}
-La lunghezza $L_N$ si legge direttamente sul grafico. Per $x/L_N\to0$ vale
-$e^{-\varepsilon}\simeq1-\varepsilon$, quindi vicino all'interfaccia
-\begin{equation}
-  e^{-x/L_N}\simeq1-\frac{x}{L_N}:
-\end{equation}
-la tangente all'origine incontra l'asse delle $x$ proprio in $x=L_N$.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8.2cm,height=4.6cm,axis lines=left,
@@ -164,6 +160,13 @@ all'origine.}
 \label{sc:fig:LN}
 \end{figure}
 
+La lunghezza $L_N$ si legge direttamente sul grafico. Per $x/L_N\to0$ vale
+$e^{-\varepsilon}\simeq1-\varepsilon$, quindi vicino all'interfaccia
+\begin{equation}
+  e^{-x/L_N}\simeq1-\frac{x}{L_N}:
+\end{equation}
+la tangente all'origine incontra l'asse delle $x$ proprio in $x=L_N$.
+
 La lunghezza di diffusione dipende dal coefficiente di diffusione e dal tempo
 di vita~$\tau$ degli elettroni prima della ricombinazione:
 \begin{equation}
@@ -188,7 +191,7 @@ In un semiconduttore come il silicio ci sono elettroni legati debolmente agli
 atomi. Con un po' di energia termica alcuni si staccano e lasciano dietro di
 sé un posto vuoto.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1]
   \foreach \p/\e in {{(0,1.6)}/{(0.35,1.35)},{(1.6,1.4)}/{(1.15,1.4)},
@@ -215,11 +218,9 @@ elettrone che si allontana lascia un posto vuoto, la lacuna.}
 
 Quando un elettrone si stacca, l'atomo resta ionizzato. Se poi un elettrone di
 un atomo vicino si sposta per occupare quel posto, la carica positiva si trova
-sull'atomo da cui l'elettrone è partito. È come nel gioco del~15: si è mosso un
-solo elettrone verso sinistra, ma a un rivelatore abbastanza sensibile
-sembrerebbe che una carica positiva si sia spostata verso destra.
+sull'atomo da cui l'elettrone è partito (figura~\ref{sc:fig:quindici}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
   \foreach \row/\h in {0/1,1/2,2/3}{
@@ -247,6 +248,10 @@ dell'atomo a destra di quello ionizzato salta verso sinistra e lo neutralizza:
 la carica positiva sembra avanzare verso destra.}
 \label{sc:fig:quindici}
 \end{figure}
+
+È come nel gioco del~15: si è mosso un
+solo elettrone verso sinistra, ma a un rivelatore abbastanza sensibile
+sembrerebbe che una carica positiva si sia spostata verso destra.
 
 Queste cariche positive si chiamano \emph{lacune} (in inglese \emph{holes}).
 Il meccanismo è più macchinoso di quello degli elettroni: l'elettrone è
@@ -304,12 +309,9 @@ $\qty{1}{eV}=\qty{1.6e-19}{J}$.
 
 \subsection{Donatori: il fosforo}
 
-Il fosforo è nel quinto gruppo e ha cinque elettroni esterni. Messo al posto di
-un atomo di silicio, ne usa quattro per i legami covalenti con i vicini; il
-quinto resta senza legame, appeso. Per staccarlo basta un'energia circa venti
-volte più piccola di $\Eg$, dell'ordine di \qty{0.05}{eV}.
+Il fosforo è nel quinto gruppo e ha cinque elettroni esterni (figura~\ref{sc:fig:reticolo}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.92]
   \newcommand{\reticolo}[3]{% centro: #1, etichetta: #2, tipo: #3
@@ -332,19 +334,16 @@ volte più piccola di $\Eg$, dell'ordine di \qty{0.05}{eV}.
   \reticolo{(0,0)}{P}{%
     \node[elettrone,minimum size=2mm,fill=rosso] at (0.45,0.48) {};
     \draw[-{Stealth},rosso] (0.9,2.3) node[above,etich,rosso]{quinto elettrone, libero} -- (0.52,0.58);}
-  \reticolo{(6.2,0)}{B}{%
-    \fill[white] (0.75-0.12,-0.09-0.12) rectangle ++(0.24,0.24);
-    \node[lacuna,minimum size=2.2mm] at (0.75,-0.09) {};
-    \draw[-{Stealth},rosso] (0.9,2.3) node[above,etich,rosso]{legame incompleto: lacuna} -- (0.78,0.04);}
-  \node[etich] at (0,-2.2) {(a) atomo donatore};
-  \node[etich] at (6.2,-2.2) {(b) atomo accettore};
 \end{tikzpicture}
-\caption{Reticolo del silicio con un'impurezza. (a) Il fosforo usa quattro
-elettroni nei legami e il quinto resta libero. (b) Il boro ha solo tre
-elettroni: un legame resta incompleto e si genera una lacuna. Disegno
-semplificato a due dimensioni.}
+\caption{Reticolo del silicio con un atomo di fosforo, che usa quattro elettroni nei
+legami; il quinto resta libero. Disegno semplificato a due dimensioni.}
 \label{sc:fig:reticolo}
 \end{figure}
+
+Messo al posto di
+un atomo di silicio, ne usa quattro per i legami covalenti con i vicini; il
+quinto resta senza legame, appeso. Per staccarlo basta un'energia circa venti
+volte più piccola di $\Eg$, dell'ordine di \qty{0.05}{eV}.
 
 Il numero di elettroni che riescono a liberarsi dipende in modo esponenziale
 dal rapporto tra l'energia necessaria e l'energia termica:
@@ -408,7 +407,40 @@ intrinseco.
 Lo stesso discorso vale, a parti invertite, per gli elementi del terzo gruppo,
 come il boro. Il boro ha tre elettroni esterni: ne usa uno per ciascuno dei
 primi tre legami, mentre il quarto atomo di silicio vicino resta con un
-elettrone che non trova un compagno (figura~\ref{sc:fig:reticolo}b). Quel legame
+elettrone che non trova un compagno (figura~\ref{sc:fig:reticolo-b}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \newcommand{\reticolo}[3]{% centro: #1, etichetta: #2, tipo: #3
+    \begin{scope}[shift={#1}]
+      \foreach \y in {-1.3,0,1.3}
+        \draw[thick,grigio!70] (-1.85,\y) -- (1.85,\y);
+      \foreach \x in {-1.3,0,1.3}
+        \draw[thick,grigio!70] (\x,-1.85) -- (\x,1.85);
+      \foreach \x in {-1.3,0,1.3}\foreach \y in {-1.3,0,1.3}
+        \node[atomo,fill=white,draw=grigio] at (\x,\y) {\scriptsize Si};
+      \foreach \x in {-1.3,0}\foreach \y in {-1.3,0,1.3}{
+        \node[elettrone] at (\x+0.55,\y+0.09) {};
+        \node[elettrone] at (\x+0.75,\y-0.09) {};}
+      \foreach \x in {-1.3,0,1.3}\foreach \y in {-1.3,0}{
+        \node[elettrone] at (\x+0.09,\y+0.55) {};
+        \node[elettrone] at (\x-0.09,\y+0.75) {};}
+      \node[atomo,minimum size=8.5mm] at (0,0) {#2};
+      #3
+    \end{scope}}
+  \reticolo{(0,0)}{B}{%
+    \fill[white] (0.75-0.12,-0.09-0.12) rectangle ++(0.24,0.24);
+    \node[lacuna,minimum size=2.2mm] at (0.75,-0.09) {};
+    \draw[-{Stealth},rosso] (0.9,2.3) node[above,etich,rosso]{legame incompleto: lacuna} -- (0.78,0.04);}
+\end{tikzpicture}
+\caption{Reticolo del silicio con un atomo di boro. Il boro ha solo tre elettroni: un
+legame resta incompleto e si genera una lacuna. Disegno semplificato a due
+dimensioni.}
+\label{sc:fig:reticolo-b}
+\end{figure}
+
+Quel legame
 incompleto è una lacuna, che con il meccanismo a scatti visto prima può
 spostarsi da un atomo all'altro. Il boro, a cui manca un elettrone, la
 stabilizza volentieri: è un \emph{generatore di lacune}, cioè un

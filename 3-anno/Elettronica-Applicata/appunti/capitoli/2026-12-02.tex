@@ -28,9 +28,9 @@
 
 \subsection{Il circuito e le caratteristiche}
 
-La lezione del 26 novembre si era chiusa con lo schema della porta CMOS (figura~\ref{l1126:fig:cmos}), rimandandone lo studio. CMOS sta per \emph{complementary MOS}: il circuito contiene un MOS a canale P verso l'alimentazione e un MOS a canale N verso massa, con i gate collegati all'ingresso e i drain all'uscita (figura~\ref{l1202:fig:cmos}). È il classico circuito con carico attivo, in cui ciascun transistor fa da carico all'altro. Nei circuiti visti finora il carico era fisso, e la sua curva era una sola. Qui invece la tensione d'ingresso è anche la tensione di comando del carico, e la curva di carico cambia insieme a quella del transistor.
+La lezione del 26 novembre si era chiusa con lo schema della porta CMOS (figura~\ref{l1126:fig:cmos}), rimandandone lo studio. CMOS sta per \emph{complementary MOS}: il circuito contiene un MOS a canale P verso l'alimentazione e un MOS a canale N verso massa, con i gate collegati all'ingresso e i drain all'uscita (figura~\ref{l1202:fig:cmos}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (2,3.0) node[pmos](P){};
@@ -56,20 +56,11 @@ La lezione del 26 novembre si era chiusa con lo schema della porta CMOS (figura~
   \label{l1202:fig:cmos}
 \end{figure}
 
-Siamo nel mondo digitale. Come si è visto nella lezione del 26 novembre, le tensioni in gioco sono scelte in modo che i transistor passino dallo spegnimento al triodo, e la tensione d'ingresso assume due soli valori, bassa ($V_{in} = 0$) e alta ($V_{in} = V_{CC}$). La tensione applicata al gate seleziona la caratteristica di ciascun transistor.
+È il classico circuito con carico attivo, in cui ciascun transistor fa da carico all'altro. Nei circuiti visti finora il carico era fisso, e la sua curva era una sola. Qui invece la tensione d'ingresso è anche la tensione di comando del carico, e la curva di carico cambia insieme a quella del transistor.
 
-Per il transistor a canale N la tensione di comando è la stessa $V_{in}$. Con $V_{in} = 0$ il transistor è spento e la sua caratteristica coincide con l'asse delle tensioni; con $V_{in} = V_{CC}$ la caratteristica è quella con la corrente più alta.
+Siamo nel mondo digitale. Come si è visto nella lezione del 26 novembre, le tensioni in gioco sono scelte in modo che i transistor passino dallo spegnimento al triodo, e la tensione d'ingresso assume due soli valori, bassa ($V_{in} = 0$) e alta ($V_{in} = V_{CC}$). La tensione applicata al gate seleziona la caratteristica di ciascun transistor (figura~\ref{l1202:fig:carcmos}).
 
-Per il transistor a canale P conta la tensione $V_{SG} = V_{CC} - V_{in}$, perché il suo source è collegato all'alimentazione. Con $V_{in} = 0$ il transistor si trova applicata una $V_{SG}$ pari a $V_{CC}$, cioè è nella condizione di massima conduzione. Con $V_{in} = V_{CC}$ il gate ha lo stesso potenziale del source, $V_{SG} = 0$, e il transistor è spento (figura~\ref{l1202:fig:carcmos}\,(b)).
-
-I due transistor sono attraversati dalla stessa corrente. La maglia d'uscita lega le due tensioni:
-\begin{equation}
-  V_{DSN} = V_{CC} - V_{SDP} ,
-  \label{l1202:eq:maglia}
-\end{equation}
-dove $V_{DSN}$ è la tensione drain--source del canale N, che coincide con $V_{out}$, e $V_{SDP}$ la tensione source--drain del canale P. Con la~\eqref{l1202:eq:maglia} la caratteristica del transistor P si riporta nel piano del transistor N, dove parte da $V_{CC}$ e va verso sinistra: diventa la curva di carico del transistor N, e il punto di lavoro è l'intersezione tra le due curve selezionate dalla stessa $V_{in}$.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \pgfplotsset{
     cmos/.style={width=4.7cm, height=4.6cm, axis lines=left, xmin=0, xmax=5.9,
@@ -134,6 +125,17 @@ dove $V_{DSN}$ è la tensione drain--source del canale N, che coincide con $V_{o
   \label{l1202:fig:carcmos}
 \end{figure}
 
+Per il transistor a canale N la tensione di comando è la stessa $V_{in}$. Con $V_{in} = 0$ il transistor è spento e la sua caratteristica coincide con l'asse delle tensioni; con $V_{in} = V_{CC}$ la caratteristica è quella con la corrente più alta.
+
+Per il transistor a canale P conta la tensione $V_{SG} = V_{CC} - V_{in}$, perché il suo source è collegato all'alimentazione. Con $V_{in} = 0$ il transistor si trova applicata una $V_{SG}$ pari a $V_{CC}$, cioè è nella condizione di massima conduzione. Con $V_{in} = V_{CC}$ il gate ha lo stesso potenziale del source, $V_{SG} = 0$, e il transistor è spento (figura~\ref{l1202:fig:carcmos}\,(b)).
+
+I due transistor sono attraversati dalla stessa corrente. La maglia d'uscita lega le due tensioni:
+\begin{equation}
+  V_{DSN} = V_{CC} - V_{SDP} ,
+  \label{l1202:eq:maglia}
+\end{equation}
+dove $V_{DSN}$ è la tensione drain--source del canale N, che coincide con $V_{out}$, e $V_{SDP}$ la tensione source--drain del canale P. Con la~\eqref{l1202:eq:maglia} la caratteristica del transistor P si riporta nel piano del transistor N, dove parte da $V_{CC}$ e va verso sinistra: diventa la curva di carico del transistor N, e il punto di lavoro è l'intersezione tra le due curve selezionate dalla stessa $V_{in}$.
+
 Con $V_{in} = 0$ il transistor N è spento e il transistor P è al massimo della conduzione. Si è selezionata per P una curva a cui corrisponderebbe una corrente anche molto grande, ma l'intersezione è comunque a corrente nulla, perché il transistor N non lascia scorrere la corrente di drain, che è la stessa per tutti e due. Il punto di lavoro è $V_{DSN} = V_{CC}$, con corrente nulla.
 
 Con $V_{in} = V_{CC}$ accade il contrario. Il transistor N è acceso sulla sua curva più alta, mentre per il transistor P è selezionata la curva a corrente nulla. L'intersezione è nell'origine: $V_{DSN} = 0$, ancora con corrente nulla.
@@ -155,9 +157,9 @@ C'è però un problema. L'esperienza di tutti dice che un telefono o un computer
 
 La potenza si dissipa nel transitorio. I due punti di lavoro descrivono che cosa succede quando $V_{in}$ vale zero e quando vale $V_{CC}$, ma per passare da uno stato all'altro l'ingresso attraversa tutti i valori intermedi. A metà strada, con $V_{in} = V_{CC}/2$, anche il transistor P si trova applicata metà della tensione di alimentazione, ed entrambi sono accesi su curve intermedie (figura~\ref{l1202:fig:carcmos}\,(c)): il punto di lavoro ha una tensione diversa da zero e una corrente diversa da zero.
 
-Se si rappresentano le grandezze nel tempo si ottiene la figura~\ref{l1202:fig:transitorio}. L'ingresso passa da zero a $V_{CC}$ con un transitorio che nella realtà dura una frazione di nanosecondo, ma che conviene disegnare dilatato. Nello stesso intervallo $V_{DSN}$ scende da $V_{CC}$ a zero e $V_{SDP}$ sale da zero a $V_{CC}$. La corrente, e con essa la potenza, è nulla fino a un attimo prima che comincino le variazioni e torna nulla un attimo dopo; in mezzo ha un picco.
+Se si rappresentano le grandezze nel tempo si ottiene la figura~\ref{l1202:fig:transitorio}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=9cm, height=3.4cm, axis lines=left, xmin=0, xmax=4.2, ymin=0, ymax=6.2,
@@ -185,6 +187,8 @@ Se si rappresentano le grandezze nel tempo si ottiene la figura~\ref{l1202:fig:t
   \label{l1202:fig:transitorio}
 \end{figure}
 
+L'ingresso passa da zero a $V_{CC}$ con un transitorio che nella realtà dura una frazione di nanosecondo, ma che conviene disegnare dilatato. Nello stesso intervallo $V_{DSN}$ scende da $V_{CC}$ a zero e $V_{SDP}$ sale da zero a $V_{CC}$. La corrente, e con essa la potenza, è nulla fino a un attimo prima che comincino le variazioni e torna nulla un attimo dopo; in mezzo ha un picco.
+
 \begin{correzione}
   Negli appunti la curva di $V_{SDP}$ scende un po' sotto lo zero all'inizio della commutazione, mentre $V_{DSN}$ non supera mai $V_{CC}$. Per la~\eqref{l1202:eq:maglia} le due curve devono essere speculari, e nella figura sono state disegnate così. Negli appunti, inoltre, la curva verde è indicata come ``corrente'', mentre a lezione il professore ha parlato di potenza: con l'alimentazione costante le due grandezze hanno la stessa forma.
 \end{correzione}
@@ -199,9 +203,9 @@ Con l'invertitore CMOS si chiude la lunga storia dei transistor a effetto di cam
 
 \subsection{Simboli e grandezze}
 
-Il MOSFET non è l'unico transistor disponibile. Un altro tipo, popolarissimo in passato e oggi un po' meno, ma che trova ancora applicazione, è il \emph{transistor bipolare}, o BJT (\emph{bipolar junction transistor}). Il suo simbolo è quello di figura~\ref{l1202:fig:simboli}. L'equivalente del NMOS, il cui funzionamento si basa sugli elettroni, si chiama NPN; l'equivalente del PMOS si chiama PNP.
+Il MOSFET non è l'unico transistor disponibile. Un altro tipo, popolarissimo in passato e oggi un po' meno, ma che trova ancora applicazione, è il \emph{transistor bipolare}, o BJT (\emph{bipolar junction transistor}). Il suo simbolo è quello di figura~\ref{l1202:fig:simboli}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,0) node[npn](Q){};
@@ -221,6 +225,8 @@ Il MOSFET non è l'unico transistor disponibile. Un altro tipo, popolarissimo in
   \caption{Simboli del transistor bipolare NPN, con le tensioni e le correnti che si usano, e PNP. Tra parentesi gli elettrodi corrispondenti del MOSFET. Le frecce rosse delle tensioni puntano verso il morsetto positivo.}
   \label{l1202:fig:simboli}
 \end{figure}
+
+L'equivalente del NMOS, il cui funzionamento si basa sugli elettroni, si chiama NPN; l'equivalente del PMOS si chiama PNP.
 
 La freccetta indica l'elettrodo da cui vengono emessi gli elettroni. Nel MOSFET si chiamava source; qui, con non tanta fantasia, si chiama \emph{emettitore} (\emph{emitter}). L'elettrodo opposto si chiama \emph{collettore} (\emph{collector}), e corrisponde al drain: le due parole sono praticamente sinonimi. L'elettrodo di controllo si chiama \emph{base}, e funziona in maniera decisamente diversa dal gate. Si definiscono le stesse grandezze a cui siamo abituati: le tensioni $V_{BE}$, $V_{CE}$ e $V_{CB}$, e le tre correnti di emettitore, di collettore e di base.
 
@@ -246,13 +252,9 @@ Le sigle NPN e PNP ricordano il diodo, e in effetti nel transistor bipolare ci s
   A lezione il professore ha prima associato la polarizzazione inversa a una $V_{CB}$ negativa, e poi si è corretto: è $V_{BC}$ a essere negativa. La $V_{CB}$ è positiva, e proprio per questo polarizza inversamente la giunzione PN tra base e collettore. Negli appunti c'è già la versione corretta.
 \end{osservazione}
 
-Si consideri prima il caso in cui le due giunzioni sono lontane, cioè la base è lunga (figura~\ref{l1202:fig:baselunga}). Nello studio dei diodi (lezione del 4 novembre) si era visto che, con la giunzione polarizzata direttamente, i portatori minoritari iniettati al di là della giunzione hanno un profilo esponenziale. La concentrazione di elettroni al bordo della base dipende dalla tensione applicata,
-\begin{equation}
-  n_p(0) = n_{p0}\, e^{V_{BE}/V_T} ,
-\end{equation}
-e più grande è la tensione, più grande è la corrente. Gli elettroni diffondono nella base, incontrano le lacune e si ricombinano, finché a una certa distanza dalla giunzione la concentrazione torna al valore di equilibrio $n_{p0}$ e il materiale torna a essere un normale materiale P. Avvicinandosi alla giunzione base--collettore, polarizzata in inversa, la stessa legge impone una concentrazione praticamente nulla: un elettrone che arrivasse lì verrebbe subito portato via, nel collettore. Le due giunzioni però fanno ciascuna la sua vita, e un dispositivo così non serve a molto.
+Si consideri prima il caso in cui le due giunzioni sono lontane, cioè la base è lunga (figura~\ref{l1202:fig:baselunga}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1cm, y=1cm]
     \fill[regN] (0,2.2) rectangle (2.5,3.4);
@@ -281,9 +283,15 @@ e più grande è la tensione, più grande è la corrente. Gli elettroni diffondo
   \label{l1202:fig:baselunga}
 \end{figure}
 
-Le cose cambiano se lo spessore della base si riduce al punto che la condizione di concentrazione nulla imposta dalla giunzione inversa interviene prima che gli elettroni iniettati dall'emettitore si siano esauriti. Con la base corta (figura~\ref{l1202:fig:basecorta}) il profilo degli elettroni nella base, che si può rappresentare con buona approssimazione come rettilineo, va dal valore imposto dalla giunzione diretta a zero sulla giunzione inversa. L'area sotto la curva, cioè la carica di elettroni immagazzinata nella base, è ora molto più piccola, e quasi tutti gli elettroni che arrivano alla giunzione base--collettore vengono raccolti.
+Nello studio dei diodi (lezione del 4 novembre) si era visto che, con la giunzione polarizzata direttamente, i portatori minoritari iniettati al di là della giunzione hanno un profilo esponenziale. La concentrazione di elettroni al bordo della base dipende dalla tensione applicata,
+\begin{equation}
+  n_p(0) = n_{p0}\, e^{V_{BE}/V_T} ,
+\end{equation}
+e più grande è la tensione, più grande è la corrente. Gli elettroni diffondono nella base, incontrano le lacune e si ricombinano, finché a una certa distanza dalla giunzione la concentrazione torna al valore di equilibrio $n_{p0}$ e il materiale torna a essere un normale materiale P. Avvicinandosi alla giunzione base--collettore, polarizzata in inversa, la stessa legge impone una concentrazione praticamente nulla: un elettrone che arrivasse lì verrebbe subito portato via, nel collettore. Le due giunzioni però fanno ciascuna la sua vita, e un dispositivo così non serve a molto.
 
-\begin{figure}[htbp]
+Le cose cambiano se lo spessore della base si riduce al punto che la condizione di concentrazione nulla imposta dalla giunzione inversa interviene prima che gli elettroni iniettati dall'emettitore si siano esauriti. Con la base corta (figura~\ref{l1202:fig:basecorta}) il profilo degli elettroni nella base, che si può rappresentare con buona approssimazione come rettilineo, va dal valore imposto dalla giunzione diretta a zero sulla giunzione inversa.
+
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[x=1cm, y=1cm]
     % sezione
@@ -326,6 +334,8 @@ Le cose cambiano se lo spessore della base si riduce al punto che la condizione 
   \label{l1202:fig:basecorta}
 \end{figure}
 
+L'area sotto la curva, cioè la carica di elettroni immagazzinata nella base, è ora molto più piccola, e quasi tutti gli elettroni che arrivano alla giunzione base--collettore vengono raccolti.
+
 Il risultato è che i portatori continuano a essere immessi nella base, raggiungono la regione tra base e collettore dove il campo li porta via e finiscono nel collettore prima di riuscire a uscire dalla base. Si è messa una trappola a una distanza troppo breve perché gli elettroni possano ricombinarsi o raggiungere il contatto di base. In corrispondenza di una piccola corrente di base si trova così una corrente di emettitore molto grande, che in stragrande maggioranza non esce dalla base ma finisce nel collettore.
 
 \begin{correzione}
@@ -344,7 +354,22 @@ dove $\beta$ è il guadagno di corrente del transistor. Dalla~\eqref{l1202:eq:co
   I_E = (\beta+1)\, I_B .
   \label{l1202:eq:emettitore}
 \end{equation}
-Se nella base si inserisce un generatore di corrente che impone $I_B$ (figura~\ref{l1202:fig:modelli}\,(a)), si fissa anche la corrente di collettore, che, se il transistor è in questo regime di funzionamento, vale $\beta I_B$.
+Se nella base si inserisce un generatore di corrente che impone $I_B$ (figura~\ref{l1202:fig:comando}), si fissa anche la corrente di collettore, che, se il transistor è in questo regime di funzionamento, vale $\beta I_B$.
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) node[npn](Q){};
+    \draw (Q.C) to[short, i<={$I_C = \beta I_B$}] ++(0,0.8);
+    \draw (Q.B) -- ++(-1.0,0) coordinate(b);
+    \draw ($(b)+(0,-1.4)$) to[I, l=$I_B$] (b);
+    \path ($(b)+(0,-1.4)$) coordinate(bb);
+    \draw (bb) -- (Q.E |- bb) coordinate(e) -- (Q.E);
+    \draw (e) node[ground]{};
+  \end{circuitikz}
+  \caption{Il transistor bipolare comandato in corrente.}
+  \label{l1202:fig:comando}
+\end{figure}
 
 Il transistor bipolare, più che in tensione, è dunque controllato in corrente. Nel MOSFET si faceva tutto con la tensione, e la corrente di gate era nulla; qui si lavora con le correnti.
 
@@ -375,9 +400,9 @@ Il professore mostrerà un'altra volta l'andamento dei portatori quando il trans
 
 \subsection{Le caratteristiche d'uscita}
 
-Le caratteristiche d'uscita del bipolare hanno l'aspetto solito (figura~\ref{l1202:fig:uscita}): in ordinata la corrente di collettore $I_C$, in ascissa la tensione tra i due elettrodi di potenza, che stavolta è $V_{CE}$. Quando $V_{CE}$ è sufficientemente alta si trova una serie di rette parallele, ciascuna corrispondente a un preciso valore della corrente di base, a quota $\beta I_{B1}$, $\beta I_{B2}$, $\beta I_{B3}$. Nel MOS le curve erano selezionate dalla tensione, a quota $k(V_{GS}-V_t)^2$; qui il modo più semplice e immediato di comandare il transistor è tramite la corrente.
+Le caratteristiche d'uscita del bipolare hanno l'aspetto solito (figura~\ref{l1202:fig:uscita}): in ordinata la corrente di collettore $I_C$, in ascissa la tensione tra i due elettrodi di potenza, che stavolta è $V_{CE}$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[width=8.5cm, height=5.2cm, axis lines=left, xmin=0, xmax=10.5, ymin=0, ymax=4.3,
@@ -396,6 +421,8 @@ Le caratteristiche d'uscita del bipolare hanno l'aspetto solito (figura~\ref{l12
   \label{l1202:fig:uscita}
 \end{figure}
 
+Quando $V_{CE}$ è sufficientemente alta si trova una serie di rette parallele, ciascuna corrispondente a un preciso valore della corrente di base, a quota $\beta I_{B1}$, $\beta I_{B2}$, $\beta I_{B3}$. Nel MOS le curve erano selezionate dalla tensione, a quota $k(V_{GS}-V_t)^2$; qui il modo più semplice e immediato di comandare il transistor è tramite la corrente.
+
 C'è anche l'immancabile caratteristica del transistor spento, quella con $I_B = 0$: la corrente si mantiene nulla per qualunque valore della tensione, finché la tensione non innesca i fenomeni di rottura a valanga che si vedono in tutti i componenti di potenza. Nella regione di funzionamento tipica, con una tensione sufficientemente bassa, la caratteristica è sull'asse.
 
 Per mandare a zero la corrente di base basta $V_{BE} = 0$. Se si vuole semplificare il funzionamento del transistor con lo stesso modello usato per il diodo (la giunzione d'ingresso è una giunzione PN come quella del diodo), si dice che per ogni $V_{BE}$ minore di $V_\gamma$ la corrente è nulla. In realtà non va a zero, ma decresce esponenzialmente, con un decadimento estremamente rapido. Nei modelli per grandi segnali il circuito d'ingresso del bipolare è quindi un diodo: una $V_{BE}$ nulla lo blocca, e una $V_{BE}$ negativa a maggior ragione.
@@ -406,24 +433,11 @@ Per mandare a zero la corrente di base basta $V_{BE} = 0$. Se si vuole semplific
 
 \subsection{Il modello per grandi segnali}
 
-Nella regione in cui fa il generatore di corrente, il bipolare ne è un'ottima approssimazione. Il modello per grandi segnali è quello di figura~\ref{l1202:fig:modelli}\,(b): tra base ed emettitore un diodo, tra collettore ed emettitore un generatore di corrente controllato. Chi pilota il transistor vede il circuito di base come un diodo, e la corrente che fa scorrere in quel diodo determina, finché si resta in questa regione di funzionamento, la corrente di collettore, proporzionale a $I_B$ secondo il fattore $\beta$.
+Nella regione in cui fa il generatore di corrente, il bipolare ne è un'ottima approssimazione. Il modello per grandi segnali è quello di figura~\ref{l1202:fig:modelli}\,(a): tra base ed emettitore un diodo, tra collettore ed emettitore un generatore di corrente controllato.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.30\textwidth}
-    \centering
-    \begin{circuitikz}[scale=0.85, transform shape]
-      \draw (0,0) node[npn](Q){};
-      \draw (Q.C) to[short, i<={$I_C = \beta I_B$}] ++(0,0.8);
-      \draw (Q.B) -- ++(-1.0,0) coordinate(b);
-      \draw ($(b)+(0,-1.4)$) to[I, l=$I_B$] (b);
-      \path ($(b)+(0,-1.4)$) coordinate(bb);
-      \draw (bb) -- (Q.E |- bb) coordinate(e) -- (Q.E);
-      \draw (e) node[ground]{};
-    \end{circuitikz}
-    \caption{Comando in corrente.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.33\textwidth}
+  \begin{subfigure}[b]{0.42\textwidth}
     \centering
     \begin{circuitikz}[scale=0.85, transform shape]
       \draw (0,2.2) node[ocirc]{} node[left]{$B$} -- (0.8,2.2) to[D, i>^=$I_B$] (0.8,0);
@@ -434,7 +448,7 @@ Nella regione in cui fa il generatore di corrente, il bipolare ne è un'ottima a
     \end{circuitikz}
     \caption{Regione attiva.}
   \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.33\textwidth}
+  \begin{subfigure}[b]{0.42\textwidth}
     \centering
     \begin{circuitikz}[scale=0.85, transform shape]
       \draw (0,2.2) node[ocirc]{} node[left]{$B$} -- (0.8,2.2) to[D, i>^=$I_B$] (0.8,0);
@@ -445,15 +459,17 @@ Nella regione in cui fa il generatore di corrente, il bipolare ne è un'ottima a
     \end{circuitikz}
     \caption{Saturazione.}
   \end{subfigure}
-  \caption{Il transistor bipolare comandato in corrente e i suoi modelli per grandi segnali. In regione attiva il collettore è un generatore di corrente comandato, in saturazione un generatore di tensione $\Vsat$ con il positivo sul collettore. Nei calcoli il diodo base--emettitore si tratta come un generatore $V_\gamma$ quando conduce.}
+  \caption{I modelli del transistor bipolare per grandi segnali. In regione attiva il collettore è un generatore di corrente comandato, in saturazione un generatore di tensione $\Vsat$ con il positivo sul collettore. Nei calcoli il diodo base--emettitore si tratta come un generatore $V_\gamma$ quando conduce.}
   \label{l1202:fig:modelli}
 \end{figure}
 
+Chi pilota il transistor vede il circuito di base come un diodo, e la corrente che fa scorrere in quel diodo determina, finché si resta in questa regione di funzionamento, la corrente di collettore, proporzionale a $I_B$ secondo il fattore $\beta$.
+
 Il fattore $\beta$ dipende dalla geometria del transistor, da quanto è spesso lo strato di semiconduttore della base, e resta costante per parecchi ordini di grandezza della corrente. Solo se la corrente diventa molto piccola i portatori sono così pochi che si perdono per strada prima di arrivare al collettore, e il guadagno comincia a calare; ma devono essere davvero correnti piccolissime per osservare una deviazione dall'andamento lineale.
 
-La corrente di collettore si può allora rappresentare in due modi (figura~\ref{l1202:fig:trasferimento}). In funzione della tensione $V_{BE}$ ha l'andamento esponenziale del diodo; in funzione della corrente di base, cioè con la caratteristica di trasferimento in corrente, è una retta, ed è una regola ancora più semplice.
+La corrente di collettore si può allora rappresentare in due modi (figura~\ref{l1202:fig:trasferimento}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \pgfplotsset{tre/.style={width=5.0cm, height=4.4cm, axis lines=left, ymin=0,
       xtick=\empty, ytick=\empty, clip=false,
@@ -501,6 +517,8 @@ La corrente di collettore si può allora rappresentare in due modi (figura~\ref{
   \label{l1202:fig:trasferimento}
 \end{figure}
 
+In funzione della tensione $V_{BE}$ ha l'andamento esponenziale del diodo; in funzione della corrente di base, cioè con la caratteristica di trasferimento in corrente, è una retta, ed è una regola ancora più semplice.
+
 \begin{correzione}
   Negli appunti la curva di $I_C$ in funzione di $V_{BE}$ è indicata con $I_{B0}\,e^{V_{BE}/V_t}$, che è la corrente di base~\eqref{l1202:eq:ib}. Per la~\eqref{l1202:eq:beta} la corrente di collettore è $\beta$ volte più grande: $I_C = \beta I_{B0}\,e^{V_{BE}/V_T}$.
 \end{correzione}
@@ -536,18 +554,9 @@ Se nella base si impone una corrente maggiore di quella che il circuito esterno 
 \subsection{La retta di carico}
 \label{l1202:sec:retta}
 
-Si consideri il circuito di figura~\ref{l1202:fig:retta}\,(a), con l'alimentazione $V_{CC}$, la resistenza $R_C$ sul collettore e un generatore di corrente che impone $I_B$ nella base. La maglia di collettore dà
-\begin{equation}
-  V_{CE} = V_{CC} - R_C I_C ,
-  \label{l1202:eq:retta}
-\end{equation}
-che, come nel MOSFET, è una retta: interseca l'asse delle tensioni in $V_{CC}$ e quello delle correnti nella famosa
-\begin{equation}
-  \Isc = \frac{V_{CC}}{R_C} .
-\end{equation}
-Il punto di lavoro va cercato all'intersezione tra la retta di carico e la caratteristica selezionata da $I_B$.
+Si consideri il circuito di figura~\ref{l1202:fig:retta}\,(a), con l'alimentazione $V_{CC}$, la resistenza $R_C$ sul collettore e un generatore di corrente che impone $I_B$ nella base.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -587,6 +596,17 @@ Il punto di lavoro va cercato all'intersezione tra la retta di carico e la carat
   \label{l1202:fig:retta}
 \end{figure}
 
+La maglia di collettore dà
+\begin{equation}
+  V_{CE} = V_{CC} - R_C I_C ,
+  \label{l1202:eq:retta}
+\end{equation}
+che, come nel MOSFET, è una retta: interseca l'asse delle tensioni in $V_{CC}$ e quello delle correnti nella famosa
+\begin{equation}
+  \Isc = \frac{V_{CC}}{R_C} .
+\end{equation}
+Il punto di lavoro va cercato all'intersezione tra la retta di carico e la caratteristica selezionata da $I_B$.
+
 Se $I_B < \Isc/\beta$ si è nella regione attiva, dove il transistor fa il generatore di corrente: la caratteristica selezionata incontra davvero la retta nel suo tratto orizzontale, la corrente di collettore è $\beta I_B$ e
 \begin{equation}
   V_{CE} = V_{CC} - R_C\, \beta I_B .
@@ -617,7 +637,7 @@ un valore leggermente più piccolo di $\Isc$, perché l'intersezione non è sull
 
 Il primo esempio con i bipolari riguarda il circuito di figura~\ref{l1202:fig:esempio}\,(a), con la base polarizzata da un partitore.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.52\textwidth}
     \centering
@@ -759,7 +779,7 @@ Il vantaggio è che questo conto è così facile che lo può fare anche un sasso
 
 La scatoletta più semplice somma due bit $A$ e $B$ e ha due uscite: la somma $S$ (\emph{sum}) e il riporto $C$ (\emph{carry}). Si chiama \emph{mezzo sommatore} (\emph{half adder}), perché non prevede la possibilità di ricevere un riporto in ingresso. Se bisogna gestire anche quello, gli ingressi diventano tre, $A$, $B$ e il riporto $C_{n-1}$ generato dalla colonna precedente, e la scatoletta è il \emph{sommatore completo} (\emph{full adder}, figura~\ref{l1202:fig:blocchi}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \node[blocco, minimum width=2.4cm] (ha) at (0,0) {half adder};
@@ -809,7 +829,7 @@ Il riporto vale 1 solo se $A$ e $B$ valgono entrambi 1:
 \end{equation}
 cioè il riporto si genera con un AND. Nella logica RTL della lezione del 26 novembre la porta più vicina è la NAND, con i due transistor in serie collegati alle due linee d'ingresso (figura~\ref{l1202:fig:rtl}\,(a)).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.45\textwidth}
     \centering
@@ -854,9 +874,9 @@ La somma è un po' più complicata: vale 1 se $A$ vale 1 e $B$ vale 0, oppure se
   S = A\nega{B} + \nega{A}B .
   \label{l1202:eq:sha}
 \end{equation}
-La rete corrispondente si disegna a partire dai due conduttori collegati ai generatori di $A$ e di $B$ (figura~\ref{l1202:fig:ha}). Il primo termine è un AND: bisogna negare $B$ e portarlo a un ingresso, e portare $A$ senza negazione all'altro. Il secondo è un altro AND, dove arriva $A$ negato e $B$ diretto. Dei due termini si fa poi l'OR, non il NOR: con le porte RTL, come la NOR di figura~\ref{l1202:fig:rtl}\,(b), serve quindi un invertitore anche qui. Un terzo AND, collegato direttamente alle due linee, dà il riporto. Il circuito così ottenuto fa la somma di due bit.
+La rete corrispondente si disegna a partire dai due conduttori collegati ai generatori di $A$ e di $B$ (figura~\ref{l1202:fig:ha}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.9, transform shape]
     \draw (0,3.4) node[above]{$A$} -- (0,-1.6);
@@ -879,6 +899,8 @@ La rete corrispondente si disegna a partire dai due conduttori collegati ai gene
   \caption{Rete logica del mezzo sommatore: $S = A\nega{B} + \nega{A}B$ e $C = AB$. I pallini indicano i collegamenti alle linee d'ingresso; dove non c'è il pallino le linee si incrociano senza toccarsi.}
   \label{l1202:fig:ha}
 \end{figure}
+
+Il primo termine è un AND: bisogna negare $B$ e portarlo a un ingresso, e portare $A$ senza negazione all'altro. Il secondo è un altro AND, dove arriva $A$ negato e $B$ diretto. Dei due termini si fa poi l'OR, non il NOR: con le porte RTL, come la NOR di figura~\ref{l1202:fig:rtl}\,(b), serve quindi un invertitore anche qui. Un terzo AND, collegato direttamente alle due linee, dà il riporto. Il circuito così ottenuto fa la somma di due bit.
 
 \subsection{Il sommatore completo}
 
@@ -911,7 +933,7 @@ Ciascuna di queste tabelle si può rappresentare con una catena di AND, OR e NOT
 \end{equation}
 Servono tre linee d'ingresso e quattro AND a tre ingressi, che confluiscono in un OR a quattro ingressi (figura~\ref{l1202:fig:fa}); i dettagli, ha detto il professore, sono elementari.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (-0.4,4.0) node[above]{$A$} -- (-0.4,-2.9);
@@ -957,9 +979,9 @@ Si risparmia una porta logica, perché uno degli AND sparisce, e un altro non è
 
 \subsection{Il sommatore a 64 bit}
 
-Fin qui si sono sommati due soli bit. In un computer, dove le informazioni viaggiano su 64 bit, da qualche parte nel processore ci sono dei registri che contengono i due numeri, con i bit da $A_0$ ad $A_{63}$ e da $B_0$ a $B_{63}$. I bit $A_0$ e $B_0$ vanno a un mezzo sommatore, la cui somma è il bit $S_0$ del risultato e il cui riporto $C_0$ diventa un ingresso dello stadio successivo. Tutti gli altri stadi sono sommatori completi, perché ricevono tre ingressi: da ciascuno esce un bit del risultato e un riporto, che fa da ingresso al sommatore successivo e così via, finché si arriva al sessantaquattresimo, che riceve il riporto $C_{62}$ e dà la somma $S_{63}$ (figura~\ref{l1202:fig:ripple}).
+Fin qui si sono sommati due soli bit. In un computer, dove le informazioni viaggiano su 64 bit, da qualche parte nel processore ci sono dei registri che contengono i due numeri, con i bit da $A_0$ ad $A_{63}$ e da $B_0$ a $B_{63}$ (figura~\ref{l1202:fig:ripple}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1cm, y=1cm]
     \tikzset{blocco/.append style={minimum width=2cm}}
@@ -984,6 +1006,8 @@ Fin qui si sono sommati due soli bit. In un computer, dove le informazioni viagg
   \caption{Sommatore a 64 bit con propagazione del riporto: un mezzo sommatore (HA) sul bit 0 e sommatori completi (FA) sugli altri 63. Ogni riporto entra nello stadio a sinistra; l'ultimo, $C$, sarebbe il sessantacinquesimo bit del risultato.}
   \label{l1202:fig:ripple}
 \end{figure}
+
+I bit $A_0$ e $B_0$ vanno a un mezzo sommatore, la cui somma è il bit $S_0$ del risultato e il cui riporto $C_0$ diventa un ingresso dello stadio successivo. Tutti gli altri stadi sono sommatori completi, perché ricevono tre ingressi: da ciascuno esce un bit del risultato e un riporto, che fa da ingresso al sommatore successivo e così via, finché si arriva al sessantaquattresimo, che riceve il riporto $C_{62}$ e dà la somma $S_{63}$ (figura~\ref{l1202:fig:ripple}).
 
 L'ultimo stadio dà anche un riporto, che in realtà sarebbe il sessantacinquesimo bit. È una cosa normale: sommando due numeri di due cifre si può ottenere un risultato di tre cifre, come $50 + 51 = 101$. O ci si limita a sommare numeri a 63 bit, oppure bisogna gestire l'\emph{overflow}, cioè l'eccesso di un bit dovuto a questo riporto, e il processore deve fare altre operazioni per tenerne conto. In ogni caso, aggiungendo blocchetti si possono sommare numeri di qualunque lunghezza. In ciascun blocchetto ci sono i tre o quattro AND e gli OR visti sopra, una ventina di transistor: venti per sessantaquattro fa qualche migliaio di transistor per un registro capace di sommare numeri a 64 bit, che è un numero grandissimo per rappresentare le grandezze.
 
