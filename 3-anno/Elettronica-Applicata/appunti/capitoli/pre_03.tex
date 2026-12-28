@@ -42,7 +42,9 @@
   righe/.style={ycomb, thick, blu, mark=*, mark size=1.1pt},
 }
 
-Nei due capitoli precedenti i segnali erano tensioni costanti, sinusoidi, onde quadre o triangolari, e di ciascuno si seguiva l'andamento istante per istante. Un segnale si può descrivere anche in un altro modo, dicendo di quali sinusoidi è fatto. Il vantaggio si vede quando il segnale attraversa una rete, perché una rete lineare tratta ogni sinusoide per conto suo, senza badare alle altre.
+Nei due capitoli precedenti i segnali erano tensioni costanti, sinusoidi, onde quadre o triangolari, e di ciascuno si seguiva l'andamento istante per istante. Con un segnale qualunque questo modo di procedere non basta più, perché bisognerebbe rifare i conti da capo per ogni forma d'onda. La domanda di questo capitolo è come trovare l'uscita di una rete quando all'ingresso c'è un segnale qualsiasi.
+
+L'idea per rispondere è una sola e torna in ogni sezione. Si scompone il segnale in pezzi semplici, si trova la risposta della rete a ciascun pezzo e si sommano le risposte. Si può fare quando la rete è lineare, perché una rete lineare tratta ogni pezzo per conto suo, senza badare agli altri. I pezzi si possono scegliere in due modi. Se sono sinusoidi, ciascuna con la sua frequenza, si arriva alla serie e alla trasformata di Fourier (sezioni~\ref{p03:sec:serie} e~\ref{p03:sec:trasformata}). Se sono impulsi brevissimi, uno per ogni istante, si arriva alla delta di Dirac, alla risposta impulsiva e alla convoluzione (sezioni~\ref{p03:sec:delta}, \ref{p03:sec:rete} e~\ref{p03:sec:convoluzione}). Alla fine del capitolo le due strade si ricongiungono, perché descrivono la stessa rete, una in frequenza e l'altra nel tempo.
 
 \section{Che cos'è un segnale}
 \label{p03:sec:segnale}
@@ -50,7 +52,7 @@ Nei due capitoli precedenti i segnali erano tensioni costanti, sinusoidi, onde q
 
 Un \emph{segnale} è la variazione di una grandezza elettrica dovuta a una grandezza fisica esterna.%
 \footnote{Negli appunti la variazione è «dovuta ad un altro segnale fisico esterno», e la parola da definire compare anche nella definizione.}
-È ciò che esce dal trasduttore della figura~\ref{p01:fig:catena}. L'esempio più semplice è la sinusoide (figura~\ref{p03:fig:sinusoide}),
+È ciò che esce dal trasduttore della figura~\ref{p01:fig:catena}. L'esempio più semplice è la sinusoide (figura~\ref{p03:fig:sinusoide}), che è anche il primo dei pezzi con cui si costruiranno gli altri segnali,
 \begin{equation}
   x(t) = \cos(\omega t - \theta) = \cos\bigl(\omega(t-t_0)\bigr) ,
   \qquad \theta = \omega t_0 .
@@ -79,18 +81,20 @@ La formula di Eulero permette di scriverla come somma di due esponenziali,
 \end{equation}
 cioè di due vettori lunghi $\frac12$ che ruotano nel piano complesso alla stessa velocità, in versi opposti. In ogni istante le loro parti immaginarie si cancellano, e resta un numero reale. Il secondo vettore ruota con pulsazione $-\omega$, e questo è il significato delle frequenze negative che si incontrano negli spettri.
 
-Un segnale è \emph{periodico} se esiste un tempo $T_0$ tale che
+Una sinusoide si ripete sempre uguale. Lo fanno anche segnali di forma molto diversa, come l'onda quadra, e sono i primi che conviene provare a scomporre. Un segnale è \emph{periodico} se esiste un tempo $T_0$ tale che
 \begin{equation}
   x(t) = x(t+T_0) \qquad \text{per ogni } t .
 \end{equation}
 Al periodo $T_0$ corrispondono la frequenza $f_0 = 1/T_0$ e la pulsazione $\omega_0 = 2\pi f_0$.%
 \footnote{Negli appunti il periodo è indicato anche con $T$ e con $t_0$. Qui $T_0$ è sempre un periodo, $t_0$ un ritardo e $T$ la durata di un rettangolo.}
 
+La sinusoide di pulsazione $\omega_0$ ha periodo $T_0$. Anche quelle di pulsazione $2\omega_0$, $3\omega_0$ e così via tornano al punto di partenza dopo un tempo $T_0$, in cui compiono due, tre o più oscillazioni intere. Sommandole, con ampiezze qualsiasi, si ottiene quindi un segnale che si ripete ogni $T_0$. Resta da sapere se vale anche il contrario, cioè se ogni segnale di periodo $T_0$ si può ottenere in questo modo.
+
 \section{La serie di Fourier}
 \label{p03:sec:serie}
 % ==================================================================
 
-Un segnale periodico si può scrivere come somma di infiniti termini sinusoidali,%
+La risposta è sì. Un segnale periodico si può scrivere come somma di infiniti termini sinusoidali,%
 \footnote{Negli appunti questo vale per un segnale periodico «qualsiasi esso sia». In matematica servono alcune condizioni, che i segnali dei circuiti soddisfano sempre.}
 \begin{equation}
   x(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \bigl(a_n\cos\omega_n t + b_n\sen\omega_n t\bigr) ,
@@ -112,6 +116,8 @@ I coefficienti si ricavano dal segnale. Si moltiplica $x(t)$ per $\e^{-j\omega_n
   \label{p03:eq:coefficienti}
 \end{equation}
 \end{notabreve}
+
+Una volta scomposto, il segnale è descritto dall'elenco delle sue armoniche. L'onda quadra mostra come poche di esse bastino a ricostruirne la forma, il treno di impulsi come il loro peso dipenda dalla durata e dal periodo.
 
 \subsection{L'onda quadra}
 
@@ -143,7 +149,7 @@ e qui $a_0 = 0$, perché l'onda passa metà del periodo a $+A/2$ e metà a $-A/2
 
 \subsection{Il treno di impulsi}
 
-Una forma d'onda impulsiva è una successione di rettangoli di altezza $A_0$ e durata $\tau$, che si ripetono con periodo $T_0$ (figura~\ref{p03:fig:treno}). I coefficienti della sua serie sono
+L'onda quadra resta alta per metà esatta del periodo. Se la parte alta può durare un tempo qualunque, e quella bassa sta a zero, si ha una forma d'onda impulsiva, cioè una successione di rettangoli di altezza $A_0$ e durata $\tau$ che si ripetono con periodo $T_0$ (figura~\ref{p03:fig:treno}). I coefficienti della sua serie sono
 \begin{equation}
   d_n = A_0\,\frac{\tau}{T_0}\,\frac{\sen x}{x} , \qquad x = \frac{n\pi\tau}{T_0} .
   \label{p03:eq:treno}
@@ -248,7 +254,7 @@ I valori di $d_n$ sono disegnati con il loro segno. Se al loro posto si disegna 
 \label{p03:sec:trasformata}
 % ==================================================================
 
-Un segnale non periodico si può pensare come un segnale periodico con il periodo infinitamente lungo. Se nella figura~\ref{p03:fig:treno} si allontanano gli impulsi senza cambiarne la durata, le righe si avvicinano, perché la loro distanza è $\Delta f = 1/T_0$. Al limite $T_0\to\infty$ la distanza diventa infinitesima, le righe si uniscono in una curva continua e la somma sulle armoniche diventa un integrale sulla frequenza,%
+La serie vale solo per i segnali periodici, mentre un impulso isolato accade una volta sola. Il treno di impulsi suggerisce però come trattarlo. Un segnale non periodico si può pensare come un segnale periodico con il periodo infinitamente lungo. Se nella figura~\ref{p03:fig:treno} si allontanano gli impulsi senza cambiarne la durata, le righe si avvicinano, perché la loro distanza è $\Delta f = 1/T_0$. Al limite $T_0\to\infty$ la distanza diventa infinitesima, le righe si uniscono in una curva continua e la somma sulle armoniche diventa un integrale sulla frequenza,%
 \footnote{Negli appunti il passaggio è riassunto con $\Delta T \to \diff t$, e nell'antitrasformata l'integrale è in $\diff t$. A diventare infinitesimo è il passo in frequenza, mentre il periodo cresce all'infinito.}
 \begin{equation}
   \sum_n \;\longrightarrow\; \int , \qquad \Delta f \;\longrightarrow\; \diff f .
@@ -267,11 +273,14 @@ In generale $X(f)$ è complessa e si rappresenta con il modulo e la fase, $X(f) 
 
 \subsection{Le proprietà}
 
+Per conoscere lo spettro di un segnale non sempre serve calcolare l'integrale. Spesso il segnale si ottiene da un altro già noto, sommando, ritardando o moltiplicando, e basta sapere che cosa fanno queste operazioni allo spettro. Sono anche le operazioni che si incontrano in una rete, e per questo le stesse proprietà torneranno nella sezione~\ref{p03:sec:convoluzione}.
+
 La trasformata è \emph{lineare}, cioè per due costanti qualunque $a_1$ e $a_2$
 \begin{equation}
   \Fou{a_1x_1(t) + a_2x_2(t)} = a_1X_1(f) + a_2X_2(f) .
   \label{p03:eq:linearita}
 \end{equation}
+Si può quindi scomporre un segnale, trasformare i pezzi uno per uno e sommare i risultati.
 Le altre due proprietà riguardano le traslazioni, una nel tempo e una in frequenza,
 \begin{equation}
   \Fou{x(t-t_0)} = X(f)\,\e^{-j2\pi f t_0} ,
@@ -322,7 +331,7 @@ Lo spettro si sdoppia in due copie alte la metà, una intorno a $f_0$ e l'altra 
 
 \subsection{Il rettangolo}
 
-Il segnale $\rect(t/T)$ vale 1 per $|t|<T/2$ e 0 altrove. La sua trasformata (figura~\ref{p03:fig:rect}) è%
+Il primo segnale non periodico da trasformare è un solo impulso del treno, cioè un rettangolo. Centrato nell'origine e di altezza 1 si indica con $\rect(t/T)$, e vale 1 per $|t|<T/2$ e 0 altrove. La sua trasformata (figura~\ref{p03:fig:rect}) è%
 \footnote{Negli appunti c'è solo il grafico.}
 \begin{equation}
   X(f) = \int_{-T/2}^{T/2} \e^{-j2\pi f t}\,\diff t = \frac{\sen(\pi f T)}{\pi f} = T\sinc(fT) .
@@ -366,14 +375,14 @@ In $f=0$ vale $T$, cioè l'area del rettangolo, e si annulla in tutti gli altri 
 La somiglianza con il treno di impulsi non è un caso. Confrontando la~\eqref{p03:eq:coefficienti} con la~\eqref{p03:eq:trasformata} si vede che le righe di un segnale periodico sono i valori della trasformata di un solo periodo, letti alle frequenze $n/T_0$ e divisi per $T_0$. La curva tratteggiata della figura~\ref{p03:fig:durate} è, a meno di quel fattore, la trasformata del singolo impulso. La durata dell'impulso decide la forma della curva, il periodo decide in quali punti la si legge.
 \end{notabreve}
 
-Il prodotto $\rect(t/T)\cos\omega_0 t$ è un'oscillazione che dura soltanto un tempo $T$ (figura~\ref{p03:fig:burst}). Per la~\eqref{p03:eq:coseno} il suo spettro è
+Moltiplicare per un rettangolo significa anche ritagliare un tratto di un altro segnale. Il prodotto $\rect(t/T)\cos\omega_0 t$, per esempio, è un'oscillazione che dura soltanto un tempo $T$ (figura~\ref{p03:fig:burst}). Per la~\eqref{p03:eq:coseno} il suo spettro è
 \begin{equation}
   \Fou{\rect(t/T)\cos\omega_0 t} = \frac{T}{2}\Bigl[\sinc\bigl((f-f_0)T\bigr) + \sinc\bigl((f+f_0)T\bigr)\Bigr] ,
   \label{p03:eq:burst}
 \end{equation}
 cioè lo spettro del rettangolo portato in $\pm f_0$, con i lobi alti $T/2$.%
 \footnote{Negli appunti l'altezza dei lobi è indicata con $1/2$, che è il fattore davanti alla trasformata. Il valore in zero della trasformata è però $T$. Nello schizzo, inoltre, l'oscillazione finisce con una coda, mentre il rettangolo la interrompe di netto.}
-Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-f_0$. Tagliandola se ne aggiungono altre lì intorno, in una fascia che fra i primi zeri è larga $2/T$. Più breve è l'oscillazione, meno precisa è la sua frequenza.
+Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-f_0$. Tagliandola se ne aggiungono altre lì intorno, in una fascia che fra i primi zeri è larga $2/T$. Più breve è l'oscillazione, meno precisa è la sua frequenza. È la stessa regola trovata per gli impulsi, secondo cui un segnale che dura poco occupa molte frequenze.
 
 \begin{figure}[htbp]
   \centering
@@ -414,9 +423,15 @@ Una sinusoide senza inizio né fine avrebbe soltanto le due frequenze $f_0$ e $-
   \label{p03:fig:burst}
 \end{figure}
 
+% qui \needspace manderebbe a capo pagina lasciandone vuota meta'
+\let\needspaceorig\needspace
+\renewcommand{\needspace}[1]{}
 \section{Il gradino e la delta di Dirac}
+\let\needspace\needspaceorig
 \label{p03:sec:delta}
 % ==================================================================
+
+Se un impulso più breve ha uno spettro più largo, un impulso di durata nulla dovrebbe contenere tutte le frequenze. Sarebbe anche il pezzo più piccolo in cui scomporre un segnale istante per istante, e avrebbe nel tempo il ruolo che la sinusoide ha in frequenza. Per definirlo si parte da un segnale con un solo fronte, molto ripido.
 
 Il \emph{gradino di Heaviside} è il segnale che si accende in $t=0$ e resta acceso (figura~\ref{p03:fig:delta}\,(a)),
 \begin{equation}
@@ -489,7 +504,7 @@ Per questo la si disegna come una freccia, la cui altezza indica l'area (figura~
 \end{figure}
 
 \begin{notabreve}
-La delta si capisce meglio come limite. Si prenda un rettangolo di durata $\Delta\tau$ e altezza $1/\Delta\tau$, che ha area 1, e lo si restringa. L'altezza cresce, la durata si riduce e l'area non cambia. Nessun generatore produce una vera delta, ma un impulso molto più breve dei tempi con cui risponde il circuito ha quasi lo stesso effetto.
+La delta si capisce meglio come limite. Un gradino reale sale da 0 a 1 in un tempo $\Delta\tau$ piccolo ma non nullo. La sua derivata è un rettangolo di durata $\Delta\tau$ e altezza $1/\Delta\tau$, che ha area 1. Se il fronte diventa più ripido l'altezza cresce, la durata si riduce e l'area non cambia. Nessun generatore produce una vera delta, ma un impulso molto più breve dei tempi con cui risponde il circuito ha quasi lo stesso effetto.
 \end{notabreve}
 
 Se si moltiplica un segnale per una delta posta in $t_0$ e si integra, conta soltanto ciò che accade in quell'istante (figura~\ref{p03:fig:delta}\,(c)),
@@ -504,18 +519,207 @@ Usando l'esponenziale come segnale, si trova subito la trasformata della delta,
 \end{equation}
 Lo spettro è costante. Una delta contiene quindi tutte le frequenze, ciascuna nella stessa misura.
 
+\begin{notabreve}
+Si arriva allo stesso risultato restringendo il rettangolo. Per la~\eqref{p03:eq:rect} quello di durata $\Delta\tau$ e altezza $1/\Delta\tau$ ha spettro $\sinc(f\Delta\tau)$, che vale 1 in $f=0$ e si annulla per la prima volta in $1/\Delta\tau$. Quando $\Delta\tau$ tende a zero il primo zero si allontana all'infinito, e a qualunque frequenza lo spettro tende a 1.
+\end{notabreve}
+
+La delta ha così le due qualità che servono per studiare una rete. Per la~\eqref{p03:eq:campionamento} isola il valore di un segnale in un istante, quindi permette di scomporlo nel tempo. Per la~\eqref{p03:eq:Fdelta} contiene tutte le frequenze, quindi mette alla prova la rete su tutte in una volta sola.
+
+\section{Il segnale in una rete lineare}
+\label{p03:sec:rete}
+% ==================================================================
+
+Con la sinusoide e con la delta si può tornare alla domanda iniziale, che cosa succede a un segnale quando attraversa una rete. Da un amplificatore si vorrebbe
+\begin{equation}
+  y(t) = A\,x(t-t_0) ,
+  \label{p03:eq:ideale}
+\end{equation}
+cioè una copia ingrandita dell'ingresso, al più con un ritardo $t_0$. Nelle reti reali il guadagno dipende dalla frequenza e prende il nome di \emph{funzione di trasferimento}, $H(f)$. La stessa rete si può descrivere nel tempo con la \emph{risposta impulsiva} $h(t)$, l'uscita che si ottiene applicando all'ingresso una delta (figura~\ref{p03:fig:rete}). La prima descrizione corrisponde a scomporre il segnale in sinusoidi, la seconda a scomporlo in impulsi. Restano da trovare l'uscita a partire da $h(t)$ e il legame fra $h(t)$ e $H(f)$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,0) rectangle (2,1.9);
+      \node[font=\small] at (1,1.35) {$h(t)$};
+      \node[font=\small] at (1,0.55) {$H(f)$};
+      \draw (-1.5,1.5) node[ocirc]{} -- (0,1.5) (-1.5,0.4) node[ocirc]{} -- (0,0.4);
+      \draw (2,1.5) -- (3.5,1.5) node[ocirc]{} (2,0.4) -- (3.5,0.4) node[ocirc]{};
+      \node[font=\small, left] at (-1.55,0.95) {$x(t)$};
+      \node[font=\small, right] at (3.55,0.95) {$y(t)$};
+    \end{tikzpicture}
+    \caption{La rete e le sue due descrizioni.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5cm, height=2cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.6, ylabel={$X(f)$}, xlabel={$f$},
+        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:1.2,0)}}]
+        \addplot[segnale] coordinates {(-1.05,1) (1.05,1)};
+        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Lo spettro dell'ingresso se $x(t)=\delta(t)$.}
+  \end{subfigure}
+  \caption{Il segnale che attraversa una rete.}
+  \label{p03:fig:rete}
+\end{figure}
+
+\begin{notabreve}
+Per la prima delle~\eqref{p03:eq:traslazioni} l'amplificatore ideale ha $H(f) = A\,\e^{-j2\pi f t_0}$, con modulo costante e fase proporzionale alla frequenza. Se il modulo non è costante, le armoniche di un'onda quadra escono amplificate in misura diversa, e la loro somma non è più un'onda quadra.
+\end{notabreve}
+
+\subsection{Le due ipotesi}
+
+La risposta a una delta è utile se permette di risalire alla risposta a un segnale qualunque, e per questo servono due ipotesi. Si suppone che la rete sia \emph{lineare}, cioè che la risposta a una somma di ingressi sia la somma delle singole risposte. Nella figura~\ref{p03:fig:ipotesi}\,(a) tre rettangoli in ingresso danno ciascuno la propria uscita, e la rete fornisce la somma. Si suppone anche che sia \emph{tempo-invariante}, cioè che non cambi mentre il segnale la attraversa.%
+\footnote{Negli appunti è scritta soltanto l'ipotesi di linearità. Senza la seconda la risposta a una delta dipenderebbe dall'istante in cui la delta arriva, e non basterebbe conoscerne una sola.}
+Un ingresso ritardato di $t_0$ dà allora la stessa uscita, ritardata di $t_0$. Nella figura~\ref{p03:fig:ipotesi}\,(b) la delta $\delta(t)$ produce $h(t)$, e la delta $\delta(t-t_0)$ produce $h(t-t_0)$.%
+\footnote{Negli appunti sotto le due uscite è scritto $x(t)\delta(t)$ e $x(t)\delta(t-t_0)$, che sono espressioni dell'ingresso. La seconda freccia inoltre è più corta, mentre le due delta hanno la stessa area.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=6.4, ymin=0, ymax=1.45, ylabel={ingresso},
+        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
+        \addplot[segnale] coordinates {(0,0) (0,1) (0.6,1) (0.6,0) (0.6,0.85) (1.2,0.85) (1.2,0) (1.2,0.55) (1.8,0.55) (1.8,0) (6,0)};
+        \node[font=\scriptsize] at (axis cs:0.3,0.5) {$x_1$};
+        \node[font=\scriptsize] at (axis cs:0.9,0.42) {$x_2$};
+        \node[font=\scriptsize] at (axis cs:1.5,0.27) {$x_3$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=6.4, ymin=0, ymax=0.9, ylabel={uscita},
+        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
+        \addplot[segnale, domain=0:6] {gprova(x)-gprova(x-0.6)};
+        \addplot[segnale, domain=0:6] {0.85*(gprova(x-0.6)-gprova(x-1.2))};
+        \addplot[segnale, domain=0:6] {0.55*(gprova(x-1.2)-gprova(x-1.8))};
+        \addplot[uscita, domain=0:6] {gprova(x)-gprova(x-0.6)+0.85*(gprova(x-0.6)-gprova(x-1.2))+0.55*(gprova(x-1.2)-gprova(x-1.8))};
+        \node[font=\scriptsize, blu, below] at (axis cs:0.95,0) {$y_1$};
+        \node[font=\scriptsize, blu, below] at (axis cs:1.6,0) {$y_2$};
+        \node[font=\scriptsize, blu, below] at (axis cs:2.25,0) {$y_3$};
+        \node[font=\scriptsize, verde, anchor=west] at (axis cs:2.3,0.6) {$y_1+y_2+y_3$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La linearità.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=9.6, ymin=0, ymax=1.45, ylabel={ingresso},
+        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
+        \draw[freccia, blu] (axis cs:0.03,0) -- (axis cs:0.03,1);
+        \draw[freccia, blu] (axis cs:4.5,0) -- (axis cs:4.5,1);
+        \node[font=\scriptsize, right] at (axis cs:0.15,0.75) {$\delta(t)$};
+        \node[font=\scriptsize, right] at (axis cs:4.62,0.75) {$\delta(t-t_0)$};
+        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
+      \end{axis}
+      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=9.6, ymin=0, ymax=0.9, ylabel={uscita},
+        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
+        \addplot[uscita, domain=0:4.4] {hprova(x)};
+        \addplot[uscita, domain=4.5:9.1] {hprova(x-4.5)};
+        \node[font=\scriptsize, right] at (axis cs:1.2,0.5) {$h(t)$};
+        \node[font=\scriptsize, right] at (axis cs:5.7,0.5) {$h(t-t_0)$};
+        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{L'invarianza nel tempo.}
+  \end{subfigure}
+  \caption{Le due ipotesi sulla rete, con una risposta impulsiva di esempio.}
+  \label{p03:fig:ipotesi}
+\end{figure}
+
+\subsection{L'uscita per un ingresso qualunque}
+
+Le due ipotesi bastano per ricavare l'uscita con qualunque ingresso. Il procedimento è quello annunciato all'inizio del capitolo, con impulsi brevissimi al posto delle sinusoidi. Si scompone $x(t)$ in una sequenza di rettangoli di uguale larghezza $\Delta\tau$ (figura~\ref{p03:fig:scomposizione}\,(a)).%
+\footnote{Negli appunti i rettangoli sono «di ampiezza uguale». Uguale è la larghezza, mentre l'altezza segue il segnale. Subito dopo, l'espressione di $x(t)$ è rimasta in bianco.}
+L'$n$-esimo comincia in $\tau_n$, è alto $x_n = x(\tau_n)$ e ha area $A_n = x_n\,\Delta\tau$. Se $p(t)$ è il rettangolo largo $\Delta\tau$ e di area 1, si ha
+\begin{equation}
+  x(t) \simeq \sum_n A_n\,p(t-\tau_n) = \sum_n x(\tau_n)\,p(t-\tau_n)\,\Delta\tau .
+  \label{p03:eq:gradinata}
+\end{equation}
+
+Applicando alla rete il solo impulso $p(t)$, che è breve ma non è una delta, si ottiene una risposta «quasi impulsiva» $h'(t)$, molto vicina ad $h(t)$ (figura~\ref{p03:fig:scomposizione}\,(b)). L'apice serve solo a distinguerla e non indica una derivata.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[onda, width=5.8cm, height=3.4cm, xmin=0, xmax=8.2, ymin=0, ymax=1.55, ylabel={$x(t)$},
+        ylabel style={at={(axis cs:0,1.55)}}, xlabel style={at={(axis cs:8.2,0)}}]
+        \foreach \k in {0,...,12}{%
+          \pgfmathsetmacro\ta{0.6+0.5*\k}\pgfmathsetmacro\tb{\ta+0.5}%
+          \pgfmathsetmacro\al{0.3+0.95*exp(-((\ta-3.4)/1.45)^2)}%
+          \edef\disegna{\noexpand\draw[verde, fill=verde!10] (axis cs:\ta,0) rectangle (axis cs:\tb,\al);}\disegna}
+        \addplot[segnale, domain=0.3:7.7] {0.3+0.95*exp(-((x-3.4)/1.45)^2)};
+        \draw[thin] (axis cs:2.1,0) -- (axis cs:2.1,-0.1) node[below, font=\scriptsize, inner sep=1.5pt]{$\tau_n$};
+        \draw[{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}, thin] (axis cs:4.1,-0.1) -- node[below, font=\scriptsize, inner sep=2pt]{$\Delta\tau$} (axis cs:4.6,-0.1);
+      \end{axis}
+      \legenda{\voce{thick, blu}{$x(t)$}\quad \vocea{draw=verde, fill=verde!10}{rettangoli}}
+    \end{tikzpicture}
+    \caption{Il segnale scomposto in rettangoli.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotsset{resp/.style={onda, height=1.35cm, xmin=0, ymin=0, xlabel style={at={(rel axis cs:1,0)}},
+        ylabel style={at={(rel axis cs:0,1)}, anchor=south west}}}
+      \begin{axis}[resp, width=1.9cm, xmax=2.2, ymax=3, ylabel={$\delta(t)$}]
+        \draw[freccia, blu] (axis cs:0.02,0) -- (axis cs:0.02,2.5);
+      \end{axis}
+      \begin{axis}[resp, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h(t)$}]
+        \addplot[uscita, domain=0:4.7] {hprova(x)};
+      \end{axis}
+      \begin{axis}[resp, yshift=-2.5cm, width=1.9cm, xmax=2.2, ymax=3, ylabel={$p(t)$}]
+        \addplot[segnale] coordinates {(0,0) (0,2.5) (0.4,2.5) (0.4,0) (2,0)};
+        \node[font=\scriptsize, below] at (axis cs:0.4,0) {$\Delta\tau$};
+      \end{axis}
+      \begin{axis}[resp, yshift=-2.5cm, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h'(t)$}]
+        \addplot[inviluppo, domain=0:4.7] {hprova(x)};
+        \addplot[uscita, domain=0:4.7] {(gprova(x)-gprova(x-0.4))/0.4};
+      \end{axis}
+      \draw[asse] (2.4,0.55) -- (3.1,0.55);
+      \draw[asse] (2.4,-1.95) -- (3.1,-1.95);
+      \legenda{\voce{thick, blu}{ingresso}\quad \voce{very thick, verde}{risposta}\quad \voce{thin, grigio, dashed}{$h(t)$, per confronto}}
+    \end{tikzpicture}
+    \caption{La risposta impulsiva e quella «quasi impulsiva».}
+  \end{subfigure}
+  \caption{Dalla scomposizione dell'ingresso alla risposta. La curva tratteggiata è $h(t)$.}
+  \label{p03:fig:scomposizione}
+\end{figure}
+
+Per l'invarianza nel tempo ogni rettangolo dà la stessa $h'$, spostata in $\tau_n$. Per la linearità la si moltiplica per l'area $A_n$ e si sommano tutti i contributi,
+\begin{equation}
+  y(t) \simeq A_1h'(t-\tau_1) + A_2h'(t-\tau_2) + \dots + A_Nh'(t-\tau_N)
+       = \sum_{n=1}^{N} x(\tau_n)\,h'(t-\tau_n)\,\Delta\tau .
+  \label{p03:eq:somma}
+\end{equation}
+Restringendo i rettangoli la gradinata si confonde con il segnale, $p$ tende alla delta e $h'$ tende ad $h$. La larghezza $\Delta\tau$ diventa $\diff\tau$ e le due somme diventano integrali,
+\begin{equation}
+  x(t) = \int_{-\infty}^{+\infty} x(\tau)\,\delta(t-\tau)\,\diff\tau ,
+  \qquad
+  y(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t-\tau)\,\diff\tau .
+  \label{p03:eq:uscita}
+\end{equation}
+Il primo integrale dice che un segnale è una somma di delta, una per ogni istante $\tau$, ciascuna con il peso $x(\tau)$. Il secondo dice che l'uscita è la somma delle risposte a quelle delta, con gli stessi pesi. Basta quindi conoscere come la rete risponde a una sola delta per sapere come risponde a qualunque segnale.
+
 \section{La convoluzione}
 \label{p03:sec:convoluzione}
 % ==================================================================
 
-La \emph{convoluzione} di due segnali è
+L'integrale che dà l'uscita della rete nella~\eqref{p03:eq:uscita} è un'operazione fra due segnali, l'ingresso e la risposta impulsiva. Si chiama \emph{convoluzione} e si può fare con due segnali qualunque,
 \begin{equation}
   x_1(t) * x_2(t) = \int_{-\infty}^{+\infty} x_1(\tau)\,x_2(t-\tau)\,\diff\tau .
   \label{p03:eq:convoluzione}
 \end{equation}
 La variabile d'integrazione è $\tau$, e il tempo $t$ fa da parametro. Rispetto a $\tau$ la funzione $x_2(t-\tau)$ è il secondo segnale ribaltato e poi spostato di $t$. Per ogni valore di $t$ si moltiplicano le due curve, e l'area del prodotto è il valore della convoluzione in quell'istante.
 
-\textbf{Esempio.} Siano $x_1$ un rettangolo fra $-T/2$ e $T/2$ e $x_2$ una rampa che sale da 0 a 1 nel tempo $T$ (figura~\ref{p03:fig:convoluzione}).%
+\begin{notabreve}
+In una rete il ribaltamento ha un significato semplice. L'uscita nell'istante $t$ raccoglie gli effetti di ciò che è entrato in tutti gli istanti $\tau$ precedenti. Ciò che è entrato in $\tau$ agisce da un tempo $t-\tau$, quindi pesa per $h(t-\tau)$. Gli ingressi più recenti si trovano all'inizio della risposta impulsiva, quelli più lontani nella sua coda.
+\end{notabreve}
+
+\textbf{Esempio.} Il calcolo si segue bene con due segnali semplici. Siano $x_1$ un rettangolo fra $-T/2$ e $T/2$ e $x_2$ una rampa che sale da 0 a 1 nel tempo $T$ (figura~\ref{p03:fig:convoluzione}).%
 \footnote{Negli appunti durate e altezze non sono indicate. La scelta della stessa durata $T$ e di altezze pari a 1 è di chi scrive. Il quarto disegno porta la scritta $t=0$ al posto di $t=t_0$, e nel risultato la salita è molto più lunga della discesa, mentre con due durate uguali sono uguali anch'esse.}
 Per $t=0$ la rampa ribaltata sta fra $-T$ e 0. Al crescere di $t$ scorre verso destra ed entra nel rettangolo dalla parte sottile, per cui l'area comune cresce prima piano e poi in fretta. È massima in $t=T/2$, quando la rampa è tutta dentro, e vale $T/2$. Da lì in poi la rampa esce, ancora dalla parte sottile, e l'area diminuisce prima piano e poi in fretta, fino ad annullarsi in $t=3T/2$.
 
@@ -600,7 +804,9 @@ In formule, l'integrale va calcolato fra $-T/2$ e $t$ mentre la rampa entra nel 
 Il risultato dura $2T$, la somma delle due durate. È una regola generale, perché le due curve si toccano da quando il bordo anteriore dell'una raggiunge l'altra a quando il bordo posteriore la lascia.
 \end{notabreve}
 
-Passando alle trasformate la convoluzione diventa un prodotto, e il prodotto diventa una convoluzione,%
+\subsection{Dal tempo alla frequenza}
+
+Anche con due segnali così semplici l'area va ricalcolata per ogni istante, distinguendo i casi. Passando alle trasformate il calcolo si alleggerisce, perché la convoluzione diventa un prodotto, e il prodotto diventa una convoluzione,%
 \footnote{Usando $\omega$ al posto di $f$, nella seconda comparirebbe un fattore $1/(2\pi)$.}
 \begin{equation}
   \Fou{x_1(t)*x_2(t)} = X_1(f)\cdot X_2(f) ,
@@ -609,184 +815,16 @@ Passando alle trasformate la convoluzione diventa un prodotto, e il prodotto div
   \label{p03:eq:teoremi}
 \end{equation}
 
-\section{Il segnale in una rete lineare}
-\label{p03:sec:rete}
-% ==================================================================
-
-Che cosa succede a un segnale quando attraversa una rete? Da un amplificatore si vorrebbe
-\begin{equation}
-  y(t) = A\,x(t-t_0) ,
-  \label{p03:eq:ideale}
-\end{equation}
-cioè una copia ingrandita dell'ingresso, al più con un ritardo $t_0$. Nelle reti reali il guadagno dipende dalla frequenza e prende il nome di \emph{funzione di trasferimento}, $H(f)$. La stessa rete si può descrivere nel tempo con la \emph{risposta impulsiva} $h(t)$, l'uscita che si ottiene applicando all'ingresso una delta (figura~\ref{p03:fig:rete}).
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \draw[thick] (0,0) rectangle (2,1.9);
-      \node[font=\small] at (1,1.35) {$h(t)$};
-      \node[font=\small] at (1,0.55) {$H(f)$};
-      \draw (-1.5,1.5) node[ocirc]{} -- (0,1.5) (-1.5,0.4) node[ocirc]{} -- (0,0.4);
-      \draw (2,1.5) -- (3.5,1.5) node[ocirc]{} (2,0.4) -- (3.5,0.4) node[ocirc]{};
-      \node[font=\small, left] at (-1.55,0.95) {$x(t)$};
-      \node[font=\small, right] at (3.55,0.95) {$y(t)$};
-    \end{tikzpicture}
-    \caption{La rete e le sue due descrizioni.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[onda, width=5cm, height=2cm, xmin=-1.1, xmax=1.2, ymin=0, ymax=1.6, ylabel={$X(f)$}, xlabel={$f$},
-        ylabel style={at={(axis cs:0,1.6)}}, xlabel style={at={(axis cs:1.2,0)}}]
-        \addplot[segnale] coordinates {(-1.05,1) (1.05,1)};
-        \node[font=\scriptsize, above right, inner sep=2pt] at (axis cs:0,1) {1};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{Lo spettro dell'ingresso se $x(t)=\delta(t)$.}
-  \end{subfigure}
-  \caption{Il segnale che attraversa una rete.}
-  \label{p03:fig:rete}
-\end{figure}
-
 \begin{notabreve}
-Per la prima delle~\eqref{p03:eq:traslazioni} l'amplificatore ideale ha $H(f) = A\,\e^{-j2\pi f t_0}$, con modulo costante e fase proporzionale alla frequenza. Se il modulo non è costante, le armoniche di un'onda quadra escono amplificate in misura diversa, e la loro somma non è più un'onda quadra.
+La prima viene dalle proprietà della sezione~\ref{p03:sec:trasformata}. La convoluzione è una somma di copie di $x_2$, ciascuna in ritardo di $\tau$ e con il peso $x_1(\tau)$. Per la prima delle~\eqref{p03:eq:traslazioni} ogni copia ha trasformata $X_2(f)\,\e^{-j2\pi f\tau}$, e per la linearità le trasformate si sommano con gli stessi pesi,
+\[
+  \int_{-\infty}^{+\infty} x_1(\tau)\,X_2(f)\,\e^{-j2\pi f\tau}\,\diff\tau
+  = X_2(f)\int_{-\infty}^{+\infty} x_1(\tau)\,\e^{-j2\pi f\tau}\,\diff\tau = X_1(f)\,X_2(f) .
+\]
+Della seconda si è già visto un caso nella~\eqref{p03:eq:coseno}, dove il prodotto per un coseno porta lo spettro intorno a $f_0$ e a $-f_0$.
 \end{notabreve}
 
-\subsection{Le due ipotesi}
-
-Si suppone che la rete sia \emph{lineare}, cioè che la risposta a una somma di ingressi sia la somma delle singole risposte. Nella figura~\ref{p03:fig:ipotesi}\,(a) tre rettangoli in ingresso danno ciascuno la propria uscita, e la rete fornisce la somma. Si suppone anche che sia \emph{tempo-invariante}, cioè che non cambi mentre il segnale la attraversa.%
-\footnote{Negli appunti è scritta soltanto l'ipotesi di linearità. Senza la seconda la risposta a una delta dipenderebbe dall'istante in cui la delta arriva, e l'uscita non sarebbe una convoluzione.}
-Un ingresso ritardato di $t_0$ dà allora la stessa uscita, ritardata di $t_0$. Nella figura~\ref{p03:fig:ipotesi}\,(b) la delta $\delta(t)$ produce $h(t)$, e la delta $\delta(t-t_0)$ produce $h(t-t_0)$.%
-\footnote{Negli appunti sotto le due uscite è scritto $x(t)\delta(t)$ e $x(t)\delta(t-t_0)$, che sono espressioni dell'ingresso. La seconda freccia inoltre è più corta, mentre le due delta hanno la stessa area.}
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=6.4, ymin=0, ymax=1.45, ylabel={ingresso},
-        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
-        \addplot[segnale] coordinates {(0,0) (0,1) (0.6,1) (0.6,0) (0.6,0.85) (1.2,0.85) (1.2,0) (1.2,0.55) (1.8,0.55) (1.8,0) (6,0)};
-        \node[font=\scriptsize] at (axis cs:0.3,0.5) {$x_1$};
-        \node[font=\scriptsize] at (axis cs:0.9,0.42) {$x_2$};
-        \node[font=\scriptsize] at (axis cs:1.5,0.27) {$x_3$};
-      \end{axis}
-      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=6.4, ymin=0, ymax=0.9, ylabel={uscita},
-        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:6.4,0)}}]
-        \addplot[segnale, domain=0:6] {gprova(x)-gprova(x-0.6)};
-        \addplot[segnale, domain=0:6] {0.85*(gprova(x-0.6)-gprova(x-1.2))};
-        \addplot[segnale, domain=0:6] {0.55*(gprova(x-1.2)-gprova(x-1.8))};
-        \addplot[uscita, domain=0:6] {gprova(x)-gprova(x-0.6)+0.85*(gprova(x-0.6)-gprova(x-1.2))+0.55*(gprova(x-1.2)-gprova(x-1.8))};
-        \node[font=\scriptsize, blu, below] at (axis cs:0.95,0) {$y_1$};
-        \node[font=\scriptsize, blu, below] at (axis cs:1.6,0) {$y_2$};
-        \node[font=\scriptsize, blu, below] at (axis cs:2.25,0) {$y_3$};
-        \node[font=\scriptsize, verde, anchor=west] at (axis cs:2.3,0.6) {$y_1+y_2+y_3$};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{La linearità.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[onda, height=1.5cm, xmin=0, xmax=9.6, ymin=0, ymax=1.45, ylabel={ingresso},
-        ylabel style={at={(axis cs:0,1.45)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
-        \draw[freccia, blu] (axis cs:0.03,0) -- (axis cs:0.03,1);
-        \draw[freccia, blu] (axis cs:4.5,0) -- (axis cs:4.5,1);
-        \node[font=\scriptsize, right] at (axis cs:0.15,0.75) {$\delta(t)$};
-        \node[font=\scriptsize, right] at (axis cs:4.62,0.75) {$\delta(t-t_0)$};
-        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
-      \end{axis}
-      \begin{axis}[onda, yshift=-2.9cm, height=2.1cm, xmin=0, xmax=9.6, ymin=0, ymax=0.9, ylabel={uscita},
-        ylabel style={at={(axis cs:0,0.9)}, anchor=south west}, xlabel style={at={(axis cs:9.6,0)}}]
-        \addplot[uscita, domain=0:4.4] {hprova(x)};
-        \addplot[uscita, domain=4.5:9.1] {hprova(x-4.5)};
-        \node[font=\scriptsize, right] at (axis cs:1.2,0.5) {$h(t)$};
-        \node[font=\scriptsize, right] at (axis cs:5.7,0.5) {$h(t-t_0)$};
-        \node[font=\scriptsize, below] at (axis cs:4.5,0) {$t_0$};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{L'invarianza nel tempo.}
-  \end{subfigure}
-  \caption{Le due ipotesi sulla rete, con una risposta impulsiva di esempio.}
-  \label{p03:fig:ipotesi}
-\end{figure}
-
-\subsection{L'uscita per un ingresso qualunque}
-
-Le due ipotesi bastano per ricavare l'uscita con qualunque ingresso. Si scompone $x(t)$ in una sequenza di rettangoli di uguale larghezza $\Delta\tau$ (figura~\ref{p03:fig:scomposizione}\,(a)).%
-\footnote{Negli appunti i rettangoli sono «di ampiezza uguale». Uguale è la larghezza, mentre l'altezza segue il segnale. Subito dopo, l'espressione di $x(t)$ è rimasta in bianco.}
-L'$n$-esimo comincia in $\tau_n$, è alto $x_n = x(\tau_n)$ e ha area $A_n = x_n\,\Delta\tau$. Se $p(t)$ è il rettangolo largo $\Delta\tau$ e di area 1, si ha
-\begin{equation}
-  x(t) \simeq \sum_n A_n\,p(t-\tau_n) = \sum_n x(\tau_n)\,p(t-\tau_n)\,\Delta\tau .
-  \label{p03:eq:gradinata}
-\end{equation}
-
-Applicando alla rete il solo impulso $p(t)$, che è breve ma non è una delta, si ottiene una risposta «quasi impulsiva» $h'(t)$, molto vicina ad $h(t)$ (figura~\ref{p03:fig:scomposizione}\,(b)). L'apice serve solo a distinguerla e non indica una derivata.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{subfigure}[b]{0.47\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \begin{axis}[onda, width=5.8cm, height=3.4cm, xmin=0, xmax=8.2, ymin=0, ymax=1.55, ylabel={$x(t)$},
-        ylabel style={at={(axis cs:0,1.55)}}, xlabel style={at={(axis cs:8.2,0)}}]
-        \foreach \k in {0,...,12}{%
-          \pgfmathsetmacro\ta{0.6+0.5*\k}\pgfmathsetmacro\tb{\ta+0.5}%
-          \pgfmathsetmacro\al{0.3+0.95*exp(-((\ta-3.4)/1.45)^2)}%
-          \edef\disegna{\noexpand\draw[verde, fill=verde!10] (axis cs:\ta,0) rectangle (axis cs:\tb,\al);}\disegna}
-        \addplot[segnale, domain=0.3:7.7] {0.3+0.95*exp(-((x-3.4)/1.45)^2)};
-        \draw[thin] (axis cs:2.1,0) -- (axis cs:2.1,-0.1) node[below, font=\scriptsize, inner sep=1.5pt]{$\tau_n$};
-        \draw[{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}, thin] (axis cs:4.1,-0.1) -- node[below, font=\scriptsize, inner sep=2pt]{$\Delta\tau$} (axis cs:4.6,-0.1);
-      \end{axis}
-      \legenda{\voce{thick, blu}{$x(t)$}\quad \vocea{draw=verde, fill=verde!10}{rettangoli}}
-    \end{tikzpicture}
-    \caption{Il segnale scomposto in rettangoli.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.51\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \pgfplotsset{resp/.style={onda, height=1.35cm, xmin=0, ymin=0, xlabel style={at={(rel axis cs:1,0)}},
-        ylabel style={at={(rel axis cs:0,1)}, anchor=south west}}}
-      \begin{axis}[resp, width=1.9cm, xmax=2.2, ymax=3, ylabel={$\delta(t)$}]
-        \draw[freccia, blu] (axis cs:0.02,0) -- (axis cs:0.02,2.5);
-      \end{axis}
-      \begin{axis}[resp, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h(t)$}]
-        \addplot[uscita, domain=0:4.7] {hprova(x)};
-      \end{axis}
-      \begin{axis}[resp, yshift=-2.5cm, width=1.9cm, xmax=2.2, ymax=3, ylabel={$p(t)$}]
-        \addplot[segnale] coordinates {(0,0) (0,2.5) (0.4,2.5) (0.4,0) (2,0)};
-        \node[font=\scriptsize, below] at (axis cs:0.4,0) {$\Delta\tau$};
-      \end{axis}
-      \begin{axis}[resp, yshift=-2.5cm, xshift=3.4cm, width=3.6cm, xmax=5, ymax=0.7, ylabel={$h'(t)$}]
-        \addplot[inviluppo, domain=0:4.7] {hprova(x)};
-        \addplot[uscita, domain=0:4.7] {(gprova(x)-gprova(x-0.4))/0.4};
-      \end{axis}
-      \draw[asse] (2.4,0.55) -- (3.1,0.55);
-      \draw[asse] (2.4,-1.95) -- (3.1,-1.95);
-      \legenda{\voce{thick, blu}{ingresso}\quad \voce{very thick, verde}{risposta}\quad \voce{thin, grigio, dashed}{$h(t)$, per confronto}}
-    \end{tikzpicture}
-    \caption{La risposta impulsiva e quella «quasi impulsiva».}
-  \end{subfigure}
-  \caption{Dalla scomposizione dell'ingresso alla risposta. La curva tratteggiata è $h(t)$.}
-  \label{p03:fig:scomposizione}
-\end{figure}
-
-Per l'invarianza nel tempo ogni rettangolo dà la stessa $h'$, spostata in $\tau_n$. Per la linearità la si moltiplica per l'area $A_n$ e si sommano tutti i contributi,
-\begin{equation}
-  y(t) \simeq A_1h'(t-\tau_1) + A_2h'(t-\tau_2) + \dots + A_Nh'(t-\tau_N)
-       = \sum_{n=1}^{N} x(\tau_n)\,h'(t-\tau_n)\,\Delta\tau .
-  \label{p03:eq:somma}
-\end{equation}
-Restringendo i rettangoli la gradinata si confonde con il segnale, $p$ tende alla delta e $h'$ tende ad $h$. La larghezza $\Delta\tau$ diventa $\diff\tau$ e le due somme diventano integrali,
-\begin{equation}
-  x(t) = \int_{-\infty}^{+\infty} x(\tau)\,\delta(t-\tau)\,\diff\tau ,
-  \qquad
-  y(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t-\tau)\,\diff\tau .
-  \label{p03:eq:uscita}
-\end{equation}
-Il secondo è la convoluzione dell'ingresso con la risposta impulsiva. Basta quindi conoscere come la rete risponde a una sola delta per sapere come risponde a qualunque segnale. In frequenza, per la prima delle~\eqref{p03:eq:teoremi}, lo spettro dell'uscita è quello dell'ingresso moltiplicato per la trasformata di $h(t)$. Questa trasformata è quindi la funzione di trasferimento $H(f)$.
+Per la rete, dove $x_1$ è l'ingresso $x$ e $x_2$ è la risposta impulsiva $h$, la prima dice che lo spettro dell'uscita è quello dell'ingresso moltiplicato per la trasformata di $h(t)$. Questa trasformata è quindi la funzione di trasferimento $H(f)$. Le due descrizioni della figura~\ref{p03:fig:rete} contengono le stesse informazioni, e si passa dall'una all'altra con Fourier.
 
 \begin{risultato}[L'uscita di una rete lineare e tempo-invariante]
   \[
@@ -799,3 +837,14 @@ Il secondo è la convoluzione dell'ingresso con la risposta impulsiva. Basta qui
 \end{risultato}
 
 Se l'ingresso è una delta, $X(f)=1$ e lo spettro dell'uscita è proprio $H(f)$. Un solo impulso contiene tutte le frequenze, e con una sola prova mostra come la rete le tratta tutte. Con un ingresso qualunque, invece dell'integrale da ricalcolare per ogni istante si ha un prodotto, e ogni frequenza del segnale esce moltiplicata per il valore che $H$ assume a quella frequenza.
+
+\begin{notabreve}
+La stessa conclusione si raggiunge partendo dalle sinusoidi. Se nella convoluzione l'ingresso è un solo esponenziale $\e^{\,j2\pi f t}$, scambiando i ruoli dei due segnali si ottiene
+\[
+  y(t) = \int_{-\infty}^{+\infty} h(\tau)\,\e^{\,j2\pi f(t-\tau)}\,\diff\tau
+       = \e^{\,j2\pi f t}\int_{-\infty}^{+\infty} h(\tau)\,\e^{-j2\pi f\tau}\,\diff\tau = H(f)\,\e^{\,j2\pi f t} .
+\]
+L'esponenziale esce con la stessa frequenza, e cambiano soltanto l'ampiezza e la fase. Per questo conviene scomporre i segnali proprio in sinusoidi, che una rete lineare e tempo-invariante non deforma.
+\end{notabreve}
+
+Per sapere che cosa fa una rete a un segnale basta quindi confrontare lo spettro del segnale con $H(f)$. Nel prossimo capitolo i filtri si studiano in questo modo.
