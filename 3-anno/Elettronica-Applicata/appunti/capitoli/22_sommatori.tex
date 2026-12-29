@@ -1,0 +1,306 @@
+% Numeri binari e reti combinatorie. Lezione del 2 dicembre 2026 (seconda parte), argomenti riordinati il 29/12/2026.
+
+\lezione{2 dicembre 2026}{Dalle porte logiche al sommatore}
+
+\input{capitoli/macro}
+
+Con le porte logiche si può costruire una rete che esegue un calcolo. La somma di due numeri è l'esempio più semplice e più utile, e porta fino al problema che apre il capitolo successivo, quello del tempo che la rete impiega a dare il risultato giusto. Per cominciare serve un breve ripasso della numerazione binaria, che chiarisce anche il significato delle porte AND e OR.
+
+\section{I numeri in base due}
+\label{l1202:sec:digitale}
+
+\subsection{La numerazione posizionale}
+
+La numerazione binaria usa due soli simboli, 0 e 1, per rappresentare tutti i numeri. Nella numerazione decimale i simboli sono dieci, da 0 a 9, ma le regole con cui si leggono i numeri sono le stesse. Il numero 124 è una rappresentazione posizionale: la cifra in ciascuna posizione moltiplica una potenza della base,
+\begin{equation}
+  124 = 1 \cdot 10^2 + 2 \cdot 10^1 + 4 \cdot 10^0 = 100 + 20 + 4 .
+\end{equation}
+Con la base 2 vale la stessa regola:
+\begin{equation}
+  1100_2 = 1 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 0 \cdot 2^0 = 8 + 4 = 12 .
+\end{equation}
+In un contesto come questo bisogna specificare la base: $101$ in base 2 vale $2^2 + 1 = 5$, non centouno. L'unica eccezione nota alla base 10 è quella dei Maya, che contavano in base 20.
+
+Se si potessero rappresentare, impostare e leggere con sicurezza dieci livelli di tensione, i computer sarebbero molto più compatti: con nove cifre decimali si arriva a un miliardo di valori, con nove cifre binarie a 512. Ma due stati sono molto più semplici da riconoscere: è molto facile mettere un transistor in uno di due stati, acceso o spento, mentre con ``acceso un po'{}'' la rete diventerebbe complicata. Si è studiato anche un compromesso più efficiente, con tre livelli ($-1$, 0, $+1$), ma per ora non ci sono circuiti integrati che lavorino in quel modo, e chi volesse sviluppare un'elettronica ternaria avrebbe ampi spazi per farlo.
+
+\subsection{La somma in colonna}
+
+La somma si fa con la regola delle elementari. Nel mondo decimale, per $27 + 13$: $7 + 3$ fa 10, che non si può scrivere con una sola cifra, e allora si scrive 0 e si riporta 1, da sommare alle cifre successive; $2 + 1 + 1$ fa 4, e il risultato è 40. Il fastidio è proprio il \emph{riporto}, che compare quando la somma delle cifre raggiunge o supera la base.
+
+In binario $13 = 1101_2$ e $27 = 16 + 8 + 2 + 1 = 11011_2$, e la somma si svolge allo stesso modo:
+\begin{equation}
+  \setlength{\arraycolsep}{2.5pt}
+  \begin{array}{r@{\quad}cccccc}
+    \text{\scriptsize riporti} & \scriptstyle 1 & \scriptstyle 1 & \scriptstyle 1 & \scriptstyle 1 & \scriptstyle 1 & \\
+      &   & 1 & 1 & 0 & 1 & 1 \\
+    + &   & 0 & 1 & 1 & 0 & 1 \\ \cline{2-7}
+      & 1 & 0 & 1 & 0 & 0 & 0
+  \end{array}
+  \qquad
+  101000_2 = 2^5 + 2^3 = 32 + 8 = 40 .
+\end{equation}
+Sulla prima colonna $1 + 1$ fa 2, cioè $10_2$: si scrive 0 e si riporta 1. Sulla seconda $1 + 0 + 1$ di riporto fa di nuovo 2, quindi 0 con riporto. Sulla terza $0 + 1 + 1$, ancora 0 con riporto; sulla quarta $1 + 1 + 1$ fa 3, cioè $11_2$, e si scrive 1 riportandone 1; sull'ultima $1 + 0 + 1$ fa 2, e si scrive $10$. Il risultato è giusto.
+
+\begin{correzione}
+  Negli appunti il risultato è scritto $01000$: manca la cifra più significativa, generata dall'ultimo riporto. Il risultato è $101000_2 = 40$, come il professore ha verificato a voce.
+\end{correzione}
+
+Il vantaggio è che questo conto è così facile che lo può fare anche un sasso, cioè un pezzo di silicio opportunamente collegato. Si tratta di costruire una scatoletta che riceve gli ingressi e restituisce la somma e il riporto.
+
+\section{Il sommatore}
+
+\subsection{Il mezzo sommatore}
+
+La scatoletta più semplice somma due bit $A$ e $B$ e ha due uscite: la somma $S$ (\emph{sum}) e il riporto $C$ (\emph{carry}). Si chiama \emph{mezzo sommatore} (\emph{half adder}), perché non prevede la possibilità di ricevere un riporto in ingresso. Se bisogna gestire anche quello, gli ingressi diventano tre, $A$, $B$ e il riporto $C_{n-1}$ generato dalla colonna precedente, e la scatoletta è il \emph{sommatore completo} (\emph{full adder}, figura~\ref{l1202:fig:blocchi}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{tikzpicture}
+    \node[blocco, minimum width=2.4cm] (ha) at (0,0) {half adder};
+    \draw[freccia] ($(ha.north)+(-0.6,0.7)$) node[above]{$A$} -- ($(ha.north)+(-0.6,0)$);
+    \draw[freccia] ($(ha.north)+(0.6,0.7)$) node[above]{$B$} -- ($(ha.north)+(0.6,0)$);
+    \draw[freccia] ($(ha.south)+(-0.6,0)$) -- ($(ha.south)+(-0.6,-0.7)$) node[below]{$C$};
+    \draw[freccia] ($(ha.south)+(0.6,0)$) -- ($(ha.south)+(0.6,-0.7)$) node[below]{$S$};
+    \node[blocco, minimum width=2.8cm] (fa) at (5.2,0) {full adder};
+    \draw[freccia] ($(fa.north)+(-0.9,0.7)$) node[above]{$A$} -- ($(fa.north)+(-0.9,0)$);
+    \draw[freccia] ($(fa.north)+(-0.1,0.7)$) node[above]{$B$} -- ($(fa.north)+(-0.1,0)$);
+    \draw[freccia] ($(fa.north)+(0.8,0.7)$) node[above]{$C_{n-1}$} -- ($(fa.north)+(0.8,0)$);
+    \draw[freccia] ($(fa.south)+(-0.6,0)$) -- ($(fa.south)+(-0.6,-0.7)$) node[below]{$C_n$};
+    \draw[freccia] ($(fa.south)+(0.6,0)$) -- ($(fa.south)+(0.6,-0.7)$) node[below]{$S$};
+  \end{tikzpicture}
+  \caption{Mezzo sommatore e sommatore completo come scatole nere.}
+  \label{l1202:fig:blocchi}
+\end{figure}
+
+Il comportamento della macchina è descritto dalla tabella di verità. Gli ingressi sono due, quindi le combinazioni possibili sono quattro: $0 + 0$ dà somma 0 e riporto 0; $0 + 1$ e $1 + 0$ danno somma 1 e riporto 0; $1 + 1$ fa 2, cioè somma 0 e riporto 1 (tabella~\ref{l1202:tab:ha}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{cc|cc}
+    \toprule
+    $A$ & $B$ & $C$ & $S$ \\
+    \midrule
+    0 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 1 \\
+    1 & 0 & 0 & 1 \\
+    1 & 1 & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Tabella di verità del mezzo sommatore.}
+  \label{l1202:tab:ha}
+\end{table}
+
+Un esperto di elettronica digitale riconoscerebbe subito quali funzioni implementare; facendo finta di non saperlo, si elencano le configurazioni che danno uscita 1. Servono le notazioni compatte delle funzioni logiche:
+\begin{equation}
+  \text{NOT } A = \nega{A}, \qquad A \text{ AND } B = A \cdot B = AB, \qquad A \text{ OR } B = A + B .
+\end{equation}
+La notazione dell'AND come prodotto è naturale: se uno dei due vale 0 il risultato è 0, e vale 1 solo se entrambi sono 1. Quella dell'OR come somma lo è meno, perché $1 + 1$ dà 1 e non 2, ma è la notazione veloce che si usa. Il trattino sopra la variabile rappresenta la negazione; in altri contesti, dove il sopralineato non è facile da scrivere, si trova $A'$.
+
+Il riporto vale 1 solo se $A$ e $B$ valgono entrambi 1:
+\begin{equation}
+  C = AB ,
+  \label{l1202:eq:cha}
+\end{equation}
+cioè il riporto si genera con un AND. Nella logica RTL del capitolo precedente la porta più vicina è la NAND, con i due transistor in serie collegati alle due linee d'ingresso (figura~\ref{l1202:fig:rtl}\,(a)).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (2,0.8) node[nmos](MA){};
+      \draw (MA.S) node[ground]{};
+      \draw (MA.D) -- ++(0,0.2) node[nmos, anchor=S](MB){};
+      \draw (MB.D) -- ++(0,0.2) coordinate(y) to[R] ++(0,1.8) node[vcc]{$V_{CC}$};
+      \fill (y) circle (1.4pt);
+      \draw (y) -- ++(1.0,0) node[ocirc]{} node[right]{$\nega{AB}$};
+      \draw (MA.G) -- ++(-0.5,0) node[ocirc]{} node[left]{$B$};
+      \draw (MB.G) -- ++(-0.5,0) node[ocirc]{} node[left]{$A$};
+    \end{circuitikz}
+    \caption{Due transistor in serie: NAND.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (1.4,0.8) node[nmos](MA){};
+      \draw (3.4,0.8) node[nmos, xscale=-1](MB){};
+      \draw (MA.S) -- (MA.S |- 0,-0.3) -- (MB.S |- 0,-0.3) -- (MB.S);
+      \draw (2.4,-0.3) node[ground]{};
+      \draw (MA.D) -- (MA.D |- 0,1.9) -- (MB.D |- 0,1.9) -- (MB.D);
+      \draw (2.4,1.9) to[R] (2.4,3.7) node[vcc]{$V_{CC}$};
+      \fill (2.4,1.9) circle (1.4pt);
+      \draw (2.4,1.9) -- (4.4,1.9) node[ocirc]{} node[right]{$\nega{A+B}$};
+      \draw (MA.G) -- ++(-0.4,0) node[ocirc]{} node[left]{$A$};
+      \draw (MB.G) -- ++(0.4,0) node[ocirc]{} node[right]{$B$};
+    \end{circuitikz}
+    \caption{Due transistor in parallelo: NOR.}
+  \end{subfigure}
+  \caption{Le porte RTL disegnate negli appunti accanto alle reti del mezzo sommatore. L'AND e l'OR si ottengono mettendo in cascata un invertitore.}
+  \label{l1202:fig:rtl}
+\end{figure}
+
+\begin{correzione}
+  Negli appunti l'uscita della rete (a) è indicata con $C$. Con i due transistor in serie e la resistenza verso l'alimentazione, però, l'uscita va bassa solo quando $A$ e $B$ valgono entrambi 1: è la NAND, che dà $\nega{AB}$. Per avere il riporto $C = AB$ bisogna aggiungere un invertitore in cascata. In questo tratto la registrazione non permette di capire come il professore abbia commentato il disegno.
+\end{correzione}
+
+La somma è un po' più complicata: vale 1 se $A$ vale 1 e $B$ vale 0, oppure se $A$ vale 0 e $B$ vale 1,
+\begin{equation}
+  S = A\nega{B} + \nega{A}B .
+  \label{l1202:eq:sha}
+\end{equation}
+La rete corrispondente si disegna a partire dai due conduttori collegati ai generatori di $A$ e di $B$ (figura~\ref{l1202:fig:ha}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,3.4) node[above]{$A$} -- (0,-1.6);
+    \draw (0.6,3.4) node[above]{$B$} -- (0.6,-1.6);
+    \node[american and port](g1) at (3.6,2.2){};
+    \node[american and port](g2) at (3.6,0.6){};
+    \node[american and port](g3) at (3.6,-1.0){};
+    \node[american or port](o1) at (5.8,1.4){};
+    \diretto{g1.in 1}{0}
+    \negato{g1.in 2}{0.6}
+    \negato{g2.in 1}{0}
+    \diretto{g2.in 2}{0.6}
+    \diretto{g3.in 1}{0}
+    \diretto{g3.in 2}{0.6}
+    \draw (g1.out) -| ($(g1.out)!0.5!(o1.in 1)$) |- (o1.in 1);
+    \draw (g2.out) -| ($(g2.out)!0.5!(o1.in 2)$) |- (o1.in 2);
+    \draw (o1.out) -- ++(0.5,0) node[right]{$S$};
+    \draw (g3.out) -- ++(2.6,0) node[right]{$C$};
+  \end{circuitikz}
+  \caption{Rete logica del mezzo sommatore: $S = A\nega{B} + \nega{A}B$ e $C = AB$. I pallini indicano i collegamenti alle linee d'ingresso; dove non c'è il pallino le linee si incrociano senza toccarsi.}
+  \label{l1202:fig:ha}
+\end{figure}
+
+Il primo termine è un AND: bisogna negare $B$ e portarlo a un ingresso, e portare $A$ senza negazione all'altro. Il secondo è un altro AND, dove arriva $A$ negato e $B$ diretto. Dei due termini si fa poi l'OR, non il NOR: con le porte RTL, come la NOR di figura~\ref{l1202:fig:rtl}\,(b), serve quindi un invertitore anche qui. Un terzo AND, collegato direttamente alle due linee, dà il riporto. Il circuito così ottenuto fa la somma di due bit.
+
+\subsection{Il sommatore completo}
+
+Il sommatore completo richiede un po' più di impegno. Con tre ingressi, ciascuno dei quali può valere 0 o 1, le combinazioni possibili sono $2^3 = 8$, e per ciascuna bisogna stabilire le due uscite (tabella~\ref{l1202:tab:fa}). Le prime quattro righe, con $C_{n-1} = 0$, sono quelle del mezzo sommatore, perché si somma uno zero. Nelle altre quattro si somma anche il riporto: l'uscita è 1 quando i due bit valgono 0, è 0 con riporto quando uno solo dei due vale 1, e con tutti e tre a 1 somma e riporto valgono entrambi 1.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{ccc|cc}
+    \toprule
+    $C_{n-1}$ & $A$ & $B$ & $C_n$ & $S$ \\
+    \midrule
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 1 \\
+    0 & 1 & 0 & 0 & 1 \\
+    0 & 1 & 1 & 1 & 0 \\
+    1 & 0 & 0 & 0 & 1 \\
+    1 & 0 & 1 & 1 & 0 \\
+    1 & 1 & 0 & 1 & 0 \\
+    1 & 1 & 1 & 1 & 1 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Tabella di verità del sommatore completo. $C_{n-1}$ è il riporto che arriva dalla colonna precedente, $C_n$ quello che va alla successiva.}
+  \label{l1202:tab:fa}
+\end{table}
+
+Ciascuna di queste tabelle si può rappresentare con una catena di AND, OR e NOT, anche se più complicata. Per il riporto basta elencare le righe in cui vale 1:
+\begin{equation}
+  C_n = \nega{C}_{n-1}AB + C_{n-1}\nega{A}B + C_{n-1}A\nega{B} + C_{n-1}AB .
+  \label{l1202:eq:cfa}
+\end{equation}
+Servono tre linee d'ingresso e quattro AND a tre ingressi, che confluiscono in un OR a quattro ingressi (figura~\ref{l1202:fig:fa}); i dettagli, ha detto il professore, sono elementari.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (-0.4,4.0) node[above]{$A$} -- (-0.4,-2.9);
+    \draw (0.6,4.0) node[above]{$B$} -- (0.6,-2.9);
+    \draw (1.6,4.0) node[above]{$C_{n-1}$} -- (1.6,-2.9);
+    \node[american and port, number inputs=3](g1) at (4.4,3.0){};
+    \node[american and port, number inputs=3](g2) at (4.4,1.2){};
+    \node[american and port, number inputs=3](g3) at (4.4,-0.6){};
+    \node[american and port, number inputs=3](g4) at (4.4,-2.4){};
+    \node[american or port, number inputs=4](o1) at (7.4,0.3){};
+    \diretto{g1.in 1}{-0.4}  \diretto{g1.in 2}{0.6}  \negato{g1.in 3}{1.6}
+    \negato{g2.in 1}{-0.4}   \diretto{g2.in 2}{0.6}  \diretto{g2.in 3}{1.6}
+    \diretto{g3.in 1}{-0.4}  \negato{g3.in 2}{0.6}   \diretto{g3.in 3}{1.6}
+    \diretto{g4.in 1}{-0.4}  \diretto{g4.in 2}{0.6}  \diretto{g4.in 3}{1.6}
+    \draw (g1.out) -- ++(0.75,0) |- (o1.in 1);
+    \draw (g2.out) -- ++(0.45,0) |- (o1.in 2);
+    \draw (g3.out) -- ++(0.45,0) |- (o1.in 3);
+    \draw (g4.out) -- ++(0.75,0) |- (o1.in 4);
+    \draw (o1.out) -- ++(0.5,0) node[right]{$C_n$};
+  \end{circuitikz}
+  \caption{Rete del riporto del sommatore completo, nella forma~\eqref{l1202:eq:cfa}: dall'alto, $\nega{C}_{n-1}AB$, $C_{n-1}\nega{A}B$, $C_{n-1}A\nega{B}$ e $C_{n-1}AB$.}
+  \label{l1202:fig:fa}
+\end{figure}
+
+C'è però una cosa che sarà sfuggita ai più. Nella~\eqref{l1202:eq:cfa} ci sono i termini $\nega{C}_{n-1}AB$ e $C_{n-1}AB$: dicono che, se $A$ e $B$ sono contemporaneamente 1, $C_{n-1}$ può valere 0 o 1, e qualunque sia il suo valore il riporto in uscita vale 1. Il riporto entrante è ininfluente, e i due termini si riassumono in uno solo:
+\begin{equation}
+  C_n = AB + C_{n-1}\nega{A}B + C_{n-1}A\nega{B} .
+  \label{l1202:eq:cfas}
+\end{equation}
+Si risparmia una porta logica, perché uno degli AND sparisce, e un altro non è più un AND a tre ingressi ma a due: si risparmiano transistor. Esistono tecniche strutturate per semplificare le funzioni logiche, e il professore intende dedicare almeno mezz'ora alla più comune.
+
+\begin{correzione}
+  Negli appunti l'annotazione sulla semplificazione dice ``se $AB = 0$ non è influente $C$''. È il contrario: il riporto entrante è ininfluente quando $AB = 1$, cioè quando $A$ e $B$ valgono entrambi 1, perché $\nega{C}_{n-1}AB + C_{n-1}AB = AB$. Negli appunti, inoltre, il riporto entrante è indicato con $C$ come quello uscente; qui i due sono distinti come $C_{n-1}$ e $C_n$.
+\end{correzione}
+
+\begin{nota}[la somma del sommatore completo]
+  La funzione somma il professore l'ha lasciata da ricavare. Dalle righe della tabella~\ref{l1202:tab:fa} con $S = 1$ si ottiene
+  \[
+    S = \nega{C}_{n-1}\nega{A}B + \nega{C}_{n-1}A\nega{B} + C_{n-1}\nega{A}\,\nega{B} + C_{n-1}AB :
+  \]
+  $S$ vale 1 quando è dispari il numero degli ingressi a 1. Questa espressione non si semplifica come il riporto, perché nessuna coppia di termini differisce per una sola variabile; con la notazione dell'OR esclusivo è $S = A \oplus B \oplus C_{n-1}$. Anche la~\eqref{l1202:eq:cfas} si può ridurre ulteriormente, a $C_n = AB + C_{n-1}(A + B)$, oppure $C_n = AB + AC_{n-1} + BC_{n-1}$: tre AND a due ingressi e un OR.
+\end{nota}
+
+\subsection{Il sommatore a 64 bit}
+
+Fin qui si sono sommati due soli bit. In un computer, dove le informazioni viaggiano su 64 bit, da qualche parte nel processore ci sono dei registri che contengono i due numeri, con i bit da $A_0$ ad $A_{63}$ e da $B_0$ a $B_{63}$ (figura~\ref{l1202:fig:ripple}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \tikzset{blocco/.append style={minimum width=2cm}}
+    \node[blocco] (f63) at (0,0) {FA};
+    \node at (2.15,0) {$\cdots$};
+    \node[blocco] (f1) at (4.3,0) {FA};
+    \node[blocco] (h0) at (7.4,0) {HA};
+    \foreach \b/\i in {f63/63, f1/1} {
+      \draw[freccia] ($(\b.north)+(-0.7,0.7)$) node[above]{$A_{\i}$} -- ($(\b.north)+(-0.7,0)$);
+      \draw[freccia] ($(\b.north)+(0,0.7)$) node[above]{$B_{\i}$} -- ($(\b.north)+(0,0)$);
+      \draw[freccia] ($(\b.south)+(0.4,0)$) -- ($(\b.south)+(0.4,-0.7)$) node[below]{$S_{\i}$};
+    }
+    \draw[freccia] ($(h0.north)+(-0.4,0.7)$) node[above]{$A_0$} -- ($(h0.north)+(-0.4,0)$);
+    \draw[freccia] ($(h0.north)+(0.4,0.7)$) node[above]{$B_0$} -- ($(h0.north)+(0.4,0)$);
+    \draw[freccia] ($(h0.south)+(0.4,0)$) -- ($(h0.south)+(0.4,-0.7)$) node[below]{$S_0$};
+    % riporti: ciascuno esce in basso a sinistra ed entra in alto a destra dello stadio successivo
+    \draw[freccia] (6.9,-0.45) -- (6.9,-0.95) -- node[below, font=\small]{$C_0$} (5.85,-0.95) -- (5.85,0.95) -- (5.0,0.95) -- (5.0,0.45);
+    \draw[thick] (3.6,-0.45) -- (3.6,-0.95) -- node[below, font=\small]{$C_1$} (2.75,-0.95);
+    \draw[freccia] (2.0,-0.95) -- node[below, font=\small]{$C_{62}$} (1.4,-0.95) -- (1.4,0.95) -- (0.7,0.95) -- (0.7,0.45);
+    \draw[freccia] (-0.6,-0.45) -- (-0.6,-1.15) node[below]{$C$};
+  \end{tikzpicture}
+  \caption{Sommatore a 64 bit con propagazione del riporto: un mezzo sommatore (HA) sul bit 0 e sommatori completi (FA) sugli altri 63. Ogni riporto entra nello stadio a sinistra; l'ultimo, $C$, sarebbe il sessantacinquesimo bit del risultato.}
+  \label{l1202:fig:ripple}
+\end{figure}
+
+I bit $A_0$ e $B_0$ vanno a un mezzo sommatore, la cui somma è il bit $S_0$ del risultato e il cui riporto $C_0$ diventa un ingresso dello stadio successivo. Tutti gli altri stadi sono sommatori completi, perché ricevono tre ingressi: da ciascuno esce un bit del risultato e un riporto, che fa da ingresso al sommatore successivo e così via, finché si arriva al sessantaquattresimo, che riceve il riporto $C_{62}$ e dà la somma $S_{63}$ (figura~\ref{l1202:fig:ripple}).
+
+L'ultimo stadio dà anche un riporto, che in realtà sarebbe il sessantacinquesimo bit. È una cosa normale: sommando due numeri di due cifre si può ottenere un risultato di tre cifre, come $50 + 51 = 101$. O ci si limita a sommare numeri a 63 bit, oppure bisogna gestire l'\emph{overflow}, cioè l'eccesso di un bit dovuto a questo riporto, e il processore deve fare altre operazioni per tenerne conto. In ogni caso, aggiungendo blocchetti si possono sommare numeri di qualunque lunghezza. In ciascun blocchetto ci sono i tre o quattro AND e gli OR visti sopra, una ventina di transistor: venti per sessantaquattro fa qualche migliaio di transistor per un registro capace di sommare numeri a 64 bit, che è un numero grandissimo per rappresentare le grandezze.
+
+\section{Il tempo di propagazione e il clock}
+\label{l1202:sec:propagazione}
+
+Il professore ha voluto fare riferimento proprio ai 64 bit perché nasce un problema. Un segnale in un nanosecondo percorre trenta centimetri nel vuoto, e meno dentro un semiconduttore. Inoltre ai nodi della rete, anche se non le si rappresenta, c'è sempre una piccola capacità, che non si carica istantaneamente: perché un nodo che era a zero arrivi a uno e accenda lo stadio successivo serve un certo tempo, il \emph{tempo di propagazione} della rete.
+
+Anche ammesso di presentare contemporaneamente tutti i bit dei due numeri $A$ e $B$, il riporto generato dal primo stadio arriva al secondo solo dopo il tempo di propagazione; il secondo stadio aggiorna il suo risultato e il suo riporto, che arriva al terzo dopo un altro intervallo, e così via. Mentre i riporti si propagano, le uscite dei 64 stadi rappresentano un numero a caso, e il risultato corretto si può leggere solo quando l'ultimo riporto è arrivato. Con circa \SI{2}{ns} per stadio servono $64 \times \SI{2}{ns} = \SI{128}{ns}$. Se il conto avesse dato \SI{125}{ns}, a un periodo di \SI{125}{ns} corrisponderebbe una frequenza di
+\begin{equation}
+  f = \frac{1}{\SI{125}{ns}} = \SI{8}{MHz} ,
+\end{equation}
+e un processore fatto così non potrebbe andare oltre gli \SI{8}{MHz}; con \SI{128}{ns} bisognerebbe anzi stare sotto, intorno ai \SI{7}{MHz}, per essere sicuri di leggere numeri corretti.
+
+\begin{daverificare}
+  I numeri di questa parte vengono solo dalla registrazione, che è confusa: la velocità del segnale nel semiconduttore è detta ``divisa per quattro'' (sette od otto centimetri al nanosecondo), e per il ritardo di uno stadio si sentono prima un nanosecondo e poi due. Il valore di \SI{2}{ns} è quello coerente con il totale di \SI{128}{ns}, ripetuto più volte. Il ragionamento non dipende da questi valori.
+\end{daverificare}
+
+Bisogna quindi assicurarsi che le operazioni successive su questi numeri si facciano quando il risultato è stabile. Serve un \emph{clock}, un segnale di sincronismo che dica alla rete quando caricare gli addendi e quando andare a leggere il risultato, non prima del tempo di propagazione calcolato.
+
+C'è così una parte dell'elettronica digitale, detta \emph{combinatoria}, in cui le reti si leggono istantaneamente: il risultato dipende solo dagli ingressi presenti in quel momento, senza ritardi e senza cicli. E c'è l'elettronica \emph{sequenziale}, che nasce quando al circuito si applica un clock e si chiede al risultato di restare fermo per un certo tempo. Per farlo servono altri componenti, capaci di sincronizzare e soprattutto di trattenere un'informazione per un tempo definito. Sono l'argomento del capitolo successivo, che comincia dal loro prototipo, il multivibratore bistabile (sezione~\ref{l1126:sec:bistabile}).
+

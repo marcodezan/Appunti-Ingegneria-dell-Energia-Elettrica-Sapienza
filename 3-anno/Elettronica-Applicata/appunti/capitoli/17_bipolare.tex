@@ -1,0 +1,980 @@
+% Il transistor bipolare: funzionamento, polarizzazione, NPN e PNP.
+% Lezioni del 2, 3, 9 e 10 dicembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{2, 3, 9 e 10 dicembre 2026}{Il transistor bipolare e il suo punto di lavoro}
+\label{cap:bipolare}
+
+\input{capitoli/macro}
+
+Il MOSFET non è l'unico modo di costruire un generatore di corrente comandato. Il transistor bipolare fa lo stesso mestiere partendo da due giunzioni PN, e chiede in cambio una corrente all'ingresso. Il capitolo segue la strada già percorsa per il MOSFET. Si parte da come è fatto il dispositivo e da che cosa ne limita il comportamento, si arriva a un modello semplice per ciascuna regione di lavoro e lo si usa per trovare il punto di lavoro di tre circuiti, con la resistenza sul collettore, sull'emettitore e su entrambi. Alla fine si ripete tutto, in poche pagine, per il transistor complementare.
+
+\section{Com'è fatto e come funziona}
+\label{l1202:sec:bjt}
+
+\subsection{Simboli e grandezze}
+
+Il MOSFET non è l'unico transistor disponibile. Un altro tipo, popolarissimo in passato e oggi un po' meno, ma che trova ancora applicazione, è il \emph{transistor bipolare}, o BJT (\emph{bipolar junction transistor}). Il suo simbolo è quello di figura~\ref{l1202:fig:simboli}.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,0) node[npn](Q){};
+    \draw ($(Q.C)+(0,0.9)$) node[above]{collettore, $C$ (drain)} to[short, i=$I_C$] (Q.C);
+    \draw ($(Q.B)+(-2.0,0)$) node[left]{base, $B$} to[short, i_=$I_B$] (Q.B);
+    \draw (Q.E) to[short, i=$I_E$] ($(Q.E)+(0,-0.9)$) node[below]{emettitore, $E$ (source)};
+    \draw[tens] ($(Q.E)+(0.35,-0.1)$) to[bend right=40] node[right, black]{$V_{CE}$} ($(Q.C)+(0.35,0.1)$);
+    \draw[tens] ($(Q.E)+(-0.2,-0.25)$) to[bend left=45] node[below left, black, inner sep=1pt]{$V_{BE}$} ($(Q.B)+(-0.35,-0.15)$);
+    \draw[tens] ($(Q.B)+(-0.35,0.15)$) to[bend left=45] node[above left, black, inner sep=1pt]{$V_{CB}$} ($(Q.C)+(-0.2,0.25)$);
+    \node at ($(Q)+(0,-2.6)$) {NPN};
+    \draw (6.6,0) node[pnp](R){};
+    \draw (R.B) -- ++(-0.6,0) node[left]{$B$};
+    \draw (R.C) -- ++(0,-0.4) node[below]{$C$};
+    \draw (R.E) -- ++(0,0.4) node[above]{$E$};
+    \node at ($(R)+(0,-2.6)$) {PNP};
+  \end{circuitikz}
+  \caption{Simboli del transistor bipolare NPN, con le tensioni e le correnti che si usano, e PNP. Tra parentesi gli elettrodi corrispondenti del MOSFET. Le frecce rosse delle tensioni puntano verso il morsetto positivo.}
+  \label{l1202:fig:simboli}
+\end{figure}
+
+L'equivalente del NMOS, il cui funzionamento si basa sugli elettroni, si chiama NPN; l'equivalente del PMOS si chiama PNP.
+
+La freccetta indica l'elettrodo da cui vengono emessi gli elettroni. Nel MOSFET si chiamava source; qui, con non tanta fantasia, si chiama \emph{emettitore} (\emph{emitter}). L'elettrodo opposto si chiama \emph{collettore} (\emph{collector}), e corrisponde al drain: le due parole sono praticamente sinonimi. L'elettrodo di controllo si chiama \emph{base}, e funziona in maniera decisamente diversa dal gate. Si definiscono le stesse grandezze a cui siamo abituati: le tensioni $V_{BE}$, $V_{CE}$ e $V_{CB}$, e le tre correnti di emettitore, di collettore e di base.
+
+La grande novità è che
+\begin{equation}
+  I_B \neq 0 .
+\end{equation}
+Il transistor non si può tenere acceso con potenza nulla: bisogna sempre garantire un flusso di corrente che lo tenga in funzione. Non basta applicare una tensione; anche qui c'è una soglia, il cui significato sarà chiarito tra poco, e quando la tensione la supera e il transistor entra in funzione anche la corrente di base fa la sua parte. Non è più vero che la corrente che entra nell'elettrodo di potenza è la stessa che esce dall'elettrodo di riferimento: vale invece
+\begin{equation}
+  I_C + I_B = I_E ,
+  \label{l1202:eq:correnti}
+\end{equation}
+e con questo cambia anche il tipo di analisi. È la differenza già anticipata a proposito della cella differenziale. Nel MOSFET la corrente di source e quella di drain coincidono, nel bipolare no.
+
+La corrente di base è il prezzo da pagare. Per capire da dove nasce, e perché resta piccola rispetto alle altre due, bisogna guardare dentro il transistor.
+
+\subsection{Due giunzioni vicine}
+\label{l1202:sec:fisica}
+
+Quest'anno il professore ha voluto provare a spiegare prima il funzionamento, in maniera molto sintetica, e solo dopo le caratteristiche: avendo in mente come funziona il transistor, dovrebbe essere più semplice capire perché si osservano certi comportamenti.
+
+Le sigle NPN e PNP ricordano il diodo, e in effetti nel transistor bipolare ci sono due giunzioni PN: una tra emettitore e base, l'altra tra base e collettore. Per ottenere il funzionamento che interessa, una giunzione deve essere polarizzata direttamente e l'altra inversamente. Si applica una $V_{BE}$ positiva, che polarizza in diretta la giunzione base--emettitore, e una $V_{CB}$ anch'essa positiva. Siccome il collettore è di materiale N, il catodo del diodo base--collettore si trova a una tensione maggiore di quella dell'anodo, e quella giunzione è polarizzata in inversa.
+
+\begin{osservazione}[il segno di $V_{CB}$]
+  A lezione il professore ha prima associato la polarizzazione inversa a una $V_{CB}$ negativa, e poi si è corretto: è $V_{BC}$ a essere negativa. La $V_{CB}$ è positiva, e proprio per questo polarizza inversamente la giunzione PN tra base e collettore. Negli appunti c'è già la versione corretta.
+\end{osservazione}
+
+Si consideri prima il caso in cui le due giunzioni sono lontane, cioè la base è lunga (figura~\ref{l1202:fig:baselunga}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \fill[regN] (0,2.2) rectangle (2.5,3.4);
+    \fill[regP] (2.5,2.2) rectangle (7.5,3.4);
+    \fill[regN] (7.5,2.2) rectangle (10,3.4);
+    \draw[thick] (0,2.2) rectangle (10,3.4);
+    \draw[thick] (2.5,2.2) -- (2.5,3.4) (7.5,2.2) -- (7.5,3.4);
+    \node at (1.25,2.8) {N};
+    \node at (5,2.8) {P};
+    \node at (8.75,2.8) {N};
+    \node[above, font=\small] at (2.5,3.4) {$V_{BE} > 0$};
+    \node[above, font=\small, align=center] at (7.5,3.4) {$V_{CB} > 0$: polarizza inversamente\\ la giunzione base--collettore};
+    \draw[dashed, grigio] (2.5,2.2) -- (2.5,0) (7.5,2.2) -- (7.5,0);
+    \draw[asse] (0,0) -- (10.4,0) node[below]{$x$};
+    \draw[very thick, rosso, domain=0:2.5, samples=60] plot (\x, {0.2 + 1.2*exp((\x-2.5)/0.5)});
+    \draw[very thick, verde, domain=2.5:7.5, samples=150] plot (\x, {(0.35 + 1.25*exp(-(\x-2.5)/0.6))*(1-exp(-(7.5-\x)/0.18))});
+    \draw[very thick, rosso, domain=7.5:10, samples=60] plot (\x, {0.2*(1-exp(-(\x-7.5)/0.25))});
+    \draw[dotted, grigio] (2.5,0.35) -- (7.5,0.35);
+    \node[rosso, font=\small] at (1.2,0.95) {$p_N$};
+    \node[rosso, font=\small] at (9.2,0.5) {$p_N$};
+    \node[verde!70!black, font=\small, anchor=west] at (2.6,1.7) {$n_{p0}\,e^{V_{BE}/V_T}$};
+    \node[verde!70!black, font=\small] at (5.5,0.62) {$n_p$};
+    \draw[-{Stealth[length=1.5mm]}] (6.2,-0.55) node[below, font=\small]{$n_{p0}$} -- (6.2,0.3);
+  \end{tikzpicture}
+  \caption{Transistor con la base lunga: profili dei portatori minoritari. In verde gli elettroni nella base, in rosso le lacune nell'emettitore e nel collettore. Nella base la concentrazione si porta all'equilibrio $n_{p0}$ molto prima della seconda giunzione, dove va a zero.}
+  \label{l1202:fig:baselunga}
+\end{figure}
+
+Nello studio dei diodi si era visto che, con la giunzione polarizzata direttamente, i portatori minoritari iniettati al di là della giunzione hanno un profilo esponenziale. La concentrazione di elettroni al bordo della base dipende dalla tensione applicata,
+\begin{equation}
+  n_p(0) = n_{p0}\, e^{V_{BE}/V_T} ,
+\end{equation}
+e più grande è la tensione, più grande è la corrente. Gli elettroni diffondono nella base, incontrano le lacune e si ricombinano, finché a una certa distanza dalla giunzione la concentrazione torna al valore di equilibrio $n_{p0}$ e il materiale torna a essere un normale materiale P. Avvicinandosi alla giunzione base--collettore, polarizzata in inversa, la stessa legge impone una concentrazione praticamente nulla: un elettrone che arrivasse lì verrebbe subito portato via, nel collettore. Le due giunzioni però fanno ciascuna la sua vita, e un dispositivo così non serve a molto.
+
+Le cose cambiano se lo spessore della base si riduce al punto che la condizione di concentrazione nulla imposta dalla giunzione inversa interviene prima che gli elettroni iniettati dall'emettitore si siano esauriti. Con la base corta (figura~\ref{l1202:fig:basecorta}) il profilo degli elettroni nella base, che si può rappresentare con buona approssimazione come rettilineo, va dal valore imposto dalla giunzione diretta a zero sulla giunzione inversa.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[x=1cm, y=1cm]
+    % sezione
+    \fill[regN] (0,3.0) rectangle (3.6,4.2);
+    \fill[regP] (3.6,3.0) rectangle (5.4,4.2);
+    \fill[regN] (5.4,3.0) rectangle (9,4.2);
+    \draw[thick] (0,3.0) rectangle (9,4.2);
+    \draw[thick] (3.6,3.0) -- (3.6,4.2) (5.4,3.0) -- (5.4,4.2);
+    \node at (1.0,3.25) {N};
+    \node at (4.5,3.25) {P};
+    \node at (7.6,3.25) {N};
+    \node[left, font=\small] at (1.8,4.75) {$E$};
+    \node[left, font=\small] at (4.5,4.75) {$B$};
+    \node[right, font=\small] at (8.4,4.75) {$C$};
+    % contatti e generatori
+    \fill[grigio] (1.4,4.2) rectangle (2.2,4.35);
+    \fill[grigio] (4.1,4.2) rectangle (4.9,4.35);
+    \fill[grigio] (8.0,4.2) rectangle (8.8,4.35);
+    \draw (1.8,4.35) -- (1.8,5.2) to[V, invert, l=$V_{BE}$] (4.5,5.2) -- (4.5,4.35);
+    \draw (4.5,5.2) to[V, invert, l=$V_{CB}$] (8.4,5.2) -- (8.4,4.35);
+    % elettroni
+    \draw[-{Stealth[length=2mm]}, thick, rosso!70] (2.4,3.85) -- (3.9,3.85) to[bend left=50] (4.25,4.15);
+    \draw[-{Stealth[length=2mm]}, thick, rosso!70] (2.4,3.6) -- (6.6,3.6);
+    % diodi equivalenti
+    \draw[dashed, grigio] (0,3.0) -- (0,0) (3.6,3.0) -- (3.6,0) (5.4,3.0) -- (5.4,0) (9,3.0) -- (9,0);
+    \draw[thick, arancio] (4.5,2.2) to[D, color=arancio] (1.4,2.2) -- (0.3,2.2);
+    \draw[thick, arancio] (4.5,2.2) to[D, color=arancio] (7.6,2.2) -- (8.7,2.2);
+    \fill[arancio] (4.5,2.2) circle (1.5pt);
+    % profili
+    \draw[asse] (0,0) -- (9.4,0) node[below]{$x$};
+    \fill[pattern=north east lines, pattern color=verde] (3.6,0) -- (3.6,1.4) -- (5.4,0) -- cycle;
+    \draw[very thick, verde] (3.6,1.4) -- (5.4,0);
+    \draw[very thick, rosso, domain=0:3.6, samples=60] plot (\x, {0.2 + 1.1*exp((\x-3.6)/0.6)});
+    \draw[very thick, rosso, domain=5.4:9, samples=60] plot (\x, {0.25*(1-exp(-(\x-5.4)/0.3))});
+    \node[rosso, font=\small] at (2.2,0.85) {$p_N$};
+    \node[rosso, font=\small] at (7.5,0.5) {$p_N$};
+    \node[verde!70!black, font=\small] at (4.95,1.0) {$n_p$};
+  \end{circuitikz}
+  \caption{Transistor con la base corta. In alto la sezione, con la giunzione base--emettitore in diretta ($V_{BE} > 0$) e quella base--collettore in inversa ($V_{CB} > 0$); le frecce mostrano gli elettroni iniettati dall'emettitore, quasi tutti raccolti dal collettore e pochi in uscita dalla base. Al centro i due diodi equivalenti. In basso i profili dei minoritari: nella base quello degli elettroni è triangolare.}
+  \label{l1202:fig:basecorta}
+\end{figure}
+
+L'area sotto la curva, cioè la carica di elettroni immagazzinata nella base, è ora molto più piccola, e quasi tutti gli elettroni che arrivano alla giunzione base--collettore vengono raccolti.
+
+Il risultato è che i portatori continuano a essere immessi nella base, raggiungono la regione tra base e collettore dove il campo li porta via e finiscono nel collettore prima di riuscire a uscire dalla base. Si è messa una trappola a una distanza troppo breve perché gli elettroni possano ricombinarsi o raggiungere il contatto di base. In corrispondenza di una piccola corrente di base si trova così una corrente di emettitore molto grande, che in stragrande maggioranza non esce dalla base ma finisce nel collettore.
+
+\begin{correzione}
+  Negli appunti c'è scritto che ``alcune delle cariche del collettore vanno nella base''. Il verso è l'opposto: le cariche partono dall'emettitore, e la gran parte degli elettroni iniettati nella base finisce nel collettore, mentre solo una piccola parte esce dal contatto di base. Lo mostrano anche le frecce disegnate negli appunti, che partono dall'emettitore.
+\end{correzione}
+
+\subsection{Il guadagno di corrente}
+
+La grandezza che si controlla è quindi la piccola corrente di base, la frazione degli elettroni entrati dall'emettitore che esce dalla base invece di finire nel collettore. Il rapporto tra le due correnti è fissato dalla tecnologia, e controllando la corrente di base si controlla anche la corrente che scorre nel circuito di collettore:
+\begin{equation}
+  I_C = \beta I_B ,
+  \label{l1202:eq:beta}
+\end{equation}
+dove $\beta$ è il guadagno di corrente del transistor. Dalla~\eqref{l1202:eq:correnti} segue
+\begin{equation}
+  I_E = (\beta+1)\, I_B .
+  \label{l1202:eq:emettitore}
+\end{equation}
+Per certe considerazioni è comodo legare tra loro anche le due correnti più grandi,
+\begin{equation}
+  I_B = \frac{I_C}{\beta}, \qquad
+  I_E = (\beta+1)\, I_B, \qquad
+  I_C = \frac{\beta}{\beta+1}\, I_E = \alpha\, I_E .
+  \label{l1203:eq:alfa}
+\end{equation}
+Il parametro $\alpha = \beta/(\beta+1)$ è un numero minore di uno ma molto vicino: con $\beta = 100$ vale $100/101$. Per certe considerazioni è conveniente ragionare con $\alpha$: dice che la corrente di collettore è poco meno di quella di emettitore.
+Se nella base si inserisce un generatore di corrente che impone $I_B$ (figura~\ref{l1202:fig:comando}), si fissa anche la corrente di collettore, che, se il transistor è in questo regime di funzionamento, vale $\beta I_B$.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) node[npn](Q){};
+    \draw (Q.C) to[short, i<={$I_C = \beta I_B$}] ++(0,0.8);
+    \draw (Q.B) -- ++(-1.0,0) coordinate(b);
+    \draw ($(b)+(0,-1.4)$) to[I, l=$I_B$] (b);
+    \path ($(b)+(0,-1.4)$) coordinate(bb);
+    \draw (bb) -- (Q.E |- bb) coordinate(e) -- (Q.E);
+    \draw (e) node[ground]{};
+  \end{circuitikz}
+  \caption{Il transistor bipolare comandato in corrente.}
+  \label{l1202:fig:comando}
+\end{figure}
+
+Il transistor bipolare, più che in tensione, è dunque controllato in corrente. Nel MOSFET si faceva tutto con la tensione, e la corrente di gate era nulla; qui si lavora con le correnti.
+
+\section{Le caratteristiche e i modelli}
+
+La fisica ha dato due informazioni, cioè che la base si comporta come l'ingresso di un diodo e che il collettore raccoglie una corrente proporzionale a quella di base. Le caratteristiche le mettono in un grafico, prima all'ingresso e poi all'uscita.
+
+\subsection{L'ingresso, una giunzione}
+
+La tensione conta comunque, perché si ha a che fare con una giunzione. Nel diodo, quando si abbandonava l'approssimazione della caratteristica a spezzata, si scriveva la legge completa
+\begin{equation}
+  I_D = I_0 \left( e^{V/V_T} - 1 \right) ,
+\end{equation}
+che per semplicità di calcolo si approssimava con il solo esponenziale: appena la tensione diventa apprezzabile, la corrente cresce esponenzialmente e l'uno è trascurabile. Ne segue la relazione inversa
+\begin{equation}
+  V_D \simeq V_T \ln\frac{I_D}{I_0} ,
+\end{equation}
+per cui un diodo si potrebbe controllare anche con la tensione. Lo stesso vale per il transistor tramite $V_{BE}$, ma la risposta è esponenziale e bisogna stare molto attenti; normalmente il controllo si fa in corrente. In ogni caso la corrente di base segue la legge
+\begin{equation}
+  I_B = I_{B0}\, e^{V_{BE}/V_T}
+  \qquad\Longleftrightarrow\qquad
+  V_{BE} = V_T \ln\frac{I_B}{I_{B0}} ,
+  \label{l1202:eq:ib}
+\end{equation}
+dove $I_{B0}$ è un parametro del transistor. L'uguaglianza andrebbe scritta come un'approssimazione, ma è talmente vicina al vero che la si accetta; ci sono altri parametri trascurati che contano di più. Se si pilota la base con un generatore di corrente, la~\eqref{l1202:eq:ib} permette di stimare la tensione che si stabilisce tra base ed emettitore.
+
+\begin{nota}
+  Negli appunti la tensione termica è indicata con $V_t$. In questo documento $V_t$ è la soglia del MOS e $V_T = k_BT/q \simeq \SI{25.9}{\milli\volt}$ la tensione termica (sezione~\ref{l18:sec:gm}), per cui qui si usa $V_T$. Tra i parametri trascurati il professore ha citato un coefficiente che ``non è mai uno'': è probabilmente il fattore di idealità $\eta$ della giunzione, che nella forma più completa compare come $e^{V_{BE}/\eta V_T}$.
+\end{nota}
+
+Se si vuole semplificare con lo stesso modello usato per il diodo, si dice che per ogni $V_{BE}$ minore di $V_\gamma$ la corrente di base è nulla. In realtà decresce esponenzialmente, con un decadimento estremamente rapido. Nei modelli per grandi segnali il circuito d'ingresso del bipolare è quindi un diodo, che una $V_{BE}$ nulla basta a bloccare, e una $V_{BE}$ negativa a maggior ragione.
+
+\begin{professore}[Dal professore: le tensioni inverse sulla base]
+  Attenzione alle tensioni inverse: oltre un certo valore si innesca la rottura della giunzione base--emettitore. Il collettore è progettato per sostenere decine o centinaia di volt, il circuito di base no. Qualche volta una tensione inversa sulla base si usa, anzi serve ad accelerare le commutazioni, ma senza esagerare, altrimenti si innesca un breakdown nella base che può distruggere il transistor.
+\end{professore}
+
+\subsection{L'uscita, un generatore di corrente}
+
+Le caratteristiche d'uscita del bipolare hanno l'aspetto solito (figura~\ref{l1202:fig:uscita}): in ordinata la corrente di collettore $I_C$, in ascissa la tensione tra i due elettrodi di potenza, che stavolta è $V_{CE}$.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8.5cm, height=5.2cm, axis lines=left, xmin=0, xmax=10.5, ymin=0, ymax=4.3,
+      xtick=\empty, ytick=\empty, xlabel={$V_{CE}$}, ylabel={$I_C$},
+      xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+      ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+      \draw[very thick, blu] (axis cs:0,1) -- (axis cs:6.2,1) node[right, black]{$\beta I_{B1}$};
+      \draw[very thick, blu] (axis cs:0,2) -- (axis cs:6.2,2) node[right, black]{$\beta I_{B2}$};
+      \draw[very thick, blu] (axis cs:0,3.2) -- (axis cs:6.2,3.2) node[right, black]{$\beta I_{B3}$};
+      \draw[line width=1.8pt, verde] (axis cs:0,0) -- (axis cs:8.4,0) to[out=0, in=-90] (axis cs:8.95,0.6) -- (axis cs:8.95,4);
+      \node[verde!70!black, right, font=\small] at (axis cs:8.95,3.6) {breakdown};
+      \node[verde!70!black, above, font=\small] at (axis cs:4,0.05) {$I_B = 0$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Caratteristiche d'uscita del transistor bipolare nella regione in cui fa il generatore di corrente. In verde la caratteristica del transistor spento, $I_B = 0$, che a tensioni elevate arriva al breakdown.}
+  \label{l1202:fig:uscita}
+\end{figure}
+
+Quando $V_{CE}$ è sufficientemente alta si trova una serie di rette parallele, ciascuna corrispondente a un preciso valore della corrente di base, a quota $\beta I_{B1}$, $\beta I_{B2}$, $\beta I_{B3}$. Nel MOS le curve erano selezionate dalla tensione, a quota $k(V_{GS}-V_t)^2$; qui il modo più semplice e immediato di comandare il transistor è tramite la corrente.
+
+C'è anche l'immancabile caratteristica del transistor spento, quella con $I_B = 0$: la corrente si mantiene nulla per qualunque valore della tensione, finché la tensione non innesca i fenomeni di rottura a valanga che si vedono in tutti i componenti di potenza. Nella regione di funzionamento tipica, con una tensione sufficientemente bassa, la caratteristica è sull'asse.
+
+Nella regione in cui le curve sono orizzontali il transistor è un'ottima approssimazione del generatore di corrente, e il suo modello per grandi segnali è quello di figura~\ref{l1202:fig:modelli}\,(a), con un diodo tra base ed emettitore e un generatore di corrente controllato tra collettore ed emettitore.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,2.2) node[ocirc]{} node[left]{$B$} -- (0.8,2.2) to[D, i>^=$I_B$] (0.8,0);
+      \draw (2.6,2.6) node[ocirc]{} node[above]{$C$} -- (2.6,2.2) to[cI, l=$\beta I_B$] (2.6,0);
+      \draw (0.8,0) -- (2.6,0);
+      \draw (1.7,0) -- (1.7,-0.4) node[ocirc]{} node[below]{$E$};
+      \fill (1.7,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Regione attiva.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,2.2) node[ocirc]{} node[left]{$B$} -- (0.8,2.2) to[D, i>^=$I_B$] (0.8,0);
+      \draw (2.6,2.6) node[ocirc]{} node[above]{$C$} -- (2.6,2.2) to[V, l=$\Vsat$] (2.6,0);
+      \draw (0.8,0) -- (2.6,0);
+      \draw (1.7,0) -- (1.7,-0.4) node[ocirc]{} node[below]{$E$};
+      \fill (1.7,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Saturazione.}
+  \end{subfigure}
+  \caption{I modelli del transistor bipolare per grandi segnali. In regione attiva il collettore è un generatore di corrente comandato, in saturazione un generatore di tensione $\Vsat$ con il positivo sul collettore. Nei calcoli il diodo base--emettitore si tratta come un generatore $V_\gamma$ quando conduce.}
+  \label{l1202:fig:modelli}
+\end{figure}
+
+Chi pilota il transistor vede il circuito di base come un diodo, e la corrente che fa scorrere in quel diodo determina, finché si resta in questa regione di funzionamento, la corrente di collettore, proporzionale a $I_B$ secondo il fattore $\beta$.
+
+Il fattore $\beta$ dipende dalla geometria del transistor, da quanto è spesso lo strato di semiconduttore della base, e resta costante per parecchi ordini di grandezza della corrente. Solo se la corrente diventa molto piccola i portatori sono così pochi che si perdono per strada prima di arrivare al collettore, e il guadagno comincia a calare; ma devono essere davvero correnti piccolissime per osservare una deviazione dall'andamento lineale.
+
+La corrente di collettore si può allora rappresentare in due modi (figura~\ref{l1202:fig:trasferimento}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \pgfplotsset{tre/.style={width=5.0cm, height=4.4cm, axis lines=left, ymin=0,
+      xtick=\empty, ytick=\empty, clip=false,
+      xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+      ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, ylabel={$I_C$}}}
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[tre, xmin=0, xmax=1.05, ymax=4.6, xlabel={$V_{BE}$}]
+        \addplot[very thick, blu, domain=0:0.86, samples=100] {0.0008*exp(x/0.1)};
+        \draw[dashed, rosso] (axis cs:0.6,0) -- (axis cs:0.6,3.2);
+        \node[below, rosso] at (axis cs:0.6,0) {\small $V_\gamma$};
+        \node[blu, font=\scriptsize, anchor=east] at (axis cs:0.78,3.7) {$\beta I_{B0}\,e^{V_{BE}/V_T}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{In funzione di $V_{BE}$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[tre, xmin=0, xmax=1.1, ymax=4.6, xlabel={$I_B$}]
+        \addplot[very thick, blu, domain=0:1] {4*x};
+        \node[blu, font=\small, anchor=west] at (axis cs:0.55,2.0) {$\beta I_B$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{In funzione di $I_B$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[tre, xmin=0, xmax=5.5, ymax=4.6, xlabel={$V_{CE}$}]
+        \pgfplotsinvokeforeach{1.2, 2.4, 3.6}{
+          \addplot[very thick, blu, domain=0.25:5, samples=80] {#1*(1-exp(-(x-0.25)/0.12))};
+        }
+        \draw[dashed, grigio] (axis cs:0.7,0) -- (axis cs:0.7,4.3);
+        \fill (axis cs:0.25,0) circle (1.6pt);
+        \node[below, font=\scriptsize] at (axis cs:0.25,0) {$\Vsat$};
+        \node[font=\scriptsize, anchor=south] at (axis cs:3.0,3.75) {attiva};
+        \draw[-{Stealth[length=1.5mm]}, grigio] (axis cs:2.4,0.55) node[right, black, font=\scriptsize]{saturazione} -- (axis cs:0.55,0.55);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Caratteristiche d'uscita.}
+  \end{subfigure}
+  \caption{La corrente di collettore in funzione della tensione base--emettitore, della corrente di base e della tensione collettore--emettitore. In (c) le caratteristiche complete: regione attiva a destra, saturazione a sinistra.}
+  \label{l1202:fig:trasferimento}
+\end{figure}
+
+In funzione della tensione $V_{BE}$ ha l'andamento esponenziale del diodo; in funzione della corrente di base, cioè con la caratteristica di trasferimento in corrente, è una retta, ed è una regola ancora più semplice.
+
+\begin{correzione}
+  Negli appunti la curva di $I_C$ in funzione di $V_{BE}$ è indicata con $I_{B0}\,e^{V_{BE}/V_t}$, che è la corrente di base~\eqref{l1202:eq:ib}. Per la~\eqref{l1202:eq:beta} la corrente di collettore è $\beta$ volte più grande: $I_C = \beta I_{B0}\,e^{V_{BE}/V_T}$.
+\end{correzione}
+
+\subsection{Quando il generatore si arrende, la saturazione}
+\label{l1202:sec:saturazione}
+
+La regione in cui il transistor bipolare funziona da generatore di corrente si chiama \emph{regione attiva}. A un certo punto, però, anche il transistor bipolare, nel tentativo di approssimare un cortocircuito, alza bandiera bianca e smette di seguire la regola~\eqref{l1202:eq:beta}. Quando la tensione $V_{CE}$ scende sotto un certo limite esce dalla regione attiva e diventa un generatore di tensione, che si indica con l'acronimo $\Vsat$ (figura~\ref{l1202:fig:trasferimento}\,(c)).
+
+\begin{professore}[Dal professore: perché si chiama saturazione]
+  Il transistor bipolare è venuto prima del MOSFET, e nel mondo del bipolare la regione in cui il transistor fa il generatore di tensione si chiamava già \emph{regione di saturazione}. Quando hanno inventato il MOSFET, ``questi maledetti'' hanno usato lo stesso nome per la regione in cui il MOS fa il generatore di corrente. L'ingegneria è un mondo complesso.
+\end{professore}
+
+\begin{nota}[le regioni dei due transistor a confronto]
+  La saturazione del MOS corrisponde quindi alla regione attiva del bipolare (generatore di corrente comandato), mentre la saturazione del bipolare corrisponde al triodo del MOS usato come interruttore chiuso (tensione piccola ai capi, corrente decisa dal circuito esterno). In entrambi i transistor la regione ``spenta'' si chiama interdizione.
+\end{nota}
+
+Per il bipolare vale quindi la regola
+\begin{equation}
+  \begin{aligned}
+    V_{CE} > \Vsat \quad &\Longrightarrow\quad I_C = \beta I_B && \text{(il transistor impone una corrente)},\\
+    V_{CE} \le \Vsat \quad &\Longrightarrow\quad V_{CE} = \Vsat && \text{(il transistor impone una tensione)}.
+  \end{aligned}
+  \label{l1202:eq:regioni}
+\end{equation}
+Nella seconda riga, in pratica, la tensione finisce per essere uguale a $\Vsat$. Dire a priori se $V_{CE}$ è minore o uguale a $\Vsat$ non si può; la condizione da cercare è un'altra:
+\begin{equation}
+  \beta I_B > \Isc .
+  \label{l1202:eq:condsat}
+\end{equation}
+Se nella base si impone una corrente maggiore di quella che il circuito esterno consentirebbe di amplificare con il fattore $\beta$, il transistor entra in saturazione. $\Isc$ è la corrente di cortocircuito (\emph{short circuit}) del circuito di collettore, quella che scorrerebbe se al posto del transistor ci fosse un cortocircuito. Secondo il professore è questa la definizione più chiara: se si riesce a far entrare nella base una corrente più grande di quella che il circuito potrebbe amplificare, il transistor esce dalla regione attiva ed entra nella modalità generatore di tensione.
+
+\section{Il punto di lavoro con la resistenza sul collettore}
+\label{l1202:sec:retta}
+
+La corrente di cortocircuito dipende dal circuito esterno, quindi per usare la regola appena trovata serve un circuito. Il più semplice ha una sola resistenza, sul collettore.
+
+\subsection{La retta di carico}
+
+Si consideri il circuito di figura~\ref{l1202:fig:retta}\,(a), con l'alimentazione $V_{CC}$, la resistenza $R_C$ sul collettore e un generatore di corrente che impone $I_B$ nella base.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (2.2,1.2) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,3.8) -- (2.2,3.8) to[short, i>^=$I_C$] (2.2,3.3) to[R, l_=$R_C$] (Q.C);
+      \draw (Q.B) -- ++(-0.6,0) coordinate(b);
+      \draw (b |- 0,0) to[I, l=$I_B$] (b);
+      \draw (0,0) -- (Q.E |- 0,0) -- (Q.E);
+      \draw[tens] ($(Q.E)+(0.35,0.05)$) to[bend right=35] node[right, black]{$V_{CE}$} ($(Q.C)+(0.35,-0.05)$);
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=7.4cm, height=5.4cm, axis lines=left, xmin=0, xmax=11.5, ymin=0, ymax=12.5,
+        xtick={10}, xticklabels={$V_{CC}$}, ytick={10}, yticklabels={$\Isc$},
+        xlabel={$V_{CE}$}, ylabel={$I_C$},
+        xlabel style={at={(axis description cs:1,0)}, anchor=west, inner sep=2pt},
+        ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+        \addplot[very thick, blu, domain=0.2:10.5, samples=100] {5*(1-exp(-(x-0.2)/0.15))};
+        \addplot[very thick, blu, domain=0.2:10.5, samples=100] {11.5*(1-exp(-(x-0.2)/0.15))};
+        \addplot[thick, black, domain=0:10] {10 - x};
+        \fill[rosso] (axis cs:5,5) circle (2.3pt);
+        \fill[rosso] (axis cs:0.36,9.64) circle (2.3pt);
+        \node[blu, font=\scriptsize, anchor=west] at (axis cs:10.5,5) {$I_B < \Isc/\beta$};
+        \node[blu, font=\scriptsize, anchor=west] at (axis cs:10.5,11.5) {$I_B > \Isc/\beta$};
+        \node[font=\scriptsize, anchor=west, rosso] at (axis cs:5.3,6.2) {attiva};
+        \node[font=\scriptsize, anchor=south west, rosso, inner sep=1pt] at (axis cs:0.75,9.75) {saturazione};
+      \end{axis}
+      \legenda{\voce{very thick, blu}{transistor}\quad \voce{thick, black}{retta di carico}\quad \vocep{rosso}{punto di lavoro}}
+    \end{tikzpicture}
+    \caption{Retta di carico e punti di lavoro.}
+  \end{subfigure}
+  \caption{Il punto di lavoro del transistor bipolare. Se la caratteristica selezionata da $I_B$ incontra la retta nel suo tratto orizzontale il transistor è in regione attiva; se il tratto orizzontale sta sopra $\Isc$, l'intersezione cade nel tratto verticale, vicino all'asse, e il transistor è saturo.}
+  \label{l1202:fig:retta}
+\end{figure}
+
+La maglia di collettore dà
+\begin{equation}
+  V_{CE} = V_{CC} - R_C I_C ,
+  \label{l1202:eq:retta}
+\end{equation}
+che, come nel MOSFET, è una retta: interseca l'asse delle tensioni in $V_{CC}$ e quello delle correnti nella famosa
+\begin{equation}
+  \Isc = \frac{V_{CC}}{R_C} .
+\end{equation}
+Il punto di lavoro va cercato all'intersezione tra la retta di carico e la caratteristica selezionata da $I_B$.
+
+Se $I_B < \Isc/\beta$ si è nella regione attiva, dove il transistor fa il generatore di corrente: la caratteristica selezionata incontra davvero la retta nel suo tratto orizzontale, la corrente di collettore è $\beta I_B$ e
+\begin{equation}
+  V_{CE} = V_{CC} - R_C\, \beta I_B .
+  \label{l1202:eq:vceatt}
+\end{equation}
+Il passaggio tra il tratto perfettamente orizzontale e quello verticale è un'approssimazione: nel mondo reale questi confini sono un po' smussati.
+
+Se invece $I_B > \Isc/\beta$, il tratto della caratteristica in cui il transistor fa il generatore di corrente non incontra la retta, e l'intersezione arriva nel tratto verticale. La $V_{CE}$ non si calcola: si sa che il transistor è saturo e $V_{CE} = \Vsat$. Con lo stesso spirito schematico con cui si fissa $V_\gamma = \SI{0.6}{V}$ nella caratteristica d'ingresso, si pone
+\begin{equation}
+  V_\gamma = \SI{0.6}{V} , \qquad \Vsat = \SI{0.2}{V} .
+\end{equation}
+Ci sono transistor con \SI{0.15}{V} e altri con \SI{0.22}{V}, e il valore dipende un poco anche dalle condizioni di funzionamento, ma lo schema che si userà, già abbastanza complicato di per sé, è questo.
+
+In saturazione la corrente di collettore non è più decisa dal transistor ma dal circuito esterno. Arrivato lì il transistor fa una sola cosa: cerca di approssimare il meglio possibile un cortocircuito, e ci riesce comportandosi da generatore di \SI{0.2}{V}, un valore che in molte applicazioni è piccolo. La maglia di collettore, con il generatore di tensione al posto del transistor, dà $\Vsat + R_C I_C = V_{CC}$, cioè
+\begin{equation}
+  I_C = \frac{V_{CC} - \Vsat}{R_C} ,
+  \label{l1202:eq:icsat}
+\end{equation}
+un valore leggermente più piccolo di $\Isc$, perché l'intersezione non è sull'asse ma a \SI{0.2}{V}.
+
+\begin{nota}[la soglia esatta]
+  Per lo stesso motivo la corrente massima che il circuito consente è la~\eqref{l1202:eq:icsat}, non $\Isc$, e il confine esatto tra le due regioni è $\beta I_B = (V_{CC}-\Vsat)/R_C$. La~\eqref{l1202:eq:condsat} con $\Isc$ è un'ottima approssimazione quando $V_{CC} \gg \Vsat$, e nei casi dubbi, vicino al confine, basta usare la soglia esatta.
+\end{nota}
+
+\subsection{Due esempi di polarizzazione}
+\label{l1202:sec:esempi}
+
+Un generatore di corrente sulla base si trova solo sulla carta. In pratica la corrente di base si ricava dalla stessa alimentazione del collettore, con un partitore come quello di figura~\ref{l1202:fig:esempio}\,(a). Le resistenze del partitore decidono la regione di lavoro, come mostrano i due esempi che seguono.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (4.4,1.4) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,3.4) -- (4.4,3.4);
+      \draw (2.4,3.4) to[R, l_=$R_1$] (2.4,1.4) to[R, l_=$R_2$] (2.4,0);
+      \draw (4.4,3.4) to[R, l=$R_C$] (Q.C);
+      \draw (2.4,1.4) -- (Q.B);
+      \draw (0,0) -- (Q.E |- 0,0) -- (Q.E);
+      \fill (2.4,3.4) circle (1.4pt) (2.4,1.4) circle (1.4pt) (2.4,0) circle (1.4pt);
+      \draw[tens] ($(Q.E)+(0.35,0.05)$) to[bend right=35] node[right, black]{$V_{CE}$} ($(Q.C)+(0.35,-0.05)$);
+      \draw[rosso, dashed, thick] (3.15,3.0) -- (3.15,-0.3) node[below, font=\scriptsize]{Thévenin};
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,0) to[V, invert, l=$V_{TH}$] (0,2.2) to[R, l=$R_{TH}$, i>^=$I_B$] (2.8,2.2) to[D] (2.8,0) -- (0,0);
+      \draw[tens] (3.3,0.1) -- node[right, black]{$V_{BE}$} (3.3,2.1);
+    \end{circuitikz}
+    \caption{Circuito di base equivalente.}
+  \end{subfigure}
+  \caption{Polarizzazione con il partitore. Il taglio in rosso separa la rete di base: vista dalla base, è un generatore di Thévenin con $V_{TH} = V_{CC}R_2/(R_1+R_2)$ e $R_{TH} = R_1 \parallel R_2$, chiuso sul diodo base--emettitore.}
+  \label{l1202:fig:esempio}
+\end{figure}
+
+\begin{esempio}[partitore con resistenze piccole]
+  \label{l1202:es:sat}
+  I dati sono
+  \[
+    \begin{gathered}
+      V_{CC} = \SI{10}{V}, \qquad R_C = \SI{1}{\kilo\ohm}, \qquad R_1 = R_2 = \SI{8.8}{\kilo\ohm}, \\
+      \beta = 100, \qquad V_\gamma = \SI{0.6}{V}, \qquad \Vsat = \SI{0.2}{V} .
+    \end{gathered}
+  \]
+  La rete di base si sostituisce con il suo equivalente di Thévenin: con le due resistenze uguali
+  \[
+    V_{TH} = \frac{V_{CC}}{2} = \SI{5}{V}, \qquad R_{TH} = R_1 \parallel R_2 = \SI{4.4}{\kilo\ohm} ,
+  \]
+  e il circuito di base diventa quello di figura~\ref{l1202:fig:esempio}\,(b). Con il diodo in conduzione,
+  \[
+    I_B = \frac{V_{TH} - V_\gamma}{R_{TH}} = \frac{\SI{5}{V} - \SI{0.6}{V}}{\SI{4.4}{\kilo\ohm}} = \SI{1}{\milli\ampere} .
+  \]
+  A questa corrente corrisponderebbe una corrente di collettore
+  \[
+    I_C^* = \beta I_B = \SI{100}{\milli\ampere} ,
+  \]
+  quella che scorrerebbe se il transistor riuscisse davvero a fare il generatore di corrente. L'asterisco ricorda che è solo un'ipotesi: $I_B$ invece scorre comunque, qualunque sia lo stato del transistor. La corrente di cortocircuito è
+  \[
+    \Isc = \frac{V_{CC}}{R_C} = \frac{\SI{10}{V}}{\SI{1}{\kilo\ohm}} = \SI{10}{\milli\ampere} < I_C^* ,
+  \]
+  e il transistor è in saturazione.
+
+  Il perché si legge dal modello. Se il transistor fosse in regione attiva imporrebbe $I_C = \SI{100}{mA}$, e su $R_C$ cadrebbero \SI{100}{V}, dieci volte la tensione disponibile: la~\eqref{l1202:eq:retta} darebbe $V_{CE} = \SI{-90}{V}$. Il modello del generatore di corrente porta a un assurdo, perché la maglia di collettore non può fornire più di quanto passerebbe con il transistor in cortocircuito. Bisogna allora cambiare modello e usare il generatore di tensione: $V_{CE} = \Vsat$, e l'unica cosa che resta da determinare è la corrente nella maglia di collettore, data dalla~\eqref{l1202:eq:icsat}:
+  \[
+    I_C = \frac{V_{CC} - \Vsat}{R_C} = \frac{\SI{10}{V} - \SI{0.2}{V}}{\SI{1}{\kilo\ohm}} = \SI{9.8}{\milli\ampere} .
+  \]
+  Non è \SI{10}{mA}, ma poco ci manca.
+\end{esempio}
+
+\begin{osservazione}[un errore alla lavagna]
+  Scrivendo $I_B$ il professore aveva messo al numeratore $\SI{5}{V} - \SI{4.4}{V}$ invece di $\SI{5}{V} - \SI{0.6}{V}$, ed è stato corretto dagli studenti; il risultato era comunque giusto.
+\end{osservazione}
+
+Un transistor in saturazione si può usare come interruttore: per accendere un carico, una lampadina o altro, si accende il transistor, che ai suoi capi lascia solo \SI{0.2}{V}, e al carico arriva quasi tutta la tensione di alimentazione.
+
+Per uscire dalla saturazione si possono cambiare le resistenze di polarizzazione o la resistenza di carico; normalmente il problema assegna la resistenza di carico, e sono le resistenze di polarizzazione a essere scelte dal progettista. Che il transistor andasse in saturazione era, in effetti, nella logica delle cose. Con $\beta = 100$ la corrente di collettore in regione attiva è cento volte quella di base, ma con resistenze di base da \SI{8.8}{\kilo\ohm} e una resistenza di collettore da \SI{1}{\kilo\ohm} il rapporto tra le correnti che il circuito lascia passare non può che essere dell'ordine di dieci. Per restare in regione attiva bisogna scegliere resistenze tali che la corrente di base sia meno di un centesimo di quella di collettore: il progetto dell'esempio era fatto apposta per portare il transistor in saturazione. Con resistenze dieci volte più grandi, \SI{88}{\kilo\ohm}, si sarebbe ancora in saturazione; il professore ha scelto allora \SI{176}{\kilo\ohm}, venti volte il valore iniziale.
+
+\begin{nota}
+  Con $R_1 = R_2 = \SI{88}{\kilo\ohm}$ si ha $R_{TH} = \SI{44}{\kilo\ohm}$, $I_B = \SI{0.1}{\milli\ampere}$ e $I_C^* = \SI{10}{\milli\ampere} = \Isc$: il transistor sta proprio sul confine, e con la soglia esatta $(V_{CC}-\Vsat)/R_C = \SI{9.8}{\milli\ampere}$ è ancora, di poco, in saturazione.
+\end{nota}
+
+\begin{esempio}[partitore con resistenze grandi]
+  \label{l1202:es:att}
+  Con gli stessi dati, ma $R_1 = R_2 = \SI{176}{\kilo\ohm}$, la tensione di Thévenin resta $V_{TH} = \SI{5}{V}$, perché le resistenze sono ancora uguali, mentre la resistenza di Thévenin, parallelo delle due, diventa $R_{TH} = \SI{88}{\kilo\ohm}$. La corrente di base è
+  \[
+    I_B = \frac{V_{TH} - V_\gamma}{R_{TH}} = \frac{\SI{4.4}{V}}{\SI{88}{\kilo\ohm}} = \SI{0.05}{\milli\ampere} = \SI{50}{\micro\ampere} ,
+  \]
+  a cui, se il transistor è in zona attiva, corrisponde una corrente cento volte più grande:
+  \[
+    I_C^* = \beta I_B = \SI{5}{\milli\ampere} < \Isc = \SI{10}{\milli\ampere} .
+  \]
+  La condizione per stare in regione attiva è soddisfatta, e la corrente di collettore è proprio $I_C = \SI{5}{mA}$. Resta da determinare la $V_{CE}$, con la~\eqref{l1202:eq:retta}:
+  \[
+    V_{CE} = V_{CC} - R_C I_C = \SI{10}{V} - \SI{5}{\milli\ampere}\cdot\SI{1}{\kilo\ohm} = \SI{5}{V} .
+  \]
+  La caratteristica selezionata interseca la retta di carico più o meno a metà.
+\end{esempio}
+
+\section{La resistenza sull'emettitore, il collettore comune}
+\label{l1203:sec:cc}
+
+Nei due esempi il punto di lavoro dipende da $\beta$, che moltiplica direttamente la corrente di base. Le cose cambiano se la resistenza di carico si sposta dal collettore all'emettitore, perché allora la corrente d'uscita attraversa anche la maglia d'ingresso. È la configurazione a \emph{collettore comune}, detta anche inseguitore.
+
+\subsection{Il circuito e il punto di lavoro}
+
+Il circuito è quello di figura~\ref{l1203:fig:cc}\,(a): il collettore è collegato direttamente all'alimentazione, il carico $R_L$ è sull'emettitore e l'uscita $V_o$ si prende ai suoi capi.
+
+\begin{figure}[!ht]\stile{1203}
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (4.4,3.0) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5) -- (Q.C |- 0,5) to[short, i>^=$I_C$] (Q.C);
+      \draw (Q.B) to[short, i<_=$I_B$] ++(-0.6,0) to[R, l_=$R_B$] (Q.B -| 2,0) coordinate(b) to[V, l_=$V_{BB}$] (2,0);
+      \draw (Q.E) to[short, i=$I_E$] ++(0,-0.6) coordinate(e) to[R, l=$R_L$] (e |- 0,0);
+      \draw (0,0) -- (e |- 0,0) -- ++(1.8,0) node[ocirc](ob){};
+      \draw (e) -- ++(1.8,0) node[ocirc](ot){};
+      \draw (ot) to[open, v^=$V_o$] (ob);
+      \fill (e) circle (1.4pt) (e |- 0,0) circle (1.4pt) (2,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5) -- (5.4,5) to[cI, l=$\beta I_B$] (5.4,2.4) coordinate(e);
+      \draw (3.6,3.9) coordinate(b) to[D, l=$V_\gamma$] (3.6,2.4) coordinate(bb);
+      \draw (b) to[short, i<_=$I_B$] ++(-0.6,0) to[R, l_=$R_B$] (2,3.9) coordinate(g) to[V, l_=$V_{BB}$] (2,0);
+      \draw (bb) -- (e);
+      \fill (e) circle (1.4pt);
+      \draw (e) to[R, l=$R_L$] (e |- 0,0);
+      \draw (0,0) -- (e |- 0,0) -- ++(1.6,0) node[ocirc](ob){};
+      \draw (e) -- ++(1.6,0) node[ocirc](ot){};
+      \draw (ot) to[open, v^=$V_o$] (ob);
+      \fill (e |- 0,0) circle (1.4pt) (2,0) circle (1.4pt);
+      \node[right, font=\small] at (b) {$B$};
+      \node[below, font=\small] at (bb) {$E$};
+      \node[above right, font=\small] at (5.4,5) {$C$};
+    \end{circuitikz}
+    \caption{Con il modello per grandi segnali.}
+  \end{subfigure}
+  \caption{Transistor bipolare NPN a collettore comune. In (b) il transistor è sostituito dal modello in regione attiva: il diodo base--emettitore e il generatore comandato $\beta I_B$ tra collettore ed emettitore.}
+  \label{l1203:fig:cc}
+\end{figure}
+
+La base è pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$, perché non conviene mai collegare un generatore di tensione direttamente a un altro generatore (qui il diodo base--emettitore, che in conduzione è un generatore $V_\gamma$). Si dimostrerà tra poco che in questo circuito la resistenza in serie alla base non è necessaria.
+
+L'analisi parte, come sempre, dal circuito d'ingresso. Nella maglia di base ci sono il generatore $V_{BB}$, la resistenza $R_B$, il diodo che rappresenta la giunzione base--emettitore e la resistenza $R_L$. Attenzione però: in $R_L$ non scorre solo la corrente di base, ma anche quella che entra dal collettore. La legge di Kirchhoff dà
+\begin{equation}
+  V_{BB} - R_B I_B - V_{BE} - R_L I_E = 0 ,
+  \label{l1203:eq:maglia}
+\end{equation}
+un'equazione sempre vera, ma con due incognite, $I_B$ e $I_E$. Se il transistor è in regione attiva, tra le due c'è il legame~\eqref{l1203:eq:alfa}, $I_E = (\beta+1)I_B$, e l'unica incognita rimasta è la corrente di base:
+\begin{equation}
+  I_B = \frac{V_{BB} - V_{BE}}{R_B + (\beta+1)\, R_L} .
+  \label{l1203:eq:ib}
+\end{equation}
+Il generatore $V_{BB}$ vede $R_L$ come se fosse una resistenza molto più grande, praticamente $\beta+1$ volte. Il motivo è che nel carico scorre una corrente amplificata di questo fattore rispetto a quella che il generatore deve fornire.
+
+A questo punto il problema è risolto, perché la tensione d'uscita, definita ai capi di $R_L$, è $R_L$ per la corrente che ci scorre:
+\begin{equation}
+  V_o = R_L\, (\beta+1)\, I_B = (V_{BB} - V_{BE})\, \frac{(\beta+1)\, R_L}{R_B + (\beta+1)\, R_L} .
+  \label{l1203:eq:vo}
+\end{equation}
+Il fattore a destra è praticamente unitario se $R_B$ è piccola rispetto a $(\beta+1)R_L$: l'uscita segue l'ingresso, a meno della caduta $V_{BE}$ sulla giunzione.
+
+\subsection{Quando il transistor satura}
+
+\label{l1203:sec:satcc}
+
+Non si è ancora stabilito se il transistor sia davvero in regione attiva o in saturazione. La maglia d'uscita dà
+\begin{equation}
+  V_{CE} = V_{CC} - V_o ,
+\end{equation}
+e siccome $V_{CE}$ non può scendere sotto $\Vsat$, la massima tensione d'uscita è
+\begin{equation}
+  \max(V_o) = V_{CC} - \Vsat = V_{CC} - \SI{0.2}{V} .
+\end{equation}
+Se si riuscisse a mandare in saturazione il transistor, l'emettitore si troverebbe \SI{0.2}{V} sotto l'alimentazione; ma la base sta \SI{0.6}{V} sopra l'emettitore. La condizione necessaria per la saturazione è quindi che la tensione di base superi $V_{CC} - 0{,}2$ di almeno 0,6:
+\begin{equation}
+  V_{BB} > V_{CC} - \Vsat + V_{BE} \simeq V_{CC} - \SI{0.2}{V} + \SI{0.6}{V} = V_{CC} + \SI{0.4}{V} .
+  \label{l1203:eq:satcc}
+\end{equation}
+Finché $V_{BB}$ è inferiore a $V_{CC}$, il circuito non può entrare in saturazione, perché non c'è tensione sufficiente per pilotare la base: non c'è nemmeno bisogno di verificare la regione di lavoro, che è certamente quella attiva. Con questo si è visto come si studia la polarizzazione del transistor bipolare nella configurazione a collettore comune.
+
+\begin{nota}
+  La~\eqref{l1203:eq:satcc} è una condizione necessaria, non sufficiente: con $R_B \neq 0$ la base sta sotto $V_{BB}$ della caduta $R_B I_B$, e per saturare il transistor la tensione del generatore deve essere ancora più alta.
+\end{nota}
+
+\subsection{Serve la resistenza di base?}
+
+\label{l1203:sec:rb}
+
+A questo punto il professore ha chiesto alla classe, con una votazione, se il circuito possa funzionare senza $R_B$. La risposta è sì (figura~\ref{l1203:fig:rb}\,(a)).
+
+\begin{figure}[!ht]\stile{1203}
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (3.4,3.0) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5) -- (Q.C |- 0,5) -- (Q.C);
+      \draw (Q.B) -- (Q.B -| 1.8,0) coordinate(b) to[V, l_=$V_{BB}$] (1.8,0);
+      \draw (Q.E) -- ++(0,-0.6) coordinate(e) to[R, l=$R_L$] (e |- 0,0);
+      \draw (0,0) -- (e |- 0,0) -- ++(1.8,0) node[ocirc](ob){};
+      \draw (e) -- ++(1.8,0) node[ocirc](ot){};
+      \draw (ot) to[open, v^=$V_o$] (ob);
+      \fill (e) circle (1.4pt) (e |- 0,0) circle (1.4pt) (1.8,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Senza $R_B$: può funzionare.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (3.4,3.0) node[npn](Q){};
+      \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5) -- (Q.C |- 0,5) -- (Q.C);
+      \draw (Q.B) -- (Q.B -| 1.8,0) coordinate(b) to[V, l_=$V_{BB}$] (1.8,0);
+      \draw (Q.E) -- (Q.E |- 0,0);
+      \draw (0,0) -- (Q.E |- 0,0) -- ++(1.8,0) node[ocirc](ob){};
+      \draw (Q.E |- 0,1.4) -- ++(1.8,0) node[ocirc](ot){};
+      \draw (ot) to[open, v^=$V_o$] (ob);
+      \fill (Q.E |- 0,1.4) circle (1.4pt) (Q.E |- 0,0) circle (1.4pt) (1.8,0) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Senza $R_B$ e senza $R_L$: non può funzionare.}
+  \end{subfigure}
+  \caption{Il collettore comune senza resistenza di base. In (a) la corrente di base è fissata da $R_L$, vista moltiplicata per $\beta+1$; in (b) il generatore $V_{BB}$ è applicato direttamente alla giunzione base--emettitore e la corrente non è più determinata.}
+  \label{l1203:fig:rb}
+\end{figure}
+
+La corrente di base deve essere fissata da una resistenza che sviluppa una tensione proporzionale alla corrente che la attraversa, e senza $R_B$ questa resistenza c'è ancora: è $R_L$, vista attraverso il fattore $\beta+1$. Scrivendo la maglia di base con $R_B = 0$,
+\begin{equation}
+  V_{BB} - V_{BE} - R_L\, (\beta+1)\, I_B = 0
+  \qquad\Longrightarrow\qquad
+  I_B = \frac{V_{BB} - V_{BE}}{(\beta+1)\, R_L} ,
+  \label{l1203:eq:senzarb}
+\end{equation}
+la corrente è fissata, e con essa il funzionamento del transistor.
+
+\begin{correzione}
+  Negli appunti il circuito ``può funzionare'' è disegnato con la resistenza $R_B$. La domanda in aula riguardava però proprio la possibilità di toglierla, e la formula scritta subito dopo, $I_B = (V_{BB}-V_{BE})/((\beta+1)R_L)$, è quella senza $R_B$: nella figura il circuito è stato disegnato di conseguenza.
+\end{correzione}
+
+Se invece si toglie anche $R_L$ (figura~\ref{l1203:fig:rb}\,(b)), la maglia di base si riduce a
+\begin{equation}
+  V_{BB} - V_{BE} = 0 .
+\end{equation}
+Se la giunzione si comportasse davvero da generatore $V_\gamma$, per ogni valore di $V_{BB}$ diverso da $V_\gamma$ l'equazione non avrebbe soluzione, e matematicamente la corrente di base sarebbe infinita: la corrente è indeterminata. Rimuovendo l'approssimazione e tornando alla legge esponenziale~\eqref{l1202:eq:ib}, la $V_{BE}$ si allontana da 0,6, va verso 0,7 e oltre al crescere della corrente; la corrente è destinata a divergere, seppure con una tensione che cresce solo logaritmicamente, ma non è infinita. L'infinito è una conseguenza matematica dell'aver approssimato la giunzione base--emettitore con un diodo ideale. In ogni caso è necessario stabilire con il circuito qual è la corrente di base, perché una volta fissata quella tutto il resto del circuito è determinato.
+
+\begin{professore}[Dal professore: che cosa succede davvero]
+  Con il generatore direttamente sulla base, per qualche istante la gloria sarebbe grandissima; poi si comincerebbe a sentire il fumo nella stanza.
+\end{professore}
+
+\begin{nota}[la corrente senza $R_B$ e senza $R_L$]
+  Con la legge esponenziale la corrente vale $I_B = I_{B0}\,e^{V_{BB}/V_T}$: finita, ma con $V_T \simeq \SI{26}{mV}$ basta qualche decina di millivolt in più su $V_{BB}$ per moltiplicarla per dieci. Nessun circuito reale tiene $V_{BB}$ con questa precisione, e la corrente non è controllabile.
+\end{nota}
+
+\subsection{Un esempio numerico}
+
+\label{l1203:sec:esempio}
+
+\begin{esempio}[collettore comune]
+  \label{l1203:es:cc}
+  Nel circuito di figura~\ref{l1203:fig:cc}\,(a) i dati sono
+  \[
+    \begin{gathered}
+      V_{CC} = \SI{10}{V}, \qquad R_L = \SI{2}{\kilo\ohm}, \qquad V_{BB} = \SI{3}{V}, \qquad R_B = \SI{40}{\kilo\ohm}, \\
+      V_\gamma = \SI{0.6}{V}, \qquad \beta = 99 .
+    \end{gathered}
+  \]
+  Il valore di $\beta$ è scelto apposta perché $\beta + 1 = 100$. Il generatore di base è già in serie alla sua resistenza, e si può scrivere direttamente la corrente di base con la~\eqref{l1203:eq:ib}. Se invece la base fosse polarizzata con un partitore resistivo tra l'alimentazione e la massa, come negli esempi della sezione~\ref{l1202:sec:esempi}, ci sarebbe un passaggio in più: l'equivalente di Thévenin del partitore. Con il diodo in conduzione e il transistor in regione attiva,
+  \[
+    I_B = \frac{V_{BB} - V_\gamma}{R_B + (\beta+1)\, R_L}
+        = \frac{\SI{3}{V} - \SI{0.6}{V}}{\SI{40}{\kilo\ohm} + \SI{2}{\kilo\ohm}\cdot 100}
+        = \frac{\SI{2.4}{V}}{\SI{240}{\kilo\ohm}} = \SI{10}{\micro\ampere} .
+  \]
+  La tensione d'uscita è
+  \[
+    V_o = R_L\, (\beta+1)\, I_B = \SI{2}{\kilo\ohm} \cdot 100 \cdot \SI{10}{\micro\ampere} = \SI{2}{V} ,
+  \]
+  e quindi $V_{CE} = V_{CC} - V_o = \SI{8}{V}$: il transistor è in regione attiva, come la~\eqref{l1203:eq:satcc} garantiva già, visto che $V_{BB} < V_{CC}$. Il calcolo fatto con il legame $I_E = (\beta+1)I_B$ era quindi lecito.
+\end{esempio}
+
+Il risultato dice anche un'altra cosa. La base si trova a $V_o + V_\gamma = \SI{2.6}{V}$, mentre il generatore è a \SI{3}{V}: sulla resistenza $R_B$ cadono \SI{0.4}{V}, persi in maniera completamente inutile. Non è una grande dissipazione, ma quando si arriverà all'analisi per piccoli segnali si vedrà che $R_B$ conta anche lì.
+
+\begin{nota}[il fattore di trasferimento]
+  Nell'esempio il fattore della~\eqref{l1203:eq:vo} vale $(\beta+1)R_L/(R_B + (\beta+1)R_L) = 200/240 \simeq 0{,}83$: $R_B$ non è trascurabile rispetto a $(\beta+1)R_L$, e infatti $V_o = 0{,}83 \cdot \SI{2.4}{V} = \SI{2}{V}$ anziché \SI{2.4}{V}.
+\end{nota}
+
+\section{Una resistenza su entrambi, la degenerazione d'emettitore}
+\label{l1209:sec:pol}
+
+Mettendo insieme i due circuiti precedenti si ottiene quello di figura~\ref{l1209:fig:pol}, con una resistenza $R_C$ tra il collettore e l'alimentazione, una resistenza $R_E$ tra l'emettitore e la massa e la base pilotata dal generatore $V_{BB}$ attraverso la resistenza $R_B$.
+
+\begin{figure}[!ht]\stile{1209}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (4.4,2.8) node[npn](Q){};
+    \draw (0,0) to[V, invert, l=$V_{CC}$] (0,5.6) -- (Q.C |- 0,5.6) to[R, l=$R_C$] (Q.C);
+    \draw (Q.E) to[short, i=$I_E$] ++(0,-0.45) to[R, l=$R_E$] (Q.E |- 0,0);
+    \draw (Q.B) to[short, i<_=$I_B$] ++(-0.6,0) to[R, l_=$R_B$] ++(-1.6,0) coordinate(b) to[V, l_=$V_{BB}$] (b |- 0,0);
+    \draw (0,0) -- (Q.E |- 0,0);
+    \draw (Q.C) -- ++(1.3,0) node[ocirc]{} node[right]{$V_C$};
+    \draw (Q.E) -- ++(1.3,0) node[ocirc]{} node[right]{$V_E$};
+    \fill (Q.C) circle (1.4pt) (Q.E) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \draw (Q.E |- 0,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Il bipolare a emettitore comune con la resistenza di emettitore $R_E$. Negli appunti $R_B$ e $R_E$ sono disegnate senza nome; le tensioni d'uscita $V_C$ e $V_E$ sono riferite a massa.}
+  \label{l1209:fig:pol}
+\end{figure}
+
+Le tensioni $V_{BB}$ e $V_{CC}$ sono riferite a massa. Il circuito si chiama \emph{con degenerazione d'emettitore}, per la presenza di $R_E$, ed è l'equivalente del MOSFET con la resistenza di source. La maglia di base è quella del collettore comune, mentre la maglia d'uscita ritrova la resistenza $R_C$ che può mandare il transistor in saturazione. Per questo qui la verifica della regione di lavoro è necessaria.
+
+Anche $R_B$ non è un'aggiunta fatta per complicare il conto. Se la base è polarizzata con un partitore tra $V_{CC}$ e la massa, l'equivalente di Thévenin visto dalla base è un generatore con una resistenza in serie, e quella resistenza è proprio $R_B$.
+
+\subsection{L'ipotesi di regione attiva}
+
+La legge di Kirchhoff alla maglia che contiene $V_{BB}$, $R_B$, la giunzione base--emettitore e $R_E$ è
+\begin{equation}
+  V_{BB} - R_B I_B - V_{BE} - R_E I_E = 0 ,
+  \label{l1209:eq:maglia}
+\end{equation}
+ed è vera sempre. Se si fa l'ipotesi di regione attiva, la corrente di emettitore diventa $(\beta+1)I_B$ e si stima la corrente di base:
+\begin{equation}
+  I_B^* = \frac{V_{BB} - V_{BE}}{R_B + (\beta+1)\, R_E} .
+  \label{l1209:eq:ibstar}
+\end{equation}
+L'asterisco ricorda che il valore è stato ottenuto con un'ipotesi, e che vale solo se il transistor è davvero in regione attiva: altrimenti il fattore $\beta+1$ non esiste, e il circuito va studiato in un altro modo.
+
+Per orientarsi c'è un primo controllo, che confronta $I_B^*$ con la corrente di cortocircuito. Il professore ne introduce un valore indicativo, che chiama $\Iscp$,
+\begin{equation}
+  \Iscp \simeq \frac{V_{CC}}{R_C + R_E} > I_{sc} .
+  \label{l1210:eq:isc}
+\end{equation}
+L'apice ricorda che è un'approssimazione, e per eccesso. Nel calcolo si trascura la $V_{CE}$, che anche in saturazione non è nulla, e si trascura il fatto che in $R_E$ non scorre solo la corrente del circuito d'uscita ma anche quella di base. La vera corrente di cortocircuito è quindi sicuramente minore di $\Iscp$. Se allora
+\begin{equation}
+  I_B^* > \frac{\Iscp}{\beta}
+\end{equation}
+il transistor è certamente in saturazione, perché la corrente di collettore richiesta supererebbe un valore che è già più grande del massimo possibile. Se invece $I_B^*$ è minore di $\Iscp/\beta$ si prosegue con l'ipotesi di regione attiva, in cui $I_C^* = \beta I_B^*$ e $I_E^* = (\beta+1)\, I_B^*$. Quando le due quantità sono quasi uguali il confronto non basta, ed è la tensione $V_{CE}$ a decidere.
+
+\subsection{La verifica sulla maglia d'uscita}
+
+Noto $I_B^*$, si studia la maglia d'uscita, che contiene l'alimentazione, $R_C$, il transistor ed $R_E$:
+\begin{equation}
+  V_{CC} - V_{CE} - R_C I_C - R_E I_E = 0 .
+  \label{l1209:eq:uscita}
+\end{equation}
+In regione attiva $I_C = \beta I_B^*$ e $I_E = (\beta+1)I_B^*$, e la relazione si usa direttamente per esplicitare la tensione collettore--emettitore:
+\begin{equation}
+  V_{CE} = V_{CC} - \bigl[\beta R_C + (\beta+1)\, R_E\bigr]\, I_B^* .
+  \label{l1209:eq:vce}
+\end{equation}
+Se il risultato è maggiore di $\Vsat \simeq \SI{0.2}{V}$, l'ipotesi di regione attiva è verificata e $I_B = I_B^*$. Se invece è minore, l'ipotesi era sbagliata: il transistor è in saturazione, e l'analisi va ricominciata con il modello giusto.
+
+\begin{correzione}[il test con $\Iscp$]
+  Negli appunti c'è anche la freccia opposta, «$I_B^* < \Iscp/\beta \Rightarrow$ Attiva». Non è una conclusione. Poiché $\Iscp$ è più grande della vera corrente di cortocircuito, una $I_B^*$ un po' inferiore a $\Iscp/\beta$ può ancora portare il transistor in saturazione. Il professore lo dice esplicitamente. Se il confronto non è netto non è chiaro dove ci si trovi, e l'unico modo per saperlo è andare avanti con l'ipotesi e calcolare $V_{CE}^*$. Il test serve a orientarsi, la verifica che decide è il confronto della~\eqref{l1209:eq:vce} con $\Vsat$.
+\end{correzione}
+
+\subsection{Il caso di saturazione}
+
+In saturazione il transistor tra collettore ed emettitore è un generatore di tensione $\Vsat$, e le due maglie diventano
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    V_{CC} - R_C I_C - \Vsat - R_E I_E &= 0 , \\
+    V_{BB} - R_B I_B - V_{BE} - R_E I_E &= 0 ,
+  \end{aligned}
+  \right.
+  \qquad I_E = I_C + I_B .
+  \label{l1209:eq:sat}
+\end{equation}
+La relazione $I_E = I_C + I_B$ è sempre vera, ma non c'è più il legame di diretta proporzionalità tra le correnti. Bisogna fare un piccolo sforzo analitico in più: sostituendo $I_E$, restano due equazioni nelle due incognite $I_B$ e $I_C$, che si risolvono per esempio per sostituzione. Il professore non ha scritto la soluzione esplicita.
+
+A differenza dell'inseguitore, questo circuito va in saturazione abbastanza facilmente. La base stabilisce un valore di corrente $I_B$, che il transistor moltiplica per $\beta$, e bisogna solo sperare che $V_{CC}$ sia abbastanza alta da non far cadere su $R_C$ (e su $R_E$) tutta la tensione, spingendo $V_{CE}$ verso zero. Il collettore comune, invece, si manda in saturazione con difficoltà: serve una tensione di base superiore a $V_{CC}$, come si è visto con la~\eqref{l1203:eq:satcc}.
+
+\section{Il transistor complementare, il PNP}
+\label{l1203:sec:pnp}
+
+Tutto ciò che si è visto per l'NPN vale anche per il dispositivo con i drogaggi scambiati, a patto di rovesciare i versi delle correnti e delle tensioni.
+
+\subsection{Correnti, tensioni e caratteristiche}
+
+Il dispositivo complementare dell'NPN è il PNP, e non c'è da essere sorpresi: anche per il MOSFET si è già visto il complementare del canale N. Facendo le giuste convenzioni sui versi delle correnti, si ottiene un funzionamento che rispetta abbastanza fedelmente quello già descritto. I versi che conviene considerare sono una corrente uscente dalla base, una corrente entrante nell'emettitore e una uscente dal collettore; le tensioni di controllo sono $V_{EB}$ e $V_{EC}$ (figura~\ref{l1203:fig:pnp}\,(a)).
+
+\begin{figure}[!ht]\stile{1203}
+  \centering
+  \begin{subfigure}[b]{0.28\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+      \draw (0,0) node[pnp](R){};
+      \draw ($(R.E)+(0,0.8)$) node[above]{$E$} to[short, i=$I_E$] (R.E);
+      \draw (R.C) to[short, i=$I_C$] ($(R.C)+(0,-0.8)$) node[below]{$C$};
+      \draw (R.B) to[short, i=$I_B$] ++(-1.2,0) node[left]{$B$};
+      \draw[tens] ($(R.B)+(-0.3,-0.15)$) to[bend left=40] node[above left, black, inner sep=1pt]{$V_{EB}$} ($(R.E)+(-0.25,0.2)$);
+      \draw[tens] ($(R.C)+(0.35,-0.1)$) to[bend right=40] node[right, black]{$V_{EC}$} ($(R.E)+(0.35,0.1)$);
+    \end{circuitikz}
+    \caption{Simbolo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=5.4cm, height=4.6cm, axis lines=left, xmin=0, xmax=5.5, ymin=0, ymax=4.6,
+        xtick={0.25}, xticklabels={$\Vecsat$}, ytick=\empty, xlabel={$V_{EC}$}, ylabel={$I_C$},
+        xticklabel style={font=\scriptsize},
+        xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+        ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+        \pgfplotsinvokeforeach{1,2,3}{
+          \addplot[very thick, blu, domain=0.25:4.6, samples=80] {#1*(1-exp(-(x-0.25)/0.12))*(1+0.06*x)};
+        }
+        \node[font=\scriptsize, anchor=west] at (axis cs:4.6,1.28) {$\beta I_{B1}$};
+        \node[font=\scriptsize, anchor=west] at (axis cs:4.6,2.55) {$\beta I_{B2}$};
+        \node[font=\scriptsize, anchor=west] at (axis cs:4.6,3.83) {$\beta I_{B3}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Caratteristiche d'uscita.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=5.0cm, height=4.6cm, axis lines=left, xmin=0, xmax=1.05, ymin=0, ymax=4.6,
+        xtick=\empty, ytick=\empty, xlabel={$V_{EB}$}, ylabel={$I_C$},
+        xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+        ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south}, clip=false]
+        \addplot[very thick, blu, domain=0:0.86, samples=100] {0.0008*exp(x/0.1)};
+        \draw[dashed, rosso] (axis cs:0.6,0) -- (axis cs:0.6,3.2);
+        \node[below, rosso, font=\small] at (axis cs:0.6,0) {$V_\gamma$};
+        \node[blu, font=\scriptsize, anchor=east] at (axis cs:0.78,3.7) {$I_{C0}\,e^{V_{EB}/V_T}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Legge d'ingresso.}
+  \end{subfigure}
+  \caption{Il transistor bipolare PNP: versi delle correnti e tensioni di controllo, caratteristiche d'uscita (con la leggera pendenza dovuta alla resistenza d'uscita) e corrente di collettore in funzione di $V_{EB}$, approssimata con la soglia $V_\gamma = \SI{0.6}{V}$.}
+  \label{l1203:fig:pnp}
+\end{figure}
+
+Le caratteristiche d'uscita, con $I_C$ in funzione di $V_{EC}$, hanno la forma solita: curve in cui la corrente di collettore cresce proporzionalmente alla corrente di base, a quota $\beta I_B$. Negli appunti hanno una leggera pendenza, che tiene conto della resistenza d'uscita del transistor. Anche qui, come tensione di saturazione si considera $\Vecsat = \SI{0.2}{V}$.
+
+Il circuito d'ingresso ha la caratteristica di una giunzione, con la stessa forma esponenziale:
+\begin{equation}
+  I_C = I_{C0}\, e^{V_{EB}/V_T} ,
+  \label{l1203:eq:pnpexp}
+\end{equation}
+che anche in questo caso si approssima con una spezzata, con la soglia $V_\gamma = \SI{0.6}{V}$. È una convenzione che si fa: altri testi usano valori diversi.
+
+\begin{nota}
+  La costante $I_{C0}$ è la $\beta I_{B0}$ della~\eqref{l1202:eq:ib}: in regione attiva la corrente di collettore segue la stessa legge esponenziale della corrente di base, moltiplicata per $\beta$.
+\end{nota}
+
+\subsection{Regione attiva e saturazione}
+
+Le regole sono quelle già viste per l'NPN. La corrente di collettore non può superare un valore massimo $\Icmax$, imposto dal circuito esterno: nel classico circuito con una resistenza $R$ e un generatore, $\Icmax$ è la famosa corrente di cortocircuito,
+\begin{equation}
+  \Icmax = I_{sc} = \frac{V_{CC}}{R} .
+\end{equation}
+Allora
+\begin{equation}
+  \begin{aligned}
+    I_B \ll \frac{\Icmax}{\beta} \quad &\Longrightarrow\quad I_C = \beta I_B && \text{(regione attiva)},\\
+    I_B > \frac{\Icmax}{\beta} \quad &\Longrightarrow\quad V_{EC} = \Vecsat = \SI{0.2}{V} && \text{(saturazione)}.
+  \end{aligned}
+  \label{l1203:eq:regpnp}
+\end{equation}
+Nella prima riga il professore preferisce ``molto minore'' a ``minore'': se $I_B$ è minore di $\Icmax/\beta$ solo di un pelino, si è nelle configurazioni in cui il transistor è per un pelo già in saturazione (la soglia esatta, come si è visto nella sezione~\ref{l1202:sec:retta}, tiene conto dei \SI{0.2}{V} di $\Vecsat$). Se invece la corrente di base eccede il valore massimo così determinato, si è sicuramente in saturazione, e la legge che fissa il funzionamento del transistor è quella del generatore di tensione.
+
+\subsection{Il PNP a collettore comune}
+\label{l1203:sec:pnpcc}
+
+L'unica differenza rispetto ai circuiti già studiati è che l'elemento in comune tra il circuito d'ingresso e il circuito d'uscita è ora il positivo dell'alimentazione, e non più la massa. Nel circuito di figura~\ref{l1203:fig:pnpcc} la resistenza $R_E$ collega l'alimentazione all'emettitore, il collettore è a massa e la base è pilotata dal generatore $V_{BB}$ verso massa.
+
+\begin{figure}[!ht]\stile{1203}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (4.6,1.6) node[pnp](Q){};
+    \draw (0,0) to[V, invert, l=$V_{CC}$] (0,4.6) -- (Q.E |- 0,4.6) to[R, l=$R_E$] (Q.E |- 0,2.8) coordinate(e) -- (Q.E);
+    \fill (e) circle (1.4pt);
+    \draw (Q.B) -- ++(-1.2,0) coordinate(b) to[V, l_=$V_{BB}$] (b |- 0,0);
+    \draw (Q.C) -- (Q.C |- 0,0);
+    \draw (0,0) -- (Q.C |- 0,0) -- ++(1.5,0) node[ocirc](ob){};
+    \draw (e) -- ++(1.5,0) node[ocirc](ot){};
+    \draw (ot) to[open, v^=$V_o$] (ob);
+    \fill (Q.C |- 0,0) circle (1.4pt) (b |- 0,0) circle (1.4pt);
+    \draw[-{Stealth[length=2mm]}, grigio] (1.6,3.5) arc[start angle=150, end angle=-150, radius=0.55] node[pos=0.5, left, black, xshift=-0.55cm]{$I_1$};
+  \end{circuitikz}
+  \caption{Transistor PNP a collettore comune. La corrente $I_1$ è la corrente della maglia di base, che coincide con $I_B$; in $R_E$ scorre anche la corrente di collettore, che si richiude attraverso il collettore.}
+  \label{l1203:fig:pnpcc}
+\end{figure}
+
+Se il generatore di base fosse collegato tra la base e l'alimentazione, si sarebbe esattamente nella situazione del circuito NPN appena visto; collegandolo verso massa serve un passaggio in più, ma l'analisi si ripete allo stesso modo.
+
+Si studia per primo il circuito d'ingresso. La maglia che comprende l'alimentazione, $R_E$, la giunzione emettitore--base e il generatore $V_{BB}$ è percorsa dalla corrente $I_1$, che coincide con la corrente di base; in $R_E$ scorre però, insieme a questa, anche la corrente di collettore, e se il transistor è in regione attiva la corrente totale è $(\beta+1)I_1$:
+\begin{equation}
+  V_{CC} - (\beta+1)\, R_E\, I_1 - V_{EB} - V_{BB} = 0
+  \qquad\Longrightarrow\qquad
+  I_1 = \frac{V_{CC} - V_{EB} - V_{BB}}{(\beta+1)\, R_E} .
+  \label{l1203:eq:pnpmaglia}
+\end{equation}
+
+\begin{osservazione}[le correnti nella maglia]
+  Uno studente ha fatto notare che nella maglia la corrente non è tutta $I_B$. È così, ed è il classico problema di elettrotecnica delle maglie con elementi in comune: in $R_E$ si sovrappongono due correnti. La prima, $I_1 = I_B$, passa nella base e si richiude attraverso il generatore $V_{BB}$; la seconda, $\beta$ volte più grande, finisce nel collettore e si ricongiunge all'altra nel nodo di massa. In tutto il circuito, tranne che nel transistor, le due correnti scorrono insieme, ed è per questo che nella resistenza $R_E$ compare il coefficiente $\beta+1$.
+\end{osservazione}
+
+Dalla corrente si ricavano la tensione d'uscita e la corrente di emettitore. C'è però una strada più breve, che il professore ha tenuto per ultima dopo aver voluto ``farla lunga'': se il transistor è acceso, tra emettitore e base c'è il generatore $V_{EB} = V_\gamma$, in serie a $V_{BB}$, e la tensione dell'emettitore si scrive in un passaggio,
+\begin{equation}
+  V_o = V_{BB} + V_\gamma ,
+  \qquad
+  I_E = \frac{V_{CC} - V_o}{R_E} .
+  \label{l1203:eq:pnpvo}
+\end{equation}
+Come nell'NPN, l'uscita segue l'ingresso, qui con \SI{0.6}{V} in più.
+
+\begin{correzione}
+  Negli appunti la corrente di emettitore è scritta $I_E = (V_{CC}-V_B)/R_E$. Su $R_E$ c'è però la tensione tra l'alimentazione e l'emettitore, che si trova a $V_o$, non a $V_B = V_{BB}$. Con la~\eqref{l1203:eq:pnpvo} si ottiene $I_E = (V_{CC} - V_{BB} - V_\gamma)/R_E$, che coincide con $(\beta+1)I_1$ dalla~\eqref{l1203:eq:pnpmaglia}.
+\end{correzione}
+
+Restano le condizioni perché il transistor lavori davvero in regione attiva: non deve essere né spento né saturo. Perché non sia spento, ai capi di $R_E$ deve restare una tensione positiva, che faccia scorrere la corrente necessaria a tenere acceso il transistor; se $V_{BB}$ si avvicina troppo a $V_{CC}$, non rimane abbastanza tensione, e il transistor si spegne:
+\begin{equation}
+  V_{BB} < V_{CC} - V_\gamma .
+\end{equation}
+Perché non sia saturo, deve essere $V_{EC} = V_o > \Vecsat$; con la~\eqref{l1203:eq:pnpvo},
+\begin{equation}
+  V_{BB} > \Vecsat - V_\gamma = \SI{0.2}{V} - \SI{0.6}{V} = \SI{-0.4}{V} .
+\end{equation}
+Se la tensione del generatore scende sotto \SI{-0.4}{V}, l'emettitore arriverebbe a meno di \SI{0.2}{V}, e il transistor andrebbe in saturazione.
+

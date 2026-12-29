@@ -1,0 +1,1223 @@
+% La controreazione: guadagno, banda, impedenze, stabilita', compensazione.
+% Lezioni del 12, 19, 25 e 26 novembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{12, 19, 25 e 26 novembre 2026}{La controreazione}
+\label{cap:controreazione}
+
+\input{capitoli/macro}
+
+Il guadagno di un transistor non si può prevedere con precisione, perché dipende da parametri che cambiano da un esemplare all'altro e con la temperatura. Non è difficile invece averne molto, e una cella differenziale seguita da altri due stadi ne ha quanto un operazionale. La controreazione scambia le due cose, cioè rinuncia a gran parte del guadagno per averne uno preciso. In questo capitolo si vede prima come funziona lo scambio e quanto si guadagna, in precisione, in banda e nelle impedenze. Poi si guarda il prezzo, perché un circuito controreazionato può diventare instabile, e infine come si corregge.
+
+\section{Scambiare guadagno con precisione}
+\label{l12:sec:controreazione}
+
+\subsection{L'idea}
+
+\begin{osservazione}[{perché ci si accontenta delle approssimazioni}]\label{l18:oss:incertezza}
+Con i piccoli segnali si approssima dove si potrebbe calcolare in modo esatto. I parametri del transistor sono però noti con poca precisione. La tensione di soglia ha una tolleranza non trascurabile e dipende dalla temperatura, e il parametro $k$ è ancora meno controllabile. Il guadagno di un singolo transistor quindi non è prevedibile con precisione. L'unico modo per ottenere guadagni prevedibili è realizzare un amplificatore con un guadagno così grande da non contare più e inserirlo in un anello di controreazione, così che il guadagno complessivo dipenda solo da componenti passivi. È il caso dell'amplificatore operazionale controreazionato.
+\end{osservazione}
+
+L'esempio già noto è l'amplificatore non invertente (figura~\ref{l12:fig:blocchi}\,(a)).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{subfigure}[b]{0.42\textwidth}
+\centering
+\begin{circuitikz}[scale=0.85,transform shape]
+  \draw (0,0) node[op amp, noinv input up] (OA) {};
+  \draw (OA.+) -- ++(-0.8,0) node[ocirc]{} node[left]{$v_{in}$};
+  \draw (OA.out) -- ++(0.8,0) coordinate (o) -- ++(0.8,0) node[ocirc]{} node[right]{$v_o$};
+  \draw (o) to[R, l=$R_2$] ++(0,-2) coordinate (m) to[R, l=$R_1$] ++(0,-1.6) node[ground]{};
+  \draw (OA.-) -- ++(-0.5,0) |- (m);
+  \fill (o) circle (1.5pt) (m) circle (1.5pt);
+\end{circuitikz}
+\caption{Amplificatore non invertente.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.55\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,
+    block/.style={draw,thick,minimum width=1.1cm,minimum height=0.8cm},
+    sum/.style={draw,thick,circle,minimum size=0.55cm,inner sep=0pt}]
+  \node (in) {$\xrif$};
+  \node[sum,right=0.9cm of in] (s) {};
+  \node[block,right=1.2cm of s] (A) {$A$};
+  \coordinate[right=1.0cm of A] (n);
+  \node[right=0.7cm of n] (out) {$\yout$};
+  \node[block,below=0.9cm of A] (B) {$\beta$};
+  \draw[->] (in) -- (s);
+  \draw[->] (s) -- node[above]{$x_\varepsilon$} (A);
+  \draw (A) -- (n);
+  \draw[->] (n) -- (out);
+  \fill (n) circle (1.5pt);
+  \draw[->] (n) |- (B);
+  \draw[->] (B) -| node[pos=0.75,left]{$x_f$} (s);
+  \node[font=\small] at ($(s.west)+(-0.15,0.25)$) {$+$};
+  \node[font=\small] at ($(s.south)+(0.25,-0.15)$) {$-$};
+\end{tikzpicture}
+\caption{Schema a blocchi della controreazione.}
+\end{subfigure}
+\caption{Un amplificatore controreazionato e il suo schema generale.}
+\label{l12:fig:blocchi}
+\end{figure}
+
+Il partitore riporta all'ingresso invertente la frazione $\beta = R_1/(R_1+R_2)$ della tensione d'uscita, e l'operazionale amplifica la differenza tra $v_{in}$ e questa frazione. In generale (figura~\ref{l12:fig:blocchi}\,(b)) l'uscita viene misurata, riportata all'ingresso e confrontata con il \textbf{riferimento}. La differenza è l'\textbf{errore}, e pilota l'amplificatore finché l'uscita non raggiunge il valore voluto.
+
+\subsection{Il guadagno ad anello chiuso}
+\label{l12:sec:af}
+
+Dallo schema a blocchi si leggono tre relazioni,
+\begin{equation}
+  y_{\mathrm{out}} = A\,x_\varepsilon , \qquad x_f = \beta\,y_{\mathrm{out}} , \qquad x_\varepsilon = x_{\mathrm{rif}}-x_f .
+  \label{l12:eq:schema}
+\end{equation}
+Sostituendo le prime due nella terza rimane $x_\varepsilon = x_{\mathrm{rif}}-A\beta\,x_\varepsilon$, da cui
+\begin{equation}
+  x_\varepsilon = \frac{x_{\mathrm{rif}}}{1+A\beta} .
+  \label{l12:eq:errore}
+\end{equation}
+Un po' di errore c'è sempre, a meno che il guadagno sia infinito, ed è proprio l'errore a tenere in moto l'amplificatore. L'uscita è $A$ volte più grande.
+
+\begin{risultato}[Il guadagno ad anello chiuso]
+\begin{equation}
+  A_f = \frac{y_{\mathrm{out}}}{x_{\mathrm{rif}}} = \frac{A}{1+A\beta} ,
+  \qquad\text{e se } A \to \infty \qquad A_f \to \frac{1}{\beta} .
+  \label{l12:eq:af}
+\end{equation}
+\end{risultato}
+
+Il prodotto $A\beta$ è il \emph{guadagno d'anello}. Quando è molto maggiore di uno il guadagno complessivo dipende solo da $\beta$, cioè da due resistenze, che sono precise e stabili. Nel non invertente si ritrova $1/\beta = 1+R_2/R_1$.
+
+\subsection{Quanto è preciso}
+
+Il guadagno $A$ non è nemmeno costante. In un amplificatore reale cambia con il livello del segnale, fino ad annullarsi quando l'uscita satura (figura~\ref{l12:fig:reale}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,axis lines=middle,xmin=-3.2,xmax=3.4,ymin=-2.4,ymax=2.6,
+  xtick=\empty,ytick=\empty,xlabel={$V_{IN}$},ylabel={$V_O$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east},clip=false]
+  \addplot[very thick,blue!70!black,domain=-3:3,samples=100] {2*tanh(x)};
+  % pendenze
+  \addplot[red!70!black,thick,domain=-0.15:0.75] {2*x};
+  \node[red!70!black,font=\small] at (axis cs:0.1,1.2) {$A_1$};
+  \addplot[red!70!black,thick,domain=0.85:1.65] {2*tanh(1.25)+2*(1-tanh(1.25)^2)*(x-1.25)};
+  \node[red!70!black,font=\small] at (axis cs:1.1,2.15) {$A_2$};
+  \addplot[red!70!black,thick,domain=2.3:3.2] {2};
+  \node[red!70!black,font=\small] at (axis cs:2.75,2.4) {$A_3=0$};
+\end{axis}
+  \legenda{\voce{very thick, blue!70!black}{caratteristica}\quad \voce{thick, red!70!black}{tangenti (pendenza $A_i$)}}
+\end{tikzpicture}
+\caption{Caratteristica reale dell'amplificatore: il guadagno incrementale
+$\dfrac{dV_O}{dV_{IN}}=A_i$ cambia a seconda della zona ($A_1>A_2>A_3=0$).}
+\label{l12:fig:reale}
+\end{figure}
+
+In ogni zona il guadagno della catena diretta è la pendenza della curva, $A_i = \mathrm{d}V_O/\mathrm{d}V_{IN}$. Supponiamo che i tre valori siano $A_1 = 1000$, $A_2 = 100$ e $A_3 = 0$ e vediamo che cosa ne resta ad anello chiuso.
+
+\begin{esempio}[$A_f = 10$ e $A_f = 2$]\label{l12:es:af}
+Per avere un guadagno 10 bisogna confrontare il riferimento con un decimo dell'uscita, quindi $\beta = 0{,}1$. Nelle prime due zone
+\begin{equation*}
+  A_{f1} = \frac{1000}{1+1000\cdot0{,}1} = \frac{1000}{101} \simeq 9{,}90 ,
+  \qquad
+  A_{f2} = \frac{100}{1+100\cdot0{,}1} = \frac{100}{11} \simeq 9{,}09 ,
+\end{equation*}
+e nella terza $A_{f3} = 0$. Per un guadagno 2 serve $\beta = 0{,}5$, e
+\begin{equation*}
+  A_{f1} = \frac{1000}{501} \simeq 1{,}996 ,
+  \qquad
+  A_{f2} = \frac{100}{51} \simeq 1{,}96 ,
+  \qquad
+  A_{f3} = 0 .
+\end{equation*}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$A$ & $A_f$ con $\beta = 0{,}1$ & errore & $A_f$ con $\beta = 0{,}5$ & errore \\
+\midrule
+1000 & 9,90 & $-1\,\%$  & 1,996 & $-0{,}2\,\%$ \\
+100  & 9,09 & $-9\,\%$  & 1,96  & $-2\,\%$ \\
+0    & 0    & $-100\,\%$ & 0    & $-100\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+Il guadagno della catena diretta scende di dieci volte, da 1000 a 100, e quello ad anello chiuso cambia solo di qualche punto percentuale.%
+\footnote{Negli appunti l'errore di $A_{f2}$ con $\beta = 0{,}1$ è arrotondato al 10\,\%. Il valore è 9,1\,\%.}
+La caratteristica complessiva è quindi molto più rettilinea di quella dell'amplificatore. Il risultato è migliore quando il guadagno richiesto è più basso, perché $\beta$ è più grande e con lui il guadagno d'anello. Se l'amplificatore satura, invece, la controreazione non può fare nulla.
+
+\begin{notabreve}
+L'errore relativo rispetto a $1/\beta$ vale $-1/(1+A\beta)$. Anche le variazioni di $A$ arrivano in uscita divise per lo stesso fattore, $\mathrm{d}A_f/A_f = (\mathrm{d}A/A)/(1+A\beta)$, che per questo si chiama \emph{fattore di desensibilizzazione}.
+\end{notabreve}
+
+\begin{osservazione}[una tecnica generale]
+  La tecnica è generale. Si scambia lo sforzo per ottenere una precisione elevata con lo sforzo per ottenere un guadagno elevato. Vale per l'amplificatore operazionale e per il source comune con resistenza di source (sezione~\ref{l1126:sec:degenerato}), dove l'unità sparisce rispetto a $g_m R_S$. In tutti i circuiti controreazionati
+  \begin{equation}
+    A_f = \frac{A}{1 + A\beta} \simeq \frac{1}{\beta} ,
+  \end{equation}
+  e per avere un guadagno preciso basta conoscere bene $\beta$, che per una tensione è di solito un partitore resistivo, e avere un $A$ abbastanza grande da far sparire l'unità rispetto ad $A\beta$.
+\end{osservazione}
+
+\section{Più banda}
+\label{l12:sec:banda}
+
+Il guadagno $A$ cambia anche con la frequenza. Se l'amplificatore ha un solo polo,
+\begin{equation}
+  A(\omega) = \frac{A_0}{1+j\,\dfrac{\omega}{\omega_0}} .
+  \label{l12:eq:polo}
+\end{equation}
+Si sostituisce nella~\eqref{l12:eq:af}, si moltiplicano numeratore e denominatore per $1+j\omega/\omega_0$ e si raccoglie $1+A_0\beta$,
+\begin{equation}
+  A_f = \frac{A_0}{1+j\,\dfrac{\omega}{\omega_0}+A_0\beta}
+      = \frac{\dfrac{A_0}{1+A_0\beta}}{1+j\,\dfrac{\omega}{\omega_0\,(1+A_0\beta)}} .
+  \label{l12:eq:afpolo}
+\end{equation}
+Il risultato ha la stessa forma di partenza, con un solo polo (figura~\ref{l12:fig:banda}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=12cm,height=7cm,
+  xmin=0.05,xmax=2e4,ymin=0.5,ymax=5000,
+  xtick={1,101},xticklabels={$\omega_0$,$\omega_0(1+A_0\beta)$},
+  ytick={1000,9.9},yticklabels={$A_0$,$\dfrac{A_0}{1+A_0\beta}$},
+  xlabel={$\omega$ (scala logaritmica)},ylabel={$|A|$, $|A_f|$ (scala logaritmica)},
+  axis lines=left,clip=true,legend pos=north east,legend style={font=\small}]
+  % asintoti anello aperto
+  \addplot[very thick,blue!70!black] coordinates {(0.05,1000) (1,1000) (2e4,0.05)};
+  \addlegendentry{$|A(\omega)|$ (anello aperto)}
+  % asintoti anello chiuso
+  \addplot[very thick,red!70!black] coordinates {(0.05,9.9) (101,9.9) (2e4,0.0505)};
+  \addlegendentry{$|A_f(\omega)|$ (anello chiuso)}
+  % freccia fattore (1 + A0 beta)
+  \draw[<->,thick] (axis cs:0.15,1000) -- (axis cs:0.15,9.9)
+     node[midway,right,font=\small]{$\div(1+A_0\beta)$};
+  \draw[dotted] (axis cs:1,0.5) -- (axis cs:1,1000);
+  \draw[dotted] (axis cs:101,0.5) -- (axis cs:101,9.9);
+  \draw[<->,thick] (axis cs:1,3) -- (axis cs:101,3)
+     node[midway,below,font=\small]{$\times(1+A_0\beta)$};
+  \node[font=\small,anchor=west] at (axis cs:15,90) {$\propto\dfrac{1}{\omega}$ ($-20$ dB/decade)};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Diagramma di Bode (asintotico) del modulo: la controreazione abbassa il guadagno di
+$(1+A_0\beta)$ e allarga la banda dello stesso fattore.}
+\label{l12:fig:banda}
+\end{figure}
+
+Il guadagno è diminuito di $1+A_0\beta$, ma la \textbf{banda}, cioè la frequenza fino alla quale il guadagno si può considerare costante, è aumentata dello stesso fattore. Con $A_0 = 1000$ e $\beta = 0{,}1$ il guadagno scende da 1000 a 9,9 e la banda diventa 101 volte più larga.
+
+\begin{notabreve}
+Il prodotto fra guadagno e banda resta uguale a $A_0\,\omega_0$. Per questo nel grafico, oltre $\omega_0\,(1+A_0\beta)$, le due curve coincidono.
+\end{notabreve}
+
+\begin{esame}[Domanda d'esame]
+Ricavare il guadagno ad anello chiuso dipendente dalla frequenza, $A_f(\omega)$, partendo da
+$A(\omega)=\dfrac{A_0}{1+j\omega/\omega_0}$, e mostrare che la controreazione riduce il guadagno
+di un fattore $(1+A_0\beta)$ e aumenta la banda dello stesso fattore (prodotto guadagno--banda
+costante).
+\end{esame}
+
+\section{Impedenze migliori}
+\label{l1125:sec:impedenze}
+
+\subsection{Segnali di tensione e segnali di corrente}
+
+Manca ancora un vantaggio, l'effetto sulle impedenze d'ingresso e d'uscita. Finora il segnale che percorre l'anello non ha avuto una natura precisa. Nel circuito reale è una tensione o una corrente, e a seconda dei casi il circuito che lo gestisce funziona meglio con caratteristiche diverse. Un circuito che misura una tensione deve avere impedenza d'ingresso alta, idealmente infinita, come un voltmetro. Uno che misura una corrente deve averla nulla, come un amperometro. Allo stesso modo un'uscita in tensione è tanto migliore quanto più bassa è la sua impedenza, e un'uscita in corrente quanto più è alta.
+
+Per lo studio si usa il modello di figura~\ref{l1125:fig:modello}.
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,4.0) to[V, l_=$V_{RIF}$] (0,0);
+    \draw (0,4.0) -- (2.4,4.0) to[R, l=$Z_{i0}$, v_=$v_\varepsilon$] (2.4,2.6) -- (2.4,2.0);
+    \draw (2.4,2.0) to[cV, l={$V_F = \beta v_o$}] (2.4,0.6) -- (2.4,0);
+    \draw (0,0) -- (9.6,0) node[ocirc]{};
+    \draw (5.6,4.0) to[cV, l_=$A v_\varepsilon$] (5.6,2.6) -- (5.6,0);
+    \draw (5.6,4.0) to[R, l=$R_o$] (7.8,4.0) -- (9.6,4.0) node[ocirc]{};
+    \draw (9.6,4.0) to[open, v^=$v_o$] (9.6,0);
+    \draw[riquadro] (1.4,2.3) rectangle (8.4,4.7);
+    \node[anchor=north east, grigio] at (8.4,4.7) {$A$};
+    \draw[riquadro] (1.4,0.35) rectangle (4.6,2.2);
+    \node[anchor=south east, grigio] at (4.6,0.35) {$\beta$};
+  \end{circuitikz}
+  \caption{Modello dell'amplificatore controreazionato con confronto in serie all'ingresso e prelievo della tensione d'uscita. $Z_{i0}$ e $R_o$ sono le impedenze fisiche dell'amplificatore; la rete $\beta$ misura $v_o$ senza assorbire corrente e genera $V_F = \beta v_o$.}
+  \label{l1125:fig:modello}
+\end{figure}
+
+L'amplificatore $A$ non è necessariamente un operazionale (per un operazionale l'impedenza d'ingresso sarebbe praticamente infinita): alla sua porta d'ingresso vede un'impedenza fisica $Z_{i0}$, e la sua porta d'uscita è un generatore di tensione di ampiezza $A v_\varepsilon$ con una resistenza in serie $R_o$, ``perché nessuno è perfetto''. La rete $\beta$ è collegata in parallelo all'uscita, ne misura la tensione e genera la tensione $V_F = \beta v_o$, che è posta in serie al generatore di riferimento con il verso tale che la tensione d'errore all'ingresso dell'amplificatore sia la differenza
+\begin{equation}
+  v_\varepsilon = V_{RIF} - V_F .
+  \label{l1125:eq:errore-serie}
+\end{equation}
+Per semplicità si assume che l'impedenza d'ingresso della rete $\beta$ sia infinita, così che la corrente assorbita dal ramo di misura si possa trascurare; altrimenti la rete $\beta$ entrerebbe a complicare lo studio.
+
+\subsection{Impedenza d'ingresso con confronto in serie}
+
+L'amplificatore misura una tensione, e un misuratore di tensione dovrebbe avere impedenza alta. Poiché la controreazione, quando non dà instabilità, porta effetti benefici, ci si aspetta che l'impedenza d'ingresso del sistema controreazionato sia maggiore di quella fisica $Z_{i0}$, e che il fattore di miglioramento sia il solito $1+A\beta$. Resta da dimostrarlo.
+
+Per non ripetere il conto per ogni configurazione d'uscita, si studia il circuito di figura~\ref{l1125:fig:zin-serie}, che a sinistra è disegnato in dettaglio e a destra solo a livello funzionale.
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,4.0) to[V, l_=$V_{RIF}$] (0,0);
+    \draw (0,4.0) to[short, i=$I_{IN}$] (1.3,4.0) -- (2.4,4.0) to[R, l=$Z_{i0}$, v_=$v_\varepsilon$] (2.4,2.6) -- (2.4,2.0);
+    \draw (2.4,2.0) to[cV, l={$V_F = A\beta v_\varepsilon$}] (2.4,0.6) -- (2.4,0) -- (0,0);
+    \draw[riquadro] (1.6,2.3) rectangle (5.0,4.7);
+    \node[anchor=north east, grigio] at (5.0,4.7) {$A$};
+    \draw[riquadro] (1.6,0.35) rectangle (5.0,2.2);
+    \node[anchor=south east, grigio] at (5.0,0.35) {$\beta$};
+    \draw[segnale] (5.0,3.5) -- (7.0,3.5) node[right]{$A v_\varepsilon$};
+    \draw[segnale, dashed, grigio] (6.2,3.5) -- (6.2,1.3) -- (5.0,1.3);
+  \end{circuitikz}
+  \caption{Circuito per il calcolo dell'impedenza d'ingresso con confronto in serie. L'uscita $A v_\varepsilon$, di qualunque natura sia, viene misurata da $\beta$ (tratteggio) e riportata all'ingresso come tensione.}
+  \label{l1125:fig:zin-serie}
+\end{figure}
+
+L'uscita potrebbe essere una tensione o una corrente proporzionale a quella d'ingresso; qualunque cosa sia, viene misurata dalla rete $\beta$ e riportata all'ingresso come una tensione, perché è questo che caratterizza il confronto in serie. Il conto vale quindi per tutte le configurazioni che all'ingresso hanno un riferimento di tensione.
+
+L'uscita vale $A v_\varepsilon$; la rete $\beta$ la misura e produce $V_F = A\beta\, v_\varepsilon$. Sostituendo nella~\eqref{l1125:eq:errore-serie},
+\begin{equation}
+  v_\varepsilon = V_{RIF} - A\beta\, v_\varepsilon
+  \quad\Longrightarrow\quad
+  v_\varepsilon\,(1 + A\beta) = V_{RIF} .
+\end{equation}
+L'impedenza d'ingresso del sistema controreazionato, vista dal generatore di riferimento, è il rapporto tra la tensione $V_{RIF}$ e la corrente $I_{IN}$ che esso eroga. La maglia d'ingresso contiene un solo elemento che fissa la corrente, $Z_{i0}$, ai capi del quale c'è la tensione $v_\varepsilon$:
+\begin{equation}
+  I_{IN} = \frac{v_\varepsilon}{Z_{i0}} = \frac{V_{RIF}}{(1+A\beta)\,Z_{i0}}
+  \quad\Longrightarrow\quad
+  Z_{IN} = \frac{V_{RIF}}{I_{IN}} = Z_{i0}\,(1 + A\beta) .
+  \label{l1125:eq:zin-serie}
+\end{equation}
+
+\begin{risultato}[Confronto in serie all'ingresso]
+  Con il confronto in serie (riferimento di tensione) l'impedenza d'ingresso dell'amplificatore controreazionato è quella fisica moltiplicata per il fattore di desensibilizzazione: $Z_{IN} = Z_{i0}\,(1+A\beta)$.
+\end{risultato}
+
+La controreazione aumenta quindi l'impedenza già presente all'ingresso dello stadio amplificatore, e lo fa nella direzione giusta: un misuratore di tensione si avvicina tanto più all'ideale quanto più la sua impedenza d'ingresso è alta.
+
+\subsection{Impedenza d'uscita con prelievo di tensione}
+
+Con un'astrazione simile si studia l'uscita. Si tiene il circuito d'uscita effettivo, con la rete $\beta$ che ne misura la tensione con impedenza infinita, e si rende generico l'ingresso: ciò che torna dall'uscita è un segnale $x_F$ di natura qualsiasi, confrontato con il riferimento per dare l'errore $x_\varepsilon$ (figura~\ref{l1125:fig:zout-tensione}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,2.4) to[cV, l_=$A x_\varepsilon$] (0,0);
+    \draw (0,2.4) to[R, l=$R_o$] (2.4,2.4) -- (5,2.4);
+    \draw (0,0) -- (5,0);
+    \draw (5,0) to[I, l_=$i_p$] (5,2.4);
+    \draw (3.4,2.4) to[open, v^=$v_o$] (3.4,0);
+    \fill (4.2,2.4) circle (1.6pt);
+    \node[blk] (B) at (2.2,4.2) {$\beta$};
+    \draw[segnale] (4.2,2.4) |- (B);
+    \node[nodosomma] (s) at (-2.6,4.2) {};
+    \draw[segnale] (B) -- node[above]{$x_F$} node[below right, pos=0.95, font=\scriptsize]{$-$} (s);
+    \draw[segnale] (-2.6,5.4) node[above]{$x_{RIF} = 0$} -- node[right, pos=0.85, font=\scriptsize]{$+$} (s);
+    \draw[segnale] (s) |- (-1.2,1.2);
+    \node[font=\small, anchor=west] at (-2.55,2.0) {$x_\varepsilon$};
+    \draw[riquadro] (-1.2,-0.45) rectangle (2.9,3.2);
+    \node[anchor=south east, grigio] at (2.9,-0.45) {$A$};
+  \end{circuitikz}
+  \caption{Calcolo dell'impedenza d'uscita con prelievo di tensione: riferimento spento, generatore di prova di corrente $i_p$ all'uscita. L'errore $x_\varepsilon$ comanda il generatore $A x_\varepsilon$.}
+  \label{l1125:fig:zout-tensione}
+\end{figure}
+
+Come insegna la teoria dei doppi bipoli, per valutare l'impedenza d'uscita si spengono tutti i generatori indipendenti, quindi $x_{RIF} = 0$, si applica all'uscita un generatore di prova e si guarda il rapporto tra tensione e corrente alla porta. Qui il generatore di prova è un generatore di corrente $i_p$ entrante nel circuito d'uscita.
+
+Con il riferimento spento l'errore è soltanto il segnale riportato, cambiato di segno: $x_\varepsilon = -x_F = -\beta v_o$. La corrente di prova attraversa $R_o$, e la tensione d'uscita è quella del generatore più la caduta su $R_o$:
+\begin{equation}
+  v_o = A x_\varepsilon + R_o i_p = -A\beta\, v_o + R_o i_p
+  \quad\Longrightarrow\quad
+  v_o\,(1+A\beta) = R_o i_p ,
+\end{equation}
+e quindi
+\begin{equation}
+  Z_o = \frac{v_o}{i_p} = \frac{R_o}{1+A\beta} .
+  \label{l1125:eq:zout-tensione}
+\end{equation}
+
+\begin{risultato}[Prelievo della tensione d'uscita]
+  Quando la rete $\beta$ misura la tensione d'uscita, l'impedenza d'uscita dell'amplificatore controreazionato è quella fisica divisa per il fattore di desensibilizzazione: $Z_o = R_o/(1+A\beta)$.
+\end{risultato}
+
+Anche questo va nella direzione giusta. Se la grandezza prelevata è una tensione, l'uscita è un generatore di tensione, e quanto più bassa è $R_o$ tanto più il circuito è libero da cadute interne e si avvicina al generatore ideale. I due risultati si possono anche intuire. Il confronto in serie aggiunge qualcosa in serie all'ingresso, ed è logico aspettarsi che l'impedenza salga; per misurare la tensione d'uscita, invece, la rete $\beta$ si mette in parallelo all'uscita, e quando si mette un oggetto in parallelo a un altro l'impedenza non può che scendere. In entrambi i casi il fattore è il solito $1+A\beta$.
+
+\subsection{Il confronto in parallelo e il prelievo di corrente}
+
+Il confronto in serie è il caso più frequente, ma non esaurisce tutte le possibilità. Almeno in teoria il riferimento può essere una corrente $I_{RIF}$. In quel caso il blocco che fa la differenza tra il segnale applicato e quello riportato dall'uscita non può essere un collegamento in serie, perché con le correnti la serie non funziona: per avere una corrente d'ingresso pari alla differenza
+\begin{equation}
+  i_{IN} = I_{RIF} - I_F
+  \label{l1125:eq:errore-parallelo}
+\end{equation}
+serve un collegamento in parallelo, in cui la rete $\beta$ è un generatore di corrente $I_F$ che sottrae corrente al nodo d'ingresso (figura~\ref{l1125:fig:zin-parallelo}). La corrente che entra nell'amplificatore è $i_{IN}$, e la tensione che si sviluppa ai suoi capi dipende da questa. Lo stesso vale in uscita, dove la rete $\beta$ può misurare la tensione oppure la corrente d'uscita, mettendosi in serie al circuito d'uscita. Combinando ingresso in tensione o in corrente, uscita in tensione o in corrente e i due modi di collegare la rete $\beta$, i casi sono otto. Il professore ha ricordato che i testi dedicano a questo studio una dozzina di pagine, sviluppando ogni combinazione; qui, grazie alla rappresentazione generica usata per l'altra porta, bastano quattro conti.
+
+\subsection{Impedenza d'uscita con prelievo di corrente}
+
+Se la grandezza d'uscita che interessa è una corrente, conviene rappresentare l'uscita dell'amplificatore con un generatore di corrente $I_o = A x_\varepsilon$ in parallelo alla resistenza $R_o$, e la rete $\beta$ misura la corrente che scorre nel circuito d'uscita (figura~\ref{l1125:fig:zout-corrente}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,0) to[cI, l_={$I_o = A x_\varepsilon$}] (0,2.4);
+    \draw (0,2.4) -- (2.4,2.4) to[R, l=$R_o$] (2.4,0);
+    \draw (2.4,2.4) -- (3.4,2.4) to[short, i<_=$i_p$] (4.6,2.4) -- (6.0,2.4) to[V, l=$v_p$] (6.0,0) -- (0,0);
+    \draw[segnale] (3.5,3.0) -- node[above, font=\small]{$i_o = -i_p$} (4.5,3.0);
+    \fill (5.3,2.4) circle (1.6pt);
+    \node[blk] (B) at (2.2,4.6) {$\beta$};
+    \draw[segnale, dashed, grigio] (5.3,2.4) |- (B);
+    \node[nodosomma] (s) at (-2.6,4.6) {};
+    \draw[segnale] (B) -- node[above]{$x_F$} node[below right, pos=0.95, font=\scriptsize]{$-$} (s);
+    \draw[segnale] (-2.6,5.8) node[above]{$x_{RIF} = 0$} -- node[right, pos=0.85, font=\scriptsize]{$+$} (s);
+    \draw[segnale] (s) |- (-1.3,1.2);
+    \node[font=\small, anchor=west] at (-2.55,2.0) {$x_\varepsilon$};
+    \draw[riquadro] (-1.3,-0.45) rectangle (3.1,3.4);
+    \node[anchor=south east, grigio] at (3.1,-0.45) {$A$};
+  \end{circuitikz}
+  \caption{Calcolo dell'impedenza d'uscita con prelievo di corrente: uscita dell'amplificatore come generatore di corrente in parallelo a $R_o$, rete $\beta$ che misura la corrente d'uscita $i_o$ (tratteggio), generatore di prova di tensione $v_p$.}
+  \label{l1125:fig:zout-corrente}
+\end{figure}
+
+Il circuito contiene già un generatore di corrente, per cui il generatore di prova non può essere un altro generatore di corrente: sarà un generatore di tensione $v_p$, che fa scorrere una corrente di prova $i_p$ entrante nel circuito. Nel nodo d'uscita la corrente di prova si combina con la corrente $I_o$ generata dall'amplificatore.
+
+Qui bisogna stare molto attenti ai segni. Nel funzionamento normale la rete $\beta$ misura la corrente $i_o$ che esce dall'amplificatore verso il carico, e il verso positivo è quello indicato in figura. La corrente di prova entra invece nel circuito, quindi $i_o = -i_p$: la rete $\beta$ vede un segnale positivo quando la corrente di prova è negativa. Spento il riferimento, l'errore vale ancora $x_\varepsilon = -x_F$.
+
+\begin{nota}[i passaggi della dimostrazione]
+  Negli appunti i calcoli di questo caso mancano, e nella registrazione il tratto corrispondente è compromesso; restano le premesse appena dette e la conclusione. I passaggi seguenti sono ricostruiti da quelle premesse. La rete $\beta$ riporta $x_F = \beta i_o = -\beta i_p$, quindi $x_\varepsilon = -x_F = \beta i_p$ e il generatore dell'amplificatore eroga $I_o = A\beta\, i_p$. Al nodo d'uscita entrano $i_p$ e $I_o$, ed escono attraverso $R_o$:
+  \begin{equation}
+    \frac{v_p}{R_o} = i_p + A x_\varepsilon = i_p\,(1 + A\beta)
+    \quad\Longrightarrow\quad
+    Z_o = \frac{v_p}{i_p} = R_o\,(1 + A\beta) .
+    \label{l1125:eq:zout-corrente}
+  \end{equation}
+  Se si sbaglia il segno di $i_o$, al posto di $1+A\beta$ compare $1-A\beta$: è l'errore da cui il professore ha messo in guardia.
+\end{nota}
+
+\begin{risultato}[Prelievo della corrente d'uscita]
+  Quando la rete $\beta$ misura la corrente d'uscita, l'impedenza d'uscita dell'amplificatore controreazionato è quella fisica moltiplicata per il fattore di desensibilizzazione: $Z_o = R_o\,(1+A\beta)$.
+\end{risultato}
+
+Ha funzionato, e nella direzione giusta. La resistenza $R_o$ rappresenta la non idealità del generatore: non tutta la corrente che l'amplificatore vorrebbe erogare arriva al circuito d'uscita, una parte si perde in $R_o$. Quanto più alta è l'impedenza d'uscita, tanto più ci si avvicina al generatore di corrente ideale, e per effetto della controreazione un generatore esterno vede questa resistenza aumentata del fattore $1+A\beta$. Si conferma anche qui che, finché il guadagno d'anello $A\beta$ è molto maggiore di uno, cioè fino alla frequenza alla quale resta tale, la controreazione collegata nel modo giusto migliora il comportamento del circuito.
+
+\subsection{Impedenza d'ingresso con confronto in parallelo}
+
+Resta l'ultimo caso, il confronto in parallelo all'ingresso (figura~\ref{l1125:fig:zin-parallelo}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (0,0) to[I, l=$I_{RIF}$] (0,2.8);
+    \draw (0,2.8) -- (2.0,2.8) -- (3.6,2.8) to[short, i=$i_{IN}$] (6.2,2.8);
+    \draw (2.0,2.8) to[cI, l={$I_F = \beta y$}] (2.0,0);
+    \draw (6.2,2.8) to[R, l=$Z_{i0}$, v_=$v_\varepsilon$] (6.2,0);
+    \draw (0,0) -- (6.2,0);
+    \draw[riquadro] (4.4,-0.5) rectangle (7.9,3.5);
+    \node[anchor=north east, grigio] at (7.9,3.5) {$A$};
+    \draw[segnale] (7.9,1.4) -- (9.2,1.4) node[right]{$y = A x_\varepsilon$};
+  \end{circuitikz}
+  \caption{Confronto in parallelo all'ingresso: il riferimento è una corrente, e la rete $\beta$ è un generatore di corrente $I_F = \beta y$, comandato dall'uscita, che sottrae corrente al nodo d'ingresso.}
+  \label{l1125:fig:zin-parallelo}
+\end{figure}
+
+Ora l'interesse è per le correnti, e la vera variabile d'errore è la corrente $i_{IN}$ che entra nell'amplificatore: $x_\varepsilon = i_{IN}$. La tensione presente all'ingresso è l'impedenza fisica per questa corrente,
+\begin{equation}
+  v_\varepsilon = Z_{i0}\, i_{IN} ,
+\end{equation}
+e la corrente d'ingresso è, per come è costruito il collegamento, la differenza~\eqref{l1125:eq:errore-parallelo} tra $I_{RIF}$ e la corrente $I_F$ che ritorna dall'uscita.
+
+Il segnale riportato è $I_F = \beta y$, e l'uscita è $y = A x_\varepsilon = A\, i_{IN}$. Sostituendo,
+\begin{equation}
+  i_{IN} = I_{RIF} - A\beta\, i_{IN}
+  \quad\Longrightarrow\quad
+  i_{IN} = \frac{I_{RIF}}{1 + A\beta} .
+\end{equation}
+Il risultato promette bene: la corrente che arriva su $Z_{i0}$ è ridotta di $1+A\beta$ rispetto al riferimento. Inserendola nell'espressione della tensione si ottiene $v_\varepsilon = Z_{i0} I_{RIF}/(1+A\beta)$. L'impedenza d'ingresso è per definizione il rapporto tra la tensione sulla porta d'ingresso e la corrente che esce dal generatore:
+\begin{equation}
+  Z_{IN} = \frac{v_\varepsilon}{I_{RIF}} = \frac{Z_{i0}}{1 + A\beta} .
+  \label{l1125:eq:zin-parallelo}
+\end{equation}
+
+\begin{risultato}[Confronto in parallelo all'ingresso]
+  Con il confronto in parallelo (riferimento di corrente) l'impedenza d'ingresso dell'amplificatore controreazionato è quella fisica divisa per il fattore di desensibilizzazione: $Z_{IN} = Z_{i0}/(1+A\beta)$.
+\end{risultato}
+
+È giusto che il fattore vada al denominatore. Il circuito ideale per misurare una corrente è un circuito a tensione nulla, e abbassando l'impedenza d'ingresso la controreazione avvicina il sistema, che riceve una corrente, alle caratteristiche dell'amplificatore di corrente ideale, che ha impedenza d'ingresso nulla.
+
+\begin{risultato}[Le impedenze con la controreazione]
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      Porta & Collegamento della rete $\beta$ & Impedenza \\
+      \midrule
+      ingresso & confronto in serie (riferimento di tensione) & $Z_{IN} = Z_{i0}\,(1+A\beta)$ \\
+      ingresso & confronto in parallelo (riferimento di corrente) & $Z_{IN} = Z_{i0}/(1+A\beta)$ \\
+      uscita & prelievo di tensione (in parallelo) & $Z_o = R_o/(1+A\beta)$ \\
+      uscita & prelievo di corrente (in serie) & $Z_o = R_o\,(1+A\beta)$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  In ogni caso l'impedenza si sposta verso il valore ideale per la grandezza trattata.
+\end{risultato}
+
+\begin{esame}
+  Queste quattro dimostrazioni sono le domande di teoria che possono capitare all'esame. Il problema si risolve con un po' di spirito analitico; l'unico errore possibile è sbagliare un segno, e in quel caso il fattore che si ricava non è più $1+A\beta$ ma $1-A\beta$, e la dimostrazione non regge.
+\end{esame}
+
+\subsection{Un esempio, il source comune con resistenza di source}
+\label{l1126:sec:lettura}
+
+Il source comune con la resistenza $R_S$ (sezione~\ref{l1126:sec:degenerato}) si può leggere come un amplificatore controreazionato (figura~\ref{l1126:fig:controreazione}).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,3.6) to[V, l_=$v_{in}$] (0,0);
+      \draw (0,3.6) -- (1.8,3.6) node[ocirc]{};
+      \draw (1.8,1.8) node[ocirc]{} -- (3.6,1.8);
+      \draw (1.8,3.6) to[open, v^=$v_\varepsilon$] (1.8,1.8);
+      \draw (3.0,3.6) -- (5.6,3.6);
+      \draw (3.6,3.6) to[cI, l=$g_m v_\varepsilon$] (3.6,1.8);
+      \draw (3.6,1.8) to[R, l_=$R_S$, v^=$v_f$] (3.6,0);
+      \draw (5.6,3.6) to[R, l_=$R_D$, v^={$-g_m R_D v_\varepsilon$}] (5.6,0);
+      \draw (0,0) -- (5.6,0);
+      \fill (3.6,1.8) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Le grandezze della controreazione.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \node (in) at (0,0) {$v_{in}$};
+      \node[nodosomma] (s) at (1.2,0) {};
+      \node[font=\scriptsize] at (0.95,0.3) {$+$};
+      \node[font=\scriptsize] at (1.45,-0.35) {$-$};
+      \node[blk] (A) at (3.0,0) {$g_m$};
+      \node[blk] (R) at (5.0,0) {$-R_D$};
+      \node (out) at (6.5,0) {$v_o$};
+      \node[blk] (B) at (3.9,-1.5) {$R_S$};
+      \draw[segnale] (in) -- (s);
+      \draw[segnale] (s) -- node[above]{$v_\varepsilon$} (A);
+      \draw[segnale] (A) -- node[above, pos=0.4]{$i_o$} (R);
+      \draw[segnale] (R) -- (out);
+      \fill (3.9,0) circle (1.4pt);
+      \draw[segnale] (3.9,0) -- (B);
+      \draw[segnale] (B) -| node[pos=0.75, left]{$v_f$} (s);
+    \end{tikzpicture}
+    \caption{Schema a blocchi: $A = g_m$, $\beta = R_S$.}
+  \end{subfigure}
+  \caption{Il source comune con resistenza di source come amplificatore controreazionato: la corrente d'uscita $i_o = g_m v_\varepsilon$, che scorre in $R_S$, è misurata da $R_S$ e riportata in serie all'ingresso come $v_f = R_S i_o$.}
+  \label{l1126:fig:controreazione}
+\end{figure}
+
+La resistenza $R_S$ misura la corrente d'uscita $i_o$ e la riporta all'ingresso come una tensione,
+\begin{equation}
+  v_f = R_S\, i_o ,
+\end{equation}
+che si confronta con la tensione d'ingresso: il segnale d'errore è $v_\varepsilon = v_{in} - v_f = v_{gs}$. L'errore viene amplificato dal parametro di guadagno $g_m$, che lo trasforma nella corrente $i_o = g_m v_\varepsilon$, e moltiplicato per $R_D$ dà la tensione d'uscita $-g_m R_D\, v_\varepsilon$. Chiudendo l'anello, la corrente d'uscita è
+\begin{equation}
+  i_o = \frac{g_m}{1 + g_m R_S}\, v_{in} \simeq \frac{v_{in}}{R_S} ,
+\end{equation}
+cioè la solita forma $A/(1+A\beta)$ con $A = g_m$ e $\beta = R_S$. È il caso del prelievo in serie di una corrente, con il confronto in serie all'ingresso, dove $v_f$ si mette in serie al circuito di gate. La controreazione riduce il guadagno complessivo, ma in cambio lo rende stabile e prevedibile, cosa che per il source comune semplice non si sarebbe saputo ottenere entro limiti abbastanza stretti.
+
+\section{Il prezzo, l'instabilità}
+\label{l18:sec:controreazione}
+
+\subsection{I ritardi lungo l'anello}
+
+Precisione, banda e impedenze migliorano tutte in proporzione a $1+A\beta$, e verrebbe voglia di aumentare il guadagno d'anello senza limiti. Ma se non è progettato con criteri adeguati un circuito controreazionato tende a diventare instabile. Lo schema è sempre lo stesso, con i segnali scritti come tensioni (figura~\ref{l18:fig:blocchi}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}[>=Latex, font=\small,
+      blk/.style={draw, thick, minimum width=1.2cm, minimum height=0.8cm}]
+    \node[draw, circle, thick, minimum size=0.6cm] (sum) at (0,0) {};
+    \node at ($(sum)+(-0.42,0.22)$) {\scriptsize $+$};
+    \node at ($(sum)+(-0.25,-0.45)$) {\scriptsize $-$};
+    \node[draw, thick, isosceles triangle, minimum height=1.1cm,
+          minimum width=1cm] (A) at (2.2,0) {$A$};
+    \node[blk] (B) at (2.4,-1.6) {$\beta$};
+    \draw[->] (-1.6,0) node[left]{$V_{RIF}$} -- (sum.west);
+    \draw[->] (sum.east) -- node[above]{$V_E$} (A.west);
+    \draw (A.east) -- (4.4,0) node[right]{$V_o$};
+    \draw[->] (3.9,0) |- (B.east);
+    \draw[->] (B.west) -| node[pos=0.75, left]{$V_f$} (sum.south);
+  \end{tikzpicture}
+  \caption{Schema a blocchi di un sistema controreazionato.}
+  \label{l18:fig:blocchi}
+\end{figure}
+
+Il segnale di riferimento $V_{RIF}$ viene confrontato con il segnale di retroazione $V_f$, la differenza $V_E$ entra nell'amplificatore $A$ e una frazione $\beta$ dell'uscita $V_o$ torna al nodo sommatore, quindi
+\begin{equation}
+  \frac{V_o}{V_{RIF}} = \frac{A}{1+A\beta} \simeq \frac{1}{\beta}
+  \qquad (A\beta \gg 1).
+  \label{l18:eq:anello-chiuso}
+\end{equation}
+
+L'instabilità nasce dai ritardi che il segnale accumula percorrendo l'anello
+(Figura~\ref{l18:fig:ritardi}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \pgfplotsset{tplot/.style={width=11cm, height=3.4cm, axis lines=middle,
+      xmin=0, xmax=820, ymin=-2.8, ymax=2.8, xtick=\empty, ytick=\empty,
+      xlabel={$t$}, xlabel style={anchor=west}, ylabel style={anchor=south},
+      clip=false}}
+    \begin{axis}[tplot, ylabel={$v_E$}, ymin=-1.6, ymax=1.6, height=2.8cm, name=p1]
+      \addplot[thick, blue!60!black, domain=0:720, samples=120] {sin(x)};
+      \addplot[thick, red!75!black, dashed, domain=0:720, samples=120] {sin(x)};
+      \node[red!75!black, anchor=west, font=\scriptsize] at (axis cs:725,0.8) {$-v_f$ torna in fase};
+    \end{axis}
+    \begin{axis}[tplot, ylabel={$v_o$}, at={(p1.south west)}, anchor=north west,
+                 yshift=-0.4cm, name=p2]
+      \addplot[thick, blue!60!black, domain=0:720, samples=120] {2.4*sin(x-60)};
+      \node[anchor=west, font=\scriptsize] at (axis cs:725,1.5) {amplificato e in ritardo};
+    \end{axis}
+    \begin{axis}[tplot, ylabel={$v_f$}, ymin=-1.6, ymax=1.6, height=2.8cm,
+                 at={(p2.south west)}, anchor=north west, yshift=-0.4cm, name=p3]
+      \addplot[thick, blue!60!black, domain=0:720, samples=120] {sin(x-180)};
+      \addplot[thick, red!75!black, dashed, domain=0:720, samples=120] {-sin(x-180)};
+      \node[anchor=south west, font=\scriptsize, align=left] at (axis cs:725,0.35)
+        {attenuato, ancora in ritardo;\\in rosso $-v_f$, dopo il nodo};
+    \end{axis}
+    % linee verticali sui massimi
+    \draw[densely dashed, gray] ($(p1.north west)!0.11!(p1.north east)$) -- ($(p3.south west)!0.11!(p3.south east)$);
+    \legenda{\voce{thick, blue!60!black}{$v_E$, $v_o$, $v_f$ lungo l'anello}\quad \voce{thick, dashed, red!75!black}{$-v_f$, dopo il nodo}}
+  \end{tikzpicture}
+  \caption{Propagazione di un segnale sinusoidale lungo l'anello. Il segnale arriva in
+  uscita amplificato e in ritardo, torna all'ingresso attenuato e ulteriormente in
+  ritardo; dopo il cambio di segno del nodo sommatore (curva tratteggiata) si ritrova
+  in fase con il segnale di partenza.}
+  \label{l18:fig:ritardi}
+\end{figure}
+
+Supponiamo che il segnale errore $v_E$ sia sinusoidale.
+All'uscita dell'amplificatore troviamo un segnale $v_o$ più ampio, ma anche traslato nel
+tempo: lungo l'amplificatore ci sono capacità che devono caricarsi prima che la
+tensione si presenti in uscita, e questo richiede tempo. Il segnale $v_o$ viene poi
+riportato all'ingresso dalla rete $\beta$, attenuato e con un ulteriore ritardo: $v_f$
+è in ritardo rispetto a $v_o$, che a sua volta era in ritardo rispetto a $v_E$. Infine
+$v_f$ attraversa il nodo sommatore con il segno meno, quindi cambia di segno.
+
+Se il ritardo complessivo accumulato lungo l'anello è di mezzo periodo, il cambio di
+segno lo compensa e il segnale torna all'ingresso identico a quello di partenza.
+A questo punto si può anche togliere $V_{RIF}$: il segnale continua a circolare senza
+che nessuno lo alimenti dall'esterno. Il circuito si \textbf{autosostiene e oscilla},
+cioè è instabile, e genera da sé un'oscillazione permanente.
+
+Dal punto di vista analitico lo stesso fenomeno si legge nella
+\eqref{l18:eq:anello-chiuso}. Se esistono condizioni per cui
+\begin{equation}
+  A\beta = -1 ,
+  \label{l18:eq:barkhausen}
+\end{equation}
+il denominatore si annulla e il rapporto $V_o/V_{RIF}$ diventa infinito: si può avere
+un'uscita anche in assenza di ingresso. La \eqref{l18:eq:barkhausen} è nota come
+\textbf{condizione di Barkhausen}.
+
+\subsection{La condizione di stabilità}
+
+La \eqref{l18:eq:barkhausen} non è l'unica situazione pericolosa. Scriviamo il guadagno
+d'anello $A\beta$, che dipende dalla frequenza, in modulo e fase. Uno sfasamento di
+$180^\circ$ su una sinusoide equivale a un cambio di segno; sommato all'inversione del
+nodo sommatore, dà una rotazione complessiva di $360^\circ$ e riporta il segnale
+all'ingresso in fase con se stesso. A quel punto conta solo il modulo. Se
+$|A\beta| < 1$, il segnale torna più piccolo di come era entrato: un'eventuale
+perturbazione si attenua a ogni giro e si estingue, e il sistema è stabile. Se
+$|A\beta| = 1$, il segnale torna identico e l'oscillazione si mantiene. Se
+$|A\beta| > 1$, il segnale torna amplificato, cresce a ogni giro e diverge, finché non
+interviene qualche non linearità.
+
+\begin{definizione}[{Condizione di stabilità}]\label{l18:def:stabilita}
+Se esiste una frequenza $f_0$ alla quale
+\begin{equation}
+  \angle A\beta(f_0) = -180^\circ ,
+\end{equation}
+cioè alla quale il segnale torna all'ingresso con la stessa fase, il sistema è stabile se
+a quella frequenza il segnale torna attenuato:
+\begin{equation}
+  \boxed{\,|A\beta(f_0)| < 1\,}
+  \label{l18:eq:stabilita}
+\end{equation}
+La condizione è \emph{sufficiente}: se è verificata, il sistema è stabile.
+\end{definizione}
+
+La teoria dei controlli automatici, che si studia in un corso a parte, sviluppa criteri
+molto più completi per garantire la stabilità; qui basta ricordare che si deve
+controllare il modulo del guadagno d'anello alla frequenza alla quale la fase raggiunge
+$-180^\circ$.
+
+\begin{nota}[terminologia, esistenza di $f_0$ e ipotesi]
+A lezione il professore ha chiamato ``condizione di Barkhausen'' la condizione di
+stabilità \eqref{l18:eq:stabilita}. Nella letteratura il nome di Barkhausen è legato
+invece alla condizione di \emph{oscillazione} \eqref{l18:eq:barkhausen}, cioè
+$|A\beta| = 1$ con $\angle A\beta = \pm 180^\circ$; è anche il senso in cui
+l'espressione è usata più avanti, nella Sezione~\ref{l18:sec:due-poli}. La
+\eqref{l18:eq:stabilita} corrisponde al criterio di Bode nella sua forma semplificata.
+
+Il professore ha detto che la frequenza $f_0$ esiste sempre, ma non è così: con uno o
+due poli la fase di $A\beta$ non raggiunge mai $-180^\circ$ a frequenza finita, come si
+vede nella Sezione~\ref{l18:sec:bode}. Per questo la definizione dice ``se esiste''.
+
+Infine, la condizione è sufficiente sotto alcune ipotesi che a lezione sono rimaste
+implicite: il guadagno d'anello deve essere stabile ad anello aperto e la fase deve
+attraversare $-180^\circ$ una sola volta. Quanto al segno, $+180^\circ$ e $-180^\circ$
+sono equivalenti; ho scritto $-180^\circ$ perché i ritardi fanno ruotare la fase verso
+valori negativi.
+\end{nota}
+
+\section{Studio della stabilità con i diagrammi di Bode}
+\label{l18:sec:bode}
+
+Lo studio si fa sui diagrammi di Bode del guadagno d'anello. Il modulo $|A\beta|$ si
+riporta in scala logaritmica in funzione della frequenza, anch'essa in scala
+logaritmica; l'origine dell'asse delle frequenze non è quindi a frequenza nulla, ma a
+\SI{1}{\hertz}. Sotto si riporta la fase, in scala lineare. Prendendo il logaritmo si
+rinuncia alle frequenze negative, ma per le proprietà di simmetria degli spettri di
+funzioni reali basta rappresentare quelle positive. Un guadagno di $1000$ corrisponde a
+$\SI{60}{\deci\bel}$, e il valore $1$ all'asse orizzontale: scendere sotto l'asse
+significa guadagni minori di uno, non guadagni negativi.
+
+\begin{nota}[come sono disegnati i diagrammi]
+Nei diagrammi di questa sezione il modulo è disegnato con i suoi asintoti, come a
+lezione; la fase è invece tracciata con l'andamento esatto, perché con l'approssimazione
+a spezzata la fase di due poli raggiungerebbe $-180^\circ$ a frequenza finita, cosa che
+nella realtà non accade. I valori numerici sugli assi sono indicativi.
+\end{nota}
+
+\subsection{Un solo polo}
+
+Il caso più semplice è quello di un guadagno d'anello con un solo polo, come quello di
+una rete $RC$ con un unico elemento reattivo (Figura~\ref{l18:fig:bode1}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[bodemag, name=m, ymin=-0.5, ymax=3.5,
+        ytick={0,1,2,3}, yticklabels={1,10,100,1000}]
+      \addplot[thick, blue!60!black, domain=0:5, samples=200] {3 - max(0,x-2)};
+      \draw[dashed, gray] (axis cs:2,-0.5) -- (axis cs:2,3);
+      \node[font=\scriptsize, anchor=west] at (axis cs:3.6,1.6) {pendenza $1/f$};
+    \end{axis}
+    \begin{axis}[bodeph, at={(m.south west)}, anchor=north west, yshift=-1.3cm,
+        ymin=-200, ymax=10, ytick={0,-45,-90,-180}]
+      \addplot[thick, blue!60!black, domain=0:6.3, samples=200] {-atan(10^(x-2))};
+      \draw[dashed, gray] (axis cs:2,-200) -- (axis cs:2,10);
+      \draw[dotted] (axis cs:0,-45) -- (axis cs:2,-45);
+      \draw[densely dashed, red!75!black] (axis cs:0,-180) -- (axis cs:6.3,-180);
+      \node[red!75!black, font=\scriptsize, anchor=south east] at (axis cs:6.3,-178)
+        {mai raggiunto: stabile};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Diagrammi di Bode di un guadagno d'anello con un solo polo.}
+  \label{l18:fig:bode1}
+\end{figure}
+
+Il modulo resta
+costante fino alla frequenza del polo e poi scende con pendenza unitaria (come $1/f$);
+nell'approssimazione asintotica lo spigolo è netto, mentre il valore vero alla
+frequenza del polo è più basso di un fattore $\sqrt2$, circa $707$ se il guadagno in
+continua è $1000$. La fase passa da $0^\circ$ a $-90^\circ$, con $-45^\circ$ alla
+frequenza del polo, e la rotazione comincia già una decade prima. Con un solo polo la
+fase non raggiunge mai $-180^\circ$: il circuito è \textbf{sempre stabile}.
+
+\subsection{Tre poli}
+
+Ogni polo introduce una rotazione di fase di $90^\circ$, quindi con tre poli la fase
+può arrivare asintoticamente a $-270^\circ$ e passa necessariamente per $-180^\circ$
+(Figura~\ref{l18:fig:bode3}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
+        ytick={0,1,2,3}, yticklabels={1,10,100,1000}]
+      \addplot[thick, blue!60!black, domain=0:5, samples=300]
+        {3 - max(0,x-1) - max(0,x-2.5) - max(0,x-3.5)};
+      \draw[dashed, red!75!black] (axis cs:3.007,-1.5) -- (axis cs:3.007,3);
+      \fill[red!75!black] (axis cs:3.007,0.486) circle (1.8pt);
+      \node[red!75!black, font=\scriptsize, anchor=west] at (axis cs:3.1,1.2) {$|A\beta| > 1$};
+    \end{axis}
+    \begin{axis}[bodeph, at={(m.south west)}, anchor=north west, yshift=-1.3cm,
+        ymin=-280, ymax=10, ytick={0,-90,-180,-270}]
+      \addplot[thick, blue!60!black, domain=0:6.3, samples=300]
+        {-atan(10^(x-1)) - atan(10^(x-2.5)) - atan(10^(x-3.5))};
+      \draw[dashed, red!75!black] (axis cs:3.007,-280) -- (axis cs:3.007,10);
+      \draw[dotted] (axis cs:0,-180) -- (axis cs:6.3,-180);
+      \node[red!75!black, font=\scriptsize, anchor=west] at (axis cs:3.15,-120) {instabile};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Diagrammi di Bode di un guadagno d'anello con tre poli. Alla frequenza
+  alla quale la fase vale $-180^\circ$ (linea tratteggiata rossa) il modulo è ancora
+  maggiore di uno.}
+  \label{l18:fig:bode3}
+\end{figure}
+
+Alla frequenza alla quale la fase vale $-180^\circ$ il
+modulo del guadagno d'anello è ancora maggiore di uno: il segnale torna all'ingresso
+in fase e amplificato, e il sistema è \textbf{instabile}. Non c'è alcuna speranza di
+farlo lavorare come amplificatore.
+
+\senzabarriera
+\subsection{Due poli e margine di fase}
+\label{l18:sec:due-poli}
+
+Con due soli poli la fase tende a $-180^\circ$, ma ci arriva solo asintoticamente, a
+frequenza infinita, dove ormai non interessa (Figura~\ref{l18:fig:bode2}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[bodemag, name=m, ymin=-1.5, ymax=3.5,
+        ytick={0,1,2,3}, yticklabels={1,10,100,1000}]
+      \addplot[thick, blue!60!black, domain=0:4.75, samples=300]
+        {3 - max(0,x-1) - max(0,x-4)};
+      \draw[dashed, gray] (axis cs:4,-1.5) -- (axis cs:4,3);
+      \fill (axis cs:4,0) circle (1.8pt);
+      \node[font=\scriptsize, anchor=south east] at (axis cs:3.95,0.05) {$f_T$};
+      \node[font=\scriptsize, anchor=west] at (axis cs:4.1,0.6) {guadagno $=1$};
+    \end{axis}
+    \begin{axis}[bodeph, at={(m.south west)}, anchor=north west, yshift=-1.3cm,
+        ymin=-200, ymax=10, ytick={0,-90,-135,-180}]
+      \addplot[thick, blue!60!black, domain=0:6.3, samples=300]
+        {-atan(10^(x-1)) - atan(10^(x-4))};
+      \draw[dashed, gray] (axis cs:4,-200) -- (axis cs:4,10);
+      \draw[dotted] (axis cs:0,-180) -- (axis cs:6.3,-180);
+      \draw[<->, red!75!black, thick] (axis cs:3.85,-135) -- node[left, font=\scriptsize]{$M_\varphi$} (axis cs:3.85,-180);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Diagrammi di Bode di un guadagno d'anello con due poli. La fase raggiunge
+  $-180^\circ$ solo asintoticamente; la distanza da $-180^\circ$ alla frequenza $f_T$ è
+  il margine di fase (qui $45^\circ$).}
+  \label{l18:fig:bode2}
+\end{figure}
+
+Alla
+frequenza $f_T$ alla quale il modulo del guadagno d'anello vale uno, la fase non è
+ancora arrivata a $-180^\circ$: il sistema è \textbf{stabile}.
+
+La condizione di Barkhausen, guadagno uno con fase $-180^\circ$, è però così critica
+che il comportamento del circuito peggiora già quando $A\beta$ si limita ad
+avvicinarsi a $-1$. Quello che interessa non è soltanto se la fase raggiunga
+$-180^\circ$, ma quanto se ne tenga lontana. La misura di questa distanza è il margine
+di fase.
+
+\begin{definizione}[{Margine di fase}]\label{l18:def:margine}
+Sia $f_T$ la frequenza alla quale il guadagno d'anello ha modulo unitario,
+$|A\beta(f_T)| = 1$. Il \textbf{margine di fase} $M_\varphi$ è la distanza della fase
+di $A\beta$ da $-180^\circ$ a quella frequenza:
+\begin{equation}
+  M_\varphi = 180^\circ + \angle A\beta(f_T).
+  \label{l18:eq:margine}
+\end{equation}
+\end{definizione}
+
+\begin{nota}[la formula del margine di fase]
+A lezione il margine di fase è stato definito a parole, come distanza dalla condizione
+di fase $-180^\circ$ alla frequenza $f_T$. La \eqref{l18:eq:margine} è la stessa
+definizione scritta in forma esplicita.
+\end{nota}
+
+Per capire che cosa significhi in pratica, applichiamo un gradino al riferimento e
+guardiamo come risponde il segnale riportato all'ingresso, $\beta V_o$, che a regime
+deve raggiungere $V_{RIF}$ (Figura~\ref{l18:fig:gradino}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=11cm, height=6cm, axis lines=left,
+        xmin=0, xmax=10.5, ymin=0, ymax=1.75, xtick=\empty,
+        ytick={1}, yticklabels={$V_{RIF}$},
+        xlabel={$t$}, ylabel={$\beta V_o$},
+        xlabel style={at={(1,0)}, anchor=west},
+        ylabel style={rotate=-90, at={(0,1)}, anchor=south}]
+      % gradino
+      \addplot[thick, black] coordinates {(0,0) (1,0) (1,1) (10.3,1)};
+      % Mphi >= 90: primo ordine
+      \addplot[thick, red!75!black, domain=1:10.3, samples=150] {1-exp(-(x-1)/1.6)};
+      % Mphi ~ 60: zeta = 0.61
+      \addplot[thick, gray!60!black, domain=1:10.3, samples=200]
+        {1 - exp(-0.612*2.2*(x-1))/sqrt(1-0.612^2)*sin(deg(2.2*sqrt(1-0.612^2)*(x-1)) + deg(acos(0.612)))};
+      % Mphi < 60: zeta = 0.2
+      \addplot[thick, blue!60!black, domain=1:10.3, samples=300]
+        {1 - exp(-0.2*3.2*(x-1))/sqrt(1-0.2^2)*sin(deg(3.2*sqrt(1-0.2^2)*(x-1)) + deg(acos(0.2)))};
+      \node[blue!60!black, font=\scriptsize, anchor=west] at (axis cs:2.3,1.6) {$M_\varphi < 60^\circ$};
+      \node[gray!60!black, font=\scriptsize, anchor=west] at (axis cs:5.4,1.2) {$M_\varphi \approx 60^\circ$};
+      \node[red!75!black, font=\scriptsize, anchor=west] at (axis cs:4.2,0.72) {$M_\varphi \geq 90^\circ$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Risposta al gradino di un sistema controreazionato per diversi valori del
+  margine di fase (andamenti qualitativi).}
+  \label{l18:fig:gradino}
+\end{figure}
+
+L'andamento che tutti ci
+aspetteremmo, una salita senza superare il valore finale, si ottiene solo con un
+margine di fase di almeno $90^\circ$: è una risposta sicura ma lenta, che raggiunge il
+valore imposto con un ritardo importante. Con un margine minore di $60^\circ$ il
+sistema è ancora stabile, ma la risposta raggiunge velocemente il valore imposto, lo
+supera, rimbalza sotto e oscilla attorno ad esso più volte prima di assestarsi, con
+sovraelongazioni importanti; le oscillazioni sono tanto più ampie e persistenti quanto
+più il margine è piccolo, e con margine nullo il circuito oscilla da solo.
+
+\begin{definizione}[{Condizione di progetto}]\label{l18:def:progetto}
+Il valore a cui si punta nel progetto è un margine di fase di circa
+\begin{equation}
+  M_\varphi \simeq 60^\circ .
+\end{equation}
+La risposta raggiunge rapidamente il valore imposto, lo supera di poco e vi si assesta
+senza oscillazioni apprezzabili. A lezione questa condizione è stata indicata come
+\emph{smorzamento critico}.
+\end{definizione}
+
+\begin{osservazione}[{Un esempio concreto}]\label{l18:oss:automobile}
+Si pensi al controllo di velocità di un'automobile impostato a una certa velocità. Con
+un margine di fase troppo piccolo l'auto supera la velocità richiesta, poi scende sotto,
+poi la supera di nuovo, e ci arriva solo dopo diverse oscillazioni: un comportamento
+inaccettabile. Con un margine molto ampio ci arriva senza oscillare, ma con lentezza.
+La condizione migliore è raggiungere rapidamente la velocità desiderata e assestarsi
+dolcemente. Evitare il punto indicato dalla condizione di Barkhausen è il
+minimo indispensabile, ma un buon progetto deve anche starne lontano, con un margine di
+fase intorno ai $60^\circ$.
+\end{osservazione}
+
+\begin{nota}[margine di fase e smorzamento]
+Per un guadagno d'anello con due poli la risposta ad anello chiuso è quella di un
+sistema del secondo ordine, e a ogni margine di fase corrisponde un fattore di
+smorzamento $\zeta$ e una sovraelongazione. Ho ricavato i valori seguenti per il
+guadagno d'anello $\omega_n^2/\bigl[s(s+2\zeta\omega_n)\bigr]$:
+\begin{center}
+  \begin{tabular}{ccc}
+    \toprule
+    $M_\varphi$ & $\zeta$ & sovraelongazione \\
+    \midrule
+    $45^\circ$ & $0{,}42$ & \SI{23}{\percent} \\
+    $50^\circ$ & $0{,}48$ & \SI{18}{\percent} \\
+    $60^\circ$ & $0{,}61$ & \SI{8.8}{\percent} \\
+    $76^\circ$ & $1$ & nessuna \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+In senso stretto lo smorzamento critico è $\zeta = 1$, cioè un margine di circa
+$76^\circ$, e non comporta sovraelongazione. Con $60^\circ$ la risposta supera il valore
+finale di quasi il \SI{9}{\percent}, il che concorda con quanto detto a lezione
+(``lo supera di poco''): il professore usa l'espressione in senso qualitativo, per il
+compromesso ottimale tra prontezza e oscillazioni. Allo stesso modo, la risposta senza
+sovraelongazione si ottiene già da circa $76^\circ$; un margine di $90^\circ$ è quello
+di un guadagno d'anello con un solo polo, che dà una risposta del primo ordine.
+\end{nota}
+
+\subsection{Effetto della rete di retroazione}
+\label{l18:sec:beta}
+
+Il margine di fase non dipende solo dall'amplificatore. Per vederlo ci si concentra sui moduli. La funzione da studiare è il guadagno d'anello $A\beta$, che non coincide con il guadagno $A$ della catena diretta né con il guadagno $A_f$ del sistema controreazionato (figura~\ref{l18:fig:beta}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=12cm, height=8cm, axis lines=left,
+        xmin=0, xmax=7, ymin=-0.6, ymax=5.6, axis x line=middle, axis y line=left, x label style={at={(current axis.right of origin)}, anchor=west},
+        xtick={1}, xticklabels={$f_0 = \frac{\omega_0}{2\pi}$},
+        ytick={0,1,2}, yticklabels={$1$,$A_{f1}$,$A_{f2}$},
+        xlabel={$f$}, ylabel={$|\cdot|$},
+        ylabel style={rotate=-90, at={(0,1)}, anchor=south}, clip=false]
+      % A: catena diretta
+      \addplot[thick, red!75!black, samples at={0,1,5.5}] {5 - max(0,x-1)};
+      \addplot[thick, red!75!black, densely dashed, domain=5.5:5.85] {0.5 - 2*(x-5.5)};
+      \node[red!75!black, anchor=east] at (axis cs:0,5) {$A_0$};
+      \node[red!75!black, font=\small, anchor=south west] at (axis cs:2.6,3.45) {$A$};
+      % A beta con Af1 (beta = 0,1)
+      \addplot[thick, blue!60!black, samples at={0,1,5}] {4 - max(0,x-1)};
+      \node[blue!60!black, font=\small, anchor=south] at (axis cs:0.5,4) {$A\beta$ ($A_{f1}$)};
+      % A beta con Af2 (beta = 0,01)
+      \addplot[thick, blue!60!black, dashed, samples at={0,1,4}] {3 - max(0,x-1)};
+      \node[blue!60!black, font=\small, anchor=south] at (axis cs:0.5,3) {$A\beta$ ($A_{f2}$)};
+      % Af = 1/beta
+      \addplot[thick, black] coordinates {(0,1) (5,1)};
+      \addplot[thick, black, dashed] coordinates {(0,2) (4,2)};
+      % distanza 1/beta
+      \draw[<->, red!75!black] (axis cs:2,3) -- node[right, font=\scriptsize]{$\times\frac{1}{\beta}$} (axis cs:2,4);
+      % fT
+      \fill (axis cs:5,0) circle (1.8pt);
+      \fill (axis cs:4,0) circle (1.8pt);
+      \node[font=\scriptsize, anchor=north] at (axis cs:5,-0.05) {$f_{T1}$};
+      \node[font=\scriptsize, anchor=north] at (axis cs:4,-0.05) {$f_{T2}$};
+      \draw[dotted] (axis cs:5.5,-0.6) -- (axis cs:5.5,0.5);
+      \node[font=\scriptsize, anchor=north] at (axis cs:5.5,-0.05) {$f_{p2}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Guadagno della catena diretta $A$, guadagno d'anello $A\beta$ e guadagno ad
+  anello chiuso $A_f \simeq 1/\beta$ (moduli, asintoti, scale logaritmiche) per due
+  valori del guadagno ad anello chiuso, $A_{f2} > A_{f1}$. Il tratto tratteggiato di $A$
+  oltre $f_{p2}$ rappresenta il secondo polo discusso nella nota in fondo alla sezione.}
+  \label{l18:fig:beta}
+\end{figure}
+
+I tre sono legati da
+\begin{equation}
+  A_f \simeq \frac{1}{\beta}, \qquad
+  A = A\beta\cdot\frac{1}{\beta},
+  \label{l18:eq:catena-diretta}
+\end{equation}
+e per la catena diretta consideriamo un amplificatore con un polo,
+\begin{equation}
+  A(j\omega) = \frac{A_0}{1 + j\,\omega/\omega_0},
+  \label{l18:eq:A-polo}
+\end{equation}
+con frequenza di taglio $f_0 = \omega_0/2\pi$.
+
+Nella Figura~\ref{l18:fig:beta} il guadagno d'anello sta sotto la curva di $A$ di un
+fattore $1/\beta$, che in scala logaritmica è una distanza costante, e il guadagno ad
+anello chiuso è la retta orizzontale $A_f \simeq 1/\beta$, che vale finché $A$ resta
+molto maggiore di $1/\beta$, cioè fino all'incrocio con la curva di $A$. La frequenza
+$f_T$ alla quale $|A\beta| = 1$, quella a cui si valuta il margine di fase, dipende dal
+guadagno ad anello chiuso.
+
+Supponiamo di voler usare lo stesso amplificatore per ottenere un guadagno ad anello
+chiuso diverso, per esempio $100$ invece di $10$. Per cambiare $A_f$ si deve cambiare
+$\beta$ (da $0{,}1$ a $0{,}01$ nell'esempio), mentre \textbf{$A$ rimane uguale}: è la
+curva che non si sposta. Se si alza $A_f$, $\beta$ diminuisce e tutta la curva del
+guadagno d'anello \textbf{si abbassa}, quindi $f_T$ si sposta verso frequenze più basse.
+
+\begin{definizione}[{Margine di fase e rete di retroazione}]\label{l18:def:beta-margine}
+Al variare del circuito di controreazione in cui è inserito lo stesso amplificatore,
+cioè al variare del guadagno ad anello chiuso che si vuole ottenere, cambia la
+frequenza $f_T$ e quindi \textbf{cambia il margine di fase} che si ottiene.
+\end{definizione}
+
+\begin{osservazione}[{Il caso più critico}]\label{l18:oss:critico}
+A parte casi particolari, per esempio in presenza di circuiti risonanti, le fasi
+tendono a scendere al crescere della frequenza: nessun amplificatore continua a
+guadagnare a qualunque frequenza. Abbassando la curva del guadagno d'anello, cioè
+alzando $A_f$, $f_T$ cala e il margine di fase tende ad aumentare. Ne segue che il caso
+più critico è quello con guadagno ad anello chiuso basso.
+\end{osservazione}
+
+\begin{nota}[perché serve un secondo polo]
+Con il solo polo della \eqref{l18:eq:A-polo} la fase di $A\beta$ non scende mai sotto
+$-90^\circ$, quindi il margine di fase sarebbe sempre di almeno $90^\circ$ qualunque sia
+$\beta$, e la conclusione della Definizione~\ref{l18:def:beta-margine} non si vedrebbe. Per
+questo a fine lezione il professore ha aggiunto un secondo polo a frequenza più alta,
+tracciato tratteggiato in Figura~\ref{l18:fig:beta}. Con i valori della figura (secondo
+polo mezza decade sopra $f_{T1}$) si ottiene $M_\varphi \simeq 72^\circ$ per $A_{f1}$ e
+$M_\varphi \simeq 88^\circ$ per $A_{f2}$, in accordo con l'osservazione precedente.
+\end{nota}
+
+\begin{daverificare}
+In tre punti gli appunti e la registrazione del 19 novembre, compromessa dal rumore, non bastano. Accanto alla condizione di stabilità c'è un riquadro che si legge come «$H(\varphi) = -180^\circ$», interpretato qui come la fase del guadagno d'anello. Il professore sembra dire che un margine di $50^\circ$ è ancora accettabile e che sotto quella soglia il progetto non sarebbe soddisfacente, ma la frase è in parte contraddittoria. La parte finale sul secondo polo, infine, è ricostruita più dalla teoria che dalla registrazione.
+\end{daverificare}
+
+\section{La cura, compensare l'anello}
+\label{l1125:sec:compensazione}
+
+Che cosa si può fare quando l'anello che si ha a disposizione ha un margine di fase insufficiente? Il professore ha indicato tre strade. Si può aggiungere nell'anello una rete che corregga la fase, si può rallentare l'anello con un polo dominante oppure, se si ha in mano il progetto del circuito, se ne possono spostare i poli.
+
+\subsection{La rete compensatrice}
+
+La prima strada consiste nell'inserire nell'anello una rete con un'opportuna funzione di trasferimento $H_C(f)$, in serie alla rete di retroazione (figura~\ref{l1125:fig:schema-hc}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    \node[nodosomma] (s) at (0,0) {};
+    \draw[segnale] (-1.6,0) node[left]{$x_{RIF}$} -- node[above, pos=0.75, font=\scriptsize]{$+$} (s);
+    \node[blk] (A) at (2.2,0) {$A(f)$};
+    \draw[segnale] (s) -- node[above]{$x_\varepsilon$} (A);
+    \coordinate (o) at (4.4,0);
+    \draw[segnale] (A) -- (5.4,0) node[right]{$y$};
+    \fill (o) circle (1.6pt);
+    \node[blk] (H) at (3.3,-1.6) {$H_C(f)$};
+    \node[blk] (B) at (1.2,-1.6) {$\beta(f)$};
+    \draw[segnale] (o) |- (H);
+    \draw[segnale] (H) -- (B);
+    \draw[segnale] (B) -| node[left, pos=0.85, font=\scriptsize]{$-$} node[below left, pos=0.4]{$x_F$} (s);
+  \end{tikzpicture}
+  \caption{Anello di controreazione con la rete compensatrice $H_C(f)$ in serie alla rete di retroazione.}
+  \label{l1125:fig:schema-hc}
+\end{figure}
+
+Il segnale che percorre l'anello viene ora moltiplicato per $A$, per $\beta$ e per $H_C$, quindi il guadagno d'anello diventa $A\beta H_C$ e il guadagno ad anello chiuso
+\begin{equation}
+  A_f = \frac{A}{1 + A\beta H_C} .
+  \label{l1125:eq:af-hc}
+\end{equation}
+
+Si sceglie una $H_C$ che abbia modulo circa unitario, cioè logaritmo nullo, e una fase che a una certa frequenza si sollevi in una ``gobba'', anticipando il segnale di una quantità nota (figura~\ref{l1125:fig:bode-hc}\,(b)).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[l1125mod, name=m, xmin=-1, xmax=3.8, ymin=-3, ymax=3.6,
+          ylabel={$\lvert A\beta\rvert$}]
+        \addplot[thick, black, samples at={-1,0,1.8,3.2,3.8}]
+          {3 - max(0,x) - max(0,x-1.8) - max(0,x-3.2)};
+        \draw[dashed, gray] (axis cs:2.4,-3) -- (axis cs:2.4,3.6);
+        \fill (axis cs:2.4,0) circle (1.6pt);
+        \node[font=\scriptsize, anchor=south west] at (axis cs:2.45,0.05) {$f_T$};
+      \end{axis}
+      \begin{axis}[l1125fase, at={(m.south west)}, anchor=north west, yshift=-0.9cm,
+          xmin=-1, xmax=3.8, ymin=-275, ymax=10, ytick={0,-90,-180,-270},
+          yticklabels={$0^\circ$,$-90^\circ$,$-180^\circ$,$-270^\circ$},
+          ylabel={$\angle A\beta$}]
+        \addplot[thick, black, domain=-1:3.8, samples=200]
+          {-atan(10^x) - atan(10^(x-1.8)) - atan(10^(x-3.2))};
+        \addplot[thick, verde, domain=-1:3.8, samples=200]
+          {-atan(10^x) - atan(10^(x-1.8)) - atan(10^(x-3.2)) + atan(10^(x-1.9)) - atan(10^(x-2.9))};
+        \draw[dashed, gray] (axis cs:2.4,-275) -- (axis cs:2.4,10);
+        \draw[dotted] (axis cs:-1,-180) -- (axis cs:3.8,-180);
+        \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thick, verde!70!black]
+          (axis cs:2.4,-180) -- (axis cs:2.4,-119.8);
+        \node[font=\scriptsize, verde!70!black, anchor=west] (m2) at (axis cs:3.0,-95) {$M_{\varphi 2} \approx 60^\circ$};
+        \draw[thin, verde!70!black] (m2.west) -- (axis cs:2.43,-150);
+        \fill[rosso] (axis cs:2.4,-174.7) circle (1.2pt);
+        \node[font=\scriptsize, rosso, anchor=east] (m1) at (axis cs:1.3,-235) {$M_{\varphi 1} \approx 5^\circ$};
+        \draw[thin, rosso] (m1.east) -- (axis cs:2.37,-178);
+      \end{axis}
+      \legenda{\voce{thick, black}{senza rete compensatrice}\\
+        \voce{thick, verde}{con la rete compensatrice}}
+    \end{tikzpicture}
+    \caption{Guadagno d'anello senza (nero) e con (verde) la rete compensatrice.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[l1125mod, name=m, width=6.3cm, xmin=-1, xmax=3.8, ymin=-0.4, ymax=1.4,
+          ylabel={$\lvert H_C\rvert$}, ytick={0}, yticklabels={$1$}, tick label style={font=\scriptsize}]
+        \addplot[thick, verde, domain=-1:3.8, samples=150]
+          {0.5*log10((1+10^(2*(x-1.9)))/(1+10^(2*(x-2.9))))};
+      \end{axis}
+      \begin{axis}[l1125fase, at={(m.south west)}, anchor=north west, yshift=-0.9cm,
+          width=6.3cm, xmin=-1, xmax=3.8, ymin=-10, ymax=70, ytick={0}, yticklabels={$0^\circ$},
+          ylabel={$\angle H_C$}]
+        \addplot[thick, verde, domain=-1:3.8, samples=150]
+          {atan(10^(x-1.9)) - atan(10^(x-2.9))};
+        \draw[dashed, gray] (axis cs:2.4,-10) -- (axis cs:2.4,70);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Modulo e fase della rete compensatrice.}
+  \end{subfigure}
+  \caption{Compensazione con una rete ad anticipo di fase (andamenti qualitativi). La gobba della fase di $H_C$ è centrata su $f_T$ e alza la fase del guadagno d'anello proprio dove si misura il margine.}
+  \label{l1125:fig:bode-hc}
+\end{figure}
+
+Nel prodotto $A\beta H_C$ i moduli si moltiplicano: moltiplicare per uno lascia il modulo sostanzialmente com'era. Le fasi invece si sommano, perché la fase di un prodotto di numeri complessi è la somma delle fasi. La fase del guadagno d'anello resta quindi uguale a prima fin dove $H_C$ non ha effetto, e si alza dove la gobba è presente. Se si sceglie la posizione della gobba in modo che cada proprio intorno a $f_T$, il margine di fase passa da $M_{\varphi 1}$ a un valore $M_{\varphi 2}$ molto più grande (figura~\ref{l1125:fig:bode-hc}\,(a)). Il sistema compensato si comporta quasi ovunque come quello di partenza, ma ha un margine di fase superiore, e si controlla con maggiore efficacia.
+
+\begin{nota}[i numeri della figura]
+  Le curve della figura~\ref{l1125:fig:bode-hc} sono calcolate per un guadagno d'anello con guadagno in continua $10^3$ e tre poli, il secondo a una frequenza $10^{1,8}$ volte quella del primo e il terzo a $10^{3,2}$ volte. Senza compensazione il margine è di circa $5^\circ$; con una rete che ha lo zero mezza decade sotto $f_T$ e il polo mezza decade sopra, l'anticipo massimo è di circa $55^\circ$ e il margine sale a circa $60^\circ$. Una rete reale di questo tipo alza anche il modulo tra lo zero e il polo (di un fattore dieci, nella figura), per cui la frequenza $f_T$ si sposta un po' verso destra: è un effetto di cui il progettista tiene conto, mentre a lezione si è considerato il modulo di $H_C$ unitario, come nella figura (a).
+\end{nota}
+
+\begin{nota}[dove sta $H_C$]
+  Negli appunti $H_C$ è nel ramo di retroazione, in serie a $\beta$; a voce il professore ha detto genericamente ``in serie, nell'anello''. Per la stabilità conta solo il prodotto $A\beta H_C$, quindi la posizione è indifferente. Non lo è per il guadagno ad anello chiuso: con $H_C$ nel ramo di retroazione la~\eqref{l1125:eq:af-hc} dà $A_f \simeq 1/(\beta H_C)$, e la rete non altera il guadagno voluto solo perché il suo modulo è circa unitario. È un motivo in più per scegliere $\lvert H_C\rvert \simeq 1$.
+\end{nota}
+
+Di reti compensatrici ce ne sono molte, e ciascuna modifica il guadagno d'anello in un modo diverso. Studiarle a fondo è uno degli scopi del corso di Controlli; qui il professore ha voluto mostrarne una sola, quella che produce la gobba di fase della figura, perché si realizza con un circuito molto semplice.
+
+\subsection{La realizzazione circuitale}
+
+Se i segnali in gioco sono tensioni, la funzione compensatrice si ottiene con un amplificatore operazionale in configurazione invertente (figura~\ref{l1125:fig:compensatrice}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (6,0) node[op amp](oa){};
+    \draw (oa.-) -- ++(-0.6,0) coordinate(n);
+    \draw (n) to[R, l_=$R_1$] ++(-2.6,0) coordinate(a);
+    \draw (a) -- ++(0,1.3) coordinate(a1) to[C, l=$C$] ++(1.3,0) to[R, l=$R_3$] ++(1.3,0) -- (n);
+    \draw (a) -- ++(-1.0,0) node[ocirc]{} node[left]{$v_i$};
+    \draw (n) -- ++(0,2.5) coordinate(f);
+    \draw (f) to[R, l=$R_2$] (f -| oa.out) -- (oa.out);
+    \draw (oa.out) -- ++(1.0,0) node[ocirc]{} node[right]{$v_u$};
+    \draw (oa.+) -- ++(-0.4,0) -- ++(0,-0.6) node[ground]{};
+    \draw[riquadro] ($(a)+(-0.7,-1.3)$) rectangle ($(oa.out)+(0.6,3.1)$);
+    \node[anchor=north east, font=\small, grigio] at ($(oa.out)+(0.6,-1.3)$) {$H_C$};
+  \end{circuitikz}
+  \caption{Funzione compensatrice realizzata con un operazionale in configurazione invertente. Negli appunti la resistenza in serie al condensatore non ha nome; qui è indicata con $R_3$.}
+  \label{l1125:fig:compensatrice}
+\end{figure}
+
+In ingresso c'è la resistenza $R_1$, in parallelo a un ramo formato da un condensatore in serie a una resistenza; in retroazione c'è $R_2$. A bassa frequenza il condensatore è un circuito aperto e il circuito si riduce a un invertente con guadagno $R_2/R_1$: il guadagno della rete non è quindi necessariamente uno, ma dipende dal rapporto delle due resistenze, e vale uno se $R_1 = R_2$.
+
+\begin{nota}[la funzione di trasferimento della rete]
+  Detta $Z_1$ l'impedenza d'ingresso, cioè $R_1$ in parallelo alla serie di $C$ e $R_3$, il guadagno dell'invertente è $-R_2/Z_1$:
+  \begin{equation}
+    H_C(s) = -\frac{R_2}{R_1}\cdot\frac{1 + sC(R_1+R_3)}{1 + sCR_3} .
+    \label{l1125:eq:hc}
+  \end{equation}
+  Lo zero, a $\omega_z = 1/[C(R_1+R_3)]$, cade sotto il polo, a $\omega_p = 1/(CR_3)$: tra le due frequenze la fase sale e poi torna a zero, e il modulo cresce di un fattore $\omega_p/\omega_z = 1 + R_1/R_3$. È una rete ad anticipo di fase, quella della figura~\ref{l1125:fig:bode-hc}\,(b), con l'anticipo massimo alla frequenza $\sqrt{\omega_z\omega_p}$. Senza $R_3$ il polo sparirebbe e il modulo continuerebbe a crescere con la frequenza. C'è poi il segno meno dell'invertente, di cui a lezione non si è parlato: è una rotazione di $180^\circ$ che, inserita così com'è nell'anello, trasformerebbe la controreazione in reazione positiva, e va quindi compensata da un'altra inversione lungo l'anello.
+\end{nota}
+
+Questa rete risolve un tipo particolare di problema. Esiste anche la rete duale, con resistenza e capacità disposte nel ramo di retroazione, che si usa con altri andamenti del guadagno d'anello, e se ne possono costruire infinite altre, per esempio combinando le due. In tutti i casi l'obiettivo è lo stesso.
+
+\begin{risultato}[Obiettivo della compensazione]
+  Si vuole garantire la stabilità asintotica del circuito, con un margine adeguato rispetto alla condizione $A\beta = -1$ (modulo unitario, fase $-180^\circ$). Il comportamento dell'anello si migliora aggiungendo in serie alla catena dell'anello una rete con un'opportuna funzione di trasferimento, che nelle diverse bande di frequenza modifica la fase dove serve.
+\end{risultato}
+
+\subsection{Il polo dominante}
+
+C'è un approccio ancora più semplice. L'instabilità nasce dal fatto che l'anello viene percorso troppo velocemente: il segnale d'errore viene amplificato da $A$, misurato da $\beta$ e torna all'ingresso troppo rapidamente.
+
+\begin{professore}
+  Chi va piano va sano e va lontano: il vecchio adagio si applica anche in questo caso. Basta rallentare la rete.
+\end{professore}
+
+Rallentare la rete significa aggiungere un polo a frequenza molto bassa, nel circuito reale banalmente un condensatore, in modo che il nuovo guadagno d'anello sia quello colorato della figura~\ref{l1125:fig:polo-dominante}.
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[l1125mod, name=m, width=11cm, height=4.6cm, xmin=-4.6, xmax=3.4,
+        ymin=-4.5, ymax=4.4, ylabel={$\lvert A\beta\rvert$}]
+      \addplot[thick, black, samples at={-4.6,0,1.8,3.2,3.4}]
+        {3 - max(0,x) - max(0,x-1.8) - max(0,x-3.2)};
+      \addplot[thick, arancio, samples at={-4.6,-3.5,0,0.5}]
+        {3 - max(0,x+3.5) - max(0,x) - max(0,x-1.8)};
+      \draw[dashed, gray] (axis cs:2.4,-4.5) -- (axis cs:2.4,3.6);
+      \draw[dashed, gray] (axis cs:-0.5,-4.5) -- (axis cs:-0.5,3.6);
+      \fill (axis cs:2.4,0) circle (1.6pt);
+      \fill[arancio] (axis cs:-0.5,0) circle (1.6pt);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:2.45,0.05) {$f_T$};
+      \node[font=\scriptsize, anchor=south west, arancio!80!black] at (axis cs:-0.45,0.05) {$f_T'$};
+      \fill[arancio] (axis cs:-3.5,3) circle (1.4pt);
+      \node[font=\scriptsize, anchor=south west, arancio!80!black] at (axis cs:-3.45,3.05) {polo aggiunto};
+      \node[font=\scriptsize, anchor=east, arancio!80!black] at (axis cs:0.2,-1.5) {$1/f^2$};
+      \node[font=\scriptsize, anchor=west, arancio!80!black] at (axis cs:-2.0,1.6) {$1/f$};
+    \end{axis}
+    \begin{axis}[l1125fase, at={(m.south west)}, anchor=north west, yshift=-0.9cm,
+        width=11cm, height=4.6cm, xmin=-4.6, xmax=3.4, ymin=-360, ymax=10,
+        ytick={0,-90,-180,-270,-360},
+        yticklabels={$0^\circ$,$-90^\circ$,$-180^\circ$,$-270^\circ$,$-360^\circ$},
+        ylabel={$\angle A\beta$}]
+      \addplot[thick, black, domain=-4.6:3.4, samples=250]
+        {-atan(10^x) - atan(10^(x-1.8)) - atan(10^(x-3.2))};
+      \addplot[thick, arancio, domain=-4.6:3.4, samples=250]
+        {-atan(10^(x+3.5)) - atan(10^x) - atan(10^(x-1.8)) - atan(10^(x-3.2))};
+      \draw[dotted] (axis cs:-4.6,-180) -- (axis cs:3.4,-180);
+      \draw[dashed, gray] (axis cs:2.4,-360) -- (axis cs:2.4,10);
+      \draw[dashed, gray] (axis cs:-0.5,-360) -- (axis cs:-0.5,10);
+      \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thick, arancio!80!black]
+        (axis cs:-0.65,-180) -- node[left, font=\scriptsize]{$M_\varphi'$} (axis cs:-0.65,-107.8);
+      \fill (axis cs:2.4,-174.7) circle (1.2pt);
+      \node[font=\scriptsize, anchor=west] (mo) at (axis cs:2.7,-125) {$M_\varphi \approx 5^\circ$};
+      \draw[thin] (mo.west) -- (axis cs:2.43,-177);
+    \end{axis}
+    \legenda{\voce{thick, black}{guadagno d'anello originale}\quad \voce{thick, arancio}{con il polo aggiunto}}
+  \end{tikzpicture}
+  \caption{Compensazione con un polo dominante (andamenti qualitativi, stesso guadagno d'anello della figura~\ref{l1125:fig:bode-hc}). In nero il guadagno d'anello originale, in arancio quello con il polo aggiunto: il margine di fase sale da circa $5^\circ$ a circa $72^\circ$, ma la frequenza a cui il guadagno d'anello vale uno scende di circa tre decadi.}
+  \label{l1125:fig:polo-dominante}
+\end{figure}
+
+Il modulo comincia a scendere molto prima; dove prima calava come $1/f$ ora cala come $1/f^2$, ma a quella frequenza il guadagno è già sceso sotto l'unità. Il nuovo $f_T'$ cade quando la fase ha subito soltanto la rotazione del polo aggiunto e poco più, e il margine è ampio.
+
+Questo è il modo più facile del mondo, ma ha un prezzo. I benefici della controreazione sono proporzionali al guadagno d'anello, e prima di aggiungere il polo si riusciva a gestire guadagno, risposta in frequenza e impedenze fino a $f_T$; ora gli stessi benefici si hanno solo fino a $f_T'$, che è sicuramente più bassa e può esserlo anche di qualche ordine di grandezza. L'aggiunta di un polo dominante è quindi un approccio meno efficace della funzione compensatrice.
+
+\subsection{Spostare i poli}
+
+C'è infine un terzo approccio. Il progettista che ha davvero in mano il circuito e sa in quale punto nasce ciascun polo può modificare qualche resistenza o qualche guadagno per spostare i poli e dare al guadagno d'anello la forma voluta: per esempio può mandare più avanti in frequenza un polo, o più indietro un altro, e ottenere lo stesso risultato. Sarebbe l'approccio preferibile, ma non lo si può pretendere da chi non ha sottomano il dettaglio del progetto. Le tre strade sono dunque: aggiungere qualcosa che corregga il problema, aggiungere qualcosa che rallenti il sistema rendendolo più stabile, oppure modificare il sistema spostandone i poli.

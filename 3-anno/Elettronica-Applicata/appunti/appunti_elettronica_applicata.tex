@@ -33,7 +33,7 @@
 \chapter*{Come leggere questi appunti}
 \markboth{Come leggere questi appunti}{}
 
-Ogni capitolo corrisponde a una lezione e ne segue l'ordine. Fanno eccezione i tre capitoli sulla fisica dei semiconduttori (29 ottobre, 2 e 4 novembre), in cui gli argomenti sono stati riordinati per seguire un filo conduttore e le discordanze minori con gli appunti a mano sono a piè di pagina, precedute da \emph{Da verificare}. Il testo riporta ciò che è stato detto a lezione e scritto alla lavagna, ricostruito dagli appunti a mano e dalla registrazione. I capitoli che precedono il 29 ottobre sono invece divisi per argomento e, come quelli del 5 e 9, dell'11 e del 18 novembre, vengono dai soli appunti a mano. In questi capitoli i riquadri sono pochi, le note del redattore sono in corsivo nel testo e le correzioni rispetto agli appunti sono a piè di pagina. I riquadri hanno lo stesso significato in tutto il documento.
+I capitoli sono ordinati per argomento, così che ognuno parta da ciò che il precedente ha lasciato aperto. Gli argomenti sono soltanto quelli trattati a lezione. In testa a ogni capitolo dal 29 ottobre in poi ci sono le date delle lezioni da cui proviene, che possono essere più di una, perché il professore è tornato sullo stesso tema in giorni diversi. La lezione del 16 novembre manca. Il testo riporta ciò che è stato detto a lezione e scritto alla lavagna, ricostruito dagli appunti a mano e dalla registrazione. Vengono dai soli appunti a mano i capitoli che precedono il 29 ottobre e le parti delle lezioni del 5, 9, 11 e 18 novembre. Le note del redattore stanno in un riquadro oppure, quando sono brevi, in corsivo nel testo. Le correzioni e le discordanze minori con gli appunti a mano possono trovarsi a piè di pagina, queste ultime precedute da \emph{Da verificare}. I riquadri hanno lo stesso significato in tutto il documento.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
@@ -62,9 +62,10 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 {\setlength{\parskip}{0pt}\tableofcontents}
 
 % ================================================================== lezioni
-% Ogni lezione e' in capitoli/AAAA-MM-GG.tex. Il gruppo rende locali le
-% macro definite in testa al capitolo. Per aggiungere una lezione basta
-% una nuova riga, in ordine di data.
+% I capitoli fino al 10 sono in capitoli/pre_NN.tex e capitoli/AAAA-MM-GG.tex.
+% Dall'11 in poi ogni file e' un tema, capitoli/NN_tema.tex, e raccoglie parti di
+% piu' lezioni. Il gruppo rende locali le macro definite in testa al capitolo
+% (capitoli/macro.tex) e gli stili dei disegni (capitoli/stili/MMGG.tex).
 \mainmatter
 \begingroup\input{capitoli/pre_01}\endgroup
 \begingroup\input{capitoli/pre_02}\endgroup
@@ -76,19 +77,20 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 \begingroup\input{capitoli/2026-11-02}\endgroup
 \begingroup\input{capitoli/2026-11-04}\endgroup
 \begingroup\input{capitoli/2026-11-05}\endgroup
-\begingroup\input{capitoli/2026-11-11}\endgroup
-\begingroup\input{capitoli/2026-11-12}\endgroup
-\begingroup\input{capitoli/2026-11-18}\endgroup
-\begingroup\input{capitoli/2026-11-19}\endgroup
-\begingroup\input{capitoli/2026-11-23}\endgroup
-\begingroup\input{capitoli/2026-11-25}\endgroup
-\begingroup\input{capitoli/2026-11-26}\endgroup
-\begingroup\input{capitoli/2026-11-30}\endgroup
-\begingroup\input{capitoli/2026-12-02}\endgroup
-\begingroup\input{capitoli/2026-12-03}\endgroup
-\begingroup\input{capitoli/2026-12-09}\endgroup
-\begingroup\input{capitoli/2026-12-10}\endgroup
-\begingroup\input{capitoli/2026-12-14}\endgroup
-\begingroup\input{capitoli/2026-12-17}\endgroup
+\begingroup\input{capitoli/11_mosfet_circuiti}\endgroup
+\begingroup\input{capitoli/12_mosfet_reale}\endgroup
+\begingroup\input{capitoli/13_specchi}\endgroup
+\begingroup\input{capitoli/14_mosfet_piccoli_segnali}\endgroup
+\begingroup\input{capitoli/15_cella_differenziale}\endgroup
+\begingroup\input{capitoli/16_controreazione}\endgroup
+\begingroup\input{capitoli/17_bipolare}\endgroup
+\begingroup\input{capitoli/18_bipolare_piccoli_segnali}\endgroup
+\begingroup\input{capitoli/19_bipolare_specchio_e_coppia}\endgroup
+\begingroup\input{capitoli/20_interruttori_di_potenza}\endgroup
+\begingroup\input{capitoli/21_porte_logiche}\endgroup
+\begingroup\input{capitoli/22_sommatori}\endgroup
+\begingroup\input{capitoli/23_circuiti_sequenziali}\endgroup
+\begingroup\input{capitoli/24_campionamento_e_da}\endgroup
+\begingroup\input{capitoli/25_convertitori_ad}\endgroup
 
 \end{document}

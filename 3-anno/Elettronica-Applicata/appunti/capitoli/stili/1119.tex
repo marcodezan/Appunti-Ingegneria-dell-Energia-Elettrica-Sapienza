@@ -1,0 +1,17 @@
+% Stili dei disegni e macro della lezione 19/11. Letto da \stile{1119}.
+\providecommand{\Vt}{}\renewcommand{\Vt}{V_{t}}
+\providecommand{\Vov}{}\renewcommand{\Vov}{(V_{GS0}-\Vt)}
+\providecommand{\dIdV}{}\renewcommand{\dIdV}{\left.\dfrac{\partial I_D}{\partial V_{GS}}\right|_{V_{GS0}}}
+\ctikzset{bipoles/length=1.2cm}
+\ctikzset{voltage=straight}
+\pgfplotsset{
+  bodemag/.style={width=7.6cm, height=4.6cm, axis x line=middle, axis y line=left, xmin=0, xmax=6.3, x label style={at={(current axis.right of origin)}, anchor=west},
+    xtick={0,...,6}, xticklabels={1,10,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
+    ylabel={$|A\beta|$}, xlabel={$f$},
+    ylabel style={rotate=-90, at={(0,1)}, anchor=south}, tick label style={font=\scriptsize}},
+  bodeph/.style={width=7.6cm, height=4.6cm, axis lines=left, xmin=0, xmax=6.3,
+    xtick={0,...,6}, xticklabels={1,10,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
+    ylabel={$\angle A\beta$}, xlabel={$f$}, xlabel style={at={(1,0)}, anchor=west},
+    ylabel style={rotate=-90, at={(0,1)}, anchor=south}, tick label style={font=\scriptsize}},
+}
+\endinput

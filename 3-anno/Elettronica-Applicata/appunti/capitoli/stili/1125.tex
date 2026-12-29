@@ -1,0 +1,22 @@
+% Stili dei disegni e macro della lezione 25/11. Letto da \stile{1125}.
+\providecommand{\pll}{}\renewcommand{\pll}{\mathbin{\|}}
+\providecommand{\Vov}{}\renewcommand{\Vov}{(V_{GS}-V_t)}
+\ctikzset{tripoles/mos style/arrows}
+\ctikzset{bipoles/length=1.2cm}
+\tikzset{
+  blk/.style={draw, thick, minimum width=1.3cm, minimum height=0.8cm, fill=white},
+  nodosomma/.style={draw, thick, circle, minimum size=5mm, inner sep=0pt},
+  riquadro/.style={draw=grigio, dashed, rounded corners=2pt},
+  segnale/.style={-{Stealth[length=2mm]}, thick},
+}
+\pgfplotsset{
+  l1125mod/.style={width=7.4cm, height=4.3cm, axis x line=middle, axis y line=left,
+    xtick=\empty, ytick=\empty, xlabel={$\log f$},
+    x label style={at={(current axis.right of origin)}, anchor=west},
+    ylabel style={rotate=-90, at={(0,1)}, anchor=south}, clip mode=individual},
+  l1125fase/.style={width=7.4cm, height=4.3cm, axis lines=left,
+    xtick=\empty, xlabel={$\log f$}, xlabel style={at={(1,0)}, anchor=west},
+    ylabel style={rotate=-90, at={(0,1)}, anchor=south},
+    tick label style={font=\scriptsize}, clip mode=individual},
+}
+\endinput
