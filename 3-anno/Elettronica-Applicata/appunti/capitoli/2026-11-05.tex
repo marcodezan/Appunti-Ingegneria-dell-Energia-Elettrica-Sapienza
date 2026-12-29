@@ -1,5 +1,6 @@
 % Il transistor MOSFET e le sue zone di lavoro (lezioni del 5 e del 9 novembre 2026).
 % Fonte della prima parte: Lezioni/Prima_del_29_ottobre/Lezione.pdf, p. 16, e foto G1 in Aggiuntivi.
+% Argomenti riordinati il 29/12/2026: prima come funziona il transistor, poi i circuiti, il diodo in fondo.
 % Fonte della seconda parte, da «Com'è fatto un MOSFET»: Lezione.pdf, p. 17 e p. 18 in alto, e foto G2-G7.
 % Verifica e risposte di Marco in verifica_05_11.md e stato_05_11.json.
 % Le macro definite qui restano locali al capitolo.
@@ -21,74 +22,11 @@
 % aggiunte del redattore: in corsivo nel testo, senza riquadro
 \newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
 
-Un diodo conduce o non conduce secondo la tensione che il circuito gli impone, e non c'è modo di deciderlo dall'esterno. Il transistor ha un terminale in più, che serve proprio a questo. Prima di arrivarci resta da completare il modello del diodo con la sua resistenza.
+Con la cella solare si è chiusa la parte sul diodo. Un diodo conduce o non conduce secondo la tensione che il circuito gli impone, e non c'è modo di deciderlo dall'esterno. Per accendere un carico a comando, o per amplificare un segnale, serve un componente in cui la corrente fra due terminali sia regolata da un terzo. Questo componente è il transistor.
 
-\section{La resistenza serie del diodo}
-\label{l1105:sec:diodo}
-% ==================================================================
+Il capitolo risponde a due domande. La prima è come faccia un terminale a regolare una corrente che non lo attraversa. Per capirlo si guarda dentro il transistor, si vede perché da spento non conduce, come si crea al suo interno una strada per gli elettroni e che cosa succede a questa strada quando la tensione ai suoi capi aumenta. Ogni passo aggiunge un pezzo della caratteristica, che alla fine si disegna completa. La seconda domanda è come si usa questa caratteristica in un circuito, prima con il transistor che fa da resistenza e poi con il transistor che amplifica. Resta per ultimo il caso in cui la tensione ai capi del transistor cambia segno, dove si ritrova un diodo.
 
-Nel modello con la soglia, dopo $V_\gamma$ la caratteristica sale in verticale (sezione~\ref{p05:sec:modelli}), come se la corrente potesse crescere senza limite a tensione costante. Un diodo vero ha anche una piccola resistenza $r_d$, che si disegna in serie alla giunzione (figura~\ref{l1105:fig:diodo}\,(a)).
-
-\begin{figure}[!ht]
-  \centering
-  \begin{subfigure}[b]{0.27\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) to[Do, i>^=$I$] (1.7,0) to[R, l=$r_d$] (3.3,0);
-      \draw[tens] (2.9,-0.65) -- node[below, nome]{$V_D$} (0.4,-0.65);
-      \path (0,-1.9);
-    \end{circuitikz}
-    \caption{Il modello.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.38\textwidth}
-    \centering
-    % I_0 = 1 nA, V_T = 26 mV, r_d = 0,1 ohm; parametro u = ln(I / 1 A)
-    \begin{tikzpicture}[x=4.6cm, y=1.35cm]
-      \draw[asse] (-0.22,0) -- (0.95,0) node[nome, below]{$V_D$};
-      \draw[asse] (0,-0.35) -- (0,2.2) node[nome, right]{$I$};
-      \draw[very thick, arancio] (-0.18,0) -- (0.46,0) -- (0.46,1.95);
-      \draw[car] plot[domain=-7:0.668, samples=120, variable=\u] ({0.026*\u+0.5388+0.1*exp(\u)},{exp(\u)});
-      \node[tacca, below, arancio] at (0.46,0) {$V_\gamma$};
-      \node[tacca, right, verde] at (0.70,1.3) {con $r_d$};
-      \legenda{\voce{very thick, arancio}{soglia ideale $V_\gamma$}\\
-        \voce{very thick, verde}{diodo con $r_d$}}
-    \end{tikzpicture}
-    \caption{La caratteristica.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.31\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \fill[regP] (0,0) rectangle (0.9,0.8);
-      \fill[regN] (1.8,0) rectangle (2.7,0.8);
-      \draw[thick] (0,0) rectangle (2.7,0.8) (0.9,0) -- (0.9,0.8) (1.8,0) -- (1.8,0.8);
-      \draw (-0.5,0.4) -- (0,0.4) (2.7,0.4) -- (3.2,0.4);
-      \node at (0.45,0.4) {P};
-      \node at (1.35,0.4) {i};
-      \node at (2.25,0.4) {N};
-      \draw[tens] (1.35,0.85) -- (1.35,1.35) node[above, tacca, align=center]{silicio intrinseco};
-      \path (0,-1.0);
-    \end{tikzpicture}
-    \caption{La struttura p-i-n.}
-  \end{subfigure}
-  \caption{Il diodo con la sua resistenza serie. In~(b) la semiretta arancione è il modello con la soglia, mentre la curva verde è la~\eqref{l1105:eq:diodo} calcolata con $I_0 = \SI{1}{\nano\ampere}$ e $r_d = \SI{0.1}{\ohm}$.}
-  \label{l1105:fig:diodo}
-\end{figure}
-
-La tensione ai capi dei due elementi è la somma di quella sulla giunzione, che si ricava dalla~\eqref{p05:eq:diodo} per $I \gg I_0$, e della caduta sulla resistenza,
-\begin{equation}
-  V_D \simeq V_T \ln\frac{I}{I_0} + r_d\, I .
-  \label{l1105:eq:diodo}
-\end{equation}
-Con correnti piccole conta il logaritmo e la resistenza non si vede. Con correnti grandi il logaritmo quasi non cambia più, e la caratteristica diventa una retta di pendenza $1/r_d$ (figura~\ref{l1105:fig:diodo}\,(b)).
-
-Quando il diodo deve reggere tensioni inverse alte, fra la zona P e la zona N si inserisce uno strato di silicio intrinseco, cioè non drogato, che aumenta la tensione di breakdown (figura~\ref{l1105:fig:diodo}\,(c)).%
-\footnote{Negli appunti è scritto «isolante intrinseco per aumentare la tensione di background». La parola è breakdown, e il silicio intrinseco conduce poco ma resta un semiconduttore.}
-
-\begin{notabreve}
-Lo strato in più si paga con una resistenza serie più alta, perché la corrente deve attraversare un tratto di materiale povero di portatori. In conduzione le due zone drogate vi iniettano elettroni e lacune e la resistenza scende, senza però annullarsi. All'accensione questi portatori impiegano un po' di tempo ad arrivare, e intanto si osserva il forward recovery (sezione~\ref{sc:sec:4n-fr}).
-\end{notabreve}
-
-\section{Il transistor e il MOSFET}
+\section{Un terminale che comanda la corrente}
 \label{l1105:sec:mosfet}
 % ==================================================================
 
@@ -157,355 +95,15 @@ Le tensioni portano due pedici, e il primo indica il terminale a cui si assegna 
   V_{DG} = V_D - V_G = V_{DS} - V_{GS} .
   \label{l1105:eq:tensioni}
 \end{equation}
+Prendendo il source come riferimento, le tensioni da scegliere sono due. $V_{GS}$ è il comando, $V_{DS}$ è la tensione che spinge la corrente da un capo all'altro del transistor.
+
 In condizioni statiche il gate non assorbe corrente, $I_G = 0$. Tutta la corrente $I_D$ che entra dal drain esce quindi dal source, $I_S = I_D$, nel verso della freccia del simbolo.
 
 \begin{notabreve}
 Può sembrare strano che la sorgente degli elettroni sia il terminale da cui la corrente esce. Gli elettroni hanno carica negativa, e la corrente si conta positiva nel verso opposto al loro moto. Nel transistor gli elettroni vanno dal source al drain, e la corrente va dal drain al source.
 \end{notabreve}
 
-\section{La zona ohmica}
-\label{l1105:sec:ohmica}
-% ==================================================================
-
-Prendendo il source come riferimento, le tensioni da scegliere sono due, $V_{GS}$ e $V_{DS}$. Teniamo ferma $V_{DS}$ a un valore $V_{DS1}$ piccolo e facciamo crescere $V_{GS}$ (figura~\ref{l1105:fig:ohmica}\,(a)).
-
-\begin{figure}[!ht]
-  \centering
-  % k = 1 mA/V^2, V_t = 2 V, V_DS1 = 0,4 V, V_GS1 = 6 V, V_GS2 = 4 V
-  \begin{subfigure}[b]{0.42\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.62cm, y=0.72cm]
-      \draw[asse] (-0.6,0) -- (7.6,0) node[nome, below]{$V_{GS}$};
-      \draw[asse] (0,-0.6) -- (0,4.4) node[nome, right]{$I_D$};
-      \draw[car] (0,0) -- (2,0) plot[domain=2:2.4, samples=20] (\x,{(\x-2)*(\x-2)}) -- (7,3.84);
-      \draw[guida] (4,0) -- (4,1.44) (6,0) -- (6,3.04);
-      \fill[azzurro] (4,1.44) circle (2pt);
-      \fill[blu] (6,3.04) circle (2pt);
-      \draw (2,0.08) -- (2,-0.08);
-      \node[tacca, below] at (2,-0.05) {$V_t$};
-      \node[tacca, below, azzurro] at (4,-0.05) {$V_{GS2}$};
-      \node[tacca, below, blu] at (6,-0.05) {$V_{GS1}$};
-      \node[tacca, right, verde] at (0.3,3.4) {$V_{DS} = V_{DS1}$};
-    \end{tikzpicture}
-    \caption{$V_{DS}$ piccola e costante.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.55\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.92cm, y=0.185cm]
-      \draw[asse] (-0.5,0) -- (6.9,0) node[nome, below]{$V_{DS}$};
-      \draw[asse] (0,-2.4) -- (0,18.6) node[nome, right]{$I_D$};
-      \draw[thick, grigio] plot[domain=0:4, samples=60] (\x,{8*\x-\x*\x}) -- (6.3,16);
-      \draw[thick, grigio] plot[domain=0:2, samples=40] (\x,{4*\x-\x*\x}) -- (6.3,4);
-      \draw[very thick, blu] (0,0) -- (0.4,3.2);
-      \draw[very thick, azzurro] (0,0) -- (0.4,1.6);
-      \draw[very thick, rosso] (0,0) -- (0.4,0);
-      \draw[guida] (0.4,-0.4) -- (0.4,17.4);
-      \node[tacca, below] at (0.4,-0.3) {$V_{DS1}$};
-      \node[tacca, above, blu] at (5.3,16) {$V_{GS1}$};
-      \node[tacca, above, azzurro] at (5.3,4) {$V_{GS2}$};
-      \node[tacca, above, rosso] at (5.3,0) {$V_{GS3} < V_t$};
-      \node[tacca, grigio] at (5.3,10.4) {saturazione};
-    \end{tikzpicture}
-    \caption{$V_{GS}$ costante, con $V_{GS1} > V_{GS2} > V_{GS3}$.}
-  \end{subfigure}
-  \caption{La corrente di drain in funzione delle due tensioni. In~(b) i tratti colorati sono quelli in cui la corrente è quasi proporzionale a $V_{DS}$. Le due scale verticali sono diverse.}
-  \label{l1105:fig:ohmica}
-\end{figure}
-
-Finché $V_{GS}$ è minore della \emph{tensione di soglia} $V_t$ la corrente è nulla. Oltre la soglia cresce in proporzione a $V_{GS}-V_t$.%
-\footnote{La retta parte da $V_t$ perché $V_{DS1}$ è piccola. A rigore il primo pezzetto, finché $V_{GS}-V_t$ è minore di $V_{DS1}$, è un arco di parabola, e nel grafico quasi non si distingue.}
-
-Teniamo ora ferma $V_{GS}$ e facciamo crescere $V_{DS}$ a partire da zero (figura~\ref{l1105:fig:ohmica}\,(b)). Vicino all'origine la corrente è proporzionale a $V_{DS}$, con una pendenza che aumenta con $V_{GS}$. Fra drain e source si vede quindi una resistenza, e a stabilirne il valore è la tensione del gate,
-\begin{equation}
-  R_{DS} =
-  \begin{cases}
-    \dfrac{1}{2k\,(V_{GS}-V_t)} & \text{se } V_{GS} > V_t ,\\[3mm]
-    \infty & \text{se } V_{GS} \le V_t .
-  \end{cases}
-  \label{l1105:eq:rds}
-\end{equation}
-Il parametro $k$, che si misura in \si{\ampere\per\volt\squared}, dipende da come è fatto il transistor (sezione~\ref{l1105:sec:k}). Sopra la soglia la corrente è
-\begin{equation}
-  I_D = \frac{V_{DS}}{R_{DS}} = 2k\,(V_{GS}-V_t)\,V_{DS} ,
-  \qquad
-  V_{DS} \ll V_{GS}-V_t .
-  \label{l1105:eq:ohmica}
-\end{equation}
-La condizione su $V_{DS}$ delimita la \emph{zona ohmica}. Se $V_{DS}$ cresce ancora la curva si piega, e alla fine la corrente smette di aumentare. In quel tratto si dice che il transistor è in \emph{saturazione}.%
-\footnote{Negli appunti il tratto in cui «la corrente cresce in maniera lineare» è chiamato triodo. Il triodo è più ampio della zona ohmica, perché arriva fino all'inizio della saturazione e comprende anche la parte curva (sezione~\ref{l1105:sec:caratteristica}).}
-
-In zona ohmica il transistor, insieme al generatore che fissa $V_{GS}$, equivale dunque a un bipolo formato da una sola resistenza. Nella figura~\ref{l1105:fig:bipolo} è la parte racchiusa fra le due linee tratteggiate, e ciò che sta a sinistra è il circuito esterno.
-
-\begin{figure}[!ht]
-  \centering
-  \begin{circuitikz}
-    \draw (5,1.35) node[nmos, arrowmos] (M) {};
-    \draw (0,0) to[V, invert] (0,2.9) to[R] (2.4,2.9) to[short, -o] (3.6,2.9);
-    \draw (3.66,2.9) -| (M.D);
-    \draw (0,0) -| (M.S);
-    \draw (M.G) -| (3.4,1.35) coordinate (g);
-    \draw (3.4,0) to[V, l_=$V_{GS}$, invert] (g);
-    \draw[guida, semithick] (2.45,-0.35) -- (2.45,3.5) (5.6,-0.35) -- (5.6,3.5);
-    \draw (2.75,3.95) to[R, l=$R_{DS}$] (5.3,3.95);
-  \end{circuitikz}
-  \caption{In zona ohmica la parte di circuito fra le due linee tratteggiate equivale alla resistenza $R_{DS}$ disegnata sopra.}
-  \label{l1105:fig:bipolo}
-\end{figure}
-
-Se $R_{DS}$ è molto più piccola delle altre resistenze si può semplificare ancora e rappresentare il transistor come un interruttore, chiuso per $V_{GS} > V_t$ e aperto per $V_{GS} \le V_t$. Il modello con l'interruttore vale solo in zona ohmica.
-
-\section{Il MOSFET in un circuito}
-\label{l1105:sec:circuito}
-% ==================================================================
-
-Nel circuito della figura~\ref{l1105:fig:circuito} ci sono due maglie.
-
-\begin{figure}[!ht]
-  \centering
-  \begin{circuitikz}
-    \draw (4.2,1.75) node[nmos, arrowmos] (M) {};
-    \draw (0,0) to[V, l=$V_{DD}$, invert] (0,4.3) -| (4.2,4.2) to[R, l=$R_D$] (M.D);
-    \draw (M.S) |- (0,0);
-    \draw (M.G) -| (2.3,1.75) coordinate (g);
-    \draw (2.3,0) to[V, l=$V_{GS}$, invert] (g);
-    \draw[tens] (1.45,3.0) arc[start angle=180, end angle=20, radius=0.55];
-    \node[nome] at (2.0,2.95) {$I_D$};
-    \draw[tens] (2.97,0.52) arc[start angle=180, end angle=20, radius=0.36];
-    \node[nome] at (3.34,0.4) {$I_G$};
-  \end{circuitikz}
-  \caption{Il MOSFET con una resistenza sul drain. Le due frecce sono i versi scelti per le correnti di maglia, e $I_G$ è nulla.}
-  \label{l1105:fig:circuito}
-\end{figure}
-
-In quella del gate non scorre corrente, quindi il generatore serve soltanto a fissare $V_{GS}$. L'altra contiene l'alimentazione $V_{DD}$, la resistenza $R_D$ e il transistor.%
-\footnote{Negli appunti l'alimentazione è chiamata $V_{CC}$ o $V_{DD}$, e la resistenza $R_D$, $R_{DL}$ o $R$. Qui si usano ovunque $V_{DD}$ e $R_D$.}
-Se il transistor è in zona ohmica le due resistenze sono in serie, e
-\begin{equation}
-  I_D = \frac{V_{DD}}{R_D + R_{DS}}
-      = \frac{V_{DD}}{R_D + \dfrac{1}{2k\,(V_{GS}-V_t)}} .
-  \label{l1105:eq:circuito}
-\end{equation}
-
-\textbf{Esempio.} Siano $k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_t = \SI{2}{\volt}$, $V_{GS} = \SI{6}{\volt}$,%
-\footnote{Fra i dati negli appunti è scritto \SI{5}{\volt}, ma il conto e il grafico usano \SI{6}{\volt}, come il secondo esempio. Con \SI{5}{\volt} la resistenza sarebbe di \SI{167}{\ohm} e la corrente ancora di circa \SI{1}{\milli\ampere}.}
-$V_{DD} = \SI{10}{\volt}$ e $R_D = \SI{10}{\kilo\ohm}$. La resistenza del transistor è
-\begin{equation}
-  R_{DS} = \frac{1}{2\cdot\SI{1}{\milli\ampere\per\volt\squared}\cdot(6-2)\,\si{\volt}}
-         = \frac18\,\si{\kilo\ohm} = \SI{125}{\ohm} ,
-  \label{l1105:eq:esempio}
-\end{equation}
-e la corrente
-\begin{equation*}
-  I_D = \frac{\SI{10}{\volt}}{\SI{10}{\kilo\ohm}+\SI{125}{\ohm}} = \SI{0.988}{\milli\ampere} \simeq \SI{1}{\milli\ampere} .
-\end{equation*}
-La tensione che resta sul transistor è $V_{DS} = R_{DS}\,I_D \simeq \SI{0.12}{\volt}$.
-
-Il punto di lavoro si può trovare anche per via grafica (figura~\ref{l1105:fig:carico}\,(a)), come si è fatto con il diodo (sezione~\ref{p05:sec:carico}).
-
-\begin{figure}[!ht]
-  \centering
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[x=3.75cm, y=2.3cm]
-      \draw[asse] (-0.12,0) -- (1.28,0) node[nome, below]{$V_{DS}$};
-      \draw[asse] (0,-0.15) -- (0,1.38) node[nome, right]{$I_D$};
-      \draw[car] (0,1) -- (1,0);
-      \draw[corr] (0,0) -- (0.1395,1.2);
-      \draw[guida] (0,0.8958) -- (0.1042,0.8958) -- (0.1042,0);
-      \fill (0.1042,0.8958) circle (1.8pt);
-      \draw (-0.02,1) -- (0.02,1) (1,-0.03) -- (1,0.03);
-      \node[tacca, left] at (-0.02,1.05) {$\dfrac{V_{DD}}{R_D} = \SI{1}{\milli\ampere}$};
-      \node[tacca, left] at (-0.02,0.76) {\SI{0.99}{\milli\ampere}};
-      \node[tacca, below] at (0.13,-0.02) {\SI{0.12}{\volt}};
-      \node[tacca, below] at (1,-0.02) {\SI{10}{\volt}};
-      \node[tacca, right, verde] at (0.55,0.55) {pendenza $-1/R_D$};
-      \node[tacca, right, rosso] at (0.15,1.2) {pendenza $1/R_{DS}$};
-      \legenda{\voce{very thick, verde}{retta di carico}\quad \voce{very thick, rosso}{transistor}\\
-        \vocep{black}{punto di lavoro}}
-    \end{tikzpicture}
-    \caption{$V_{DD} = \SI{10}{\volt}$.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[x=3.75cm, y=2.3cm]
-      \draw[asse] (-0.12,0) -- (1.28,0) node[nome, below]{$V_{DS}$};
-      \draw[asse] (0,-0.15) -- (0,1.38) node[nome, right]{$I_D$};
-      \draw[car] (0,1) -- (1,0);
-      \draw[corr] (0,0) -- (0.1395,1.2);
-      \draw[guida] (0,0.8958) -- (0.1042,0.8958) -- (0.1042,0);
-      \fill (0.1042,0.8958) circle (1.8pt);
-      \draw (-0.02,1) -- (0.02,1) (1,-0.03) -- (1,0.03);
-      \node[tacca, left] at (-0.02,1.05) {$\dfrac{V_{DD}}{R_D} = \SI{0.2}{\milli\ampere}$};
-      \node[tacca, left] at (-0.02,0.76) {\SI{0.198}{\milli\ampere}};
-      \node[tacca, below] at (0.13,-0.02) {\SI{25}{\milli\volt}};
-      \node[tacca, below] at (1,-0.02) {\SI{2}{\volt}};
-      \legenda{\voce{very thick, verde}{retta di carico}\quad \voce{very thick, rosso}{transistor}\\
-        \vocep{black}{punto di lavoro}}
-    \end{tikzpicture}
-    \caption{$V_{DD} = \SI{2}{\volt}$.}
-  \end{subfigure}
-  \caption{Le rette di carico dei due esempi. La retta del transistor, in rosso, è disegnata molto meno ripida del vero. In scala il punto di lavoro sarebbe quasi sull'asse verticale.}
-  \label{l1105:fig:carico}
-\end{figure}
-
-La maglia dà la retta di carico $V_{DS} = V_{DD} - R_D\,I_D$, che ha pendenza $-1/R_D$ e taglia gli assi in $V_{DD}$ e in $V_{DD}/R_D$. Il transistor in zona ohmica è una retta per l'origine, di pendenza $1/R_{DS}$. Le due si incontrano nel punto di lavoro (figura~\ref{l1105:fig:carico}\,(a)).
-
-\textbf{Esempio.} Se si abbassa l'alimentazione a $V_{DD} = \SI{2}{\volt}$ e si lascia tutto il resto com'era, $R_{DS}$ è ancora \SI{125}{\ohm} e
-\begin{equation*}
-  I_D = \frac{\SI{2}{\volt}}{\SI{10125}{\ohm}} \simeq \SI{0.198}{\milli\ampere} ,
-  \qquad
-  V_{DS} = R_{DS}\,I_D \simeq \SI{125}{\ohm}\cdot\SI{0.2}{\milli\ampere} = \SI{25}{\milli\volt} .
-\end{equation*}
-La corrente è più piccola di circa l'1\,\% rispetto a $V_{DD}/R_D = \SI{0.2}{\milli\ampere}$, il valore che si avrebbe con un interruttore chiuso al posto del transistor (figura~\ref{l1105:fig:carico}\,(b)).
-
-\begin{notabreve}
-Nei due esempi si è usata $R_{DS}$ prima di sapere se il transistor fosse davvero in zona ohmica, e quindi a conto finito bisogna controllare. Qui $V_{GS}-V_t$ vale \SI{4}{\volt}, mentre $V_{DS}$ è \SI{0.12}{\volt} nel primo caso e \SI{25}{\milli\volt} nel secondo, e la condizione della~\eqref{l1105:eq:ohmica} è rispettata con largo margine. Rifacendo il primo conto con l'equazione completa~\eqref{l1105:eq:triodo} si trova $V_{DS} = \SI{125}{\milli\volt}$ invece di \SI{123}{\milli\volt}, e la corrente resta \SI{0.988}{\milli\ampere}.
-\end{notabreve}
-
-\section{La caratteristica completa}
-\label{l1105:sec:caratteristica}
-% ==================================================================
-
-L'andamento completo della corrente al crescere di $V_{DS}$ è quello della figura~\ref{l1105:fig:caratteristica}\,(a).
-
-\begin{figure}[!ht]
-  \centering
-  % k = 1 mA/V^2, V_t = 2 V; stessa scala verticale nei due grafici
-  \begin{subfigure}[b]{0.56\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.94cm, y=0.235cm]
-      \draw[asse] (-0.4,0) -- (7.0,0) node[nome, below]{$V_{DS}$};
-      \draw[asse] (0,-1.2) -- (0,19.5) node[nome, right]{$I_D$};
-      \draw[very thick, blu] plot[domain=0:4, samples=60] (\x,{8*\x-\x*\x}) -- (6.3,16);
-      \draw[very thick, blu] plot[domain=0:3, samples=50] (\x,{6*\x-\x*\x}) -- (6.3,9);
-      \draw[very thick, blu] plot[domain=0:2, samples=40] (\x,{4*\x-\x*\x}) -- (6.3,4);
-      \draw[thick, dashed, grigio] plot[domain=0:4.28, samples=60] (\x,{\x*\x});
-      \draw[thick, arancio] (5.2,-0.6) -- (5.2,18.4);
-      \foreach \y in {4,9,16} \fill[arancio] (5.2,\y) circle (2pt);
-      \node[tacca, right] at (6.3,16) {\SI{6}{\volt}};
-      \node[tacca, right] at (6.3,9) {\SI{5}{\volt}};
-      \node[tacca, right] at (6.3,4) {\SI{4}{\volt}};
-      \node[tacca, right] at (6.15,18.2) {$V_{GS}$};
-      \node[tacca, grigio, above] at (3.7,18.2) {$V_{DS} = V_{GS}-V_t$};
-      \node[tacca, rotate=62] at (0.78,8.2) {triodo};
-      \node[tacca] at (3.95,6.5) {saturazione};
-      \legenda{\voce{very thick, blu}{caratteristiche}\quad \voce{thick, dashed, grigio}{confine triodo--saturazione}\\
-        \voce{thick, arancio}{$V_{DS}$ costante, usata in~(b)}}
-    \end{tikzpicture}
-    \caption{Al variare di $V_{DS}$.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.41\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.64cm, y=0.235cm]
-      \draw[asse] (-0.4,0) -- (7.3,0) node[nome, below]{$V_{GS}$};
-      \draw[asse] (0,-1.2) -- (0,19.5) node[nome, right]{$I_D$};
-      \draw[very thick, arancio] (0,0) -- (2,0) plot[domain=2:6.25, samples=60] (\x,{(\x-2)*(\x-2)});
-      \foreach \v/\y in {4/4,5/9,6/16} {
-        \draw[guida] (\v,0) -- (\v,\y);
-        \fill[arancio] (\v,\y) circle (2pt);
-        \node[tacca, below] at (\v,-0.1) {\SI{\v}{\volt}};
-      }
-      \draw (2,0.25) -- (2,-0.25);
-      \node[tacca, below] at (2,-0.1) {$V_t$};
-    \end{tikzpicture}
-    \caption{Al variare di $V_{GS}$, in saturazione.}
-  \end{subfigure}
-  \caption{La caratteristica di un MOSFET con $k = \SI{1}{\milli\ampere\per\volt\squared}$ e $V_t = \SI{2}{\volt}$. I punti letti in~(a) lungo la linea arancione, a $V_{DS}$ fissata, sono gli stessi che in~(b) stanno sulla parabola.}
-  \label{l1105:fig:caratteristica}
-\end{figure}
-
-Il tratto che parte dall'origine e si piega si chiama \emph{triodo}, e la sua equazione è%
-\footnote{Negli appunti è scritto $2k\left[(V_{GS}-V_t)V_{DS} - V_{DS}^2\right]$, dove manca un $\tfrac12$ davanti a $V_{DS}^2$. Con quella formula la corrente al confine con la saturazione sarebbe zero. Con i dati degli esempi deve invece essere $k\,(V_{GS}-V_t)^2 = \SI{16}{\milli\ampere}$.}
-\begin{equation}
-  I_D = k\left[\,2\,(V_{GS}-V_t)\,V_{DS} - V_{DS}^2\,\right] ,
-  \qquad
-  V_{DS} < V_{GS}-V_t .
-  \label{l1105:eq:triodo}
-\end{equation}
-Quando $V_{DS}$ è molto piccola il termine quadratico si trascura e si ritrova la~\eqref{l1105:eq:ohmica}. Al crescere di $V_{DS}$ quel termine pesa sempre di più, la pendenza diminuisce e si annulla per $V_{DS} = V_{GS}-V_t$. Da lì in poi il transistor è in saturazione e la corrente resta al valore raggiunto,
-\begin{equation}
-  I_D = k\,(V_{GS}-V_t)^2 ,
-  \qquad
-  V_{DS} \ge V_{GS}-V_t .
-  \label{l1105:eq:saturazione}
-\end{equation}
-Le due espressioni coincidono nel punto di passaggio, come si verifica sostituendo $V_{DS} = V_{GS}-V_t$ nella~\eqref{l1105:eq:triodo}. Al variare di $V_{GS}$ questi punti si spostano lungo la parabola $I_D = k\,V_{DS}^2$, che nella figura è la linea tratteggiata. A sinistra della linea c'è il triodo, a destra la saturazione.%
-\footnote{Negli appunti la parola «triodo» compare anche a destra della linea, sotto «saturazione». Lì vale $V_{DS} > V_{GS}-V_t$, quindi c'è solo la saturazione.}
-
-In saturazione la corrente non dipende più da $V_{DS}$. Se si fissa una $V_{DS}$ abbastanza grande e si legge la corrente al variare di $V_{GS}$, si ottiene la parabola della figura~\ref{l1105:fig:caratteristica}\,(b), con il vertice in $V_t$. Il transistor si comporta quindi, con buona approssimazione, come un generatore di corrente comandato da $V_{GS}$.
-
-Nelle nostre applicazioni il punto di lavoro si prende in zona ohmica oppure in saturazione. Nel primo caso il transistor fa da resistenza comandata o da interruttore, il secondo serve per gli amplificatori.
-
-\begin{risultato}[Le zone di lavoro del MOSFET]
-\centering
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Zona & Condizioni & Corrente \\
-\midrule
-Spento & $V_{GS} \le V_t$ & $I_D = 0$ \\
-Triodo & $V_{GS} > V_t$, \ $V_{DS} < V_{GS}-V_t$ & $I_D = k\left[2(V_{GS}-V_t)V_{DS} - V_{DS}^2\right]$ \\
-Saturazione & $V_{GS} > V_t$, \ $V_{DS} \ge V_{GS}-V_t$ & $I_D = k\,(V_{GS}-V_t)^2$ \\
-\bottomrule
-\end{tabular}\par
-\medskip
-\raggedright
-La zona ohmica è la parte del triodo con $V_{DS} \ll V_{GS}-V_t$, dove $I_D \simeq V_{DS}/R_{DS}$ e $R_{DS} = 1/[2k(V_{GS}-V_t)]$.
-\end{risultato}
-
-\section{Canale N, canale P e il parametro \texorpdfstring{$k$}{k}}
-\label{l1105:sec:k}
-% ==================================================================
-
-Il transistor visto finora è un MOSFET a canale N, o NMOS, e il suo funzionamento è basato sul trasporto di elettroni. Esiste anche il MOSFET a canale P, o PMOS, in cui a muoversi sono le lacune. Nel simbolo del PMOS il source sta in alto e la freccia punta verso il canale (figura~\ref{l1105:fig:np}).
-
-\begin{figure}[!ht]
-  \centering
-  \begin{subfigure}[b]{0.35\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) node[nmos, arrowmos] (M) {};
-      \draw (M.D) -- ++(0,0.35) coordinate (d);
-      \draw (M.S) -- ++(0,-0.35) coordinate (s);
-      \draw[tens] ($(d)+(0.22,0)$) -- node[right, nome]{$I_D$} ++(0,-0.6);
-      \node[nome, left] at (M.G) {G};
-      \node[nome, above] at (d) {D};
-      \node[nome, below] at (s) {S};
-    \end{circuitikz}
-    \caption{Canale N.}
-  \end{subfigure}
-  \begin{subfigure}[b]{0.35\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,0) node[pmos, arrowmos] (M) {};
-      \draw (M.S) -- ++(0,0.35) coordinate (s);
-      \draw (M.D) -- ++(0,-0.35) coordinate (d);
-      \draw[tens] ($(s)+(0.22,0)$) -- node[right, nome]{$I_D$} ++(0,-0.6);
-      \node[nome, left] at (M.G) {G};
-      \node[nome, above] at (s) {S};
-      \node[nome, below] at (d) {D};
-    \end{circuitikz}
-    \caption{Canale P.}
-  \end{subfigure}
-  \caption{I simboli dei due tipi di MOSFET. In entrambi la corrente scorre dall'alto verso il basso, ma drain e source sono scambiati di posto.}
-  \label{l1105:fig:np}
-\end{figure}
-
-Anche qui la freccia è sul source e indica il verso della corrente, che nel PMOS entra dal source ed esce dal drain.%
-\footnote{Negli appunti accanto al PMOS è scritto «corrente nello stesso verso dell'emettitore». L'emettitore è il terminale con la freccia in un altro tipo di transistor, il bipolare, e anche lì la freccia indica il verso della corrente.}
-
-Resta da dire che cosa c'è dentro $k$. Per un transistor a canale N
-\begin{equation}
-  k = \frac12\,\mu_n\,C_{ox}\,\frac{W}{L} = k'\,\frac{W}{L} ,
-  \qquad
-  k' = \frac12\,\mu_n\,C_{ox} ,
-  \label{l1105:eq:k}
-\end{equation}
-dove $\mu_n$ è la mobilità degli elettroni, $C_{ox}$ la capacità dell'ossido per unità di superficie, $W$ ed $L$ la larghezza e la lunghezza del canale. Con $k'$ si tiene separato ciò che dipende dai materiali e dallo spessore dell'ossido da ciò che dipende dalla geometria. Nei conti useremo quasi sempre soltanto $k$.
-
-\begin{notabreve}
-Molti testi, fra cui quello di Sedra e Smith, lasciano il fattore $\tfrac12$ fuori dal parametro. Chiamano $k'$ il prodotto $\mu_n C_{ox}$ e scrivono la corrente di saturazione come $\tfrac12 k'\,(W/L)\,(V_{GS}-V_t)^2$. Un valore di $k'$ preso da uno di quei testi va quindi diviso per 2 prima di usarlo nelle formule di questi appunti.
-\end{notabreve}
+Il gate comanda dunque la corrente senza che nel gate ne entri. Il simbolo non dice come sia possibile, e per saperlo bisogna aprire il componente.
 
 \section{Com'è fatto un MOSFET}
 \label{l1105:sec:struttura}
@@ -566,19 +164,19 @@ Si parte da un blocco di silicio drogato P, il \emph{substrato} o \emph{body}. I
   \label{l1105:fig:struttura}
 \end{figure}
 
-La distanza fra source e drain è la lunghezza $L$ del canale, l'estensione nell'altra direzione è la sua larghezza $W$. Sono le due grandezze della~\eqref{l1105:eq:k}, e il rapporto $W/L$ si chiama \emph{fattore di forma}. Con un canale largo e corto $k$ è più grande, e a parità di tensioni passa più corrente.
+La distanza fra source e drain è la lunghezza $L$ del canale, l'estensione nell'altra direzione è la sua larghezza $W$.
 
 Il canale è coperto da uno strato sottile di dielettrico, l'ossido di silicio, e sopra l'ossido c'è il metallo del gate (figura~\ref{l1105:fig:struttura}\,(b)). Dall'alto in basso si incontrano quindi metallo, ossido e semiconduttore, le tre parole da cui viene la sigla MOS. L'ossido è un isolante, ed è per questo che in condizioni statiche il gate non assorbe corrente.
 
 Oltre a source, gate e drain c'è un quarto elettrodo, che fissa il potenziale del substrato. La tensione $V_{BS}$ fra body e source ha qualche effetto sulla corrente, e per eliminarlo i due terminali di solito si mettono in corto. D'ora in avanti il body si intende sempre collegato al source.
 
-Finché $V_{GS}$ è minore di $V_t$ la resistenza $R_{DS}$ è infinita, perché fra source e drain manca un canale di elettroni. I transistor come questo, in cui il canale c'è solo per $V_{GS} > V_t$, si dicono \emph{ad arricchimento}. Ne esistono anche \emph{a svuotamento}, ma qui parleremo dei primi.
+Per andare dal source al drain gli elettroni devono attraversare il tratto P, dove di elettroni liberi non ce ne sono quasi. Cominciamo a vedere che cosa succede se il gate non interviene.
 
-\section{Il transistor spento e il diodo interno}
+\section{Senza comando la corrente non passa}
 \label{l1105:sec:spento}
 % ==================================================================
 
-Mettiamo in corto anche gate e source, in modo che sia $V_{GS} = 0$, e applichiamo una $V_{DS}$ positiva. Il canale non c'è, ma le due zone N formano con il substrato P due giunzioni, e quindi due diodi con l'anodo in comune nel substrato (figura~\ref{l1105:fig:spento}\,(a)).
+Mettiamo in corto anche gate e source, in modo che sia $V_{GS} = 0$, e applichiamo una $V_{DS}$ positiva. Le due zone N formano con il substrato P due giunzioni, e quindi due diodi con l'anodo in comune nel substrato (figura~\ref{l1105:fig:spento}\,(a)).
 
 \begin{figure}[!ht]
   \centering
@@ -638,11 +236,11 @@ Mettiamo in corto anche gate e source, in modo che sia $V_{GS} = 0$, e applichia
   \label{l1105:fig:spento}
 \end{figure}
 
-Fra drain e source si trovano uno di fronte all'altro. Quello dal lato del source è cortocircuitato dal collegamento con il body, mentre quello dal lato del drain è polarizzato in inversa, e la corrente è praticamente nulla (figura~\ref{l1105:fig:spento}\,(b)).
+Fra drain e source si trovano uno di fronte all'altro. Quello dal lato del source è cortocircuitato dal collegamento con il body, mentre quello dal lato del drain è polarizzato in inversa, e la corrente è praticamente nulla (figura~\ref{l1105:fig:spento}\,(b)). Il transistor è spento.
 
-Dentro il MOSFET c'è quindi un diodo, con l'anodo sul source e il catodo sul drain. Quando $V_{DS}$ diventa negativa questo diodo può andare in conduzione, anche a transistor spento. È una giunzione PN, e allo spegnimento presenta il reverse recovery (sezione~\ref{sc:sec:4n-rr}). Per evitarlo si usa uno Schottky, messo in parallelo al transistor (sezione~\ref{sc:sec:4n-schottky-rr}).
+Aumentare $V_{DS}$ non serve ad accenderlo, perché la giunzione del drain resta in inversa (almeno fino al breakdown). Finché fra le due zone N c'è silicio P gli elettroni non hanno una strada. Per farli passare bisogna che quel tratto, almeno in superficie, si riempia di elettroni, e questo è il compito del gate.
 
-\section{Come si forma il canale}
+\section{Il gate crea il canale}
 \label{l1105:sec:canale}
 % ==================================================================
 
@@ -701,12 +299,14 @@ Il gate e il substrato, con l'ossido in mezzo, sono le due armature di un conden
   \label{l1105:fig:carica}
 \end{figure}
 
-Se $V_{GS}$ è positiva, sul gate va una carica positiva, e nel semiconduttore sotto l'ossido deve comparire una carica negativa uguale. Da dove viene questa carica dipende dal valore di $V_{GS}$.
+Se $V_{GS}$ è positiva, sul gate va una carica positiva, e nel semiconduttore sotto l'ossido deve comparire una carica negativa uguale. È così che il gate agisce sul silicio senza scambiare corrente con lui. Da dove viene la carica negativa dipende dal valore di $V_{GS}$.
 
-Finché $V_{GS}$ è minore di $V_t$, la carica positiva del gate respinge le lacune e svuota la zona sotto l'ossido. Restano scoperti gli atomi accettori, che sono ioni negativi, come nel lato P di una giunzione (figura~\ref{sc:fig:giunzione}). Se $V_{GS}$ aumenta la regione svuotata si allarga (figura~\ref{l1105:fig:carica}\,(b) e~(c)). Questa carica è statica, perché gli ioni sono fissi nel reticolo, e quindi non c'è corrente.%
+Finché $V_{GS}$ è minore di un certo valore $V_t$, la carica positiva del gate respinge le lacune e svuota la zona sotto l'ossido. Restano scoperti gli atomi accettori, che sono ioni negativi, come nel lato P di una giunzione (figura~\ref{sc:fig:giunzione}). Se $V_{GS}$ aumenta la regione svuotata si allarga (figura~\ref{l1105:fig:carica}\,(b) e~(c)). Questa carica è statica, perché gli ioni sono fissi nel reticolo, e quindi non c'è corrente.%
 \footnote{Negli appunti è scritto anche «attingo le~$\ominus$ svuotando il canale». Sotto la soglia il canale non c'è ancora, e a svuotarsi delle lacune è il substrato, come dice l'altra versione degli stessi appunti.}
 
-Quando $V_{GS}$ supera $V_t$, sotto l'ossido arrivano anche elettroni liberi, attirati dal gate. Formano uno strato sottilissimo che unisce la zona N del source a quella del drain, e questo strato è il canale (figura~\ref{l1105:fig:carica}\,(d)). La tensione di soglia è dunque la tensione che crea il canale. Se $V_{GS}$ cresce ancora la regione svuotata resta quasi uguale, e la carica in più è fatta di elettroni (figura~\ref{l1105:fig:carica}\,(e)). La loro densità $n$ dipende da quanto si è sopra la soglia,
+Quando $V_{GS}$ supera $V_t$, sotto l'ossido arrivano anche elettroni liberi, attirati dal gate. Formano uno strato sottilissimo che unisce la zona N del source a quella del drain, e questo strato è il canale vero e proprio (figura~\ref{l1105:fig:carica}\,(d)). La strada che mancava ora c'è. $V_t$ si chiama \emph{tensione di soglia}, ed è la tensione che crea il canale.
+
+Se $V_{GS}$ cresce ancora la regione svuotata resta quasi uguale, e la carica in più è fatta di elettroni (figura~\ref{l1105:fig:carica}\,(e)). La loro densità $n$ dipende quindi da quanto si è sopra la soglia,
 \begin{equation}
   n = n\,(V_{GS}-V_t) ,
   \qquad
@@ -718,11 +318,104 @@ Quando $V_{GS}$ supera $V_t$, sotto l'ossido arrivano anche elettroni liberi, at
 In un substrato drogato P gli elettroni liberi sono pochissimi. Quelli del canale vengono quasi tutti dal source e dal drain, che essendo di tipo N ne sono pieni e toccano il canale alle due estremità.
 \end{notabreve}
 
-\section{La tensione lungo il canale}
+I transistor come questo, in cui il canale c'è solo per $V_{GS} > V_t$, si dicono \emph{ad arricchimento}. Ne esistono anche \emph{a svuotamento}, ma qui parleremo dei primi.
+
+\section{Il canale è una resistenza comandata}
+\label{l1105:sec:ohmica}
+% ==================================================================
+
+Con il canale formato, fra source e drain c'è una striscia di silicio piena di elettroni, cioè una resistenza. Per misurarla applichiamo una $V_{DS}$ positiva e guardiamo quanta corrente passa. All'inizio teniamo $V_{DS}$ ferma a un valore $V_{DS1}$ piccolo e facciamo crescere $V_{GS}$ (figura~\ref{l1105:fig:ohmica}\,(a)).
+
+\begin{figure}[!ht]
+  \centering
+  % k = 1 mA/V^2, V_t = 2 V, V_DS1 = 0,4 V, V_GS1 = 6 V, V_GS2 = 4 V
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.62cm, y=0.72cm]
+      \draw[asse] (-0.6,0) -- (7.6,0) node[nome, below]{$V_{GS}$};
+      \draw[asse] (0,-0.6) -- (0,4.4) node[nome, right]{$I_D$};
+      \draw[car] (0,0) -- (2,0) plot[domain=2:2.4, samples=20] (\x,{(\x-2)*(\x-2)}) -- (7,3.84);
+      \draw[guida] (4,0) -- (4,1.44) (6,0) -- (6,3.04);
+      \fill[azzurro] (4,1.44) circle (2pt);
+      \fill[blu] (6,3.04) circle (2pt);
+      \draw (2,0.08) -- (2,-0.08);
+      \node[tacca, below] at (2,-0.05) {$V_t$};
+      \node[tacca, below, azzurro] at (4,-0.05) {$V_{GS2}$};
+      \node[tacca, below, blu] at (6,-0.05) {$V_{GS1}$};
+      \node[tacca, right, verde] at (0.3,3.4) {$V_{DS} = V_{DS1}$};
+    \end{tikzpicture}
+    \caption{$V_{DS}$ piccola e costante.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.55\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.92cm, y=0.185cm]
+      \draw[asse] (-0.5,0) -- (6.9,0) node[nome, below]{$V_{DS}$};
+      \draw[asse] (0,-2.4) -- (0,18.6) node[nome, right]{$I_D$};
+      \draw[thick, grigio] plot[domain=0:4, samples=60] (\x,{8*\x-\x*\x}) -- (6.3,16);
+      \draw[thick, grigio] plot[domain=0:2, samples=40] (\x,{4*\x-\x*\x}) -- (6.3,4);
+      \draw[very thick, blu] (0,0) -- (0.4,3.2);
+      \draw[very thick, azzurro] (0,0) -- (0.4,1.6);
+      \draw[very thick, rosso] (0,0) -- (0.4,0);
+      \draw[guida] (0.4,-0.4) -- (0.4,17.4);
+      \node[tacca, below] at (0.4,-0.3) {$V_{DS1}$};
+      \node[tacca, above, blu] at (5.3,16) {$V_{GS1}$};
+      \node[tacca, above, azzurro] at (5.3,4) {$V_{GS2}$};
+      \node[tacca, above, rosso] at (5.3,0) {$V_{GS3} < V_t$};
+      \node[tacca, grigio] at (5.3,10.4) {saturazione};
+    \end{tikzpicture}
+    \caption{$V_{GS}$ costante, con $V_{GS1} > V_{GS2} > V_{GS3}$.}
+  \end{subfigure}
+  \caption{La corrente di drain in funzione delle due tensioni. In~(b) i tratti colorati sono quelli in cui la corrente è quasi proporzionale a $V_{DS}$. Le due scale verticali sono diverse.}
+  \label{l1105:fig:ohmica}
+\end{figure}
+
+Finché $V_{GS}$ è minore di $V_t$ il canale non c'è e la corrente è nulla. Oltre la soglia gli elettroni nel canale aumentano con $V_{GS}-V_t$, e la corrente cresce nella stessa proporzione.%
+\footnote{La retta parte da $V_t$ perché $V_{DS1}$ è piccola. A rigore il primo pezzetto, finché $V_{GS}-V_t$ è minore di $V_{DS1}$, è un arco di parabola, e nel grafico quasi non si distingue.}
+
+Teniamo ora ferma $V_{GS}$, cioè il numero di elettroni nel canale, e facciamo crescere $V_{DS}$ a partire da zero (figura~\ref{l1105:fig:ohmica}\,(b)). Vicino all'origine la corrente è proporzionale a $V_{DS}$, come in ogni resistenza, con una pendenza che aumenta con $V_{GS}$. A stabilire il valore della resistenza è quindi la tensione del gate,
+\begin{equation}
+  R_{DS} =
+  \begin{cases}
+    \dfrac{1}{2k\,(V_{GS}-V_t)} & \text{se } V_{GS} > V_t ,\\[3mm]
+    \infty & \text{se } V_{GS} \le V_t .
+  \end{cases}
+  \label{l1105:eq:rds}
+\end{equation}
+
+\phantomsection\label{l1105:sec:k}%
+Il parametro $k$, che si misura in \si{\ampere\per\volt\squared}, raccoglie tutto ciò che non dipende dalle tensioni. Per un transistor come questo, in cui a muoversi sono gli elettroni,
+\begin{equation}
+  k = \frac12\,\mu_n\,C_{ox}\,\frac{W}{L} = k'\,\frac{W}{L} ,
+  \qquad
+  k' = \frac12\,\mu_n\,C_{ox} ,
+  \label{l1105:eq:k}
+\end{equation}
+dove $\mu_n$ è la mobilità degli elettroni, $C_{ox}$ la capacità dell'ossido per unità di superficie, $W$ ed $L$ la larghezza e la lunghezza del canale. Con $k'$ si tiene separato ciò che dipende dai materiali e dallo spessore dell'ossido da ciò che dipende dalla geometria. Il rapporto $W/L$ si chiama \emph{fattore di forma}. Con un canale largo e corto $k$ è più grande, e a parità di tensioni passa più corrente. Nei conti useremo quasi sempre soltanto $k$.
+
+\begin{notabreve}
+La~\eqref{l1105:eq:rds} si ritrova partendo dal condensatore. Sopra la soglia la carica degli elettroni per unità di superficie è $C_{ox}\,(V_{GS}-V_t)$, come in un condensatore a cui si applica solo la tensione oltre la soglia. Come in ogni conduttore (sezione~\ref{sc:sec:ohm}), la resistenza è tanto più piccola quante più cariche ci sono e quanto più si muovono facilmente. Per un canale lungo $L$ e largo $W$
+\[
+  R_{DS} = \frac{L}{\mu_n\,C_{ox}\,W\,(V_{GS}-V_t)} = \frac{1}{2k\,(V_{GS}-V_t)} .
+\]
+Il fattore $\tfrac12$ dentro $k$ è una scelta, che rende più semplice la formula della saturazione~\eqref{l1105:eq:saturazione}. Molti testi, fra cui quello di Sedra e Smith, lo lasciano fuori dal parametro. Chiamano $k'$ il prodotto $\mu_n C_{ox}$ e scrivono la corrente di saturazione come $\tfrac12 k'\,(W/L)\,(V_{GS}-V_t)^2$. Un valore di $k'$ preso da uno di quei testi va quindi diviso per 2 prima di usarlo nelle formule di questi appunti.
+\end{notabreve}
+
+Sopra la soglia la corrente è allora
+\begin{equation}
+  I_D = \frac{V_{DS}}{R_{DS}} = 2k\,(V_{GS}-V_t)\,V_{DS} ,
+  \qquad
+  V_{DS} \ll V_{GS}-V_t .
+  \label{l1105:eq:ohmica}
+\end{equation}
+La condizione su $V_{DS}$ delimita la \emph{zona ohmica}.%
+\footnote{Negli appunti il tratto in cui «la corrente cresce in maniera lineare» è chiamato triodo. Il triodo è più ampio della zona ohmica, perché arriva fino all'inizio della saturazione e comprende anche la parte curva (sezione~\ref{l1105:sec:lungo}).}
+Nella figura~\ref{l1105:fig:ohmica}\,(b) si vede che cosa succede fuori da questa zona. Se $V_{DS}$ cresce ancora la curva si piega, e alla fine la corrente smette di aumentare. Il gate però è rimasto fermo, quindi è $V_{DS}$ stessa che sta cambiando il canale. Per capire come, bisogna guardarlo punto per punto.
+
+\section{Quando \texorpdfstring{$V_{DS}$}{VDS} cresce il canale non è più uniforme}
 \label{l1105:sec:lungo}
 % ==================================================================
 
-Con $V_{GS} > V_t$ il canale c'è, e una $V_{DS}$ positiva vi fa scorrere una corrente (figura~\ref{l1105:fig:acceso}\,(a)).
+Partiamo ancora da una $V_{DS}$ piccola e guardiamo come si distribuisce lungo il canale (figura~\ref{l1105:fig:acceso}\,(a)).
 
 \begin{figure}[!ht]
   \centering
@@ -784,7 +477,7 @@ Con $V_{GS} > V_t$ il canale c'è, e una $V_{DS}$ positiva vi fa scorrere una co
   \label{l1105:fig:acceso}
 \end{figure}
 
-La resistenza $R_{DS}$ della zona ohmica è proprio quella del canale. Chiamiamo $x$ la distanza dal source e $V_{XS}(x)$ la tensione fra il punto $x$ del canale e il source, che è zero per $x = 0$ e vale $V_{DS}$ per $x = L$. Per sapere come varia in mezzo dividiamo il canale in dieci tratti uguali, ciascuno di resistenza $R_{DS}/10$. I tratti sono in serie e la corrente è la stessa in tutti, quindi dopo il primo la tensione è $R_{DS}\,I_D/10$, dopo il secondo $2\,R_{DS}\,I_D/10$, e così via (figura~\ref{l1105:fig:acceso}\,(b)). Il ragionamento non cambia se i tratti diventano sempre più numerosi e più corti, e porta a un andamento lineare,
+Chiamiamo $x$ la distanza dal source e $V_{XS}(x)$ la tensione fra il punto $x$ del canale e il source, che è zero per $x = 0$ e vale $V_{DS}$ per $x = L$. Per sapere come varia in mezzo dividiamo il canale in dieci tratti uguali, ciascuno di resistenza $R_{DS}/10$. I tratti sono in serie e la corrente è la stessa in tutti, quindi dopo il primo la tensione è $R_{DS}\,I_D/10$, dopo il secondo $2\,R_{DS}\,I_D/10$, e così via (figura~\ref{l1105:fig:acceso}\,(b)). Il ragionamento non cambia se i tratti diventano sempre più numerosi e più corti, e porta a un andamento lineare,
 \begin{equation}
   V_{XS}(x) = R_{DS}\,I_D\,\frac{x}{L} = V_{DS}\,\frac{x}{L} ,
   \qquad
@@ -810,8 +503,18 @@ e dice che gli elettroni diminuiscono andando dal source verso il drain.
 I dieci tratti del canale, quindi, non sono davvero uguali. Dove ci sono meno elettroni la resistenza è maggiore, e la tensione cresce più in fretta. Con $V_{DS}$ piccola la differenza non si nota e vale la~\eqref{l1105:eq:lineare}, mentre con $V_{DS}$ più grande la curva di $V_{XS}(x)$ si incurva e diventa più ripida dal lato del drain.%
 \footnote{Negli appunti l'andamento è lineare per qualunque $V_{DS}$, oppure ha la curvatura opposta, con la parte ripida dal lato del source. Con $V_{GS}-V_t = \SI{4}{\volt}$ la retta a metà canale sbaglia dell'1\,\% di $V_{DS}$ se $V_{DS} = \SI{0.4}{\volt}$, e del 21\,\% se $V_{DS} = \SI{4}{\volt}$.}
 
+Aumentare $V_{DS}$ ha perciò due effetti opposti. Spinge di più gli elettroni, ma ne lascia di meno vicino al drain, e così fa crescere la resistenza del canale. La corrente aumenta sempre più lentamente e la caratteristica si piega. Il tratto che parte dall'origine e si piega si chiama \emph{triodo}, e la sua equazione è%
+\footnote{Negli appunti è scritto $2k\left[(V_{GS}-V_t)V_{DS} - V_{DS}^2\right]$, dove manca un $\tfrac12$ davanti a $V_{DS}^2$. Con quella formula la corrente al confine con la saturazione sarebbe zero. Con i dati degli esempi deve invece essere $k\,(V_{GS}-V_t)^2 = \SI{16}{\milli\ampere}$.}
+\begin{equation}
+  I_D = k\left[\,2\,(V_{GS}-V_t)\,V_{DS} - V_{DS}^2\,\right] ,
+  \qquad
+  V_{DS} < V_{GS}-V_t .
+  \label{l1105:eq:triodo}
+\end{equation}
+I due termini corrispondono ai due effetti. Il primo è la corrente della zona ohmica~\eqref{l1105:eq:ohmica}, il secondo toglie quello che si perde perché il canale si impoverisce. Quando $V_{DS}$ è molto piccola il termine quadratico si trascura e resta solo il primo.
+
 \begin{notabreve}
-Con questi due ingredienti si ricava l'equazione del triodo. Un tratto di canale lungo $dx$ ha per unità di superficie la carica $C_{ox}(V_{GX}-V_t)$, e quindi la resistenza
+L'equazione si ricava sommando i tratti del canale, ciascuno con la propria resistenza. Un tratto lungo $dx$ ha per unità di superficie la carica $C_{ox}(V_{GX}-V_t)$, e quindi la resistenza
 \[
   dR = \frac{dx}{\mu_n\,C_{ox}\,W\,(V_{GS}-V_t-V_{XS})} .
 \]
@@ -825,6 +528,8 @@ La sua caduta di tensione è $dV_{XS} = I_D\,dR$. Separando le variabili e somma
   V_{XS}(x) = V_{GS}-V_t-\sqrt{(V_{GS}-V_t)^2-\frac{I_D}{k}\,\frac{x}{L}} .
 \]
 \end{notabreve}
+
+Al crescere di $V_{DS}$ il termine quadratico pesa sempre di più, la pendenza diminuisce e si annulla per $V_{DS} = V_{GS}-V_t$. Resta da vedere che cosa succede nel canale quando si arriva a quel valore.
 
 \section{Lo strozzamento del canale e la saturazione}
 \label{l1105:sec:strozzamento}
@@ -902,7 +607,15 @@ Il caso limite si ha quando $V_{GX}(L)$ scende fino a $V_t$, cioè quando%
   V_{DS} = V_{GS}-V_t .
   \label{l1105:eq:pinchoff}
 \end{equation}
-Al drain non ci sono più elettroni e il canale è strozzato. Questa condizione si chiama \emph{pinch-off}, ed è la stessa che nella~\eqref{l1105:eq:saturazione} segna l'inizio della saturazione. Se in un punto del canale gli elettroni scompaiono verrebbe da pensare che la corrente si fermi. In realtà si stabilizza al valore che ha raggiunto.
+Al drain non ci sono più elettroni e il canale è strozzato. Questa condizione si chiama \emph{pinch-off}, ed è proprio il valore di $V_{DS}$ per cui si annulla la pendenza della~\eqref{l1105:eq:triodo}.
+
+Se in un punto del canale gli elettroni scompaiono verrebbe da pensare che la corrente si fermi. In realtà si stabilizza al valore che ha raggiunto, e si dice che il transistor è in \emph{saturazione}. Per trovare quel valore basta sostituire $V_{DS} = V_{GS}-V_t$ nella~\eqref{l1105:eq:triodo},
+\begin{equation}
+  I_D = k\,(V_{GS}-V_t)^2 ,
+  \qquad
+  V_{DS} \ge V_{GS}-V_t .
+  \label{l1105:eq:saturazione}
+\end{equation}
 
 \begin{notabreve}
 Il punto di strozzamento non fa da barriera. Gli elettroni che ci arrivano trovano un campo elettrico molto forte, che li trascina verso il drain. Sono pochi ma veloci, e la corrente passa lo stesso. A deciderne il valore è il canale, e ai suoi capi resta la tensione $V_{GS}-V_t$ qualunque sia $V_{DS}$. Per questo la corrente non aumenta più.
@@ -915,7 +628,82 @@ Se $V_{DS}$ sale ancora, $V_{GX}$ raggiunge $V_t$ prima del drain, in un punto $
 ha una resistenza un po' minore. La corrente cresce quindi leggermente con $V_{DS}$, ma è un effetto del secondo ordine.%
 \footnote{Negli appunti la formula della resistenza è accanto a «regione svuotata impone resistenza». L'aumento della corrente viene dal canale che si accorcia, e non dalla resistenza della regione svuotata.}
 
-La figura~\ref{l1105:fig:uscita} riporta tutto sulle caratteristiche.
+\section{La caratteristica completa}
+\label{l1105:sec:caratteristica}
+% ==================================================================
+
+Mettendo in fila il transistor spento, il triodo e la saturazione si ottiene la caratteristica completa (figura~\ref{l1105:fig:caratteristica}\,(a)).
+
+\begin{figure}[!ht]
+  \centering
+  % k = 1 mA/V^2, V_t = 2 V; stessa scala verticale nei due grafici
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.94cm, y=0.235cm]
+      \draw[asse] (-0.4,0) -- (7.0,0) node[nome, below]{$V_{DS}$};
+      \draw[asse] (0,-1.2) -- (0,19.5) node[nome, right]{$I_D$};
+      \draw[very thick, blu] plot[domain=0:4, samples=60] (\x,{8*\x-\x*\x}) -- (6.3,16);
+      \draw[very thick, blu] plot[domain=0:3, samples=50] (\x,{6*\x-\x*\x}) -- (6.3,9);
+      \draw[very thick, blu] plot[domain=0:2, samples=40] (\x,{4*\x-\x*\x}) -- (6.3,4);
+      \draw[thick, dashed, grigio] plot[domain=0:4.28, samples=60] (\x,{\x*\x});
+      \draw[thick, arancio] (5.2,-0.6) -- (5.2,18.4);
+      \foreach \y in {4,9,16} \fill[arancio] (5.2,\y) circle (2pt);
+      \node[tacca, right] at (6.3,16) {\SI{6}{\volt}};
+      \node[tacca, right] at (6.3,9) {\SI{5}{\volt}};
+      \node[tacca, right] at (6.3,4) {\SI{4}{\volt}};
+      \node[tacca, right] at (6.15,18.2) {$V_{GS}$};
+      \node[tacca, grigio, above] at (3.7,18.2) {$V_{DS} = V_{GS}-V_t$};
+      \node[tacca, rotate=62] at (0.78,8.2) {triodo};
+      \node[tacca] at (3.95,6.5) {saturazione};
+      \legenda{\voce{very thick, blu}{caratteristiche}\quad \voce{thick, dashed, grigio}{confine triodo--saturazione}\\
+        \voce{thick, arancio}{$V_{DS}$ costante, usata in~(b)}}
+    \end{tikzpicture}
+    \caption{Al variare di $V_{DS}$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.41\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.64cm, y=0.235cm]
+      \draw[asse] (-0.4,0) -- (7.3,0) node[nome, below]{$V_{GS}$};
+      \draw[asse] (0,-1.2) -- (0,19.5) node[nome, right]{$I_D$};
+      \draw[very thick, arancio] (0,0) -- (2,0) plot[domain=2:6.25, samples=60] (\x,{(\x-2)*(\x-2)});
+      \foreach \v/\y in {4/4,5/9,6/16} {
+        \draw[guida] (\v,0) -- (\v,\y);
+        \fill[arancio] (\v,\y) circle (2pt);
+        \node[tacca, below] at (\v,-0.1) {\SI{\v}{\volt}};
+      }
+      \draw (2,0.25) -- (2,-0.25);
+      \node[tacca, below] at (2,-0.1) {$V_t$};
+    \end{tikzpicture}
+    \caption{Al variare di $V_{GS}$, in saturazione.}
+  \end{subfigure}
+  \caption{La caratteristica di un MOSFET con $k = \SI{1}{\milli\ampere\per\volt\squared}$ e $V_t = \SI{2}{\volt}$. I punti letti in~(a) lungo la linea arancione, a $V_{DS}$ fissata, sono gli stessi che in~(b) stanno sulla parabola.}
+  \label{l1105:fig:caratteristica}
+\end{figure}
+
+Ogni curva corrisponde a una $V_{GS}$, e ha prima il tratto di triodo e poi quello di saturazione. Al variare di $V_{GS}$ il punto di passaggio, $V_{DS} = V_{GS}-V_t$, si sposta lungo la parabola $I_D = k\,V_{DS}^2$, che nella figura è la linea tratteggiata. A sinistra della linea c'è il triodo, a destra la saturazione.%
+\footnote{Negli appunti la parola «triodo» compare anche a destra della linea, sotto «saturazione». Lì vale $V_{DS} > V_{GS}-V_t$, quindi c'è solo la saturazione.}
+Con una $V_{GS}$ maggiore la saturazione arriva più tardi, perché serve una $V_{DS}$ più alta per strozzare un canale più ricco di elettroni.
+
+In saturazione la corrente non dipende più da $V_{DS}$. Se si fissa una $V_{DS}$ abbastanza grande e si legge la corrente al variare di $V_{GS}$, si ottiene la parabola della figura~\ref{l1105:fig:caratteristica}\,(b), con il vertice in $V_t$. Il transistor si comporta quindi, con buona approssimazione, come un generatore di corrente comandato da $V_{GS}$.
+
+\begin{risultato}[Le zone di lavoro del MOSFET]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Zona & Condizioni & Corrente \\
+\midrule
+Spento & $V_{GS} \le V_t$ & $I_D = 0$ \\
+Triodo & $V_{GS} > V_t$, \ $V_{DS} < V_{GS}-V_t$ & $I_D = k\left[2(V_{GS}-V_t)V_{DS} - V_{DS}^2\right]$ \\
+Saturazione & $V_{GS} > V_t$, \ $V_{DS} \ge V_{GS}-V_t$ & $I_D = k\,(V_{GS}-V_t)^2$ \\
+\bottomrule
+\end{tabular}\par
+\medskip
+\raggedright
+La zona ohmica è la parte del triodo con $V_{DS} \ll V_{GS}-V_t$, dove $I_D \simeq V_{DS}/R_{DS}$ e $R_{DS} = 1/[2k(V_{GS}-V_t)]$.
+\end{risultato}
+
+Nella tabella la saturazione è quella ideale. Se si tiene conto del canale che si accorcia, dopo il pinch-off le curve non sono proprio orizzontali (figura~\ref{l1105:fig:uscita}).
 
 \begin{figure}[!ht]
   \centering
@@ -942,13 +730,183 @@ La figura~\ref{l1105:fig:uscita} riporta tutto sulle caratteristiche.
   \label{l1105:fig:uscita}
 \end{figure}
 
-Con una $V_{GS}$ maggiore la saturazione arriva più tardi, perché $V_{GS}-V_t$ è più grande. Dopo il pinch-off le curve non sono proprio orizzontali, come se in parallelo al transistor ci fosse una resistenza molto grande. Quasi sempre la si può trascurare, e più avanti vedremo come tenerne conto (equazione~\eqref{l12:eq:early}).
+È come se in parallelo al transistor ci fosse una resistenza molto grande. Quasi sempre la si può trascurare, e più avanti vedremo come tenerne conto (equazione~\eqref{l12:eq:early}).
+
+\section{Lo stesso transistor con le lacune}
+\label{l1105:sec:np}
+% ==================================================================
+
+Il transistor visto finora è un MOSFET a canale N, o NMOS, e il suo funzionamento è basato sul trasporto di elettroni. Esiste anche il MOSFET a canale P, o PMOS, in cui a muoversi sono le lacune. Nel simbolo del PMOS il source sta in alto e la freccia punta verso il canale (figura~\ref{l1105:fig:np}).
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[b]{0.35\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) node[nmos, arrowmos] (M) {};
+      \draw (M.D) -- ++(0,0.35) coordinate (d);
+      \draw (M.S) -- ++(0,-0.35) coordinate (s);
+      \draw[tens] ($(d)+(0.22,0)$) -- node[right, nome]{$I_D$} ++(0,-0.6);
+      \node[nome, left] at (M.G) {G};
+      \node[nome, above] at (d) {D};
+      \node[nome, below] at (s) {S};
+    \end{circuitikz}
+    \caption{Canale N.}
+  \end{subfigure}
+  \begin{subfigure}[b]{0.35\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) node[pmos, arrowmos] (M) {};
+      \draw (M.S) -- ++(0,0.35) coordinate (s);
+      \draw (M.D) -- ++(0,-0.35) coordinate (d);
+      \draw[tens] ($(s)+(0.22,0)$) -- node[right, nome]{$I_D$} ++(0,-0.6);
+      \node[nome, left] at (M.G) {G};
+      \node[nome, above] at (s) {S};
+      \node[nome, below] at (d) {D};
+    \end{circuitikz}
+    \caption{Canale P.}
+  \end{subfigure}
+  \caption{I simboli dei due tipi di MOSFET. In entrambi la corrente scorre dall'alto verso il basso, ma drain e source sono scambiati di posto.}
+  \label{l1105:fig:np}
+\end{figure}
+
+Anche qui la freccia è sul source e indica il verso della corrente, che nel PMOS entra dal source ed esce dal drain.%
+\footnote{Negli appunti accanto al PMOS è scritto «corrente nello stesso verso dell'emettitore». L'emettitore è il terminale con la freccia in un altro tipo di transistor, il bipolare, e anche lì la freccia indica il verso della corrente.}
+Le sue equazioni sono nella sezione~\ref{l1111:sec:pmos}. Nel resto del capitolo si usa il canale N.
+
+\section{Il transistor in un circuito: la zona ohmica}
+\label{l1105:sec:circuito}
+% ==================================================================
+
+La caratteristica dice quali coppie di $V_{DS}$ e $I_D$ sono possibili per ogni $V_{GS}$. Quale di queste si realizza lo decide il circuito, come succedeva con il diodo. Nelle nostre applicazioni il punto di lavoro si prende in zona ohmica oppure in saturazione. Nel primo caso il transistor fa da resistenza comandata o da interruttore, il secondo serve per gli amplificatori. Cominciamo dal primo, con il circuito della figura~\ref{l1105:fig:circuito}.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{circuitikz}
+    \draw (4.2,1.75) node[nmos, arrowmos] (M) {};
+    \draw (0,0) to[V, l=$V_{DD}$, invert] (0,4.3) -| (4.2,4.2) to[R, l=$R_D$] (M.D);
+    \draw (M.S) |- (0,0);
+    \draw (M.G) -| (2.3,1.75) coordinate (g);
+    \draw (2.3,0) to[V, l=$V_{GS}$, invert] (g);
+    \draw[tens] (1.45,3.0) arc[start angle=180, end angle=20, radius=0.55];
+    \node[nome] at (2.0,2.95) {$I_D$};
+    \draw[tens] (2.97,0.52) arc[start angle=180, end angle=20, radius=0.36];
+    \node[nome] at (3.34,0.4) {$I_G$};
+  \end{circuitikz}
+  \caption{Il MOSFET con una resistenza sul drain. Le due frecce sono i versi scelti per le correnti di maglia, e $I_G$ è nulla.}
+  \label{l1105:fig:circuito}
+\end{figure}
+
+Le maglie sono due. In quella del gate non scorre corrente, quindi il generatore serve soltanto a fissare $V_{GS}$. L'altra contiene l'alimentazione $V_{DD}$, la resistenza $R_D$ e il transistor.%
+\footnote{Negli appunti l'alimentazione è chiamata $V_{CC}$ o $V_{DD}$, e la resistenza $R_D$, $R_{DL}$ o $R$. Qui si usano ovunque $V_{DD}$ e $R_D$.}
+
+In zona ohmica il transistor, insieme al generatore che fissa $V_{GS}$, equivale a un bipolo formato da una sola resistenza. Nella figura~\ref{l1105:fig:bipolo} è la parte racchiusa fra le due linee tratteggiate, e ciò che sta a sinistra è il circuito esterno.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{circuitikz}
+    \draw (5,1.35) node[nmos, arrowmos] (M) {};
+    \draw (0,0) to[V, invert] (0,2.9) to[R] (2.4,2.9) to[short, -o] (3.6,2.9);
+    \draw (3.66,2.9) -| (M.D);
+    \draw (0,0) -| (M.S);
+    \draw (M.G) -| (3.4,1.35) coordinate (g);
+    \draw (3.4,0) to[V, l_=$V_{GS}$, invert] (g);
+    \draw[guida, semithick] (2.45,-0.35) -- (2.45,3.5) (5.6,-0.35) -- (5.6,3.5);
+    \draw (2.75,3.95) to[R, l=$R_{DS}$] (5.3,3.95);
+  \end{circuitikz}
+  \caption{In zona ohmica la parte di circuito fra le due linee tratteggiate equivale alla resistenza $R_{DS}$ disegnata sopra.}
+  \label{l1105:fig:bipolo}
+\end{figure}
+
+Le due resistenze sono in serie, e
+\begin{equation}
+  I_D = \frac{V_{DD}}{R_D + R_{DS}}
+      = \frac{V_{DD}}{R_D + \dfrac{1}{2k\,(V_{GS}-V_t)}} .
+  \label{l1105:eq:circuito}
+\end{equation}
+Se $R_{DS}$ è molto più piccola delle altre resistenze si può semplificare ancora e rappresentare il transistor come un interruttore, chiuso per $V_{GS} > V_t$ e aperto per $V_{GS} \le V_t$. Il modello con l'interruttore vale solo in zona ohmica.
+
+\textbf{Esempio.} Siano $k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_t = \SI{2}{\volt}$, $V_{GS} = \SI{6}{\volt}$,%
+\footnote{Fra i dati negli appunti è scritto \SI{5}{\volt}, ma il conto e il grafico usano \SI{6}{\volt}, come il secondo esempio. Con \SI{5}{\volt} la resistenza sarebbe di \SI{167}{\ohm} e la corrente ancora di circa \SI{1}{\milli\ampere}.}
+$V_{DD} = \SI{10}{\volt}$ e $R_D = \SI{10}{\kilo\ohm}$. La resistenza del transistor è
+\begin{equation}
+  R_{DS} = \frac{1}{2\cdot\SI{1}{\milli\ampere\per\volt\squared}\cdot(6-2)\,\si{\volt}}
+         = \frac18\,\si{\kilo\ohm} = \SI{125}{\ohm} ,
+  \label{l1105:eq:esempio}
+\end{equation}
+e la corrente
+\begin{equation*}
+  I_D = \frac{\SI{10}{\volt}}{\SI{10}{\kilo\ohm}+\SI{125}{\ohm}} = \SI{0.988}{\milli\ampere} \simeq \SI{1}{\milli\ampere} .
+\end{equation*}
+La tensione che resta sul transistor è $V_{DS} = R_{DS}\,I_D \simeq \SI{0.12}{\volt}$.
+
+Il punto di lavoro si può trovare anche per via grafica (figura~\ref{l1105:fig:carico}\,(a)), come si è fatto con il diodo (sezione~\ref{p05:sec:carico}).
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.75cm, y=2.3cm]
+      \draw[asse] (-0.12,0) -- (1.28,0) node[nome, below]{$V_{DS}$};
+      \draw[asse] (0,-0.15) -- (0,1.38) node[nome, right]{$I_D$};
+      \draw[car] (0,1) -- (1,0);
+      \draw[corr] (0,0) -- (0.1395,1.2);
+      \draw[guida] (0,0.8958) -- (0.1042,0.8958) -- (0.1042,0);
+      \fill (0.1042,0.8958) circle (1.8pt);
+      \draw (-0.02,1) -- (0.02,1) (1,-0.03) -- (1,0.03);
+      \node[tacca, left] at (-0.02,1.05) {$\dfrac{V_{DD}}{R_D} = \SI{1}{\milli\ampere}$};
+      \node[tacca, left] at (-0.02,0.76) {\SI{0.99}{\milli\ampere}};
+      \node[tacca, below] at (0.13,-0.02) {\SI{0.12}{\volt}};
+      \node[tacca, below] at (1,-0.02) {\SI{10}{\volt}};
+      \node[tacca, right, verde] at (0.55,0.55) {pendenza $-1/R_D$};
+      \node[tacca, right, rosso] at (0.15,1.2) {pendenza $1/R_{DS}$};
+      \legenda{\voce{very thick, verde}{retta di carico}\quad \voce{very thick, rosso}{transistor}\\
+        \vocep{black}{punto di lavoro}}
+    \end{tikzpicture}
+    \caption{$V_{DD} = \SI{10}{\volt}$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.75cm, y=2.3cm]
+      \draw[asse] (-0.12,0) -- (1.28,0) node[nome, below]{$V_{DS}$};
+      \draw[asse] (0,-0.15) -- (0,1.38) node[nome, right]{$I_D$};
+      \draw[car] (0,1) -- (1,0);
+      \draw[corr] (0,0) -- (0.1395,1.2);
+      \draw[guida] (0,0.8958) -- (0.1042,0.8958) -- (0.1042,0);
+      \fill (0.1042,0.8958) circle (1.8pt);
+      \draw (-0.02,1) -- (0.02,1) (1,-0.03) -- (1,0.03);
+      \node[tacca, left] at (-0.02,1.05) {$\dfrac{V_{DD}}{R_D} = \SI{0.2}{\milli\ampere}$};
+      \node[tacca, left] at (-0.02,0.76) {\SI{0.198}{\milli\ampere}};
+      \node[tacca, below] at (0.13,-0.02) {\SI{25}{\milli\volt}};
+      \node[tacca, below] at (1,-0.02) {\SI{2}{\volt}};
+      \legenda{\voce{very thick, verde}{retta di carico}\quad \voce{very thick, rosso}{transistor}\\
+        \vocep{black}{punto di lavoro}}
+    \end{tikzpicture}
+    \caption{$V_{DD} = \SI{2}{\volt}$.}
+  \end{subfigure}
+  \caption{Le rette di carico dei due esempi. La retta del transistor, in rosso, è disegnata molto meno ripida del vero. In scala il punto di lavoro sarebbe quasi sull'asse verticale.}
+  \label{l1105:fig:carico}
+\end{figure}
+
+La maglia dà la retta di carico $V_{DS} = V_{DD} - R_D\,I_D$, che ha pendenza $-1/R_D$ e taglia gli assi in $V_{DD}$ e in $V_{DD}/R_D$. Il transistor in zona ohmica è una retta per l'origine, di pendenza $1/R_{DS}$. Le due si incontrano nel punto di lavoro (figura~\ref{l1105:fig:carico}\,(a)).
+
+\textbf{Esempio.} Se si abbassa l'alimentazione a $V_{DD} = \SI{2}{\volt}$ e si lascia tutto il resto com'era, $R_{DS}$ è ancora \SI{125}{\ohm} e
+\begin{equation*}
+  I_D = \frac{\SI{2}{\volt}}{\SI{10125}{\ohm}} \simeq \SI{0.198}{\milli\ampere} ,
+  \qquad
+  V_{DS} = R_{DS}\,I_D \simeq \SI{125}{\ohm}\cdot\SI{0.2}{\milli\ampere} = \SI{25}{\milli\volt} .
+\end{equation*}
+La corrente è più piccola di circa l'1\,\% rispetto a $V_{DD}/R_D = \SI{0.2}{\milli\ampere}$, il valore che si avrebbe con un interruttore chiuso al posto del transistor (figura~\ref{l1105:fig:carico}\,(b)).
+
+\begin{notabreve}
+Nei due esempi si è usata $R_{DS}$ prima di sapere se il transistor fosse davvero in zona ohmica, e quindi a conto finito bisogna controllare. Qui $V_{GS}-V_t$ vale \SI{4}{\volt}, mentre $V_{DS}$ è \SI{0.12}{\volt} nel primo caso e \SI{25}{\milli\volt} nel secondo, e la condizione della~\eqref{l1105:eq:ohmica} è rispettata con largo margine. Rifacendo il primo conto con l'equazione completa~\eqref{l1105:eq:triodo} si trova $V_{DS} = \SI{125}{\milli\volt}$ invece di \SI{123}{\milli\volt}, e la corrente resta \SI{0.988}{\milli\ampere}.
+\end{notabreve}
 
 \section{Il source comune in saturazione}
 \label{l1105:sec:sourcecomune}
 % ==================================================================
 
-Riprendiamo il circuito della figura~\ref{l1105:fig:circuito}, questa volta con il transistor in saturazione. Lo schema si chiama \emph{source comune}, perché il source appartiene sia alla maglia del gate sia a quella del drain (figura~\ref{l1105:fig:sourcecomune}\,(a)).
+In zona ohmica il transistor accende e spegne, ma la corrente la decide quasi tutta $R_D$. Per amplificare serve il contrario, cioè una corrente che segua $V_{GS}$, e questo succede in saturazione. Riprendiamo quindi il circuito della figura~\ref{l1105:fig:circuito} con il transistor in saturazione. Lo schema si chiama \emph{source comune}, perché il source appartiene sia alla maglia del gate sia a quella del drain (figura~\ref{l1105:fig:sourcecomune}\,(a)).
 
 \begin{figure}[!ht]
   \centering
@@ -1094,7 +1052,7 @@ L'ipotesi va quindi controllata ogni volta, a conti fatti, e non basta che $V_{D
 dove l'asterisco indica la corrente che ci sarebbe in saturazione. La condizione non è rispettata e il transistor è in triodo.
 
 Il conto va rifatto con la~\eqref{l1105:eq:triodo}, che insieme alla retta di carico dà%
-\footnote{Il conto negli appunti si ferma qui, con l'equazione del triodo scritta senza il $\tfrac12$ davanti a $V_{DS}^2$, come nella sezione~\ref{l1105:sec:caratteristica}. In quella forma il sistema non avrebbe soluzioni reali.}
+\footnote{Il conto negli appunti si ferma qui, con l'equazione del triodo scritta senza il $\tfrac12$ davanti a $V_{DS}^2$, come nella sezione~\ref{l1105:sec:lungo}. In quella forma il sistema non avrebbe soluzioni reali.}
 \begin{equation*}
   \frac{V_{DD}-V_{DS}}{R_D} = k\left[2\,(V_{GS}-V_t)\,V_{DS}-V_{DS}^2\right] .
 \end{equation*}
@@ -1113,4 +1071,71 @@ Valgono se alla fine del conto risulta $V_{DS} \ge V_{GS}-V_t$. Se non è così 
 
 \begin{notabreve}
 Con i dati dell'esempio la saturazione regge fino a $V_{GS} = \SI{4.70}{\volt}$, dove $V_{DS}$ e $V_{GS}-V_t$ valgono entrambe \SI{2.70}{\volt}. Lì il guadagno è $-5{,}4$, il massimo che questo circuito può dare. Oltre quel valore il transistor entra in triodo e il guadagno crolla. A \SI{5}{\volt} è già sceso a $-1{,}3$.
+\end{notabreve}
+
+\section{Quando \texorpdfstring{$V_{DS}$}{VDS} diventa negativa: il diodo interno}
+\label{l1105:sec:diodo}
+% ==================================================================
+
+In tutto il capitolo $V_{DS}$ è stata positiva, e il diodo fra il body e il drain della figura~\ref{l1105:fig:spento} è rimasto in inversa. Dentro il MOSFET però quel diodo c'è, con l'anodo sul source e il catodo sul drain. Quando $V_{DS}$ diventa negativa può andare in conduzione, anche a transistor spento. È una giunzione PN, e allo spegnimento presenta il reverse recovery (sezione~\ref{sc:sec:4n-rr}). Per evitarlo si usa uno Schottky, messo in parallelo al transistor (sezione~\ref{sc:sec:4n-schottky-rr}).
+
+Quando un diodo porta correnti grandi, il modello con la soglia non basta più. In quel modello, dopo $V_\gamma$, la caratteristica sale in verticale (sezione~\ref{p05:sec:modelli}), come se la corrente potesse crescere senza limite a tensione costante. Un diodo vero ha anche una piccola resistenza $r_d$, che si disegna in serie alla giunzione (figura~\ref{l1105:fig:diodo}\,(a)). A differenza di $R_{DS}$, nessun terminale la comanda.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[b]{0.27\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,0) to[Do, i>^=$I$] (1.7,0) to[R, l=$r_d$] (3.3,0);
+      \draw[tens] (2.9,-0.65) -- node[below, nome]{$V_D$} (0.4,-0.65);
+      \path (0,-1.9);
+    \end{circuitikz}
+    \caption{Il modello.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.38\textwidth}
+    \centering
+    % I_0 = 1 nA, V_T = 26 mV, r_d = 0,1 ohm; parametro u = ln(I / 1 A)
+    \begin{tikzpicture}[x=4.6cm, y=1.35cm]
+      \draw[asse] (-0.22,0) -- (0.95,0) node[nome, below]{$V_D$};
+      \draw[asse] (0,-0.35) -- (0,2.2) node[nome, right]{$I$};
+      \draw[very thick, arancio] (-0.18,0) -- (0.46,0) -- (0.46,1.95);
+      \draw[car] plot[domain=-7:0.668, samples=120, variable=\u] ({0.026*\u+0.5388+0.1*exp(\u)},{exp(\u)});
+      \node[tacca, below, arancio] at (0.46,0) {$V_\gamma$};
+      \node[tacca, right, verde] at (0.70,1.3) {con $r_d$};
+      \legenda{\voce{very thick, arancio}{soglia ideale $V_\gamma$}\\
+        \voce{very thick, verde}{diodo con $r_d$}}
+    \end{tikzpicture}
+    \caption{La caratteristica.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \fill[regP] (0,0) rectangle (0.9,0.8);
+      \fill[regN] (1.8,0) rectangle (2.7,0.8);
+      \draw[thick] (0,0) rectangle (2.7,0.8) (0.9,0) -- (0.9,0.8) (1.8,0) -- (1.8,0.8);
+      \draw (-0.5,0.4) -- (0,0.4) (2.7,0.4) -- (3.2,0.4);
+      \node at (0.45,0.4) {P};
+      \node at (1.35,0.4) {i};
+      \node at (2.25,0.4) {N};
+      \draw[tens] (1.35,0.85) -- (1.35,1.35) node[above, tacca, align=center]{silicio intrinseco};
+      \path (0,-1.0);
+    \end{tikzpicture}
+    \caption{La struttura p-i-n.}
+  \end{subfigure}
+  \caption{Il diodo con la sua resistenza serie. In~(b) la semiretta arancione è il modello con la soglia, mentre la curva verde è la~\eqref{l1105:eq:diodo} calcolata con $I_0 = \SI{1}{\nano\ampere}$ e $r_d = \SI{0.1}{\ohm}$.}
+  \label{l1105:fig:diodo}
+\end{figure}
+
+La tensione ai capi dei due elementi è la somma di quella sulla giunzione, che si ricava dalla~\eqref{p05:eq:diodo} per $I \gg I_0$, e della caduta sulla resistenza,
+\begin{equation}
+  V_D \simeq V_T \ln\frac{I}{I_0} + r_d\, I .
+  \label{l1105:eq:diodo}
+\end{equation}
+Con correnti piccole conta il logaritmo e la resistenza non si vede. Con correnti grandi il logaritmo quasi non cambia più, e la caratteristica diventa una retta di pendenza $1/r_d$ (figura~\ref{l1105:fig:diodo}\,(b)).
+
+Quando il diodo deve reggere tensioni inverse alte, fra la zona P e la zona N si inserisce uno strato di silicio intrinseco, cioè non drogato, che aumenta la tensione di breakdown (figura~\ref{l1105:fig:diodo}\,(c)).%
+\footnote{Negli appunti è scritto «isolante intrinseco per aumentare la tensione di background». La parola è breakdown, e il silicio intrinseco conduce poco ma resta un semiconduttore.}
+
+\begin{notabreve}
+Lo strato in più si paga con una resistenza serie più alta, perché la corrente deve attraversare un tratto di materiale povero di portatori. In conduzione le due zone drogate vi iniettano elettroni e lacune e la resistenza scende, senza però annullarsi. All'accensione questi portatori impiegano un po' di tempo ad arrivare, e intanto si osserva il forward recovery (sezione~\ref{sc:sec:4n-fr}).
 \end{notabreve}
