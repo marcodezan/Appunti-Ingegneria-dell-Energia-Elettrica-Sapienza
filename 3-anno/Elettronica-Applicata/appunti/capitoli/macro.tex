@@ -1,0 +1,23 @@
+% Macro comuni ai capitoli dal 11 in poi. Ogni capitolo le legge in testa,
+% dentro il proprio gruppo, quindi restano locali.
+% \stile{MMGG}: stili dei disegni nati nella lezione del giorno GG/MM (cartella stili/)
+\providecommand{\stile}{}
+\renewcommand{\stile}[1]{\input{capitoli/stili/#1}\ignorespaces}
+% aggiunte brevi del redattore, in corsivo nel testo
+\newenvironment{notabreve}{\par\smallskip\noindent\itshape Nota.\enspace}{\par\smallskip}
+\newcommand{\pll}{\mathbin{\|}}
+\newcommand{\Vov}{(V_{GS}-V_t)}
+\newcommand{\dIdV}{\left.\dfrac{\partial I_D}{\partial V_{GS}}\right|_{V_{GS0}}}
+\newcommand{\Ron}{R_{DS\mathrm{on}}}
+\newcommand{\Iq}{I_Q}
+\newcommand{\rad}{\sqrt{\dfrac{I_Q}{k}}}
+\newcommand{\radt}{\sqrt{I_Q/k}}
+\newcommand{\Vsat}{V_{CE,\mathrm{sat}}}
+\newcommand{\Vecsat}{V_{EC,\mathrm{sat}}}
+\newcommand{\Icmax}{I_{C,\mathrm{max}}}
+\newcommand{\Isc}{I_{sc}}
+\newcommand{\Iscp}{I'_{sc}}
+\newcommand{\Irif}{I_{RIF}}
+\newcommand{\nega}[1]{\overline{#1}}
+\newcommand{\giu}{\mathord{\downarrow}}
+\newcommand{\Rp}{R'}

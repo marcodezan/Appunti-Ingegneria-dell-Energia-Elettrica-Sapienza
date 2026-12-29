@@ -1,0 +1,357 @@
+% Bipolare e MOSFET in commutazione. Lezione del 14 dicembre 2026 (prima parte), argomenti riordinati il 29/12/2026.
+
+\lezione{14 dicembre 2026}{Gli interruttori di potenza, dal bipolare all'IGBT}
+
+\input{capitoli/macro}
+
+Finora il bipolare ha lavorato soprattutto in regione attiva, da amplificatore. In saturazione può fare da interruttore chiuso, e un buon interruttore deve avere ai capi una tensione piccola quando conduce e deve aprirsi in fretta quando riceve il comando. Il capitolo guarda come si comporta il bipolare su questi due fronti, spiega perché una coppia di bipolari peggiora entrambi e arriva all'IGBT, che prende il meglio dai due tipi di transistor.
+
+\section{La commutazione del transistor bipolare}
+\label{l1214:sec:commutazione}
+
+\begin{professore}
+  Della commutazione dei transistor il professore parla brevemente, perché è un argomento del corso del semestre successivo. Questi concetti, dice, fanno da ponte verso quel corso.
+\end{professore}
+
+\subsection{La carica immagazzinata nel diodo}
+
+Il punto di partenza è la commutazione del diodo, già vista (sezione~\ref{sc:sec:4n-transitori}) e ripresa a proposito del recupero inverso (figura~\ref{l12:fig:recupero}). Quando la giunzione P-N conduce in diretta, ai due lati della regione di svuotamento si accumulano i portatori minoritari iniettati dall'altra parte, elettroni nella zona P e lacune nella zona N, con il profilo di figura~\ref{l1214:fig:diodo}\,(a).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{subfigure}[b]{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+      \fill[regP] (-3,0) rectangle (0,2.7);
+      \fill[regN] (0,0) rectangle (3,2.7);
+      \fill[carica] (-3,0.25) -- plot[domain=-3:0, samples=40] (\x,{0.25+1.8*exp(\x/0.6)}) -- (0,0.25) -- cycle;
+      \fill[carica] (0,0.25) -- plot[domain=0:3, samples=40] (\x,{0.25+1.5*exp(-\x/0.7)}) -- (3,0.25) -- cycle;
+      \draw[curva] plot[domain=-3:0, samples=40] (\x,{0.25+1.8*exp(\x/0.6)});
+      \draw[curva] plot[domain=0:3, samples=40] (\x,{0.25+1.5*exp(-\x/0.7)});
+      \draw[dashed, grigio] (-3,0.25) -- (3,0.25);
+      \draw[thick] (0,0) -- (0,2.7);
+      \draw[asse] (-3,0) -- (3.4,0) node[right]{$x$};
+      \node[font=\bfseries] at (-2.5,2.4) {P};
+      \node[font=\bfseries] at (2.5,2.4) {N};
+      \node[etich, anchor=east] at (-0.15,2.1) {$n_p$};
+      \node[etich, anchor=west] at (0.15,1.8) {$p_n$};
+      \node[etich, rosso, align=center] at (-1.8,1.3) {carica da\\smaltire};
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}%
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+      % tensione
+      \draw[asse] (0,2.75) -- (4.7,2.75) node[right]{$t$};
+      \draw[asse] (0,2.0) -- (0,3.9) node[above]{$v_D$};
+      \draw[curva] (0,3.35) -- (1.5,3.35) -- (1.5,2.2) -- (4.4,2.2);
+      % corrente
+      \draw[carica, draw=none] (1.6,0) -- (1.6,-0.8) -- (2.3,-0.8) .. controls (2.7,-0.8) and (2.8,-0.05) .. (3.7,-0.02) -- (3.7,0) -- cycle;
+      \draw[asse] (0,0) -- (4.7,0) node[right]{$t$};
+      \draw[asse] (0,-1.2) -- (0,1.3) node[above]{$i_D$};
+      \draw[curva] (0,0.8) -- (1.5,0.8) -- (1.6,-0.8) -- (2.3,-0.8) .. controls (2.7,-0.8) and (2.8,-0.05) .. (3.7,-0.02) -- (4.4,0);
+      \draw[dotted] (1.5,3.35) -- (1.5,-1.1);
+      \legenda{\voce{thick, blu}{$v_D$ e $i_D$}\quad \vocea{pattern=north east lines, pattern color=rosso}{carica rimossa}}
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}
+  \caption{Il diodo in commutazione. (a) Profilo dei portatori minoritari con la giunzione in diretta. La carica in eccesso rispetto all'equilibrio (tratteggiata) va smaltita per spegnere il diodo. (b) Invertendo la tensione, la corrente diventa negativa finché la carica non è stata rimossa.}
+  \label{l1214:fig:diodo}
+\end{figure}
+
+In prima approssimazione questa carica si comporta come quella di un condensatore carico. Il professore avverte che l'immagine è approssimativa e serve solo a rendere l'idea.
+
+Se per spegnere il diodo si inverte la tensione applicata, la corrente non si annulla subito. Prima di arrivare alla distribuzione che corrisponde alla polarizzazione inversa, la carica immagazzinata va smaltita, e per farlo scorre nel circuito esterno come una corrente negativa (figura~\ref{l1214:fig:diodo}\,(b)). Il condensatore, per restare nell'immagine, va scaricato.
+
+\begin{correzione}
+  Negli appunti la tensione disegnata sotto la corrente è indicata con $V_{BE}$. Qui però si parla ancora del diodo, e la tensione è quella ai suoi capi, $v_D$. $V_{BE}$ e $I_C$ entrano nel paragrafo successivo, con la figura~\ref{l1214:fig:spegnimento}.
+\end{correzione}
+
+\subsection{Lo spegnimento in regione attiva}
+
+Nel transistor la giunzione base--emettitore, polarizzata in diretta, si comporta come quella del diodo e inietta elettroni nella base. La base però è così stretta che il profilo degli elettroni diventa un triangolo, alto dal lato dell'emettitore e nullo dal lato del collettore, dove la giunzione base--collettore in inversa li raccoglie (figura~\ref{l1214:fig:profili}\,(a)).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+      \fill[regN] (0,0) rectangle (1.6,2.8);
+      \fill[regP] (1.6,0) rectangle (2.6,2.8);
+      \fill[regN] (2.6,0) rectangle (4.6,2.8);
+      \fill[carica] (1.6,0.05) -- (1.6,2.2) -- (2.6,0.05) -- cycle;
+      \draw[curva] plot[domain=0:1.6, samples=30] (\x,{0.05+1.0*exp((\x-1.6)/0.4)});
+      \draw[curva] (1.6,2.2) -- (2.6,0.05) -- (4.6,0.05);
+      \draw[thick] (1.6,0) -- (1.6,2.8) (2.6,0) -- (2.6,2.8);
+      \draw[asse] (0,0) -- (5.0,0) node[right]{$x$};
+      \foreach \x/\n/\t in {0.8/E/n, 2.1/B/p, 3.6/C/n} {
+        \node[font=\bfseries] at (\x,3.35) {\n};
+        \node[etich] at (\x,3.0) {\t};
+      }
+      \node[etich, rosso, align=center] at (3.6,1.6) {profilo\\triangolare};
+    \end{tikzpicture}
+    \caption{zona attiva}
+  \end{subfigure}%
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+      \fill[regN] (0,0) rectangle (1.6,2.8);
+      \fill[regP] (1.6,0) rectangle (2.6,2.8);
+      \fill[regN] (2.6,0) rectangle (4.6,2.8);
+      \fill[carica] (1.6,0.05) -- (1.6,2.2) -- (2.6,1.0) -- (2.6,0.05) -- cycle;
+      \fill[carica] (2.6,0.05) -- plot[domain=2.6:4.6, samples=30] (\x,{0.05+0.8*exp(-(\x-2.6)/0.45)}) -- (4.6,0.05) -- cycle;
+      \draw[curva] plot[domain=0:1.6, samples=30] (\x,{0.05+1.0*exp((\x-1.6)/0.4)});
+      \draw[curva] (1.6,2.2) -- (2.6,1.0);
+      \draw[curva] plot[domain=2.6:4.6, samples=30] (\x,{0.05+0.8*exp(-(\x-2.6)/0.45)});
+      \draw[thick] (1.6,0) -- (1.6,2.8) (2.6,0) -- (2.6,2.8);
+      \draw[asse] (0,0) -- (5.0,0) node[right]{$x$};
+      \foreach \x/\n/\t in {0.8/E/n, 2.1/B/p, 3.6/C/n} {
+        \node[font=\bfseries] at (\x,3.35) {\n};
+        \node[etich] at (\x,3.0) {\t};
+      }
+      \node[etich, rosso] at (3.7,1.6) {più carica};
+    \end{tikzpicture}
+    \caption{saturazione}
+  \end{subfigure}
+  \caption{Profili dei portatori minoritari nel transistor NPN. (a) In zona attiva il profilo degli elettroni nella base è triangolare e si annulla al bordo del collettore. (b) In saturazione anche la giunzione base--collettore è in diretta: il profilo nella base non si annulla più e il collettore riceve a sua volta minoritari, quindi la carica immagazzinata è molto maggiore.}
+  \label{l1214:fig:profili}
+\end{figure}
+
+È il profilo della base corta (figura~\ref{l1202:fig:basecorta}). Anche dentro la base, quindi, c'è una carica da smaltire.
+
+Quando si dà il comando di spegnimento, portando $V_{BE}$ a un valore negativo, il transistor non risponde subito (figura~\ref{l1214:fig:spegnimento}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}[scale=0.9]
+    \draw[asse] (0,3.05) -- (6.0,3.05) node[right]{$t$};
+    \draw[asse] (0,2.3) -- (0,4.2) node[above]{$V_{BE}$};
+    \draw[curva] (0,3.65) -- (1.8,3.65) -- (1.8,2.5) -- (5.6,2.5);
+    \draw[carica, draw=none] (1.8,0) -- (1.8,1.0) -- (2.8,1.0) .. controls (3.4,1.0) and (3.5,0.05) .. (4.6,0.02) -- (4.6,0) -- cycle;
+    \draw[asse] (0,0) -- (6.0,0) node[right]{$t$};
+    \draw[asse] (0,-0.3) -- (0,1.6) node[above]{$I_C$};
+    \draw[curva] (0,1.0) -- (2.8,1.0) .. controls (3.4,1.0) and (3.5,0.05) .. (4.6,0.02) -- (5.6,0.02);
+    \draw[dotted] (1.8,3.65) -- (1.8,-0.3);
+    \node[etich, below] at (1.8,-0.3) {comando di spegnimento};
+    \node[etich, rosso, align=left, anchor=west] at (3.6,1.0) {la corrente resta finché\\la carica non è rimossa};
+  \end{tikzpicture}
+  \caption{Spegnimento del transistor bipolare. Dopo il comando la corrente di collettore resta quasi invariata per un certo tempo, finché il circuito esterno non ha tolto la carica immagazzinata nella base.}
+  \label{l1214:fig:spegnimento}
+\end{figure}
+
+La corrente di collettore è regolata dalla concentrazione di elettroni nella base al bordo dell'emettitore, e finché questa non si esaurisce $I_C$ resta praticamente quella di prima. Il ritardo è tanto più lungo quanto più tempo ci mette il circuito esterno a togliere la carica. Il professore lo indica come il motivo principale per cui nei circuiti di commutazione il bipolare non si usa quasi più e si preferisce il MOSFET, che è immune da questo effetto di immagazzinamento.
+
+\subsection{Lo spegnimento dalla saturazione}
+
+In saturazione le cose peggiorano. La tensione tra collettore ed emettitore è la somma di quelle sulle due giunzioni, $V_{CE} = V_{BE} + V_{CB} = V_{BE} - V_{BC}$, e con $V_{BE} \simeq \SI{0.6}{V}$ e $V_{CE} = \Vsat \simeq \SI{0.2}{V}$
+\begin{equation}
+  \Vsat = V_{BE} - V_{BC} \quad\Longrightarrow\quad 0{,}2 = 0{,}6 - 0{,}4 , \qquad V_{BC} \simeq \SI{0.4}{V} > 0 .
+  \label{l1214:eq:sat}
+\end{equation}
+La giunzione base--collettore, che in regione attiva è polarizzata inversamente, in saturazione è in diretta. Per confronto, in regione attiva con $V_{CE} = \SI{10}{V}$ e $V_{BE} = \SI{0.6}{V}$ la giunzione base--collettore avrebbe ai capi \SI{9.4}{V} in inversa. In saturazione anche il collettore inietta portatori, il profilo nella base non si annulla più al bordo del collettore (figura~\ref{l1214:fig:profili}\,(b)) e la carica immagazzinata è molto maggiore, con essa il tempo di spegnimento. È la regione della seconda riga della~\eqref{l1202:eq:regioni}, quella in cui il transistor impone una tensione.
+
+\begin{correzione}
+  Negli appunti c'è $V_{CE} = V_{BE} - V_{CB}$, $0{,}2 = 0{,}6 - 0{,}4$, «CB polarizzata inversamente». In saturazione la giunzione base--collettore è polarizzata in \emph{diretta}, come ha detto il professore («normalmente è polarizzata inversamente e questa volta deve andare diretta»), ed è proprio per questo che c'è più carica. Anche la formula va corretta, perché $V_{CE} = V_{BE} + V_{CB} = V_{BE} - V_{BC}$. I numeri tornano con $V_{BC} = +\SI{0.4}{V}$.
+\end{correzione}
+
+\section{La configurazione Darlington}
+\label{l1214:sec:darlington}
+
+Un altro limite del bipolare è la corrente di base, che a correnti di collettore elevate diventa anch'essa grande. Per ridurla si mettono due transistor uno dietro l'altro.
+
+\subsection{Il guadagno di corrente}
+
+La configurazione, detta Darlington, è quella di figura~\ref{l1214:fig:darlington}.
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[npn](T1){};
+    \draw (2.0,-1.8) node[npn](T2){};
+    \node at ($(T1)+(0.55,-0.45)$) {$T_1$};
+    \node at ($(T2)+(0.55,-0.45)$) {$T_2$};
+    % emettitore di T1 sulla base di T2
+    \draw (T1.E) -- (T1.E |- T2.B) to[short, i=$I_{B2}$] (T2.B);
+    % collettori
+    \coordinate (c1) at (T1.C |- 0,1.7);
+    \coordinate (c2) at (T2.C |- 0,1.7);
+    \draw (c1) to[short, i_=$I_{C1}$] (T1.C);
+    \draw (c1) -- (c2);
+    \draw (T2.C |- 0,2.6) node[ocirc](C){} to[short, i=$I_{CT}$] (c2) to[short, i=$I_{C2}$] (T2.C);
+    \fill (c2) circle (1.4pt);
+    \node[above] at (C) {$C$};
+    % base
+    \coordinate (B) at ($(T1.B)+(-1.2,0)$);
+    \draw (B) node[ocirc]{} to[short, i=$I_{B1}$] (T1.B);
+    \node[left] at (B) {$B$};
+    % emettitore
+    \draw (T2.E) -- (T2.E |- 0,-3.5) node[ocirc](E){};
+    \node[below] at (E) {$E$};
+    \draw[tens] ($(E)+(1.0,0.1)$) -- node[right, font=\small]{$V_{CET}$} ($(C)+(1.0,-0.1)$);
+  \end{circuitikz}
+  \caption{La configurazione Darlington. Dall'esterno ha i tre terminali di un transistor singolo, e l'emettitore di $T_1$ porta la corrente di base di $T_2$.}
+  \label{l1214:fig:darlington}
+\end{figure}
+
+I collettori di $T_1$ e $T_2$ sono collegati insieme, la corrente di base entra in $T_1$ e l'emettitore di $T_1$ pilota direttamente la base di $T_2$. Dall'esterno il circuito ha tre terminali, come un transistor singolo, con l'emettitore che è quello di $T_2$.
+
+Supponendo entrambi i transistor in regione attiva, la corrente di emettitore di $T_1$, cioè $(\beta_1+1)I_{B1}$, è la corrente di base di $T_2$, e quindi
+\begin{equation}
+  I_{C2} = \beta_2 I_{B2} = \beta_2 I_{E1} = \beta_2(\beta_1+1)\, I_{B1} .
+  \label{l1214:eq:ic2}
+\end{equation}
+La corrente totale che entra nel collettore comune è la somma delle due correnti di collettore,
+\begin{equation}
+  I_{CT} = I_{C1} + I_{C2} = I_{B1}\bigl[\beta_2(\beta_1+1) + \beta_1\bigr] = (\beta_1\beta_2 + \beta_1 + \beta_2)\, I_{B1} \simeq \beta_1\beta_2\, I_{B1} .
+  \label{l1214:eq:ict}
+\end{equation}
+Il guadagno di corrente complessivo è elevato, dell'ordine del prodotto dei due guadagni. Con $\beta_1 = \beta_2 = 100$ vale \num{10200}.
+
+Per questo il Darlington si montava negli stadi finali degli amplificatori, per esempio negli impianti stereo, dove con un solo stadio si arriva a correnti elevate partendo da una corrente di base piccola. Negli amplificatori lineari è ancora molto usato.
+
+\senzabarriera
+\subsection{Il Darlington come interruttore}
+
+Usato come interruttore, cioè portato alternativamente in interdizione e in saturazione, il Darlington peggiora entrambe le qualità richieste. La prima è la tensione minima ai suoi capi quando conduce. Tra il collettore comune e l'emettitore di $T_2$ la tensione è $V_{CE2}$, e la maglia che passa per $T_1$ dà
+\begin{equation}
+  V_{CET} = V_{CE2} = V_{CE1} + V_{BE2} \ge \Vsat + V_\gamma \simeq \SI{0.2}{V} + \SI{0.6}{V} = \SI{0.8}{V} = 4\,\Vsat ,
+  \label{l1214:eq:vcet}
+\end{equation}
+perché $T_1$ può arrivare al massimo in saturazione, mentre la giunzione base--emettitore di $T_2$ conduce e ha ai capi circa $V_\gamma$. La tensione di saturazione dell'intero dispositivo è quattro volte quella di un transistor singolo, e a parità di corrente lo è anche la potenza dissipata quando l'interruttore è chiuso.
+
+\begin{correzione}
+  Negli appunti, come alla lavagna, c'è $V_{CET} = V_{BE1} + V_{CE2}$, con $V_{CE2}$ pari alla tensione di saturazione di $T_2$. Con i collettori uniti e l'emettitore di $T_1$ sulla base di $T_2$, però, la tensione tra i terminali esterni è $V_{CE2}$ e la maglia dà $V_{CE2} = V_{CE1} + V_{BE2}$. $T_2$ non può saturare, perché $V_{CB2} = V_{CE2} - V_{BE2} = V_{CE1}$ è positiva e la sua giunzione base--collettore resta in inversa. In saturazione va $T_1$. Il valore numerico, \SI{0.8}{V}, non cambia.
+\end{correzione}
+
+La seconda, più grave, è la velocità di spegnimento. Per spegnerlo bisogna portare via la carica in eccesso distribuita in entrambi i transistor, ma una volta spento $T_2$ non c'è più una corrente che possa portare via la carica di $T_1$, e una tensione negativa sulla base di $T_1$ non riesce a svuotarlo. I tempi di spegnimento sono ancora più lunghi di quelli di un transistor singolo. Durante lo spegnimento il dispositivo ha una tensione inversa sulla base ma conduce ancora corrente, e attraversa una fase dissipativa importante. Sommata ai \SI{0.8}{V} della~\eqref{l1214:eq:vcet}, questa fase rende il Darlington inadatto alla commutazione, e lì si usa il MOSFET.
+
+\begin{professore}[Dal professore: il Darlington che scaricava la batteria]
+  Il primo lavoro del professore fu il controllo di un motore per un prodotto a batteria. Il circuito sembrava bellissimo, ma la batteria durava meno di quella dei prodotti concorrenti, e nessuno all'università gli aveva spiegato perché. Lo capì da solo, leggendo (allora non c'era internet), quando il prodotto ormai non lo comprava più nessuno. Il Darlington che aveva usato come interruttore dissipava, prima per gli \SI{0.8}{V} ai suoi capi e poi perché, quando credeva di averlo spento, gli aveva solo dato una tensione inversa mentre la corrente era ancora positiva.
+\end{professore}
+
+\section{Bipolare, MOSFET e IGBT}
+\label{l1214:sec:igbt}
+
+\subsection{Il vantaggio del bipolare ad alta corrente}
+
+Il MOSFET risolve il problema dello spegnimento, ma ad alta potenza il bipolare conserva un vantaggio, che si vede confrontando le due curve di figura~\ref{l1214:fig:confronto}.
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8.5cm, height=5.5cm, axis lines=left, xmin=0, xmax=10, ymin=0, ymax=0.85,
+      xtick=\empty, ytick={0.2}, yticklabels={$\Vsat$},
+      xlabel={$I_C$, $I_D$}, ylabel={$V_{CE}$, $V_{DS}$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[very thick, blu, domain=0:10] {0.2 + 0.006*x};
+      \addplot[very thick, rosso, domain=0:10] {0.075*x};
+      \draw[dashed, grigio] (axis cs:2.9,0) -- (axis cs:2.9,0.75);
+      \node[etich, blu, anchor=south] at (axis cs:8.0,0.26) {bipolare};
+      \node[etich, rosso, anchor=north west] at (axis cs:8.4,0.58) {MOSFET};
+      \node[etich, align=center] at (axis cs:1.45,0.6) {conviene\\il MOSFET};
+      \node[etich, align=center] at (axis cs:5.0,0.6) {conviene\\il bipolare};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Tensione ai capi dell'interruttore chiuso in funzione della corrente. Il bipolare in saturazione tiene una tensione quasi costante, il MOSFET si comporta come una resistenza, e per correnti piccole conviene il secondo, per correnti grandi il primo.}
+  \label{l1214:fig:confronto}
+\end{figure}
+
+Il bipolare in saturazione si comporta come un generatore di tensione, e qualunque sia la corrente di collettore la tensione ai suoi capi resta circa $\Vsat$. Un po' di resistenza in serie c'è sempre, ma la tensione cresce poco. Il MOSFET acceso, nella sua approssimazione migliore, è invece una resistenza, e la sua $V_{DS}$ cresce in proporzione alla corrente.
+
+Per correnti piccole conviene il MOSFET, che grazie al comportamento resistivo ha ai capi una tensione più bassa e dissipa meno. Oltre un certo valore di corrente la retta del MOSFET supera la tensione del bipolare, e per correnti molto forti il preferito resta il bipolare, con la sua caduta bassa e circa costante.
+
+\begin{nota}
+  A lezione il professore ha indicato per il bipolare in conduzione circa \SI{0.1}{V}. Qui si tiene $\Vsat \simeq \SI{0.2}{V}$, il valore degli appunti e dei capitoli precedenti, usato per esempio nella~\eqref{l1202:eq:regioni} e nella~\eqref{l1209:eq:sat}.
+\end{nota}
+
+\subsection{L'IGBT}
+
+L'evoluzione è stata mettere insieme le due tecnologie in un solo componente, in cui un MOSFET a canale N pilota un bipolare PNP (figura~\ref{l1214:fig:igbt}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{circuitikz}
+    \draw (3.2,0) node[pnp](Q){};
+    \draw (0.8,-1.4) node[nmos](M){};
+    \draw (M.D) |- (Q.B);
+    \draw (M.G) -- ++(-0.7,0) node[ocirc]{} node[left]{$G$};
+    \coordinate (s) at (M.S |- 0,-2.9);
+    \draw (M.S) -- (s) -- (Q.C |- s) -- (Q.C);
+    \coordinate (e) at ($(s)!0.5!(Q.C |- s)$);
+    \fill (e) circle (1.4pt);
+    \draw (e) -- ++(0,-0.6) node[ocirc]{} node[below]{$E$};
+    \draw (Q.E) -- ++(0,0.6) node[ocirc]{} node[above]{$C$};
+    \node[etich, rosso] at ($(Q.E)+(0.35,-0.25)$) {p};
+    \node[etich, rosso] at ($(Q)+(0.55,0.05)$) {n};
+    \node[etich, rosso] at ($(Q.C)+(0.35,0.25)$) {p};
+    \draw[<-, grigio] (1.4,0.08) -- (1.4,0.8) node[above, etich, align=center, black]{unica diffusione\\di materiale N};
+  \end{circuitikz}
+  \caption{L'IGBT. Il MOSFET a canale N è lo stadio d'ingresso e la sua corrente di drain accende il bipolare PNP. Il drain del MOSFET e la base del bipolare sono la stessa regione N.}
+  \label{l1214:fig:igbt}
+\end{figure}
+
+Le due parti stanno nello stesso semiconduttore e dal punto di vista costruttivo non sono possibili troppe acrobazie. Un'unica diffusione di materiale N appartiene da un lato al MOSFET e dall'altro, stretta fra due regioni P, fa da base del bipolare. Il componente è l'IGBT (\emph{Insulated Gate Bipolar Transistor}), che il professore presenta come il compagno di viaggio preferito di chi si occuperà di elettronica di potenza.
+
+Lo stadio d'ingresso è il MOSFET. Si applica una $V_{GS}$ sufficientemente più grande della tensione di soglia, anche due, tre o quattro volte, e il MOSFET si accende. La sua corrente di drain è la corrente di base del bipolare, che a sua volta si accende senza difficoltà. Cambia anche la tensione minima. Il MOSFET acceso può arrivare a circa \SI{0}{V} ai suoi capi, e la tensione minima ai capi del dispositivo scende a circa \SI{0.6}{V} invece degli \SI{0.8}{V} del Darlington. Si risparmia così un quarto della tensione presente ai capi dell'interruttore, cioè della potenza che vi si dissipa.
+
+L'IGBT è quindi l'evoluzione del Darlington nei circuiti a commutazione, mentre il Darlington resta molto usato negli amplificatori lineari. Con una tecnologia abbastanza semplice gestisce tensioni di centinaia di volt. Fino a circa \SI{200}{V} si può ancora scegliere tra un MOSFET e un altro interruttore, sopra i \SI{600}{V} la scelta è sicuramente l'IGBT, che si trova per esempio, a \SI{800}{V}, nei caricatori delle automobili e negli impianti fotovoltaici.
+
+\subsection{La frequenza di commutazione e il filtro}
+
+«Nessuno fa miracoli», avverte però il professore. L'IGBT contiene comunque un bipolare, e le sue commutazioni restano più lente di quelle del MOSFET. Nei circuiti di potenza, che si studieranno nel semestre successivo, questi componenti vengono accesi e spenti periodicamente, e il rapporto tra il tempo di accensione e quello di spegnimento determina il funzionamento del circuito. Un IGBT lavora tipicamente a \SI{10}{kHz}, a \SI{20}{kHz} quelli di ultima generazione. Un MOSFET di potenza arriva tranquillamente a \SI{50}{kHz} e anche a \SI{100}{kHz}, e con piccole correnti fino a \SI{1}{MHz}. I MOSFET al silicio, però, non reggono più di qualche centinaio di volt, salvo quelli realizzati con i materiali nuovi, ancora in fase di studio. La commutazione del MOSFET con una frequenza assegnata era già comparsa a proposito della corrente di pilotaggio del gate (figura~\ref{l23:fig:pilotaggio}).
+
+Commutare più in fretta serve soprattutto a ridurre le dimensioni dei componenti, a cominciare dal filtro passa-basso che toglie dall'onda quadra prodotta dall'interruttore i residui della commutazione. Il filtro tipico è il filtro LC di figura~\ref{l1214:fig:filtro}\,(a), con in ingresso un'onda quadra e in uscita una tensione il più possibile continua.
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.9]
+      \draw[curva] (-1.7,0.55) -- (-1.35,0.55) -- (-1.35,1.25) -- (-0.85,1.25) -- (-0.85,0.55) -- (-0.5,0.55);
+      \draw (0,1.8) node[ocirc]{} to[L, l=$L$] (2.2,1.8) -- (3.8,1.8);
+      \draw (2.2,1.8) to[C, l_=$C$] (2.2,0);
+      \draw (3.8,1.8) to[R, l=$R$] (3.8,0);
+      \draw (0,0) node[ocirc]{} -- (3.8,0);
+      \fill (2.2,1.8) circle (1.4pt) (2.2,0) circle (1.4pt);
+      \draw[tens] (4.7,0.1) -- node[right, font=\small]{$v_o$} (4.7,1.7);
+    \end{circuitikz}
+    \caption{}
+  \end{subfigure}%
+  \begin{subfigure}[b]{0.54\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=7.2cm, height=5.2cm, xmode=log, ymode=log, axis lines=left,
+        xmin=0.05, xmax=30, ymin=0.003, ymax=6,
+        xtick={1,10}, xticklabels={$f_0$, $10 f_0$}, ytick={0.01,1}, yticklabels={$0{,}01$, $1$},
+        xlabel={$f$}, ylabel={$|H|$},
+        every axis x label/.style={at={(rel axis cs:1,0)}, anchor=west},
+        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+        clip=false]
+        \addplot[very thick, blu, domain=0.05:17, samples=300] {1/sqrt((1-x^2)^2 + (x/2)^2)};
+        \draw[dashed, grigio] (axis cs:10,0.003) -- (axis cs:10,0.0101) -- (axis cs:0.05,0.0101);
+        \draw[dashed, grigio] (axis cs:1,0.003) -- (axis cs:1,2);
+        \node[etich, anchor=west] at (axis cs:3.2,0.15) {pendenza $1/f^2$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}
+  \caption{(a) Filtro LC che riceve l'onda quadra prodotta dall'interruttore. (b) Diagramma delle ampiezze, piatto fino alla risonanza $f_0$, poi in discesa come $1/f^2$ ($-\SI{40}{dB}$ per decade), con un'attenuazione di 100 a $10 f_0$.}
+  \label{l1214:fig:filtro}
+\end{figure}
+
+Il diagramma delle ampiezze (figura~\ref{l1214:fig:filtro}\,(b)) vale 1 fino alla frequenza di risonanza $f_0$, che separa la banda passante dalla regione di attenuazione, e oltre $f_0$ scende come $1/f^2$, cioè di \SI{40}{dB} per decade. Rispondendo a una domanda, il professore ha precisato che senza perdite il picco di risonanza andrebbe all'infinito.
+
+Per attenuare di un fattore 100 una certa frequenza $f$, il guadagno deve valere 0,01, e con la pendenza $1/f^2$ questo accade una decade sopra la risonanza. La frequenza di risonanza va quindi scelta dieci volte più bassa di quella da eliminare,
+\begin{equation}
+  f_0 = \frac{1}{2\pi\sqrt{LC}} = \frac{f}{10} .
+  \label{l1214:eq:f0}
+\end{equation}
+Per attenuare i \SI{10}{kHz} tipici di un IGBT serve $f_0 = \SI{1}{kHz}$, mentre per attenuare il megahertz di un MOSFET basta $f_0 = \SI{100}{kHz}$. Il prodotto $LC$ va come $1/f_0^2$ e nel primo caso è \num{10000} volte più grande che nel secondo, con induttori e condensatori di dimensioni enormi da una parte e componenti piccoli dall'altra.
+
+\begin{correzione}
+  Negli appunti c'è $1/\sqrt{LC} = \SI{1}{kHz}$ (e \SI{100}{kHz} per il megahertz), come detto a lezione. $1/\sqrt{LC}$ è però la pulsazione di risonanza $\omega_0$, e la frequenza è $f_0 = \omega_0/2\pi$, ma il ragionamento non cambia. Gli appunti indicano poi i \SI{10}{kHz} come tipici del BJT, mentre a lezione sono la frequenza tipica degli IGBT.
+\end{correzione}
+

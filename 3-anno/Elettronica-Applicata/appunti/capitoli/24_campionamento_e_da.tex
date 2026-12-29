@@ -1,0 +1,379 @@
+% Campionamento, quantizzazione e convertitori D/A. Lezione del 14 dicembre 2026 (seconda parte), argomenti riordinati il 29/12/2026.
+
+\lezione{14 dicembre 2026}{Dal segnale analogico al numero e ritorno}
+
+\input{capitoli/macro}
+
+I circuiti digitali lavorano su numeri, mentre i sensori forniscono tensioni che variano con continuità. Per passare da un mondo all'altro bisogna decidere quando leggere il segnale e con quanti livelli rappresentarlo. Questo capitolo parte da queste due scelte, arriva al numero di bit che serve in un'applicazione e chiude con i circuiti che fanno il percorso inverso, i convertitori digitale-analogico. Sono più semplici degli altri, e uno di loro si ritrova dentro quasi tutti i convertitori analogico-digitali del capitolo successivo.
+
+\section{Perché convertire un segnale}
+\label{l1214:sec:digitale}
+
+Un segnale binario si protegge dalla degradazione indotta dal rumore molto più facilmente di uno analogico. Se una tensione di \SI{5}{V} rappresenta otto livelli, per conservare l'informazione bisogna garantire che il segnale non esca da una fascia larga un ottavo della tensione, altrimenti un livello viene letto come quello vicino. Con due soli livelli e la soglia a metà, a \SI{2.5}{V}, tutto ciò che sta sopra è 1 e tutto ciò che sta sotto è 0, e a parità di tensione il disturbo deve essere molto più grande per cambiare un bit. C'è poi la memoria. Un numero si conserva senza perdite con gli strumenti digitali, mentre un livello analogico memorizzato su un condensatore dura qualche secondo o qualche minuto, per via delle inevitabili correnti di perdita.
+
+Da qui la catena di figura~\ref{l1214:fig:catena}, che riprende lo schema del primo giorno di lezione.
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    \node[blocco] (s) {Sensore};
+    \node[blocco, minimum width=10mm, right=of s] (ad) {A/D};
+    \node[blocco, right=of ad, minimum width=22mm] (el) {Elaborazione};
+    \node[blocco, minimum width=10mm, right=of el] (da) {D/A};
+    \node[blocco, right=of da] (at) {Attuatore};
+    \draw[-{Stealth}, thick] (s) -- (ad);
+    \draw[-{Stealth}, thick] (ad) -- (el);
+    \draw[-{Stealth}, thick] (el) -- (da);
+    \draw[-{Stealth}, thick] (da) -- (at);
+    \node[etich, rosso, below=2mm of s, align=center] {segnale\\analogico};
+    \node[etich, rosso, below=2mm of el, align=center] {segnale\\digitale};
+    \node[etich, rosso, below=2mm of at, align=center] {uscita analogica\\(la voce)};
+  \end{tikzpicture}
+  \caption{La catena di elaborazione. Il segnale del sensore viene convertito in numeri, elaborato e riportato in forma analogica all'attuatore.}
+  \label{l1214:fig:catena}
+\end{figure}
+
+Il sensore fornisce un segnale analogico, definito in ogni istante e con un valore qualsiasi compreso tra il minimo e il massimo. Un convertitore analogico-digitale (A/D) lo trasforma in una sequenza di numeri, su cui il sistema di elaborazione fa tutte le operazioni che servono, compresa la trasmissione a grande distanza. All'uscita un convertitore digitale-analogico (D/A) riporta il risultato nel mondo analogico, per esempio per pilotare un altoparlante che restituisce, all'altro capo della città o del mondo, la voce entrata nel microfono.
+
+\section{Dal segnale al numero}
+
+\subsection{Il campionamento}
+
+Le operazioni fondamentali della conversione analogico-digitale sono due, il campionamento e la quantizzazione. Il campionamento stabilisce quando generare i numeri. Il segnale, che nel mondo analogico può assumere qualsiasi valore in qualsiasi istante, si osserva in una sequenza di istanti caratteristici e se ne prelevano i campioni (figura~\ref{l1214:fig:campionamento}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}[scale=0.9, declare function={sg(\t)=1.3+0.5*sin(75*\t)+0.3*sin(190*\t);}]
+    \draw[asse] (0,0) -- (6.6,0) node[right]{$t$};
+    \draw[asse] (0,0) -- (0,2.4) node[above]{$x$};
+    \draw[curva] plot[domain=0:6.2, samples=120, smooth] (\x,{sg(\x)});
+    \foreach \t in {0.5,1.2,...,5.8} \draw[-{Stealth[length=2mm]}, thick, rosso] (\t,0) -- (\t,{sg(\t)});
+    \node[etich, anchor=west, align=left] at (6.4,1.7) {campioni negli\\istanti caratteristici};
+    \legenda{\voce{thick, blu}{segnale}\quad \voce{-{Stealth[length=1.5mm]}, thick, rosso}{campioni}}
+  \end{tikzpicture}
+  \caption{Il campionamento osserva il segnale in una sequenza di istanti.}
+  \label{l1214:fig:campionamento}
+\end{figure}
+
+Formalmente è il prodotto del segnale per un pettine di delta di Dirac, visto nelle prime settimane del corso. L'operazione non perde informazione se rispetta il teorema del campionamento, cioè se la frequenza di campionamento $f_c$ supera il doppio della banda $B$ del segnale,
+\begin{equation}
+  f_c > 2B ,
+  \label{l1214:eq:nyquist}
+\end{equation}
+e in quel caso il segnale si recupera con una semplice operazione di filtraggio.
+
+\subsection{La quantizzazione}
+
+Il campione è ancora un numero reale, con un numero arbitrario di cifre significative. Portarsi dietro tutte queste cifre non ha senso, anche perché richiederebbe un'elaborazione molto complessa. Bisogna uscire dai numeri reali e scegliere un alfabeto finito di numeri naturali con cui rappresentare il segnale, cioè fissare il livello di quantizzazione. Con 4 livelli la rappresentazione ha un'incertezza del \SI{25}{\percent}, con 8 del \SI{12.5}{\percent}, con 1000 dello \SI{0.1}{\percent}. Più livelli danno una rappresentazione migliore, ma la rete che li gestisce è più complicata e i costi salgono. La risoluzione più alta che il professore conosce è di $2^{24} = \num{16777216}$ livelli, circa 16 milioni, e oltre non si va anche perché non servirebbe a nessuno.
+
+Il criterio è stabilire quale incertezza si vuole accettare. Se un condizionatore deve riconoscere il decimo di grado su una scala di 100 gradi servono 1000 livelli, se basta il grado ne servono 100.
+
+\subsection{La quantizzazione asimmetrica}
+
+Si supponga che il segnale vari tra $x_{min}$ e $x_{max}$. L'intervallo di variazione si divide in $M$ intervalli uguali, per comodità in numero pari a una potenza di 2, e a ogni intervallo si associa un livello d'uscita. Nella quantizzazione più naturale, detta asimmetrica, tutti i valori del primo intervallo sono rappresentati dal livello $y_1$, che corrisponde a $x_{min}$, tutti i valori del secondo da $y_2$, e così via (figura~\ref{l1214:fig:asimm}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[name=sopra, width=9cm, height=5cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
+      xtick=\empty, ytick={0,1,2,3,4}, yticklabels={{$x_{min}=y_1$}, $y_2$, $y_3$, $y_4$, $x_{max}$},
+      ylabel={$x$, $y$}, xlabel={$t$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south}, clip=false]
+      \foreach \l in {1,2,3} {\edef\tmp{\noexpand\draw[rosso!70, thin] (axis cs:0,\l) -- (axis cs:4.2,\l);}\tmp}
+      \addplot[thick, grigio, domain=0:4] {x};
+      \addplot[curva, const plot] coordinates {(0,0) (1,1) (2,2) (3,3) (4,3)};
+      \node[etich, grigio, anchor=west] at (axis cs:3.3,4.1) {segnale $x$};
+      \node[etich, blu, anchor=west] at (axis cs:4.05,3.0) {livello $y$};
+    \end{axis}
+    \begin{axis}[at={(sopra.south west)}, anchor=north west, yshift=-1.2cm, width=9cm, height=3.4cm,
+      axis lines=left, xmin=0, xmax=4.4, ymin=-0.1, ymax=1.35,
+      xtick=\empty, ytick={0,1}, yticklabels={$0$, $q$}, ylabel={$\varepsilon = x - y$}, xlabel={$t$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south}]
+      \addplot[curva, rosso] coordinates {(0,0) (1,1) (1,0) (2,1) (2,0) (3,1) (3,0) (4,1)};
+    \end{axis}
+    \legenda{\voce{thick, grigio}{segnale $x$}\quad \voce{thick, blu}{livello $y$}\quad \voce{thin, rosso!70}{estremi degli intervalli}\quad \voce{thick, rosso}{errore $\varepsilon$}}
+  \end{tikzpicture}
+  \caption{Quantizzazione asimmetrica con $M = 4$. Sopra, un segnale che cresce da $x_{min}$ a $x_{max}$ e il livello che lo rappresenta, cioè l'estremo inferiore dell'intervallo in cui cade. Sotto, l'errore, sempre dello stesso segno e al massimo pari al quanto $q$.}
+  \label{l1214:fig:asimm}
+\end{figure}
+
+L'ampiezza di ciascun intervallo è il \emph{quanto}
+\begin{equation}
+  q = \frac{x_{max} - x_{min}}{M} .
+  \label{l1214:eq:quanto}
+\end{equation}
+
+L'errore $\varepsilon = x - y$ ha sempre lo stesso segno, ed è per questo che la quantizzazione si chiama asimmetrica. Quando il segnale arriva a un soffio dalla prima linea di demarcazione è ancora rappresentato con il livello più basso, quindi l'errore massimo è pari al quanto. Riferito all'intervallo di variazione, in percentuale,
+\begin{equation}
+  \varepsilon_{max} = q , \qquad \varepsilon_{max}\,\% = \frac{100}{M} .
+  \label{l1214:eq:epsasim}
+\end{equation}
+L'errore massimo è anche l'ampiezza della banda di incertezza. Se in uscita si legge un certo livello, il segnale poteva trovarsi in qualunque punto dell'intervallo corrispondente.
+
+\begin{esempio}[quattro livelli su dieci volt]
+  Un segnale di \SI{10}{V} diviso in 4 livelli si rappresenta con i valori \SI{0}{V}, \SI{2.5}{V}, \SI{5}{V} e \SI{7.5}{V}, e l'errore massimo è il \SI{25}{\percent}. Se in uscita si legge \SI{5}{V}, il segnale poteva valere \SI{5.1}{V} come \SI{7.4}{V}.
+\end{esempio}
+
+\begin{correzione}
+  Negli appunti la stessa lettera $\varepsilon$ indica sia il quanto, $(x_{max}-x_{min})/M$, sia l'errore massimo. Nella quantizzazione asimmetrica le due grandezze coincidono, in quella simmetrica no, e qui il quanto si chiama $q$.
+\end{correzione}
+
+\subsection{Il numero di bit}
+
+Per ragioni costruttive conviene che $M$ sia una potenza di 2. Normalmente si parte da $2^8 = 256$ livelli, poi 512, 1024 e così via fino a $2^{24}$. Con
+\begin{equation}
+  M = 2^n , \qquad \varepsilon_{max}\,\% = \frac{100}{2^n} ,
+  \label{l1214:eq:bit}
+\end{equation}
+$n$ è il numero di bit del convertitore. Con 8 bit si distinguono 256 livelli, a cui si associano i numeri da 0 (00000000) a 255 (11111111).
+
+Il problema di solito si presenta al contrario. È data l'incertezza massima accettabile, da cui si ricava il numero di livelli $M$, e si cerca $n$. Siccome $\log_2 M$ in generale non è intero, e un convertitore a 7,4 bit non esiste, si prende l'intero superiore,
+\begin{equation}
+  n = \lceil \log_2 M \rceil .
+  \label{l1214:eq:n}
+\end{equation}
+Che il logaritmo valga 6,1 o 6,9, si prende sempre 7. Il convertitore che ne risulta fa un po' meglio di quanto richiesto, e va bene così, perché il problema fissa l'incertezza massima che si può accettare.
+
+\begin{correzione}
+  Negli appunti c'è «se ho 6,1 $\Rightarrow$ prendo 8». L'intero superiore di 6,1 è 7, come ha detto il professore: «se viene 6,9 diventa 7, se viene 6,1 sempre 7».
+\end{correzione}
+
+\begin{esempio}[incertezza dell'uno per cento]
+  Se l'incertezza massima accettabile è l'\SI{1}{\percent}, servono $M = 100$ livelli. Le potenze di 2 vicine sono 64 e 128, e 6 bit (64 livelli) non bastano. Si usano 7 bit, cioè 128 livelli, con un'incertezza di circa lo \SI{0.8}{\percent}.
+\end{esempio}
+
+\subsection{La quantizzazione simmetrica}
+
+Con lo stesso numero di livelli si può fare meglio scegliendo come valore rappresentativo di ciascun intervallo il suo valore centrale invece di un estremo. Nell'esempio dei \SI{10}{V} i valori tra \SI{0}{V} e \SI{2.5}{V} non si rappresentano più con \SI{0}{V} ma con \SI{1.25}{V}. La banda di incertezza resta la stessa, ma l'errore ora può essere positivo o negativo e sta tra $-q/2$ e $+q/2$ (figura~\ref{l1214:fig:simm}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[name=sopra, width=9cm, height=6.4cm, axis lines=left, xmin=0, xmax=4.4, ymin=0, ymax=4.6,
+      xtick=\empty, ytick={0.5,1.5,2.5,3.5}, yticklabels={00, 01, 10, 11},
+      extra y ticks={0,4}, extra y tick labels={$x_{min}$, $x_{max}$},
+      ylabel={$x$, $y$}, xlabel={$t$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south}, clip=false]
+      \foreach \l in {1,2,3} {\edef\tmp{\noexpand\draw[rosso!70, thin] (axis cs:0,\l) -- (axis cs:4.2,\l);}\tmp}
+      \addplot[thick, grigio, domain=0:4] {x};
+      \addplot[curva, const plot] coordinates {(0,0.5) (1,1.5) (2,2.5) (3,3.5) (4,3.5)};
+      \node[etich, grigio, anchor=west] at (axis cs:3.3,4.2) {segnale $x$};
+      \node[etich, blu, anchor=west] at (axis cs:4.05,3.5) {livello $y$};
+    \end{axis}
+    \begin{axis}[at={(sopra.south west)}, anchor=north west, yshift=-1.2cm, width=9cm, height=3.4cm,
+      axis lines=middle, xmin=0, xmax=4.4, ymin=-0.7, ymax=0.75,
+      xtick=\empty, ytick={-0.5,0.5}, yticklabels={$-q/2$, $q/2$}, ylabel={$\varepsilon = x - y$}, xlabel={$t$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south}]
+      \addplot[curva, rosso] coordinates {(0,-0.5) (1,0.5) (1,-0.5) (2,0.5) (2,-0.5) (3,0.5) (3,-0.5) (4,0.5)};
+    \end{axis}
+    \legenda{\voce{thick, grigio}{segnale $x$}\quad \voce{thick, blu}{livello $y$}\quad \voce{thin, rosso!70}{estremi degli intervalli}\quad \voce{thick, rosso}{errore $\varepsilon$}}
+  \end{tikzpicture}
+  \caption{Quantizzazione simmetrica con $M = 4$. Ogni intervallo è rappresentato dal suo valore centrale, codificato con due bit. L'errore va da $-q/2$ a $q/2$, la metà di quello della figura~\ref{l1214:fig:asimm}.}
+  \label{l1214:fig:simm}
+\end{figure}
+
+L'errore massimo si è dimezzato,
+\begin{equation}
+  \varepsilon_{max} = \frac{q}{2} , \qquad \varepsilon_{max}\,\% = \frac{100}{2M} .
+  \label{l1214:eq:epssim}
+\end{equation}
+A parità di incertezza servono quindi metà dei livelli, cioè un bit in meno. Per un'incertezza dell'\SI{1}{\percent} bastano 50 livelli, quindi 64, cioè 6 bit invece di 7. I convertitori reali, aggiunge il professore, danno di solito la quantizzazione asimmetrica.
+
+\subsection{La codifica}
+
+Identificati i livelli, resta da scegliere come rappresentarli. Una macchina digitale gestisce numeri binari, e la codifica più semplice associa ai livelli i numeri in base 2. Con 4 livelli bastano due bit, 00, 01, 10 e 11, come nella figura~\ref{l1214:fig:simm}.
+
+\begin{esame}[Indicazione d'esame: la codifica]
+  Sulla codifica ci sarebbe molto da dire, ma il professore non la approfondisce: «è una cosa che non vi chiedo ad esami». I convertitori, invece, fanno parte del programma.
+\end{esame}
+
+\subsection{La scelta del convertitore}
+
+Per scegliere un convertitore adatto a un'applicazione bisogna fissare due cose, la frequenza di campionamento e il livello di quantizzazione.
+
+\begin{esempio}[il convertitore giusto]
+  Il segnale ha una banda di \SI{20}{kHz}. Per la~\eqref{l1214:eq:nyquist} va campionato a una frequenza maggiore di \SI{40}{kHz}. Se si vuole una precisione dell'uno per mille, l'intervallo va diviso in 1000 intervalli. La potenza di 2 immediatamente superiore è $2^{10} = 1024$, e il convertitore giusto è a 10 bit, con una precisione un po' migliore di quella richiesta. Con la quantizzazione simmetrica bastano 500 livelli, quindi $2^9 = 512$ e 9 bit.
+\end{esempio}
+
+\begin{correzione}
+  Negli appunti c'è «almeno \SI{40}{kHz}», ma la condizione è una disuguaglianza stretta, come il professore ha sottolineato (riquadro seguente).
+\end{correzione}
+
+\begin{esame}[Indicazione d'esame: la frequenza di campionamento]
+  A lezione l'esempio era un segnale con una banda di \SI{10}{kHz}. Rispondere «\SI{20}{kHz}» è un errore, mentre «più di \SI{20}{kHz}» è la risposta giusta, e il professore preferisce un valore esplicito, come \SI{22}{kHz}. Anche \SI{21}{kHz} andrebbe ancora bene, \SI{23}{kHz} meglio ancora.
+\end{esame}
+
+\section{Dal numero alla tensione, i convertitori digitale-analogico}
+\label{l1214:sec:da}
+
+Dei due convertitori il più semplice è il digitale-analogico, che a partire da un numero genera una tensione corrispondente. Lo schema che si usa di solito fa arrivare all'ingresso invertente di un amplificatore operazionale una corrente che può assumere valori quantizzati, scelti da una rete di resistenze e interruttori comandati dal dato. Con un dato di 4 bit, $D = D_3D_2D_1D_0$, $D_0$ è il bit meno significativo e $D_3$ il più significativo, e ogni bit comanda un interruttore.
+
+\subsection{Il convertitore a resistori pesati}
+
+Le correnti dei quattro rami devono stare tra loro come 1, 2, 4 e 8. Così con tutti i bit a 1 (il numero 15) la corrente vale 15 volte quella del bit meno significativo, con il solo $D_0$ a 1 vale una volta, e ogni combinazione di bit dà una corrente diversa, per 16 valori possibili da 0 a $15 I_0$. Il nodo d'arrivo è a massa virtuale e $V_{CC}$ è nota, quindi basta scegliere le resistenze (figura~\ref{l1214:fig:pesati}).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{circuitikz}
+    \draw (-0.9,4.6) node[vcc]{$V_{CC}$} -- (-0.9,4.0) -- (5.4,4.0);
+    \foreach \x/\r/\d/\i in {0/R/3/8I_0, 1.8/2R/2/4I_0, 3.6/4R/1/2I_0, 5.4/8R/0/I_0} {
+      \draw (\x,4.0) to[R, l_=$\r$] (\x,2.6) to[nos, l_=$D_\d$] (\x,1.2) to[short, i=$\i$] (\x,0);
+    }
+    \fill (0,4.0) circle (1.4pt) (1.8,4.0) circle (1.4pt) (3.6,4.0) circle (1.4pt);
+    \fill (1.8,0) circle (1.4pt) (3.6,0) circle (1.4pt) (5.4,0) circle (1.4pt);
+    \draw (7.8,-0.5) node[op amp](OA){};
+    \coordinate (n) at ($(OA.-)+(-0.5,0)$);
+    \draw (0,0) -- (n |- 0,0) -- (n) -- (OA.-);
+    \fill (n) circle (1.4pt);
+    \draw (n) -- ++(0,1.5) coordinate(f) to[R, l=$R_f$] (f -| OA.out) -- (OA.out);
+    \draw (OA.+) -- ++(-0.5,0) -- ++(0,-0.4) node[ground]{};
+    \draw (OA.out) -- ++(0.6,0) node[ocirc]{} node[right]{$V_o$};
+  \end{circuitikz}
+  \caption{Convertitore D/A a resistori pesati per un dato di 4 bit. Ogni interruttore $D_i$ chiude il proprio ramo quando il bit vale 1, e le correnti dei rami, nel rapporto 8:4:2:1, si sommano all'ingresso invertente dell'operazionale.}
+  \label{l1214:fig:pesati}
+\end{figure}
+
+Al bit più significativo va $R$, agli altri $2R$, $4R$ e $8R$. Con il solo $D_0$ chiuso scorre $I_0 = V_{CC}/8R$, con il solo $D_3$ scorre $V_{CC}/R = 8 I_0$, e in generale
+\begin{equation}
+  I = D_3\frac{V_{CC}}{R} + D_2\frac{V_{CC}}{2R} + D_1\frac{V_{CC}}{4R} + D_0\frac{V_{CC}}{8R}
+    = \left(D_3 + \frac{D_2}{2} + \frac{D_1}{4} + \frac{D_0}{8}\right)\frac{V_{CC}}{R} ,
+  \label{l1214:eq:pesati}
+\end{equation}
+che con tutti i bit a 1 vale $15 I_0$.
+
+\begin{nota}[la tensione d'uscita]
+  L'ingresso invertente dell'operazionale è a massa virtuale, quindi la corrente $I$ passa tutta in $R_f$ e l'uscita vale $V_o = -R_f I$, proporzionale al dato. Negli appunti le correnti dei rami sono indicate con $I, 2I, 4I, 8I$, qui con $I_0, \dots, 8I_0$ come nella rete a scala.
+\end{nota}
+
+La precisione del convertitore sta tutta nella precisione dei rapporti tra le resistenze. Con pochi bit è facile, ma il rapporto tra la resistenza più grande e la più piccola vale $2^{n-1}$, cioè $2^{23} \simeq \num{8.4e6}$ in un convertitore a 24 bit. Si arriva così a resistenze da megaohm accanto a resistenze piccole, e controllare con precisione rapporti del genere è il vero problema.
+
+\subsection{Il convertitore a scala R-2R}
+
+La soluzione più conveniente usa due soli valori di resistenza, $R$ e $2R$, nella rete a scala di figura~\ref{l1214:fig:scala}.
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{circuitikz}
+    \draw (0,4.1) node[vcc]{$V_{CC}$} -- (0,3.4);
+    \draw (0,3.4) to[R, l=$R$] (2.3,3.4) to[R, l=$R$] (4.6,3.4) to[R, l=$R$] (6.9,3.4) -- (8.4,3.4)
+          to[R, l=$2R$] (8.4,1.4) -- (8.4,1.1) node[ground]{};
+    \node[etich, rosso, left] at (0,3.4) {$8V_0$};
+    \node[etich, rosso, above left] at (2.3,3.45) {$4V_0$};
+    \node[etich, rosso, above left] at (4.6,3.45) {$2V_0$};
+    \node[etich, rosso, above left] at (6.9,3.45) {$V_0$};
+    \foreach \x/\d/\i/\s in {0/3/8I_0/1, 2.3/2/4I_0/0, 4.6/1/2I_0/1, 6.9/0/I_0/0} {
+      \draw (\x,3.4) to[R, l_=$2R$] (\x,1.8);
+      \fill (\x,3.4) circle (1.4pt);
+      \ifnum\s=1 \draw[thick] (\x,1.8) -- (\x-0.38,1.17); \else \draw[thick] (\x,1.8) -- (\x+0.38,1.17); \fi
+      \draw (\x+0.4,1.1) -- (\x+0.4,0.85) node[ground]{};
+      \draw (\x-0.4,1.1) to[short, i_=$\i$] (\x-0.4,-0.4);
+      \node[ocirc] at (\x,1.8) {};
+      \node[ocirc] at (\x-0.4,1.1) {};
+      \node[ocirc] at (\x+0.4,1.1) {};
+      \node[font=\scriptsize, left] at (\x-0.42,1.15) {1};
+      \node[font=\scriptsize, right] at (\x+0.42,1.15) {0};
+      \node[font=\small, right] at (\x+0.1,2.0) {$D_\d$};
+    }
+    \fill (1.9,-0.4) circle (1.4pt) (4.2,-0.4) circle (1.4pt) (6.5,-0.4) circle (1.4pt);
+    \draw (10.6,-0.9) node[op amp](OA){};
+    \coordinate (n) at ($(OA.-)+(-0.5,0)$);
+    \draw (-0.4,-0.4) -- (n |- 0,-0.4) -- (n) -- (OA.-);
+    \fill (n) circle (1.4pt);
+    \draw (n) -- ++(0,1.4) coordinate(f) to[R, l=$R_f$] (f -| OA.out) -- (OA.out);
+    \draw (OA.+) -- ++(-0.5,0) -- ++(0,-0.4) node[ground]{};
+    \draw (OA.out) -- ++(0.5,0) node[ocirc]{} node[right]{$V_o$};
+  \end{circuitikz}
+  \caption{Convertitore D/A a scala R-2R. Ogni deviatore manda la corrente del proprio ramo all'operazionale (posizione 1) o a massa (posizione 0), e in figura il dato è 1010. In entrambe le posizioni l'estremo del deviatore è a \SI{0}{V}, e le tensioni dei nodi si dimezzano da sinistra a destra.}
+  \label{l1214:fig:scala}
+\end{figure}
+
+Gli interruttori sono deviatori, che mandano la corrente del proprio ramo o a massa o all'ingresso invertente dell'operazionale. Qualunque sia la sua posizione, il deviatore ha l'estremo a \SI{0}{V}, perché è collegato direttamente a massa oppure alla massa virtuale dell'operazionale. La rete vede sempre lo stesso carico, e le correnti dei rami non dipendono dal dato.
+
+Le tensioni dei nodi si ricavano partendo da destra. L'ultimo nodo ha verso massa due resistenze $2R$ in parallelo, cioè $2R \pll 2R = R$. Con la resistenza $R$ in serie, il nodo precedente vede verso destra $R + (2R \pll 2R) = 2R$, di nuovo in parallelo a un $2R$ verso massa, e così via. A ogni nodo la rete a destra vale $R$, quindi la tensione si dimezza passando da un nodo al successivo. Chiamando $V_0$ la tensione dell'ultimo nodo,
+\begin{equation}
+  V_{CC} = 8V_0 , \quad 4V_0 , \quad 2V_0 , \quad V_0 ,
+  \label{l1214:eq:scala}
+\end{equation}
+qualunque sia lo stato dei deviatori. Le correnti nei rami $2R$ sono $8I_0$, $4I_0$, $2I_0$ e $I_0$, scalate di un fattore 2 come nel convertitore a resistori pesati, senza bisogno di resistori calibrati su rapporti grandi. Con due soli valori di resistenza si può fare anche un convertitore a 24 bit.
+
+\begin{nota}[il valore di $I_0$]
+  Dalla~\eqref{l1214:eq:scala}, $V_0 = V_{CC}/8$ e $I_0 = V_0/2R = V_{CC}/16R$. La corrente che arriva all'operazionale è quindi
+  \[
+    I = (8D_3 + 4D_2 + 2D_1 + D_0)\, I_0 = \left(D_3 + \frac{D_2}{2} + \frac{D_1}{4} + \frac{D_0}{8}\right)\frac{V_{CC}}{2R} ,
+  \]
+  metà di quella della~\eqref{l1214:eq:pesati} a parità di $R$.
+\end{nota}
+
+\subsection{Il convertitore PWM}
+
+C'è un altro modo per realizzare un convertitore digitale-analogico, oggi il più usato, e non è una rete di resistenze ma un sistema elettronico. Si genera un'onda rettangolare tra 0 e $V_{CC}$, di periodo $T$, che resta alta per un tempo $T_{on}$ (figura~\ref{l1214:fig:pwm}\,(a)).
+
+\begin{figure}[!ht]\stile{1214}
+  \centering
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+      \draw[asse] (0,0) -- (5.6,0) node[right]{$t$};
+      \draw[asse] (0,0) -- (0,2.2);
+      \node[left] at (0,1.5) {$V_{CC}$};
+      \node[left] at (0,0) {$0$};
+      \draw[dashed, grigio] (0,1.5) -- (0.4,1.5);
+      \draw[curva] (0,0) -- (0.4,0) -- (0.4,1.5) -- (1.0,1.5) -- (1.0,0) -- (2.0,0) -- (2.0,1.5) -- (2.6,1.5) -- (2.6,0) -- (3.6,0) -- (3.6,1.5) -- (4.2,1.5) -- (4.2,0) -- (5.2,0);
+      \draw[dashed, rosso, thick] (0,0.5625) -- (5.3,0.5625) node[right]{$\langle V \rangle$};
+      \draw[<->] (0.4,1.85) -- node[above, font=\small]{$T$} (2.0,1.85);
+      \draw[<->] (2.0,-0.3) -- node[below, font=\small]{$T_{on}$} (2.6,-0.3);
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}%
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=7mm]
+      \node[blocco, minimum width=13mm] (p) {PWM};
+      \node[blocco, minimum width=13mm, right=of p, font=\Large] (f) {$\sim$};
+      \foreach \y in {-0.27,-0.09,0.09,0.27} \draw (p.west |- 0,\y) -- ++(-0.5,0);
+      \node[left] at ($(p.west)+(-0.5,0)$) {$D$};
+      \draw[thick] (p) -- (f);
+      \draw (f.east) -- ++(0.6,0) node[ocirc]{} node[right]{$y$};
+      \node[etich, rosso, below=1mm of f, align=center] {filtro\\passa-basso};
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}\\[6pt]
+  \begin{subfigure}[b]{\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+      \foreach \yy/\on/\lab in {2.6/0.25/{piccolo}, 1.3/0.8/{medio}, 0/1.35/{grande}} {
+        \draw[thin, grigio] (0,\yy) -- (5.0,\yy);
+        \draw[curva] (0,\yy) -- (0.3,\yy) -- (0.3,\yy+0.8) -- (0.3+\on,\yy+0.8) -- (0.3+\on,\yy) -- (2.0,\yy) -- (2.0,\yy+0.8) -- (2.0+\on,\yy+0.8) -- (2.0+\on,\yy) -- (3.7,\yy) -- (3.7,\yy+0.8) -- (3.7+\on,\yy+0.8) -- (3.7+\on,\yy) -- (4.9,\yy);
+        \node[etich, anchor=west] at (5.2,\yy+0.4) {$T_{on}$ \lab};
+      }
+    \end{tikzpicture}
+    \caption{}
+  \end{subfigure}
+  \caption{Il convertitore PWM. (a) Onda rettangolare di periodo $T$ e durata $T_{on}$, con il suo valor medio. (b) Il dato $D$ comanda il generatore PWM, e il filtro passa-basso ne estrae il valor medio $y$. (c) Tre forme d'onda con lo stesso periodo e $T_{on}$ diversi, quindi valori medi diversi.}
+  \label{l1214:fig:pwm}
+\end{figure}
+
+Il suo valor medio è
+\begin{equation}
+  \langle V \rangle = V_{CC}\,\frac{T_{on}}{T} ,
+  \label{l1214:eq:pwm}
+\end{equation}
+e si controlla con il rapporto $T_{on}/T$. Per estrarre il valor medio basta un filtro passa-basso. La tecnica si chiama \emph{Pulse Width Modulation} (PWM), e il convertitore è formato da un generatore PWM e da un filtro passa-basso (figura~\ref{l1214:fig:pwm}\,(b)).
+
+Il dato digitale in ingresso al generatore controlla il rapporto $T_{on}/T$ attraverso un contatore, che genera tutti i possibili livelli di durata (figura~\ref{l1214:fig:pwm}\,(c)). Con $n$ bit le durate possibili sono $2^n$, a passi uguali,
+\begin{equation}
+  T_{on} = k\,\frac{T}{2^n} , \qquad k = 0, 1, \dots, 2^n - 1 .
+  \label{l1214:eq:ton}
+\end{equation}
+A 10 bit sono 1024 durate possibili, e il contatore conta fino a 1023.
+
+\begin{correzione}
+  Negli appunti c'è «$T_{on} = 1, 2, 4, \dots, 1023$», «1023 stati». Le durate crescono a passi uguali, non per potenze di 2, e a 10 bit sono $2^{10} = 1024$, da 0 a 1023 passi, come ha detto il professore («1024 durate possibili», «$2^n$ possibili valori del rapporto $T_{on}/T$»).
+\end{correzione}
+
+Il vantaggio è che fino all'ultimo si resta nel mondo digitale. Nei convertitori a resistori si esce nel mondo analogico già con le resistenze e gli interruttori. Qui c'è solo qualcosa che vale 0 o 1 fino al filtro, che porta il risultato nel mondo analogico. Il generatore PWM, poi, è una periferica dei processori, un timer che si programma per tenere alta l'uscita per un certo numero di microsecondi mentre il processore fa altro. Le reti a resistori si trovano ancora all'interno dei convertitori, ma sono ormai riservate ai circuiti molto veloci, dove non c'è il tempo di far fare i conti al processore. Il PWM è ciò che si userà dal corso successivo.
+

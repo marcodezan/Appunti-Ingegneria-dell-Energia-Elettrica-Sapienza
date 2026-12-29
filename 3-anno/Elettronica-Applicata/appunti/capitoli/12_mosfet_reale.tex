@@ -1,0 +1,553 @@
+% Il MOSFET reale: effetto Early, breakdown, terzo quadrante, interruttore e pilotaggio.
+% Lezioni del 12, 23 e 30 novembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{12, 23 e 30 novembre 2026}{Il MOSFET reale e il MOSFET come interruttore}
+
+\input{capitoli/macro}
+
+Il modello usato finora è quello di un transistor ideale. In saturazione la corrente non dipende da $V_{DS}$, la tensione fra drain e source è positiva e può crescere quanto si vuole, e il gate non assorbe corrente. Nessuna di queste condizioni è vera fino in fondo, e questo capitolo le toglie una alla volta. Prima si aumenta $V_{DS}$ e si guarda che cosa succede nel tratto di saturazione e oltre, poi la si inverte e si incontra il diodo di body. Con queste informazioni si costruisce un interruttore che blocca la corrente nei due versi, e si vede quanto costa accenderlo e spegnerlo molte volte al secondo.
+
+\section{La resistenza d'uscita}
+\label{l12:sec:early}
+
+\subsection{Il generatore ideale}
+
+Per $V_{DS}$ piccola la corrente segue la resistenza $R_{DS0}+R_{DS}(V_{GS})$. Quando $V_{DS}$ supera $V_{GS}-V_t$ il canale si strozza, e da lì in poi $I_D$ non dipende più da $V_{DS}$ (figura~\ref{l12:fig:generatore}\,(a)). Il transistor è un \textbf{generatore di corrente controllato} dalla tensione $V_{GS}$.
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{subfigure}[b]{0.38\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=4.2cm,axis lines=middle,xmin=0,xmax=5,ymin=0,ymax=3,
+  xtick=\empty,ytick=\empty,xlabel={$\VDS$},ylabel={$\ID$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east}]
+  \addplot[very thick,blue!70!black,domain=0.3:4.6] {2};
+\end{axis}
+\end{tikzpicture}
+\caption{Caratteristica ideale in saturazione: $\ID$ non dipende da $\VDS$.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.58\textwidth}
+\centering
+\begin{circuitikz}[scale=0.9,transform shape]
+  % MOSFET
+  \draw (0,0) node[nmos] (M) {};
+  \node[left] at (M.G) {$G$};
+  \node[above] at (M.D) {$D$};
+  \node[below] at (M.S) {$S$};
+  \node at (1.3,0) {\Large $\equiv$};
+  % modello equivalente
+  \draw (5.4,1.5) node[above]{$D$} -- (5.4,1.2) -- (4.8,1.2)
+        to[cI, l_={$k(\VGS-\Vt)^2$}] (4.8,-1.2) -- (5.4,-1.2) -- (5.4,-1.5) node[below]{$S$};
+  \draw (5.4,1.2) -- (6.2,1.2) to[R, l=$R_o$] (6.2,-1.2) -- (5.4,-1.2);
+  \fill (5.4,1.2) circle (1.5pt) (5.4,-1.2) circle (1.5pt);
+\end{circuitikz}
+\caption{Modello equivalente in saturazione: generatore di corrente controllato in parallelo a $R_o$.}
+\end{subfigure}
+\caption{Il MOSFET in saturazione come generatore di corrente.}
+\label{l12:fig:generatore}
+\end{figure}
+
+Il modello della figura~\ref{l12:fig:generatore}\,(b) contiene già la prima correzione, la resistenza $R_o$ in parallelo al generatore.
+
+\subsection{L'effetto Early}
+
+In realtà la corrente di saturazione cresce leggermente con $V_{DS}$, perché il canale si accorcia un poco (sezione~\ref{l1105:sec:strozzamento}). Si tiene conto di questo con un fattore in più,
+\begin{equation}
+  I_D = k\,(V_{GS}-V_t)^2\left(1+\frac{V_{DS}}{V_A}\right) ,
+  \label{l12:eq:early}
+\end{equation}
+dove $V_A$ è la \emph{tensione di Early}, normalmente grande. Ponendo $I_D = 0$ si trova $V_{DS} = -V_A$ per qualunque $V_{GS}$. I tratti di saturazione, prolungati, convergono quindi tutti in un punto dell'asse negativo (figura~\ref{l12:fig:early}).%
+\footnote{Negli appunti il punto di convergenza è indicato con $V_A$, ma si trova a $-V_A$.}
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6.5cm,axis lines=middle,
+  xmin=-9.5,xmax=10.5,ymin=0,ymax=9.5,
+  xtick={-8},xticklabels={$-V_A$},ytick=\empty,
+  xlabel={$\VDS$},ylabel={$\ID$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east},
+  clip=false]
+  % estrapolazioni (tratteggiate) che convergono in -V_A
+  \foreach \vo in {1,1.5,2}{
+    \addplot[gray,dashed,domain=-8:\vo] {\vo^2*(1+x/8)};
+  }
+  % caratteristiche: triodo + saturazione con effetto Early (V_A = 8, k = 1)
+  \foreach \vo in {1,1.5,2}{
+    \addplot[thick,blue!70!black,domain=0:\vo,samples=40] {(2*\vo*x-x^2)*(1+x/8)};
+    \addplot[thick,blue!70!black,domain=\vo:10] {\vo^2*(1+x/8)};
+  }
+  % confine triodo/saturazione: VDS = VGS - Vt
+  \addplot[red!70!black,dotted,thick,domain=0:2.6,samples=40] {x^2*(1+x/8)};
+  \node[red!70!black,font=\small,anchor=east] at (axis cs:2.0,8.6) {$\VDS=\VGS-\Vt$};
+  \fill (axis cs:-8,0) circle (2pt);
+  \node[font=\small,anchor=west] at (axis cs:10.1,7.0) {$\VGS$ crescente};
+  \draw[->,thick] (axis cs:10.3,2.0) -- (axis cs:10.3,6.6);
+\end{axis}
+  \legenda{\voce{thick, blue!70!black}{caratteristiche}\quad \voce{dashed, gray}{prolungamenti fino a $-V_A$}\quad \voce{dotted, thick, red!70!black}{confine triodo--saturazione}}
+\end{tikzpicture}
+\caption{Caratteristiche di uscita con effetto Early: in saturazione le rette, prolungate,
+convergono tutte nel punto $\VDS=-V_A$.}
+\label{l12:fig:early}
+\end{figure}
+
+Molto spesso al posto di $V_A$ si usa il suo inverso, $\lambda = 1/V_A$, che si misura in \si{\per\volt}.
+
+\senzabarriera
+\subsection{\texorpdfstring{Il valore di $R_o$}{Il valore di Ro}}
+
+La pendenza della caratteristica in saturazione è l'inverso della resistenza d'uscita,
+\begin{equation}
+  \frac{1}{R_o} = \frac{\partial I_D}{\partial V_{DS}} = k\,(V_{GS}-V_t)^2\,\lambda .
+  \label{l12:eq:pendenza}
+\end{equation}
+
+\begin{risultato}[La resistenza d'uscita]
+\begin{equation}
+  R_o = \frac{1}{\lambda\,k\,(V_{GS}-V_t)^2} .
+  \label{l12:eq:ro}
+\end{equation}
+È la formula da usare negli esercizi, perché chiede soltanto $V_{GS}$.
+\end{risultato}
+
+Se si conosce la corrente si può ricavare $k\,(V_{GS}-V_t)^2$ dalla~\eqref{l12:eq:early} e scrivere
+\begin{equation*}
+  R_o = \frac{1+\lambda V_{DS}}{\lambda I_D} \simeq \frac{1}{\lambda I_D} = \frac{V_A}{I_D} ,
+\end{equation*}
+dove l'approssimazione vale perché $\lambda V_{DS}$ è molto minore di 1. Più corrente si fa passare, più piccola è la resistenza d'uscita.
+
+\begin{notabreve}
+Nell'esercizio della sezione~\ref{l12:sec:esercizio}, con $\lambda = \SI{0.001}{\per\volt}$ e una corrente di \SI{0.76}{\milli\ampere}, risulta $R_o \simeq \SI{1.3}{\mega\ohm}$. In parallelo alle resistenze del circuito non si nota nemmeno. Conterà invece negli amplificatori, dove si cercano carichi molto grandi (sezione~\ref{l23:sec:ro}).
+\end{notabreve}
+
+\section{Quando la tensione è troppo alta, il breakdown}
+\label{l12:sec:breakdown}
+
+La corrente cresce poco con $V_{DS}$, ma solo fino a un certo punto. Un elettrone libero, accelerato dal campo elettrico, prima o poi va a sbattere contro un atomo del reticolo (figura~\ref{l12:fig:urto}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+  \foreach \x in {0,1.4,2.8,4.2}{
+    \foreach \y in {0,1}{
+      \draw (\x,\y) circle (0.22);
+      \fill (\x+0.1,\y+0.12) circle (0.04);
+    }
+  }
+  \fill[blue!70!black] (0.7,0.5) circle (0.08);
+  \draw[->,thick,blue!70!black] (0.8,0.45) -- (1.25,0.2);
+  \node[blue!70!black,font=\small] at (0.55,0.25) {$e^-$};
+  \draw[->,thick] (-1.3,0.5) -- (-0.5,0.5) node[midway,above]{$\vec E$};
+\end{tikzpicture}
+\caption{Elettrone libero accelerato dal campo elettrico tra gli atomi del reticolo.}
+\label{l12:fig:urto}
+\end{figure}
+
+Se il campo è molto grande l'elettrone arriva all'urto con un'energia cinetica notevole, riesce a scuotere l'atomo e a fargli liberare altri elettroni. Anche questi vengono accelerati, e si innesca una reazione a catena, il \emph{breakdown a valanga}. Il materiale diventa un conduttore e il transistor si comporta quasi come un cortocircuito.%
+\footnote{Più precisamente la tensione resta vicina al valore di breakdown $V_{BR}$, mentre la corrente può crescere moltissimo ed è limitata solo dal circuito esterno. A danneggiare il componente è la potenza $V_{BR}\,I$.}
+Impulsi molto piccoli si possono sopportare, ma ogni volta il componente si degrada.
+
+\begin{notabreve}
+Per i transistor di potenza il costruttore indica nei dati tecnici l'energia massima di un singolo impulso, chiamata \emph{avalanche energy}.
+\end{notabreve}
+
+\section{Quando la tensione si inverte, il terzo quadrante}
+\label{l12:sec:terzo}
+
+\subsection{Il diodo di body}
+
+Con $V_{DS}$ negativa bisogna guardare la struttura del transistor. Nella figura~\ref{l12:fig:body} il gate è collegato al source, $V_{GS} = 0$ e il canale non c'è.
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{circuitikz}[scale=0.85,transform shape]
+  % substrato p
+  \draw[fill=gray!8] (0,0) rectangle (8,2.5);
+  \node at (4,0.45) {substrato $p$ (body)};
+  % regioni n+
+  \draw[fill=blue!15] (0.8,1.7) rectangle (2.6,2.5); \node at (1.7,2.1) {$n^+$};
+  \draw[fill=blue!15] (5.4,1.7) rectangle (7.2,2.5); \node at (6.3,2.1) {$n^+$};
+  % ossido e gate
+  \draw[fill=gray!40] (2.4,2.5) rectangle (5.6,2.72);
+  \draw[fill=gray!70] (2.4,2.72) rectangle (5.6,3.15);
+  % terminali
+  \draw (1.7,2.5) -- (1.7,3.8);
+  \draw (4,3.15) -- (4,3.8);
+  \draw (6.3,2.5) -- (6.3,3.8) node[ocirc]{} node[above]{$D$};
+  % corto gate-source e body-source
+  \draw (1.7,3.8) node[circ]{} -- (4,3.8);
+  \node[above] at (1.7,3.8) {$S$};
+  \node[above] at (4,3.8) {$G$};
+  \draw (4,0) -- (4,-0.5) -- (-0.6,-0.5) -- (-0.6,3.8) -- (1.7,3.8);
+  \node[left,font=\small,align=right] at (-0.6,1.5) {body\\collegato\\al source};
+  % diodo di body (anodo nel body p, catodo nel drain n+)
+  \draw (6.3,0.7) to[D] (6.3,1.7);
+  \draw[->,thin] (8.6,1.2) node[right,font=\small,align=left]{diodo di body\\(anodo $p$, catodo $n^+$)} -- (6.6,1.2);
+\end{circuitikz}
+\caption{Sezione schematica del MOSFET a canale $n$ con gate e body collegati al source:
+tra body ($p$) e drain ($n^+$) esiste una giunzione $pn$, il \emph{diodo di body}.}
+\label{l12:fig:body}
+\end{figure}
+
+Tra il body, che è P, e il drain, che è N, c'è però una giunzione. Il body è collegato al source, quindi il diodo ha l'anodo sul source e il catodo sul drain. Se $V_{DS}$ è positiva è polarizzato in inversa e non si nota. Se $V_{DS}$ si inverte e in modulo supera $V_\gamma$, il diodo conduce anche a transistor spento.
+
+I due simboli della figura~\ref{l12:fig:simboli} si distinguono proprio per il body.
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{subfigure}[b]{0.4\textwidth}
+\centering
+\begin{circuitikz}
+  \draw (0,0) node[nmos,arrowmos] (M) {};
+  \node[left] at (M.G) {$G$};
+  \node[above] at (M.D) {$D$};
+  \node[below] at (M.S) {$S$};
+\end{circuitikz}
+\caption{MOSFET ``classico'' (simbolo semplificato).}
+\end{subfigure}
+\hspace{1cm}
+\begin{subfigure}[b]{0.4\textwidth}
+\centering
+\begin{circuitikz}
+  \draw (0,0) node[nigfetebulk] (M) {};
+  \node[left] at (M.G) {$G$};
+  \node[above] at (M.D) {$D$};
+  \node[below] at (M.S) {$S$};
+  \node[right] at (M.bulk) {$B$};
+\end{circuitikz}
+\caption{MOSFET ad arricchimento (canale $n$).}
+\end{subfigure}
+\caption{Due simboli del MOSFET a canale N.}
+\label{l12:fig:simboli}
+\end{figure}
+
+Il primo, semplificato, è quello usato di solito negli schemi. Nel secondo compare anche il terminale di body, con la freccia rivolta verso il canale, che indica un canale N. Il canale tratteggiato ricorda che a $V_{GS} = 0$ non esiste e va creato, come in tutti i transistor ad arricchimento.
+
+\subsection{Il canale conduce nei due versi}
+
+Se invece $V_{GS} > V_t$ il canale c'è, e i suoi elettroni possono scorrere in un verso o nell'altro. Vicino all'origine il transistor è una resistenza, e la caratteristica prosegue diritta nel terzo quadrante (figura~\ref{l12:fig:origine}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.5cm,height=5.5cm,axis lines=middle,xmin=-2,xmax=2,ymin=-2,ymax=2,
+  xtick=\empty,ytick=\empty,xlabel={$\VDS$},ylabel={$\ID$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east},clip=false]
+  \addplot[very thick,blue!70!black,domain=-1.6:1.6] {x};
+  \draw[red!70!black,thick] (axis cs:-0.85,-0.85) ellipse [x radius=0.75cm, y radius=0.55cm];
+  \node[red!70!black,font=\small] at (axis cs:-0.9,-1.75) {$\VDS<0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Con $\VGS>\Vt$ e $\VDS$ piccola il canale conduce in entrambi i versi: la
+caratteristica passa per l'origine e prosegue nel terzo quadrante.}
+\label{l12:fig:origine}
+\end{figure}
+
+Allontanandosi dall'origine la simmetria si perde (figura~\ref{l12:fig:quadranti}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7cm,axis lines=middle,
+  xmin=-1.0,xmax=4.3,ymin=-6,ymax=5,
+  xtick={-0.6},xticklabels={$-V_\gamma$},ytick=\empty,
+  xticklabel style={anchor=north east,fill=white,inner sep=1pt},
+  xlabel={$\VDS$},ylabel={$\ID$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east},
+  axis on top,restrict y to domain=-6:5,clip=false]
+  % zona in cui il MOSFET si comporta da resistenza
+  \fill[green!12] (axis cs:-0.5,-6) rectangle (axis cs:0,5);
+  % curve: primo quadrante (triodo + saturazione), terzo quadrante (canale + diodo)
+  \foreach \vo in {1,1.5,2}{
+    \addplot[thick,blue!70!black,domain=0:\vo,samples=30] {2*\vo*x-x^2};
+    \addplot[thick,blue!70!black,domain=\vo:4.2] {\vo^2};
+    \addplot[thick,blue!70!black,domain=-0.95:0,samples=80]
+      {2*\vo*x-x^2 - 2.5e-6*(exp(-x/0.05)-1)};
+  }
+  \node[font=\small,green!40!black,anchor=north] at (axis cs:-0.25,-6.1) {MOSFET resistivo};
+  \node[font=\small,anchor=west] at (axis cs:2.4,4.5) {$\VGS$ crescente};
+  \draw[dashed,gray] (axis cs:-0.6,-6) -- (axis cs:-0.6,5);
+\end{axis}
+\end{tikzpicture}
+\caption{Caratteristiche estese al terzo quadrante (qualitative). Per $\VDS<0$ le curve
+non saturano; oltre $-V_\gamma$ entra in conduzione il diodo di body e la corrente cresce
+rapidamente (in modulo). In verde la zona $-\qty{0.5}{\volt}\le\VDS\le 0$.}
+\label{l12:fig:quadranti}
+\end{figure}
+
+Da una parte la curva satura, dall'altra no. Con $V_{DS}$ negativa drain e source si scambiano i ruoli e la tensione che comanda il canale diventa quella fra gate e drain, $V_{GD} = V_{GS}-V_{DS}$, che è più grande di $V_{GS}$ e cresce insieme a $|V_{DS}|$. Il canale quindi non si strozza. Oltre $-V_\gamma$, poi, comincia a condurre anche il diodo.
+
+Il transistor può perciò lavorare nel terzo quadrante, ma solo fino a $V_\gamma$. Se ci si mantiene fra \SI{-0.5}{\volt} e 0 il diodo resta spento con un certo margine e il MOSFET fa da resistenza.
+
+\begin{notabreve}
+È ciò che si sfrutta nella \emph{rettificazione sincrona}, dove un MOSFET acceso prende il posto di un diodo e lascia cadere una tensione molto minore di $V_\gamma$.
+\end{notabreve}
+
+\subsection{Spegnere il diodo, il recupero inverso}
+
+Perché evitare che il diodo entri in conduzione? Il problema arriva quando lo si vuole spegnere. Mentre conduce, vicino alla giunzione si accumulano portatori minoritari, e prima di tornare a bloccare il diodo deve liberarsene. Per un breve tempo $t_{rr}$ la corrente scorre al contrario, con un picco $I_{RR}$ (figura~\ref{l12:fig:recupero}). È la fase di \emph{recovery}, o recupero inverso.%
+\footnote{Negli appunti è scritto che il picco «svuota la regione dagli elettroni». La carica da rimuovere è fatta di portatori minoritari, cioè lacune nella zona N ed elettroni nella zona P.}
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5cm,axis lines=middle,xmin=0,xmax=7,ymin=-1.3,ymax=1.5,
+  xtick=\empty,ytick={1,-0.9},yticklabels={$I_F$,$-I_{RR}$},
+  xlabel={$t$},ylabel={$i_D$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east},clip=false]
+  \addplot[very thick,blue!70!black] coordinates {(0,1) (2,1) (3,0) (3.9,-0.9)};
+  \addplot[very thick,blue!70!black,domain=3.9:7,samples=60] {-0.9*exp(-(x-3.9)/0.35)};
+  \draw[dashed] (axis cs:3.9,-0.9) -- (axis cs:0,-0.9);
+  \draw[<->] (axis cs:3,-1.15) -- node[below,font=\small]{$t_{rr}$} (axis cs:4.9,-1.15);
+  \draw[dotted] (axis cs:3,0) -- (axis cs:3,-1.2);
+  \draw[dotted] (axis cs:4.9,-0.05) -- (axis cs:4.9,-1.2);
+\end{axis}
+\end{tikzpicture}
+\caption{Andamento qualitativo della corrente nel diodo durante lo spegnimento: picco di
+corrente inversa $I_{RR}$ e tempo di recupero $t_{rr}$.}
+\label{l12:fig:recupero}
+\end{figure}
+
+Si può rimediare mettendo fra drain e source un \textbf{diodo Schottky} (figura~\ref{l12:fig:schottky}).
+
+\begin{figure}[!ht]\stile{1112}
+\centering
+\begin{circuitikz}
+  \draw (0,0) node[nigfetebulk] (M) {};
+  \node[left] at (M.G) {$G$};
+  \draw (M.bulk) -- ++(0.35,0) |- (M.S);
+  \draw (M.D) -- ++(0,0.4) coordinate (d) -- ++(1.8,0) coordinate (d2);
+  \draw (M.S) -- ++(0,-0.4) coordinate (s) -- ++(1.8,0) coordinate (s2);
+  \draw (s2) to[sD, l_=Schottky] (d2);
+  \fill (d) circle (1.5pt) (s) circle (1.5pt);
+  \draw (d) -- ++(0,0.4) node[above]{$D$};
+  \draw (s) -- ++(0,-0.4) node[below]{$S$};
+\end{circuitikz}
+\caption{Diodo Schottky in parallelo tra drain e source (anodo sul source, catodo sul drain,
+come il diodo di body).}
+\label{l12:fig:schottky}
+\end{figure}
+
+Lo Schottky entra in conduzione a una tensione più bassa, e quindi toglie la corrente al diodo di body, che resta spento. I suoi picchi di corrente allo spegnimento sono molto più piccoli.
+
+\begin{notabreve}
+Il diodo Schottky è una giunzione tra un metallo e un semiconduttore, conduce con i soli portatori maggioritari e non accumula carica di minoritari. La sua soglia è di 0,2--\SI{0.4}{\volt}, contro i 0,6--\SI{0.7}{\volt} di una giunzione al silicio.
+\end{notabreve}
+
+\section{Il MOSFET come interruttore}
+\label{l1130:sec:switch}
+
+\subsection{Un interruttore con un diodo in parallelo}
+
+Un MOSFET che lavora fra lo spegnimento e il triodo è un interruttore. Il diodo di body però c'è sempre, e l'interruttore reale è quello della figura~\ref{l1130:fig:mos-interruttore}\,(b), che blocca una $V_{DS}$ positiva e non una negativa.
+
+\begin{figure}[!ht]\stile{1130}
+  \centering
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=8.2cm, height=6.2cm, axis lines=middle,
+        xmin=-1.5, xmax=4.4, ymin=-4.2, ymax=5.4, xtick=\empty, ytick=\empty,
+        xlabel={$V_{DS}$}, ylabel={$I_D$}, xlabel style={anchor=north},
+        ylabel style={anchor=east}, clip=false]
+        \foreach \vo in {1,1.5,2}{
+          \addplot[thick, blu, domain=0:\vo, samples=40] {2*\vo*x-x^2};
+          \addplot[thick, blu, domain=\vo:3.9, samples=2] {\vo^2 + 0.06*\vo^2*(x-\vo)};
+          \addplot[thick, blu, domain=-0.7:0, samples=40] {2*\vo*x-x^2};
+        }
+        \draw[thick, blu] (axis cs:0,0) -- (axis cs:3.9,0);
+        \draw[thick, blu] (axis cs:-0.7,0) -- (axis cs:-0.7,-4.1);
+        \node[above] at (axis cs:-0.75,0) {$-V_\gamma$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Caratteristiche nel primo e nel terzo quadrante.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}
+      \draw (0,3.2) node[ocirc]{} -- (0,2.7) to[nos] (0,0.7) -- (0,0.2) node[ocirc]{};
+      \draw (0,0.7) -- (1.2,0.7) to[D] (1.2,2.7) -- (0,2.7);
+      \fill (0,2.7) circle (1.4pt) (0,0.7) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Il MOSFET come interruttore.}
+  \end{subfigure}
+  \caption{Il MOSFET usato come interruttore. Nel terzo quadrante il diodo di body limita $V_{DS}$ a $-V_\gamma$, anche a transistor spento. Nella (b) il drain è il terminale in alto, il catodo del diodo.}
+  \label{l1130:fig:mos-interruttore}
+\end{figure}
+
+Per molte applicazioni basta lavorare nel primo quadrante. Se però si ha a che fare con una batteria, spegnere il MOSFET permette di evitare che si scarichi, ma non può impedire che qualcuno la carichi; e se lo si monta nell'altro verso, in modo che impedisca la carica, non impedisce più la scarica. Come si ottiene un interruttore che blocchi la corrente in entrambi i versi?
+
+\subsection{Lo switch bidirezionale}
+
+La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che hanno i source in comune.
+
+\begin{figure}[!ht]\stile{1130}
+  \centering
+  \begin{circuitikz}[scale=0.9, transform shape]
+    \draw (3.0,4.2) node[nmos](T2){};
+    \draw (3.0,1.4) node[nmos, yscale=-1](T1){};
+    \node[above left] at ($(T2)+(-0.5,0.45)$) {$T_2$};
+    \node[below left] at ($(T1)+(-0.5,-0.45)$) {$T_1$};
+    \draw (T2.S) -- (T1.S);
+    \draw (T2.D) -- (3.0,5.6) node[ocirc]{} node[right]{al carico};
+    \draw (T1.D) -- (3.0,0.1) node[ground]{};
+    \draw (3.0,3.2) -- (4.6,3.2) to[D, l_=$D_2$] (4.6,5.2) -- (3.0,5.2);
+    \draw (3.0,2.4) -- (4.6,2.4) to[D, l=$D_1$] (4.6,0.4) -- (3.0,0.4);
+    \node[left] at (3.0,2.8) {$X$};
+    \draw (T1.G) -- (0.2,1.4) node[ocirc]{};
+    \draw (T2.G) -- (1.2,4.2) -- (1.2,1.4);
+    \draw (0.2,1.4) to[open, v_=$V_G$] (0.2,0.0) node[ocirc]{} node[ground]{};
+    \draw[tens] ($(T2.S)+(-0.1,0.0)$) to[bend left=40]
+      node[below left, pos=0.55, inner sep=1pt]{\small$V_{GS2}$} ($(T2.G)+(0.1,-0.12)$);
+    \draw[tens] ($(T1.S)+(-0.1,0.0)$) to[bend right=40]
+      node[above left, pos=0.55, inner sep=1pt]{\small$V_{GS1}$} ($(T1.G)+(0.1,0.12)$);
+    \fill (1.2,1.4) circle (1.6pt) (3.0,5.2) circle (1.6pt) (3.0,0.4) circle (1.6pt)
+      (3.0,3.2) circle (1.6pt) (3.0,2.4) circle (1.6pt);
+  \end{circuitikz}
+  \caption{Lo switch bidirezionale: due MOSFET con i source in comune nel nodo $X$. $D_1$ e $D_2$ sono i diodi di body di $T_1$ e $T_2$.}
+  \label{l1130:fig:switch}
+\end{figure}
+
+Il nodo centrale $X$ non è collegato ad altro; un drain si affaccia a massa, l'altro verso il circuito di carico, e i gate sono uniti e pilotati dalla stessa tensione $V_G$.
+
+Quando i due MOS sono spenti restano due diodi contrapposti, collegati dorso a dorso. La corrente non può scorrere in un verso perché è bloccata da $D_2$, né nell'altro perché è bloccata da $D_1$: i due diodi si neutralizzano a vicenda e il terzo quadrante scompare. Con una batteria, se si riesce a spegnere i MOSFET non si può né caricarla né scaricarla.
+
+Resta da verificare che si riesca anche ad accenderli. Si applica ai gate una tensione $V_G$ rispetto a massa e si scrive la maglia che passa per $V_{GS2}$ e per il diodo $D_1$, che per far arrivare la corrente a massa deve andare in conduzione:
+\begin{equation}
+  V_G - V_{GS2} - V_{\gamma1} = 0
+  \quad\Longrightarrow\quad
+  V_{GS2} = V_G - V_{\gamma1} .
+\end{equation}
+$T_2$ si accende se $V_{GS2}$ supera la sua soglia:
+\begin{equation}
+  V_G > V_{t2} + V_{\gamma1}
+  \quad\Longrightarrow\quad
+  T_2 \text{ acceso} .
+  \label{l1130:eq:accensione}
+\end{equation}
+Per $T_1$ la corrente scorre nell'altro quadrante, ma un MOSFET acceso non ha nessuna difficoltà a portarla. $T_1$ è montato capovolto, però il suo gate è lo stesso nodo e il suo source è lo stesso nodo $X$, quindi
+\begin{equation}
+  V_{GS1} = V_{GS2}
+  \quad\Longrightarrow\quad
+  T_1 \text{ acceso} .
+\end{equation}
+
+\begin{risultato}[Accensione dello switch bidirezionale]
+  Se $V_G > V_{t2} + V_{\gamma1}$ si accendono entrambi i transistor. La soglia è salita, perché bisogna mandare in conduzione il diodo parassita del transistor in basso; una volta superata, il circuito si comporta come un qualunque MOS.
+\end{risultato}
+
+Questo circuito fa da interruttore, e normalmente si usa in triodo. Ogni transistor equivale allora a una resistenza $\Ron$, e lo switch acceso vale $2\Ron$: si paga con un po' di dissipazione la capacità di bloccare la corrente in entrambi i versi.
+
+\begin{nota}[la condizione di accensione]
+  La~\eqref{l1130:eq:accensione} è una condizione sufficiente: è ricavata nel caso peggiore, in cui $X$ si trova a $V_{\gamma1}$. Appena $T_1$ si accende, il suo canale fa da cortocircuito a $D_1$, $X$ si riporta vicino a massa e le due $V_{GS}$ tornano vicine a $V_G$. A regime basta quindi qualcosa in meno: in un calcolo con $V_t = \SI{2}{V}$, $k = \SI{100}{mA/V^2}$ e un carico da \SI{100}{\ohm} alimentato a \SI{10}{V}, lo switch conduce già con $V_G = \SI{2.5}{V}$.
+\end{nota}
+
+\begin{nota}[quando i MOS sono davvero spenti]
+  Il ragionamento sui due diodi vale se entrambi i MOS restano spenti, cioè se $V_{GS} = 0$, con il gate allo stesso potenziale di $X$. Se $V_G$ è riferita a massa, come in figura~\ref{l1130:fig:switch}, e il terminale in alto diventa negativo, $X$ lo segue attraverso $D_2$. Con $V_G = 0$ si ha allora $V_{GS1} = V_{GS2} = -V_X > 0$, e quando il terminale scende sotto circa $-V_t$ i MOS si accendono da soli. Nell'esempio della nota precedente, con il carico alimentato a \SI{-10}{V} e $V_G = 0$, passano circa \SI{68}{mA}. Per bloccare una tensione negativa bisogna portare $V_G$ al potenziale del terminale negativo, oppure comandare i gate rispetto a $X$. A lezione questo punto non è stato discusso.
+\end{nota}
+
+\section{Quanto costa accenderlo e spegnerlo}
+\label{l23:sec:capacita}
+
+\subsection{Le capacità del MOS}
+
+Un interruttore si usa per aprire e chiudere un circuito, spesso molte volte al secondo. In continua il gate è un circuito aperto e comandarlo non costa nulla. In realtà tra i terminali del transistor ci sono tre capacità, $C_{GS}$ tra gate e source, $C_{GD}$ tra gate e drain e $C_{DS}$ tra drain e source (figura~\ref{l23:fig:capacita}).
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,0) node[nmos](M){};
+      \draw (M.G) -- ++(-1.6,0) node[ocirc]{} node[left]{$G$} coordinate(g);
+      \draw (M.D) -- ++(0,0.7) node[ocirc]{} node[right]{$D$} coordinate(d);
+      \draw (M.S) -- ++(0,-0.7) node[ocirc]{} node[right]{$S$} coordinate(s);
+      \coordinate (a) at ($(g)!0.45!(M.G)$);
+      \draw (a) |- ($(d)+(0,-0.35)$) coordinate(dd);
+      \draw (a) |- ($(s)+(0,0.35)$) coordinate(ss);
+      \draw (a |- dd) ++(0.2,0) coordinate(x1);
+      \draw (a |- dd) to[C, l=$C_{GD}$] (dd -| M.D);
+      \draw (a |- ss) to[C, l_=$C_{GS}$] (ss -| M.S);
+      \draw (dd -| M.D) -- ++(1.1,0) to[C, l=$C_{DS}$] ($(ss -| M.S)+(1.1,0)$) -- (ss -| M.S);
+    \end{circuitikz}
+    \caption{Capacità tra i terminali.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.62\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[above]{$G$} -- (0.8,2.4);
+      \draw (0,0) node[ocirc]{} node[below]{$S$} -- (8.0,0);
+      \draw (0.8,2.4) to[C, l_=$C_{GS}$] (0.8,0);
+      \draw (0.8,2.4) to[C, l=$C_{GD}$] (2.8,2.4);
+      \draw (2.8,2.4) -- (8.0,2.4) node[ocirc]{} node[above]{$D$};
+      \draw (8.0,0) node[ocirc]{};
+      \draw (3.6,2.4) to[C, l_=$C_{DS}$] (3.6,0);
+      \draw (5.6,2.4) to[cI, l_=$g_m v_{gs}$] (5.6,0);
+      \draw (7.0,2.4) to[R, l=$r_o$] (7.0,0);
+    \end{circuitikz}
+    \caption{Modello per piccoli segnali con le capacità.}
+  \end{subfigure}
+  \caption{Capacità parassite del MOS.}
+  \label{l23:fig:capacita}
+\end{figure}
+
+Le capacità $C_{GD}$ e $C_{DS}$ finiscono per rallentare le commutazioni, un argomento che il professore rimanda ad altri corsi. Della capacità $C_{GS}$ interessa invece un effetto preciso: il circuito che accende e spegne il transistor deve caricarla e scaricarla.
+
+\subsection{La corrente di pilotaggio}
+
+Supponiamo di pilotare il transistor in commutazione, accendendolo e spegnendolo periodicamente con frequenza $f_0$. La tensione di gate passa da \SI{0}{\volt} a \SI{10}{\volt} (figura~\ref{l23:fig:pilotaggio}): con una tensione di soglia di qualche volt, il transistor entra tranquillamente in conduzione.
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      name=vg, width=0.7\textwidth, height=2.9cm,
+      axis lines=left, xmin=0, xmax=4.3, ymin=0, ymax=12.5,
+      ylabel={$v_{GS}$ [\si{\volt}]}, xtick=\empty, ytick={0,10},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, const plot] coordinates {(0,0) (0.4,0) (0.4,10) (0.9,10) (0.9,0) (1.4,0) (1.4,10) (1.9,10) (1.9,0) (2.4,0) (2.4,10) (2.9,10) (2.9,0) (3.4,0) (3.4,10) (3.9,10) (3.9,0) (4.2,0)};
+      \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (axis cs:0.4,11.4) -- node[above, font=\small] {$T_0 = 1/f_0$} (axis cs:1.4,11.4);
+    \end{axis}
+    \begin{axis}[
+      at={(vg.south west)}, anchor=north west, yshift=-1.1cm,
+      width=0.7\textwidth, height=3.0cm,
+      axis lines=middle, xmin=0, xmax=4.3, ymin=-1.25, ymax=1.25,
+      xlabel={$t$}, ylabel={$i_G$}, xtick=\empty, ytick=\empty,
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, samples=900, domain=0:4.2]
+        { (x>=0.4)*( (mod(x-0.4,1)<0.5)*exp(-mod(x-0.4,1)/0.04) - (mod(x-0.4,1)>=0.5)*exp(-(mod(x-0.4,1)-0.5)/0.04) ) };
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Tensione di pilotaggio del gate e corrente di gate: ogni fronte carica o scarica $C_{GS}$ e produce un picco di corrente.}
+  \label{l23:fig:pilotaggio}
+\end{figure}
+
+Quando è spento la resistenza tra drain e source è praticamente infinita, quando è acceso è bassa. Nei transitori, però, la corrente di gate deve caricare il condensatore $C_{GS}$: a ogni gradino di tensione corrisponde un picco di corrente, positivo all'accensione e negativo allo spegnimento (figura~\ref{l23:fig:pilotaggio}).
+
+\begin{esempio}[stima della corrente di pilotaggio]\label{l23:es:pilotaggio}
+  Sia $f_0 = \SI{100}{\kilo\hertz}$, cioè un periodo $T_0 = 1/f_0 = \SI{10}{\micro\second}$, e sia $C_{GS} = \SI{1}{\nano\farad}$. A ogni accensione il gate viene portato a \SI{10}{\volt} e la capacità accumula la carica
+  \[
+    Q = C_{GS} V = \SI{1}{\nano\farad}\cdot\SI{10}{\volt} = \SI{10}{\nano\coulomb},
+  \]
+  che allo spegnimento finisce verso massa. Il ciclo si ripete \num{100000} volte al secondo, e una carica per unità di tempo è una corrente: la corrente media è
+  \begin{equation}
+    \langle I\rangle = Q f_0 = \SI{10}{\nano\coulomb}\cdot\SI{e5}{\hertz} = \SI{1}{\milli\ampere} .
+    \label{l23:eq:corrente-media}
+  \end{equation}
+\end{esempio}
+
+\begin{nota}
+  La corrente che attraversa $C_{GS}$ ha media nulla su un periodo, perché la carica che entra all'accensione esce allo spegnimento. La~\eqref{l23:eq:corrente-media} va letta come la corrente media che il circuito di pilotaggio assorbe dalla propria alimentazione: a ogni ciclo questa fornisce la carica $Q$, che poi viene scaricata a massa e non torna indietro.
+\end{nota}
+
+\begin{osservazione}[dalla registrazione]
+  Il milliampere della~\eqref{l23:eq:corrente-media} è un valore medio, fatto di picchi che possono arrivare anche a qualche ampere. Il valore massimo dei picchi dipende dalla resistenza del circuito, che qui non è stata modellizzata: se fosse nulla, come nello schema ideale, la corrente sarebbe infinita. Quanto ai valori tipici, \SI{1}{\nano\farad} è un valore intermedio per $C_{GS}$; transistor da \SI{100}{\ampere} possono arrivare a \SI{10}{\nano\farad}, transistor piccoli scendono a mezzo nanofarad.
+\end{osservazione}
+
+Il gate del transistor non è quindi un circuito aperto: è visto come un condensatore. Una volta che il condensatore si è caricato, però, non scorre più corrente, e tutto ciò che è stato detto sul funzionamento in continua rimane valido.
+

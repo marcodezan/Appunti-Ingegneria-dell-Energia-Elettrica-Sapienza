@@ -1,0 +1,18 @@
+% Stili dei disegni e macro della lezione 02/12. Letto da \stile{1202}.
+\providecommand{\Vsat}{}\renewcommand{\Vsat}{V_{CE,\mathrm{sat}}}
+\providecommand{\Isc}{}\renewcommand{\Isc}{I_{sc}}
+\providecommand{\nega}{}\renewcommand{\nega}[1]{\overline{#1}}
+\ctikzset{tripoles/mos style/arrows}
+\ctikzset{tripoles/pmos style/nocircle}
+\ctikzset{bipoles/length=1.2cm}
+\tikzset{
+  tens/.style={-{Stealth[length=2mm]}, thick, rosso},
+  pallino/.style={circle, fill, inner sep=0pt, minimum size=3.2pt},
+  blocco/.style={draw, thick, minimum width=1.5cm, minimum height=0.9cm, fill=white, font=\small},
+  freccia/.style={-{Stealth[length=2mm]}, thick},
+}
+\providecommand{\diretto}{}\renewcommand{\diretto}[2]{\draw (#2,0 |- #1) node[pallino]{} -- (#1);}
+\providecommand{\negato}{}\renewcommand{\negato}[2]{%
+  \path (#1) ++(-0.75,0) node[american not port, anchor=out, scale=0.45](nn){};
+  \draw (#2,0 |- #1) node[pallino]{} -- (nn.in) (nn.out) -- (#1);}
+\endinput

@@ -1,26 +1,19 @@
-% Lezione del 17 dicembre 2026.
-% Fonti: Lezioni/2026-12-17_17_dicembre (appunti a mano 1-5.jpeg, trascrizione Whisper
-% corretta, verifica_17_dicembre.md con le risposte di Marco al paragrafo 7).
-% Le macro definite qui restano locali al capitolo.
+% I convertitori A/D. Lezione del 17 dicembre 2026, raccordi rivisti il 29/12/2026.
 
-\lezione{17 dicembre 2026}{I convertitori analogico-digitali flash, ad approssimazioni successive, a inseguimento e delta-sigma}
+\lezione{17 dicembre 2026}{I convertitori analogico-digitali}
 
-\ctikzset{bipoles/length=1.2cm}
-\tikzset{
-  blocco/.style={draw, thick, minimum height=9mm, minimum width=14mm, align=center, font=\small, fill=white},
-  curva/.style={very thick, blu},
-  fronte/.style={dashed, grigio!70, thin},
-  livello/.style={rosso!60, thin},
-  traccia/.style={thick, blu},
-}
+\input{capitoli/macro}
 
-Il 14 dicembre si è visto come un numero diventa una tensione. Oggi si fa il contrario, perché in ingresso c'è un livello analogico, e in uscita deve comparire il codice del quanto in cui quel livello cade. L'idea è la stessa della quantizzazione (sezione~\ref{l1214:sec:digitale}). L'intervallo di variazione è diviso in un certo numero di quanti, separati da altrettanti livelli di demarcazione, e il convertitore deve stabilire in quale intervallo si trova il segnale.
+Il capitolo precedente si è chiuso con i circuiti che trasformano un numero in una tensione. Ora si fa il contrario, perché in ingresso c'è un livello analogico, e in uscita deve comparire il codice del quanto in cui quel livello cade. L'idea è la stessa della quantizzazione (sezione~\ref{l1214:sec:digitale}). L'intervallo di variazione è diviso in un certo numero di quanti, separati da altrettanti livelli di demarcazione, e il convertitore deve stabilire in quale intervallo si trova il segnale.
 
-Di convertitori analogico-digitali ce ne sono diversi. La lezione ne presenta tre in dettaglio, il flash, quello ad approssimazioni successive e quello a inseguimento, e chiude con il delta-sigma, il più usato nelle applicazioni audio. Un quinto, il convertitore a conteggio, è rimasto fuori per mancanza di tempo (sezione~\ref{l1217:sec:conteggio}).
+I convertitori si distinguono per il compromesso tra velocità e complessità. Il flash fa tutti i confronti insieme, con un comparatore per ogni livello. Quello ad approssimazioni successive usa un solo comparatore e impiega qualche passo in più. Quello a inseguimento sfrutta il fatto che il segnale non si allontana mai molto dal valore precedente, e il delta-sigma, il più usato nelle applicazioni audio, porta all'estremo questa idea e riduce l'uscita a un solo bit. Un quinto, il convertitore a conteggio, è rimasto fuori per mancanza di tempo (sezione~\ref{l1217:sec:conteggio}).
+
+\begin{esame}
+  I convertitori analogico-digitali fanno parte del programma degli scritti e degli orali. Erano esclusi soltanto dall'esonero del 16 dicembre.
+\end{esame}
 
 \section{Il convertitore flash}
 \label{l1217:sec:flash}
-% ==================================================================
 
 Il convertitore flash è quello che esegue alla lettera l'operazione di quantizzazione, perché genera tutti i livelli di demarcazione e confronta la tensione d'ingresso con ciascuno di essi nello stesso istante.
 
@@ -28,7 +21,7 @@ Il convertitore flash è quello che esegue alla lettera l'operazione di quantizz
 
 I livelli si ricavano da un partitore resistivo collegato tra $V_{CC}$ e massa (figura~\ref{l1217:fig:flash}).
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
 \begin{circuitikz}[y=0.76cm]
   % partitore
@@ -76,7 +69,7 @@ quindi ogni nodo tra due resistori si trova a una tensione diversa, compresa tra
 
 Per capire se la tensione d'ingresso è maggiore o minore di ciascun livello, la si porta all'ingresso di una serie di comparatori, uno per ogni nodo del partitore. Se $V_{IN}$ è minore di $\tfrac14 V_{CC}$, tutti i comparatori danno un'uscita bassa, mentre se supera $\tfrac34 V_{CC}$, tutti danno un'uscita alta. In mezzo, alcuni sono a 0 e altri a 1. Con $V_{IN}$ compresa fra metà e tre quarti di $V_{CC}$, come nella figura~\ref{l1217:fig:codici}\,(a), il comparatore più in alto resta a 0 e gli altri due vanno a 1.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{subfigure}[b]{0.36\textwidth}
     \centering
@@ -115,7 +108,7 @@ Per capire se la tensione d'ingresso è maggiore o minore di ciascun livello, la
 Resta da fissare la polarità dei comparatori. L'uscita deve essere alta quando la tensione d'ingresso supera il livello di demarcazione, quindi $V_{IN}$ va sull'ingresso $+$ e il livello del partitore sull'ingresso $-$.
 
 \begin{nota}[il comparatore]
-  Il comparatore non ha avuto finora una trattazione a sé. È un amplificatore differenziale senza controreazione, la cui uscita sta su uno dei due livelli estremi, alta se $v_+ > v_-$ e bassa altrimenti. Il 10 dicembre, a proposito della coppia differenziale, si è visto che un comparatore lavora nei tratti saturati della caratteristica, dove contano i due livelli (figura~\ref{l1210:fig:uscita}). È l'elemento che fa da interfaccia tra il mondo analogico e quello digitale. Nella sezione~\ref{l1217:sec:deltasigma} il professore accennerà al fatto che un comparatore reale ha anche un'isteresi.
+  Il comparatore non ha avuto finora una trattazione a sé. È un amplificatore differenziale senza controreazione, la cui uscita sta su uno dei due livelli estremi, alta se $v_+ > v_-$ e bassa altrimenti. A proposito della coppia differenziale si è visto che un comparatore lavora nei tratti saturati della caratteristica, dove contano i due livelli (figura~\ref{l1210:fig:uscita}). È l'elemento che fa da interfaccia tra il mondo analogico e quello digitale. Nella sezione~\ref{l1217:sec:deltasigma} il professore accennerà al fatto che un comparatore reale ha anche un'isteresi.
 \end{nota}
 
 Facendo crescere $V_{IN}$ da 0 a $V_{CC}$, le uscite dei comparatori, lette dall'alto, passano per 000, 001, 011 e 111 (figura~\ref{l1217:fig:codici}\,(b)). È un codice termometrico, simile a quello delle barre di led di certi apparati audio, dove più alto è il volume e più led sono accesi. Il codice va ancora tradotto in un numero binario, e per farlo basta una semplice rete di codifica che associ alle quattro configurazioni i numeri 00, 01, 10 e 11. Quattro livelli sono $2^2$, e si rappresentano con 2 bit.
@@ -139,13 +132,12 @@ Il convertitore flash mette quindi un comparatore a presidiare ogni livello di d
 
 \section{Il convertitore ad approssimazioni successive}
 \label{l1217:sec:sar}
-% ==================================================================
 
 \subsection{Il principio}
 
 Il secondo convertitore rinuncia alla velocità del flash per usare un solo comparatore. Invece di confrontare $V_{IN}$ con tutti i livelli nello stesso istante, procede per tentativi, e a ogni passo dimezza l'intervallo in cui il segnale può trovarsi (figura~\ref{l1217:fig:albero}).
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{tikzpicture}[x=1.3cm, y=0.62cm]
     \fill[rosso!10] (0,5) rectangle (7.4,6);
@@ -184,7 +176,7 @@ Al primo passo si vede se $V_{IN}$ è maggiore o minore di $V_{CC}/2$, cioè si 
 
 Lo schema del convertitore è quello della figura~\ref{l1217:fig:sar}.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -243,7 +235,7 @@ Il professore indica il modo giusto di raccontare i due clock. CK.2 è impostato
 
 Prima del comparatore c'è un blocco che fotografa il segnale nell'istante di campionamento e lo mantiene costante per un periodo di campionamento $T_S$, fino al campione successivo (figura~\ref{l1217:fig:sh}).
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1.1cm]
     \draw[asse] (0,0) -- (9.0,0) node[right]{$t$};
@@ -281,13 +273,12 @@ C'è poi un vantaggio meno evidente. Con un solo comparatore ci si può permette
 
 \section{Il convertitore a inseguimento}
 \label{l1217:sec:inseguimento}
-% ==================================================================
 
 \subsection{Lo schema}
 
-Il convertitore a inseguimento, detto anche modulatore delta, ha uno schema simile al precedente (figura~\ref{l1217:fig:inseguimento}).
+Il convertitore ad approssimazioni successive ricomincia da capo a ogni campione, come se non sapesse nulla del precedente. Se però il clock è abbastanza veloce, il nuovo valore è vicino a quello appena trovato, e basta correggerlo di un passo. È ciò che fa il convertitore a inseguimento, detto anche modulatore delta, che ha uno schema simile al precedente (figura~\ref{l1217:fig:inseguimento}).
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{circuitikz}
     \node[blocco, minimum width=11mm] (sh) at (0,0) {S/H};
@@ -328,7 +319,7 @@ Al posto della rete ad approssimazioni successive c'è un contatore avanti/indie
 
 Si parte da 0000. A ogni ciclo di clock il D/A propone un livello, e il comparatore dice se il segnale è più grande o più piccolo. Nel primo caso il contatore sale di uno, nel secondo scende di uno. L'uscita del D/A insegue così il segnale a gradini, un quanto alla volta (figura~\ref{l1217:fig:inseguimento-t}).
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{tikzpicture}[x=0.78cm, y=0.62cm]
     \foreach \k in {1,...,13} \draw[fronte] (\k,-3.3) -- (\k,4.4);
@@ -384,7 +375,6 @@ e ne viene una frequenza di clock minima. Il modulatore delta ha il suo clock sc
 
 \section{Il convertitore delta-sigma}
 \label{l1217:sec:deltasigma}
-% ==================================================================
 
 I convertitori visti finora danno il risultato in due modi. Il flash e quello ad approssimazioni successive danno un numero binario in parallelo. Quello a inseguimento dà una sequenza di bit, e l'informazione è nascosta nella sequenza dei «sali» e «scendi». Il convertitore delta-sigma, che si chiama anche sigma-delta, dà anche lui un'informazione su un solo bit, ma in un modo ancora diverso, come duty cycle di un'onda rettangolare. È uno dei più usati nelle applicazioni a bassa frequenza, e in campo audio si trova in 99 dispositivi su 100. Il circuito combina un integratore e un comparatore.
 
@@ -396,7 +386,7 @@ I convertitori visti finora danno il risultato in due modi. Il flash e quello ad
 
 Lo schema è quello della figura~\ref{l1217:fig:deltasigma}.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{circuitikz}
     % integratore, come alla lavagna: + in alto a massa, - in basso
@@ -449,7 +439,7 @@ attraversa il condensatore.
 
 L'uscita $V_I$ dell'integratore va all'ingresso $+$ di un comparatore, che ha l'ingresso $-$ a massa. Il comparatore dà $V_D = 1$ se $V_I > 0$ e $V_D = 0$ se $V_I < 0$, e segna quindi i passaggi per lo zero della rampa. Il professore lo disegna senza isteresi, ma in realtà ce l'avrà. Il comparatore è l'interfaccia fra il mondo analogico e quello digitale.
 
-$V_D$ entra in un flip-flop D, che lo copia sull'uscita $Q$ solo in corrispondenza dei fronti del clock. Il 3 dicembre il flip-flop D è stato presentato con l'aggiornamento sui fronti di discesa (figura~\ref{l1203:fig:ffd}), mentre qui il professore sceglie i fronti di salita, e il funzionamento è perfettamente analogo.
+$V_D$ entra in un flip-flop D, che lo copia sull'uscita $Q$ solo in corrispondenza dei fronti del clock. Il flip-flop D è stato presentato con l'aggiornamento sui fronti di discesa (figura~\ref{l1203:fig:ffd}), mentre qui il professore sceglie i fronti di salita, e il funzionamento è perfettamente analogo.
 
 $Q$ comanda un blocchetto che restituisce $+V_{CC}$ quando $Q = 1$ e $-V_{CC}$ quando $Q = 0$. È un convertitore digitale-analogico a un bit, e la sua uscita $V_C$ torna all'integratore attraverso $R_1$. L'uscita del convertitore è presa su $\overline{Q}$.
 
@@ -495,7 +485,7 @@ Le rampe sono uguali soltanto quando $V_{IN} = 0$. In quel caso le correnti sono
 
 Le forme d'onda sono quelle della figura~\ref{l1217:fig:deltasigma-t}.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1217}
   \centering
   \begin{tikzpicture}[x=1.15cm, y=1cm]
     \foreach \k in {0,...,10} \draw[fronte] (\k,-6.3) -- (\k,0.9);
@@ -558,7 +548,6 @@ Il duty cycle va poi mediato. La durata del ritardo fra l'istante in cui la ramp
 
 \section{Il convertitore a conteggio}
 \label{l1217:sec:conteggio}
-% ==================================================================
 
 Il convertitore a conteggio è il più lento di tutti, ma anche il più semplice, ed è una versione molto semplificata di quello a inseguimento. Nella sequenza logica sarebbe venuto subito dopo il flash, ma il professore lo ha saltato per mancanza di tempo, scegliendo di arrivare al delta-sigma.
 

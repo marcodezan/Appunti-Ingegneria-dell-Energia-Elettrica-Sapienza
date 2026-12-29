@@ -1,28 +1,20 @@
-% Lezione del 30 novembre 2026.
-% Fonti: Lezioni/2026-11-30_30_novembre (appunti a mano, trascrizione Whisper
-% corretta, verifica_30_novembre.md). Le macro definite qui restano locali al capitolo.
+% La cella differenziale con i MOSFET.
+% Lezioni del 30 novembre e del 3 dicembre 2026, argomenti riordinati il 29/12/2026.
 
-\lezione{30 novembre 2026}{La cella differenziale e lo switch bidirezionale}
+\lezione{30 novembre e 3 dicembre 2026}{La cella differenziale}
 
-\newcommand{\Iq}{I_Q}
-\newcommand{\rad}{\sqrt{\dfrac{I_Q}{k}}}
-\newcommand{\radt}{\sqrt{I_Q/k}}
-\newcommand{\Ron}{R_{DS\mathrm{on}}}
-\ctikzset{tripoles/mos style/arrows}
-\ctikzset{bipoles/length=1.2cm}
-\tikzset{
-  tens/.style={-{Stealth[length=2mm]}, thick, rosso},
-}
+\input{capitoli/macro}
+
+Gli amplificatori visti finora hanno un solo ingresso, riferito a massa. Spesso però interessa la differenza tra due tensioni, e si vuole che tutto ciò che è comune alle due, un disturbo o la tensione di polarizzazione, non arrivi in uscita. Si ottiene unendo due transistor uguali. In questo capitolo si studia il circuito prima per grandi segnali, in tre situazioni via via meno particolari, poi per piccoli segnali intorno al punto in cui i due ingressi sono uguali. Alla fine si sostituiscono i componenti ideali con quelli che si trovano davvero in un circuito integrato, e si ritrovano lo specchio di corrente e il carico attivo.
 
 \section{La cella differenziale}
 \label{l1130:sec:cella}
-% ==================================================================
 
 \subsection{Il circuito e le ipotesi}
 
-La cella differenziale è uno degli ultimi circuiti con i MOSFET che si studiano nel corso. È lo stadio che si trova all'ingresso dell'amplificatore operazionale, e permette di ottenere un segnale proporzionale alla differenza tra due segnali. Ridotto all'essenziale è il circuito di figura~\ref{l1130:fig:cella}\,(a): due MOSFET con i source uniti, collegati a un generatore di corrente $\Iq$ che ha in parallelo una resistenza $R_E$, e due carichi $R_D$ sui drain.
+La cella differenziale è lo stadio che si trova all'ingresso dell'amplificatore operazionale, e permette di ottenere un segnale proporzionale alla differenza tra due segnali. Ridotto all'essenziale è il circuito di figura~\ref{l1130:fig:cella}\,(a): due MOSFET con i source uniti, collegati a un generatore di corrente $\Iq$ che ha in parallelo una resistenza $R_E$, e due carichi $R_D$ sui drain.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1130}
   \centering
   \begin{subfigure}[b]{0.70\textwidth}
     \centering
@@ -110,7 +102,7 @@ I transistor sono uguali, la tensione sui due gate è la stessa, le resistenze $
   \qquad\Longrightarrow\qquad
   \Iq = 2 I_S = 2 I_D .
 \end{equation}
-In un MOSFET la corrente di source coincide con quella di drain, e parlare dell'una o dell'altra è indifferente; prima della fine del corso si incontrerà un altro transistor, in cui la corrente d'ingresso non è nulla e questa uguaglianza non vale più. Le tensioni dei drain sono
+In un MOSFET la corrente di source coincide con quella di drain, e parlare dell'una o dell'altra è indifferente; nel capitolo~\ref{cap:bipolare} si incontrerà un altro transistor, in cui la corrente d'ingresso non è nulla e questa uguaglianza non vale più. Le tensioni dei drain sono
 \begin{equation}
   V_{D1} = V_{D2} = V_{DD} - R_D I_D = V_{DD} - R_D\,\frac{\Iq}{2} ,
   \label{l1130:eq:vd-riposo}
@@ -203,7 +195,7 @@ $V_{D2}$ è massima e $V_{D1}$ è minima, quindi
 
 I risultati si riportano su un piano cartesiano con $V_1 - V_2$ in ascissa. Nella figura~\ref{l1130:fig:grafici}\,(a) ci sono le tensioni dei drain: per $V_1 = V_2$ le due curve si incrociano a $V_{DD} - R_D\Iq/2$; a destra, quando tutta la corrente è in $T_1$, $V_{D2}$ arriva a $V_{DD}$ e $V_{D1}$ scende a $V_{DD} - R_D\Iq$.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1130}
   \centering
   \begin{subfigure}[b]{\textwidth}
     \centering
@@ -289,13 +281,12 @@ Il punto $V_1 = V_2$ è anche quello in cui il circuito lavora quasi sempre. Se 
 
 \section{La cella differenziale per piccoli segnali}
 \label{l1130:sec:piccoli}
-% ==================================================================
 
 \subsection{Il modello}
 
 Il circuito per piccoli segnali è quello di figura~\ref{l1130:fig:piccoli}.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1130}
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     % ingressi
@@ -383,6 +374,23 @@ Sommando le due espressioni e sostituendo nella~\eqref{l1130:eq:vs},
 \end{equation}
 Senza andare avanti con i passaggi, questa relazione dice già una cosa molto importante: $+v_d/2$ e $-v_d/2$ si cancellano. La tensione del nodo comune dipende solo dal modo comune, qualunque sia l'espressione finale, e il modo differenza non la sposta.
 
+Per trovare l'espressione completa basta riconoscere che le due quantità sotto le graffe sono di nuovo $v_s$. Si ottiene
+\begin{equation}
+  v_s = g_m R_E\,(2 v_c - 2 v_s)
+  \quad\Longrightarrow\quad
+  v_s\,(1 + 2 g_m R_E) = 2 g_m R_E\, v_c ,
+\end{equation}
+e quindi
+\begin{equation}
+  \boxed{\, v_s = \frac{2 g_m R_E}{1 + 2 g_m R_E}\, v_c \,}
+  \label{l1130:eq:vs-finale}
+\end{equation}
+che si annulla per $v_c = 0$, come si era usato. La~\eqref{l1130:eq:vs-finale} dice anche con quale guadagno il modo comune sposta la posizione del nodo $S$.
+
+\begin{nota}[un inseguitore]
+  La~\eqref{l1130:eq:vs-finale} ha la forma del guadagno del drain comune~\eqref{l1125:eq:av-dc}, con $R_L = 2R_E$. Per il modo comune i due transistor lavorano in parallelo, con transconduttanza complessiva $2g_m$ e carico $R_E$.
+\end{nota}
+
 \subsection{Il guadagno differenziale}
 
 In generale l'uscita di un amplificatore differenziale si scrive come sovrapposizione di due effetti,
@@ -406,7 +414,7 @@ e il guadagno di modo differenza si ottiene imponendo che la tensione di modo co
 
 Con $v_c = 0$ la~\eqref{l1130:eq:vs-somma} dà $v_s = 0$, perché $v_s$ dipende solo da $v_c$. Un nodo che non subisce variazioni sta a potenziale costante, e per i piccoli segnali si può collegare a massa: il circuito diventa quello di figura~\ref{l1130:fig:semplice}, in cui $R_E$ è sparita e le due metà non si influenzano più.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1130}
   \centering
   \begin{circuitikz}[scale=0.85, transform shape]
     \draw (4.1,3.0) to[cI, l_=$g_m v_{gs1}$] (4.1,1.2) -- (6.5,1.2);
@@ -454,140 +462,154 @@ Le tensioni che interessano sono quelle dei due drain, $v_{d1}$ e $v_{d2}$, che 
 
 Il guadagno della cella differenziale ha la stessa espressione, in modulo, di quello di un semplice stadio a source comune (equazione~\eqref{l23:eq:av-senza-ro}).
 
-\subsection{Il passaggio lasciato in sospeso}
+\section{La cella differenziale nei circuiti integrati}
+\label{l1203:sec:cella}
 
-Per completezza il professore è tornato sulla~\eqref{l1130:eq:vs-somma}, riconoscendo che il passaggio si poteva fare prima, sostituendo subito $v_s$ al posto di $g_m R_E\,(v_{gs1} + v_{gs2})$. Si ottiene
-\begin{equation}
-  v_s = g_m R_E\,(2 v_c - 2 v_s)
-  \quad\Longrightarrow\quad
-  v_s\,(1 + 2 g_m R_E) = 2 g_m R_E\, v_c ,
-\end{equation}
-e quindi
-\begin{equation}
-  \boxed{\, v_s = \frac{2 g_m R_E}{1 + 2 g_m R_E}\, v_c \,}
-  \label{l1130:eq:vs-finale}
-\end{equation}
-che si annulla per $v_c = 0$, come si era usato. La~\eqref{l1130:eq:vs-finale} dice anche con quale guadagno il modo comune sposta la posizione del nodo $S$.
+\subsection{Il generatore di coda}
 
-\begin{nota}[un inseguitore]
-  La~\eqref{l1130:eq:vs-finale} ha la forma del guadagno del drain comune~\eqref{l1125:eq:av-dc}, con $R_L = 2R_E$. Per il modo comune i due transistor lavorano in parallelo, con transconduttanza complessiva $2g_m$ e carico $R_E$.
-\end{nota}
+Con che cosa si realizza, in pratica, il generatore di corrente della cella differenziale? Per esempio con un transistor in saturazione, che impone una corrente continua indipendente dalla tensione ai suoi capi e fa quindi proprio il generatore di corrente (figura~\ref{l1203:fig:coda}\,(b)).
 
-\section{Ultime considerazioni sui MOSFET}
-\label{l1130:sec:switch}
-% ==================================================================
-
-\subsection{Un interruttore con un diodo in parallelo}
-
-La parte sui MOSFET si chiude con un circuito utile nelle applicazioni. Come si è visto il 12 novembre, il MOSFET può bloccare una $V_{DS}$ positiva, ma quando $V_{DS}$ è negativa e arriva a $-V_\gamma$ il diodo di body comincia a far scorrere una corrente non controllata (figura~\ref{l1130:fig:mos-interruttore}\,(a)).
-
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1203}
   \centering
-  \begin{subfigure}[b]{0.60\textwidth}
+  \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}
-      \begin{axis}[width=8.2cm, height=6.2cm, axis lines=middle,
-        xmin=-1.5, xmax=4.4, ymin=-4.2, ymax=5.4, xtick=\empty, ytick=\empty,
-        xlabel={$V_{DS}$}, ylabel={$I_D$}, xlabel style={anchor=north},
-        ylabel style={anchor=east}, clip=false]
-        \foreach \vo in {1,1.5,2}{
-          \addplot[thick, blu, domain=0:\vo, samples=40] {2*\vo*x-x^2};
-          \addplot[thick, blu, domain=\vo:3.9, samples=2] {\vo^2 + 0.06*\vo^2*(x-\vo)};
-          \addplot[thick, blu, domain=-0.7:0, samples=40] {2*\vo*x-x^2};
-        }
-        \draw[thick, blu] (axis cs:0,0) -- (axis cs:3.9,0);
-        \draw[thick, blu] (axis cs:-0.7,0) -- (axis cs:-0.7,-4.1);
-        \node[above] at (axis cs:-0.75,0) {$-V_\gamma$};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{Caratteristiche nel primo e nel terzo quadrante.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.36\textwidth}
-    \centering
-    \begin{circuitikz}
-      \draw (0,3.2) node[ocirc]{} -- (0,2.7) to[nos] (0,0.7) -- (0,0.2) node[ocirc]{};
-      \draw (0,0.7) -- (1.2,0.7) to[D] (1.2,2.7) -- (0,2.7);
-      \fill (0,2.7) circle (1.4pt) (0,0.7) circle (1.4pt);
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (1,2.2) node[nmos](A){};
+      \draw (3.6,2.2) node[nmos, xscale=-1](B){};
+      \draw (A.D) to[R, l=$R_D$] (A.D |- 0,4.9) coordinate(ta);
+      \draw (B.D) to[R, l_=$R_D$] (B.D |- 0,4.9) coordinate(tb);
+      \draw (ta) -- (tb);
+      \draw ($(ta)!0.5!(tb)$) node[vcc]{$V_{DD}$};
+      \draw (A.S) -- (A.S |- 0,1.0) coordinate(sa) -- (B.S |- sa) -- (B.S);
+      \coordinate (s) at ($(sa)!0.5!(B.S |- sa)$);
+      \fill (s) circle (1.4pt);
+      \draw (s) -- ++(0,-0.3) coordinate(c1);
+      \draw (c1) -- ++(-0.8,0) coordinate(g1) to[I] ++(0,-1.6) coordinate(g2);
+      \draw (c1) -- ++(0.8,0) coordinate(r1) to[R] ++(0,-1.6) coordinate(r2);
+      \node[left] at ($(g1)+(-0.6,-0.8)$) {$I_Q$};
+      \node[right] at ($(r1)+(0.3,-0.8)$) {$R_E$};
+      \draw (g2) -- (r2);
+      \fill (c1) circle (1.4pt);
+      \draw ($(g2)!0.5!(r2)$) node[ground]{};
+      \draw[dashed, rosso, thick] ($(c1)+(0,-0.8)$) ellipse (1.75cm and 1.3cm);
+      \node[rosso, right, align=left, font=\small] at ($(r1)+(0.9,0.3)$) {transistor\\in saturazione};
+      \draw (A.G) -- ++(-0.4,0) node[ocirc]{} node[left]{$v_1$};
+      \draw (B.G) -- ++(0.4,0) node[ocirc]{} node[right]{$v_2$};
     \end{circuitikz}
-    \caption{Il MOSFET come interruttore.}
+    \caption{La cella con il generatore ideale.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (1,2.4) node[nmos](A){};
+      \draw (3.6,2.4) node[nmos, xscale=-1](B){};
+      \draw (A.D) -- ++(0,0.5);
+      \draw (B.D) -- ++(0,0.5);
+      \draw (A.S) -- (A.S |- 0,1.2) coordinate(sa) -- (B.S |- sa) -- (B.S);
+      \coordinate (s) at ($(sa)!0.5!(B.S |- sa)$);
+      \fill (s) circle (1.4pt);
+      \draw (s) -- ++(0,-0.2) node[nmos, anchor=D](T){};
+      \draw (T.S) -- ++(0,-0.2) coordinate(m) node[ground]{};
+      \draw (T.G) -- ++(-0.6,0) coordinate(vg) to[V, l_=$V_G$] (vg |- m) -- (m);
+      \node[right] at ($(T)+(0.1,0)$) {$T_3$};
+      \draw (A.G) -- ++(-0.4,0) node[ocirc]{} node[left]{$v_1$};
+      \draw (B.G) -- ++(0.4,0) node[ocirc]{} node[right]{$v_2$};
+    \end{circuitikz}
+    \caption{Il generatore realizzato con un MOS.}
   \end{subfigure}
-  \caption{Il MOSFET usato come interruttore. Nel terzo quadrante il diodo di body limita $V_{DS}$ a $-V_\gamma$, anche a transistor spento. Nella (b) il drain è il terminale in alto, il catodo del diodo.}
-  \label{l1130:fig:mos-interruttore}
+  \caption{Il generatore di corrente della cella differenziale. (a) Il generatore $I_Q$ con la resistenza $R_E$ in parallelo è in realtà un transistor in saturazione. (b) Il transistor $T_3$, con la tensione di gate fissata da un generatore, impone la corrente di coda; la sua $r_o$ è la $R_E$ di (a).}
+  \label{l1203:fig:coda}
 \end{figure}
 
-Come interruttore, quindi, il MOSFET ha sempre un diodo in parallelo (figura~\ref{l1130:fig:mos-interruttore}\,(b)).
+Quando si passa ai piccoli segnali, però, il transistor ha anche una resistenza d'uscita $r_o$, e questa resistenza si trova in parallelo al generatore: è la $R_E$ che finora era disegnata accanto a $I_Q$ (figura~\ref{l1203:fig:coda}\,(a)), e che per i piccoli segnali era l'unico collegamento del nodo dei source verso massa.
 
-Per molte applicazioni basta lavorare nel primo quadrante. Se però si ha a che fare con una batteria, spegnere il MOSFET permette di evitare che si scarichi, ma non può impedire che qualcuno la carichi; e se lo si monta nell'altro verso, in modo che impedisca la carica, non impedisce più la scarica. Come si ottiene un interruttore che blocchi la corrente in entrambi i versi?
+\begin{esame}
+  All'esame può capitare una cella differenziale in cui il generatore di corrente è dato in questo modo, come un transistor, e bisogna calcolare quanto vale la corrente, verificando che le tensioni siano sufficienti a lasciare in saturazione i transistor della coppia.
+\end{esame}
 
-\subsection{Lo switch bidirezionale}
+\subsection{Il carico attivo}
+\label{l1203:sec:carico}
 
-La soluzione è il circuito di figura~\ref{l1130:fig:switch}, con due MOSFET che hanno i source in comune.
+La cella differenziale è lo stadio d'ingresso dell'amplificatore operazionale, e l'operazionale deve avere un guadagno il più grande possibile. Con le resistenze di carico $R_D$ il guadagno cresce con $R_D$, ma resistenze troppo grandi non si possono realizzare: in un circuito integrato non si montano resistori. Al loro posto si usano transistor, e in particolare il carico si realizza con uno specchio di corrente: è il \emph{carico attivo} di figura~\ref{l1203:fig:attivo}, in cui anche il generatore di coda è ottenuto con uno specchio.
 
-\begin{figure}[!ht]
+\begin{figure}[!ht]\stile{1203}
   \centering
-  \begin{circuitikz}[scale=0.9, transform shape]
-    \draw (3.0,4.2) node[nmos](T2){};
-    \draw (3.0,1.4) node[nmos, yscale=-1](T1){};
-    \node[above left] at ($(T2)+(-0.5,0.45)$) {$T_2$};
-    \node[below left] at ($(T1)+(-0.5,-0.45)$) {$T_1$};
-    \draw (T2.S) -- (T1.S);
-    \draw (T2.D) -- (3.0,5.6) node[ocirc]{} node[right]{al carico};
-    \draw (T1.D) -- (3.0,0.1) node[ground]{};
-    \draw (3.0,3.2) -- (4.6,3.2) to[D, l_=$D_2$] (4.6,5.2) -- (3.0,5.2);
-    \draw (3.0,2.4) -- (4.6,2.4) to[D, l=$D_1$] (4.6,0.4) -- (3.0,0.4);
-    \node[left] at (3.0,2.8) {$X$};
-    \draw (T1.G) -- (0.2,1.4) node[ocirc]{};
-    \draw (T2.G) -- (1.2,4.2) -- (1.2,1.4);
-    \draw (0.2,1.4) to[open, v_=$V_G$] (0.2,0.0) node[ocirc]{} node[ground]{};
-    \draw[tens] ($(T2.S)+(-0.1,0.0)$) to[bend left=40]
-      node[below left, pos=0.55, inner sep=1pt]{\small$V_{GS2}$} ($(T2.G)+(0.1,-0.12)$);
-    \draw[tens] ($(T1.S)+(-0.1,0.0)$) to[bend right=40]
-      node[above left, pos=0.55, inner sep=1pt]{\small$V_{GS1}$} ($(T1.G)+(0.1,0.12)$);
-    \fill (1.2,1.4) circle (1.6pt) (3.0,5.2) circle (1.6pt) (3.0,0.4) circle (1.6pt)
-      (3.0,3.2) circle (1.6pt) (3.0,2.4) circle (1.6pt);
+  \begin{circuitikz}[scale=0.85, transform shape]
+    % specchio di carico e ramo di polarizzazione (PMOS)
+    \draw (0,5) node[pmos, xscale=-1](M5){};
+    \draw (2.6,5) node[pmos](M3){};
+    \draw (5.2,5) node[pmos](M4){};
+    \node[left] at ($(M5)+(-0.15,0)$) {$M_5$};
+    \node[right] at ($(M3)+(0.1,0.15)$) {$M_3$};
+    \node[right] at ($(M4)+(0.1,0.15)$) {$M_4$};
+    \draw (M5.S) -- (M5.S |- 0,6.1) coordinate(t5) -- (M4.S |- t5) coordinate(t4) -- (M4.S);
+    \draw (M3.S) -- (M3.S |- t5);
+    \fill (M3.S |- t5) circle (1.4pt);
+    \draw ($(t5)!0.5!(t4)$) node[vcc]{$V_{DD}$};
+    \draw (M5.G) -- (M3.G);
+    % nodo X: drain di M3 (collegato a diodo)
+    \draw (M3.D) -- ++(0,-0.5) coordinate(X);
+    \fill (X) circle (1.4pt);
+    \draw (X) -- ++(-0.95,0) coordinate(xx) -- (xx |- M3.G) coordinate(xg);
+    \fill (xg) circle (1.4pt);
+    \draw (M4.G) -- ++(-0.35,0) |- (X);
+    % nodo Y: uscita
+    \draw (M4.D) -- ++(0,-0.5) coordinate(Y);
+    \fill (Y) circle (1.4pt);
+    \draw (Y) -- ++(1.6,0) node[ocirc](o){};
+    \node[right] at (o) {$v_o$};
+    % coppia d'ingresso
+    \draw (X) -- ++(0,-0.6) node[nmos, anchor=D](M1){};
+    \draw (Y) -- ++(0,-0.6) node[nmos, anchor=D, xscale=-1](M2){};
+    \node[right] at ($(M1)+(0.1,0.15)$) {$M_1$};
+    \node[left] at ($(M2)+(-0.1,0.15)$) {$M_2$};
+    \draw (M1.G) -- ++(-0.3,0) node[ocirc]{} node[above left, inner sep=1pt]{$v_c + \frac{v_d}{2}$};
+    \draw (M2.G) -- ++(0.3,0) node[ocirc]{} node[above right, inner sep=1pt]{$v_c - \frac{v_d}{2}$};
+    \draw (M1.S) -- ++(0,-0.35) coordinate(s1) -- (M2.S |- s1) -- (M2.S);
+    \coordinate (S) at ($(s1)!0.5!(M2.S |- s1)$);
+    \fill (S) circle (1.4pt);
+    % specchio di coda (NMOS)
+    \draw (S) -- ++(0,-0.4) node[nmos, anchor=D](M6){};
+    \node[right] at ($(M6)+(0.1,0)$) {$M_6$};
+    \draw (0,0) node[nmos, xscale=-1](M7){};
+    \node[left] at ($(M7)+(-0.15,0)$) {$M_7$};
+    \draw (M7.G) -- (M7.G -| M6.G) coordinate(gg);
+    \draw (gg) -- (M6.G);
+    \draw (M5.D) -- (M5.D |- M7.D) coordinate(d7) -- (M7.D);
+    \draw (M7.D) -- ++(0,0.25) coordinate(d7b);
+    \draw (d7b) -- ++(0.95,0) coordinate(d7c) -- (d7c |- M7.G);
+    \fill (d7b) circle (1.4pt) (d7c |- M7.G) circle (1.4pt);
+    \draw (M7.S) -- ++(0,-0.3) coordinate(m7) -- (M6.S |- m7) -- (M6.S);
+    \draw ($(m7)!0.5!(M6.S |- m7)$) node[ground]{};
   \end{circuitikz}
-  \caption{Lo switch bidirezionale: due MOSFET con i source in comune nel nodo $X$. $D_1$ e $D_2$ sono i diodi di body di $T_1$ e $T_2$.}
-  \label{l1130:fig:switch}
+  \caption{Cella differenziale con carico attivo, come la si legge negli appunti. $M_1$ e $M_2$ sono la coppia d'ingresso; $M_3$, collegato a diodo, e $M_4$ formano lo specchio di carico; $M_5$ copia la corrente di $M_3$ nel transistor $M_7$, collegato a diodo, che con $M_6$ forma lo specchio che fornisce la corrente di coda. L'uscita è presa sul drain di $M_2$. Negli appunti gli ingressi sono disegnati con i generatori di modo comune e di modo differenza, come nella figura~\ref{l1130:fig:piccoli}.}
+  \label{l1203:fig:attivo}
 \end{figure}
 
-Il nodo centrale $X$ non è collegato ad altro; un drain si affaccia a massa, l'altro verso il circuito di carico, e i gate sono uniti e pilotati dalla stessa tensione $V_G$.
+\begin{daverificare}
+  La spiegazione dello schema è quasi tutta persa nella registrazione, che conferma soltanto lo specchio di carico e il guadagno. La lettura del ramo di destra degli appunti, con $M_5$ e $M_7$ che polarizzano lo specchio di coda, è del redattore.
+\end{daverificare}
 
-Quando i due MOS sono spenti restano due diodi contrapposti, collegati dorso a dorso. La corrente non può scorrere in un verso perché è bloccata da $D_2$, né nell'altro perché è bloccata da $D_1$: i due diodi si neutralizzano a vicenda e il terzo quadrante scompare. Con una batteria, se si riesce a spegnere i MOSFET non si può né caricarla né scaricarla.
-
-Resta da verificare che si riesca anche ad accenderli. Si applica ai gate una tensione $V_G$ rispetto a massa e si scrive la maglia che passa per $V_{GS2}$ e per il diodo $D_1$, che per far arrivare la corrente a massa deve andare in conduzione:
+Accanto allo schema, negli appunti, c'è la corrente di segnale di ciascun transistor della coppia, $g_m v_d/2$. Con il carico attivo il guadagno diventa
 \begin{equation}
-  V_G - V_{GS2} - V_{\gamma1} = 0
-  \quad\Longrightarrow\quad
-  V_{GS2} = V_G - V_{\gamma1} .
+  A_d = g_m \frac{r_o}{2} .
+  \label{l1203:eq:ad}
 \end{equation}
-$T_2$ si accende se $V_{GS2}$ supera la sua soglia:
-\begin{equation}
-  V_G > V_{t2} + V_{\gamma1}
-  \quad\Longrightarrow\quad
-  T_2 \text{ acceso} .
-  \label{l1130:eq:accensione}
-\end{equation}
-Per $T_1$ la corrente scorre nell'altro quadrante, ma un MOSFET acceso non ha nessuna difficoltà a portarla. $T_1$ è montato capovolto, però il suo gate è lo stesso nodo e il suo source è lo stesso nodo $X$, quindi
-\begin{equation}
-  V_{GS1} = V_{GS2}
-  \quad\Longrightarrow\quad
-  T_1 \text{ acceso} .
-\end{equation}
+Il motivo del fattore $r_o/2$, ha spiegato il professore, è che il transistor si comporta come un source comune che ha per carico la propria resistenza d'uscita $r_o$ e la resistenza d'uscita del transistor di carico: il guadagno è $g_m$ per le due resistenze in parallelo. Poiché le $r_o$ sono molto grandi, si ottengono guadagni di qualche decina, anche di centinaia.
 
-\begin{risultato}[Accensione dello switch bidirezionale]
-  Se $V_G > V_{t2} + V_{\gamma1}$ si accendono entrambi i transistor. La soglia è salita, perché bisogna mandare in conduzione il diodo parassita del transistor in basso; una volta superata, il circuito si comporta come un qualunque MOS.
-\end{risultato}
-
-Questo circuito fa da interruttore, e normalmente si usa in triodo. Ogni transistor equivale allora a una resistenza $\Ron$, e lo switch acceso vale $2\Ron$: si paga con un po' di dissipazione la capacità di bloccare la corrente in entrambi i versi.
-
-\begin{nota}[la condizione di accensione]
-  La~\eqref{l1130:eq:accensione} è una condizione sufficiente: è ricavata nel caso peggiore, in cui $X$ si trova a $V_{\gamma1}$. Appena $T_1$ si accende, il suo canale fa da cortocircuito a $D_1$, $X$ si riporta vicino a massa e le due $V_{GS}$ tornano vicine a $V_G$. A regime basta quindi qualcosa in meno: in un calcolo con $V_t = \SI{2}{V}$, $k = \SI{100}{mA/V^2}$ e un carico da \SI{100}{\ohm} alimentato a \SI{10}{V}, lo switch conduce già con $V_G = \SI{2.5}{V}$.
+\begin{nota}[da dove viene $g_m r_o/2$]
+  Con $v_c = 0$ i due transistor della coppia portano le correnti di segnale $i_{d1} = g_m v_d/2$ e $i_{d2} = -g_m v_d/2$. Lo specchio $M_3$--$M_4$ copia $i_{d1}$ sul nodo d'uscita, dove si somma a quella di $M_2$: la corrente che arriva al nodo vale in tutto $g_m v_d$. Su quel nodo si vedono in parallelo le resistenze d'uscita di $M_2$ e di $M_4$, e quindi
+  \[
+    v_o = g_m v_d\, (r_{o2} \parallel r_{o4}) = g_m \frac{r_o}{2}\, v_d
+    \qquad\text{se } r_{o2} = r_{o4} = r_o .
+  \]
+  Lo specchio raddoppia la corrente di segnale rispetto a un solo ramo, e il risultato coincide con la~\eqref{l1203:eq:ad}.
 \end{nota}
 
-\begin{nota}[quando i MOS sono davvero spenti]
-  Il ragionamento sui due diodi vale se entrambi i MOS restano spenti, cioè se $V_{GS} = 0$, con il gate allo stesso potenziale di $X$. Se $V_G$ è riferita a massa, come in figura~\ref{l1130:fig:switch}, e il terminale in alto diventa negativo, $X$ lo segue attraverso $D_2$. Con $V_G = 0$ si ha allora $V_{GS1} = V_{GS2} = -V_X > 0$, e quando il terminale scende sotto circa $-V_t$ i MOS si accendono da soli. Nell'esempio della nota precedente, con il carico alimentato a \SI{-10}{V} e $V_G = 0$, passano circa \SI{68}{mA}. Per bloccare una tensione negativa bisogna portare $V_G$ al potenziale del terminale negativo, oppure comandare i gate rispetto a $X$. A lezione questo punto non è stato discusso.
-\end{nota}
-
-\begin{osservazione}[il seguito del corso]
-  Il MOSFET tornerà una volta sola, nella parte digitale, con l'invertitore CMOS. Si passa poi a un altro transistor, e il 17 dicembre si rifarà con quello la cella differenziale, che il professore considera la parte più complicata del corso perché c'è anche la corrente d'ingresso.
+\begin{osservazione}[come è fatto un operazionale]
+  Questo è lo stadio d'ingresso di un amplificatore operazionale reale. Il secondo stadio è normalmente un source comune; il terzo è uno stadio di potenza, che serve solo a portare la corrente ai livelli richiesti. Gli operazionali hanno di solito tre stadi.
 \end{osservazione}
+
+\begin{professore}[Dal professore: perché transistor e non resistori]
+  Uno studente chiede se questa configurazione si usi al posto delle resistenze per dissipare meno potenza. Il motivo è un altro: si fa per il volume, perché una resistenza occupa parecchio spazio; per uniformità di processo, perché nel circuito integrato si stanno costruendo transistor e non resistori; e perché la resistenza d'uscita di un transistor è normalmente molto più grande della resistenza più grande che si potrebbe realizzare nello stesso spazio. A parità di superficie il transistor ha una resistenza maggiore, e quindi permette un guadagno più importante.
+\end{professore}

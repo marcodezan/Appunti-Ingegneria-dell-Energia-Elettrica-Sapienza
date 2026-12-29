@@ -1,0 +1,477 @@
+% Specchio di corrente e coppia differenziale a bipolari. Lezione del 10 dicembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{10 dicembre 2026}{Specchio di corrente e coppia differenziale a bipolari}
+
+\input{capitoli/macro}
+
+Due circuiti già studiati con il MOSFET si costruiscono anche con i bipolari, e tutti e due si reggono sull'uguaglianza di due transistor. Nello specchio le due basi sono unite, e una corrente si copia da un ramo all'altro. Nella coppia differenziale sono uniti gli emettitori, e una corrente si divide tra i due rami secondo la differenza degli ingressi. In entrambi la novità rispetto al MOSFET è la corrente di base.
+
+\section{Lo specchio di corrente}
+\label{l1210:sec:specchio}
+
+\subsection{Il transistor collegato a diodo}
+
+Lo specchio di corrente parte da un transistor con il collettore collegato alla base (figura~\ref{l1210:fig:diodo}\,(a)), che si dice \emph{collegato a diodo}.
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (1.6,0) node[npn](Q){};
+      \draw (Q.C) -- ++(0,0.45) coordinate(c);
+      \draw (c |- 0,3.6) coordinate(t) to[I, l_=$\Irif$] (c);
+      \draw (t) node[vcc]{$V_{CC}$};
+      \draw (c) -- ++(-1.2,0) coordinate(l) -- (l |- Q.B) -- (Q.B);
+      \fill (c) circle (1.4pt);
+      \draw (Q.E) node[ground]{};
+      \node[right] at (Q.C) {$C$};
+      \node[below] at ($(Q.B)+(-0.3,0)$) {$B$};
+      \node[right] at (Q.E) {$E$};
+    \end{circuitikz}
+    \caption{Il circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=8.4cm, height=5.6cm, axis lines=left,
+        xmin=0, xmax=3, ymin=0, ymax=1.25,
+        xtick={0.2,0.6}, xticklabels={\SI{0.2}{V},$V_\gamma$}, ytick=\empty,
+        xlabel={$V_{CE}$}, ylabel={$I_C$},
+        xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+        ylabel style={at={(axis description cs:0,1)}, anchor=south, rotate=-90},
+        clip=false, samples=80]
+        \foreach \L in {0.35,0.65,0.95} {
+          \addplot[thick, blu, domain=0:2.8] {\L*(1-exp(-x/0.06))};
+        }
+        \draw[thick, dashed, rosso] (axis cs:0.6,0) -- (axis cs:0.6,1.15);
+        \node[rosso, right, font=\small] at (axis cs:0.65,1.12) {$V_{CE} = V_{BE} \simeq V_\gamma$};
+        \fill[rosso] (axis cs:0.6,0.35) circle (2pt) (axis cs:0.6,0.65) circle (2pt) (axis cs:0.6,0.95) circle (2pt);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Caratteristiche d'uscita.}
+  \end{subfigure}
+  \caption{Il transistor collegato a diodo. Collettore e base coincidono, quindi $V_{CE} = V_{BE}$, e il punto di lavoro sta sulla retta tratteggiata, sempre in regione attiva. La curva su cui si trova dipende dalla corrente $\Irif$ imposta dall'esterno.}
+  \label{l1210:fig:diodo}
+\end{figure}
+
+Un generatore esterno gli impone la corrente $\Irif$, e la tensione base--emettitore si porta al valore che corrisponde a quella corrente secondo la legge esponenziale,
+\begin{equation}
+  V_{BE} = V_T \ln\frac{I_C}{I_0} , \qquad I_C \simeq \Irif .
+\end{equation}
+Poiché collettore e base sono lo stesso nodo,
+\begin{equation}
+  V_{CE} = V_{BE} \simeq \SI{0.6}{V} ,
+\end{equation}
+che è più di quanto serve per uscire dalla saturazione (\SI{0.2}{V}). Il transistor collegato a diodo è quindi sempre in regione attiva. Sulle caratteristiche d'uscita (figura~\ref{l1210:fig:diodo}\,(b)) il punto di lavoro sta sempre sulla retta $V_{CE} = V_\gamma$, e la corrente imposta dall'esterno sceglie la curva.
+
+\subsection{Lo specchio}
+
+Se alla base di questo transistor, $T_1$, si collega la base di un secondo transistor uguale, $T_2$, con l'emettitore anch'esso a massa, si ottiene lo specchio di corrente di figura~\ref{l1210:fig:specchio}.
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,0) node[npn, xscale=-1](T1){};
+    \draw (3.6,0) node[npn](T2){};
+    \node[left] at ($(T1)+(-0.45,-0.35)$) {$T_1$};
+    \node[right] at ($(T2)+(0.45,-0.35)$) {$T_2$};
+    % basi
+    \draw (T1.B) -- (T2.B);
+    \coordinate (b) at ($(T1.B)!0.5!(T2.B)$);
+    \fill (b) circle (1.4pt);
+    \node[below] at (b) {$B$};
+    % collegamento a diodo
+    \draw (T1.C) to[short, i<_=$I_{C1}$] ++(0,0.7) coordinate(c1);
+    \draw (c1) to[short, i=$I_{B1}+I_{B2}$] (b |- c1) -- (b);
+    \fill (c1) circle (1.4pt);
+    % generatore e carico
+    \draw (c1 |- 0,3.6) coordinate(t1) to[I, l_=$\Irif$] (c1);
+    \draw (T2.C) to[short, i<=$I_{C2}$] ++(0,0.7) to[R, l=$R_C$] (T2.C |- 0,3.6) coordinate(t2);
+    \draw (t1) -- (t2);
+    \draw ($(t1)!0.5!(t2)$) node[vcc]{$V_{CC}$};
+    % emettitori
+    \draw (T1.E) -- (T1.E |- 0,-1.2) coordinate(e1) -- (T2.E |- e1) -- (T2.E);
+    \draw ($(e1)!0.5!(T2.E |- e1)$) node[ground]{};
+    \node[below right] at (T2.E |- e1) {$E$};
+    \draw[tens] ($(b |- e1)+(0,0.08)$) -- node[right, font=\small]{$V_{BE}$} ($(b)+(0,-0.35)$);
+    \node[right] at ($(T2.C)+(0,0.35)$) {$C_2$};
+    \node[left] at ($(T1.C)+(0,0.35)$) {$C_1$};
+  \end{circuitikz}
+  \caption{Lo specchio di corrente. $T_1$ è collegato a diodo e porta la corrente di riferimento $\Irif$; $T_2$ ha la stessa $V_{BE}$ e, se è in regione attiva, la stessa corrente di collettore.}
+  \label{l1210:fig:specchio}
+\end{figure}
+
+Il collettore di $T_2$ va all'alimentazione attraverso $R_C$. Le due giunzioni base--emettitore sono in parallelo, quindi
+\begin{equation}
+  V_{BE2} = V_{BE1} = V_T \ln\frac{\Irif}{I_0}
+  \qquad\Longrightarrow\qquad
+  I_{C2} = I_0\, e^{V_{BE1}/V_T} = I_{C1} .
+  \label{l1210:eq:specchio}
+\end{equation}
+La corrente di $T_1$ si ritrova riflessa in $T_2$, da cui il nome. La~\eqref{l1210:eq:specchio} vale però solo se anche $T_2$ è in regione attiva. Per $T_1$ lo garantisce il collegamento a diodo, per $T_2$ nessuno lo garantisce, e va verificato.
+
+C'è poi un errore dovuto alle correnti di base. La corrente $\Irif$ entra nel nodo del collettore di $T_1$ e si divide tra il collettore e le due basi, quindi in realtà
+\begin{equation}
+  I_{C1} = \Irif - 2 I_B , \qquad I_B = \frac{I_{C1}}{\beta} ,
+\end{equation}
+dove si è usato che in regione attiva le due correnti di base sono uguali e valgono $I_{C1}/\beta$. Ne segue
+\begin{equation}
+  I_{C1}\left(1 + \frac{2}{\beta}\right) = \Irif
+  \qquad\Longrightarrow\qquad
+  I_{C1} = I_{C2} = \frac{\Irif}{1 + \dfrac{2}{\beta}} .
+  \label{l1210:eq:ic-specchio}
+\end{equation}
+Con $\beta \simeq 100$ la corrente copiata è più piccola di quella di riferimento di circa il 2\,\% (1,98\,\% con $\beta = 99$).
+
+\subsection{Il punto di lavoro del secondo transistor}
+
+Una volta che $\Irif$ ha scelto la curva di $T_1$, $T_2$ lavora sulla stessa curva, ma in un punto qualsiasi di essa, perché la sua $V_{CE}$ non è fissata dal collegamento a diodo e dipende dal circuito esterno. Nell'ipotesi che $T_2$ sia in regione attiva,
+\begin{equation}
+  V_{CE2}^* = V_{CC} - R_C I_{C2} = V_{CC} - R_C\, \frac{\Irif}{1 + \dfrac{2}{\beta}} .
+  \label{l1210:eq:vce2}
+\end{equation}
+Se $V_{CE2}^* > \Vsat$ il transistor è davvero in regione attiva e lo specchio funziona. Altrimenti $V_{CE2} = \Vsat = \SI{0.2}{V}$, $T_2$ è in saturazione e si comporta come un generatore di tensione, e lo specchio non copia più la corrente. Succede se $V_{CC}$ è troppo bassa, se $R_C$ è troppo grande o se $\Irif$ è troppo grande. È $R_C$, a parità del resto, a decidere dove si trova $T_2$ sulla sua curva.
+
+Le due correnti sono esattamente uguali solo se anche $V_{CE2}$ vale $V_\gamma$. Il motivo, detto a lezione, è che le curve reali non sono orizzontali, perché la resistenza d'uscita è finita e la corrente di collettore cresce un po' con $V_{CE}$.
+
+\begin{correzione}
+  Negli appunti c'è «correnti esattamente uguali se $V_{CE2} = V_\gamma$». La condizione esatta è $V_{CE2} = V_{CE1}$, e $V_{CE1} = V_{BE} \simeq V_\gamma$ per il collegamento a diodo, quindi le due scritture coincidono solo perché $T_1$ ha $V_{CE1} = V_{BE}$.
+\end{correzione}
+
+\begin{nota}[l'effetto Early nello specchio]
+  Con l'effetto Early, $I_C = I_0\, e^{V_{BE}/V_T}\,(1 + V_{CE}/V_A)$, con lo stesso fattore della~\eqref{l1209:eq:early}. A parità di $V_{BE}$
+  \[
+    \frac{I_{C2}}{I_{C1}} = \frac{1 + V_{CE2}/V_A}{1 + V_{CE1}/V_A} ,
+  \]
+  che vale 1 solo per $V_{CE2} = V_{CE1}$. Con $V_A = \SI{100}{V}$, $V_{CE1} = \SI{0.6}{V}$ e $V_{CE2} = \SI{10}{V}$ la corrente copiata è più grande di circa il 9\,\%, un errore che a questi valori di tensione supera quello dovuto alle correnti di base.
+\end{nota}
+
+\begin{esame}
+  Lo specchio di corrente è l'ultimo argomento dell'esonero. È una domanda di teoria che molti scelgono come domanda a piacere ed è una delle sei domande del compito d'esame, quindi chi non viene a lezione parte con qualche punto in meno.
+\end{esame}
+
+\section{La coppia differenziale per grandi segnali}
+\label{l1210:sec:differenziale}
+
+\subsection{Il circuito}
+
+Uno specchio può fornire una corrente $\Iq$ costante. Se la si manda nel nodo comune di due emettitori si ottiene la coppia differenziale (figura~\ref{l1210:fig:diff}), un circuito estremamente simile a quello studiato con i MOSFET (figura~\ref{l1130:fig:cella}).
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+  \begin{circuitikz}[scale=0.82, transform shape]
+    \draw (2.6,2.0) node[npn](T1){};
+    \draw (5.8,2.0) node[npn, xscale=-1](T2){};
+    \node[right] at ($(T1)+(0.05,-0.15)$) {$T_1$};
+    \node[left] at ($(T2)+(-0.05,-0.15)$) {$T_2$};
+    % collettori e carichi
+    \coordinate (c1) at (2.6,3.3);
+    \coordinate (c2) at (5.8,3.3);
+    \draw (T1.C) -- (c1) to[R, l=$R_C$] (2.6,5.1) coordinate(t1);
+    \draw (T2.C) -- (c2) to[R, l_=$R_C$] (5.8,5.1) coordinate(t2);
+    \draw (t1) -- (t2);
+    \draw (4.2,5.1) node[vcc]{$+V_{CC}$};
+    \node[above left, inner sep=2pt] at (c1) {$C_1$};
+    \node[above right, inner sep=2pt] at (c2) {$C_2$};
+    % uscita
+    \draw (c1) -- (3.3,3.3) node[ocirc]{};
+    \draw (c2) -- (5.1,3.3) node[ocirc]{};
+    \draw (5.1,3.3) to[open, v_=$V_o$] (3.3,3.3);
+    % tensioni di collettore
+    \draw (c1) -- (-0.9,3.3) node[ocirc]{};
+    \draw (c2) -- (9.3,3.3) node[ocirc]{};
+    \draw (-0.9,3.3) to[open, v_=$V_{C1}$] (-0.9,0.5) node[ocirc]{} node[ground]{};
+    \draw (9.3,3.3) to[open, v^=$V_{C2}$] (9.3,0.5) node[ocirc]{} node[ground]{};
+    % ingressi
+    \draw (T1.B) -- (0.5,2.0) to[V, l_=$V_1$] (0.5,0.2) node[ground]{};
+    \draw (T2.B) -- (7.9,2.0) to[V, l=$V_2$] (7.9,0.2) node[ground]{};
+    % emettitori
+    \draw (T1.E) -- (2.6,0.7) -- (5.8,0.7) -- (T2.E);
+    \node[above] at (4.2,0.7) {$E$};
+    \draw (3.6,0.7) to[I, l_=$\Iq$] (3.6,-1.1);
+    \draw (4.8,0.7) to[R, l=$R_E$] (4.8,-1.1);
+    \draw (3.6,-1.1) -- (4.8,-1.1);
+    \draw (4.2,-1.1) node[vee]{$-V_{CC}$};
+    % V_BE
+    \draw[tens] ($(T1.E)+(-0.12,0.02)$) to[bend left=40]
+      node[below left, pos=0.5, inner sep=3pt]{\small$V_{BE1}$} ($(T1.B)+(0.1,-0.12)$);
+    \draw[tens] ($(T2.E)+(0.12,0.02)$) to[bend right=40]
+      node[below right, pos=0.5, inner sep=3pt]{\small$V_{BE2}$} ($(T2.B)+(-0.1,-0.12)$);
+    \fill (c1) circle (1.6pt) (c2) circle (1.6pt) (3.6,0.7) circle (1.6pt) (4.8,0.7) circle (1.6pt);
+  \end{circuitikz}
+  \caption{La coppia differenziale a bipolari. $E$ è il nodo comune dei due emettitori; $R_E$ è la resistenza in parallelo al generatore $\Iq$, che negli appunti è disegnata senza nome.}
+  \label{l1210:fig:diff}
+\end{figure}
+
+I due transistor hanno gli emettitori uniti, collegati a un generatore di corrente $\Iq$ con in parallelo la resistenza $R_E$, i carichi $R_C$ sono sui collettori e l'alimentazione è tra $+V_{CC}$ e $-V_{CC}$. L'uscita si prende tra i due collettori, $V_o = V_{C2} - V_{C1}$.
+
+C'è una sola grande differenza rispetto al MOSFET, e sono le correnti di base. Il generatore sull'emettitore fissa la corrente di emettitore, e la corrente che il circuito esterno deve fornire alla base è $I_E/(\beta+1)$. Il bipolare ha un guadagno più alto, ma chiede corrente agli ingressi. Negli amplificatori operazionali a bipolari queste correnti sono di qualche nanoampere, mentre in un MOSFET in continua la corrente di gate è più piccola di due o tre ordini di grandezza e si trascura.
+
+Lo studio si fa in due situazioni estreme, come per il MOSFET. In entrambe si suppone che i due transistor siano uguali, $T_1 = T_2$, e alla stessa temperatura, quindi con lo stesso guadagno di corrente, $\beta_1 = \beta_2 = \beta$.
+
+\senzabarriera
+\subsection{Ingressi uguali}
+
+Con $V_1 = V_2$ i due rami sono nelle stesse condizioni e la corrente del generatore si divide a metà tra i due emettitori,
+\begin{equation}
+  I_{E1} = I_{E2} = \frac{\Iq}{2}
+  \qquad\Longrightarrow\qquad
+  I_{C1} = I_{C2} = \frac{\Iq}{2}\, \frac{\beta}{\beta + 1} = \alpha\, \frac{\Iq}{2} ,
+  \label{l1210:eq:uguali}
+\end{equation}
+dove il professore chiama $\alpha = \beta/(\beta+1)$ il rapporto tra la corrente di collettore e quella di emettitore. Le due tensioni di collettore sono uguali, e l'uscita è nulla,
+\begin{equation}
+  V_{C1} = V_{C2} = V_{CC} - R_C I_C
+  \qquad\Longrightarrow\qquad
+  V_o = V_{C2} - V_{C1} = 0 .
+\end{equation}
+
+\subsection{Ingressi molto diversi}
+
+Con $V_1 \gg V_2$ tutta la corrente passa nel primo ramo,
+\begin{equation}
+  I_{C2} = 0 \qquad\Longrightarrow\qquad I_{C1} = \alpha \Iq .
+\end{equation}
+Per capire quando accade si scrive la legge delle tensioni alla maglia che passa per i due generatori d'ingresso e le due giunzioni base--emettitore
+\begin{equation}
+  V_1 - V_{BE1} + V_{BE2} - V_2 = 0
+  \qquad\Longrightarrow\qquad
+  V_{BE1} - V_{BE2} = V_1 - V_2 .
+  \label{l1210:eq:maglia-diff}
+\end{equation}
+Per il transistor acceso $V_{BE} \simeq V_\gamma = \SI{0.6}{V}$. Più precisamente, dalla legge esponenziale,
+\begin{equation}
+  V_{BE} = V_T \ln\frac{I_C}{I_0} \leq V_T \ln\frac{\Iq}{I_0} \simeq V_\gamma ,
+  \label{l1210:eq:vbe-log}
+\end{equation}
+e il valore massimo si ha quando nel transistor passa tutta la corrente del generatore. Quindi
+\begin{equation}
+  V_{BE2} = V_{BE1} - (V_1 - V_2) = V_\gamma - (V_1 - V_2) ,
+  \label{l1210:eq:vbe2}
+\end{equation}
+e quando la differenza $V_1 - V_2$ arriva a 0,6--\SI{0.7}{V} la giunzione di $T_2$ non è più polarizzata direttamente, e il transistor si spegne. A quel punto
+\begin{equation}
+  \begin{cases}
+    V_{C1} = V_{CC} - R_C\, \alpha \Iq \\
+    V_{C2} = V_{CC} - R_C I_{C2} = V_{CC}
+  \end{cases}
+  \qquad\Longrightarrow\qquad
+  V_o = R_C\, \alpha \Iq ,
+  \label{l1210:eq:vo-max}
+\end{equation}
+e $V_{C2}$ ha raggiunto il suo valore massimo.
+
+\begin{correzione}
+  Negli appunti la maglia è scritta $-V_1 - V_{BE1} + V_{BE2} - V_2 = 0$, ma il primo trattino è quello dell'elenco e la maglia corretta è la~\eqref{l1210:eq:maglia-diff}, da cui segue la riga successiva degli appunti. Nella~\eqref{l1210:eq:vbe-log} la corrente di riferimento della legge esponenziale, che negli appunti è $I_{B0}$ o $I_{C0}$, si chiama $I_0$, come più avanti nello specchio di corrente. È la $I_{rif}$ della~\eqref{l1209:eq:icexp}. Il nome $I_{C0}$ è riservato alla corrente di polarizzazione, e $\Irif$ in questo capitolo è la corrente di riferimento dello specchio.
+\end{correzione}
+
+\begin{nota}[quanto serve davvero per spegnere $T_2$]
+  La soglia di 0,6--\SI{0.7}{V} è una condizione sufficiente, perché oltre quel valore $T_2$ è sicuramente spento. Con la legge esponenziale, però, la corrente si sposta tutta in un ramo molto prima. Dalla~\eqref{l1210:eq:maglia-diff}, con $I_C = I_0\, e^{V_{BE}/V_T}$ per entrambi i transistor,
+  \begin{equation}
+    \frac{I_{C2}}{I_{C1}} = e^{-(V_1 - V_2)/V_T} .
+    \label{l1210:eq:rapporto}
+  \end{equation}
+  Con $V_1 - V_2 = V_T \ln 99 \simeq \SI{115}{mV}$ il 99\,\% della corrente è già in $T_1$, e con \SI{200}{mV} il 99,97\,\%. Poiché $I_{C1} + I_{C2} = \alpha\Iq$, l'uscita $V_o = R_C (I_{C1} - I_{C2})$ ha l'espressione chiusa
+  \begin{equation}
+    V_o = \alpha \Iq R_C \tanh\frac{V_1 - V_2}{2 V_T} ,
+    \label{l1210:eq:tanh}
+  \end{equation}
+  che è la funzione iperbolica citata dal professore. Nell'origine la pendenza vale $\alpha\Iq R_C/2V_T$. Con $I_{C0} = \alpha\Iq/2$ per ciascun transistor, $g_m = \alpha\Iq/2V_T$ e la pendenza è $g_m R_C$, il guadagno differenziale che si ricava più avanti con i piccoli segnali. È lo stesso tipo di osservazione fatta per il MOSFET con la~\eqref{l1130:eq:cond-esatta}.
+\end{nota}
+
+\subsection{Le caratteristiche}
+
+I risultati si riportano in funzione di $V_1 - V_2$ (figura~\ref{l1210:fig:caratteristiche}).
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+\begin{tikzpicture}
+  \begin{axis}[width=12.5cm, height=5.6cm, axis x line=bottom, axis y line=middle,
+    xmin=-10, xmax=11, ymin=0, ymax=2.0,
+    xtick={-8,-4,4,8}, xticklabels={$-8V_T$,$-4V_T$,$4V_T$,$8V_T$}, ytick=\empty,
+    xlabel={$V_1-V_2$}, xlabel style={at={(axis description cs:1,0)}, anchor=west},
+    ylabel={\textcolor{blu}{$V_{C1}$},\,\textcolor{rosso}{$V_{C2}$}}, ylabel style={anchor=south, at={(axis description cs:0.476,1)}},
+    clip=false, samples=120]
+    \addplot[very thick, blu, domain=-9.5:10] {1.6 - 1/(1+exp(-x))};
+    \addplot[very thick, rosso, domain=-9.5:10] {0.6 + 1/(1+exp(-x))};
+    \fill (axis cs:0,1.1) circle (2pt);
+    \node[blu, above] at (axis cs:-7,1.6) {$V_{C1} = V_{CC}$};
+    \node[blu, below] at (axis cs:7,0.6) {$V_{CC}-R_C\alpha\Iq$};
+    \node[rosso, above] at (axis cs:7,1.6) {$V_{C2} = V_{CC}$};
+    \node[rosso, below] at (axis cs:-7,0.6) {$V_{CC}-R_C\alpha\Iq$};
+  \end{axis}
+\end{tikzpicture}
+  \caption{Le tensioni dei collettori della coppia differenziale a bipolari, tracciate con la legge esponenziale: $V_{C1}$ in blu, $V_{C2}$ in rosso. Il raccordo tra i livelli estremi si compie in pochi $V_T$.}
+  \label{l1210:fig:caratteristiche}
+\end{figure}
+
+Le tensioni dei collettori si incrociano nell'origine, dove $V_1 = V_2$, e si raccordano ai livelli $V_{CC}$ e $V_{CC} - R_C\alpha\Iq$. L'uscita va da $-R_C\alpha\Iq$ a $R_C\alpha\Iq$ passando per lo zero (figura~\ref{l1210:fig:uscita}).
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+\begin{tikzpicture}
+  \begin{axis}[width=12.5cm, height=5.6cm, axis lines=middle,
+    xmin=-10, xmax=11, ymin=-1.35, ymax=1.4,
+    xtick={-8,-4,4,8}, xticklabels={$-8V_T$,$-4V_T$,$4V_T$,$8V_T$}, ytick=\empty,
+    xlabel={$V_1-V_2$}, ylabel={$V_o$}, xlabel style={anchor=west},
+    ylabel style={anchor=south}, clip=false, samples=120]
+    \addplot[very thick, blu, domain=-9.5:10] {tanh(x/2)};
+    \draw[thick, rosso] (axis cs:-1.6,-0.8) -- (axis cs:1.6,0.8);
+    \fill (axis cs:0,0) circle (2pt);
+    \node[above] at (axis cs:7,1) {$R_C\alpha\Iq$};
+    \node[below] at (axis cs:-7,-1) {$-R_C\alpha\Iq$};
+    \draw[-{Stealth[length=1.8mm]}, rosso] (axis cs:4.5,-0.75) node[right]{\small pendenza $A_d = g_m R_C$} to[bend left=15] (axis cs:0.6,0.25);
+  \end{axis}
+\end{tikzpicture}
+  \caption{La tensione d'uscita $V_o = V_{C2} - V_{C1}$ della stessa coppia (equazione~\eqref{l1210:eq:tanh}), con la tangente nell'origine in rosso.}
+  \label{l1210:fig:uscita}
+\end{figure}
+
+Nell'origine la pendenza della curva è massima, ed è il guadagno differenziale, simile a quello del MOSFET.
+
+\begin{correzione}
+  Negli appunti l'ascissa dei due grafici è indicata come $V_1 + V_2$. In realtà è la differenza degli ingressi, come dice esplicitamente il professore, e il punto $V_1 = V_2$ è nell'origine.
+\end{correzione}
+
+Il raccordo tra i tratti orizzontali si potrebbe scrivere analiticamente con le funzioni iperboliche, ma a lezione non si fa, perché in pratica non serve. In un amplificatore controreazionato il circuito lavora vicino all'origine, dove conta la pendenza. In un comparatore lavora nei tratti saturati, dove contano i due livelli.
+
+\begin{correzione}
+  Accanto al grafico di $V_o$, negli appunti, c'è scritto che «a differenza del MOSFET» qui si può ricavare un'espressione analitica della curva. Il professore aveva detto che per il MOSFET non si ricava, ma un'espressione chiusa esiste anche lì, nelle stesse ipotesi della lezione, ed è la~\eqref{l1130:eq:chiusa}. La differenza vera è che per il bipolare il professore indica la forma della curva (le funzioni iperboliche), che qui è la~\eqref{l1210:eq:tanh}.
+\end{correzione}
+
+\section{La coppia differenziale per piccoli segnali}
+\label{l1210:sec:diffps}
+
+\subsection{Il circuito}
+
+Quello che conta vicino all'origine è la pendenza, e la pendenza si calcola con i piccoli segnali. Il circuito è quello di figura~\ref{l1210:fig:diffps}.
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    % ingressi
+    \draw (1.6,3.2) node[above]{$B_1$} -- (0,3.2)
+      to[V, l_=$v_d/2$] (0,1.0) to[V, l=$v_d/2$] (0,-1.5) -- (10.4,-1.5) -- (10.4,3.2)
+      -- (8.8,3.2) node[above]{$B_2$};
+    \draw (0,1.0) -- (-1.6,1.0) to[V, l_=$v_c$] (-1.6,-1.2) node[ground]{};
+    \fill (0,1.0) circle (1.6pt);
+    % r_pi
+    \draw (1.6,3.2) to[R, l_=$r_\pi$, v^>=$v_{be1}$] (1.6,1.4);
+    \draw (8.8,3.2) to[R, l=$r_\pi$, v_>=$v_{be2}$] (8.8,1.4);
+    \draw (1.6,1.4) -- (8.8,1.4);
+    \node[below] at (2.6,1.4) {$E$};
+    % generatori
+    \draw (4.1,4.0) to[cI, l_=$g_m v_{be1}$] (4.1,2.5) to[short, i_=$i_{c1}$] (4.1,1.4);
+    \draw (6.3,4.0) to[cI, l=$g_m v_{be2}$] (6.3,2.5) to[short, i=$i_{c2}$] (6.3,1.4);
+    % carichi
+    \draw (4.1,4.0) to[R, l=$R_C$] (4.1,5.7) -- (7.6,5.7) node[ground]{};
+    \draw (6.3,4.0) to[R, l_=$R_C$] (6.3,5.7);
+    \draw (4.1,4.0) -- (4.6,4.0) node[ocirc]{};
+    \draw (6.3,4.0) -- (5.8,4.0) node[ocirc]{};
+    \draw (5.8,4.0) to[open, v_=$v_o$] (4.6,4.0);
+    % R_E
+    \draw (5.2,1.4) to[R, l_=$R_E$, v^=$v_e$] (5.2,-0.1) -- (5.2,-0.8) node[ground, scale=0.8]{};
+    \fill (4.1,4.0) circle (1.6pt) (6.3,4.0) circle (1.6pt) (6.3,5.7) circle (1.6pt)
+      (4.1,1.4) circle (1.6pt) (5.2,1.4) circle (1.6pt) (6.3,1.4) circle (1.6pt)
+      (1.6,1.4) circle (1.6pt) (8.8,1.4) circle (1.6pt) (1.6,3.2) circle (1.6pt) (8.8,3.2) circle (1.6pt);
+  \end{circuitikz}
+  \caption{La coppia differenziale a bipolari per piccoli segnali, con $r_o = \infty$. $\Iq$ è diventato un circuito aperto e l'alimentazione è massa. Il filo che porta $v_c - v_d/2$ alla base $B_2$ passa sotto il circuito senza toccare il ramo di $R_E$.}
+  \label{l1210:fig:diffps}
+\end{figure}
+
+Poiché i due transistor sono uguali e portano la stessa corrente,
+\begin{equation}
+  r_{\pi1} = r_{\pi2} = r_\pi , \qquad g_{m1} = g_{m2} = g_m ,
+\end{equation}
+e si fa l'ipotesi $r_o = \infty$. Gli ingressi si scompongono in modo comune e modo differenza, come nella~\eqref{l1130:eq:modi}, con $v_1 = v_c + v_d/2$ e $v_2 = v_c - v_d/2$. Il generatore $\Iq$ è costante e per i piccoli segnali diventa un circuito aperto, e il nodo degli emettitori resta collegato a massa solo attraverso $R_E$. Le alimentazioni sono a massa, e i due $R_C$ vanno dai collettori a massa.
+
+\subsection{La tensione del nodo degli emettitori}
+
+In $R_E$ scorrono le correnti di emettitore dei due transistor, e ciascuna, per la~\eqref{l1210:eq:ie}, è $(1/r_\pi + g_m)$ volte la propria $v_{be}$, quindi
+\begin{equation}
+  v_e = R_E\,(i_{e1} + i_{e2}) = R_E \left[ v_{be1}\left(\frac{1}{r_\pi} + g_m\right) + v_{be2}\left(\frac{1}{r_\pi} + g_m\right) \right] .
+\end{equation}
+Le tensioni di comando sono la differenza tra il potenziale di ciascuna base e quello degli emettitori, $v_{be1} = v_c + v_d/2 - v_e$ e $v_{be2} = v_c - v_d/2 - v_e$. Sommandole, i due termini in $v_d$ si cancellano e resta
+\begin{equation}
+  v_e = R_E \left(\frac{1}{r_\pi} + g_m\right) (2 v_c - 2 v_e) .
+\end{equation}
+Portando a sinistra i termini in $v_e$ si trova
+\begin{equation}
+  v_e = \frac{2 R_E \left(\dfrac{1}{r_\pi} + g_m\right) v_c}{1 + 2 R_E \left(\dfrac{1}{r_\pi} + g_m\right)} ,
+  \label{l1210:eq:ve}
+\end{equation}
+che non dipende da $v_d$.
+
+È la stessa espressione dell'inseguitore. Il professore fa notare che la~\eqref{l1210:eq:ve} si poteva scrivere subito, applicando a $v_c$ la formula del collettore comune con la resistenza di emettitore raddoppiata, perché in $R_E$ confluiscono le correnti dei due rami e ciascuna metà del circuito vede una resistenza $2R_E$. Moltiplicando per $r_\pi$ si ottiene infatti
+\begin{equation}
+  v_e = \frac{2 R_E\, (h_{fe} + 1)}{r_\pi + 2 R_E\, (h_{fe} + 1)}\, v_c ,
+\end{equation}
+che è la~\eqref{l1209:eq:avcchfe} con $2R_E$ al posto di $R_S \pll r_o$.
+
+\subsection{Il guadagno differenziale}
+
+Il guadagno differenziale è la pendenza della caratteristica nell'origine, calcolata con il modo comune nullo,
+\begin{equation}
+  A_d = \left.\frac{\mathrm{d}v_o}{\mathrm{d}v_d}\right|_{v_c = 0} .
+  \label{l1210:eq:ad-def}
+\end{equation}
+Con $v_c = 0$ la~\eqref{l1210:eq:ve} dà $v_e = 0$. Il nodo degli emettitori ha allora un potenziale costante e, nel modello per piccoli segnali, è a massa. $R_E$ sparisce e le due metà del circuito diventano indipendenti (figura~\ref{l1210:fig:mezzo}).
+
+\begin{figure}[!ht]\stile{1210}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (-0.6,0) -- (11.0,0);
+    \draw (5.2,0) node[ground]{};
+    % meta' sinistra
+    \draw (-0.6,0) to[V, invert, l=$\dfrac{v_d}{2}$] (-0.6,2.2) -- (1.0,2.2) to[R, l_=$r_\pi$, v^>=$v_{be1}$] (1.0,0);
+    \node[above] at (1.0,2.2) {$B_1$};
+    \draw (3.6,3.6) to[cI, l_=$g_m v_{be1}$] (3.6,1.4) to[short, i_=$i_{c1}$] (3.6,0);
+    \draw (3.6,3.6) to[R, l_=$R_C$] (3.6,5.4) -- (2.6,5.4) node[ground]{};
+    % meta' destra
+    \draw (11.0,0) to[V, invert, l_=$-\dfrac{v_d}{2}$] (11.0,2.2) -- (9.4,2.2) to[R, l=$r_\pi$, v_>=$v_{be2}$] (9.4,0);
+    \node[above] at (9.4,2.2) {$B_2$};
+    \draw (6.8,3.6) to[cI, l=$g_m v_{be2}$] (6.8,1.4) to[short, i=$i_{c2}$] (6.8,0);
+    \draw (6.8,3.6) to[R, l=$R_C$] (6.8,5.4) -- (7.8,5.4) node[ground]{};
+    % uscita
+    \draw (3.6,3.6) -- (4.4,3.6) node[ocirc]{};
+    \draw (6.8,3.6) -- (6.0,3.6) node[ocirc]{};
+    \draw (6.0,3.6) to[open, v_=$v_o$] (4.4,3.6);
+    \node[above left] at (3.6,3.6) {$C_1$};
+    \node[above right] at (6.8,3.6) {$C_2$};
+    \fill (1.0,0) circle (1.6pt) (3.6,0) circle (1.6pt) (6.8,0) circle (1.6pt) (9.4,0) circle (1.6pt)
+      (3.6,3.6) circle (1.6pt) (6.8,3.6) circle (1.6pt) (5.2,0) circle (1.6pt);
+  \end{circuitikz}
+  \caption{La coppia differenziale con $v_c = 0$: il nodo degli emettitori è a massa, $v_{be1} = v_d/2$ e $v_{be2} = -v_d/2$. Il generatore di destra ha il $+$ verso la base $B_2$ e valore $-v_d/2$.}
+  \label{l1210:fig:mezzo}
+\end{figure}
+
+Le tensioni di comando sono
+\begin{equation}
+  v_{be1} = \frac{v_d}{2} , \qquad v_{be2} = -\frac{v_d}{2} .
+\end{equation}
+
+\begin{correzione}
+  Negli appunti il riquadro con la definizione è scritto $A_d = \mathrm{d}v_o/\mathrm{d}v_d|_{v_c=0} = 0 \to v_e = 0$. Lo ``$= 0$'' si riferisce a $v_e$, che si annulla quando $v_c = 0$, e non ad $A_d$. Nel circuito con $v_c = 0$, inoltre, il generatore di destra è disegnato con il $+$ in alto e il valore $v_d/2$, mentre sotto è scritto $v_{be2} = v_d/2$. Nella figura~\ref{l1210:fig:mezzo} il generatore ha il $+$ verso la base e valore $-v_d/2$, come nella figura~\ref{l1130:fig:semplice}, e $v_{be2} = -v_d/2$. Il professore lo dice a lezione, indicando due scritture equivalenti, il $+$ in alto con il valore $-v_d/2$ oppure il valore $v_d/2$ con il $-$ in alto.
+\end{correzione}
+
+\begin{professore}[Dal professore: perché il nodo è a massa]
+  Come per la cella a MOSFET, uno studente chiede perché il nodo degli emettitori si possa collegare a massa. La~\eqref{l1210:eq:ve} mostra che $v_e$ dipende solo da $v_c$, e con $v_c = 0$ il nodo resta fermo per qualunque $v_d$. Un nodo a potenziale costante, per definizione, nel circuito per piccoli segnali è a massa.
+\end{professore}
+
+Le correnti dei due generatori scorrono nei rispettivi $R_C$ dalla massa verso il collettore, quindi $v_{c1} = -R_C i_{c1}$ e $v_{c2} = -R_C i_{c2}$, e
+\begin{equation}
+  v_o = -R_C i_{c2} + R_C i_{c1}
+      = -R_C \left[ g_m \left(-\frac{v_d}{2}\right) - g_m\, \frac{v_d}{2} \right]
+      = R_C\, g_m\, v_d .
+\end{equation}
+
+\begin{risultato}[Guadagno differenziale della coppia a bipolari]
+  \begin{equation}
+    A_d = g_m R_C .
+    \label{l1210:eq:ad}
+  \end{equation}
+\end{risultato}
+
+È la stessa espressione della~\eqref{l1130:eq:ad-finale} per il MOSFET, con $R_C$ al posto di $R_D$. Per aumentare il guadagno ci sono due strade. Si può alzare $g_m$, cioè la corrente di polarizzazione, il che non sempre conviene. Oppure si può aumentare $R_C$, e nel primo stadio di un operazionale la resistenza si sostituisce con un transistor, come nel carico attivo a specchio della cella a MOSFET (figura~\ref{l1203:fig:attivo}).
+

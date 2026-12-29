@@ -1,0 +1,445 @@
+% Le porte logiche a MOSFET, dall'invertitore con resistore al CMOS.
+% Lezioni del 26 novembre e del 2 dicembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{26 novembre e 2 dicembre 2026}{Le porte logiche a MOSFET}
+
+\input{capitoli/macro}
+
+Negli amplificatori si fa di tutto per tenere il transistor in saturazione, al centro delle caratteristiche. Nei circuiti digitali interessano invece i due estremi, il transistor spento e il transistor in triodo, perché sono due stati che si distinguono senza ambiguità. In questo capitolo si vede come con questi due stati si rappresentano lo zero e l'uno, come si costruiscono le porte logiche elementari e perché, nei circuiti di oggi, il resistore di carico è stato sostituito da un secondo transistor.
+
+\section{Dai livelli logici all'invertitore}
+\label{l1126:sec:digitale}
+
+\subsection{I livelli logici}
+
+Per prima cosa bisogna stabilire come gli zeri e gli uni vengono realizzati fisicamente dentro un circuito. Se si parla di circuiti, gli stati vanno codificati con valori di tensione ben riconoscibili: si ha un nodo, e si vuole che questo nodo possa trovarsi a un potenziale riconosciuto come basso o a uno riconosciuto come alto. Se la tensione minima è \SI{0}{V} e quella massima \SI{5}{V} (nei circuiti di oggi si va anche tra \SI{0}{} e \SI{1}{V}), non basta assegnare ``0'' a \SI{0}{V} e ``1'' a \SI{5}{V}: servono due fasce di valori chiaramente distinte, una sotto una certa tensione massima che si riconosce come zero, e una sopra una certa tensione minima che si riconosce come uno (figura~\ref{l1126:fig:livelli}).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \draw[asse] (0,-0.2) -- (0,4.4) node[above]{$v$};
+    \fill[pattern=north east lines, pattern color=blu] (0.3,0) rectangle (4.3,0.9);
+    \draw[thick, blu] (0.3,0) rectangle (4.3,0.9);
+    \fill[pattern=north east lines, pattern color=rosso] (0.3,2.6) rectangle (4.3,3.8);
+    \draw[thick, rosso] (0.3,2.6) rectangle (4.3,3.8);
+    \node[right] at (4.4,0.45) {``0''};
+    \node[right] at (4.4,3.2) {``1''};
+    \node[grigio, font=\footnotesize, align=center] at (2.3,1.75) {fascia intermedia:\\ fuori dall'alfabeto};
+    \foreach \y/\t in {0/\SI{0}{V}, 0.9/$V_t$, 2.6/$V_{min}$, 3.8/{$V_{CC} = \SI{5}{V}$}}
+      \draw (-0.08,\y) -- (0.08,\y) node[at start, left]{\t};
+  \end{tikzpicture}
+  \caption{Livelli logici: due fasce di tensione distinte e riconoscibili. Per la logica con NMOS e resistore della sezione~\ref{l1126:sec:invertitore}, lo zero è ogni tensione inferiore a $V_t$ e l'uno ogni tensione superiore a una soglia $V_{min}$, il cui valore nominale è $V_{CC}$.}
+  \label{l1126:fig:livelli}
+\end{figure}
+
+Queste informazioni binarie, codificate con simboli che possono assumere uno solo di due valori, si realizzano con circuiti elettronici una volta identificate le due fasce. Poi bisogna costruire reti che rispondano in maniera prevedibile a un livello d'ingresso appartenente a una delle fasce, fornendo in uscita un livello che appartenga ancora a una delle fasce. Se una porta logica desse in uscita una tensione esattamente al centro, sarebbe uscita dall'alfabeto: un alfabeto con due soli simboli, 0 e 1, ON e OFF, non prevede un terzo simbolo, e un valore intermedio è evidentemente un errore.
+
+\subsection{L'invertitore con NMOS e resistore}
+\label{l1126:sec:invertitore}
+
+L'elemento più semplice, non quello che si usa nei circuiti che portiamo a miliardi in tasca ma il più semplice da raccontare, è il classico transistor con il source a massa e una resistenza $R$ verso l'alimentazione, che risponde a un segnale d'ingresso generato da un altro transistor della stessa famiglia e fornisce un'uscita ancora riconoscibile come zero o come uno (figura~\ref{l1126:fig:invertitore}\,(a)).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (1.5,1.0) node[nmos](M1){};
+      \draw (M1.S) node[ground]{};
+      \draw (M1.G) -- ++(-0.5,0) node[ocirc]{} node[left]{$v_{IN}$};
+      \draw (M1.D) -- ++(0,0.3) coordinate(d1);
+      \draw (d1) to[R, l=$R$] ++(0,2.0) coordinate(t1);
+      \draw (d1) -- ++(1.3,0) node[nmos, anchor=G](M2){};
+      \draw (M2.S) node[ground]{};
+      \draw (M2.D) -- ++(0,0.3) coordinate(d2);
+      \draw (d2) to[R, l=$R$] (d2 |- t1) coordinate(t2);
+      \draw (t1) -- (t2);
+      \draw ($(t1)!0.5!(t2)$) node[vcc]{$V_{CC}$};
+      \draw (d2) -- ++(0.8,0) node[ocirc]{} node[right]{$v_{OUT}$};
+      \fill (d1) circle (1.4pt) (d2) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Due stadi in cascata.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=7cm, height=5.2cm, axis lines=left, xmin=0, xmax=5.8, ymin=0, ymax=3.6,
+          xtick={5}, xticklabels={$V_{CC}$}, ytick={1,3}, yticklabels={$I_{sc}$, $I_D^*$},
+          xlabel={$v_{DS}$}, ylabel={$i_D$},
+          xlabel style={at={(1,0)}, anchor=west},
+          ylabel style={rotate=-90, at={(0,1)}, anchor=south}, clip=false]
+        \addplot[thick, blu, domain=0:1.5, samples=60] {4/3*(3*x - x^2)};
+        \addplot[thick, blu, domain=1.5:5.6] {3};
+        \addplot[thick, rosso, domain=0:5.3] {1 - x/5};
+        \draw[thin, dashed, grigio] (axis cs:0,3) -- (axis cs:1.5,3);
+        \fill (axis cs:0.2595,0.948) circle (2pt);
+        \draw[thin] (axis cs:0.2595,0.948) -- (axis cs:1.5,1.8) node[right, font=\small]{$v_{DS} = V_{on}$};
+        \node[font=\small, blu, anchor=south] at (axis cs:4.2,3) {$v_{GS} = V_{CC}$};
+        \node[font=\small, rosso, anchor=south west] at (axis cs:2.6,0.5) {retta di carico};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Transistor acceso: $I_D^* \gg I_{sc}$.}
+  \end{subfigure}
+  \caption{L'invertitore con NMOS e resistore. (a) Il primo stadio pilota il secondo. (b) Con il gate a $V_{CC}$ la corrente di saturazione $I_D^*$ è molto maggiore della corrente di cortocircuito $I_{sc} = V_{CC}/R$ (nel grafico tre volte): l'intersezione con la retta di carico cade in triodo, a una tensione $V_{on}$ molto piccola. Le curve sono qualitative.}
+  \label{l1126:fig:invertitore}
+\end{figure}
+
+È chiaro che si ha tutto l'interesse a standardizzare questi circuiti, e quindi a definire due condizioni molto riconoscibili. Il nodo d'ingresso può avere un potenziale abbastanza basso da garantire che il transistor sia spento, oppure abbastanza alto da garantire che sia acceso: i due livelli di progetto si cercano così.
+
+Se il transistor è spento, nel resistore non scorre corrente e il nodo d'uscita si porta alla tensione di alimentazione: è una delle due condizioni, quella in cui si vuole che l'uscita sia alta. Per il livello basso si vorrebbe un cortocircuito verso massa, che in questo schema non c'è, ma qualcosa che gli somiglia si può ottenere: si forza il transistor in triodo, dove la tensione $V_{DS}$ diventa molto piccola. Se il transistor è in triodo e la corrente che il resistore e il generatore consentono di far scorrere è molto minore di quella che si cerca di imporre con il pilotaggio del gate, il punto di lavoro si porta di sicuro a una tensione molto piccola (figura~\ref{l1126:fig:invertitore}\,(b)). Una tensione piccola su questo nodo viene riconosciuta come zero dallo stadio successivo, perché se è minore della tensione di soglia il transistor successivo è spento:
+\begin{equation}
+  \text{``0'' logico:}\quad V_{on} < V_t .
+\end{equation}
+
+Resta da assicurarsi che, quando il primo transistor è spento, lo stadio successivo riconosca come livello alto la tensione sul nodo e produca a sua volta una tensione che qualcun altro riconosce come zero. Quando sul gate c'è un uno, il transistor deve finire in triodo, e quindi la sua corrente di saturazione deve essere molto maggiore della corrente di cortocircuito. Poiché il nodo che lo pilota si trova a $V_{CC}$, è $V_{GS} = V_{CC}$, e la disuguaglianza da imporre è
+\begin{equation}
+  I_D^* = k\,(V_{CC} - V_t)^2 \gg I_{sc} = \frac{V_{CC}}{R} .
+  \label{l1126:eq:condizione}
+\end{equation}
+Con una resistenza di valore intermedio il punto di lavoro sarebbe finito al centro delle caratteristiche, come nell'amplificatore; qui invece si sceglie $R$ in modo da spingere la corrente di cortocircuito tanto in basso da essere sicuri che la tensione d'uscita sia minore della soglia.
+
+\begin{nota}[la tensione $V_{on}$]
+  In triodo, vicino all'origine, il transistor si comporta come una resistenza $\Ron = 1/[2k\,(V_{GS}-V_t)]$, piccola se $V_{GS} = V_{CC}$ è grande. La tensione d'uscita bassa è allora data dal partitore tra $R$ e $\Ron$, come nella tabella~\ref{l1126:tab:invertitore}.
+\end{nota}
+
+La~\eqref{l1126:eq:condizione} è scritta con $V_{CC}$, ma più correttamente va letta così: è verificata per ogni tensione d'ingresso abbastanza grande, e la più piccola tensione che la rende ancora verificata è il limite inferiore della fascia dell'uno, $V_{min}$. Se il progetto è fatto per \SI{5}{V} e per qualche motivo all'ingresso arrivano \SI{4}{V}, va bene lo stesso, purché la disuguaglianza resti soddisfatta. Si assume quindi
+\begin{equation}
+  v < V_t \;\longleftrightarrow\; \text{``0''}, \qquad
+  v > V_{min} \;\longleftrightarrow\; \text{``1''} ,
+\end{equation}
+con valore nominale dell'uno pari a $V_{CC}$. Il circuito realizza la negazione, la porta NOT (tabella~\ref{l1126:tab:invertitore}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{cc@{\hspace{3em}}cc}
+    \toprule
+    $x$ & $y$ & $V_{IN}$ & $V_{OUT}$ \\
+    \midrule
+    0 & 1 & $< V_t$ (es. \SI{0}{V}) & $V_{CC}$ (\SI{5}{V}) \\
+    1 & 0 & $V_{CC}$, con $I_D^* \gg I_{sc}$ & $V_{CC}\,\dfrac{\Ron}{R + \Ron} < V_t$ \\[1.2ex]
+    \bottomrule
+  \end{tabular}
+  \caption{La porta NOT: tabella logica e tabella delle tensioni dell'invertitore di figura~\ref{l1126:fig:invertitore}.}
+  \label{l1126:tab:invertitore}
+\end{table}
+
+Un circuito di questa forma definisce una famiglia logica, che si potrebbe chiamare RTL, \emph{resistor--transistor logic}. Il professore ha precisato che è \emph{una} possibile logica RTL, non la RTL vera, quella che, forse negli anni Sessanta, si usava per realizzare le macchine di calcolo e i componenti montati sui primi satelliti, che non era fatta così.
+
+\section{Le porte logiche elementari}
+\label{l1126:sec:porte}
+
+L'invertitore ha un solo ingresso, mentre una decisione dipende di solito da più condizioni. Per avere due ingressi servono due transistor, che tra l'uscita e la massa si possono mettere in parallelo oppure in serie. Le due scelte danno due porte diverse.
+
+\subsection{Due transistor in parallelo, la NOR}
+
+Rimanendo nella famiglia con il resistore, si mettono due transistor in parallelo, con i drain sul nodo d'uscita, che va a $V_{CC}$ attraverso $R_L$, e i source a massa (figura~\ref{l1126:fig:nor}\,(a)).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (1.2,1.0) node[nmos](MA){};
+      \draw (3.4,1.0) node[nmos, xscale=-1](MB){};
+      \draw (MA.S) -- (MA.S |- 0,-0.2) coordinate(ga) -- (MB.S |- ga) -- (MB.S);
+      \draw ($(ga)!0.5!(MB.S |- ga)$) node[ground]{};
+      \draw (MA.D) -- (MA.D |- 0,2.3) coordinate(da) -- (MB.D |- da) -- (MB.D);
+      \draw ($(da)!0.5!(MB.D |- da)$) coordinate(y) to[R, l=$R_L$] ++(0,2.0) node[vcc]{$V_{CC}$};
+      \fill (y) circle (1.4pt);
+      \draw (y) -- ++(0,0.35) -- ++(2.0,0) node[ocirc]{} node[right]{$Y$};
+      \draw (MA.G) -- ++(-0.4,0) node[ocirc]{} node[left]{$A$};
+      \draw (MB.G) -- ++(0.4,0) node[ocirc]{} node[right]{$B$};
+    \end{circuitikz}
+    \caption{Porta NOR.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.54\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (1.2,1.0) node[nmos](MA){};
+      \draw (3.0,1.0) node[nmos, xscale=-1](MB){};
+      \draw (MA.S) -- (MA.S |- 0,-0.2) coordinate(ga) -- (MB.S |- ga) -- (MB.S);
+      \draw ($(ga)!0.5!(MB.S |- ga)$) node[ground]{};
+      \draw (MA.D) -- (MA.D |- 0,2.3) coordinate(da) -- (MB.D |- da) -- (MB.D);
+      \draw ($(da)!0.5!(MB.D |- da)$) coordinate(y) to[R, l=$R_L$] ++(0,2.0) node[vcc]{$V_{CC}$};
+      \fill (y) circle (1.4pt);
+      \draw (MA.G) -- ++(-0.4,0) node[left]{$A$};
+      \draw (MB.G) -- ++(0.3,0) node[right]{$B$};
+      \draw (y) -- ++(0,0.4) coordinate(yy) -- ++(2.6,0) node[above, pos=0.6]{NOR} coordinate(g2);
+      \draw (g2) -- ++(0,-1.0) node[nmos, anchor=G, xscale=1](M3){};
+      \path (g2) ++(0,-1.0) coordinate(g3);
+      \draw (M3.S) node[ground]{};
+      \draw (M3.D) to[R, l_=$R$] ++(0,2.0) node[vcc]{$V_{CC}$};
+      \draw (M3.D) -- ++(0.9,0) node[ocirc]{} node[right]{OR};
+      \fill (M3.D) circle (1.4pt);
+    \end{circuitikz}
+    \caption{NOR seguita da un invertitore: OR.}
+  \end{subfigure}
+  \caption{La porta NOR con due NMOS in parallelo e, a destra, la porta OR ottenuta mettendo in cascata un invertitore.}
+  \label{l1126:fig:nor}
+\end{figure}
+
+Gli ingressi $A$ e $B$ pilotano i due gate. Basta che uno dei due transistor sia acceso perché l'uscita vada bassa; l'uscita è alta solo se entrambi gli ingressi sono zero (tabella~\ref{l1126:tab:nor}). È la negazione della funzione OR, cioè la NOR (NOT--OR).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{ccc@{\hspace{3em}}ccc}
+    \toprule
+    $A$ & $B$ & $Y$ & $V_A$ & $V_B$ & $Y$ \\
+    \midrule
+    0 & 0 & 1 & $0$ & $0$ & $V_{CC}$ \\
+    0 & 1 & 0 & $0$ & $V_{CC}$ & $0$ \\
+    1 & 0 & 0 & $V_{CC}$ & $0$ & $0$ \\
+    1 & 1 & 0 & $V_{CC}$ & $V_{CC}$ & $0$\quad$\Bigl(V_{CC}\,\dfrac{\Ron/2}{\Ron/2 + R_L}\Bigr)$ \\[1.5ex]
+    \bottomrule
+  \end{tabular}
+  \caption{La porta NOR: tabella logica e tabella delle tensioni. Con entrambi gli ingressi alti i due transistor in triodo sono in parallelo, e l'uscita bassa è il partitore tra $\Ron/2$ e $R_L$.}
+  \label{l1126:tab:nor}
+\end{table}
+
+\begin{nota}[un solo ingresso alto]
+  Con un solo transistor acceso l'uscita vale $V_{CC}\,\Ron/(\Ron + R_L)$: è ancora uno zero, ma un po' più alto di quello con entrambi gli ingressi alti. Il progetto deve garantire che anche questo valore resti sotto $V_t$.
+\end{nota}
+
+Applicando all'uscita della NOR una negazione, con un invertitore in cascata (figura~\ref{l1126:fig:nor}\,(b)), la tabella torna a essere quella della OR: si è tornati nel mondo dell'affermazione. Si vede come crescono rapidamente i transistor, ma la funzione è utile. Il professore ha fatto l'esempio di un impianto il cui stato dipende da due condizioni: se fa caldo o se la finestra è aperta. Un sensore di finestra aperta dà un livello binario; un sensore di temperatura collegato a un comparatore ne dà un altro, con la tensione bassa per lo zero e quella alta per l'uno. Combinandoli con una OR si condiziona il funzionamento dell'impianto, e per farlo bastano tre transistor e due resistenze (figura~\ref{l1126:fig:nor}\,(b)).
+
+\subsection{Due transistor in serie, la NAND}
+
+In questa famiglia logica, che si basa sostanzialmente sull'inversione, la porta più semplice è la NOR. Si può però costruire anche la NAND, mettendo i due transistor in serie tra il nodo d'uscita e la massa (figura~\ref{l1126:fig:nand}).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{circuitikz}[scale=0.75, transform shape]
+    \draw (2,0.8) node[nmos](MA){};
+    \draw (MA.S) node[ground]{};
+    \draw (MA.D) -- ++(0,0.2) node[nmos, anchor=S](MB){};
+    \draw (MB.D) -- ++(0,0.2) coordinate(y) to[R, l_=$R$] ++(0,2.0) node[vcc]{$V_{CC}$};
+    \fill (y) circle (1.4pt);
+    \draw (y) -- ++(1.0,0) node[ocirc]{} node[right]{$V_Y$};
+    \draw (MA.G) -- ++(-0.5,0) node[ocirc]{} node[left]{$V_A$};
+    \draw (MB.G) -- ++(-0.5,0) node[ocirc]{} node[left]{$V_B$};
+  \end{circuitikz}
+  \caption{Porta NAND con due NMOS in serie: l'uscita va bassa solo se entrambi i transistor sono accesi.}
+  \label{l1126:fig:nand}
+\end{figure}
+
+Le scelte di progetto devono essere un po' più spinte di quelle viste finora. Le tensioni $V_A$ e $V_B$ sono riferite alla massa, come tutte le altre.
+
+Se uno dei gate è collegato a massa, il transistor corrispondente è spento, qualunque dei due sia: la corrente nel ramo della resistenza è nulla e il nodo $Y$ si porta a $V_{CC}$. Perché il nodo vada a tensione bassa è necessario che entrambi i transistor siano accesi. Allora ciascuno diventa una resistenza molto piccola, e si trovano due di queste resistenze in serie a $R$; se i parametri sono scelti bene, il nodo resta comunque sotto la tensione di soglia dell'eventuale porta collegata a valle, e quindi è uno zero. La rete svolge davvero la funzione NAND, e se serve un AND basta mettere in cascata un invertitore, che trasforma tutti gli uni in zeri e viceversa.
+
+\begin{nota}[l'uscita bassa della NAND]
+  A lezione si è detto soltanto che le due resistenze sono in serie a $R$. Da qui si ricava che, con entrambi i transistor in triodo, l'uscita vale $V_{CC}\,2\Ron/(2\Ron + R)$: a parità di $R$ è circa il doppio di quella dell'invertitore. È per questo che le scelte di progetto vanno spinte di più, con una $R$ più grande o transistor con $\Ron$ più piccola.
+\end{nota}
+
+\subsection{Le funzioni logiche e i loro simboli}
+
+Nel mondo dei circuiti combinatori, oltre alla funzione OR esiste la funzione AND: una rete che restituisce un uno logico solo se entrambi gli ingressi sono uno. La NAND è la sua negazione, e dà 1, 1, 1, 0. Per completare il quadro ci sono altre due funzioni: l'OR esclusivo (XOR), che vale uno solo se $A$ vale uno oppure $B$ vale uno, ma non se lo sono entrambi; e la sua negazione, che vale 1, 0, 0, 1 e prende il nome di funzione SAME, perché l'uscita vale uno solo se gli ingressi sono uguali. La funzione SAME si usa per costruire blocchi di confronto. Tutte le funzioni sono raccolte nella tabella~\ref{l1126:tab:funzioni}.
+
+\begin{table}[htbp]
+  \centering\stile{1126}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{cc|cccccc}
+    \toprule
+    & & NOR & OR & AND & NAND & XOR & SAME \\
+    & &
+    \tikz[baseline=-0.6ex]\node[american nor port, porta]{};  &
+    \tikz[baseline=-0.6ex]\node[american or port, porta]{};   &
+    \tikz[baseline=-0.6ex]\node[american and port, porta]{};  &
+    \tikz[baseline=-0.6ex]\node[american nand port, porta]{}; &
+    \tikz[baseline=-0.6ex]\node[american xor port, porta]{};  &
+    \tikz[baseline=-0.6ex]\node[american xnor port, porta]{}; \\
+    $A$ & $B$ & & & & & & \\
+    \midrule
+    0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 \\
+    0 & 1 & 0 & 1 & 0 & 1 & 1 & 0 \\
+    1 & 0 & 0 & 1 & 0 & 1 & 1 & 0 \\
+    1 & 1 & 0 & 1 & 1 & 0 & 0 & 1 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Le funzioni logiche di due variabili viste a lezione, con i rispettivi simboli. La SAME è la negazione dello XOR (XNOR).}
+  \label{l1126:tab:funzioni}
+\end{table}
+
+I simboli logici, che si trovano in tutti i testi, sono quelli della tabella. L'OR ha due ingressi che entrano in un blocco il cui lato d'ingresso è curvo, e si distingue così dall'AND, dove il lato che riceve gli ingressi è dritto. La negazione si rappresenta con un pallino sull'uscita: la NOR è un OR con il pallino, la NAND un AND con il pallino. Lo XOR somiglia a un OR, ma ha un altro tratto curvo prima del corpo della porta; la SAME, se la si vuole usare, è uno XOR con il pallino. Per il NOT basterebbe il pallino.
+
+\begin{nota}[il simbolo del NOT]
+  Nei testi il NOT isolato si disegna come un triangolo con il pallino sull'uscita.
+\end{nota}
+
+Questa è una prima rassegna delle porte logiche elementari con cui si costruisce una famiglia logica. Ogni famiglia ha una porta logica di base, legata alla tecnologia, e gli ingegneri che l'hanno sviluppata hanno studiato le forme di interconnessione giuste per ottenere tutte le funzioni che servono.
+
+\section{L'invertitore CMOS}
+\label{l1202:sec:cmos}
+
+\subsection{Un transistor al posto del resistore}
+
+Nelle porte viste finora ogni uscita ha una resistenza verso l'alimentazione, che deve essere grande perché l'uscita bassa sia davvero bassa. Nella porta che si usa normalmente, e che in un cellulare è ripetuta milioni di volte, al suo posto c'è un altro transistor (figura~\ref{l1202:fig:cmos}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (2,3.0) node[pmos](P){};
+    \draw (2,1.0) node[nmos](N){};
+    \node[right] at ($(P)+(0.15,0)$) {$T_P$};
+    \node[right] at ($(N)+(0.15,0)$) {$T_N$};
+    \draw (P.S) node[vcc]{$V_{CC}$};
+    \draw (N.S) -- ++(0,-0.3) coordinate(gn);
+    \draw (P.D) -- (N.D);
+    \draw (P.G) -- ++(-0.4,0) coordinate(a) -- (a |- N.G) -- (N.G);
+    \coordinate (m) at ($(a)!0.5!(a |- N.G)$);
+    \fill (m) circle (1.4pt);
+    \draw (m) -- ++(-1.1,0) node[ocirc](in){};
+    \coordinate (o) at ($(P.D)!0.5!(N.D)$);
+    \fill (o) circle (1.4pt);
+    \draw (o) -- ++(1.3,0) node[ocirc](out){};
+    \draw (in |- gn) node[ocirc](inb){} -- (out |- gn) node[ocirc](outb){};
+    \draw (gn) node[ground]{};
+    \draw (in) to[open, v_=$V_{in}$] (inb);
+    \draw (out) to[open, v^=$V_{out}$] (outb);
+  \end{circuitikz}
+  \caption{Invertitore CMOS. $T_P$ è il MOS a canale P, con il source verso l'alimentazione; $T_N$ è il MOS a canale N, con il source a massa.}
+  \label{l1202:fig:cmos}
+\end{figure}
+
+È la porta di base della famiglia logica CMOS, dove C sta per \emph{complementary}, perché ogni porta contiene sia un MOS a canale P, verso l'alimentazione, sia un MOS a canale N, verso massa. I gate sono collegati insieme all'ingresso e i drain all'uscita.
+
+È il classico circuito con carico attivo, in cui ciascun transistor fa da carico all'altro. Nei circuiti visti finora il carico era fisso, e la sua curva era una sola. Qui invece la tensione d'ingresso è anche la tensione di comando del carico, e la curva di carico cambia insieme a quella del transistor.
+
+\subsection{I due stati stabili}
+
+La tensione d'ingresso assume due soli valori, bassa ($V_{in} = 0$) e alta ($V_{in} = V_{CC}$), scelti in modo che ciascun transistor passi dallo spegnimento al triodo. La tensione applicata al gate seleziona la caratteristica di ciascuno (figura~\ref{l1202:fig:carcmos}).
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \pgfplotsset{
+    cmos/.style={width=4.7cm, height=4.6cm, axis lines=left, xmin=0, xmax=5.9,
+      ymin=0, xtick=\empty, ytick=\empty, clip=false, samples=120,
+      xlabel style={at={(axis description cs:1,0)}, anchor=west, inner sep=2pt},
+      ylabel style={at={(axis description cs:0,1)}, anchor=south, rotate=-90},
+      ylabel={$I_D$},
+      % stesso ingombro verticale nei tre pannelli, cosi' gli assi restano allineati
+      after end axis/.code={\path (rel axis cs:0,0) ++(0,-0.72cm) (rel axis cs:0,1) ++(0,0.55cm);}},
+    /pgf/declare function={Imos(\v,\o) = (\v<\o) ? (2*\o*\v - \v*\v) : (\o*\o*(1+0.05*(\v-\o)));},
+  }
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[cmos, ymax=19, xlabel={$V_{DSN}$}]
+        \addplot[very thick, rosso, domain=0:5.4] {Imos(x,4)};
+        \addplot[very thick, blu, domain=0:5] {Imos(5-x,4)};
+        \draw[line width=1.6pt, grigio] (axis cs:0,0) -- (axis cs:5.4,0);
+        \draw[dashed, grigio] (axis cs:5,0) -- (axis cs:5,1);
+        \node[below] at (axis cs:5,0) {\small $V_{CC}$};
+        \fill (axis cs:0,0) circle (2.2pt);
+        \fill (axis cs:5,0) circle (2.2pt);
+        \node[anchor=north west, font=\scriptsize, inner sep=1pt] at (axis cs:0.05,-1.4) {$V_{in}=V_{CC}$};
+        \draw[-{Stealth[length=1.5mm]}, grigio] (axis cs:5.5,6.5) node[above, black, font=\scriptsize, inner sep=1pt]{$V_{in}=0$} -- (axis cs:5.08,0.5);
+      \end{axis}
+      \legenda{\voce{very thick, rosso}{N}\quad \voce{very thick, blu}{P}\quad \voce{line width=1.6pt, grigio}{spenti}\\
+        \vocep{black}{punto di lavoro}}
+    \end{tikzpicture}
+    \caption{Ingresso basso e ingresso alto.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[cmos, ymax=19, xlabel={$V_{SDP}$}]
+        \addplot[very thick, blu, domain=0:5.4] {Imos(x,4)};
+        \draw[line width=1.6pt, blu!60] (axis cs:0,0) -- (axis cs:5.4,0);
+        \node[blu, font=\scriptsize, anchor=south] at (axis cs:4.2,17.2) {$V_{in}=0$};
+        \node[blu!70, font=\scriptsize, anchor=south] at (axis cs:4.2,1.2) {$V_{in}=V_{CC}$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Il transistor P da solo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.325\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[cmos, ymax=2.95, xlabel={$V_{DSN}$}]
+        \addplot[very thick, rosso, domain=0:5.4] {Imos(x,1.5)};
+        \addplot[very thick, blu, domain=0:5] {Imos(5-x,1.5)};
+        \draw[dashed, grigio] (axis cs:5,0) -- (axis cs:5,0.15);
+        \node[below] at (axis cs:5,0) {\small $V_{CC}$};
+        \draw[dashed, grigio] (axis cs:2.5,0) -- (axis cs:2.5,2.36);
+        \node[below] at (axis cs:2.5,0) {\small $\frac{V_{CC}}{2}$};
+        \fill (axis cs:2.5,2.36) circle (2.2pt);
+        \node[font=\scriptsize, anchor=south] at (axis cs:2.5,2.6) {$V_{in}=V_{CC}/2$};
+      \end{axis}
+      \legenda{\voce{very thick, rosso}{N}\quad \voce{very thick, blu}{P}\\
+        \vocep{black}{punto di lavoro}}
+    \end{tikzpicture}
+    \caption{Ingresso a metà.}
+  \end{subfigure}
+  \caption{Caratteristiche dell'invertitore CMOS: in rosso il transistor N, in blu il transistor P, riportato nel piano del transistor N con la~\eqref{l1202:eq:maglia} in (a) e (c). In (a) la curva rossa è quella del transistor N con $V_{in} = V_{CC}$, la blu quella del transistor P con $V_{in} = 0$; le linee sull'asse delle tensioni sono le caratteristiche dei transistor spenti: N con $V_{in} = 0$, P con $V_{in} = V_{CC}$. I pallini sono i punti di lavoro, accanto il valore di $V_{in}$ a cui corrispondono.}
+  \label{l1202:fig:carcmos}
+\end{figure}
+
+Per il transistor a canale N la tensione di comando è la stessa $V_{in}$. Con $V_{in} = 0$ il transistor è spento e la sua caratteristica coincide con l'asse delle tensioni; con $V_{in} = V_{CC}$ la caratteristica è quella con la corrente più alta.
+
+Per il transistor a canale P conta la tensione $V_{SG} = V_{CC} - V_{in}$, perché il suo source è collegato all'alimentazione. Con $V_{in} = 0$ il transistor si trova applicata una $V_{SG}$ pari a $V_{CC}$, cioè è nella condizione di massima conduzione. Con $V_{in} = V_{CC}$ il gate ha lo stesso potenziale del source, $V_{SG} = 0$, e il transistor è spento (figura~\ref{l1202:fig:carcmos}\,(b)).
+
+I due transistor sono attraversati dalla stessa corrente. La maglia d'uscita lega le due tensioni:
+\begin{equation}
+  V_{DSN} = V_{CC} - V_{SDP} ,
+  \label{l1202:eq:maglia}
+\end{equation}
+dove $V_{DSN}$ è la tensione drain--source del canale N, che coincide con $V_{out}$, e $V_{SDP}$ la tensione source--drain del canale P. Con la~\eqref{l1202:eq:maglia} la caratteristica del transistor P si riporta nel piano del transistor N, dove parte da $V_{CC}$ e va verso sinistra: diventa la curva di carico del transistor N, e il punto di lavoro è l'intersezione tra le due curve selezionate dalla stessa $V_{in}$.
+
+Con $V_{in} = 0$ il transistor N è spento e il transistor P è al massimo della conduzione. Si è selezionata per P una curva a cui corrisponderebbe una corrente anche molto grande, ma l'intersezione è comunque a corrente nulla, perché il transistor N non lascia scorrere la corrente di drain, che è la stessa per tutti e due. Il punto di lavoro è $V_{DSN} = V_{CC}$, con corrente nulla.
+
+Con $V_{in} = V_{CC}$ accade il contrario. Il transistor N è acceso sulla sua curva più alta, mentre per il transistor P è selezionata la curva a corrente nulla. L'intersezione è nell'origine: $V_{DSN} = 0$, ancora con corrente nulla.
+
+I due punti di lavoro stabili corrispondono quindi entrambi a una condizione in cui non c'è corrente. In un caso è il transistor N a bloccare, mentre il transistor P approssima un cortocircuito e porta l'uscita alla tensione $V_{CC}$. Nell'altro caso è il transistor N che porta l'uscita a massa, mentre il transistor P impone una corrente nulla e consente all'uscita di stare a zero. Per questo la porta CMOS è molto interessante: staticamente non dissipa quasi mai.
+
+\begin{professore}
+È una struttura di grande successo, quella che si usa nei miliardi di transistor che ci teniamo in tasca. Ogni bit richiede dai 4 ai 6 transistor; un byte sono otto bit, quindi almeno $8 \times 4 = 32$ transistor, e una memoria da un gigabyte ne contiene 32 miliardi, tutti piccolissimi. Nei transistor commerciali la lunghezza di canale tra drain e source è ormai di pochi nanometri, 4 o 5; in quelli di ricerca si è scesi a frazioni di nanometro, 0,2 o 0,3. Altrimenti non si riuscirebbe a metterne tanti in un chip di un centimetro quadrato.
+\end{professore}
+
+\begin{nota}[sui numeri del professore]
+  Il conto dei 4--6 transistor per bit vale per le memorie statiche (SRAM) e per i registri, che sono fatti di bistabili CMOS. La memoria principale di telefoni e computer è di tipo dinamico (DRAM), con un transistor e un condensatore per bit. Quanto alle dimensioni, i ``nanometri'' dei processi commerciali (5~nm, 3~nm) sono ormai nomi di generazione: la lunghezza fisica del gate è di qualche decina di nanometri. Il record di ricerca, con gate realizzati con un singolo strato di grafene, è invece davvero di circa 0,3~nm.
+\end{nota}
+
+\subsection{Dove si dissipa la potenza}
+\label{l1202:sec:transitorio}
+
+C'è però un problema. L'esperienza di tutti dice che un telefono o un computer, mentre lavorano, si scaldano, e che le batterie si scaricano. Guardando i grafici di figura~\ref{l1202:fig:carcmos}\,(a) non si capisce dove vada la potenza: che il bit rappresentato sia uno zero o un uno, la corrente è nulla e quindi la potenza è nulla.
+
+La potenza si dissipa nel transitorio. I due punti di lavoro descrivono che cosa succede quando $V_{in}$ vale zero e quando vale $V_{CC}$, ma per passare da uno stato all'altro l'ingresso attraversa tutti i valori intermedi. A metà strada, con $V_{in} = V_{CC}/2$, anche il transistor P si trova applicata metà della tensione di alimentazione, ed entrambi sono accesi su curve intermedie (figura~\ref{l1202:fig:carcmos}\,(c)): il punto di lavoro ha una tensione diversa da zero e una corrente diversa da zero.
+
+Se si rappresentano le grandezze nel tempo si ottiene la figura~\ref{l1202:fig:transitorio}.
+
+\begin{figure}[!ht]\stile{1202}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=9cm, height=3.4cm, axis lines=left, xmin=0, xmax=4.2, ymin=0, ymax=6.2,
+      xtick=\empty, ytick={5}, yticklabels={$V_{CC}$}, ylabel={$V_{in}$},
+      ylabel style={rotate=-90, at={(axis description cs:0,1)}, anchor=south},
+      name=sopra, clip=false]
+      \addplot[very thick, black, domain=0:4, samples=200] {min(max(2.5*(x-1),0),5)};
+    \end{axis}
+    \begin{axis}[width=9cm, height=5.2cm, axis lines=left, xmin=0, xmax=4.2, ymin=0, ymax=6.2,
+      xtick=\empty, ytick={5}, yticklabels={$V_{CC}$}, xlabel={$t$},
+      xlabel style={at={(axis description cs:1,0)}, anchor=north east},
+      at={(sopra.south west)}, anchor=north west, yshift=-0.5cm, clip=false, samples=200]
+      \addplot[very thick, rosso, domain=0:4] {2.5*(1-tanh(3.2*(x-2)))};
+      \addplot[very thick, blu, domain=0:4] {2.5*(1+tanh(3.2*(x-2)))};
+      \addplot[very thick, verde, domain=0:4] {4.2*exp(-((x-2)/0.33)^2)};
+      \draw[dashed, grigio] (axis cs:1,0) -- (axis cs:1,5.8);
+      \draw[dashed, grigio] (axis cs:3,0) -- (axis cs:3,5.8);
+      \node[rosso, anchor=south west] at (axis cs:0.05,5) {$V_{DSN}$};
+      \node[blu, anchor=south east] at (axis cs:4.0,5) {$V_{SDP}$};
+      \node[verde!70!black, anchor=west, align=left, inner sep=2pt] (corr) at (axis cs:3.1,2.7) {corrente\\(e potenza)};
+      \draw[-{Stealth[length=1.5mm]}, verde!70!black] (corr.west) -- (axis cs:2.34,1.75);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Commutazione dell'invertitore CMOS. Sopra, l'ingresso passa da zero a $V_{CC}$; sotto, le tensioni sui due transistor, speculari perché $V_{SDP} = V_{CC} - V_{DSN}$, e il picco di corrente. Poiché l'alimentazione è costante, la potenza erogata $V_{CC}\,I$ ha lo stesso andamento della corrente.}
+  \label{l1202:fig:transitorio}
+\end{figure}
+
+L'ingresso passa da zero a $V_{CC}$ con un transitorio che nella realtà dura una frazione di nanosecondo, ma che conviene disegnare dilatato. Nello stesso intervallo $V_{DSN}$ scende da $V_{CC}$ a zero e $V_{SDP}$ sale da zero a $V_{CC}$. La corrente, e con essa la potenza, è nulla fino a un attimo prima che comincino le variazioni e torna nulla un attimo dopo; in mezzo ha un picco.
+
+\begin{correzione}
+  Negli appunti la curva di $V_{SDP}$ scende un po' sotto lo zero all'inizio della commutazione, mentre $V_{DSN}$ non supera mai $V_{CC}$. Per la~\eqref{l1202:eq:maglia} le due curve devono essere speculari, e nella figura sono state disegnate così. Negli appunti, inoltre, la curva verde è indicata come ``corrente'', mentre a lezione il professore ha parlato di potenza: con l'alimentazione costante le due grandezze hanno la stessa forma.
+\end{correzione}
+
+La porta può quindi mantenere un dato in memoria senza assorbire potenza, ma ogni volta che l'informazione si aggiorna c'è un picco. Un processore, anche dei meno veloci, ha oggi una frequenza di clock di un gigahertz: un miliardo di volte al secondo un impulso di questo tipo attraversa la rete, ed è questo che scalda il computer e consuma la batteria.
+

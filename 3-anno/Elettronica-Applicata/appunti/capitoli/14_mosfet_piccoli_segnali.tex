@@ -1,0 +1,1621 @@
+% Il MOSFET per piccoli segnali e gli amplificatori a un transistor.
+% Lezioni del 19, 23, 25 e 26 novembre 2026, argomenti riordinati il 29/12/2026.
+
+\lezione{19, 23, 25 e 26 novembre 2026}{Il MOSFET per piccoli segnali}
+
+\input{capitoli/macro}
+
+Finora si è cercato il punto di lavoro, cioè le tensioni e le correnti di un circuito in cui non cambia niente. Un amplificatore serve invece a trasformare una piccola variazione della tensione d'ingresso in una variazione più grande dell'uscita. In questo capitolo si costruisce un modello del transistor fatto apposta per le variazioni, lo si usa per il source comune e poi si cerca di migliorarlo. Ogni passo nasce da un difetto del precedente. Il guadagno è limitato dalla resistenza di carico, e si arriva al carico attivo. L'uscita non sa pilotare un carico, e si arriva al drain comune. Il guadagno dipende da parametri che nessuno conosce con precisione, e si arriva alla resistenza sul source.
+
+\section{Il transistor per piccoli segnali}
+\label{l18:sec:piccoli}
+
+\subsection{Polarizzazione e piccola perturbazione}
+
+Consideriamo il transistor a source comune di Figura~\ref{l18:fig:sourcecomune}.
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) node[nmos, arrowmos] (M) {};
+    \draw (M.D) to[R, l_=$R_D$] ++(0,1.8) node[vcc]{$V_{DD}$};
+    \draw (M.D) to[short, -o] ++(1.6,0) coordinate (out);
+    \draw (M.S) -- ++(0,-0.4) node[ground]{};
+    \draw (M.S) ++(1.6,-0.4) coordinate (outb);
+    \draw (out) to[open, v^<=$V_{DS}$] (outb |- M.S);
+    \draw (M.G) -- ++(-1.2,0) coordinate (g)
+          to[american voltage source, l_=$V_{GS}$] ++(0,-1.6) node[ground]{};
+  \end{circuitikz}
+  \caption{Transistor a source comune pilotato in tensione tra gate e source.}
+  \label{l18:fig:sourcecomune}
+\end{figure}
+
+Applichiamo tra gate e source una tensione composta da un valore di polarizzazione
+$V_{GS0}$ e da una piccola perturbazione $v_{gs}$. Le grandezze totali si scrivono
+in maiuscolo con pedice maiuscolo, quelle di polarizzazione con pedice $0$ e quelle di
+segnale in minuscolo:
+\begin{equation}
+  V_{GS} = V_{GS0} + v_{gs}, \qquad
+  I_D = I_{D0} + i_d, \qquad
+  V_{DS} = V_{DS0} + v_{ds}.
+  \label{l18:eq:scomposizione}
+\end{equation}
+La perturbazione su $V_{GS}$ produce una variazione della corrente di drain e quindi
+anche della tensione $V_{DS}$. Il legame tra le grandezze di polarizzazione lo
+conosciamo già; quello tra le grandezze di segnale segue una logica diversa, che
+ricaviamo ora.
+
+\subsection{Linearizzazione intorno al punto di lavoro}
+
+In saturazione la corrente di drain dipende da $V_{GS}$ secondo la parabola
+$I_D = k(V_{GS}-V_t)^2$ (Figura~\ref{l18:fig:parabola}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=8cm, height=6cm,
+      axis lines=middle, xmin=0, xmax=3.4, ymin=0, ymax=2.6,
+      xtick={1,2.2}, xticklabels={$\Vt$,$V_{GS0}$},
+      ytick={1.44}, yticklabels={$I_{D0}$},
+      xlabel={$V_{GS}$}, ylabel={$I_D$},
+      xlabel style={at={(ticklabel* cs:1)},anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+      clip=false]
+      \addplot[thick, blue!60!black, domain=1:2.6, samples=60] {(x-1)^2};
+      \addplot[thick, red!70!black, dashed, domain=1.75:2.65] {1.44+2.4*(x-2.2)};
+      \draw[dashed, gray] (axis cs:0,1.44) -- (axis cs:2.2,1.44) -- (axis cs:2.2,0);
+      \draw[dashed, gray] (axis cs:2.45,0) -- (axis cs:2.45,2.04);
+      \draw[<->, red!70!black] (axis cs:2.2,0.18) -- (axis cs:2.45,0.18)
+        node[right, font=\small]{$v_{gs}$};
+      \fill (axis cs:2.2,1.44) circle (1.5pt);
+      \node[red!70!black, anchor=west, font=\small] at (axis cs:2.7,2.3) {tangente nel punto di lavoro};
+    \end{axis}
+    \legenda{\voce{thick, blue!60!black}{caratteristica}\quad \voce{thick, dashed, red!70!black}{tangente}\quad \vocep{black}{punto di lavoro}}
+  \end{tikzpicture}
+  \caption{Caratteristica di trasferimento in saturazione e sua linearizzazione
+  nell'intorno del punto di lavoro.}
+  \label{l18:fig:parabola}
+\end{figure}
+
+La tensione $V_{GS0}$ seleziona
+il punto di lavoro, con $I_{D0} = k(V_{GS0}-V_t)^2$. Applicando la perturbazione $v_{gs}$ ci
+si sposta su un altro punto della curva. Si potrebbe rifare l'intero calcolo con il
+nuovo valore di $V_{GS}$, ma è più semplice \emph{linearizzare} la caratteristica
+nell'intorno del punto di lavoro e stimare la variazione di $I_D$ con la tangente:
+\begin{equation}
+  \boxed{\;I_D \simeq I_{D0} + \dIdV\, v_{gs}\;}
+  \qquad\Longrightarrow\qquad
+  i_d = \dIdV\, v_{gs}.
+  \label{l18:eq:linearizzazione}
+\end{equation}
+La linearizzazione vale solo per perturbazioni abbastanza piccole da poter confondere
+la tangente con la curva; è questo che definisce i \emph{piccoli segnali}.
+
+Sostituendo nella legge della maglia di uscita si ottiene
+\begin{equation}
+  V_{DS} = V_{DD} - R_D I_D
+         = \underbrace{V_{DD} - R_D I_{D0}}_{V_{DS0}} - R_D\, i_d
+\end{equation}
+e quindi, con la \eqref{l18:eq:linearizzazione},
+\begin{equation}
+  \boxed{\;V_{DS} = V_{DS0} - R_D\, \dIdV\, v_{gs}\;}
+  \label{l18:eq:vds-lin}
+\end{equation}
+dove la derivata è calcolata in $V_{GS} = V_{GS0}$.
+
+\begin{osservazione}[{Prima i grandi segnali, poi i piccoli}]\label{l18:oss:prima-polarizzazione}
+La derivata nella \eqref{l18:eq:vds-lin} non è un valore generale: la curva è una
+parabola e la sua pendenza cambia da punto a punto. Per questo lo studio di un
+circuito parte sempre dall'analisi per grandi segnali, che fissa il punto di lavoro,
+e solo dopo passa ai piccoli segnali.
+\end{osservazione}
+
+\subsection{Equazione e circuito per piccoli segnali}
+
+Scrivendo la maglia di uscita con le grandezze scomposte come nella
+\eqref{l18:eq:scomposizione} si ha
+\begin{equation}
+  V_{DS0} + v_{ds} = V_{DD} - R_D I_{D0} - R_D\, i_d .
+\end{equation}
+Per la definizione stessa del punto di lavoro $V_{DS0} = V_{DD} - R_D I_{D0}$, perciò
+\begin{equation}
+  \underbrace{V_{DS0} - (V_{DD} - R_D I_{D0})}_{=\,0} + v_{ds} = -R_D\, i_d
+  \qquad\Longrightarrow\qquad
+  \boxed{\;v_{ds} = -R_D\, i_d\;}
+  \label{l18:eq:piccoli}
+\end{equation}
+La \eqref{l18:eq:piccoli} è l'equazione che descrive il comportamento del circuito per
+piccoli segnali. Il segno meno dice che il circuito è un \textbf{amplificatore
+invertente}: a un aumento di $v_{gs}$ corrisponde un aumento di $i_d$ e quindi una
+diminuzione di $V_{DS}$. Il circuito equivalente corrispondente è in
+Figura~\ref{l18:fig:circuito-piccoli}.
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[american voltage source, l^=$v_{gs}$, invert] (0,2)
+          to[short, -o] (1,2) node[right]{$G$};
+    \draw (0,0) to[short, -o] (1,0) node[right]{$S$};
+    \draw (3,2) -- (5.6,2);
+    \draw (3,0) -- (5.6,0);
+    \draw (3,2) to[american controlled current source] (3,0);
+    \node[above] at (3,2) {$\dfrac{\partial I_D}{\partial V_{GS}}\,v_{gs}$};
+    \draw (5.6,2) to[R, l^=$R_D$] (5.6,0);
+    \draw (5.6,2) to[short, -o] (6.9,2);
+    \draw (5.6,0) to[short, -o] (6.9,0);
+    \draw (6.9,2) to[open, v^<=$v_{ds}$] (6.9,0);
+    \draw[-Latex, red!70!black] ($(4.3,1)+(-150:0.5)$) arc[start angle=-150, end angle=150, radius=0.5];
+    \node[red!70!black] at (4.3,1.0) {\small $i_d$};
+  \end{circuitikz}
+  \caption{Circuito equivalente per piccoli segnali dello stadio a source comune.
+  La corrente $i_d$ imposta dal generatore controllato si richiude su $R_D$, e la
+  tensione $v_{ds}$ vale $-R_D i_d$.}
+  \label{l18:fig:circuito-piccoli}
+\end{figure}
+
+\subsection{Modelli del transistor per grandi e per piccoli segnali}
+
+Il transistor in saturazione si rappresenta con due modelli distinti
+(Figura~\ref{l18:fig:modelli}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{circuitikz}
+    % simbolo
+    \draw (0,0) node[nmos, arrowmos] (M) {};
+    \draw[-Latex] (0.8,0.3) -- (2.0,1.3);
+    \draw[-Latex] (0.8,-0.3) -- (2.0,-1.3);
+    % grandi segnali
+    \begin{scope}[shift={(2.6,0.9)}]
+      \draw (0,1.6) node[left]{$G$} to[short, o-] (0.5,1.6);
+      \draw (1.1,1.6) -- (3.6,1.6) node[right]{$D$};
+      \draw (0,0) node[left]{$S$} to[short, o-] (3.6,0);
+      \draw (1.7,1.6) to[american controlled current source] (1.7,0);
+      \node[below] at (1.7,0) {$k(V_{GS}-\Vt)^2$};
+      \draw (3.0,1.6) to[R, l^=$r_o$] (3.0,0);
+      \node[red!70!black, anchor=west, font=\small] at (4.3,0.8) {grandi segnali};
+    \end{scope}
+    % piccoli segnali
+    \begin{scope}[shift={(2.6,-2.9)}]
+      \draw (0,1.6) node[left]{$G$} to[short, o-] (0.5,1.6);
+      \draw (1.1,1.6) -- (3.6,1.6) node[right]{$D$};
+      \draw (0,0) node[left]{$S$} to[short, o-] (3.6,0);
+      \node at (0.25,1.2) {\small $+$};
+      \node at (0.25,0.4) {\small $-$};
+      \node at (0.35,0.8) {$v_{gs}$};
+      \draw (1.7,1.6) to[american controlled current source] (1.7,0);
+      \node[above] at (1.7,1.6) {$\dfrac{\partial I_D}{\partial V_{GS}}\,v_{gs}$};
+      \draw (3.0,1.6) to[R, l^=$r_o$] (3.0,0);
+      \node[red!70!black, anchor=west, font=\small, align=left] at (4.3,0.8)
+        {piccoli segnali\\(modello ibrido a $\pi$)};
+    \end{scope}
+  \end{circuitikz}
+  \caption{Modelli del MOS in saturazione per grandi e per piccoli segnali.}
+  \label{l18:fig:modelli}
+\end{figure}
+
+Nel \textbf{modello per grandi segnali} il gate è
+isolato e tra drain e source c'è un generatore di corrente controllato dalla tensione
+$V_{GS}$, che vale $k(V_{GS}-V_t)^2$ e nel punto di lavoro si riduce a
+$k(V_{GS0}-V_t)^2 = I_{D0}$; in parallelo c'è la resistenza di uscita. Il
+\textbf{modello per piccoli segnali} ha la stessa topologia, ma il generatore non ha
+più l'espressione quadratica: vale la derivata calcolata nel punto di lavoro moltiplicata
+per $v_{gs}$. Questo modello prende il nome di \textbf{modello ibrido a $\pi$}.
+
+\begin{osservazione}[{La resistenza di uscita}]\label{l18:oss:ro}
+La resistenza in parallelo al generatore è la resistenza di uscita $r_o$ del
+transistor, legata alla pendenza delle caratteristiche di uscita in saturazione,
+cioè all'inverso di $\partial I_D/\partial V_{DS}$. È la resistenza $R_o$ della sezione~\ref{l12:sec:early}, già incontrata
+anche a proposito del transistor a svuotamento: in saturazione,
+con $V_{GS}$ costante, il generatore è costante e le variazioni di corrente che si
+osservano spostando il punto di lavoro sono dovute solo a $r_o$.
+\end{osservazione}
+
+\begin{nota}[simbolo e generatore per grandi segnali]
+Negli appunti presi a lezione la resistenza in parallelo non ha nome e il generatore
+del modello per grandi segnali è indicato direttamente con il suo valore nel punto di
+lavoro, $k(V_{GS0}-V_t)^2$. Ho scritto la forma generale $k(V_{GS}-V_t)^2$, perché il modello
+per grandi segnali deve valere per qualunque $V_{GS}$ in saturazione, e ho chiamato
+$r_o$ la resistenza di uscita.
+\end{nota}
+
+Il circuito per grandi segnali e quello per piccoli segnali sono quindi circuiti
+diversi (Figura~\ref{l18:fig:grandi-piccoli}).
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{circuitikz}
+    \begin{scope}
+      \draw (0,0) to[american voltage source, l_=$V_{DD}$, invert] (0,2.4) -- (2,2.4)
+            to[R, l^=$R_D$] (2,1.2) to[american controlled current source,
+            l^=$k(V_{GS}-\Vt)^2$] (2,-0.0) -- (0,0);
+      \node[font=\small] at (1,-0.8) {grandi segnali};
+    \end{scope}
+    \draw[-Latex, thick] (4.2,1.2) -- (5.4,1.2);
+    \begin{scope}[shift={(6.2,0)}]
+      \draw (0,0) -- (0,2.4) -- (2,2.4) to[R, l^=$R_D$] (2,1.2)
+            to[american controlled current source, l^=$g_m v_{gs}$] (2,0) -- (0,0);
+      \node[font=\small, align=center] at (1,-0.8) {piccoli segnali\\($V_{DD}$ diventa un cortocircuito)};
+    \end{scope}
+  \end{circuitikz}
+  \caption{Lo stesso stadio per grandi e per piccoli segnali. Il generatore $V_{DD}$,
+  costante, scompare nel circuito per piccoli segnali; il generatore controllato
+  resta, con il valore $g_m v_{gs}$ introdotto nella Sezione~\ref{l18:sec:gm}.}
+  \label{l18:fig:grandi-piccoli}
+\end{figure}
+
+Nel primo c'è tutto ciò che abbiamo sempre
+considerato: l'alimentazione $V_{DD}$, la resistenza $R_D$ e il generatore
+$k(V_{GS}-V_t)^2$. Nel secondo l'alimentazione scompare: $V_{DD}$ è costante per
+definizione, quindi la sua perturbazione è nulla e non può comparire in un modello che
+descrive solo variazioni. Ciò che resta è il generatore controllato con $R_D$ in
+parallelo.
+
+\begin{definizione}[{Generatori indipendenti nel circuito per piccoli segnali}]\label{l18:def:generatori}
+Un generatore di tensione indipendente fornisce una tensione che non cambia, quindi la
+sua perturbazione è nulla: nel circuito per piccoli segnali diventa un
+\textbf{cortocircuito}. Un generatore di corrente indipendente fornisce una corrente
+prefissata qualunque sia la tensione ai suoi capi, quindi anche la sua perturbazione è
+nulla: nel circuito per piccoli segnali diventa un \textbf{circuito aperto}. I
+generatori \emph{controllati}, come quello del transistor, restano invece nel modello.
+\begin{center}\stile{1119}
+  \begin{tabular}{c@{\hspace{2.5cm}}c}
+    \toprule
+    \textbf{Grandi segnali} & \textbf{Piccoli segnali} \\
+    \midrule
+    \begin{circuitikz}[baseline=(b.base)]
+      \draw (0,0) to[american voltage source, invert] (0,1.6); \node (b) at (0,0.8) {};
+    \end{circuitikz}
+    &
+    \begin{circuitikz}[baseline=(b.base)]
+      \draw (0,0) to[short] (0,1.6); \node (b) at (0,0.8) {};
+      \node[right, font=\small] at (0.2,0.8) {nessuna variazione};
+    \end{circuitikz}
+    \\[4pt]
+    \begin{circuitikz}[baseline=(b.base)]
+      \draw (0,0) to[I] (0,1.6); \node (b) at (0,0.8) {};
+    \end{circuitikz}
+    &
+    \begin{circuitikz}[baseline=(b.base)]
+      \draw (0,0) to[short, -o] (0,0.55);
+      \draw (0,1.05) to[short, o-] (0,1.6); \node (b) at (0,0.8) {};
+    \end{circuitikz}
+    \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\end{definizione}
+
+\section{La transconduttanza}
+\label{l18:sec:gm}
+
+L'elemento centrale del modello per piccoli segnali è la derivata che compare nella
+\eqref{l18:eq:linearizzazione}. È un parametro talmente usato da avere un nome e un
+simbolo propri.
+
+\begin{definizione}[{Transconduttanza}]\label{l18:def:gm}
+Si chiama \textbf{transconduttanza} la grandezza
+\begin{equation}
+  g_m = \dIdV .
+  \label{l18:eq:gm-def}
+\end{equation}
+È una conduttanza ``di trasferimento'': lega una variazione della tensione di
+ingresso $V_{GS}$ a una variazione della corrente di uscita $I_D$. Le espressioni che
+seguono valgono \textbf{solo in saturazione}.
+\end{definizione}
+
+Derivando la legge della saturazione e calcolando il risultato nel punto di lavoro si
+ottiene
+\begin{equation}
+  g_m = \frac{\mathrm{d}}{\mathrm{d}V_{GS}}\Bigl[k(V_{GS}-V_t)^2\Bigr]_{V_{GS0}}
+      = \boxed{\,2k(V_{GS0}-V_t)\,}
+  \label{l18:eq:gm1}
+\end{equation}
+che è la forma comoda quando si conosce $V_{GS0}$. Poiché
+$k(V_{GS0}-V_t) = I_{D0}/(V_{GS0}-V_t)$, la stessa grandezza si può scrivere come
+\begin{equation}
+  g_m = \frac{2\,I_{D0}}{V_{GS0}-V_t},
+  \label{l18:eq:gm2}
+\end{equation}
+oppure, eliminando $V_{GS0}$, come
+\begin{equation}
+  \boxed{\,g_m = 2\sqrt{k\,I_{D0}}\,}
+  \label{l18:eq:gm3}
+\end{equation}
+che è la forma comoda quando si conosce $I_{D0}$.
+
+\begin{nota}[passaggio per la \eqref{l18:eq:gm3}]
+Dalla legge della saturazione nel punto di lavoro, $V_{GS0}-V_t = \sqrt{I_{D0}/k}$;
+sostituendo nella \eqref{l18:eq:gm1} si ha $g_m = 2k\sqrt{I_{D0}/k} = 2\sqrt{k I_{D0}}$.
+\end{nota}
+
+\begin{osservazione}[{Quale espressione usare}]\label{l18:oss:quale-gm}
+Se i calcoli sono corretti le tre espressioni danno lo stesso risultato; la scelta
+dipende dai dati del problema. Se è facile ricavare $V_{GS0}$ si usa la
+\eqref{l18:eq:gm1}; se il circuito fissa direttamente la corrente, per esempio perché il
+transistor è polarizzato imponendo una corrente prefissata, la \eqref{l18:eq:gm3} dà il
+guadagno subito, senza calcolare $V_{GS0}$. La \eqref{l18:eq:gm2} si usa poco; serve
+soprattutto per il confronto con il transistor bipolare.
+\end{osservazione}
+
+\paragraph{Confronto con il BJT.} Più avanti (capitolo~\ref{cap:bipolare}) si studierà il transistor
+bipolare (BJT), per il quale vale
+\begin{equation}
+  g_{m,\mathrm{BJT}} = \frac{I_{C0}}{V_T},
+  \label{l18:eq:gmbjt}
+\end{equation}
+dove $V_T$ è il potenziale termico già incontrato nello studio dei diodi. Il confronto
+con la \eqref{l18:eq:gm2} mostra che, a parità di corrente di polarizzazione, il BJT ha una
+transconduttanza, e quindi un guadagno, maggiore di quella del MOS: $V_T$ è di poche
+decine di millivolt, mentre $(V_{GS0}-V_t)/2$ è tipicamente molto più grande.
+
+\begin{nota}[notazione e ordini di grandezza]
+Negli appunti presi a lezione la \eqref{l18:eq:gmbjt} è scritta con $I_{D0}$; nel BJT la
+corrente in gioco è quella di collettore, per questo ho scritto $I_{C0}$. Attenzione
+ai simboli: $V_t$ con la $t$ minuscola è la tensione di soglia del MOS, $V_T$ con la $T$
+maiuscola è il potenziale termico, $V_T = k_BT/q \simeq \SI{25.9}{\milli\volt}$ a
+\SI{300}{\kelvin} (qui $k_B$ è la costante di Boltzmann, da non confondere con il
+parametro $k$ del MOS). Il rapporto tra le due transconduttanze a parità di corrente è
+\[
+  \frac{g_{m,\mathrm{BJT}}}{g_{m,\mathrm{MOS}}} = \frac{V_{GS0}-V_t}{2V_T},
+\]
+che con $V_{GS0}-V_t = \SI{1}{\volt}$, come nell'esempio della
+Sezione~\ref{l18:sec:esempio}, vale circa $19$.
+\end{nota}
+
+Con la transconduttanza il modello per piccoli segnali assume la forma con cui lo
+useremo d'ora in poi (Figura~\ref{l18:fig:modello-gm}): il generatore controllato vale
+$g_m v_{gs}$.
+
+\begin{figure}[!ht]\stile{1119}
+  \centering
+  \begin{circuitikz}
+    \draw (0,1.6) node[left]{$G$} to[short, o-] (0.5,1.6);
+    \draw (1.1,1.6) -- (3.6,1.6) node[right]{$D$};
+    \draw (0,0) node[left]{$S$} to[short, o-] (3.6,0);
+    \node at (0.25,1.2) {\small $+$};
+    \node at (0.25,0.4) {\small $-$};
+    \node at (0.35,0.8) {$v_{gs}$};
+    \draw (1.7,1.6) to[american controlled current source] (1.7,0);
+    \node[above] at (1.7,1.6) {$g_m v_{gs}$};
+    \draw (3.0,1.6) to[R, l^=$r_o$] (3.0,0);
+  \end{circuitikz}
+  \caption{Circuito equivalente del MOS per piccoli segnali espresso con la
+  transconduttanza.}
+  \label{l18:fig:modello-gm}
+\end{figure}
+
+\begin{osservazione}[{Piccoli segnali non vuol dire alta frequenza}]\label{l18:oss:continua}
+I piccoli segnali di cui parliamo sono variazioni lente, trattate come grandezze
+continue. Non vanno confusi con i segnali alternati o a radiofrequenza: in quel caso
+entrano in gioco altri elementi, per esempio condensatori che diventano cortocircuiti e
+induttori che diventano circuiti aperti, e il comportamento in frequenza del
+transistor non fa parte di questo corso. Un esempio del tipo di segnale che abbiamo in
+mente è la tensione di una termocoppia, che cambia lentamente al variare della
+temperatura.
+\end{osservazione}
+
+\section{Esempio: amplificatore a source comune}
+\label{l18:sec:esempio}
+
+Torniamo allo stadio a source comune di Figura~\ref{l18:fig:sourcecomune} e cerchiamone il
+punto di lavoro e il guadagno. Se in ingresso applichiamo una piccola perturbazione
+$v_{gs}$, in uscita otteniamo una perturbazione $v_{ds}$; il loro rapporto è il
+guadagno di tensione.
+
+\begin{definizione}[{Guadagno di tensione}]\label{l18:def:Av}
+\begin{equation}
+  A_v = \frac{v_{ds}}{v_{gs}} .
+  \label{l18:eq:Av-def}
+\end{equation}
+\end{definizione}
+
+Il primo passo è il punto di lavoro, perché $g_m$ dipende da esso. Supponendo il
+transistor in saturazione,
+\begin{equation}
+  V_{DS0} = V_{DD} - R_D\, k(V_{GS0}-V_t)^2 .
+  \label{l18:eq:es-vds0}
+\end{equation}
+Verificata la saturazione, si passa al modello per piccoli segnali. Dalla
+\eqref{l18:eq:piccoli} con $i_d = g_m v_{gs}$:
+\begin{equation}
+  v_{ds} = -R_D\, g_m\, v_{gs}
+  \qquad\Longrightarrow\qquad
+  \boxed{\,A_v = -R_D\, g_m\,}
+  \label{l18:eq:Av}
+\end{equation}
+
+\begin{esempio}[{Calcolo del guadagno}]\label{l18:es:guadagno}
+Dati: $V_{DD} = \SI{20}{\volt}$, $R_D = \SI{10}{\kilo\ohm}$,
+$k = \SI{1}{\milli\ampere\per\volt\squared}$, $V_t = \SI{2}{\volt}$,
+$V_{GS0} = \SI{3}{\volt}$.
+
+\smallskip
+Punto di lavoro:
+\begin{align}
+  I_{D0} &= k(V_{GS0}-V_t)^2 = \SI{1e-3}{\ampere\per\volt\squared}\cdot(\SI{1}{\volt})^2
+          = \SI{1}{\milli\ampere}, \\
+  V_{DS0} &= V_{DD} - R_D I_{D0} = \SI{20}{\volt} - \SI{10e3}{\ohm}\cdot\SI{1e-3}{\ampere}
+          = \SI{10}{\volt}.
+\end{align}
+Poiché $V_{DS0} = \SI{10}{\volt} > V_{GS0}-V_t = \SI{1}{\volt}$, il transistor è
+effettivamente in saturazione. Il punto di lavoro sta al centro della retta di carico,
+che interseca l'asse delle correnti in $I_{sc} = V_{DD}/R_D = \SI{2}{\milli\ampere}$
+(Figura~\ref{l18:fig:retta-carico}).
+
+\begin{figure}[H]\stile{1119}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=7cm,
+      axis lines=left, xmin=0, xmax=22, ymin=0, ymax=2.35,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={0,7.9,10,20}, xticklabels={0,{7,9},10,20},
+      ytick={0,1,1.21,2}, yticklabels={0,1,{1,21},2},
+      clip=false]
+      % retta di carico
+      \addplot[thick, black, domain=0:20] {2 - x/10};
+      % caratteristica VGS = 3 V
+      \addplot[thick, red!75!black, domain=0:1, samples=40] {2*1*x - x^2};
+      \addplot[thick, red!75!black, domain=1:21] {1};
+      % caratteristica VGS = 3,1 V
+      \addplot[thick, red!75!black, dashed, domain=0:1.1, samples=40] {2*1.1*x - x^2};
+      \addplot[thick, red!75!black, dashed, domain=1.1:21] {1.21};
+      \fill (axis cs:10,1) circle (2pt) node[above right]{$Q$};
+      \fill (axis cs:7.9,1.21) circle (2pt) node[above right]{$Q'$};
+      \draw[dotted] (axis cs:10,0) -- (axis cs:10,1);
+      \draw[dotted] (axis cs:7.9,0) -- (axis cs:7.9,1.21);
+      \draw[dotted] (axis cs:0,1.21) -- (axis cs:7.9,1.21);
+      \draw[-Latex, red!75!black] (axis cs:10,0.35) -- node[above]{\small $v_{ds}$} (axis cs:7.9,0.35);
+      \node[anchor=west, font=\small, red!75!black] at (axis cs:21,1) {$V_{GS} = \SI{3}{\volt}$};
+      \node[anchor=west, font=\small, red!75!black] at (axis cs:21,1.21) {$V_{GS} = \SI{3.1}{\volt}$};
+      \node[anchor=south west, font=\small] at (axis cs:0.3,2.0) {$I_{sc}$};
+    \end{axis}
+    \legenda{\voce{thick, black}{retta di carico}\quad \voce{thick, red!75!black}{$V_{GS}=\SI{3}{\volt}$}\quad \voce{thick, dashed, red!75!black}{$V_{GS}=\SI{3.1}{\volt}$}\quad \vocep{black}{punti di lavoro}}
+  \end{tikzpicture}
+  \caption{Retta di carico e caratteristiche di uscita. $Q$ è il punto di lavoro
+  ($V_{GS0} = \SI{3}{\volt}$); $Q'$ è il punto raggiunto con $v_{gs} = \SI{0.1}{\volt}$.}
+  \label{l18:fig:retta-carico}
+\end{figure}
+
+\smallskip
+Transconduttanza e guadagno:
+\begin{align}
+  g_m &= 2k(V_{GS0}-V_t) = 2\cdot\SI{1e-3}{\ampere\per\volt\squared}\cdot\SI{1}{\volt}
+       = \SI{2}{\milli\siemens}, \\
+  A_v &= -R_D\, g_m = -\SI{10e3}{\ohm}\cdot\SI{2e-3}{\siemens} = -20\ \si{\volt\per\volt}.
+  \label{l18:eq:es-Av}
+\end{align}
+Il guadagno si scrive in volt su volt anche se è adimensionale, così la verifica
+dimensionale resta esplicita.
+\end{esempio}
+
+\begin{osservazione}[{Limiti del modello}]\label{l18:oss:limiti}
+Il guadagno dice che, fissato il punto di lavoro, una variazione di $V_{GS}$ si
+ritrova in uscita amplificata di un fattore 20 e cambiata di segno. Se però applicassimo
+una variazione di \SI{1}{\volt}, il modello prevederebbe un'escursione di
+\SI{20}{\volt}, impossibile: il transistor uscirebbe dalla saturazione, e con
+perturbazioni così grandi l'approssimazione per piccoli segnali non regge più.
+\end{osservazione}
+
+\paragraph{Verifica numerica.} Per misurare la qualità del modello applichiamo
+$v_{gs} = \SI{0.1}{\volt}$, già al limite della validità dell'approssimazione. Il
+modello prevede
+\begin{equation}
+  v_{ds} = A_v\, v_{gs} = -20\cdot\SI{0.1}{\volt} = \SI{-2}{\volt}.
+\end{equation}
+Rifacendo invece il calcolo esatto con $V_{GS} = \SI{3.1}{\volt}$:
+\begin{align}
+  I_D &= k\,(V_{GS}-V_t)^2 = \SI{1}{\milli\ampere\per\volt\squared}\cdot(\SI{1.1}{\volt})^2
+       = \SI{1.21}{\milli\ampere}, \\
+  V_{DS} &= V_{DD} - R_D I_D = \SI{20}{\volt} - \SI{10}{\kilo\ohm}\cdot\SI{1.21}{\milli\ampere}
+          = \SI{7.9}{\volt},
+\end{align}
+cioè una variazione $\Delta V_{DS} = \SI{-2.1}{\volt}$ contro i \SI{-2}{\volt}
+previsti. L'approssimazione funziona: il modello per piccoli segnali dà il risultato in
+un solo passaggio, mentre il calcolo esatto richiede di rifare tutto da capo.
+In $Q'$ il transistor è ancora in saturazione, perché
+$\SI{7.9}{\volt} > \SI{1.1}{\volt}$.
+
+\begin{nota}[di quanto sbaglia la linearizzazione]
+Sviluppando il quadrato,
+\[
+  I_D = k\bigl[(V_{GS0}-V_t)+v_{gs}\bigr]^2 = I_{D0} + g_m v_{gs} + k\,v_{gs}^2 ,
+\]
+quindi il modello lineare trascura il termine $k v_{gs}^2$. L'errore relativo sulla
+variazione di corrente è $k v_{gs}^2/(g_m v_{gs}) = v_{gs}/\bigl[2(V_{GS0}-V_t)\bigr]$,
+cioè il \SI{5}{\percent} con i dati dell'esempio, e cambia segno con $v_{gs}$: con
+$v_{gs} = \SI{-0.1}{\volt}$ si trova $\Delta V_{DS} = \SI{+1.9}{\volt}$ invece di
+\SI{+2}{\volt}.
+\end{nota}
+
+\section{La resistenza d'uscita e il guadagno massimo}
+\label{l23:sec:ro}
+
+\subsection{L'effetto della resistenza d'uscita}
+
+Nell'esempio il guadagno è $-g_m R_D$, e sembra che basti aumentare la resistenza per averne quanto si vuole. Per capire se è vero bisogna rimettere nel modello la resistenza d'uscita $r_o$, finora trascurata (figura~\ref{l23:fig:sc-nmos}). La resistenza sul drain qui si chiama $R_L$, resistenza di carico.
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (4.2,1.6) node[nmos](M){};
+      \draw (M.D) to[R, l_=$R_L$] (M.D |- 0,4.2) coordinate(top);
+      \draw (top) -- (0,4.2) to[V, l_=$V_{DD}$] (0,0) -- (M.S |- 0,0) -- (M.S);
+      \draw (M.G) -- ++(-0.4,0) coordinate(g);
+      \draw (g) to[V, l_={$V_{GS}+v_{gs}$}] (g |- 0,0);
+      \draw (M.D) ++(0,0.35) coordinate(d);
+      \draw (d) -- ++(0.8,0) node[ocirc]{} node[right]{$v_{DS}$};
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.58\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[above]{$G$} to[V, l_=$v_{gs}$] (0,0);
+      \draw (0,0) -- (7.6,0) node[ocirc]{} node[below]{$S$};
+      \draw (2.4,2.4) to[cI, l_=$g_m v_{gs}$] (2.4,0);
+      \draw (2.4,2.4) -- (7.6,2.4) node[ocirc]{} node[above]{$D$};
+      \draw (4.2,2.4) to[R, l=$r_o$] (4.2,0);
+      \draw (6.0,2.4) to[R, l=$R_L$] (6.0,0);
+      \draw (7.6,2.4) to[open, v^>=$v_{ds}$] (7.6,0);
+    \end{circuitikz}
+    \caption{Circuito per piccoli segnali.}
+  \end{subfigure}
+  \caption{Amplificatore a source comune con resistenza di carico. Nel circuito per piccoli segnali il nodo $V_{DD}$ è a massa, e $R_L$ si trova in parallelo alla resistenza d'uscita $r_o$.}
+  \label{l23:fig:sc-nmos}
+\end{figure}
+
+La resistenza di carico $R_L$ collega il drain al nodo $V_{DD}$, che si trova a potenziale costante: le sue variazioni sono nulle, per cui nel circuito per piccoli segnali quel nodo diventa un cortocircuito verso massa. Trascurando la resistenza d'uscita del transistor avevamo ottenuto
+\begin{equation}
+  A_v = \frac{v_{ds}}{v_{gs}} = -g_m R_L .
+  \label{l23:eq:av-senza-ro}
+\end{equation}
+
+Vediamo ora che cosa cambia se si tiene conto della resistenza d'uscita $r_o$, scritta con la lettera minuscola proprio per distinguerla dalle resistenze del circuito di grande segnale. Il problema resta semplice. Il generatore comandato impone la corrente $i_d = g_m v_{gs}$, che scorre nel parallelo di $r_o$ e $R_L$; poiché esce dal nodo di drain, produce una tensione negativa, $v_{ds} = -g_m v_{gs}\,(r_o \pll R_L)$, e il guadagno diventa
+\begin{equation}
+  A_v = \frac{v_{ds}}{v_{gs}} = -g_m \,(r_o \pll R_L) .
+  \label{l23:eq:av-con-ro}
+\end{equation}
+La resistenza d'uscita si limita dunque a mettersi in parallelo al carico, e la~\eqref{l23:eq:av-senza-ro} non è altro che il caso limite della~\eqref{l23:eq:av-con-ro} per $r_o \to \infty$. Se il transistor ha una $r_o$ piccola, il guadagno ne risente.
+
+\subsection{Il guadagno massimo di un transistor}
+
+\begin{esempio}[peso della resistenza d'uscita]\label{l23:es:ro}
+  Sia $g_m = \SI{10}{\milli\ampere\per\volt}$ e $r_o = \SI{50}{\kilo\ohm}$. Il segno del guadagno qui non interessa, e ragioniamo sul modulo.
+  \begin{itemize}[nosep, leftmargin=1.2em]
+    \item Con $R_L = \SI{5}{\kilo\ohm}$ la~\eqref{l23:eq:av-senza-ro} darebbe $g_m R_L = 50$. Il parallelo $R_L \pll r_o$ vale invece \SI{4,55}{\kilo\ohm}, circa il \SI{10}{\percent} in meno di $R_L$, e il guadagno scende a $g_m (R_L\pll r_o) \simeq 45$.
+    \item Con $R_L = \SI{50}{\kilo\ohm}$ si avrebbe $g_m R_L = 500$, ma $R_L \pll r_o = \SI{25}{\kilo\ohm}$ e il guadagno è $250$: la metà.
+    \item Con $R_L = \SI{1}{\mega\ohm}$ il prodotto $g_m R_L$ vale \num{10000}. Il parallelo con $r_o$, però, vale circa \SI{47,6}{\kilo\ohm}, appena meno di $r_o$, e il guadagno si ferma a circa $476$.
+  \end{itemize}
+\end{esempio}
+
+L'esempio mostra che $R_L$ si può aumentare a piacere, dato che la sceglie il progettista, ma prima o poi il parallelo $R_L \pll r_o$ viene dominato da $r_o$, che dipende invece dal transistor. Il guadagno non può quindi superare il valore
+\begin{equation}
+  \lvert A_v \rvert_{\max} = g_m r_o ,
+  \label{l23:eq:av-max}
+\end{equation}
+che nell'esempio vale $500$: è il massimo guadagno di cui è capace quel transistor, polarizzato in quel modo.
+
+\subsection{Aumentare la resistenza di carico: il prezzo sulla polarizzazione}
+
+L'idea di aumentare $R_L$ per alzare il guadagno ha però una conseguenza sulla polarizzazione. Riprendiamo l'esempio della sezione~\ref{l18:sec:esempio}.
+
+\begin{esempio}[il punto di partenza]\label{l23:es:prec}
+  I dati sono $k = \SI{1}{\milli\ampere\per\square\volt}$, $V_{GS}-V_t = \SI{1}{\volt}$, $V_{DD} = \SI{20}{\volt}$ e $R_L = \SI{10}{\kilo\ohm}$. La corrente di polarizzazione è
+  \[
+    I^* = k\Vov^2 = \SI{1}{\milli\ampere},
+  \]
+  la tensione drain--source vale $V_{DS} = V_{DD} - R_L I^* = \SI{10}{\volt}$ e la retta di carico interseca l'asse delle correnti in $I_{sc} = V_{DD}/R_L = \SI{2}{\milli\ampere}$ (figura~\ref{l23:fig:retta-20}).
+
+\begin{figure}[H]\stile{1123}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=8.5cm, height=5.2cm,
+      axis lines=left, xmin=0, xmax=23, ymin=0, ymax=2.5,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={10,20}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
+      \addplot[thick, domain=1:19] {1};
+      \addplot[thick, defcol, domain=0:20] {2 - x/10};
+      \fill (axis cs:10,1) circle (1.6pt) node[above right] {$Q$};
+      \draw[densely dotted] (axis cs:10,0) -- (axis cs:10,1);
+    \end{axis}
+    \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
+  \end{tikzpicture}
+  \caption{Caratteristica d'uscita del transistor per $V_{GS}-V_t = \SI{1}{\volt}$ (in nero) e retta di carico (in blu), con $V_{DD} = \SI{20}{\volt}$ e $R_L = \SI{10}{\kilo\ohm}$.}
+  \label{l23:fig:retta-20}
+\end{figure}
+
+La transconduttanza e il guadagno, trascurando $r_o$, sono
+  \[
+    g_m = 2k\Vov = \SI{2}{\milli\ampere\per\volt}, \qquad A_v = -g_m R_L = -20 .
+  \]
+\end{esempio}
+
+\begin{nota}
+  Negli appunti il dato è scritto $k = \SI{2}{\milli\ampere\per\volt}$. Con la convenzione $I_D = k\Vov^2$, però, questo valore darebbe $I_D = \SI{2}{\milli\ampere}$, quindi $V_{DS} = 0$ (transistor fuori saturazione) e $g_m = \SI{4}{\milli\ampere\per\volt}$. Gli altri risultati dell'esempio ($g_m = \SI{2}{\milli\ampere\per\volt}$, $A_v = -20$, punto di lavoro a \SI{10}{\volt}, $I^* = \SI{1}{\milli\ampere}$) tornano invece con $k = \SI{1}{\milli\ampere\per\square\volt}$, che è anche l'unità corretta.
+\end{nota}
+
+Per ottenere un guadagno maggiore, per esempio $\lvert A_v\rvert = 100$, le strade sono due: polarizzare il transistor con una $g_m$ più grande oppure usare una $R_L$ più grande. Seguiamo la seconda e poniamo $R_L = \SI{50}{\kilo\ohm}$. Il modello per piccoli segnali dà $A_v = -g_m R_L = -2 \cdot 50 = -100$, ma se la tensione di alimentazione resta $V_{DD} = \SI{20}{\volt}$ la retta di carico interseca l'asse delle correnti in
+\[
+  I_{sc} = \frac{V_{DD}}{R_L} = \frac{\SI{20}{\volt}}{\SI{50}{\kilo\ohm}} = \SI{0,4}{\milli\ampere} < I^* ,
+\]
+e la corrente di polarizzazione richiesta non può più scorrere: il transistor esce dalla regione di saturazione. Per mantenerlo polarizzato bisogna alzare $V_{DD}$ fino a ottenere $I_{sc} > I^*$.
+
+\begin{nota}
+  La condizione $I_{sc} > I^*$ assicura soltanto che la retta di carico raggiunga la corrente $I^*$, cioè che il punto di lavoro abbia $V_{DS} > 0$. Perché il transistor sia anche in saturazione serve $V_{DS} = V_{DD} - R_L I^* \ge V_{GS} - V_t$, ossia $V_{DD} \ge \SI{50}{\volt} + \SI{1}{\volt} = \SI{51}{\volt}$. La scelta di \SI{100}{\volt} che segue lascia quindi un ampio margine.
+\end{nota}
+
+Scegliamo allora $V_{DD} = \SI{100}{\volt}$ (figura~\ref{l23:fig:retta-100}).
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=8.5cm, height=5.2cm,
+      axis lines=left, xmin=0, xmax=112, ymin=0, ymax=2.5,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={50,100}, ytick={1,2}, yticklabels={$I^*=1$, $I_{sc}=2$},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, domain=0:1, samples=40] {2*x - x^2};
+      \addplot[thick, domain=1:90] {1};
+      \addplot[thick, defcol, domain=0:100] {2 - x/50};
+      \fill (axis cs:50,1) circle (1.6pt) node[above right] {$Q$};
+      \draw[densely dotted] (axis cs:50,0) -- (axis cs:50,1);
+    \end{axis}
+    \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}}
+  \end{tikzpicture}
+  \caption{La stessa caratteristica con $V_{DD} = \SI{100}{\volt}$ e $R_L = \SI{50}{\kilo\ohm}$. Moltiplicando per cinque sia $R_L$ sia $V_{DD}$, il punto di lavoro resta a $I^* = \SI{1}{\milli\ampere}$ e si sposta al centro della caratteristica.}
+  \label{l23:fig:retta-100}
+\end{figure}
+
+La corrente di cortocircuito torna a $I_{sc} = \SI{2}{\milli\ampere}$ e la tensione nel punto di lavoro è
+\[
+  V_{DS} = V_{DD} - R_L I^* = \SI{100}{\volt} - \SI{50}{\kilo\ohm}\cdot\SI{1}{\milli\ampere} = \SI{50}{\volt},
+\]
+proprio al centro della caratteristica. Poiché $V_{GS}$ non è cambiata, nemmeno $g_m$ è cambiata, e il guadagno vale davvero $-g_m R_L = -100$.
+
+Il prezzo si legge nella potenza. Sulla resistenza di carico si dissipano
+\[
+  P_{R_L} = (V_{DD} - V_{DS})\, I^* = \SI{50}{\volt}\cdot\SI{1}{\milli\ampere} = \SI{50}{\milli\watt},
+\]
+e, dato che il punto di lavoro è al centro, altrettanti sul transistor: $P_T = V_{DS} I^* = \SI{50}{\milli\watt}$.
+
+\begin{osservazione}[dalla registrazione]
+  Nel circuito di partenza le stesse grandezze valevano $\SI{10}{\volt}\cdot\SI{1}{\milli\ampere} = \SI{10}{\milli\watt}$ sulla resistenza e \SI{10}{\milli\watt} sul transistor. Si tratta di potenza dissipata nel punto di lavoro, cioè anche in assenza di segnale, quando il circuito non sta facendo nulla di utile. Il primo circuito aveva un guadagno cinque volte più basso, ma consumava un quinto della potenza: a parità di batteria, sarebbe durato cinque volte di più.
+\end{osservazione}
+
+Ricapitoliamo. Per avere un guadagno elevato servono due cose: una $r_o$ molto grande, che dipende dalla tecnologia del transistor, e una tensione di alimentazione abbastanza alta da mantenere il circuito in saturazione nel punto di lavoro. La seconda condizione costa potenza. Quello che vorremmo è una retta di carico quasi orizzontale, cioè con la pendenza $-1/R_L$ di una resistenza molto grande, che passi per il punto di lavoro senza richiedere una $V_{DD}$ enorme (figura~\ref{l23:fig:retta-desiderata}).
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.55\textwidth, height=4.6cm,
+      axis lines=left, xmin=0, xmax=23, ymin=0, ymax=2.5,
+      xlabel={$V_{DS}$ [\si{\volt}]}, ylabel={$I_D$ [\si{\milli\ampere}]},
+      xtick={10,20}, ytick={1,2},
+      every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-14pt},
+      every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+      clip=false]
+      \addplot[thick, domain=0:1, samples=40] {(2*x - x^2)*(1+0.012*(x-10))};
+      \addplot[thick, domain=1:19] {1+0.012*(x-10)};
+      \addplot[thick, defcol, domain=0:20] {2 - x/10};
+      \addplot[very thick, rosso, domain=3:17] {1 - 0.03*(x-10)};
+      \fill (axis cs:10,1) circle (1.6pt);
+      \node[rosso, anchor=west, font=\small, align=left] at (axis cs:14.5,1.55) {retta di carico\\desiderata};
+      \draw[rosso, -{Stealth[length=4pt]}] (axis cs:15.5,1.38) -- (axis cs:15,0.9);
+    \end{axis}
+    \legenda{\voce{thick, black}{transistor}\quad \voce{thick, blu}{retta di carico}\quad \voce{very thick, rosso}{retta desiderata}}
+  \end{tikzpicture}
+  \caption{La retta di carico in blu ($V_{DD} = \SI{20}{\volt}$, $R_L = \SI{10}{\kilo\ohm}$) e quella, quasi orizzontale, che servirebbe per un guadagno elevato (in rosso).}
+  \label{l23:fig:retta-desiderata}
+\end{figure}
+
+Per ottenerla si può mettere al posto della resistenza un transistor usato come carico, come il MOSFET a svuotamento della sezione~\ref{l1118:sec:attivo}.
+
+\section{Il transistor come carico attivo}
+\label{l23:sec:attivo}
+
+\subsection{Il carico a svuotamento e il punto di lavoro}
+
+Nel circuito di figura~\ref{l23:fig:carico-svuot} il transistor $T_1$, ad arricchimento, fa da amplificatore, mentre $T_2$, a svuotamento e con gate e source cortocircuitati, fa da carico.
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (4.2,1.4) node[nmos](M1){} node[anchor=west, xshift=4pt] at (M1.east) {$T_1$};
+      \draw (4.2,4.2) node[nmosd](M2){} node[anchor=west, xshift=4pt] at (M2.east) {$T_2$};
+      \draw (M1.D) -- (M2.S);
+      \draw (M2.G) -- ++(-0.35,0) |- ($(M2.S)+(0,-0.3)$);
+      \draw (M2.D) -- ++(0,0.4) coordinate(top) -- (0,0 |- top) to[V, l_=$V_{DD}$] (0,0) -- (M1.S |- 0,0) -- (M1.S);
+      \draw (M1.G) -- ++(-0.4,0) coordinate(g);
+      \draw (g) to[V, l_={$V_{GS1}+v_{in}$}] (g |- 0,0);
+      \draw ($(M1.D)+(0,0.3)$) -- ++(0.9,0) node[ocirc]{} node[right]{$v_{DS1}$};
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=\linewidth, height=5.2cm,
+        axis lines=left, xmin=0, xmax=22.5, ymin=0, ymax=1.7,
+        xlabel={$V_{DS1}$}, ylabel={$I_D$}, xtick={20}, xticklabels={$V_{DD}$}, ytick=\empty,
+        every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+        clip=false]
+        \addplot[thick, domain=0:1, samples=40] {(2*x - x^2)*(1+0.02*x)};
+        \addplot[thick, domain=1:20] {(1+0.02*x)};
+        \addplot[thick, defcol, domain=0:18] {(1+0.02*(20-x))};
+        \addplot[thick, defcol, domain=18:20, samples=40] {0.25*(4*(20-x) - (20-x)^2)*(1+0.02*(20-x))};
+        \fill (axis cs:10,1.2) circle (1.6pt) node[above=2pt] {$Q$};
+        \node[anchor=west, font=\small] at (axis cs:20.3,1.42) {$T_1$};
+        \node[defcol, anchor=south west, font=\small] at (axis cs:0.5,1.42) {$T_2$, $V_{GS2}=0$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Punto di lavoro.}
+  \end{subfigure}
+  \caption{Amplificatore con carico a svuotamento. A destra la caratteristica di $T_1$ (in nero) e quella di $T_2$ ribaltata e traslata di $V_{DD}$ (in blu).}
+  \label{l23:fig:carico-svuot}
+\end{figure}
+
+La maglia che comprende il generatore di alimentazione dà
+\begin{equation}
+  V_{DD} - V_{DS2} = V_{DS1} .
+  \label{l23:eq:kvl-svuot}
+\end{equation}
+Il punto di lavoro si trova dunque all'intersezione tra la caratteristica di $T_1$, per la $V_{GS1}$ che gli si assegna, e la caratteristica di $T_2$ per $V_{GS2} = 0$, ribaltata e traslata di $V_{DD}$ secondo la~\eqref{l23:eq:kvl-svuot}. Nell'intorno del punto di lavoro la curva di $T_2$ è quasi orizzontale: è esattamente la retta di carico di figura~\ref{l23:fig:retta-desiderata}, ottenuta senza alzare la tensione di alimentazione.
+
+\subsection{Il modello per piccoli segnali}
+
+Il transistor $T_1$ si rappresenta con il modello già noto (figura~\ref{l23:fig:ps-svuot}), cioè il generatore $g_{m1} v_{gs1}$ in parallelo a $r_{o1}$.
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.78, transform shape]
+      % T1
+      \draw (0,2.4) node[ocirc]{} node[above]{$G_1$} to[V, l_=$v_{gs1}$] (0,0);
+      \draw (0,0) -- (6.2,0);
+      \draw (2.6,2.4) to[cI, l_=$g_{m1} v_{gs1}$] (2.6,0);
+      \draw (2.6,2.4) -- (5.4,2.4);
+      \draw (4.2,2.4) to[R, l=$r_{o1}$] (4.2,0);
+      % T2
+      \draw (5.4,2.4) -- (5.4,3.0) coordinate(s2);
+      \draw (s2) -- (2.6,3.0);
+      \draw (2.6,5.4) to[cI, l_=$g_{m2} v_{gs2}$] (2.6,3.0);
+      \draw (2.6,5.4) -- (5.4,5.4);
+      \draw (4.2,3.0) to[R, l_=$r_{o2}$] (4.2,5.4);
+      \draw (5.4,5.4) -- (6.2,5.4) -- (6.2,0);
+      \node[font=\small, align=left, anchor=west] at (6.3,4.8) {nodo $V_{DD}$\\(a massa)};
+      \draw[rosso, thick] (2.15,3.75) -- (3.05,4.65);
+      \node[rosso, font=\small, anchor=east] at (1.95,3.65) {$=0$};
+      \draw (5.4,2.4) -- (5.8,2.4) node[ocirc]{};
+    \end{circuitikz}
+    \caption{Modello completo.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.78, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[above]{$G_1$} to[V, l_=$v_{in}$] (0,0);
+      \draw (0,0) -- (7.4,0) node[ocirc]{};
+      \draw (2.6,2.4) to[cI, l_=$g_{m1} v_{gs1}$] (2.6,0);
+      \draw (2.6,2.4) -- (7.4,2.4) node[ocirc]{};
+      \draw (4.2,2.4) to[R, l=$r_{o1}$] (4.2,0);
+      \draw (5.8,2.4) to[R, l=$r_{o2}$] (5.8,0);
+      \draw (7.4,2.4) to[open, v^>=$v_{ds1}$] (7.4,0);
+    \end{circuitikz}
+    \caption{Circuito riordinato.}
+  \end{subfigure}
+  \caption{Modello per piccoli segnali dell'amplificatore con carico a svuotamento. Il generatore di $T_2$ è nullo perché $v_{gs2} = 0$; restano $r_{o1}$ e $r_{o2}$ in parallelo.}
+  \label{l23:fig:ps-svuot}
+\end{figure}
+
+Per $T_2$ il ragionamento è il seguente. Il suo drain è collegato a $V_{DD}$, un generatore costante che non subisce perturbazioni: nel mondo dei piccoli segnali quel nodo è a massa. Anche $v_{gs2}$ è nulla, perché gate e source sono cortocircuitati, e quindi il generatore comandato di $T_2$ eroga corrente nulla. Rimane soltanto $r_{o2}$, che collega l'uscita a massa e si ritrova in parallelo a $r_{o1}$ (figura~\ref{l23:fig:ps-svuot}).
+
+\begin{osservazione}
+  La tensione $v_{gs2}$ è nulla per due motivi. Lo è perché il cortocircuito tra gate e source impone $V_{GS2} = 0$ in ogni istante; ma lo sarebbe anche se al posto del cortocircuito ci fosse un generatore di tensione costante, perché una tensione costante non ha componente di segnale. Questo secondo punto torna utile con il carico PMOS del paragrafo~\ref{l23:sec:carico-pmos}.
+\end{osservazione}
+
+La corrente del generatore di $T_1$ esce dal nodo d'uscita e vi produce una tensione negativa, per cui
+\[
+  \frac{v_{ds1}}{v_{in}} = -\frac{g_{m1} v_{gs1}\,(r_{o1}\pll r_{o2})}{v_{in}} ,
+\]
+e poiché $v_{gs1} = v_{in}$ il guadagno è
+\begin{equation}
+  A_v = -g_{m1}\,(r_{o1} \pll r_{o2}) .
+  \label{l23:eq:av-carico-attivo}
+\end{equation}
+Tutto va come se il transistor $T_2$ fosse una resistenza di valore $r_{o2}$, tipicamente elevato. Questo è il senso dell'uso di un transistor come carico: polarizzato con una $V_{GS}$ costante, nell'intorno del punto di lavoro non si comporta come un generatore di corrente ideale, ma come una resistenza di valore molto alto. Se le due resistenze d'uscita fossero uguali, $r_{o1} = r_{o2} = r_o$, si avrebbe
+\begin{equation}
+  A_v = -g_m\,\frac{r_o}{2} .
+  \label{l23:eq:av-ro2}
+\end{equation}
+Ottenere due resistenze d'uscita uguali non è banale; il risultato~\eqref{l23:eq:av-ro2} è comunque, in pratica, il massimo che si può ottenere, perché i modi per far vedere a un transistor una resistenza più grande della propria $r_o$ sono pochi. Il confronto con la~\eqref{l23:eq:av-max} mostra che il carico attivo arriva a metà del guadagno massimo del transistor, senza le tensioni di alimentazione del paragrafo precedente.
+
+\subsection{Il carico PMOS}\label{l23:sec:carico-pmos}
+
+Lo stesso risultato si ottiene usando come carico un PMOS (figura~\ref{l23:fig:carico-pmos}).
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{0.36\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.74, transform shape]
+      \draw (4.2,1.4) node[nmos](M1){} node[anchor=west, xshift=4pt] at (M1.east) {$T_1$};
+      \draw (4.2,4.2) node[pmos](M2){} node[anchor=west, xshift=4pt] at (M2.east) {$T_2$};
+      \draw (M1.D) -- (M2.D);
+      \draw (M2.S) -- ++(0,0.5) coordinate(top) -- (0,0 |- top) to[V, l_=$V_{DD}$] (0,0) -- (M1.S |- 0,0) -- (M1.S);
+      \draw (M2.G) -- ++(-0.4,0) coordinate(g2);
+      \draw (g2) to[V, l=$V_{SG0}$, invert] (g2 |- top);
+      \draw (M1.G) -- ++(-0.4,0) coordinate(g);
+      \draw (g) to[V, l_={$V_{GS1}+v_{in}$}] (g |- 0,0);
+      \draw ($(M1.D)!0.5!(M2.D)$) -- ++(0.9,0) node[ocirc]{} node[right]{$v_{DS1}$};
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.28\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=\linewidth, height=4.6cm,
+        axis lines=left, xmin=0, xmax=11, ymin=0, ymax=1.6,
+        xlabel={$V_{SD}$}, ylabel={$I_D$}, xtick=\empty, ytick=\empty,
+        every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-2pt},
+        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+        clip=false]
+        \addplot[thick, domain=0:1, samples=40] {(2*x - x^2)*(1+0.02*x)};
+        \addplot[thick, domain=1:10] {(1+0.02*x)};
+        \node[anchor=north, font=\small] at (axis cs:6.5,1.0) {$V_{SG} > \lvert V_t\rvert$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Caratteristica di $T_2$.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=\linewidth, height=4.6cm,
+        axis lines=left, xmin=0, xmax=23, ymin=0, ymax=1.7,
+        xlabel={$V_{DS1}$}, ylabel={$I_D$}, xtick={20}, xticklabels={$V_{DD}$}, ytick=\empty,
+        every axis x label/.style={at={(current axis.right of origin)}, anchor=north east, yshift=-17pt},
+        every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+        clip=false]
+        \addplot[thick, domain=0:1, samples=40] {(2*x - x^2)*(1+0.02*x)};
+        \addplot[thick, domain=1:20] {(1+0.02*x)};
+        \addplot[thick, defcol, domain=0:19] {(1+0.02*(20-x))};
+        \addplot[thick, defcol, domain=19:20, samples=40] {(2*(20-x) - (20-x)^2)*(1+0.02*(20-x))};
+        \fill (axis cs:10,1.2) circle (1.6pt) node[above=2pt] {$Q$};
+      \end{axis}
+      \legenda{\voce{thick, black}{$T_1$}\quad \voce{thick, blu}{$T_2$}}
+    \end{tikzpicture}
+    \caption{Punto di lavoro.}
+  \end{subfigure}
+  \caption{Amplificatore con carico PMOS. Il generatore $V_{SG0}$ fissa la tensione source--gate di $T_2$. Nel grafico (c), in blu la caratteristica di $T_2$ ribaltata e traslata di $V_{DD}$ secondo la~\eqref{l23:eq:kvl-pmos}.}
+  \label{l23:fig:carico-pmos}
+\end{figure}
+
+Questa volta il transistor di carico è ad arricchimento, e una tensione di polarizzazione costante $V_{SG0} > \lvert V_t\rvert$ va applicata, altrimenti non scorrerebbe corrente. Le condizioni e le equazioni sono quelle di prima; la maglia che comprende il generatore e i due transistor è descritta da
+\begin{equation}
+  V_{DD} - V_{SD2} = V_{DS1} ,
+  \label{l23:eq:kvl-pmos}
+\end{equation}
+e il punto di lavoro è ancora l'intersezione tra la caratteristica di $T_1$ e quella di $T_2$, ribaltata e traslata di $V_{DD}$.
+
+Nel modello per piccoli segnali il generatore di $T_1$ ha valore $g_{m1} v_{gs1}$ e, come prima, è in parallelo a $r_{o1}$. Il source di $T_2$ è collegato a un potenziale costante, e anche il suo gate lo è, attraverso il generatore $V_{SG0}$. Una costante, nel mondo dei piccoli segnali, è zero: dunque $v_{sg2} = 0$ e il generatore comandato di $T_2$ eroga corrente nulla. Ridisegnando il circuito si ritrova esattamente la figura~\ref{l23:fig:ps-svuot}\,(b), e il guadagno non cambia:
+\[
+  A_v = -g_{m1}\,(r_{o1}\pll r_{o2}) ,
+\]
+dove $g_{m1}$ è la transconduttanza del transistor che riceve il segnale, quello in basso.
+
+\begin{nota}
+  Il passaggio che porta ad annullare il generatore di $T_2$ si capisce guardando dove sono collegati i suoi due terminali di controllo. Il source è sul nodo $V_{DD}$, fisso. Il gate è a $V_{DD} - V_{SG0}$, anch'esso fisso, perché $V_{SG0}$ è un generatore costante. La tensione di comando $v_{sg2}$ è la differenza delle variazioni di questi due nodi, entrambe nulle, quindi $g_{m2} v_{sg2} = 0$ qualunque sia $g_{m2}$. È lo stesso motivo per cui si annulla il generatore del carico a svuotamento: lì gate e source sono uniti da un filo, qui da un generatore costante, e per i piccoli segnali le due cose si equivalgono. Di $T_2$ resta solo $r_{o2}$, che va a massa perché anche il source è a massa per il segnale.
+\end{nota}
+
+\subsection{Dove entra il punto di lavoro}
+
+Nella~\eqref{l23:eq:av-carico-attivo} il punto di lavoro non compare in modo esplicito. Eppure scegliere un'intersezione diversa tra le caratteristiche deve cambiare qualcosa. Il punto di lavoro è nascosto nei parametri: sia $g_m$ sia $r_o$ dipendono dalla polarizzazione. Per il PMOS di carico, tenendo conto dell'effetto Early (sezione~\ref{l12:sec:early}), la corrente di drain è
+\begin{equation}
+  I_D = k\,(V_{SG2} - \lvert V_t\rvert)^2 \left(1 + \frac{V_{SD2}}{V_A}\right),
+  \label{l23:eq:id-early}
+\end{equation}
+e per un NMOS l'espressione analoga è $I_D = k\Vov^2 (1 + V_{DS}/V_A)$. La tensione $V_A$ è la tensione di Early: prolungando i tratti di saturazione delle caratteristiche, questi si incontrano tutti nel punto $V_{DS} = -V_A$ dell'asse delle tensioni (figura~\ref{l12:fig:early}).
+
+\begin{nota}
+  Negli appunti la~\eqref{l23:eq:id-early} è scritta senza il quadrato sul termine $(V_{SG2}-\lvert V_t\rvert)$ e con una generica $V$ al posto di $V_{SD2}$. Il quadrato è necessario, e la formula di $1/r_o$ scritta subito dopo lo contiene.
+\end{nota}
+
+La resistenza d'uscita è l'inverso della pendenza della caratteristica nel punto di lavoro. Derivando l'espressione per l'NMOS rispetto a $V_{DS}$ si ottiene
+\begin{equation}
+  \frac{1}{r_o} = \left.\frac{\partial I_D}{\partial V_{DS}}\right|_{Q} = \frac{1}{V_A}\,k\,(V_{GS0}-V_t)^2
+  \quad\Longrightarrow\quad
+  r_o = \frac{1}{\lambda I_{D0}} ,
+  \label{l23:eq:ro}
+\end{equation}
+mentre la transconduttanza resta quella classica,
+\begin{equation}
+  g_m = \left.\frac{\partial I_D}{\partial V_{GS}}\right|_{Q} = 2k\,(V_{GS0}-V_t) .
+  \label{l23:eq:gm}
+\end{equation}
+
+\begin{nota}
+  Nella~\eqref{l23:eq:ro} si è posto $\lambda = 1/V_A$ e $I_{D0} = k(V_{GS0}-V_t)^2$, cioè la corrente di polarizzazione calcolata senza il fattore di Early. Allo stesso modo la~\eqref{l23:eq:gm} trascura il fattore $(1 + \lambda V_{DS})$, che a rigore moltiplicherebbe anche $g_m$; per $\lambda V_{DS} \ll 1$ l'approssimazione è lecita.
+\end{nota}
+
+Entrambi i parametri dipendono quindi da $V_{GS0}$: $g_m$ linearmente, $r_o$ attraverso la corrente $I_{D0}$. La scelta del punto di lavoro influenza dunque il guadagno, e per risolvere un problema di questo tipo bisogna prima di tutto individuare i punti di lavoro dei transistor.
+
+\section{Il PMOS a source comune}
+\label{l23:sec:pmos}
+
+\subsection{Il modello per piccoli segnali del PMOS}
+
+Come carico il PMOS ha un generatore comandato spento. Se invece il segnale arriva sul suo gate, il PMOS amplifica come un NMOS. Il circuito di figura~\ref{l23:fig:sc-pmos}\,(a) è un source comune, perché il source è collegato a uno dei morsetti del generatore $V_{DD}$, cioè a un potenziale costante, mentre il drain varia in base alla corrente impressa dal transistor.
+
+\begin{figure}[!ht]\stile{1123}
+  \centering
+  \begin{subfigure}[b]{\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (4.2,2.4) node[pmos](M){};
+      \draw (M.S) -- ++(0,0.5) coordinate(top) -- (0,0 |- top) to[V, l_=$V_{DD}$] (0,0) -- (M.D |- 0,0) coordinate(bot);
+      \draw (M.D) to[R, l_=$R_L$] (bot);
+      \draw (M.G) -- ++(-0.4,0) coordinate(g);
+      \draw (g) to[V, l_={$V_{G}+v_{in}$}] (g |- 0,0);
+      \draw (M.D) -- ++(1.2,0) node[ocirc]{} coordinate(o);
+      \draw (bot) -- ++(1.2,0) node[ocirc]{} coordinate(ob);
+      \draw (o) to[open, v^>=$v_o$] (ob);
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}
+
+  \vspace{6pt}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[above]{$G$} to[V, l_=$v_{sg}$, invert] (0,0);
+      \draw (0,0) -- (6.0,0) node[ocirc]{} node[below]{$S$};
+      \draw (2.4,0) to[cI, l=$g_m v_{sg}$] (2.4,2.4);
+      \draw (2.4,2.4) -- (6.0,2.4) node[ocirc]{} node[above]{$D$};
+      \draw (4.0,2.4) to[R, l=$r_o$] (4.0,0);
+      \draw (5.4,2.4) to[R, l=$R_L$] (5.4,0);
+    \end{circuitikz}
+    \caption{Modello del PMOS.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[above]{$G$} to[V, l_=$v_{gs}$] (0,0);
+      \draw (0,0) -- (6.0,0) node[ocirc]{} node[below]{$S$};
+      \draw (2.4,2.4) to[cI, l_=$g_m v_{gs}$] (2.4,0);
+      \draw (2.4,2.4) -- (6.0,2.4) node[ocirc]{} node[above]{$D$};
+      \draw (4.0,2.4) to[R, l=$r_o$] (4.0,0);
+      \draw (5.4,2.4) to[R, l=$R_L$] (5.4,0);
+    \end{circuitikz}
+    \caption{Forma equivalente.}
+  \end{subfigure}
+  \caption{PMOS a source comune. Nel modello (b) il source è a massa, la tensione di comando $v_{sg}$ ha il positivo verso il source e il generatore spinge la corrente verso il drain. Invertendo sia la tensione di comando sia il verso del generatore si ottiene (c), identico al modello dell'NMOS.}
+  \label{l23:fig:sc-pmos}
+\end{figure}
+
+La resistenza di carico è collegata tra drain e massa.
+
+Nel modello per piccoli segnali il source va a massa, insieme al nodo $V_{DD}$ e al morsetto inferiore di $R_L$. Il generatore comandato eroga la corrente $g_m v_{sg}$, che esce dalla massa e va verso il nodo comune di drain. Poiché $v_{sg} = -v_{gs}$, un generatore che spinge verso l'alto una corrente $g_m v_{sg}$ è identico a uno che spinge verso il basso una corrente $g_m v_{gs}$; le resistenze sono componenti passivi e restano dove sono. Si ottiene così lo stesso circuito dell'NMOS (figura~\ref{l23:fig:sc-pmos}\,(c)): i modelli per piccoli segnali dell'NMOS e del PMOS coincidono.
+
+C'è però un'attenzione da avere. Il generatore di segnale è normalmente riferito a massa e collegato al gate, e la tensione d'uscita si prende ai capi della resistenza, verso massa. La tensione di comando non è quindi applicata direttamente, ma si ottiene per differenza. Se la tensione d'ingresso sale di \SI{1}{\milli\volt}, la tensione source--gate scende di \SI{1}{\milli\volt}, perché il source è fisso; analogamente, se il nodo di drain sale, la tensione source--drain diminuisce, perché anche qui il source è fissato dal generatore esterno. In formule:
+\begin{equation}
+  v_{sg} = -v_{in} \;\Longrightarrow\; v_{in} = v_{gs}, \qquad
+  v_o = -v_{sd} \;\Longrightarrow\; v_o = v_{ds} .
+  \label{l23:eq:pmos-segni}
+\end{equation}
+Le inversioni sono due, una nel circuito d'ingresso e una in quello d'uscita, e si compensano: il modello ricavato per l'NMOS si applica senza modifiche anche a questa configurazione, e il guadagno è
+\begin{equation}
+  A_v = \frac{v_o}{v_{in}} = -g_m\,(r_o \pll R_L) \simeq -g_m R_L ,
+  \label{l23:eq:av-pmos}
+\end{equation}
+dove l'ultima approssimazione vale per $r_o \gg R_L$.
+
+\begin{esame}
+  I MOS a canale P richiedono ogni volta un minimo di riflessione sui segni. Il corso è troppo breve per diventare sciolti con entrambi i tipi, e ci si concentrerà il più possibile sul canale N. All'esame, però, può capitare un esercizio con un canale P: conviene esercitarsi anche su questi.
+\end{esame}
+
+\subsection{Il transistor in triodo}
+
+Prima di calcolare il guadagno con la~\eqref{l23:eq:av-pmos}, o con qualunque formula ricavata in saturazione, bisogna verificare che il transistor sia effettivamente in saturazione. Se è in triodo, il guadagno è circa zero: tanto piccolo che non vale la pena di calcolarlo.
+
+\begin{esame}
+  Capita che, per un errore di calcolo nella polarizzazione, un transistor che dovrebbe essere in saturazione risulti in triodo. L'errore di calcolo in sé è frequente e poco grave. Grave è invece calcolare poi il guadagno di un transistor in triodo con la formula valida in saturazione: in quel caso la risposta corretta è \emph{guadagno circa nullo}.
+\end{esame}
+
+\section{Il drain comune per piccoli segnali}
+\label{l1125:sec:drain-comune}
+
+\subsection{Il circuito e il modello}
+
+Il source comune guadagna molto, ma la sua uscita è un generatore di corrente, e un carico piccolo collegato al drain finisce in parallelo alla resistenza $R_L$ e abbassa il guadagno. L'altra configurazione, il drain comune (figura~\ref{l1125:fig:dc-circuito}\,(a)), si comporta al contrario.
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (3.6,2.6) node[nmos](M){};
+      \draw (M.D) -- (M.D |- 0,4.6) coordinate(top);
+      \draw (top) -- (0,4.6) to[V, l_=$V_{DD}$] (0,0);
+      \draw (M.S) to[R, l=$R_L$] (M.S |- 0,0) coordinate(bot);
+      \draw (0,0) -- (bot);
+      \draw (M.G) -- ++(-0.6,0) coordinate(g);
+      \draw (g) to[V, l_=$v_{in}$] ++(0,-1.25) to[V, l_=$V_{G0}$] (g |- 0,0);
+      \draw (M.S) -- ++(1.1,0) node[ocirc]{} node[right]{$v_O$};
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.54\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,3.6) to[V, l_=$v_{in}$] (0,0);
+      \draw (0,3.6) -- (1.6,3.6) node[ocirc]{} node[above]{$G$};
+      \draw (2.8,3.6) -- (6.4,3.6) node[above]{$D$};
+      \draw (3.4,3.6) to[cI, l_=$g_m v_{gs}$] (3.4,1.8);
+      \draw (5.0,3.6) to[R, l=$r_o$] (5.0,1.8);
+      \draw (2.8,1.8) node[left]{$S$} -- (5.0,1.8);
+      \draw (4.2,1.8) to[R, l_=$R_L$, v^=$v_o$] (4.2,0);
+      \draw (6.4,3.6) -- (6.4,0);
+      \draw (0,0) -- (6.4,0);
+      \fill (3.4,1.8) circle (1.4pt) (4.2,1.8) circle (1.4pt) (5.0,1.8) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Circuito per piccoli segnali.}
+  \end{subfigure}
+  \caption{Stadio a drain comune. Nel circuito per piccoli segnali il drain, collegato a $V_{DD}$, va a massa, e $r_o$ finisce in parallelo a $R_L$; il gate non assorbe corrente.}
+  \label{l1125:fig:dc-circuito}
+\end{figure}
+
+Il drain è collegato al generatore di tensione costante $V_{DD}$, sul source c'è un carico resistivo $R_L$ verso massa, e il gate è pilotato da un generatore che ha una parte di polarizzazione e una di segnale. Il segnale da solo non basterebbe: applicato direttamente, lascerebbe il transistor interdetto. Serve una tensione $V_{G0}$ che porti il transistor in conduzione, nel punto di lavoro che fa comodo per l'applicazione, e in serie un piccolo generatore di segnale $v_{in}$ che fa il lavoro che ci si aspetta. Il professore ha sottolineato che questo generatore non è $v_{gs}$: la tensione gate--source va ricavata, perché dipende sia dal potenziale applicato al gate sia da quello che si sviluppa ai capi di $R_L$.
+
+Nel circuito per piccoli segnali (figura~\ref{l1125:fig:dc-circuito}\,(b)) il generatore $V_{G0}$ è sparito: ha fissato il punto di lavoro, e da quel punto di lavoro dipendono il valore di $g_m$ e quello di $r_o$. Il drain è collegato a un generatore di tensione costante, quindi le sue perturbazioni sono nulle ed è collegato a massa anch'esso; il gate è collegato a massa attraverso il generatore $v_{in}$; $R_L$ va dal source a massa. Si nota subito che $r_o$ è in parallelo a $R_L$, e che la tensione d'uscita $v_o$ è presente sia sulla resistenza sia sul generatore comandato.
+
+\subsection{Il guadagno}
+
+Per il primo conto conviene, dal punto di vista didattico, assumere $r_o = \infty$. La tensione di comando è la differenza tra il potenziale del gate e quello del source:
+\begin{equation}
+  v_{gs} = v_{in} - v_o .
+\end{equation}
+Tutta la corrente del generatore comandato scorre in $R_L$, e i versi sono tali che il segno resta positivo:
+\begin{equation}
+  v_o = R_L\, i_d = g_m R_L\, v_{gs} .
+\end{equation}
+Sostituendo la seconda nella prima, $v_{gs}$ compare in entrambi i membri:
+\begin{equation}
+  v_{gs} = v_{in} - g_m R_L\, v_{gs}
+  \quad\Longrightarrow\quad
+  v_{gs}\,(1 + g_m R_L) = v_{in} ,
+\end{equation}
+e la tensione d'uscita è
+\begin{equation}
+  v_o = \frac{g_m R_L}{1 + g_m R_L}\, v_{in} .
+  \label{l1125:eq:av-dc}
+\end{equation}
+Il fattore $g_m R_L$ compare sia al numeratore sia al denominatore. Se la resistenza d'uscita non è abbastanza grande da poter essere trascurata, si vede facilmente come cambia il risultato: $r_o$ è in parallelo a $R_L$ e l'unico generatore nel circuito d'uscita è $g_m v_{gs}$, quindi nella~\eqref{l1125:eq:av-dc} basta sostituire $R_L$ con $R_L \pll r_o$. La dimostrazione completa si può rifare tenendo $r_o$ fin dall'inizio, ma le espressioni diventano più pesanti.
+
+\begin{risultato}[Guadagno del drain comune]
+  \begin{equation}
+    A_v = \frac{v_o}{v_{in}} = \frac{g_m R_L}{1 + g_m R_L} \quad (r_o = \infty),
+    \qquad
+    A_v = \frac{g_m (R_L \pll r_o)}{1 + g_m (R_L \pll r_o)} .
+    \label{l1125:eq:av-dc-ro}
+  \end{equation}
+\end{risultato}
+
+\begin{esame}
+  È una delle poche formule di questo corso che vanno ricordate a memoria. All'esame chi prova a ricavarla spesso sbaglia qualche passaggio e si perde nei conti: il professore ha visto molti compiti andare così.
+\end{esame}
+
+\subsection{Il significato: un buffer a guadagno unitario}
+
+Il professore ha richiamato la caratteristica per grandi segnali di questo circuito (figura~\ref{l1125:fig:dc-caratteristica}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=9cm, height=6cm, axis lines=left, xmin=0, xmax=6.3, ymin=0, ymax=5.2,
+        xtick={1.5}, xticklabels={$V_t$}, ytick=\empty,
+        xlabel={$v_{IN}$}, ylabel={$v_O$},
+        xlabel style={at={(1,0)}, anchor=west},
+        ylabel style={rotate=-90, at={(0,1)}, anchor=south}, clip=false]
+      \addplot[thin, dashed, gray, domain=0:5.2] {x};
+      \addplot[thin, black, domain=1.5:6.2] {x-1.5};
+      \addplot[thick, blu, domain=1.5:6.2, samples=100]
+        {((-1/sqrt(10) + sqrt(0.1 + 4*(x-1.5)))/2)^2};
+      \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (axis cs:5.6,4.1) -- (axis cs:5.6,3.47);
+      \node[font=\small, anchor=west] at (axis cs:5.65,3.8) {$\sqrt{I_D/k}$};
+      \node[font=\scriptsize, gray, anchor=south east] at (axis cs:5.2,5.2) {bisettrice};
+      \node[font=\scriptsize, anchor=south east] at (axis cs:4.2,2.8) {$v_{IN}-V_t$};
+    \end{axis}
+    \legenda{\voce{thick, blu}{$v_O$ (uscita)}\quad \voce{thin, black}{retta $v_{IN}-V_t$}\quad \voce{thin, dashed, gray}{bisettrice}}
+  \end{tikzpicture}
+  \caption{Caratteristica per grandi segnali del drain comune (in blu, calcolata con $R_L k = \SI{10}{\per\volt}$ e $V_t = \SI{1.5}{V}$, i valori dell'esempio della sezione~\ref{l1125:sec:esempio}). La curva corre quasi parallela alla bisettrice, staccandosi dalla retta $v_{IN}-V_t$ di $\sqrt{I_D/k}$.}
+  \label{l1125:fig:dc-caratteristica}
+\end{figure}
+
+Finché la tensione di gate non raggiunge $V_t$ il transistor non conduce e l'uscita è nulla; poi la tensione d'uscita sale con un andamento quasi parallelo alla bisettrice, con una leggera tendenza a divergere da essa. In saturazione, infatti, $V_{GS} = V_t + \sqrt{I_D/k}$, e quindi
+\begin{equation}
+  v_O = v_{IN} - V_t - \sqrt{\frac{I_D}{k}} :
+  \label{l1125:eq:dc-grandi}
+\end{equation}
+la distanza dalla retta $v_{IN} - V_t$ cresce come la radice della corrente. Fissare il punto di lavoro con $V_{G0}$ e applicare il piccolo segnale $v_{in}$ significa muoversi in un intorno di un punto di questa curva.
+
+\begin{nota}[il richiamo]
+  La caratteristica era stata ricavata nella sezione~\ref{l1111:sec:rs} (figura~\ref{l1111:fig:rs}), con $R_S$ al posto di $R_L$, insieme all'equazione che dà il punto di lavoro.
+\end{nota}
+
+Il risultato~\eqref{l1125:eq:av-dc} dice che il guadagno differisce da uno di una piccola quantità. Lo si vede meglio scrivendolo come
+\begin{equation}
+  A_v = \frac{1}{1 + \dfrac{1}{g_m R_L}} .
+  \label{l1125:eq:av-dc-1}
+\end{equation}
+Il guadagno è sostanzialmente unitario, se non fosse per il termine $1/(g_m R_L)$, e il prodotto $g_m R_L$ si tende normalmente a farlo grande: nel limite $g_m R_L \to \infty$ il guadagno di tensione vale esattamente uno. Ricordando che
+\begin{equation}
+  g_m = 2k\,(V_{GS}-V_t) = 2\sqrt{k I_D} ,
+\end{equation}
+il termine correttivo diventa
+\begin{equation}
+  \frac{1}{g_m R_L} = \frac{1}{2\sqrt{k I_D}\,R_L} ,
+\end{equation}
+che somiglia molto allo scarto $\sqrt{I_D/k}$ della~\eqref{l1125:eq:dc-grandi}. Non è uguale, ha osservato il professore, perché uno è la derivata dell'altro; in ogni caso la deviazione dall'unità è piccola, e tanto più piccola quanto più è grande $g_m R_L$.
+
+\begin{nota}[perché è una derivata]
+  Il legame è esatto. Derivando la~\eqref{l1125:eq:dc-grandi} rispetto a $I_D$ si trova $\tfrac{d}{dI_D}\sqrt{I_D/k} = 1/(2\sqrt{k I_D}) = 1/g_m$. Poiché $I_D = v_O/R_L$, differenziando la~\eqref{l1125:eq:dc-grandi} si ha $dv_O = dv_{IN} - dv_O/(g_m R_L)$, cioè
+  \[
+    \frac{dv_O}{dv_{IN}} = \frac{1}{1 + \dfrac{1}{g_m R_L}} ,
+  \]
+  che è la~\eqref{l1125:eq:av-dc-1}: il guadagno per piccoli segnali è la pendenza della caratteristica di figura~\ref{l1125:fig:dc-caratteristica} nel punto di lavoro.
+\end{nota}
+
+Questo circuito si può quindi usare come buffer a guadagno unitario: è un inseguitore, la cui uscita segue l'ingresso. Non è esattamente ciò che si ottiene prendendo un operazionale e controreazionandolo come inseguitore, dove il guadagno è unitario, almeno idealmente; ma è la migliore approssimazione che si riesce a fare con un solo transistor.
+
+\begin{osservazione}[a che cosa serve un buffer]
+  Un circuito che guadagna uno sembra inutile. Il suo pregio sta nelle impedenze. Se le variazioni sono abbastanza lente da non far scorrere corrente apprezzabile nelle capacità del gate, e al limite in continua, l'impedenza d'ingresso è infinita. Anche se il generatore di segnale avesse una resistenza in serie non trascurabile, in quella resistenza non scorrerebbe corrente, e la tensione d'uscita non ne risentirebbe. Dal lato dell'uscita, il circuito impone una variazione della tensione d'uscita uguale alla variazione di quella d'ingresso e si comporta come un generatore di tensione: è un circuito a bassa impedenza d'uscita.
+\end{osservazione}
+
+\subsection{L'impedenza d'uscita}
+
+Per dimostrare che l'impedenza d'uscita è bassa si mette il circuito ``dentro una scatoletta'', si spegne il generatore d'ingresso, si toglie $R_L$ e si applica all'uscita un generatore di prova, guardando la corrente che fa scorrere (figura~\ref{l1125:fig:dc-zout}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (0,3.6) -- (0,0);
+    \draw (0,3.6) -- (1.6,3.6) node[ocirc]{} node[above]{$G$};
+    \draw (2.8,3.6) -- (6.0,3.6) node[above]{$D$};
+    \draw (3.4,3.6) to[cI, l_=$g_m v_{gs}$] (3.4,1.8);
+    \draw (5.0,3.6) to[R, l=$r_o$] (5.0,1.8);
+    \draw (2.8,1.8) node[left]{$S$} -- (5.0,1.8);
+    \draw (6.0,3.6) -- (6.0,0);
+    \draw (4.2,1.8) to[V, l_=$v_p$, i<^=$i_p$] (4.2,0);
+    \draw (0,0) -- (6.0,0);
+    \fill (3.4,1.8) circle (1.4pt) (4.2,1.8) circle (1.4pt) (5.0,1.8) circle (1.4pt);
+  \end{circuitikz}
+  \caption{Calcolo dell'impedenza d'uscita del drain comune: ingresso cortocircuitato, carico rimosso, generatore di prova $v_p$ sul source.}
+  \label{l1125:fig:dc-zout}
+\end{figure}
+
+Il professore si è limitato a dire che si dimostra facilmente che questa impedenza è piuttosto bassa.
+
+\begin{nota}[il conto]
+  Con il gate a massa, $v_{gs} = -v_p$. Al nodo di source entrano la corrente di prova $i_p$ e la corrente $g_m v_{gs}$ del generatore comandato, ed esce attraverso $r_o$ la corrente $v_p/r_o$:
+  \begin{equation}
+    i_p - g_m v_p = \frac{v_p}{r_o}
+    \quad\Longrightarrow\quad
+    Z_o = \frac{v_p}{i_p} = \frac{1}{g_m + 1/r_o} = \frac{1}{g_m} \pll r_o \simeq \frac{1}{g_m} .
+    \label{l1125:eq:zout-dc}
+  \end{equation}
+  Con i valori dell'esempio che segue, $1/g_m$ vale \SI{1}{k\ohm} nel primo caso e \SI{625}{\ohm} nel secondo. È lo stesso meccanismo della controreazione con prelievo di tensione (sezione~\ref{l1125:sec:impedenze}). La tensione d'uscita è riportata per intero all'ingresso, perché $v_{gs} = v_{in} - v_o$, e l'impedenza scende.
+\end{nota}
+
+\subsection{Un esempio numerico}\label{l1125:sec:esempio}
+
+\begin{esempio}[inseguitore con $R_L = \SI{5}{k\ohm}$]\label{l1125:es:inseguitore}
+  Si consideri il circuito di figura~\ref{l1125:fig:dc-circuito}\,(a) con
+  \[
+    V_{DD} = \SI{5}{V}, \quad k = \SI{2}{mA/V^2}, \quad V_t = \SI{1.5}{V}, \quad V_{G0} = \SI{2.5}{V}, \quad R_L = \SI{5}{k\ohm} .
+  \]
+  \textbf{Punto di lavoro.} La maglia di gate dà $V_{G0} = V_{GS} + R_L I_D$, con $I_D = k\Vov^2$. Come nella sezione~\ref{l1111:sec:rs}, si ottiene un'equazione di secondo grado in $V_{GS}-V_t$, la cui soluzione positiva è
+  \begin{equation}
+    V_{GS} - V_t = \frac{-1 + \sqrt{1 + 4R_L k\,(V_{G0}-V_t)}}{2R_L k}
+    = \frac{-1 + \sqrt{1 + 4\cdot 10\cdot 1}}{2\cdot 10} \approx \SI{0.25}{V},
+    \label{l1125:eq:es-vov}
+  \end{equation}
+  con $R_L k = \SI{5}{k\ohm}\cdot\SI{2}{mA/V^2} = \SI{10}{\per\volt}$. Il valore è arrotondato, come a lezione, per lavorare con numeri semplici. Ne seguono
+  \[
+    g_m = 2k\,(V_{GS}-V_t) = \SI{1}{mS}, \qquad
+    I_D = k\,(V_{GS}-V_t)^2 = \SI{2}{mA/V^2}\cdot(\SI{0.25}{V})^2 = \SI{0.125}{mA},
+  \]
+  e la tensione di polarizzazione dell'uscita è $V_O = R_L I_D = \SI{5}{k\ohm}\cdot\SI{0.125}{mA} = \SI{0.625}{V}$. Allora $V_{DS} = \SI{5}{V} - \SI{0.625}{V} = \SI{4.375}{V}$, ben maggiore di $V_{GS}-V_t$: il transistor è in saturazione.
+
+  \medskip
+  \textbf{Guadagno.} Dalla~\eqref{l1125:eq:av-dc},
+  \[
+    A_v = \frac{g_m R_L}{1 + g_m R_L} = \frac{\SI{1}{mS}\cdot\SI{5}{k\ohm}}{1 + \SI{1}{mS}\cdot\SI{5}{k\ohm}} = \frac{5}{6} \approx 0{,}83 .
+  \]
+  \medskip
+  Non è uno, perché si è scelta una $R_L$ non troppo grande e anche $g_m$ è piccola: con $g_m R_L = 5$ non ci si poteva aspettare molto di più.
+
+  \medskip
+  \textbf{Un punto di lavoro diverso.} Per avvicinarsi a uno si può alzare $V_{G0}$. Con $V_{G0} = \SI{3.5}{V}$ si ha $V_{G0} - V_t = \SI{2}{V}$ e
+  \[
+    V_{GS} - V_t = \frac{-1 + \sqrt{1 + 4\cdot10\cdot2}}{2\cdot10} = \frac{-1+9}{20} = \SI{0.4}{V},
+  \]
+  quindi $g_m = 2\cdot\SI{2}{mA/V^2}\cdot\SI{0.4}{V} = \SI{1.6}{mS}$, $g_m R_L = 8$ e
+  \[
+    A_v = \frac{\SI{1.6}{mS}\cdot\SI{5}{k\ohm}}{1 + 8} = \frac{8}{9} \approx 0{,}89 .
+  \]
+  Il transistor resta in saturazione, e il guadagno è migliorato rispetto a $5/6$, anche se non di molto.
+\end{esempio}
+
+\begin{correzione}
+  Negli appunti il secondo caso riporta $g_m = 2\cdot0{,}4\cdot2 = \SI{3.2}{mS}$ e poi ``16\,m${}\cdot{}$5\,k'': il prodotto vale \SI{1.6}{mS}, come detto anche a lezione, ed è proprio con questo valore che $g_m R_L = 8$ e il guadagno risulta $8/9$. Gli appunti indicano poi $V_{DD} = \SI{3}{V}$, ma il calcolo di $V_{DS}$, negli appunti come nella registrazione, usa \SI{5}{V}; qui si è assunto $V_{DD} = \SI{5}{V}$. Con \SI{3}{V} il transistor sarebbe comunque in saturazione in entrambi i casi.
+\end{correzione}
+
+\begin{nota}[i valori esatti]
+  Senza arrotondare, $\sqrt{41} = 6{,}40$ e la~\eqref{l1125:eq:es-vov} dà $V_{GS}-V_t = \SI{0.270}{V}$. Ne seguono $g_m = \SI{1.08}{mS}$, $I_D = \SI{0.146}{mA}$, $V_O = \SI{0.730}{V}$, $V_{DS} = \SI{4.27}{V}$ e $A_v = 0{,}84$. L'arrotondamento a \SI{0.25}{V} non cambia le conclusioni, ma non è innocuo: con quel valore la maglia di gate non si chiude, perché $\SI{1.5}{V} + \SI{0.25}{V} + \SI{0.625}{V}$ fa \SI{2.375}{V} invece di \SI{2.5}{V}. Nel secondo caso il conto è esatto, e il punto di lavoro completo è $I_D = \SI{0.32}{mA}$, $V_O = \SI{1.6}{V}$, $V_{DS} = \SI{3.4}{V}$.
+\end{nota}
+
+Cambiando il punto di lavoro si migliora l'approssimazione, e sarebbe efficace anche aumentare la resistenza di carico: in entrambi i modi il guadagno tende asintoticamente a uno senza raggiungerlo. Il buffer si usa per avere un guadagno circa unitario, una bassa impedenza d'uscita e un'elevata impedenza d'ingresso. Un guadagno di $5/6$ o di $8/9$ non cambia l'ordine di grandezza del segnale, come invece fa un source comune con guadagno dieci; il segnale d'uscita resta molto simile a quello d'ingresso, e il fattore poco minore di uno si mette in conto, se serve, nel guadagno degli stadi successivi.
+
+\section{Il source comune con resistenza di source}
+\label{l1126:sec:degenerato}
+
+\subsection{Il circuito e il risultato}
+
+Il drain comune ha un guadagno quasi uguale a uno qualunque sia $g_m$, perché la tensione del source torna nella maglia d'ingresso. Il source comune ha invece un guadagno grande, ma proporzionale a $g_m$. Per unire le due qualità si modifica il source comune, inserendo tra il source e la massa una resistenza $R_S$ (figura~\ref{l1126:fig:circuito}\,(a)).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (3.6,2.2) node[nmos](M){};
+      \draw (M.D) to[R, l_=$R_D$] (M.D |- 0,4.6) coordinate(top);
+      \draw (top) -- (0,4.6) to[V, l_=$V_{DD}$] (0,0);
+      \draw (M.S) to[R, l=$R_S$] (M.S |- 0,0) coordinate(bot);
+      \draw (0,0) -- (bot);
+      \draw (M.G) -- ++(-0.6,0) coordinate(g);
+      \draw (g) to[V, l_=$v_{in}$] ++(0,-1.0) to[V, l_=$V_{G0}$] (g |- 0,0);
+      \draw (M.D) ++(0,0.35) coordinate(d);
+      \draw (d) -- ++(0.9,0) node[ocirc]{} node[right]{$v_O$};
+      \draw (M.S) -- ++(0.9,0) node[ocirc]{};
+      \fill (d) circle (1.4pt) (M.S) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Circuito.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.56\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,3.6) to[V, l_=$v_{in}$] (0,0);
+      \draw (0,3.6) -- (1.8,3.6) node[ocirc](G){} node[above]{$G$};
+      \draw (1.8,1.8) node[ocirc]{} -- (3.6,1.8);
+      \draw (1.8,3.6) to[open, v^=$v_{gs}$] (1.8,1.8);
+      \draw (3.0,3.6) -- (6.0,3.6) node[above]{$D$};
+      \draw (3.6,3.6) to[cI, l=$g_m v_{gs}$] (3.6,1.8);
+      \node[below left] at (3.6,1.8) {$S$};
+      \draw (3.6,1.8) to[R, l_=$R_S$, v^=$v_s$] (3.6,0);
+      \draw (6.0,3.6) to[R, l_=$R_D$, v^=$v_o$] (6.0,0);
+      \draw (0,0) -- (6.0,0);
+      \fill (3.6,1.8) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Circuito per piccoli segnali ($r_o = \infty$).}
+  \end{subfigure}
+  \caption{Source comune con resistenza di source. Nel circuito per piccoli segnali il source va a massa attraverso $R_S$, il drain attraverso $R_D$ e il generatore $V_{DD}$, che per le variazioni è un cortocircuito; l'uscita $v_o$ è presa tra drain e massa. Il morsetto sul source è quello da cui si prenderebbe l'uscita di un inseguitore.}
+  \label{l1126:fig:circuito}
+\end{figure}
+
+Lo schema ha due morsetti, uno sul drain e uno sul source: prendendo l'uscita sul source si usa il circuito come l'inseguitore della sezione precedente, mentre qui interessa l'uscita $v_O$ sul drain. Il professore ha anticipato subito il risultato: questo circuito ha un guadagno di tensione molto più stabile di quello che ci si può aspettare da un source comune semplice, e il guadagno, cioè il rapporto tra le variazioni della tensione d'uscita e le variazioni della tensione d'ingresso, è dell'ordine di
+\begin{equation}
+  A_v = \frac{v_o}{v_{in}} \simeq -\frac{R_D}{R_S} .
+  \label{l1126:eq:av-approx}
+\end{equation}
+In realtà il guadagno è sempre un po' inferiore, per colpa di un fattore di correzione che si ricaverà tra poco; ma il cuore del comportamento sta nella~\eqref{l1126:eq:av-approx}.
+
+\begin{esame}
+  Se all'esame capita questo circuito, la formula completa, che si dimostra con un po' di lavoro, è molto apprezzata; una risposta come la~\eqref{l1126:eq:av-approx} è comunque accettabile, perché dal punto di vista applicativo è quella che conta.
+\end{esame}
+
+\subsection{L'analisi per piccoli segnali}
+
+Si suppone di aver già studiato il circuito per grandi segnali e di conoscere il punto di lavoro, cioè $I_{D0}$ e $V_{GS0}$. Da questi valori si ricavano i parametri del modello, $g_m$ e $r_o$. A questo punto si prende il modello a $\pi$ del transistor e lo si inserisce nel circuito, facendo attenzione a mantenere corrette le connessioni (figura~\ref{l1126:fig:circuito}\,(b)): il source è collegato a massa tramite $R_S$, il drain tramite $R_D$ e il generatore $V_{DD}$, che è una tensione costante e per i piccoli segnali è morto. Il generatore comandato impone la corrente $g_m v_{gs}$, e l'uscita è prelevata tra il drain e la massa, ai capi di $R_D$. L'analisi si fa prima senza la resistenza d'uscita del transistor; la si aggiunge nella sezione~\ref{l1126:sec:ro}.
+
+Il primo passo è stabilire quanto vale $v_{gs}$. La maglia d'ingresso è la stessa del drain comune, con $R_S$ al posto di $R_L$; poi c'è la resistenza $R_D$, che fa il suo lavoro, ma la maglia d'ingresso non cambia. In $R_S$ scorre solo la corrente del generatore comandato, perché il gate non assorbe corrente, quindi
+\begin{equation}
+  v_s = R_S\, i_d = R_S\, g_m v_{gs} ,
+\end{equation}
+e
+\begin{equation}
+  v_{gs} = v_{in} - v_s = v_{in} - g_m R_S\, v_{gs}
+  \quad\Longrightarrow\quad
+  v_{gs} = \frac{v_{in}}{1 + g_m R_S} .
+  \label{l1126:eq:vgs}
+\end{equation}
+La relazione è esattamente quella del drain comune. Lì si cercava il guadagno verso il source, che era la tensione d'uscita, e il risultato era circa uno. Qui si cerca $v_o$ sul drain. Nella maglia d'uscita scorre solo la corrente $g_m v_{gs}$, e il segno è negativo perché questa corrente esce dal nodo di drain e risale $R_D$ dalla massa:
+\begin{equation}
+  v_o = -g_m v_{gs}\, R_D = -\frac{g_m R_D}{1 + g_m R_S}\, v_{in} .
+  \label{l1126:eq:vo}
+\end{equation}
+
+\begin{risultato}[Guadagno del source comune con resistenza di source, $r_o = \infty$]
+  \begin{equation}
+    A_v = \frac{v_o}{v_{in}} = -\frac{g_m R_D}{1 + g_m R_S}
+    \;\simeq\; -\frac{R_D}{R_S}
+    \qquad \text{se } g_m R_S \gg 1 .
+    \label{l1126:eq:av}
+  \end{equation}
+\end{risultato}
+
+È ciò che si voleva dimostrare. Il termine $1 + g_m R_S$ è lo stesso che nell'inseguitore teneva il guadagno un po' sotto l'unità; qui produce un guadagno leggermente inferiore al rapporto $R_D/R_S$, che è il valore che si vorrebbe ottenere.
+
+\subsection{Perché aggiungere una resistenza}
+
+Confrontiamo la~\eqref{l1126:eq:av} con il guadagno del source comune senza $R_S$ (figura~\ref{l1126:fig:sc-semplice}), che vale $A_v = -g_m R_D$ (equazione~\eqref{l23:eq:av-senza-ro}).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{circuitikz}[scale=0.85, transform shape]
+    \draw (3.6,1.6) node[nmos](M){};
+    \draw (M.D) to[R, l_=$R_D$] (M.D |- 0,4.0) coordinate(top);
+    \draw (top) -- (-1.2,4.0) to[V, l_=$V_{DD}$] (-1.2,0) -- (M.S |- 0,0) -- (M.S);
+    \draw (M.G) -- ++(-0.6,0) coordinate(g);
+    \draw (g) to[V, l_={$V_{GS0}+v_{gs}$}] (g |- 0,0);
+  \end{circuitikz}
+  \caption{Source comune semplice: il guadagno $-g_m R_D$ dipende da $g_m = 2k\,(V_{GS0}-V_t)$.}
+  \label{l1126:fig:sc-semplice}
+\end{figure}
+
+Nessuno vieta di ottenere un guadagno 3 scegliendo $g_m = \SI{1}{mS}$ e $R_D = \SI{3}{k\ohm}$.
+
+\begin{professore}
+  Perché devo impegnarmi a mettere una resistenza $R_D$ da \SI{3}{k\ohm} e una $R_S$ da \SI{1}{k\ohm} per ottenere lo stesso risultato, per di più affetto da questa piccola perturbazione dovuta a $g_m$? Perché sono così masochista da aggiungere un'altra resistenza?
+\end{professore}
+
+La risposta sta nell'espressione di $g_m$:
+\begin{equation}
+  g_m = 2k\,(V_{GS0} - V_t) .
+\end{equation}
+$V_{GS0}$ è il valore con cui si polarizza il transistor, e lo si conosce. $k$ è invece una costante tecnologica: le aziende serie tengono una statistica di produzione molto stretta, ma se dichiarano che $k$ vale uno, va bene se vale uno a meno del \SI{10}{\percent}, e se va male non c'è limite. Ancora peggio va con $V_t$: nelle specifiche di qualunque transistor il valore tipico della tensione di soglia è accompagnato da un minimo e da un massimo molto lontani tra loro. Né serve misurare $V_t$ sul singolo transistor e progettare l'amplificatore su quel valore, perché $V_t$ dipende dalla temperatura: la si misura a transistor freddo, poi il transistor comincia a lavorare, si scalda di una decina di gradi e tutto cambia; quando smette di lavorare si raffredda, e cambia di nuovo. La relazione $A_v = -g_m R_D$ non permette quindi di progettare un guadagno di valore preciso.
+
+Se invece si riesce a fare in modo che il guadagno sia descritto dalla~\eqref{l1126:eq:av-approx}, esso dipende dal rapporto tra due resistori, e i resistori si ottengono con grande precisione. Sono pezzi di materiale lavorati meccanicamente fino a ottenere la resistenza voluta (la rifinitura si fa con il laser), e con la precisione che si vuole: spendendo un euro invece di un centesimo si compra un resistore molto preciso. Se poi i due resistori sono fatti dallo stesso costruttore con lo stesso materiale, una variazione di temperatura sposta entrambe le resistenze nella stessa direzione, e il loro rapporto resta stabile.
+
+Il transistor resta indispensabile, ma la specifica di un guadagno esattamente determinato si trasforma nella specifica di un guadagno $g_m R_S$ grande: se si ottiene una $g_m$ elevata e si sceglie una $R_S$ adeguata, l'unità diventa trascurabile rispetto a $g_m R_S$, e l'amplificatore ha solo una piccola correzione rispetto al valore $-R_D/R_S$. Questa correzione, poi, è più o meno prevedibile, perché anche se $g_m R_S$ si sposta verso l'alto o verso il basso, le sue variazioni pesano poco sul risultato.
+
+Cedere un po' di guadagno in cambio di precisione è una tecnica generale, e il capitolo~\ref{cap:controreazione} mostra che questo circuito ne è un caso particolare (sezione~\ref{l1126:sec:lettura}).
+
+\subsection{Il modello di Thévenin del transistor}
+\label{l1125:sec:thevenin}
+
+Resta da vedere che cosa cambia con la resistenza d'uscita, che ora non è più in parallelo al carico, perché il suo terminale in basso è sul source. Conviene prima procurarsi un secondo modello del transistor. Quello usato finora rappresenta l'uscita con un generatore di corrente $g_m v_{gs}$ in parallelo alla resistenza $r_o$, cioè con un equivalente di Norton. Si può usare anche l'equivalente di Thévenin, in cui gate e source restano come sono, mentre tra drain e source si mette un generatore di tensione comandato $\mu v_{gs}$ in serie a $r_o$ (figura~\ref{l1125:fig:thevenin}).
+
+\begin{figure}[!ht]\stile{1125}
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[left]{$G$};
+      \draw (0,0) node[ocirc]{} node[left]{$S$} -- (5,0);
+      \draw (1.6,2.4) to[cI, l_=$g_m v_{gs}$] (1.6,0);
+      \draw (1.6,2.4) -- (5,2.4);
+      \draw (3.2,2.4) to[R, l=$r_o$] (3.2,0);
+      \draw (5,2.4) to[R, l=$R_L$, i>^=$i_L$] (5,0);
+      \node[above] at (1.6,2.4) {$D$};
+    \end{circuitikz}
+    \caption{Norton.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.85, transform shape]
+      \draw (0,2.4) node[ocirc]{} node[left]{$G$};
+      \draw (0,0) node[ocirc]{} node[left]{$S$} -- (5,0);
+      \draw (1.6,0) to[cV, l=$\mu v_{gs}$] (1.6,2.4);
+      \draw (1.6,2.4) to[R, l=$r_o$] (4.0,2.4) -- (5,2.4);
+      \draw (5,2.4) to[R, l=$R_L$, i>^=$i_L$] (5,0);
+      \node[above] at (4.6,2.4) {$D$};
+    \end{circuitikz}
+    \caption{Thévenin.}
+  \end{subfigure}
+  \caption{Equivalenti di Norton e di Thévenin del transistor per piccoli segnali, chiusi sulla stessa resistenza di carico $R_L$. Nel modello di Thévenin il generatore ha il negativo dal lato del drain.}
+  \label{l1125:fig:thevenin}
+\end{figure}
+
+Resta da trovare $\mu$.
+
+Per farlo si chiudono i due modelli sulla stessa resistenza di carico $R_L$. Se i due circuiti sono equivalenti, rappresentano allo stesso modo il transistor, quindi la corrente $i_L$ nel carico e la tensione d'uscita devono essere uguali. Nel modello di Thévenin la tensione su $R_L$ si ottiene con il partitore resistivo; in quello di Norton è la corrente del generatore per il parallelo delle due resistenze. In entrambi i casi la tensione è negativa:
+\begin{equation}
+  -\mu v_{gs}\,\frac{R_L}{R_L + r_o} = -g_m v_{gs}\,\frac{r_o R_L}{R_L + r_o}
+  \quad\Longrightarrow\quad
+  \mu = g_m r_o .
+  \label{l1125:eq:mu}
+\end{equation}
+
+\begin{risultato}[Equivalente di Thévenin]
+  Il transistor per piccoli segnali si può rappresentare, tra drain e source, con un generatore di tensione $\mu v_{gs}$ in serie a $r_o$, con $\mu = g_m r_o$. Il prodotto $g_m r_o$ è lo stesso che limita il guadagno massimo di un singolo transistor (equazione~\eqref{l23:eq:av-max}).
+\end{risultato}
+
+Avere entrambe le rappresentazioni è comodo: a seconda del tipo di connessione può convenire l'una o l'altra, e in una serie di applicazioni descrivere il transistor con un generatore di tensione semplifica il circuito.
+
+\subsection{L'effetto della resistenza d'uscita}
+\label{l1126:sec:ro}
+
+Si aggiunge ora la resistenza d'uscita $r_o$ del transistor, in parallelo al generatore comandato (figura~\ref{l1126:fig:ro}\,(a)).
+
+\begin{figure}[!ht]\stile{1126}
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,3.6) to[V, l_=$v_{in}$] (0,0);
+      \draw (0,3.6) -- (1.6,3.6) node[ocirc]{} node[above]{$G$};
+      \draw (2.6,3.6) -- (6.4,3.6) node[above]{$D$};
+      \draw (3.2,3.6) to[cI, l_=$g_m v_{gs}$] (3.2,1.8);
+      \draw (4.6,3.6) to[R, l=$r_o$] (4.6,1.8);
+      \draw (2.6,1.8) node[left]{$S$} -- (4.6,1.8);
+      \draw (3.9,1.8) to[R, l_=$R_S$] (3.9,0);
+      \draw (6.4,3.6) to[R, l_=$R_D$, v^=$v_o$] (6.4,0);
+      \draw (0,0) -- (6.4,0);
+      \fill (3.2,1.8) circle (1.4pt) (3.9,1.8) circle (1.4pt) (4.6,1.8) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Modello a $\pi$ (Norton).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{circuitikz}[scale=0.8, transform shape]
+      \draw (0,3.6) to[V, l_=$v_{in}$] (0,0);
+      \draw (0,3.6) -- (1.6,3.6) node[ocirc]{} node[above]{$G$};
+      \draw (3.0,1.6) node[left]{$S$} to[cV, l=$\mu v_{gs}$] (3.0,3.6);
+      \draw (3.0,3.6) to[R, l=$r_o$] (5.2,3.6) -- (6.0,3.6) node[above]{$D$};
+      \draw (3.0,1.6) to[R, l_=$R_S$] (3.0,0);
+      \draw (6.0,3.6) to[R, l_=$R_D$, v^=$v_o$] (6.0,0);
+      \draw (0,0) -- (6.0,0);
+      \fill (3.0,1.6) circle (1.4pt);
+    \end{circuitikz}
+    \caption{Modello di Thévenin, $\mu = g_m r_o$.}
+  \end{subfigure}
+  \caption{Il source comune con resistenza di source tenendo conto di $r_o$. Con il modello di Thévenin il circuito d'uscita diventa un'unica maglia con $\mu v_{gs}$, $r_o$, $R_D$ e $R_S$ in serie.}
+  \label{l1126:fig:ro}
+\end{figure}
+
+Non è un circuito che possa mettere in difficoltà un elettrotecnico, ha osservato il professore, ma è meno semplice di quello che si ottiene usando il modello di Thévenin al posto del modello a $\pi$ (figura~\ref{l1126:fig:ro}\,(b)). È per situazioni come questa che si è sviluppato anche il secondo modello: con il generatore di tensione $\mu v_{gs}$ in serie a $r_o$ si scrive direttamente l'equazione della maglia d'uscita.
+
+Il generatore $\mu v_{gs}$ fa scorrere nella maglia una corrente che attraversa $r_o$, $R_D$ e $R_S$ in serie; la tensione su $R_D$ si ottiene con il partitore, e il segno è di nuovo negativo, come nella~\eqref{l1125:eq:mu}:
+\begin{equation}
+  v_o = -\mu v_{gs}\,\frac{R_D}{R_D + R_S + r_o}
+      = -g_m v_{gs}\,\frac{r_o R_D}{R_D + R_S + r_o} ,
+  \label{l1126:eq:vo-ro}
+\end{equation}
+dove si è usato $\mu = g_m r_o$. Ritorna il termine $g_m v_{gs}$, e accanto compare il fattore $r_o R_D/(R_D + R_S + r_o)$, che il professore ha descritto come una specie di parallelo: se $R_S$ andasse a zero diventerebbe proprio $r_o \pll R_D$, come già si sapeva, perché in assenza di $R_S$ la resistenza d'uscita e quella di carico sono in parallelo (equazione~\eqref{l23:eq:av-con-ro}).
+
+Per avere il guadagno manca ancora il legame tra $v_{gs}$ e l'ingresso. Il professore ha riutilizzato la~\eqref{l1126:eq:vgs}, che è stata ricavata all'inizio, e ha scritto il guadagno come prodotto di due rapporti:
+\begin{equation}
+  \frac{v_o}{v_{in}} = \frac{v_o}{v_{gs}}\cdot\frac{v_{gs}}{v_{in}}
+  = -g_m\,\frac{r_o R_D}{R_D + R_S + r_o}\cdot\frac{1}{1 + g_m R_S}
+  = -\frac{g_m R_D}{1 + g_m R_S}\cdot\frac{r_o}{R_D + R_S + r_o} .
+  \label{l1126:eq:av-ro}
+\end{equation}
+Ritorna il termine $-g_m R_D/(1 + g_m R_S)$, che descrive il guadagno di questo stadio, moltiplicato per un fattore di correzione $r_o/(R_D + R_S + r_o)$. Quando $r_o$ è molto grande il fattore tende a uno, e si ritrova la~\eqref{l1126:eq:av}, che vale per $r_o$ infinita; se invece $r_o$ non è molto più grande di $R_D + R_S$, come nell'esempio che segue, ci si discosta sensibilmente dal risultato senza $r_o$.
+
+\begin{nota}[la~\eqref{l1126:eq:av-ro} è un'approssimazione]
+  La~\eqref{l1126:eq:vgs} è stata ricavata quando in $R_S$ scorreva tutta la corrente $g_m v_{gs}$. Con $r_o$ non è più così: la corrente di maglia, che attraversa anche $R_S$, è $i = \mu v_{gs}/(R_D + R_S + r_o)$, e la maglia d'ingresso diventa $v_{gs} = v_{in} - R_S\, i$. Risolvendo insieme le due equazioni,
+  \begin{equation}
+    \begin{gathered}
+      i\,(R_D + R_S + r_o) = \mu\,(v_{in} - R_S\, i)
+      \quad\Longrightarrow\quad
+      i = \frac{\mu\, v_{in}}{R_D + R_S + r_o + \mu R_S} ,\\[1ex]
+      \frac{v_o}{v_{in}} = -\frac{R_D\, i}{v_{in}}
+      = -\frac{\mu R_D}{R_D + R_S + r_o + \mu R_S}
+      = -\frac{g_m r_o R_D}{r_o + R_D + R_S + g_m r_o R_S} .
+    \end{gathered}
+    \label{l1126:eq:av-esatto}
+  \end{equation}
+  Per $r_o \to \infty$ si ritrova la~\eqref{l1126:eq:av}, e per $R_S \to 0$ si ritrova $-g_m (r_o \pll R_D)$: i due casi limite coincidono con quelli della~\eqref{l1126:eq:av-ro}. In mezzo, però, la~\eqref{l1126:eq:av-ro} sottostima il modulo del guadagno, perché attribuisce a $R_S$ una controreazione più forte di quella reale (in $R_S$ scorre meno di $g_m v_{gs}$). Con i numeri dell'esempio della sezione~\ref{l1126:sec:esempio} si ottiene $-11{,}7$ invece di $-9{,}4$.
+\end{nota}
+
+\section{Un esempio numerico}
+\label{l1126:sec:esempio}
+
+\subsection{Il punto di lavoro}
+
+\begin{esempio}[source comune con resistenza di source]\label{l1126:es:numerico}
+  Si consideri il circuito di figura~\ref{l1126:fig:circuito}\,(a). Per avere un bel guadagno il professore ha scelto un $k$ sostanzioso e una tensione di Early grande ma non esagerata:
+  \[
+    V_t = \SI{2}{V}, \quad k = \SI{10}{mA/V^2}, \quad V_A = \SI{50}{V}\ \Bigl(\lambda = \tfrac{1}{V_A} = \SI{0.02}{\per\volt}\Bigr),
+  \]
+  \[
+    V_{DD} = \SI{40}{V}, \quad R_D = \SI{2}{k\ohm}, \quad R_S = \SI{100}{\ohm}, \quad V_{G0} = \SI{4}{V}.
+  \]
+  \textbf{Punto di lavoro.} Si ipotizza che il transistor sia in saturazione; i valori calcolati con questa ipotesi sono indicati con un asterisco, per ricordare che vanno verificati. La maglia di gate dà $V_{G0} = V_{GS} + R_S I_D$, con $I_D = k\Vov^2$, e come nella sezione~\ref{l1111:sec:rs} si ottiene un'equazione di secondo grado in $V_{GS} - V_t$:
+  \[
+    R_S k\,\Vov^2 + \Vov - (V_{G0} - V_t) = 0 .
+  \]
+  Con $R_S k = \SI{100}{\ohm}\cdot\SI{10}{mA/V^2} = \SI{1}{\per\volt}$ e $V_{G0} - V_t = \SI{2}{V}$, la soluzione positiva è
+  \begin{equation}
+    V_{GS}^* - V_t = \frac{-1 + \sqrt{1 + 4 R_S k\,(V_{G0} - V_t)}}{2 R_S k}
+    = \frac{-1 + \sqrt{1 + 4\cdot 1\cdot 2}}{2\cdot 1} = \SI{1}{V} .
+  \end{equation}
+  I valori sono scelti apposta perché la radice venga esatta. Ne seguono
+  \[
+    I_D^* = k\,(V_{GS} - V_t)^2 = \SI{10}{mA}, \qquad
+    g_m = 2k\,(V_{GS} - V_t) = \SI{20}{mS}.
+  \]
+  \textbf{Verifica della saturazione.} La corrente di cortocircuito, quella che scorrerebbe con il transistor ridotto a un cortocircuito, non è $V_{DD}/R_D$ ma
+  \[
+    I_{sc} = \frac{V_{DD}}{R_D + R_S} = \frac{\SI{40}{V}}{\SI{2.1}{k\ohm}} \approx \SI{20}{mA} > I_D^* .
+  \]
+  La corrente di saturazione è circa la metà della corrente di cortocircuito: si lavora al centro delle caratteristiche, tranquillamente in regione di saturazione.
+\end{esempio}
+
+\begin{osservazione}[perché \SI{40}{V}]
+  A lezione il professore era partito con un'alimentazione di \SI{20}{V}. Con quel valore $I_{sc} = \SI{20}{V}/\SI{2.1}{k\ohm} \approx \SI{9.5}{mA}$, poco meno di $I_D^*$: la retta di carico non arriva alla corrente che il transistor imporrebbe in saturazione, e l'ipotesi cade. Per questo l'alimentazione è stata raddoppiata.
+\end{osservazione}
+
+\begin{nota}[la tensione $V_{DS}$]
+  Il controllo si può fare anche direttamente sulle tensioni: $V_S = R_S I_D = \SI{1}{V}$, $V_D = V_{DD} - R_D I_D = \SI{20}{V}$, quindi $V_{DS} = \SI{19}{V}$, molto maggiore di $V_{GS} - V_t = \SI{1}{V}$.
+\end{nota}
+
+\subsection{La resistenza d'uscita}
+
+Tra i dati c'è la tensione di Early, la tensione verso la quale convergono i prolungamenti di tutte le caratteristiche (sezione~\ref{l12:sec:early}), e quindi si può stimare anche $r_o$. Dalla corrente di saturazione con l'effetto Early,
+\begin{equation}
+  I_D = k\,(V_{GS} - V_t)^2\,(1 + \lambda V_{DS})
+  \quad\Longrightarrow\quad
+  \frac{\partial I_D}{\partial V_{DS}} = \lambda k\,(V_{GS} - V_t)^2 \simeq \lambda I_D^* ,
+\end{equation}
+dove si è usata la corrente $I_D^*$ già calcolata, come nella~\eqref{l23:eq:ro}. Quindi
+\begin{equation}
+  r_o = \frac{1}{\lambda I_D} = \frac{1}{\SI{0.02}{\per\volt}\cdot\SI{10}{mA}} = \SI{5}{k\ohm} .
+\end{equation}
+Non è grandissima: la corrente di lavoro è grande e la tensione di Early non arriva al centinaio di volt. In sintesi, $g_m = \SI{20}{mS}$ e $r_o = \SI{5}{k\ohm}$.
+
+\subsection{Il guadagno}
+
+A questo punto si è a buon punto: il punto di lavoro è noto, i parametri del modello per piccoli segnali sono scritti correttamente, e resta solo da applicare la relazione giusta per il guadagno. Dalla~\eqref{l1126:eq:vo-ro},
+\[
+  \frac{v_o}{v_{gs}} = -g_m\,\frac{r_o R_D}{R_D + R_S + r_o}
+  = -\SI{20}{mS}\cdot\frac{\SI{5}{k\ohm}\cdot\SI{2}{k\ohm}}{\SI{7.1}{k\ohm}} \approx -28{,}2 ,
+\]
+e $v_{gs}/v_{in} = 1/(1 + g_m R_S) = 1/3$. Il guadagno~\eqref{l1126:eq:av-ro} vale
+\begin{equation}
+  \frac{v_o}{v_{in}} = -\frac{g_m R_D}{1 + g_m R_S}\cdot\frac{r_o}{R_D + R_S + r_o}
+  = -\frac{40}{3}\cdot\frac{5}{7{,}1} = -\frac{200}{21{,}3} \approx -9{,}4 .
+\end{equation}
+
+\begin{correzione}
+  Negli appunti $g_m$ è scritta $2k\,(V_{GS}-V_t)^2$: il quadrato non c'è, altrimenti il risultato sarebbe una corrente (\SI{20}{mA}). Il valore \SI{20}{mS} è giusto. Nel risultato finale, scritto ``$-200/21{,}1 \simeq 10$'' (e $21{,}1$ anche a lezione), il denominatore è $3\cdot 7{,}1 = 21{,}3$ e il guadagno è negativo: $\approx -9{,}4$.
+\end{correzione}
+
+Il guadagno è parecchio più basso del valore $-R_D/R_S = -20$, per due motivi. Il primo è che $R_S$ è troppo piccola: con $g_m R_S = 2$ l'unità non è affatto trascurabile, e il fattore $1 + g_m R_S$ pesa già da solo (senza $r_o$ il guadagno sarebbe $-40/3 \approx -13{,}3$). Il secondo è $r_o$, che il professore ha usato per evidenziarne l'effetto: qui vale appena due volte e mezza $R_D$.
+
+\begin{nota}[il valore esatto]
+  Con la formula esatta~\eqref{l1126:eq:av-esatto}, $\mu = g_m r_o = 100$ e
+  \[
+    \frac{v_o}{v_{in}} = -\frac{100\cdot\SI{2}{k\ohm}}{\SI{2}{k\ohm} + \SI{0.1}{k\ohm} + \SI{5}{k\ohm} + 100\cdot\SI{0.1}{k\ohm}}
+    = -\frac{200}{17{,}1} \approx -11{,}7 .
+  \]
+  Le conclusioni non cambiano: il guadagno resta lontano da $-20$, e per le stesse ragioni.
+\end{nota}
+
+\begin{esame}[Indicazione d'esame: la risposta approssimata]
+  Si è autorizzati a risolvere il circuito con l'approssimazione $-R_D/R_S$. Se si è a corto di tempo e restano altre sette domande è una buona risposta, e se avanza tempo si torna sull'esercizio. L'approssimazione si può usare solo quando $g_m R_S \gg 1$, ed è tanto più precisa quanto più $g_m R_S$ è grande.
+\end{esame}
+
+\begin{daverificare}[Da verificare: come è fatto lo scritto]
+  La registrazione è disturbata e queste indicazioni vanno confermate. Si capisce che lo scritto dura due ore, su due fogli con tre o quattro esercizi ciascuno. Nella prima ora uno studente risolve i primi quattro e il vicino gli altri quattro, poi i fogli vengono scambiati; gli stessi esercizi tornano con numeri diversi. Il professore ha accennato anche a un transistor che con certi numeri può non trovarsi in saturazione, ma il seguito non è comprensibile. Lo stesso vale per il punteggio della risposta approssimata: si sentono i numeri 8 e 7, riferiti alla risposta completa e a quella approssimata, senza che il rapporto sia certo.
+\end{daverificare}
