@@ -1,8 +1,10 @@
 % Lezione del 29 ottobre 2026. Ricavato da Archivio_versioni_singole/Lezione del 4 novembre.tex.
+% Riscritto il 29/12/2026 con un filo conduttore: l'ordine degli argomenti
+% non e' quello della lezione.
 % Le macro definite qui restano locali al capitolo (il capitolo
 % viene incluso dentro un gruppo).
 
-\lezione{29 ottobre 2026}{Trasporto di carica, semiconduttori e drogaggio}
+\lezione{29 ottobre 2026}{Semiconduttori, drogaggio e trasporto di carica}
 
 \newcommand{\Ec}{E_C}
 \newcommand{\Ev}{E_V}
@@ -12,11 +14,19 @@
 \newcommand{\dd}{\mathrm{d}}
 \ctikzset{voltage dir=RP}
 
-\section{Trasporto di carica per deriva}
+Nei capitoli sul diodo si è usata la sua caratteristica senza chiedersi da dove venga. Il diodo conduce in un verso e blocca nell'altro, e la corrente segue la legge
+\begin{equation}
+  I=I_0\left(e^{V/V_T}-1\right),\qquad V_T=\frac{kT}{q}\approx\qty{26}{mV}
+  \text{ a } \qty{300}{K}.
+  \label{sc:eq:diodo-iniziale}
+\end{equation}
+Questo capitolo e i due successivi spiegano perché. Il diodo è un pezzo di silicio trattato in modo diverso alle due estremità, quindi per capirlo si procede in tre passi. In questo capitolo si guarda il silicio da solo, per sapere quali cariche si possono muovere, quante sono e che cosa le mette in moto. Nel capitolo successivo si uniscono due pezzi di silicio diversi e si trova l'equilibrio che si crea tra loro. Nell'ultimo si applica una tensione, l'equilibrio si rompe e compare la corrente del diodo.
 
-\subsection{Legge di Ohm in un materiale omogeneo}
+% =====================================================================
+\section{Che cosa serve per avere una corrente}
+\label{sc:sec:ohm}
 
-Si parte da un blocchetto di materiale omogeneo collegato a un generatore (figura~\ref{sc:fig:ohm}).
+Si parte dal caso più semplice, un blocchetto di materiale omogeneo collegato a un generatore (figura~\ref{sc:fig:ohm}).
 
 \begin{figure}[!ht]
 \centering
@@ -41,155 +51,41 @@ cariche.}
 \label{sc:fig:ohm}
 \end{figure}
 
-Vale
-la legge di Ohm, e la resistenza dipende dalla geometria attraverso la
-resistività~$\rho$:
+Vale la legge di Ohm, e la resistenza dipende dalla geometria e dal materiale. Tutto ciò che riguarda il materiale è raccolto nella resistività~$\rho$,
 \begin{equation}
   I=\frac{V}{R},\qquad R=\rho\,\frac{l}{S}.
 \end{equation}
 
-A livello microscopico la corrente è dovuta agli elettroni che si muovono sotto
-l'azione del campo elettrico. La densità di corrente è proporzionale alla
-concentrazione $n$ degli elettroni liberi e al campo, attraverso la
-\emph{mobilità elettrica} $\mu_n$:
+Per sapere che cosa c'è dentro $\rho$ bisogna guardare le cariche. Il generatore crea nel blocchetto un campo elettrico $E$, e il campo spinge gli elettroni liberi. La corrente è tanto più grande quanti più elettroni ci sono e quanto più facilmente si muovono. Il numero di elettroni liberi per unità di volume è la concentrazione $n$, la facilità con cui si muovono è la \emph{mobilità} $\mu_n$. La densità di corrente è il prodotto di questi fattori per la carica $q$ di ogni elettrone,
 \begin{equation}
   J=q\,n\,\mu_n\,E,\qquad
   \sigma=q\,\mu_n\,n,\qquad
   \rho=\frac{1}{\sigma}=\frac{1}{q\,\mu_n\,n}.
   \label{sc:eq:deriva}
 \end{equation}
-Questo è il trasporto per \emph{deriva} (\emph{drift}). Per avere un'idea dei
-numeri: una corrente di \qty{1}{A} è \qty{1}{C} al secondo, cioè circa
-$1/(\num{1.6e-19})\approx\num{6.25e18}$ elettroni al secondo.
+Questo modo di muovere le cariche, in cui la spinta viene dal campo elettrico, si chiama trasporto per \emph{deriva} (\emph{drift}).%
+\footnote{\emph{Da verificare.} Negli appunti la densità di corrente compare come $J=-q\,n\,\mu\,E$, mentre più avanti la stessa quantità è scritta con il segno più, $J=q\mu_n nE+q\mu_p pE$. Il segno meno ha senso per la velocità degli elettroni, che è opposta al campo, mentre la corrente ha il verso del campo. La parte di lezione in cui è stata introdotta la formula non è nella registrazione, quindi conviene controllare la convenzione del professore.}
 
-\begin{daverificare}
-Negli appunti la densità di corrente compare come $J=-q\,n\,\mu\,E$, con il
-segno meno, mentre più avanti (e nella~\eqref{sc:eq:deriva}) la stessa quantità
-è scritta con il segno più, $J=q\mu_n nE+q\mu_p pE$. Il segno meno ha senso se
-si sta pensando alla velocità degli elettroni, che è opposta al campo; la
-corrente invece ha il verso del campo. La parte di lezione in cui è stata
-introdotta la formula non è nella registrazione, quindi conviene controllare
-la convenzione usata dal professore.
-\end{daverificare}
+Gli elettroni in gioco sono moltissimi. Una corrente di \qty{1}{A} è \qty{1}{C} al secondo, cioè circa $1/(\num{1.6e-19})\approx\num{6.25e18}$ elettroni al secondo.
+
+Nella~\eqref{sc:eq:deriva} la carica $q$ è una costante e la mobilità è una proprietà del materiale. Resta la concentrazione $n$, ed è qui che i semiconduttori sono diversi dagli altri materiali, perché il numero di cariche libere si può decidere quando si fabbrica il pezzo. Il resto del capitolo segue questa grandezza. Prima si vede quante cariche libere ha il silicio puro, poi come si cambia il loro numero, e infine che cosa succede quando il numero non è uguale dappertutto.
 
 % =====================================================================
-\section{Trasporto di carica per diffusione}
+\section{Le cariche libere nel silicio puro}
+\label{sc:sec:silicio}
 
-\subsection{Corrente di diffusione}
+\subsection{Liberare un elettrone costa energia}
+\label{sc:sec:gap}
 
-Esiste un altro modo per far muovere le cariche, che non richiede un campo
-elettrico. Se in una regione del materiale gli elettroni sono più concentrati
-che altrove, si spostano dal punto in cui sono accumulati verso i punti in cui
-ce ne sono meno. Il moto è guidato dal \emph{gradiente di concentrazione}.
+Il silicio è nel quarto gruppo della tavola periodica e ha quattro elettroni esterni. Nel reticolo ogni atomo li condivide con i quattro atomi vicini, e ogni legame covalente è formato da due elettroni, uno per atomo. Nel materiale puro tutti i legami sono completi, quindi ogni elettrone ha il suo posto e nessuno è libero di portare corrente.
 
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}[scale=0.95]
-  % particelle
-  \foreach \x/\y in {0.2/0.2,0.6/0.25,1.0/0.15,0.35/0.6,0.8/0.65,1.2/0.55,
-                     0.15/1.0,0.55/1.05,0.95/0.95,1.35/0.95,1.7/0.3,2.1/0.7,2.6/0.25,3.3/0.6}
-    \node[elettrone] at (\x,\y) {};
-  \draw[thick] (0,0) -- (4.4,0);
-  \draw[-{Stealth},thick,azzurro] (1.6,1.3) -- node[above,etich]{diffusione} (3.4,1.3);
-  % profilo
-  \begin{scope}[yshift=-2.4cm]
-    \draw[asse] (0,0) -- (4.6,0) node[right]{$x$};
-    \draw[asse] (0,0) -- (0,1.7) node[above]{$n(x)$};
-    \draw[very thick,blu] (0,1.3) -- (1.2,1.3) .. controls (2.0,1.3) and (2.1,0.2) .. (4.4,0.15);
-    \node[etich,grigio,align=center] at (2.9,1.1) {gradiente di\\concentrazione};
-  \end{scope}
-\end{tikzpicture}
-\caption{Gli elettroni accumulati a sinistra diffondono verso destra, dove la
-concentrazione è più bassa. Sotto, il profilo di concentrazione corrispondente.}
-\label{sc:fig:diffusione}
-\end{figure}
-
-La densità di corrente di diffusione degli elettroni è proporzionale al
-gradiente della loro densità, con il \emph{coefficiente di diffusione} $D_n$:
+Per averne uno libero bisogna spezzare un legame, e serve un'energia di circa
 \begin{equation}
-  J_{D_n}=q\,D_n\,\frac{\dd n(x)}{\dd x},
-  \qquad
-  D_n=\mu_n\,\frac{kT}{q}.
-  \label{sc:eq:diffusione}
+  \Eg\approx\qty{1.1}{eV}.
 \end{equation}
-La seconda relazione lega diffusione e mobilità. La quantità $kT/q$ è
-l'\emph{energia termica} espressa come tensione; è la stessa che compare
-nell'equazione del diodo,
-\begin{equation}
-  I=I_0\left(e^{V/V_T}-1\right),\qquad V_T=\frac{kT}{q}\approx\qty{26}{mV}
-  \text{ a } \qty{300}{K}.
-\end{equation}
+Questa energia si chiama \emph{energy gap}. È quella che serve a un elettrone per passare dalla condizione di riposo a una in cui può muoversi nel materiale, senza però uscirne. Si misura in elettronvolt, $\qty{1}{eV}=\qty{1.6e-19}{J}$, un'unità comoda perché si lega in modo immediato ai potenziali tramite la carica dell'elettrone.
 
-\begin{risultato}[Da ricordare]
-Gran parte della corrente che scorre in un diodo è corrente di diffusione.
-\end{risultato}
-
-\subsection{Lunghezza di diffusione}
-
-Gli elettroni che diffondono non vanno avanti all'infinito: prima o poi
-incontrano un atomo che ha perso un elettrone e si ricombinano. Se si
-iniettano elettroni da un'interfaccia, la loro concentrazione cala con la
-distanza in modo esponenziale (figura~\ref{sc:fig:LN}):
-\begin{equation}
-  n(x)=n(0)\,e^{-x/L_N}.
-\end{equation}
-
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=8.2cm,height=4.6cm,axis lines=left,
-  xmin=0,xmax=4.2,ymin=0,ymax=1.25,
-  xlabel={$x$},ylabel={$n(x)$},
-  xtick={1},xticklabels={$L_N$},ytick={1},yticklabels={$n(0)$},
-  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
-  every axis y label/.style={at={(current axis.above origin)},anchor=south},
-  clip=false]
-  \addplot[very thick,blu,domain=0:4,samples=80]{exp(-x)};
-  \addplot[thick,arancio,domain=0:1.2]{1-x};
-  \draw[dashed,grigio] (axis cs:1,0) -- (axis cs:1,{exp(-1)});
-  \node[etich,arancio,anchor=west] at (axis cs:0.75,0.55) {tangente: $1-x/L_N$};
-  \node[etich,blu,anchor=west] at (axis cs:1.9,0.32) {$n(0)\,e^{-x/L_N}$};
-  \pgfplotsinvokeforeach{0.35,0.65,0.95}{
-    \draw[-{Stealth},rosso,thick] (axis cs:-0.55,#1) -- (axis cs:-0.08,#1);}
-  \node[etich,rosso,rotate=90] at (axis cs:-0.75,0.65) {interfaccia};
-\end{axis}
-\end{tikzpicture}
-\caption{Profilo degli elettroni iniettati da un'interfaccia: decadimento
-esponenziale con lunghezza caratteristica $L_N$, individuata dalla tangente
-all'origine.}
-\label{sc:fig:LN}
-\end{figure}
-
-La lunghezza $L_N$ si legge direttamente sul grafico. Per $x/L_N\to0$ vale
-$e^{-\varepsilon}\simeq1-\varepsilon$, quindi vicino all'interfaccia
-\begin{equation}
-  e^{-x/L_N}\simeq1-\frac{x}{L_N}:
-\end{equation}
-la tangente all'origine incontra l'asse delle $x$ proprio in $x=L_N$.
-
-La lunghezza di diffusione dipende dal coefficiente di diffusione e dal tempo
-di vita~$\tau$ degli elettroni prima della ricombinazione:
-\begin{equation}
-  L_N\sim\sqrt{\tau D}.
-\end{equation}
-Più gli elettroni si muovono veloci, e più a lungo sopravvivono, più strada
-fanno.
-
-\begin{daverificare}
-Negli appunti l'approssimazione è scritta come $e^{-x/L_N}\simeq-x/L_N$:
-manca l'$1$. La forma corretta, coerente con $e^{-\varepsilon}\simeq1-\varepsilon$
-scritta appena prima, è $1-x/L_N$, ed è quella che fa passare la tangente per
-$L_N$ come nel disegno.
-\end{daverificare}
-
-% =====================================================================
-\section{Semiconduttori: elettroni e lacune}
-
-\subsection{Elettroni liberi nel silicio}
-
-In un semiconduttore come il silicio ci sono elettroni legati debolmente agli
-atomi. Con un po' di energia termica alcuni si staccano e lasciano dietro di
-sé un posto vuoto.
+L'energia la fornisce l'agitazione termica del reticolo, che a \qty{300}{K} vale in media appena $kT\approx\qty{26}{meV}$, circa quaranta volte meno di $\Eg$. Ogni tanto però un elettrone riceve molto più della media e si stacca, come nella figura~\ref{sc:fig:atomi}.
 
 \begin{figure}[!ht]
 \centering
@@ -214,11 +110,17 @@ elettrone che si allontana lascia un posto vuoto, la lacuna.}
 \label{sc:fig:atomi}
 \end{figure}
 
-\subsection{Le lacune}
+Quanti ci riescono dipende dal rapporto tra l'energia richiesta e quella disponibile, attraverso un esponenziale,
+\begin{equation}
+  n\propto e^{-E/kT},\qquad kT\approx\qty{26}{meV}\ \text{a}\ \qty{300}{K}.
+  \label{sc:eq:boltzmann}
+\end{equation}
+Questa è la formula da tenere a mente per tutto il discorso sui semiconduttori. Se il salto $E$ è grande rispetto a $kT$ gli elettroni liberi sono pochissimi, e basta ridurre di poco il salto, o scaldare un po', perché aumentino moltissimo. A \qty{0}{K} non c'è energia termica e nessun elettrone è libero. A temperatura ambiente ce ne sono circa $\qty{1.4e10}{cm^{-3}}$, una quantità piccolissima in confronto ai $\qty{e22}{cm^{-3}}$ atomi del cristallo.
 
-Quando un elettrone si stacca, l'atomo resta ionizzato. Se poi un elettrone di
-un atomo vicino si sposta per occupare quel posto, la carica positiva si trova
-sull'atomo da cui l'elettrone è partito (figura~\ref{sc:fig:quindici}).
+\subsection{Il posto vuoto si muove: le lacune}
+\label{sc:sec:lacune}
+
+Un elettrone che si stacca lascia un legame incompleto, e l'atomo da cui è partito resta con una carica positiva in più. Un elettrone di un atomo vicino può spostarsi per riempire quel posto. Così facendo ne lascia vuoto un altro, un passo più in là, e il racconto si ripete (figura~\ref{sc:fig:quindici}).
 
 \begin{figure}[!ht]
 \centering
@@ -249,65 +151,46 @@ la carica positiva sembra avanzare verso destra.}
 \label{sc:fig:quindici}
 \end{figure}
 
-È come nel gioco del~15: si è mosso un
-solo elettrone verso sinistra, ma a un rivelatore abbastanza sensibile
-sembrerebbe che una carica positiva si sia spostata verso destra.
+È come nel gioco del~15. Le tessere si spostano verso sinistra una alla volta, e chi guarda la casella vuota la vede andare verso destra. Un rivelatore abbastanza sensibile direbbe che si è mossa una carica positiva. Conviene allora descrivere il fenomeno proprio così, trattando il posto vuoto come una particella di carica positiva, che si chiama \emph{lacuna} (in inglese \emph{hole}).
 
-Queste cariche positive si chiamano \emph{lacune} (in inglese \emph{holes}).
-Il meccanismo è più macchinoso di quello degli elettroni: l'elettrone è
-piccolo e agile, mentre la carica positiva deve aspettare che arrivi un
-elettrone a neutralizzarla. Per questo la mobilità delle lacune è più bassa.
-In un buon silicio:
+La lacuna si sposta con più fatica dell'elettrone. L'elettrone libero è piccolo e agile, mentre la lacuna deve aspettare che arrivi un elettrone vicino a riempirla. La sua mobilità è quindi più bassa. In un buon silicio
 \begin{equation}
-  \mu_n\approx1500,\qquad \mu_p\approx500,
+  \mu_n\approx\qty{1500}{cm^2/(V.s)},\qquad \mu_p\approx\qty{500}{cm^2/(V.s)},
 \end{equation}
-cioè gli elettroni sono circa tre volte più veloci delle lacune a parità di
-campo.
+e a parità di campo gli elettroni sono circa tre volte più veloci.%
+\footnote{A lezione i due valori sono stati dati senza unità di misura, che qui è aggiunta.}
 
-Per far tornare i conti tra teoria e misura, nella corrente di deriva bisogna
-contare entrambi i contributi:
+Le cariche che si possono muovere sono dunque di due tipi. Sotto l'azione del campo elettroni e lacune vanno in versi opposti, ma hanno anche carica opposta, e le loro correnti si sommano. La~\eqref{sc:eq:deriva} diventa
 \begin{equation}
-  J=q\,\mu_n\,n\,E+q\,\mu_p\,p\,E.
+  J=q\,\mu_n\,n\,E+q\,\mu_p\,p\,E,
   \label{sc:eq:deriva-np}
 \end{equation}
+dove $p$ è la concentrazione delle lacune.
 
 \begin{osservazione}
-Il professore ha raccontato un episodio di quando progettava celle solari: la
-corrente stimata contando solo gli elettroni generati dai fotoni era
-esattamente la metà di quella misurata. Il conto tornava aggiungendo le
-lacune. Nei diodi, poi, servono sia elettroni sia lacune: senza le lacune non
-si spiega l'effetto raddrizzante.
+Il professore ha raccontato un episodio di quando progettava celle solari. La corrente stimata contando solo gli elettroni generati dai fotoni era esattamente la metà di quella misurata, e il conto tornava aggiungendo le lacune. Anche nei diodi servono entrambi i portatori, e senza le lacune non si spiega l'effetto raddrizzante.
 \end{osservazione}
 
-\subsection{Silicio intrinseco}
+\subsection{Il silicio intrinseco}
+\label{sc:sec:intrinseco}
 
-Nel silicio puro, senza contaminazioni, ogni elettrone liberato lascia una
-lacuna. Le due concentrazioni sono uguali; il materiale si dice
-\emph{intrinseco}:
+Nel silicio puro elettroni liberi e lacune nascono sempre in coppia, perché ogni elettrone che si stacca lascia il suo posto vuoto. Le due concentrazioni sono quindi uguali, e il materiale si dice \emph{intrinseco},
 \begin{equation}
   n=p=n_i\approx\qty{1.4e10}{cm^{-3}}.
 \end{equation}
 
+Le coppie nascono di continuo, ma non si accumulano. Quando un elettrone libero incontra una lacuna ne riempie il posto e tutti e due spariscono, e si dice che si sono \emph{ricombinati}. Il valore $n_i$ è quello a cui le coppie che nascono pareggiano quelle che si ricombinano.
+
+Con così poche cariche il silicio puro conduce male, e l'unico modo per averne di più sarebbe scaldarlo. Inoltre elettroni e lacune sono sempre in numero uguale. Per costruire un diodo serve invece poter scegliere quanti portatori avere e di quale tipo.
+
 % =====================================================================
-\section{Drogaggio}
+\section{Scegliere i portatori con il drogaggio}
+\label{sc:sec:drogaggio}
 
-\subsection{Legame covalente ed energy gap}
+Se il problema è che liberare un elettrone costa \qty{1.1}{eV}, si possono mettere nel cristallo atomi diversi, che offrano un elettrone o un posto vuoto a un prezzo molto più basso. Aggiungere queste impurezze si dice \emph{drogare} il materiale. Gli atomi adatti sono quelli delle colonne accanto al silicio nella tavola periodica, con un elettrone esterno in più o in meno.
 
-Nel reticolo del silicio, che è nel quarto gruppo della tavola periodica, ogni
-atomo condivide i suoi quattro elettroni esterni con i quattro vicini: ogni
-legame covalente è formato da due elettroni, uno per atomo. Nel materiale puro
-tutti i legami sono saturati, e per spezzarne uno e liberare un elettrone il
-reticolo deve fornire un'energia dell'ordine di
-\begin{equation}
-  \Eg\approx\qty{1.1}{eV}.
-\end{equation}
-Questa è l'\emph{energy gap}: l'energia che serve a un elettrone per passare
-dalla condizione di riposo a una in cui può muoversi nel materiale (non per
-uscirne). L'elettronvolt si usa perché si lega in modo immediato ai potenziali
-tramite la carica dell'elettrone:
-$\qty{1}{eV}=\qty{1.6e-19}{J}$.
-
-\subsection{Donatori: il fosforo}
+\subsection{Un elettrone in più: il fosforo}
+\label{sc:sec:fosforo}
 
 Il fosforo è nel quinto gruppo e ha cinque elettroni esterni (figura~\ref{sc:fig:reticolo}).
 
@@ -340,74 +223,27 @@ legami; il quinto resta libero. Disegno semplificato a due dimensioni.}
 \label{sc:fig:reticolo}
 \end{figure}
 
-Messo al posto di
-un atomo di silicio, ne usa quattro per i legami covalenti con i vicini; il
-quinto resta senza legame, appeso. Per staccarlo basta un'energia circa venti
-volte più piccola di $\Eg$, dell'ordine di \qty{0.05}{eV}.
-
-Il numero di elettroni che riescono a liberarsi dipende in modo esponenziale
-dal rapporto tra l'energia necessaria e l'energia termica:
-\begin{equation}
-  n\propto e^{-E/kT},\qquad kT\approx\qty{26}{meV}\ \text{a}\ \qty{300}{K}.
-\end{equation}
-Il confronto tra i due casi è netto:
+Quando prende il posto di un atomo di silicio ne usa quattro per i legami con i vicini. Il quinto non ha nessuno con cui legarsi e resta appeso al suo atomo. Per staccarlo basta un'energia $E_D$ di circa \qty{0.05}{eV}, una ventina di volte più piccola di $\Eg$. Con la~\eqref{sc:eq:boltzmann} si confrontano i due casi,
 \begin{equation}
   \frac{\Eg}{kT}\approx\frac{\num{1.1}}{\num{0.026}}\approx40
-  \;\Rightarrow\; e^{-40},
+  \;\Rightarrow\; e^{-40}\approx\num{4e-18},
   \qquad
   \frac{E_D}{kT}\approx\frac{\num{0.05}}{\num{0.026}}\approx2
-  \;\Rightarrow\; e^{-2}.
+  \;\Rightarrow\; e^{-2}\approx\num{0.14}.
 \end{equation}
-Con $e^{-2}\approx\num{0.14}$ contro $e^{-40}\approx\num{4e-18}$, a temperatura
-ambiente si può assumere che praticamente tutti gli atomi di fosforo siano
-ionizzati. Il fosforo è un \emph{donatore}, e il silicio a cui si aggiungono
-queste impurezze si dice \emph{drogato}.
+Un salto venti volte più piccolo rende la liberazione dell'elettrone incomparabilmente più facile. A temperatura ambiente si può assumere che praticamente tutti gli atomi di fosforo abbiano ceduto il loro elettrone.%
+\footnote{Il valore \num{0.14}, preso alla lettera, direbbe che si libera un elettrone su sette. L'esponenziale dà solo l'ordine di grandezza. La ionizzazione è quasi completa perché un elettrone liberato trova nel cristallo molti più stati disponibili di quanti siano gli atomi di fosforo.}
+
+Il fosforo dona un elettrone e per questo si chiama \emph{donatore}. L'atomo che lo ha perso resta nel reticolo come ione positivo, e a differenza dell'elettrone non si può spostare. Finché l'elettrone gira nei dintorni il materiale è neutro e di questo ione non ci si accorge. Diventerà il protagonista quando gli elettroni se ne andranno, nel capitolo successivo.
 
 \begin{osservazione}
-Il professore non ricordava con precisione le energie di ionizzazione del
-fosforo e del boro (sono state citate cifre tra \qty{42}{meV} e \qty{57}{meV}).
-Per il ragionamento basta l'ordine di grandezza, \qty{0.05}{eV}.
+Il professore non ricordava con precisione le energie di ionizzazione del fosforo e del boro e ha citato cifre tra \qty{42}{meV} e \qty{57}{meV}. Per il ragionamento basta l'ordine di grandezza, \qty{0.05}{eV}.
 \end{osservazione}
 
-\subsection{Legge dell'azione di massa}
+\subsection{Un elettrone in meno: il boro}
+\label{sc:sec:boro}
 
-Gli elettroni ceduti dal fosforo non si limitano a sommarsi a quelli già
-presenti: vanno anche a ricombinarsi con gran parte delle lacune, cioè con le
-cariche positive lasciate libere dagli elettroni del materiale intrinseco.
-Quanto resti lo dice la \emph{legge dell'azione di massa}, che a lezione è
-stata data senza dimostrazione:
-\begin{risultato}[Legge dell'azione di massa]
-In un materiale, il prodotto delle concentrazioni di elettroni e lacune è
-costante:
-\begin{equation}
-  n\,p=n_i^2 .
-\end{equation}
-\end{risultato}
-In un materiale drogato con una concentrazione $N_D$ di donatori:
-\begin{equation}
-  n\simeq N_D,\qquad p=\frac{n_i^2}{N_D}.
-\end{equation}
-
-\begin{esempio}
-Si droga il silicio con $N_D=\qty{e16}{cm^{-3}}$ atomi di fosforo. Gli atomi di
-silicio sono circa $\num{e22}/\unit{cm^3}$, quindi c'è un atomo di fosforo ogni
-milione di atomi di silicio.
-\begin{gather*}
-  n\simeq\num{e10}+\num{e16}\simeq\qty{e16}{cm^{-3}},\\
-  p=\frac{n_i^2}{N_D}=\frac{(\num{1.4e10})^2}{\num{e16}}
-   \simeq\frac{\num{2e20}}{\num{e16}}=\qty{2e4}{cm^{-3}}.
-\end{gather*}
-Gli elettroni sono aumentati di un fattore $10^6$ e le lacune sono diminuite
-dello stesso fattore circa: è un materiale completamente diverso da quello
-intrinseco.
-\end{esempio}
-
-\subsection{Accettori: il boro}
-
-Lo stesso discorso vale, a parti invertite, per gli elementi del terzo gruppo,
-come il boro. Il boro ha tre elettroni esterni: ne usa uno per ciascuno dei
-primi tre legami, mentre il quarto atomo di silicio vicino resta con un
-elettrone che non trova un compagno (figura~\ref{sc:fig:reticolo-b}).
+Il boro è nel terzo gruppo e ha tre elettroni esterni. Completa i primi tre legami e lascia incompleto il quarto (figura~\ref{sc:fig:reticolo-b}).
 
 \begin{figure}[!ht]
 \centering
@@ -440,37 +276,56 @@ dimensioni.}
 \label{sc:fig:reticolo-b}
 \end{figure}
 
-Quel legame
-incompleto è una lacuna, che con il meccanismo a scatti visto prima può
-spostarsi da un atomo all'altro. Il boro, a cui manca un elettrone, la
-stabilizza volentieri: è un \emph{generatore di lacune}, cioè un
-\emph{accettore}. Anche qui l'energia in gioco è di circa \qty{0.05}{eV}, e
-praticamente tutti gli atomi di boro si ionizzano.
+Un legame incompleto è un posto vuoto, cioè una lacuna. Un elettrone di un legame vicino può riempirlo con una spesa di energia di nuovo intorno a \qty{0.05}{eV}, e da quel momento la lacuna si allontana da un atomo all'altro, con il meccanismo della figura~\ref{sc:fig:quindici}. Anche qui, a temperatura ambiente, praticamente tutti gli atomi di boro sono ionizzati. Il boro accetta un elettrone e si chiama \emph{accettore}. Lo tiene stretto, e resta nel reticolo come ione negativo fisso.%
+\footnote{\emph{Da verificare.} Negli appunti, sotto il titolo \emph{Cosa succede se vado a introdurre un atomo del terzo gruppo}, c'è scritto che l'atomo \emph{si trova con un elettrone in più che non si può legare e rimane libero}. È la descrizione del fosforo. Dalla registrazione il boro ha un elettrone in meno e genera una lacuna.}
 
-\begin{daverificare}
-Negli appunti, sotto il titolo \emph{Cosa succede se vado a introdurre un
-atomo del terzo gruppo}, c'è scritto che l'atomo \emph{si trova con un
-elettrone in più che non si può legare e rimane libero}. È la descrizione del
-fosforo (quinto gruppo). Dalla registrazione il boro ha un elettrone in
-\emph{meno} e genera una lacuna, come riportato sopra.
-\end{daverificare}
+I due casi sono speculari. Il fosforo dà un elettrone mobile e uno ione positivo fisso, il boro una lacuna mobile e uno ione negativo fisso.
 
-Con una concentrazione $N_A$ di accettori la legge dell'azione di massa dà
+\subsection{Chi aumenta e chi diminuisce: l'azione di massa}
+\label{sc:sec:azione-massa}
+
+Con il fosforo gli elettroni aumentano. Ci si potrebbe aspettare che le lacune restino quelle di prima, invece diminuiscono. Una lacuna sopravvive finché non incontra un elettrone, e in un materiale inondato di elettroni gli incontri sono molto più frequenti. Quante lacune restino lo dice una legge che a lezione è stata data senza dimostrazione.
+
+\begin{risultato}[Legge dell'azione di massa]
+In un materiale all'equilibrio il prodotto delle concentrazioni di elettroni e lacune è costante, qualunque sia il drogaggio,
 \begin{equation}
-  p\simeq N_A,\qquad n=\frac{n_i^2}{N_A}.
+  n\,p=n_i^2 .
+  \label{sc:eq:azione-massa}
+\end{equation}
+\end{risultato}
+
+Se gli elettroni aumentano di un certo fattore, le lacune diminuiscono dello stesso fattore. Il motivo si vedrà con le bande di energia (sezione~\ref{sc:sec:fermi-drogati}).
+
+Se $N_D$ è la concentrazione di donatori, gli elettroni vengono quasi tutti dal fosforo e le lacune si ricavano dalla~\eqref{sc:eq:azione-massa}. Con una concentrazione $N_A$ di accettori i ruoli si scambiano,
+\begin{equation}
+  \text{fosforo:}\quad n\simeq N_D,\quad p=\frac{n_i^2}{N_D},
+  \qquad\qquad
+  \text{boro:}\quad p\simeq N_A,\quad n=\frac{n_i^2}{N_A}.
 \end{equation}
 
-\begin{esempio}
-Con $N_A=\qty{e15}{cm^{-3}}$ atomi di boro:
+\begin{esempio}[Drogaggio con fosforo]
+Si droga il silicio con $N_D=\qty{e16}{cm^{-3}}$ atomi di fosforo. Gli atomi di silicio sono circa $\qty{e22}{cm^{-3}}$, quindi c'è un atomo di fosforo ogni milione di atomi di silicio.
+\begin{gather*}
+  n\simeq\num{e10}+\num{e16}\simeq\qty{e16}{cm^{-3}},\\
+  p=\frac{n_i^2}{N_D}=\frac{(\qty{1.4e10}{cm^{-3}})^2}{\qty{e16}{cm^{-3}}}
+   \simeq\frac{\num{2e20}}{\num{e16}}\,\unit{cm^{-3}}=\qty{2e4}{cm^{-3}}.
+\end{gather*}
+Gli elettroni sono aumentati di un fattore di circa $10^6$ e le lacune sono diminuite dello stesso fattore. Un atomo estraneo su un milione ha reso il materiale completamente diverso.
+\end{esempio}
+
+\begin{esempio}[Drogaggio con boro]
+Con $N_A=\qty{e15}{cm^{-3}}$ atomi di boro
 \begin{equation*}
   p\simeq\qty{e15}{cm^{-3}},\qquad
-  n=\frac{\num{2e20}}{\num{e15}}=\qty{2e5}{cm^{-3}}.
+  n=\frac{n_i^2}{N_A}\simeq\frac{\num{2e20}}{\num{e15}}\,\unit{cm^{-3}}=\qty{2e5}{cm^{-3}}.
 \end{equation*}
-Le lacune introdotte, oltre a essere tantissime, hanno catturato quei pochi
-elettroni che c'erano: ne restano meno che nel materiale intrinseco.
+Le lacune introdotte hanno catturato gran parte dei pochi elettroni che c'erano, e ne restano meno che nel materiale intrinseco.
 \end{esempio}
 
 \subsection{Portatori maggioritari e minoritari}
+\label{sc:sec:maggioritari}
+
+Il silicio drogato con fosforo si dice di \emph{tipo N}, perché conduce soprattutto con cariche negative, quello drogato con boro di \emph{tipo P}. I portatori più numerosi si chiamano \emph{maggioritari}, gli altri \emph{minoritari} (tabella~\ref{sc:tab:portatori}).
 
 \begin{table}[ht]
 \centering
@@ -489,21 +344,117 @@ minoritari    & -- & lacune & elettroni\\
 \label{sc:tab:portatori}
 \end{table}
 
-Nel materiale di tipo N gli elettroni sono i \emph{portatori maggioritari} e le
-lacune i \emph{minoritari}; nel tipo P è il contrario
-(tabella~\ref{sc:tab:portatori}). Quale dei due conti dipende dal fenomeno:
-\begin{itemize}
-  \item il trasporto per deriva, nella~\eqref{sc:eq:deriva-np}, è dominato dai
-        maggioritari, perché il loro contributo schiaccia l'altro;
-  \item i fenomeni in cui servono entrambi i portatori, e in particolare le
-        diffusioni legate ai gradienti, sono controllati dai minoritari.
-\end{itemize}
-Il secondo punto si capisce con un'immagine usata a lezione. Se si tagliano a
-metà delle banconote e di una delle due metà ne restano in giro solo poche, si
-possono spendere solo le banconote che hanno anche l'altra metà da attaccarci:
-tutte le altre non servono. Allo stesso modo, aggiungere $10^{10}$ elettroni a
-$10^{16}$ non cambia nulla, mentre aggiungere $10^{10}$ lacune a $10^4$ cambia
-tutto. Il materiale tende a restare neutro, quindi se le lacune entrano
-\emph{col contagocce} sono loro a decidere quanta corrente scorre.
+Nell'esempio con il fosforo c'è una lacuna ogni $\num{5e11}$ elettroni, e si sarebbe tentati di ignorarla. Nella corrente di deriva~\eqref{sc:eq:deriva-np} si può fare, perché i due contributi si sommano e quello dei maggioritari schiaccia l'altro. I minoritari hanno però una proprietà che i maggioritari non hanno. Aggiungere $10^{10}$ elettroni a $10^{16}$ non cambia nulla, mentre aggiungere $10^{10}$ lacune a $10^4$ le moltiplica per un milione. Il numero dei minoritari si può cambiare facilmente, e questo li renderà decisivi nel secondo modo in cui le cariche si possono muovere.
 
 % =====================================================================
+\section{Il trasporto per diffusione}
+\label{sc:sec:diffusione}
+
+\subsection{Muoversi senza campo elettrico}
+
+Con il drogaggio si possono avere, nello stesso cristallo, zone con molti elettroni e zone con pochissimi. Quando la concentrazione non è uniforme le cariche si spostano da sole, anche se non c'è alcun campo elettrico (figura~\ref{sc:fig:diffusione}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % particelle
+  \foreach \x/\y in {0.2/0.2,0.6/0.25,1.0/0.15,0.35/0.6,0.8/0.65,1.2/0.55,
+                     0.15/1.0,0.55/1.05,0.95/0.95,1.35/0.95,1.7/0.3,2.1/0.7,2.6/0.25,3.3/0.6}
+    \node[elettrone] at (\x,\y) {};
+  \draw[thick] (0,0) -- (4.4,0);
+  \draw[-{Stealth},thick,azzurro] (1.6,1.3) -- node[above,etich]{diffusione} (3.4,1.3);
+  % profilo
+  \begin{scope}[yshift=-2.4cm]
+    \draw[asse] (0,0) -- (4.6,0) node[right]{$x$};
+    \draw[asse] (0,0) -- (0,1.7) node[above]{$n(x)$};
+    \draw[very thick,blu] (0,1.3) -- (1.2,1.3) .. controls (2.0,1.3) and (2.1,0.2) .. (4.4,0.15);
+    \node[etich,grigio,align=center] at (2.9,1.1) {gradiente di\\concentrazione};
+  \end{scope}
+\end{tikzpicture}
+\caption{Gli elettroni accumulati a sinistra diffondono verso destra, dove la
+concentrazione è più bassa. Sotto, il profilo di concentrazione corrispondente.}
+\label{sc:fig:diffusione}
+\end{figure}
+
+Ogni elettrone si muove a caso, per agitazione termica, e ha la stessa probabilità di andare a destra o a sinistra. Dove ce ne sono molti, però, ne partono anche molti, e dal lato opposto ne tornano pochi. Il risultato è un flusso dalla zona affollata a quella vuota, che continua finché c'è una differenza di concentrazione. Questo è il trasporto per \emph{diffusione}.
+
+La corrente è proporzionale alla pendenza del profilo $n(x)$, cioè al \emph{gradiente di concentrazione}, attraverso il \emph{coefficiente di diffusione} $D_n$,
+\begin{equation}
+  J_{D_n}=q\,D_n\,\frac{\dd n(x)}{\dd x},
+  \qquad
+  D_n=\mu_n\,\frac{kT}{q}.
+  \label{sc:eq:diffusione}
+\end{equation}
+La seconda relazione dice che un elettrone che si muove facilmente sotto l'azione di un campo diffonde altrettanto facilmente. La quantità $kT/q$ è l'energia termica espressa come tensione, ed è la $V_T$ che compare nella legge del diodo~\eqref{sc:eq:diodo-iniziale}.
+
+Non è una coincidenza, perché gran parte della corrente che scorre in un diodo è corrente di diffusione.
+
+\subsection{Fin dove arrivano: la lunghezza di diffusione}
+\label{sc:sec:lunghezza}
+
+Gli elettroni che diffondono non vanno avanti all'infinito. Se entrano in una zona ricca di lacune, prima o poi ne incontrano una e si ricombinano. A ogni passo ne sopravvive una frazione, e la concentrazione cala con la distanza in modo esponenziale (figura~\ref{sc:fig:LN}),
+\begin{equation}
+  n(x)=n(0)\,e^{-x/L_N}.
+  \label{sc:eq:LN}
+\end{equation}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=4.6cm,axis lines=left,
+  xmin=0,xmax=4.2,ymin=0,ymax=1.25,
+  xlabel={$x$},ylabel={$n(x)$},
+  xtick={1},xticklabels={$L_N$},ytick={1},yticklabels={$n(0)$},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.above origin)},anchor=south},
+  clip=false]
+  \addplot[very thick,blu,domain=0:4,samples=80]{exp(-x)};
+  \addplot[thick,arancio,domain=0:1.2]{1-x};
+  \draw[dashed,grigio] (axis cs:1,0) -- (axis cs:1,{exp(-1)});
+  \node[etich,arancio,anchor=west] at (axis cs:0.75,0.55) {tangente: $1-x/L_N$};
+  \node[etich,blu,anchor=west] at (axis cs:1.9,0.32) {$n(0)\,e^{-x/L_N}$};
+  \pgfplotsinvokeforeach{0.35,0.65,0.95}{
+    \draw[-{Stealth},rosso,thick] (axis cs:-0.55,#1) -- (axis cs:-0.08,#1);}
+  \node[etich,rosso,rotate=90] at (axis cs:-0.75,0.65) {interfaccia};
+\end{axis}
+\end{tikzpicture}
+\caption{Profilo degli elettroni iniettati da un'interfaccia: decadimento
+esponenziale con lunghezza caratteristica $L_N$, individuata dalla tangente
+all'origine.}
+\label{sc:fig:LN}
+\end{figure}
+
+La \emph{lunghezza di diffusione} $L_N$ misura quanto lontano arrivano, e si legge direttamente sul grafico. Vicino all'interfaccia $x/L_N$ è piccolo e, siccome $e^{-\varepsilon}\simeq1-\varepsilon$,
+\begin{equation}
+  e^{-x/L_N}\simeq1-\frac{x}{L_N}.
+\end{equation}
+La tangente all'origine incontra quindi l'asse delle $x$ proprio in $x=L_N$.%
+\footnote{\emph{Da verificare.} Negli appunti l'approssimazione è scritta come $e^{-x/L_N}\simeq-x/L_N$, senza l'$1$. La forma corretta è $1-x/L_N$, che è anche quella che fa passare la tangente per $L_N$ come nel disegno.}
+
+La distanza percorsa dipende da quanto in fretta gli elettroni diffondono e dal tempo~$\tau$ che hanno a disposizione prima di ricombinarsi,
+\begin{equation}
+  L_N\sim\sqrt{\tau D}.
+\end{equation}
+
+\subsection{Chi comanda: i maggioritari o i minoritari}
+\label{sc:sec:chi-comanda}
+
+Le cariche si muovono quindi in due modi, e in ciascuno decide un portatore diverso.
+
+Nella deriva la spinta è il campo elettrico, che agisce su tutte le cariche presenti. Contano i più numerosi, cioè i maggioritari.
+
+Nella diffusione la spinta è una differenza di concentrazione, e contano i portatori che entrano in una zona dove sono rari. Lì sono minoritari, e per portare corrente hanno bisogno dei maggioritari con cui ricombinarsi, che però abbondano. A lezione il professore ha usato l'immagine delle banconote tagliate a metà. Se di una delle due metà ne restano in giro solo poche, si possono spendere solo le banconote di cui si trovano entrambe le metà, e tutte le altre non servono. Allo stesso modo, se le lacune entrano col contagocce sono loro a decidere quanta corrente scorre. I maggioritari si adeguano, perché il materiale tende a restare neutro.
+
+\begin{risultato}[I due modi di trasportare carica]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+ & \textbf{deriva} & \textbf{diffusione}\\
+che cosa spinge le cariche & campo elettrico $E$ & gradiente di concentrazione\\
+densità di corrente (elettroni) & $q\,\mu_n\,n\,E$ & $q\,D_n\,\dd n/\dd x$\\
+portatori che decidono & maggioritari & minoritari\\
+\end{tabular}
+\end{center}
+\end{risultato}
+
+Ora c'è tutto quello che serve per il passo successivo. Se si mette a contatto un pezzo di silicio N, pieno di elettroni, con un pezzo di silicio P, pieno di lacune, le concentrazioni ai due lati sono diversissime e la diffusione parte da sola. Le cariche che si spostano creano un campo elettrico, e il campo mette in moto anche la deriva. Il diodo nasce dal confronto tra queste due correnti.

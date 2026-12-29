@@ -1,4 +1,6 @@
 % Lezione del 4 novembre 2026. Ricavato da Archivio_versioni_singole/Lezione del 4 novembre.tex.
+% Riscritto il 29/12/2026 con un filo conduttore, soprattutto nelle prime tre
+% sezioni.
 % Le macro definite qui restano locali al capitolo (il capitolo
 % viene incluso dentro un gruppo).
 
@@ -12,39 +14,17 @@
 \newcommand{\dd}{\mathrm{d}}
 \ctikzset{voltage dir=RP}
 
+Il capitolo precedente si è chiuso con un pareggio. Nella giunzione PN la diffusione e la deriva sono uguali e opposte, tra i due lati c'è una barriera $V_0$ e la corrente è nulla. In questo capitolo il pareggio si rompe, e tutto quello che si osserva nel diodo è una conseguenza di come si rompe.
+
+Il percorso è questo. Prima si vede che un generatore può alzare la barriera o abbassarla, e che i due casi non sono simmetrici. Poi si guarda ciascun caso da vicino. Con la barriera alzata si trovano la piccola corrente inversa $I_0$ e una prima capacità, con la barriera abbassata la legge esponenziale del diodo e una seconda capacità, molto più grande. Quest'ultima spiega perché il diodo non si spegne all'istante e perché esiste il diodo Schottky, che si spegne quasi subito. L'ultima sezione mostra un altro modo di rompere l'equilibrio, con la luce.
+
 % =====================================================================
 \section{La giunzione PN fuori dall'equilibrio}
 \label{sc:sec:4n-fuori-eq}
 
-\subsection{Ripresa: la giunzione all'equilibrio}
+\subsection{Serve un generatore, e conta il verso}
 
-La lezione riparte dal punto in cui si era fermata la precedente
-(sezioni~7.2--7.5). Quando i due lati della barretta vengono messi a contatto
-parte una corrente di diffusione di elettroni dal lato N verso il lato P e di
-lacune dal lato P verso il lato N. Le cariche che si spostano formano un campo
-elettrico, e il campo sostiene una corrente uguale e opposta. L'equilibrio si
-raggiunge quando le due correnti sono uguali.
-
-Il potenziale che sostiene la corrente di ritorno è creato da cariche
-localizzate ai capi della giunzione: sono le cariche degli ioni droganti
-rimasti scoperti. Questa volta il professore ha disegnato la distribuzione
-simmetrica, come se $N_A=N_D$. Con drogaggi diversi i due tratti della
-regione svuotata hanno ampiezze diverse, ma la quantità di carica negativa a
-sinistra e quella positiva a destra restano uguali, perché il campo elettrico
-deve tornare a zero fuori dalla giunzione (figura~\ref{sc:fig:giunzione}). Già a
-poche decine di nanometri dalla giunzione il materiale è di nuovo neutro.
-
-Il potenziale si ottiene dal campo con $V=-\int E\,\dd x$: il campo è
-negativo, quindi il potenziale cresce andando da P a N. Passando alle energie,
-la carica dell'elettrone è negativa e la curva si capovolge: nel diagramma a
-bande la parte più alta è a sinistra e quella più bassa a destra
-(figura~\ref{sc:fig:bandePN}). All'equilibrio il livello di Fermi è costante; va
-disegnato molto vicino alla banda di conduzione nel lato N e molto vicino alla
-banda di valenza nel lato P.
-
-Se la barretta viene chiusa in corto circuito (figura~\ref{sc:fig:4n-tre-schemi}a), il potenziale $V_0$ non si
-vede: è compensato dai potenziali di contatto tra il rame e il materiale P e
-tra il materiale N e il rame (figura~\ref{sc:fig:contatti}).
+Una giunzione chiusa in corto circuito non fa scorrere corrente (figura~\ref{sc:fig:4n-tre-schemi}a). La barriera $V_0$ c'è, ma è compensata dai potenziali di contatto con il rame (sezione~\ref{sc:sec:non-misurabile}). Non potrebbe essere altrimenti, perché una corrente dissipa, e per sostenerla serve una sorgente di energia che qui manca.
 
 \begin{figure}[!ht]
 \centering
@@ -89,23 +69,12 @@ casi danno risultati diversi.}
 \label{sc:fig:4n-tre-schemi}
 \end{figure}
 
-Non succede niente,
-e non potrebbe essere altrimenti: una corrente dissipa, e per sostenerla serve
-una sorgente di energia che qui non c'è. La corrente è nulla.
+Se si inserisce un generatore la corrente può scorrere, e il risultato dipende dalla polarità. Con il positivo sul lato P succede una cosa completamente diversa rispetto al caso in cui il positivo è sul lato N. A prima vista è strano. All'equilibrio i due lati sembravano equivalenti, con un livello di Fermi uguale dappertutto, e ci si potrebbe aspettare che scambiare i fili cambi solo il segno della corrente, come in una resistenza.
 
-Le cose cambiano se nel circuito si inserisce un generatore, e il risultato è
-diverso a seconda della polarità: portare il silicio P a un potenziale più
-positivo del silicio N produce un effetto completamente diverso dal caso
-opposto (figura~\ref{sc:fig:4n-tre-schemi}).
+\subsection{Perché il verso conta: la vaschetta asimmetrica}
+\label{sc:sec:vaschetta}
 
-\subsection{La vaschetta asimmetrica}
-
-Prima di disegnare i diagrammi a bande il professore ha ripreso l'analogia
-gravitazionale della bottiglia (sezione~6.2): il livello di Fermi è come il
-livello dell'acqua, sulla quale agisce solo il potenziale gravitazionale.
-
-Si prende una vaschetta asimmetrica, con una parte profonda e una parte
-bassissima: da un lato un millimetro d'acqua, dall'altro mezzo metro (figura~\ref{sc:fig:4n-vaschetta}).
+Il professore ha risposto riprendendo l'analogia con l'acqua (sezione~\ref{sc:sec:bottiglia}). Si prende una vaschetta con una parte profonda mezzo metro e una parte profonda un millimetro (figura~\ref{sc:fig:4n-vaschetta}).
 
 \begin{figure}[!ht]
 \centering
@@ -145,38 +114,18 @@ che possa scorrere.}
 \label{sc:fig:4n-vaschetta}
 \end{figure}
 
-Senza
-energia dall'esterno il livello dell'acqua è lo stesso ovunque, a prescindere
-dalla profondità che c'è sotto, e l'asimmetria non si vede.
+A riposo il livello è lo stesso ovunque, a prescindere dalla profondità, e guardando la superficie non ci si accorge che le due parti sono diverse.
 
-Se si inclina la vaschetta in modo da sollevare la parte profonda, tutta
-l'acqua che stava lì si riversa dall'altra parte: c'è uno spostamento di massa
-nella nuova direzione. Dopo un po' si raggiunge un nuovo equilibrio, ma se si
-continua ad aggiungere acqua da un lato e a toglierla dall'altro si ottiene un
-flusso continuo. Se invece la si inclina nell'altro verso, dalla parte che si
-solleva l'acqua era pochissima: esaurito un breve transitorio, il livello si
-sposta e da lì non scorre più niente.
+Se si solleva la parte profonda, l'acqua che contiene si riversa dall'altra parte. Continuando ad aggiungere acqua da un lato e a toglierla dall'altro si ottiene un flusso continuo. Se si solleva invece la parte bassa, l'acqua che può scendere è pochissima. Finito un breve transitorio non scorre più niente.
 
-All'equilibrio tutto è bilanciato e le differenze tra i due lati restano
-nascoste; le asimmetrie vengono fuori quando si perturba il sistema. Lo stesso
-accade quando si polarizza la giunzione PN. Il professore ha precisato che il
-paragone idraulico serve solo a convincersi che la presenza di un'asimmetria
-non contraddice il fatto che all'equilibrio il livello sia costante.
+L'asimmetria c'era anche a riposo, ma si vede solo quando si perturba il sistema. Nella giunzione è lo stesso. Il lato N è pieno di elettroni e il lato P ne ha pochissimi, e per le lacune vale il contrario. Il livello di Fermi costante lo nasconde, il generatore lo fa emergere.%
+\footnote{\emph{Da verificare.} Negli appunti c'è scritto \emph{le simmetrie sono IMPORTANTI}. Dalla registrazione il concetto è l'opposto, e quelle che contano sono le \emph{asimmetrie} tra i due lati.}
+Il paragone, ha precisato il professore, serve solo a convincersi che un'asimmetria può convivere con un livello costante.
 
-\begin{daverificare}
-Negli appunti c'è scritto \emph{le simmetrie sono IMPORTANTI}. Dalla
-registrazione il concetto è l'opposto: contano le \emph{asimmetrie} tra i due
-lati, che all'equilibrio non si vedono ed emergono quando si inclina la
-vaschetta o si polarizza la giunzione.
-\end{daverificare}
+\subsection{Il generatore alza o abbassa la barriera}
+\label{sc:sec:barriera}
 
-\subsection{Polarizzazione inversa e diretta}
-
-Ai capi della giunzione c'è il potenziale interno $V_0$, con il positivo dal
-lato N (per ora va preso come atto di fede). Non è un potenziale esterno; nello
-schema completo ci sarebbero anche i potenziali di contatto rame--P e N--rame.
-Un generatore esterno in serie alla giunzione può sommarsi a $V_0$ oppure
-sottrarsi (figura~\ref{sc:fig:4n-bande-pol}).
+Il potenziale interno $V_0$ ha il positivo dal lato N. Un generatore in serie può sommarsi a $V_0$ oppure sottrarsi (figura~\ref{sc:fig:4n-bande-pol}).
 
 \begin{figure}[!ht]
 \centering
@@ -257,61 +206,17 @@ approssimati con segmenti, come fa il professore.}
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Caso 1, polarizzazione inversa.} Il positivo del generatore è
-        collegato al lato N. Percorrendo la maglia si trova
-        $V_0+V_{\mathrm{ext}}$, e il dislivello tra le bande dei due lati, che
-        all'equilibrio era $qV_0$, si amplifica e diventa
-        $q(V_0+V_{\mathrm{ext}})$. Si parla di energie, non di potenziali,
-        per questo compare $q$.
-  \item \textbf{Caso 2, polarizzazione diretta.} Il positivo del generatore è
-        collegato al lato P. Nella maglia si trova $V_0-V_{\mathrm{ext}}$ e il
-        dislivello delle bande diventa $q(V_0-V_{\mathrm{ext}})$.
+  \item \textbf{Polarizzazione inversa.} Il positivo del generatore è sul lato N, come quello di $V_0$. Le due tensioni si sommano, e il gradino tra le bande passa da $qV_0$ a $q(V_0+V_{\mathrm{ext}})$. La barriera è più alta.
+  \item \textbf{Polarizzazione diretta.} Il positivo del generatore è sul lato P. Le due tensioni si sottraggono, e il gradino diventa $q(V_0-V_{\mathrm{ext}})$. La barriera è più bassa.
 \end{itemize}
 
-Completando il diagramma a bande compare una cosa difficile da accettare: il
-livello di Fermi non è più continuo. Nelle regioni neutre resta dov'era
-rispetto alle bande (vicino a $\Ev$ nel lato P, vicino a $\Ec$ nel lato N), ma
-tra i due lati c'è ora un dislivello, che vale proprio $qV_{\mathrm{ext}}$.
-Nel secondo caso il dislivello è capovolto, ma la sua ampiezza è sempre
-$qV_{\mathrm{ext}}$.
+D'ora in poi si usa una sola convenzione. La tensione $V$ sulla giunzione è positiva quando il lato P è positivo rispetto al lato N, cioè $V=V_{PN}$. La diretta corrisponde a $V>0$ e l'inversa a $V<0$, e in entrambi i casi la barriera vale $V_0-V$.
 
-\begin{definizione}[{Quasi-livelli di Fermi}]
-Con una sorgente esterna applicata non esiste più un unico livello di Fermi:
-si è sdoppiato in due \emph{quasi-livelli di Fermi}, uno per lato. Nel
-materiale neutro le cose vanno come all'equilibrio; il dislivello tra i due
-si manifesta nella regione di carica spaziale, dove si concentrano tutte le
-variazioni indotte dall'esterno, ed è sostenuto dal generatore. Si disegnano
-tratteggiati.
-\end{definizione}
-
-Il professore li ha aggiunti per completare il disegno, che si ritrova in
-qualunque testo sull'argomento. Il fatto che il livello non sia più uniforme
-corrisponde alla vaschetta inclinata: si sta sostenendo una situazione di non
-equilibrio.
-
-\begin{osservazione}
-Il disegno è coerente con quello all'equilibrio. Se nelle regioni neutre
-$\EF$ sta a una distanza $\delta$ da $\Ev$ nel lato P e da $\Ec$ nel lato N,
-all'equilibrio $qV_0=\Eg-2\delta$. Con il generatore il gradino delle bande
-cambia di $qV_{\mathrm{ext}}$ e, poiché le distanze $\delta$ nelle regioni
-neutre non cambiano, cambia della stessa quantità il dislivello tra i
-quasi-livelli.
-\end{osservazione}
-
-\begin{daverificare}
-Negli appunti il dislivello tra i quasi-livelli è indicato come
-$-qV_{\mathrm{ext}}$ in tutti e due i casi. A lezione il professore ha detto che
-l'ampiezza è sempre $qV_{\mathrm{ext}}$ e che nel secondo caso il dislivello è
-\emph{capovolto}: nel testo e nella figura è riportata un'ampiezza
-$qV_{\mathrm{ext}}$ con verso opposto nei due casi.
-\end{daverificare}
-
+\senzabarriera
 \subsection{Una corrente in un solo verso}
+\label{sc:sec:un-verso}
 
-Al di là delle rappresentazioni, resta la sostanza. Per la tensione si fissa
-una convenzione: $V$ è positiva quando il lato P è positivo rispetto al lato
-N ($V=V_{PN}$). La figura~\ref{sc:fig:4n-iv} mostra la corrente che si misura con
-questa convenzione, e i due casi che seguono spiegano da dove viene.
+La figura~\ref{sc:fig:4n-iv} mostra la corrente che si misura.
 
 \begin{figure}[!ht]
 \centering
@@ -332,49 +237,96 @@ $V_{PN}>0$, quasi nulla per $V_{PN}<0$.}
 \label{sc:fig:4n-iv}
 \end{figure}
 
-\textbf{Polarizzazione inversa.} Applicando la tensione in questo verso si è
-aumentato il potenziale che rimanda indietro i portatori che diffondono: gli
-elettroni che dal lato N diffondono verso P e le lacune che dal lato P
-diffondono verso N. All'equilibrio, però, il campo rimandava già indietro
-\emph{tutti} quelli che arrivavano. Se la diffusione porta un milione di
-elettroni, l'equilibrio è raggiunto quando il campo ne rimanda indietro un
-milione; aumentando il potenziale non se ne possono rimandare di più, perché
-di elettroni in arrivo non ce ne sono più di quel milione. Una volta esauriti
-i transitori la corrente resta praticamente nulla, a meno di alcune
-approssimazioni discusse nella sezione~\ref{sc:sec:4n-inversa}.
+Per capirla si guarda che cosa fa la barriera alle due correnti che all'equilibrio si pareggiavano.
 
-\textbf{Polarizzazione diretta.} Ora la tensione abbassa la barriera.
-All'equilibrio c'erano una corrente di elettroni per diffusione e una corrente
-di trasporto in verso opposto, sostenuta dal potenziale. Riducendo il
-potenziale si riduce la corrente di ritorno, mentre la diffusione, che dipende
-dalla differenza di concentrazione, resta \emph{accesa}: non è più bilanciata.
-Più è grande la tensione applicata, più la corrente di diffusione è
-sbilanciata. Ne risulta una corrente positiva, principalmente di diffusione,
-che cresce con la tensione; il legame non è lineare ma esponenziale, come si
-vedrà nella sezione~\ref{sc:sec:4n-legge-diodo}.
+\textbf{In diretta la barriera si abbassa.} La diffusione dipende dalla differenza di concentrazione tra i due lati, che è rimasta enorme, quindi la spinta c'è ancora tutta. Il campo che rimandava indietro i portatori è invece più debole. La diffusione non è più bilanciata e scorre una corrente, tanto più grande quanto più la tensione toglie il freno.
 
-Negli appunti il ragionamento è riassunto così: \emph{se il generatore esterno
-riduce l'effetto di $V_0$, l'effetto di $V_0$ che bilancia il movimento delle
-cariche per diffusione viene ridotto e quindi ho corrente}.
+\textbf{In inversa la barriera si alza.} Verrebbe da pensare che ora prevalga la deriva, e che scorra una forte corrente nell'altro verso. Il campo però può rimandare indietro solo i portatori che arrivano. Se la diffusione porta un milione di elettroni, all'equilibrio il campo ne rimanda già un milione. Un campo più forte non può rimandarne di più, perché non ce ne sono altri. La corrente resta quasi nulla per quanto si aumenti la tensione.
 
 \begin{risultato}[Comportamento raddrizzante]
-La giunzione PN lascia scorrere corrente in un solo verso: in polarizzazione
-diretta la corrente cresce in modo esponenziale con la tensione, in
-polarizzazione inversa è quasi nulla. È il comportamento che si descrive con
-il diodo.
+La giunzione PN lascia scorrere corrente in un solo verso. In polarizzazione diretta la corrente cresce in modo esponenziale con la tensione, in polarizzazione inversa è quasi nulla. È il comportamento che si descrive con il diodo.
 \end{risultato}
+
+\subsection{Da dove viene l'esponenziale}
+\label{sc:sec:bilancio}
+
+Resta da capire perché la crescita sia proprio esponenziale. Si può vedere con un disegno, prima di fare i conti (figura~\ref{sc:fig:4n-bilancio}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % #1 xshift, #2 altezza della barriera, #3 titolo, #4 risultato
+  \newcommand{\gradino}[4]{%
+    \begin{scope}[xshift=#1 cm]
+      \fill[rosso!10] (0,-0.35) rectangle (1.75,3.3);
+      \fill[azzurro!10] (2.75,-0.35) rectangle (4.5,3.3);
+      \draw[banda,arancio] (0,{0.4+#2}) -- (1.75,{0.4+#2}) -- (2.75,0.4) -- (4.5,0.4);
+      \foreach \x in {3.0,3.3,3.6,3.9,4.2} \node[elettrone] at (\x,0.55) {};
+      \foreach \x in {3.15,3.45,3.75,4.05} \node[elettrone] at (\x,0.73) {};
+      \node[elettrone] at (0.35,{0.55+#2}) {};
+      \draw[<->,thin,grigio] (0.35,0.4) -- (0.35,{0.4+#2});
+      \draw[thin,dashed,grigio] (0.2,0.4) -- (2.75,0.4);
+      \node[font=\bfseries\small] at (0.9,3.55) {P};
+      \node[font=\bfseries\small] at (3.6,3.55) {N};
+      \node[etich] at (2.25,4.1) {#3};
+      \node[etich] at (2.25,-0.8) {#4};
+    \end{scope}}
+  \gradino{0}{2.3}{inversa, $V<0$}{$I\simeq-I_0$}
+  \gradino{5.4}{1.6}{equilibrio, $V=0$}{$I=0$}
+  \gradino{10.8}{0.8}{diretta, $V>0$}{$I=I_0\,(e^{V/V_T}-1)$}
+  \node[font=\scriptsize,grigio!70!black,anchor=west] at (0.38,1.2) {$q(V_0-V)$};
+  \node[font=\scriptsize,grigio!70!black,anchor=west] at (5.78,1.1) {$qV_0$};
+  \node[font=\scriptsize,grigio!70!black,anchor=west] at (11.18,0.75) {$q(V_0-V)$};
+  % scendono: sempre uguale
+  \draw[-{Stealth},thick,verde] (1.55,3.02) to[bend left=25] (3.35,1.15);
+  \draw[-{Stealth},thick,verde] (6.95,2.32) to[bend left=25] (8.65,1.05);
+  \draw[-{Stealth},thick,verde] (12.35,1.52) to[bend left=25] (14.05,0.95);
+  % salgono
+  \draw[-{Stealth},thick,azzurro] (9.15,1.0) to[bend right=50] (6.75,2.65);
+  \draw[-{Stealth[length=4mm,width=4.5mm]},line width=2.6pt,azzurro] (14.6,1.0) to[bend right=55] (11.9,1.75);
+  \legenda{\voce{very thick, arancio}{$\Ec$}\quad \voce{-{Stealth},thick,azzurro}{elettroni che salgono da N a P (diffusione)}\\ \voce{-{Stealth},thick,verde}{elettroni che scendono da P a N (deriva)}\quad \vocep{azzurro}{elettrone libero}}
+\end{tikzpicture}
+\caption{Gli elettroni e la barriera nei tre casi. Quelli che scendono sono sempre gli stessi, perché dipendono da quanti ce ne sono nel lato P. Quelli che salgono dipendono dall'altezza del gradino. Disegno aggiunto, non presente negli appunti.}
+\label{sc:fig:4n-bilancio}
+\end{figure}
+
+\begin{nota}[contare chi supera la barriera]
+Questo ragionamento non è stato fatto a lezione. È il modo in cui di solito lo presentano i libri, e porta allo stesso risultato.
+
+Dal lato P al lato N gli elettroni scendono il gradino, spinti dal campo. Nel lato P sono minoritari, quindi pochi, e scendono tutti quelli che arrivano al bordo, che il gradino sia alto o basso. La loro corrente è una costante, $I_0$.
+
+Dal lato N al lato P gli elettroni devono salire. Sono moltissimi, ma ce la fanno solo quelli con abbastanza energia, e per la~\eqref{sc:eq:boltzmann} sono una frazione $e^{-q(V_0-V)/kT}$. All'equilibrio, con $V=0$, le due correnti sono uguali, quindi anche quella di chi sale vale $I_0$. Applicando una tensione $V$ il gradino si abbassa di $qV$, e la frazione che ce la fa viene moltiplicata per $e^{qV/kT}=e^{V/V_T}$. La corrente totale è la differenza
+\begin{equation*}
+  I=\underbrace{I_0\,e^{V/V_T}}_{\text{chi sale}}-\underbrace{I_0}_{\text{chi scende}}=I_0\left(e^{V/V_T}-1\right).
+\end{equation*}
+È la legge del diodo. Con $V$ negativa l'esponenziale si annulla e resta $-I_0$, con $V$ positiva domina. Le lacune fanno lo stesso percorso nel verso opposto, e la loro corrente si somma.
+\end{nota}
+
+\subsection{Che cosa diventa il livello di Fermi}
+\label{sc:sec:quasi-fermi}
+
+Nella figura~\ref{sc:fig:4n-bande-pol} il livello di Fermi non è più una retta unica. Nelle regioni neutre non è cambiato niente, quindi $\EF$ resta vicino a $\Ev$ nel lato P e vicino a $\Ec$ nel lato N. Ma il generatore ha spostato le bande di un lato rispetto all'altro, e i livelli di Fermi si sono spostati con loro. Tra i due c'è ora un dislivello che vale $qV_{\mathrm{ext}}$, con verso opposto nei due casi.%
+\footnote{\emph{Da verificare.} Negli appunti il dislivello è indicato come $-qV_{\mathrm{ext}}$ in tutti e due i casi. A lezione il professore ha detto che l'ampiezza è sempre $qV_{\mathrm{ext}}$ e che nel secondo caso il dislivello è \emph{capovolto}, come riportato qui e nella figura.}
+
+\begin{definizione}[{Quasi-livelli di Fermi}]
+Con una sorgente esterna applicata non esiste più un unico livello di Fermi. Si è sdoppiato in due \emph{quasi-livelli di Fermi}, uno per lato. Il dislivello tra i due si manifesta nella regione di carica spaziale, dove si concentrano tutte le variazioni indotte dall'esterno, ed è sostenuto dal generatore. Si disegnano tratteggiati.
+\end{definizione}
+
+È la vaschetta inclinata, tenuta così da chi la regge. Appena si stacca il generatore il livello torna uno solo.
+
+\begin{osservazione}
+Il disegno è coerente con quello all'equilibrio. Se nelle regioni neutre $\EF$ sta a una distanza $\delta$ da $\Ev$ nel lato P e da $\Ec$ nel lato N, all'equilibrio $qV_0=\Eg-2\delta$. Con il generatore il gradino delle bande cambia di $qV_{\mathrm{ext}}$ e, poiché le distanze $\delta$ non cambiano, cambia della stessa quantità il dislivello tra i quasi-livelli.
+\end{osservazione}
 
 % =====================================================================
 \section{Polarizzazione inversa}
 \label{sc:sec:4n-inversa}
 
+Con la barriera alzata la corrente è quasi nulla. Restano due cose da spiegare, da dove venga quel poco che scorre e che cosa succeda alla regione svuotata quando la tensione su di essa aumenta.
+
 \subsection{La corrente inversa \texorpdfstring{$I_0$}{I0}}
 
-Nel racconto intuitivo il professore ha tralasciato alcuni dettagli. Il primo:
-anche con la giunzione contropolarizzata un po' di corrente c'è. Non è zero
-ampere, è dell'ordine dei \unit{nA/cm^2}: piccola ma misurabile. A
-\qty{0}{V} la corrente è effettivamente zero, ma in polarizzazione inversa
-una piccola corrente scorre (figura~\ref{sc:fig:4n-i0}).
+La corrente inversa è dell'ordine dei \unit{nA/cm^2}, piccola ma misurabile (figura~\ref{sc:fig:4n-i0}). Negli appunti la domanda è scritta in rosso, \emph{da dove viene questa $I$?}
 
 \begin{figure}[!ht]
 \centering
@@ -397,35 +349,20 @@ polarizzazione inversa la corrente si assesta sul valore negativo $-I_0$.}
 \label{sc:fig:4n-i0}
 \end{figure}
 
-Negli appunti la
-domanda è scritta in rosso: \emph{da dove viene questa $I$?}
+Per rispondere si torna al silicio puro. La concentrazione $n_i$ è un equilibrio dinamico (sezione~\ref{sc:sec:intrinseco}), in cui di continuo alcune coppie elettrone-lacuna nascono per agitazione termica e altre si ricombinano. La vita di un elettrone libero è brevissima, microsecondi o meno.
 
-Per rispondere si torna alla prima lezione sui semiconduttori. La vita di un
-elettrone libero è brevissima, microsecondi o meno. La concentrazione
-intrinseca, circa $\qty{e10}{cm^{-3}}$ (nella sezione~3.3 si è usato
-$\qty{1.4e10}{cm^{-3}}$), è un equilibrio dinamico: da una parte gli elettroni
-che ricevono un po' di energia dal reticolo e fanno il salto, cioè la
-generazione termica; dall'altra quelli che si ricombinano.
-
-La generazione avviene in tutto il materiale, perché ovunque la temperatura è
-la stessa. Nelle regioni neutre gli elettroni generati restano in zona e si
-ricombinano vicino a dove sono nati. Quelli generati nella regione svuotata,
-invece, trovano un campo elettrico intenso che li spazza via prima che si
-ricombinino. Il campo li manda nello stesso verso in cui rimanda i portatori
-che diffondono: gli elettroni verso il lato N, le lacune verso il lato P.
+Le coppie nascono in tutto il materiale, perché la temperatura è la stessa ovunque. Quello che succede dopo dipende dal punto. Nelle regioni neutre l'elettrone resta in zona e si ricombina vicino a dove è nato. Nella regione svuotata trova un campo elettrico intenso, che lo spazza via prima che possa ricombinarsi. Gli elettroni finiscono nel lato N e le lacune nel lato P, cioè nello stesso verso in cui il campo rimanda i portatori che diffondono.
 
 \begin{risultato}[Origine di $I_0$]
-La piccola corrente inversa è la $I_0$ dell'equazione del diodo,
-$I=I_0\left(e^{V/V_T}-1\right)$. Corrisponde ai portatori generati
-termicamente all'interno della regione di carica spaziale, dove c'è il campo
-elettrico, e rimandati dal campo nei rispettivi lati.
+La piccola corrente inversa è la $I_0$ dell'equazione del diodo, $I=I_0\left(e^{V/V_T}-1\right)$. Corrisponde ai portatori generati termicamente all'interno della regione di carica spaziale, dove c'è il campo elettrico, e rimandati dal campo nei rispettivi lati.
 \end{risultato}
 
-\subsection{La regione svuotata si allarga}
+Non dipende quasi dalla tensione, perché il campo può raccogliere solo i portatori che la temperatura genera. Dipende invece moltissimo dalla temperatura, come si vedrà nella sezione~\ref{sc:sec:temperatura}.
 
-Il potenziale è l'integrale del campo, ma vale anche il contrario: il campo è
-la derivata del potenziale. Se la tensione inversa ha aumentato il dislivello
-di potenziale, deve essere aumentato anche il campo elettrico (figura~\ref{sc:fig:4n-allargamento}).
+\subsection{La regione svuotata si allarga}
+\label{sc:sec:allargamento}
+
+La tensione inversa aumenta il salto di potenziale ai capi della giunzione. Si può ripercorrere all'indietro la catena carica, campo, potenziale della sezione~\ref{sc:sec:potenziale} per vedere che cosa deve cambiare (figura~\ref{sc:fig:4n-allargamento}).
 
 \begin{figure}[!ht]
 \centering
@@ -489,40 +426,17 @@ stessi livelli $-qN_A$ e $+qN_D$, ma i rettangoli si estendono verso l'esterno
 \label{sc:fig:4n-allargamento}
 \end{figure}
 
-Il campo, però, è sostenuto da una carica spaziale fissata: nel lato P la
-densità è quella degli accettori, $-qN_A$, nel lato N quella dei donatori,
-$+qN_D$. La carica è la derivata del campo, quindi le pendenze del campo
-nei due lati sono fissate dai drogaggi. Non si può accumulare carica più
-densa: l'unico modo di avere più carica è scoprire altri ioni, svuotando dai
-portatori liberi un'altra porzione di materiale. Il triangolo del campo
-diventa quindi più profondo mantenendo le stesse pendenze, e la sua base si
-allarga (figura~\ref{sc:fig:4n-allargamento}).
+Il potenziale è l'integrale del campo, quindi se il salto cresce deve crescere l'area del triangolo del campo. Le pendenze dei suoi lati sono fissate dalla densità di carica, $-qN_A$ nel lato P e $+qN_D$ nel lato N, che dipende solo dal drogaggio. Il triangolo può crescere soltanto allargando la base e diventando più profondo. Allargare la base significa scoprire altri ioni, cioè svuotare dai portatori liberi un'altra fetta di materiale.%
+\footnote{Negli appunti il livello positivo della densità di carica è etichettato $N_B$. Si tratta di $N_D$, la concentrazione dei donatori.}
 
 \begin{risultato}
-La polarizzazione inversa allarga la regione di carica spaziale. Per
-bilanciare un potenziale maggiore serve una carica più grande, e la si trova
-estendendo la regione svuotata verso l'esterno; lontano dalla giunzione il
-materiale torna neutro.
+La polarizzazione inversa allarga la regione di carica spaziale. Per sostenere una tensione maggiore serve più carica, e la si trova estendendo la regione svuotata verso l'esterno. Lontano dalla giunzione il materiale resta neutro.
 \end{risultato}
-
-In questa regione non restano portatori liberi: elettroni e lacune generati
-termicamente vengono trasportati via subito dal campo, e nessuno resta a
-girare intorno all'atomo da cui è stato generato.
-
-\begin{osservazione}
-Negli appunti il livello positivo della densità di carica è etichettato
-$N_B$: si tratta di $N_D$, la concentrazione dei donatori.
-\end{osservazione}
 
 \subsection{Capacità di transizione}
 \label{sc:sec:4n-c0}
 
-Il professore ha messo in evidenza un effetto che chiama \emph{di secondo
-ordine} ma che servirà nel seguito: la larghezza della regione svuotata
-cambia con la tensione. All'aumentare della tensione inversa si scopre carica
-aggiuntiva, e più grande è la tensione più grande è la carica che si stabilisce
-ai capi della giunzione. Una carica accumulata che dipende da una tensione è,
-nel linguaggio dell'elettrotecnica, un condensatore (figura~\ref{sc:fig:4n-c0}).
+Se la tensione cambia, cambia dunque anche la carica scoperta ai capi della giunzione. Una carica accumulata che dipende da una tensione è, nel linguaggio dell'elettrotecnica, un condensatore (figura~\ref{sc:fig:4n-c0}).
 
 \begin{figure}[!ht]
 \centering
@@ -537,56 +451,29 @@ $C_0$, presente anche quando la giunzione è polarizzata inversamente.}
 \end{figure}
 
 \begin{definizione}[{Capacità di transizione}]
-Nel diodo reale, oltre alla giunzione con il suo potere raddrizzante, c'è in
-parallelo una capacità $C_0$, detta \emph{capacità di transizione}. È legata
-alla giunzione ed è presente a prescindere dal fatto che scorra corrente:
-anche con la tensione applicata in inversa una carica si accumula ai capi
-della giunzione.
+Nel diodo reale, oltre alla giunzione con il suo potere raddrizzante, c'è in parallelo una capacità $C_0$, detta \emph{capacità di transizione}. È legata alla regione svuotata ed è presente a prescindere dal fatto che scorra corrente, quindi anche in polarizzazione inversa.
 \end{definizione}
 
-Fino a qui si sono considerate condizioni statiche. Se ai capi di un diodo
-polarizzato inversamente si applica una tensione variabile, la carica ai capi
-della giunzione varia continuamente: $C_0$ si carica e si scarica, e si
-vedono correnti che vanno avanti e indietro.
-
-Nelle applicazioni elettrotecniche $C_0$ ha poco peso. Conta invece a
-radiofrequenza: si può credere di avere un diodo contropolarizzato, quindi un
-circuito aperto, e trovare che a frequenza molto elevata attraverso $C_0$
-passa più corrente di quella che passerebbe con la giunzione polarizzata
-direttamente.
-
-Il professore avrebbe potuto dire subito che il diodo è un diodo con una
-capacità in parallelo; ha preferito fare tutto il ragionamento per far vedere
-che cosa succede dentro il componente.
+In continua $C_0$ non si vede. Se però ai capi di un diodo polarizzato in inversa si applica una tensione variabile, $C_0$ si carica e si scarica, e nel circuito si vedono correnti che vanno avanti e indietro. Nelle applicazioni elettrotecniche l'effetto ha poco peso, mentre a radiofrequenza conta. Si può credere di avere un diodo contropolarizzato, quindi un circuito aperto, e trovare che a frequenza molto elevata attraverso $C_0$ passa più corrente di quella che passerebbe con la giunzione polarizzata direttamente.
 
 % =====================================================================
 \section{Polarizzazione diretta}
 \label{sc:sec:4n-diretta}
 
-\subsection{Iniezione dei portatori minoritari}
+Con la barriera abbassata i portatori passano dall'altra parte. Per calcolare la corrente si seguono in tre passi, quanti ne entrano, fin dove arrivano e quanta corrente trasportano.
 
-Per la polarizzazione diretta si guarda che cosa succede \emph{fuori} dalla
-giunzione, nel materiale. Lo spessore della regione svuotata, dell'ordine del
-centinaio di nanometri, viene trascurato e la giunzione è considerata un
-punto, $x=0$. Altrimenti servirebbero le coordinate dei due bordi della
-regione svuotata e tutte le formule andrebbero scritte con le traslazioni; qui
-interessa invece che cosa accade a qualche centinaio di nanometri o a qualche
-micron dalla giunzione.
+\subsection{Quanti ne entrano: l'iniezione dei minoritari}
 
-All'equilibrio le concentrazioni sono quelle del materiale drogato. Nel lato N
-gli elettroni sono tantissimi e le lacune pochissime:
+Un elettrone che dal lato N entra nel lato P diventa un portatore minoritario, perché lì di elettroni ce ne sono pochissimi. All'equilibrio le concentrazioni dei minoritari sono quelle date dall'azione di massa,
 \begin{equation}
-  n\simeq N_D,\qquad p=\frac{n_i^2}{N_D}=p_{n0};
+  n_{p0}=\frac{n_i^2}{N_A}\quad\text{(elettroni nel lato P)},\qquad
+  p_{n0}=\frac{n_i^2}{N_D}\quad\text{(lacune nel lato N)}.
 \end{equation}
-nel lato P vale il contrario:
-\begin{equation}
-  p\simeq N_A,\qquad n=\frac{n_i^2}{N_A}=n_{p0}.
-\end{equation}
-$p_{n0}$ è la concentrazione di lacune nel lato N all'equilibrio, $n_{p0}$
-quella di elettroni nel lato P.
+Il pedice indica il lato in cui si trovano e lo zero indica l'equilibrio.
 
-Il passo successivo il professore lo ha chiesto come atto di fede, pur
-dicendo che è il centro di tutto il discorso: non lo ha dimostrato.
+Lo spessore della regione svuotata, dell'ordine del centinaio di nanometri, si trascura. La giunzione è un punto, $x=0$, e si guarda che cosa accade fuori, a qualche centinaio di nanometri o a qualche micron. Tenere conto dei due bordi complicherebbe le formule con delle traslazioni senza cambiare il risultato.
+
+Con la tensione $V$ la concentrazione dei minoritari alla giunzione sale. Il professore ha dato la relazione senza dimostrarla, dicendo che è il centro di tutto il discorso.
 
 \begin{risultato}[Concentrazioni ai bordi della giunzione]
 \begin{equation}
@@ -596,8 +483,7 @@ dicendo che è il centro di tutto il discorso: non lo ha dimostrato.
 dove $V$ è la tensione applicata, positiva quando P è positivo rispetto a N.
 \end{risultato}
 
-Con la polarizzazione diretta si iniettano quindi elettroni nel lato P e
-lacune nel lato N, in quantità che dipende dalla tensione applicata (figura~\ref{sc:fig:4n-profili}).
+È lo stesso fattore $e^{V/V_T}$ della sezione~\ref{sc:sec:bilancio}. Quando la barriera si abbassa di $qV$, i portatori che riescono a superarla si moltiplicano per $e^{V/V_T}$, e di altrettanto aumenta la concentrazione di quelli arrivati dall'altra parte (figura~\ref{sc:fig:4n-profili}). La dipendenza è molto forte. Bastano \qty{60}{mV} in più per avere dieci volte più portatori, perché $e^{60/26}\approx10$.
 
 \begin{figure}[!ht]
 \centering
@@ -633,106 +519,64 @@ $p_n(0)$ verso $p_{n0}$. Le frecce indicano il verso della diffusione.}
 \label{sc:fig:4n-profili}
 \end{figure}
 
-Quello
-che conta, a rigore, non è la concentrazione assoluta ma l'eccesso rispetto
-all'equilibrio:
+A mettere in moto la diffusione è l'eccesso rispetto all'equilibrio,%
+\footnote{\emph{Da verificare.} Negli appunti le due relazioni sono scritte $n_p(0)=n_{p0}\,e^{V_0/V_T}-n_p$ e $p_n(0)=p_{n0}\,e^{V_0/V_T}-p_n$. Mescolano la concentrazione totale e l'eccesso, e all'esponente sembra di leggere $V_0$ (la grafia non è chiara). Le righe con $n'$ e $p'$ sono cancellate. Dalla registrazione $V$ è la tensione esterna applicata.}
 \begin{equation}
   n_p'(0)=n_p(0)-n_{p0}=n_{p0}\left(e^{V/V_T}-1\right),\qquad
   p_n'(0)=p_n(0)-p_{n0}=p_{n0}\left(e^{V/V_T}-1\right).
+  \label{sc:eq:4n-eccesso}
 \end{equation}
-Il professore ha detto che si tratta di un dettaglio e che il discorso si può
-seguire anche senza specificarlo. L'esponenziale $e^{V/V_T}$ della legge del
-diodo è l'eco proprio di questa quantità di portatori minoritari iniettati
-che compare alla giunzione per effetto della tensione applicata.
+Il $-1$ della legge del diodo nasce qui. Senza tensione l'eccesso è zero, e non c'è niente che diffonda.
 
-\begin{daverificare}
-Negli appunti le due relazioni sono scritte
-$n_p(0)=n_{p0}\,e^{V_0/V_T}-n_p$ e $p_n(0)=p_{n0}\,e^{V_0/V_T}-p_n$:
-mescolano la concentrazione totale e l'eccesso, e all'esponente sembra di
-leggere $V_0$ (la grafia non è chiara). Le righe con $n'$ e $p'$ sono
-cancellate. Dalla registrazione $V$ è la tensione esterna applicata,
-$n_p(0)=n_{p0}e^{V/V_T}$ e l'eccesso è $n_{p0}(e^{V/V_T}-1)$; analogamente per
-le lacune.
-\end{daverificare}
+\subsection{Fin dove arrivano: la lunghezza di diffusione}
 
-Gli elettroni iniettati nel lato P hanno vita difficile: trovano moltissime
-lacune e si ricombinano rapidamente, ma intanto si muovono. Diffondono per una
-lunghezza di diffusione (figura~\ref{sc:fig:LN}) e lontano dalla giunzione la
-loro concentrazione tende al valore di equilibrio $n_{p0}$. Lo stesso fanno le
-lacune iniettate nel lato N. Gli elettroni diffondono verso le $x$ negative,
-le lacune verso le $x$ positive:
+Gli elettroni iniettati nel lato P trovano moltissime lacune e si ricombinano, ma intanto si allontanano dalla giunzione. È la situazione della figura~\ref{sc:fig:LN}, con la giunzione al posto dell'interfaccia. L'eccesso si spegne in modo esponenziale, con la lunghezza di diffusione come distanza caratteristica, e lontano la concentrazione torna a $n_{p0}$. Le lacune iniettate nel lato N fanno lo stesso dall'altra parte. Gli elettroni vanno verso le $x$ negative e le lacune verso le $x$ positive, quindi
 \begin{equation}
-  n_p'(x)=\bigl(n_p(0)-n_{p0}\bigr)\,e^{x/L_N}\quad(x<0),\qquad
-  p_n'(x)=\bigl(p_n(0)-p_{n0}\bigr)\,e^{-x/L_P}\quad(x>0).
+  n_p'(x)=n_p'(0)\,e^{x/L_N}\quad(x<0),\qquad
+  p_n'(x)=p_n'(0)\,e^{-x/L_P}\quad(x>0).
 \end{equation}
 
-\subsection{Dalla diffusione alla legge del diodo}
+\subsection{Quanta corrente trasportano: la legge del diodo}
 \label{sc:sec:4n-legge-diodo}
 
-Le lacune vanno verso destra e gli elettroni verso sinistra. Cariche negative
-che si muovono verso sinistra equivalgono a una corrente verso destra, quindi
-le due correnti hanno lo stesso verso e si sommano.
-
-Sono correnti di diffusione, proporzionali al gradiente della concentrazione
-(equazione~\eqref{sc:eq:diffusione}). Le derivate dei due profili sono
+Una concentrazione che varia con la posizione dà una corrente di diffusione, proporzionale alla sua pendenza (equazione~\eqref{sc:eq:diffusione}). Le pendenze dei due profili sono
 \begin{equation}
-  \frac{\dd n_p}{\dd x}=\frac{n_p(0)-n_{p0}}{L_N}\,e^{x/L_N},\qquad
-  \frac{\dd p_n}{\dd x}=-\frac{p_n(0)-p_{n0}}{L_P}\,e^{-x/L_P},
+  \frac{\dd n_p}{\dd x}=\frac{n_p'(0)}{L_N}\,e^{x/L_N},\qquad
+  \frac{\dd p_n}{\dd x}=-\frac{p_n'(0)}{L_P}\,e^{-x/L_P}.
 \end{equation}
-e la densità di corrente totale è
+
+Le lacune vanno verso destra, e la loro corrente è verso destra. Gli elettroni vanno verso sinistra, ma sono negativi, e anche la loro corrente è verso destra. I due contributi si sommano,
 \begin{equation}
-  J_{\mathrm{tot}}=q\left[D_n\,\frac{n_p(0)-n_{p0}}{L_N}\,e^{x/L_N}
-   +D_p\,\frac{p_n(0)-p_{n0}}{L_P}\,e^{-x/L_P}\right].
+  J=q\left[D_n\,\frac{n_p'(0)}{L_N}\,e^{x/L_N}
+   +D_p\,\frac{p_n'(0)}{L_P}\,e^{-x/L_P}\right],
 \end{equation}
-I segni dei due termini concordano: per le lacune cambia il segno della carica,
-ma cambia anche il verso della diffusione.
+dove il primo termine vale nel lato P e il secondo nel lato N.
 
-Il professore ha aggiunto un'osservazione. Nel circuito il lato P e il lato N
-sono in serie, quindi la corrente totale è la stessa in qualunque sezione.
-Allontanandosi dalla giunzione, però, le correnti dei minoritari si esauriscono
-man mano che i portatori scompaiono, e subentrano i portatori maggioritari: lì
-la corrente non si sa scrivere. L'unico punto in cui si conoscono entrambi i
-contributi è $x=0$, dato che lo spessore della giunzione è stato trascurato.
-
-In $x=0$ gli esponenziali valgono 1 e, sostituendo le concentrazioni
-iniettate~\eqref{sc:eq:4n-iniezione}, alla lavagna si è ottenuto:
+Resta da scegliere il punto in cui calcolarla. La corrente totale è la stessa in ogni sezione, perché i due lati sono in serie. Allontanandosi dalla giunzione però i minoritari scompaiono, e la corrente passa ai maggioritari, che non si sa scrivere altrettanto facilmente. L'unico punto in cui si conoscono entrambi i contributi è $x=0$, dove gli esponenziali valgono 1. Sostituendo gli eccessi~\eqref{sc:eq:4n-eccesso} si ottiene il risultato.
 
 \begin{risultato}[Legge del diodo]
 \begin{equation}
-  J_{\mathrm{tot}}(0)=q\left[\frac{D_n}{L_N}\,n_{p0}\,e^{V/V_T}
-     +\frac{D_p}{L_P}\,p_{n0}\,e^{V/V_T}\right]
-  =\underbrace{q\left[\frac{D_n}{L_N}\,n_{p0}+\frac{D_p}{L_P}\,p_{n0}\right]}_{J_0}
-   e^{V/V_T}.
+  J=J_0\left(e^{V/V_T}-1\right),\qquad
+  J_0=q\left[\frac{D_n}{L_N}\,n_{p0}+\frac{D_p}{L_P}\,p_{n0}\right].
   \label{sc:eq:4n-diodo}
 \end{equation}
-Tenendo conto che conta l'eccesso di portatori, si ottiene
-$J=J_0\left(e^{V/V_T}-1\right)$: è la legge del diodo.
+L'esponenziale dice quanti portatori superano la barriera, $J_0$ raccoglie tutto ciò che dipende dal materiale e dal drogaggio.
 \end{risultato}
 
-Alla lavagna il $-1$ è stato trascurato, coerentemente con la scelta di
-lavorare con le concentrazioni assolute invece che con gli eccessi (vedi la
-nota della sezione precedente). Il professore ha dichiarato di aver fatto, nei
-passaggi, alcune ipotesi che non ha esplicitato tutte.
+Alla lavagna il $-1$ è stato trascurato, perché si è lavorato con le concentrazioni assolute invece che con gli eccessi, e il professore ha dichiarato di aver fatto alcune ipotesi senza esplicitarle tutte. Le derivazioni rigorose si fanno in corsi specialistici.
 
-Il coefficiente $J_0$ dipende dai coefficienti di diffusione e dai dettagli
-del trasporto nel materiale. A meno di questo coefficiente resta il termine
-esponenziale, che è lo stesso che descriveva quanti portatori vengono
-iniettati ai capi della giunzione.
+Con questo si chiude il discorso aperto con la~\eqref{sc:eq:diodo-iniziale}. Fenomeni che avvengono a pochi micron dal contatto tra due materiali, elettroni che diffondono e si ricombinano, spiegano un componente che porta \qty{10}{A}. Anche l'esponenziale che di solito si sostituisce con un generatore costante da \qty{0.6}{V} viene da lì. La polarizzazione diretta toglie il freno e lascia debordare la diffusione.
 
-Il professore ha spiegato perché ha raccontato tutto questo. Voleva mostrare
-il legame tra fenomeni microscopici, elettroni che diffondono e si
-ricombinano a pochi micron dal contatto tra due materiali drogati in modo
-diverso, e un componente che porta \qty{10}{A}. L'esponenziale che di solito
-si sostituisce con un generatore di tensione costante da \qty{0.6}{V} nasce
-dal bilanciamento tra corrente di diffusione e corrente di trasporto: la
-polarizzazione diretta toglie il freno e lascia debordare la diffusione. Le
-derivazioni rigorose di queste relazioni si fanno in corsi specialistici.
+\begin{daverificare}
+Sull'origine di $I_0$ le due spiegazioni della lezione non coincidono. Nella sezione~\ref{sc:sec:4n-inversa} la corrente $I_0$ è attribuita ai portatori generati termicamente nella regione di carica spaziale. Nel riepilogo dopo la pausa il professore dice che è \emph{soprattutto una corrente di diffusione}, e l'espressione di $J_0$ in~\eqref{sc:eq:4n-diodo} contiene la diffusione dei minoritari. Le due descrizioni vanno riconciliate sul libro.
+\end{daverificare}
 
 \subsection{Effetto della temperatura}
+\label{sc:sec:temperatura}
 
-Dentro $n_{p0}$ e $p_{n0}$, e quindi dentro $J_0$, è nascosto un termine
-$e^{-\Eg/\kT}$. È il più potente dei termini che compaiono in $J_0$ e dice che
-la corrente inversa dipende fortemente dalla temperatura (figura~\ref{sc:fig:4n-temperatura}).
+Le concentrazioni $n_{p0}$ e $p_{n0}$ dentro $J_0$ sono proporzionali a $n_i^2$, e quindi contengono un termine $e^{-\Eg/\kT}$. È il più potente dei termini che compaiono in $J_0$. Se il diodo si scalda più portatori riescono a fare il salto, e la corrente inversa aumenta fortemente. Un materiale con un gap più grande ha invece meno portatori e una $J_0$ più piccola.
+
+Con una $I_0$ più grande serve meno tensione per avere la stessa corrente. A pari corrente la tensione ai capi del diodo \emph{diminuisce} quando la temperatura aumenta (figura~\ref{sc:fig:4n-temperatura}).
 
 \begin{figure}[!ht]
 \centering
@@ -757,37 +601,18 @@ corrente la tensione sul diodo è minore.}
 \label{sc:fig:4n-temperatura}
 \end{figure}
 
-Se il diodo viene
-portato ad alta temperatura più portatori riescono a fare il salto, le
-concentrazioni crescono e $I_0$ aumenta; più grande è il gap, meno portatori
-ci sono.
-
-La caratteristica di conseguenza si sposta: a pari corrente, la tensione ai
-capi del diodo \emph{diminuisce} quando la temperatura aumenta
-(figura~\ref{sc:fig:4n-temperatura}).
-
 \begin{esempio}[Con i numeri della lezione]
-Se a temperatura ambiente l'approssimazione giusta per la tensione del diodo è
-\qty{0.6}{V}, portando il diodo a \qty{-40}{\celsius} si trovano
-\qtyrange{0.7}{0.8}{V}. Verso \qty{100}{\celsius}, temperatura a cui il diodo
-può arrivare, i \qty{0.6}{V} sono approssimati meglio da \qty{0.5}{V}. A
-\qty{200}{\celsius} il diodo non sopravvive.
+Se a temperatura ambiente l'approssimazione giusta per la tensione del diodo è \qty{0.6}{V}, portando il diodo a \qty{-40}{\celsius} si trovano \qtyrange{0.7}{0.8}{V}. Verso \qty{100}{\celsius}, temperatura a cui il diodo può arrivare, i \qty{0.6}{V} sono approssimati meglio da \qty{0.5}{V}. A \qty{200}{\celsius} il diodo non sopravvive.
 \end{esempio}
 
 \begin{daverificare}
-Il valore del coefficiente termico non si ricava con sicurezza dalla
-registrazione. Il professore parla di pochi millivolt per grado e scrive
-\qty{60}{mV} per una variazione di una decina di gradi a corrente costante, ma
-si corregge più volte. Negli appunti non c'è nessun numero.
+Il valore del coefficiente termico non si ricava con sicurezza dalla registrazione. Il professore parla di pochi millivolt per grado e scrive \qty{60}{mV} per una variazione di una decina di gradi a corrente costante, ma si corregge più volte. Negli appunti non c'è nessun numero.
 \end{daverificare}
 
 \subsection{Capacità di diffusione}
 \label{sc:sec:4n-cd}
 
-C'è un ultimo aspetto del diodo reale. In polarizzazione diretta, a sinistra
-della giunzione ci sono elettroni in eccesso e a destra lacune in eccesso:
-sono due cariche consistenti, di segno opposto, a una distanza di poche decine
-di nanometri l'una dall'altra, e interagiscono elettricamente (figura~\ref{sc:fig:4n-modello-capacita}a).
+I portatori iniettati hanno un'altra conseguenza. In polarizzazione diretta, a sinistra della giunzione ci sono elettroni in eccesso e a destra lacune in eccesso. Sono due cariche consistenti, di segno opposto, a poche decine di nanometri l'una dall'altra (figura~\ref{sc:fig:4n-modello-capacita}a).
 
 \begin{figure}[!ht]
 \centering
@@ -833,81 +658,29 @@ corrente.}
 \label{sc:fig:4n-modello-capacita}
 \end{figure}
 
-È la
-situazione di un condensatore, con
-\begin{equation}
-  C=\frac{\varepsilon A}{d}
-\end{equation}
-e $d$ piccolissima.
-
-Perché ci sia una capacità la carica deve variare con la tensione. Se si
-cambia la corrente, cambia la tensione applicata alla giunzione e i profili
-dei minoritari si alzano con $e^{V/V_T}$: la carica accumulata non solo c'è,
-ma dipende dalla tensione o, che è lo stesso, dalla corrente che scorre (la
-corrente si ottiene proprio dalla derivata di queste concentrazioni).
+È la situazione di un condensatore con le armature vicinissime, $C=\varepsilon A/d$ con $d$ piccolissima. La carica inoltre varia con la tensione, perché i profili si alzano con $e^{V/V_T}$, e quindi varia anche con la corrente.
 
 \begin{definizione}[{Capacità di diffusione}]
-La carica dei portatori minoritari iniettati ai lati della giunzione dà luogo
-alla \emph{capacità di diffusione} $C_D$. Non è costante, cresce con la
-corrente ed è molto più grande della capacità di transizione:
-$C_D\gg C_0$.
+La carica dei portatori minoritari iniettati ai lati della giunzione dà luogo alla \emph{capacità di diffusione} $C_D$. Non è costante, cresce con la corrente ed è molto più grande della capacità di transizione, $C_D\gg C_0$.
 \end{definizione}
 
-Se la corrente non c'è, come in polarizzazione inversa, domina $C_0$, che è
-sempre presente. In polarizzazione diretta, più corrente scorre e maggiore è
-la carica accumulata ai capi della giunzione. Nel riepilogo dopo la pausa il
-professore l'ha detto così: con un nanofarad in parallelo a un picofarad,
-comanda il nanofarad.
-
-\begin{daverificare}
-Nello schema degli appunti le due capacità in parallelo al diodo sembrano
-etichettate $C_D$ e $C_D(I)$. Dalla registrazione e dal riepilogo dopo la
-pausa le capacità del diodo reale sono due, $C_0$ e $C_D$: nella
-figura~\ref{sc:fig:4n-modello-capacita}(b) sono indicate così.
-\end{daverificare}
-
-Gli effetti di $C_D$, che i progettisti conoscono bene, si vedono nei
-transitori: sono l'argomento della sezione~\ref{sc:sec:4n-transitori}.
+Le due capacità sono in parallelo e hanno origini diverse (figura~\ref{sc:fig:4n-modello-capacita}b).%
+\footnote{\emph{Da verificare.} Nello schema degli appunti le due capacità in parallelo al diodo sembrano etichettate $C_D$ e $C_D(I)$. Dalla registrazione e dal riepilogo dopo la pausa sono $C_0$ e $C_D$.}
+La $C_0$ è la carica degli ioni nella regione svuotata e c'è sempre. La $C_D$ è la carica dei minoritari iniettati e c'è solo quando scorre corrente. In inversa resta quindi solo $C_0$, in diretta domina $C_D$. Come ha detto il professore, con un nanofarad in parallelo a un picofarad comanda il nanofarad.
 
 \subsection{I concetti da ricordare}
 
 \begin{professore}
-Le discussioni sulla fisica dei dispositivi non servono ad aggiungere pagine
-da studiare: servono a capire che cosa si vede quando si lavora con i
-componenti. Normalmente il professore non chiede la dimostrazione, che lui
-stesso ha fatto rapidamente; i concetti invece sono importanti.
+Le discussioni sulla fisica dei dispositivi non servono ad aggiungere pagine da studiare. Servono a capire che cosa si vede quando si lavora con i componenti. Normalmente il professore non chiede la dimostrazione, che lui stesso ha fatto rapidamente. I concetti invece sono importanti.
 \end{professore}
 
-Dopo la pausa il professore ha elencato i concetti visti:
+Dopo la pausa il professore ha elencato i concetti visti.
 \begin{enumerate}
-  \item il potere raddrizzante nasce dall'asimmetria creata avvicinando
-        materiali diversi: raggiunto l'equilibrio, lo si può alterare a favore
-        del passaggio di corrente in una sola direzione. Non è l'unico modo di
-        realizzare un diodo: ce ne sono altri, accennati più avanti
-        (sezione~\ref{sc:sec:4n-schottky});
-  \item in polarizzazione inversa scorre la corrente $I_0$, che dipende
-        fortemente dalla temperatura: ad alta temperatura le correnti inverse
-        diventano importanti;
-  \item un diodo reale presenta due capacità in parallelo: la capacità di
-        transizione $C_0$, molto piccola ma presente anche in polarizzazione
-        inversa, e in polarizzazione diretta la capacità di diffusione $C_D$,
-        molto più grande, che di fatto la sovrasta;
-  \item il funzionamento si basa sulle correnti di diffusione dei portatori
-        minoritari. I maggioritari sono così tanti che bilanciano subito
-        tutto; quello che si riesce a controllare è la piccola corrente
-        iniettata da un lato all'altro, che dipende da quanto la tensione
-        applicata sbilancia la giunzione. Più è forte lo sbilanciamento, più
-        è forte questa corrente.
+  \item Il potere raddrizzante nasce dall'asimmetria creata avvicinando materiali diversi. Raggiunto l'equilibrio, lo si può alterare a favore del passaggio di corrente in una sola direzione. La giunzione PN non è l'unico modo di realizzare un diodo (sezione~\ref{sc:sec:4n-schottky}).
+  \item In polarizzazione inversa scorre la corrente $I_0$, che dipende fortemente dalla temperatura. Ad alta temperatura le correnti inverse diventano importanti.
+  \item Un diodo reale presenta due capacità in parallelo, la capacità di transizione $C_0$, molto piccola ma presente anche in polarizzazione inversa, e in polarizzazione diretta la capacità di diffusione $C_D$, molto più grande, che di fatto la sovrasta.
+  \item Il funzionamento si basa sulle correnti di diffusione dei portatori minoritari. I maggioritari sono così tanti che bilanciano subito tutto. Quello che si riesce a controllare è la piccola corrente iniettata da un lato all'altro, che dipende da quanto la tensione applicata sbilancia la giunzione.
 \end{enumerate}
-
-\begin{daverificare}
-Sull'origine di $I_0$ le due spiegazioni della lezione non coincidono. Nella
-sezione~\ref{sc:sec:4n-inversa} la corrente $I_0$ è attribuita ai portatori generati
-termicamente nella regione di carica spaziale; nel riepilogo dopo la pausa il
-professore dice che è \emph{soprattutto una corrente di diffusione}, e
-l'espressione di $J_0$ in~\eqref{sc:eq:4n-diodo} è scritta in termini di
-diffusione dei minoritari. Le due descrizioni vanno riconciliate sul libro.
-\end{daverificare}
 
 % =====================================================================
 %  Lezione del 4 novembre - PARTE B: transitori, Schottky, luce
@@ -918,9 +691,7 @@ diffusione dei minoritari. Le due descrizioni vanno riconciliate sul libro.
 \section{Transitori del diodo}
 \label{sc:sec:4n-transitori}
 
-Finora i circuiti con il diodo sono stati studiati in continua. Si guarda
-adesso cosa succede in risposta a un transitorio, e qui entra in gioco la
-capacità di diffusione $C_D$ descritta nella sezione~\ref{sc:sec:4n-cd}.
+La capacità di diffusione $C_D$ (sezione~\ref{sc:sec:4n-cd}) non si nota finché la tensione è costante. Quando il diodo deve passare dalla conduzione al blocco, però, i minoritari accumulati ai lati della giunzione devono sparire, e serve del tempo. Quando deve passare dal blocco alla conduzione devono arrivare, e serve del tempo anche per questo. I due transitori si chiamano reverse recovery e forward recovery.
 
 \subsection{Spegnimento: reverse recovery}
 \label{sc:sec:4n-rr}
@@ -1178,8 +949,7 @@ commutano rapidamente correnti.
 
 \subsection{Simbolo e struttura}
 
-Non esistono solo diodi a giunzione PN. Uno dei più usati è il diodo
-\emph{Schottky}. Il suo simbolo ha la barra del catodo con i due ricci a
+Il reverse recovery viene dai portatori minoritari accumulati. Un diodo che conducesse senza usare i minoritari non avrebbe questo problema, ed esiste. È il diodo \emph{Schottky}, uno dei più usati. Il suo simbolo ha la barra del catodo con i due ricci a
 «S» (figura~\ref{sc:fig:4n-simboli}).
 
 \begin{figure}[!ht]
@@ -1253,7 +1023,7 @@ carica negativa, cioè elettroni arrivati dal semiconduttore. Nella figura si
 
 \subsection{Caduta diretta più bassa}
 
-La particolarità dello Schottky è che nel trasporto non sono coinvolti i
+Nello Schottky il trasporto non coinvolge i
 portatori minoritari, che sono pochi e lenti da smaltire, ma i portatori
 \emph{maggioritari}: nel semiconduttore N gli elettroni, che sono
 tantissimi. A parità di tensione applicata la corrente è più alta, e la curva
@@ -1422,11 +1192,7 @@ molto oltre i \qty{200}{V}.
 
 \subsection{Generare portatori con i fotoni}
 
-Finora gli elettroni in banda di conduzione venivano dall'agitazione termica
-del reticolo: la statistica di Fermi dice quanti elettroni, in un
-semiconduttore intrinseco, ricevono abbastanza energia per saltare dalla
-banda di valenza alla banda di conduzione. C'è un altro modo per generarli:
-far entrare luce nel materiale (figura~\ref{sc:fig:4n-fotone}).
+Finora l'energia per portare un elettrone in banda di conduzione veniva dall'agitazione termica, che in media dà solo \qty{26}{meV} contro un gap di \qty{1.1}{eV}. Per questo i portatori generati erano così pochi. Un fotone di luce visibile porta da solo circa \qty{2}{eV}, più di quanto serve per il salto, quindi far entrare luce nel materiale è un modo molto efficace di generare portatori (figura~\ref{sc:fig:4n-fotone}).
 
 \begin{figure}[!ht]
 \centering
@@ -1514,7 +1280,9 @@ generati in eccesso si possono incanalare verso l'esterno: l'energia dei
 fotoni diventa energia elettrica che viene trasferita a un carico. Per farlo
 serve il contatto tra materiali diversi, cioè un potenziale di contatto che
 separi le cariche e renda possibile il passaggio in un verso e improbabile
-nell'altro.
+nell'altro. È la barriera della giunzione, la stessa che in polarizzazione
+inversa raccoglieva i portatori generati dalla temperatura e dava $I_0$. Qui i
+portatori li genera la luce, e sono molti di più.
 
 Nelle celle solari più usate oggi c'è una regione P molto spessa e una
 regione N molto sottile (figura~\ref{sc:fig:4n-cella}).
