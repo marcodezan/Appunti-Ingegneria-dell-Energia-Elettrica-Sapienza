@@ -53,27 +53,28 @@ Con $n$ bit i livelli sono $2^n$. Se si assegna il livello inferiore l'errore ar
 \fonte{Dalla \rif{l1214:sec:digitale}.}
 
 % ------------------------------------------------------------------ SAR
-\begin{consegna}{Clock di un convertitore ad approssimazioni successive}
+\begin{consegna}{Convertitore ad approssimazioni successive}
 Un convertitore ad approssimazioni successive decide un bit per ogni colpo di clock.
 \begin{richieste}
-  \item Determinare la frequenza di clock per ottenere \num{1000} conversioni al secondo con 3 bit e con 10 bit.
-  \item Determinare il clock necessario per \num{2e9} conversioni al secondo con 8 bit, e commentare.
-  \item Per il caso a 3 bit, con fondo scala \SI{8}{\volt} e ingresso \SI{5.3}{\volt}, scrivere i confronti e il risultato.
+  \item Il convertitore ha 3 bit e fondo scala $V_{CC}$. L'ingresso è compreso fra $\frac58V_{CC}$ e $\frac68V_{CC}$. Scrivere la sequenza dei confronti e il risultato.
+  \item Determinare la frequenza di clock per campionare a \SI{1}{\kilo\hertz} con 3 bit e con 10 bit.
+  \item Un segnale con banda di \SI{1}{\giga\hertz} va convertito con 8 bit. Determinare la frequenza di campionamento e quella di clock.
 \end{richieste}
 \end{consegna}
 \svolgimento
 Il convertitore cerca il risultato per dimezzamenti. A ogni colpo confronta l'ingresso con il centro dell'intervallo rimasto e scarta la metà sbagliata, partendo dal bit più significativo.
-\annotata{\begin{tikzpicture}\begin{axis}[piano, width=8.6cm, height=5.2cm, xmin=0, xmax=3.3, ymin=0, ymax=8.6, xtick={0.5,1.5,2.5}, xticklabels={bit 2,bit 1,bit 0}, ytick={0,1,...,8}, xlabel={colpi di clock}, ylabel={tensione [V]}]
-  \addplot[segn, domain=0:3.1, samples=2] {5.3}; \addplot[usc] coordinates {(0,4)(1,4)(1,6)(2,6)(2,5)(3,5)}; 
-  \node[above, font=\scriptsize] at (axis cs:0.5,4) {tiene, 1}; \node[above, font=\scriptsize] at (axis cs:1.5,6) {scarta, 0}; \node[below, font=\scriptsize] at (axis cs:2.5,5) {tiene, 1};
-  \end{axis}\legenda{\voce{segn}{ingresso}\quad\voce{usc}{uscita del D/A}}\end{tikzpicture}}{I tre confronti del punto c). Un bit resta a 1 se la tensione proposta non supera l'ingresso.}
-\textbf{a)} Con 3 bit servono tre colpi per conversione, quindi \SI{3}{\kilo\hertz}. Con 10 bit \SI{10}{\kilo\hertz}.
+\annotata{\begin{tikzpicture}\begin{axis}[piano, width=8.8cm, height=5.4cm, xmin=0, xmax=3.3, ymin=0, ymax=8.6, xtick={0.5,1.5,2.5}, xticklabels={primo,secondo,terzo}, ytick={0,1,...,8}, yticklabels={0,,2/8,,4/8,5/8,6/8,,1}, xlabel={colpo}, ylabel={$V/V_{CC}$}]
+  \addplot[draw=none, fill=grigio!20] coordinates {(0,5)(3.1,5)(3.1,6)(0,6)} \closedcycle;
+  \addplot[usc] coordinates {(0,4)(1,4)(1,6)(2,6)(2,5)(3,5)};
+  \node[above, font=\scriptsize] at (axis cs:0.5,4) {100: tiene}; \node[above, font=\scriptsize] at (axis cs:1.5,6) {110: scarta}; \node[below, font=\scriptsize] at (axis cs:2.5,5) {101: tiene};
+  \end{axis}\legenda{\voce{usc}{tensione di prova, dal D/A}\quad\vocea{fill=grigio!20}{intervallo dell'ingresso}}\end{tikzpicture}}{I tre confronti del punto a). Il bit di prova resta a 1 se la tensione proposta non supera l'ingresso.}
+\textbf{a)} Si prova 100, cioè $\frac48V_{CC}$. L'ingresso è maggiore e il primo bit resta 1. Si prova 110, cioè $\frac68V_{CC}$. L'ingresso è minore e il secondo bit torna a 0. Si prova 101, cioè $\frac58V_{CC}$. L'ingresso è maggiore e il terzo bit resta 1. Il risultato è 101.
 
-\textbf{b)} $8\cdot\SI{2}{\giga\hertz} = \SI{16}{\giga\hertz}$, una frequenza troppo alta per il comparatore e la logica. A queste velocità si usa il convertitore flash, che fa tutti i confronti insieme.
+\textbf{b)} Con 3 bit servono tre colpi per conversione, quindi \SI{3}{\kilo\hertz}. Con 10 bit \SI{10}{\kilo\hertz}.
 
-\textbf{c)} Si prova con \SI{4}{\volt}, minore di 5,3, e il primo bit è 1. Si prova con \SI{6}{\volt}, maggiore, e il secondo è 0. Si prova con \SI{5}{\volt}, minore, e il terzo è 1. Il risultato è 101, cioè \SI{5}{\volt}, con un errore di \SI{0.3}{\volt} che sta dentro il quanto di \SI{1}{\volt}.
-\risultati{a) 3 e \SI{10}{\kilo\hertz}; b) \SI{16}{\giga\hertz}; c) 101.}
-\fonte{Dalla \rif{l1217:sec:sar}. I valori del punto c) sono scelti dal redattore.}
+\textbf{c)} Per il teorema del campionamento servono almeno \SI{2}{\giga\hertz}, e con 8 colpi per conversione il clock è $8\cdot\SI{2}{\giga\hertz} = \SI{16}{\giga\hertz}$. È troppo per il comparatore e la logica. A queste velocità si usa il convertitore flash, che fa tutti i confronti insieme.
+\risultati{a) 100, 110, 101, risultato 101; b) 3 e \SI{10}{\kilo\hertz}; c) \SI{2}{\giga\hertz} e \SI{16}{\giga\hertz}.}
+\fonte{Dalla \rif{l1217:sec:sar}.}
 
 % ------------------------------------------------------------------ delta-sigma
 \newcommand{\cirDS}{\begin{circuitikz}[scale=0.86, transform shape]
@@ -86,11 +87,14 @@ Il convertitore cerca il risultato per dimezzamenti. A ogni colpo confronta l'in
 \begin{consegna}{Convertitore delta-sigma}
 Nel convertitore in figura il D/A a un bit fornisce $V_C = +V_{CC}$ quando $Q = 1$ e $V_C = -V_{CC}$ quando $Q = 0$. Il comparatore dà 1 se $V_I > 0$.
 \solofig{\cirDS}
-\dati $V_{CC} = \SI{5}{\volt}$, $V_{IN} = \SI{2}{\volt}$, $R_1 = R_2 = \SI{1}{\kilo\ohm}$.
-\richiesta Calcolare la corrente nel condensatore nei due stati e la frazione di tempo in cui l'uscita $\overline Q$ è alta.
+\dati $V_{CC} = \SI{5}{\volt}$, $V_{IN} = \SI{2}{\volt}$, $R_1 = R_2 = R = \SI{1}{\kilo\ohm}$.
+\begin{richieste}
+  \item Calcolare la corrente nel condensatore nei due stati e disegnare $V_I(t)$ e $\overline Q(t)$.
+  \item Determinare il duty cycle di $\overline Q$ con $V_{IN} = 0$ e con $V_{IN}$ vicina a $V_{CC}$.
+\end{richieste}
 \end{consegna}
 \svolgimento
-Il nodo $-$ dell'integratore è a massa virtuale, quindi le correnti di $R_1$ e $R_2$ si sommano nel condensatore,
+\textbf{a)} Il nodo $-$ dell'integratore è a massa virtuale, quindi le correnti di $R_1$ e $R_2$ si sommano nel condensatore,
 \[
   Q = 1:\ \ I = \frac{V_{IN}+V_{CC}}{R} = \SI{7}{\milli\ampere} ,
   \qquad
@@ -102,11 +106,14 @@ Il nodo $-$ dell'integratore è a massa virtuale, quindi le correnti di $R_1$ e 
   \begin{axis}[onda, yshift=-1.75cm, width=11cm, height=2.7cm, xmin=0, xmax=20.8, ymin=-0.3, ymax=1.5, xtick=\empty, ytick={0,1}, ylabel={$\overline Q$}, xlabel={$t$}, xlabel style={at={(rel axis cs:1,0.15)}}]
     \addplot[usc] coordinates {(0,0)(1,0)(1,1)(2,1)(2,0)(3,0)(3,1)(5,1)(5,0)(6,0)(6,1)(8,1)(8,0)(9,0)(9,1)(12,1)(12,0)(13,0)(13,1)(15,1)(15,0)(16,0)(16,1)(18,1)(18,0)(19,0)(19,1)(20,1)};\end{axis}
 \end{tikzpicture}}{La rampa scende più ripida di quanto salga. Il flip-flop cambia stato solo ai fronti del clock, dopo il passaggio per lo zero.}
-In media il condensatore non accumula carica, quindi $7\,t_1 = 3\,t_0$, dove $t_1$ e $t_0$ sono i tempi con $Q=1$ e $Q=0$. L'uscita $\overline Q$ è alta per la frazione
+\textbf{b)} In media il condensatore non accumula carica. Le due rampe durano quindi tanto più quanto meno sono ripide.
+
+Con $V_{IN} = 0$ le correnti sono $\pm V_{CC}/R$, uguali e opposte. L'uscita passa lo stesso tempo a 1 e a 0, con duty cycle del 50\,\%. Con $V_{IN}$ vicina a $V_{CC}$ la corrente con $Q=0$ è quasi nulla. L'integratore impiega moltissimo a tornare indietro, $\overline Q$ resta quasi sempre a 1 e il duty cycle si avvicina al 100\,\%, per esempio 99\,\%.
+
+In generale, se $t_1$ e $t_0$ sono i tempi con $Q=1$ e $Q=0$, l'equilibrio $(V_{CC}+V_{IN})\,t_1 = (V_{CC}-V_{IN})\,t_0$ dà
 \[
-  \frac{t_0}{t_0+t_1} = \frac{7}{7+3} = \SI{70}{\percent}
-  = \frac12\left(1+\frac{V_{IN}}{V_{CC}}\right) .
+  \frac{t_0}{t_0+t_1} = \frac12\left(1+\frac{V_{IN}}{V_{CC}}\right) .
 \]
-Il risultato della conversione è quindi il duty cycle, che con ingresso nullo vale 50\,\%.
-\risultati{7 e \SI{-3}{\milli\ampere}, $\overline Q$ alta per il 70\,\% del tempo.}
-\fonte{Dalla \rif{l1217:sec:deltasigma}. A lezione $R = 1$ senza unità, e il duty cycle è calcolato dal redattore.}
+Con $V_{IN} = \SI{2}{\volt}$ è il 70\,\%. Il risultato della conversione è quindi il duty cycle, da cui si risale a $V_{IN}$.
+\risultati{a) 7 e \SI{-3}{\milli\ampere}; b) 50\,\% e quasi 100\,\%.}
+\fonte{Dalla \rif{l1217:sec:deltasigma}. A lezione le resistenze valgono 1 senza unità, e correnti e duty cycle sono dati a parole. La formula generale è del redattore.}

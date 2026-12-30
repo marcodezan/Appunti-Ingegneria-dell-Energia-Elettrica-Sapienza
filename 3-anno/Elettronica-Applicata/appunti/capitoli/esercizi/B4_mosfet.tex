@@ -108,6 +108,32 @@ quindi il modulo scende del 2\,\%. La formula semplificata vista a lezione dareb
 \risultati{a) \SI{1}{\milli\ampere}, $V_{DS} = \SI{12}{\volt}$; b) $-4$; c) \SI{21}{\kilo\ohm}; d) $-\num{3.91}$.}
 \fonte{Da ripassare: \rif{l1126:sec:degenerato}.}
 
+% ------------------------------------------------------------------ carico a svuotamento
+\newcommand{\cirSvuot}{\begin{circuitikz}
+  \draw (0,0) node[nmos](A){}; \coordinate(G) at (A.gate); \ingr{$V_{GS1}$} \sotto{A.source}{}{}
+  \draw (0,1.9) node[nmosd](B){}; \draw (B.source) -- (A.drain) coordinate[midway](o); \draw (B.drain) -- ++(0,0.4) node[vcc]{$V_{DD}$};
+  \draw (B.gate) -- ++(-0.2,0) |- (o); \usc{o}{$V_o$} \node at (0.45,0) {$T_1$}; \node at (0.45,1.9) {$T_2$};
+  \ann{\draw[corr] (1.0,2.7) -- ++(0,-0.7) node[midway, right, etc]{$I_D$};}
+\end{circuitikz}}
+\begin{consegna}{Transistor a svuotamento usato come carico}
+$T_1$ è ad arricchimento, $T_2$ è a svuotamento e ha il gate collegato al source.
+\figdati{\cirSvuot}{$V_{DD}$ & \SI{10}{\volt}\\ $V_{t1}$ & \SI{2}{\volt}\\ $V_{t2}$ & \SI{-2}{\volt}\\ $k_1 = k_2$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\richiesta Determinare $V_o$ con $V_{GS1} = \SI{3.5}{\volt}$ e con $V_{GS1} = \SI{4.5}{\volt}$.
+\end{consegna}
+\svolgimento
+Per $T_2$ si ha $V_{GS2} = 0$, quindi in saturazione porta una corrente fissa, $I_0 = k_2V_{t2}^2 = \SI{4}{\milli\ampere}$. In serie i due transistor hanno la stessa corrente, e quello che in saturazione ne chiederebbe di più finisce in triodo.
+\annotatadue[0.42]{\cirSvuot}{\begin{tikzpicture}\begin{axis}[piano, width=7.6cm, height=5cm, xmin=0, xmax=11, ymin=0, ymax=7.4, xtick={0,1,9.32,10}, xticklabels={0,1,9{,}32\ \ ,\ 10}, ytick={2.25,4,6.25}, yticklabels={2{,}25,4,6{,}25}, xlabel={$V_{DS1}$ [V]}, ylabel={$I_D$ [mA]}]
+  \addplot[cars, domain=0:1.5] {3*x-x*x}; \addplot[cars] coordinates {(1.5,2.25)(10.4,2.25)}; \addplot[cars, domain=0:2.5] {5*x-x*x}; \addplot[cars] coordinates {(2.5,6.25)(10.4,6.25)};
+  \addplot[caric] coordinates {(0,4)(8,4)}; \addplot[caric, domain=8:10] {4*(10-x)-(10-x)^2};
+  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(1,4)(9.32,2.25)};
+  \node[above left, font=\scriptsize] at (axis cs:10.4,2.25) {}; \node[above, font=\scriptsize] at (axis cs:5,2.25) {$V_{GS1}=3{,}5$ V}; \node[above, font=\scriptsize] at (axis cs:6,6.25) {$V_{GS1}=4{,}5$ V};
+  \end{axis}\legenda{\voce{cars}{$T_1$}\quad\voce{caric}{$T_2$, carico}\quad\vocep{black}{punti di lavoro}}\end{tikzpicture}}{La curva di $T_2$, ribaltata, prende il posto della retta di carico.}
+Con \SI{3.5}{\volt} la corrente di saturazione di $T_1$ è $\num{1.5}^2 = \SI{2.25}{\milli\ampere}$, minore di $I_0$. $T_1$ è in saturazione e $T_2$ in triodo, con $4V_{DS2}-V_{DS2}^2 = \num{2.25}$. La soluzione minore di \SI{2}{\volt} è $V_{DS2} = \SI{0.68}{\volt}$, e $V_o = 10-\num{0.68} = \SI{9.32}{\volt}$.
+
+Con \SI{4.5}{\volt} la corrente di saturazione di $T_1$ sarebbe \SI{6.25}{\milli\ampere}, maggiore di $I_0$. Ora è $T_1$ in triodo, con $5V_o-V_o^2 = 4$ e quindi $V_o = \SI{1}{\volt}$, minore di $V_{GS1}-V_{t1} = \SI{2.5}{\volt}$. $T_2$ ha \SI{9}{\volt} ai suoi capi ed è in saturazione. Un volt sul gate sposta l'uscita di più di otto volt.
+\risultati{\SI{9.32}{\volt} con \SI{2.25}{\milli\ampere}; \SI{1}{\volt} con \SI{4}{\milli\ampere}.}
+\fonte{Da ripassare: \rif{l1118:sec:attivo}. A lezione il circuito è stato discusso senza numeri.}
+
 % ------------------------------------------------------------------ B16
 \newcommand{\cirBspe}{\begin{circuitikz}
   \draw (0,0) node[nmos, xscale=-1](A){}; \draw (3.0,0) node[nmos](B){}; \draw (A.gate) -- (B.gate); \coordinate(g) at ($(A.gate)+(0.35,0)$); \draw (g) |- (A.drain); \punto{g}\punto{A.drain}

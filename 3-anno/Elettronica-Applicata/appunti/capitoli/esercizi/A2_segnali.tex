@@ -2,80 +2,83 @@
 
 % ------------------------------------------------------------------ convoluzione
 \newcommand{\rettrampa}{\begin{tikzpicture}
-  \begin{axis}[righe, width=5.2cm, height=3.6cm, xmin=-1.1, xmax=1.6, ymin=-0.15, ymax=1.45, xtick={-0.5,0.5}, xticklabels={$-\frac T2$,$\frac T2$}, ytick=\empty, xlabel={$t$}, ylabel={$x(t)$}]
+  \begin{axis}[righe, width=5.2cm, height=3.6cm, xmin=-1.1, xmax=1.6, ymin=-0.15, ymax=1.45, xtick={-0.5,0.5}, xticklabels={$-\frac T2$,$\frac T2$}, ytick=\empty, xlabel={$t$}, ylabel={$x_1(t)$}]
     \addplot[usc] coordinates {(-1,0)(-0.5,0)(-0.5,1)(0.5,1)(0.5,0)(1.3,0)}; \node[font=\scriptsize, above right] at (axis cs:0,1) {1};
   \end{axis}
-  \begin{axis}[righe, xshift=5.2cm, width=5.2cm, height=3.6cm, xmin=-0.6, xmax=2.1, ymin=-0.15, ymax=1.45, xtick={1}, xticklabels={$T$}, ytick={1}, xlabel={$t$}, ylabel={$h(t)$}]
+  \begin{axis}[righe, xshift=5.2cm, width=5.2cm, height=3.6cm, xmin=-0.6, xmax=2.1, ymin=-0.15, ymax=1.45, xtick={1}, xticklabels={$T$}, ytick={1}, xlabel={$t$}, ylabel={$x_2(t)$}]
     \addplot[usc] coordinates {(-0.5,0)(0,0)(1,1)(1,0)(1.8,0)}; \addplot[tratt] coordinates {(0,1)(1,1)};
   \end{axis}
 \end{tikzpicture}}
 \begin{consegna}{Convoluzione fra un rettangolo e una rampa}
-Un impulso rettangolare $x(t)$, di durata $T$ e centrato nell'origine, entra in un sistema lineare con risposta impulsiva $h(t)$. Questa cresce come una rampa da 0 a 1 fra $t=0$ e $t=T$, poi torna a zero.
+Sono dati i due segnali in figura, un rettangolo centrato nell'origine e una rampa che parte dall'origine.
 \solofig{\rettrampa}
-\richiesta Calcolare l'uscita $y(t) = x(t)*h(t)$ e disegnarla.
+\richiesta Calcolare la convoluzione $x_1(t)*x_2(t)$ e disegnarla.
 \end{consegna}
 \svolgimento
-Nell'integrale $y(t) = \int h(\tau)\,x(t-\tau)\,\mathrm{d}\tau$ la rampa resta ferma, mentre il rettangolo ribaltato e traslato occupa l'intervallo da $t-T/2$ a $t+T/2$. L'uscita è l'area di rampa che il rettangolo copre in quell'istante. I casi diversi sono due, a seconda di quale bordo del rettangolo cade dentro la rampa.
+La definizione è
+\[
+  x_1(t)*x_2(t) = \int_{-\infty}^{+\infty} x_1(\tau)\,x_2(t-\tau)\,\mathrm{d}\tau .
+\]
+Il rettangolo $x_1(\tau)$ resta fermo. La rampa si ribalta e si sposta di $t$, quindi occupa l'intervallo da $t-T$ a $t$ e vale $(t-\tau)/T$. Il risultato è l'area della rampa che cade dentro il rettangolo.
 \annotata{\begin{tikzpicture}
-  \begin{axis}[righe, width=5.4cm, height=3.5cm, xmin=-1, xmax=2, ymin=-0.15, ymax=1.5, xtick={-0.25,0.75}, xticklabels={$t-\frac T2$,$t+\frac T2$}, ytick=\empty, xlabel={$\tau$}, title={\footnotesize $-\frac T2 < t < \frac T2$}]
-    \addplot[draw=none, fill=verde!25] coordinates {(0,0)(0.75,0.75)(0.75,0)} \closedcycle;
-    \addplot[usc] coordinates {(0,0)(1,1)(1,0)}; \addplot[segn] coordinates {(-0.25,0)(-0.25,1.15)(0.75,1.15)(0.75,0)};
+  \begin{axis}[righe, width=5.4cm, height=3.5cm, xmin=-1.15, xmax=1.2, ymin=-0.15, ymax=1.6, xtick={-0.5,0.25}, xticklabels={$-\frac T2$,$t$}, ytick=\empty, xlabel={$\tau$}, title={\footnotesize $-\frac T2 < t < \frac T2$}]
+    \addplot[draw=none, fill=verde!25] coordinates {(-0.5,0)(-0.5,0.75)(0.25,0)} \closedcycle;
+    \addplot[segn] coordinates {(-0.5,0)(-0.5,1.15)(0.5,1.15)(0.5,0)}; \addplot[usc] coordinates {(-0.75,0)(-0.75,1)(0.25,0)};
   \end{axis}
-  \begin{axis}[righe, xshift=4.9cm, width=5.4cm, height=3.5cm, xmin=-0.7, xmax=2.3, ymin=-0.15, ymax=1.5, xtick={0.4,1.4}, xticklabels={$t-\frac T2$,$t+\frac T2$}, ytick=\empty, xlabel={$\tau$}, title={\footnotesize $\frac T2 < t < \frac{3T}{2}$}]
-    \addplot[draw=none, fill=verde!25] coordinates {(0.4,0)(0.4,0.4)(1,1)(1,0)} \closedcycle;
-    \addplot[usc] coordinates {(0,0)(1,1)(1,0)}; \addplot[segn] coordinates {(0.4,0)(0.4,1.15)(1.4,1.15)(1.4,0)};
+  \begin{axis}[righe, xshift=4.9cm, width=5.4cm, height=3.5cm, xmin=-0.9, xmax=1.45, ymin=-0.15, ymax=1.6, xtick={-0.1,0.5,0.9}, xticklabels={$t-T$,$\frac T2$,$t$}, ytick=\empty, xlabel={$\tau$}, title={\footnotesize $\frac T2 < t < \frac{3T}{2}$}]
+    \addplot[draw=none, fill=verde!25] coordinates {(-0.1,0)(-0.1,1)(0.5,0.4)(0.5,0)} \closedcycle;
+    \addplot[segn] coordinates {(-0.5,0)(-0.5,1.15)(0.5,1.15)(0.5,0)}; \addplot[usc] coordinates {(-0.1,0)(-0.1,1)(0.9,0)};
   \end{axis}
-  \begin{axis}[righe, xshift=9.8cm, width=5.6cm, height=3.5cm, xmin=-0.9, xmax=2, ymin=-0.07, ymax=0.7, xtick={-0.5,0.5,1.5}, xticklabels={$-\frac T2$,$\frac T2$,$\frac{3T}2$}, ytick={0.5}, yticklabels={$\frac T2$}, xlabel={$t$}, title={\footnotesize $y(t)$}]
+  \begin{axis}[righe, xshift=9.8cm, width=5.6cm, height=3.5cm, xmin=-0.9, xmax=2, ymin=-0.07, ymax=0.75, xtick={-0.5,0.5,1.5}, xticklabels={$-\frac T2$,$\frac T2$,$\frac{3T}{2}$}, ytick={0.5}, yticklabels={$\frac T2$}, yticklabel style={anchor=south east}, xlabel={$t$}, title={\footnotesize $x_1(t)*x_2(t)$}]
     \addplot[cars, domain=-0.5:0.5] {(x+0.5)^2/2}; \addplot[cars, domain=0.5:1.5] {0.5*(1-(x-0.5)^2)}; \addplot[tratt] coordinates {(0,0.5)(0.5,0.5)(0.5,0)};
   \end{axis}
-  \legenda{\voce{usc}{$h(\tau)$}\quad\voce{segn}{$x(t-\tau)$}\quad\vocea{fill=verde!25}{area comune}\quad\voce{cars}{uscita $y(t)$}}
-\end{tikzpicture}}{Le due posizioni del rettangolo rispetto alla rampa e l'uscita che ne risulta.}
-Per $-T/2 < t < T/2$ l'area parte da zero e arriva al bordo destro del rettangolo, per $T/2 < t < 3T/2$ comincia dal bordo sinistro e finisce in $T$:
+  \legenda{\voce{segn}{$x_1(\tau)$}\quad\voce{usc}{$x_2(t-\tau)$}\quad\vocea{fill=verde!25}{area comune}\quad\voce{cars}{convoluzione}}
+\end{tikzpicture}}{Le due posizioni della rampa ribaltata rispetto al rettangolo e il risultato.}
+Per $-T/2 < t < T/2$ la punta della rampa è dentro il rettangolo, per $T/2 < t < 3T/2$ ne è già uscita:
 \begin{align*}
-  y(t) &= \int_0^{t+T/2}\frac{\tau}{T}\,\mathrm{d}\tau = \frac{(t+T/2)^2}{2T} , \\
-  y(t) &= \int_{t-T/2}^{T}\frac{\tau}{T}\,\mathrm{d}\tau = \frac T2\left[1-\left(\frac{t-T/2}{T}\right)^2\right] .
+  x_1*x_2 &= \int_{-T/2}^{t}\frac{t-\tau}{T}\,\mathrm{d}\tau = \frac{(t+T/2)^2}{2T} , \\
+  x_1*x_2 &= \int_{t-T}^{T/2}\frac{t-\tau}{T}\,\mathrm{d}\tau = \frac T2\left[1-\left(\frac{t-T/2}{T}\right)^2\right] .
 \end{align*}
-Fuori da questi intervalli non c'è sovrapposizione e $y=0$. Le due espressioni danno entrambe $T/2$ in $t=T/2$, quando il rettangolo copre tutta la rampa. L'uscita dura $2T$, la somma delle durate dei due segnali, come deve essere.
+Fuori da questi intervalli i due segnali non si sovrappongono e il risultato è nullo. Le due espressioni danno entrambe $T/2$ in $t=T/2$, quando la rampa è tutta dentro il rettangolo. La durata è $2T$, la somma delle durate dei due segnali, come deve essere.
 \risultati{Massimo $T/2$ in $t=T/2$, durata $2T$.}
-\fonte{Dalla \rif{p03:sec:convoluzione}. Durata e altezza della rampa sono scelte dal redattore.}
+\fonte{Dalla \rif{p03:sec:convoluzione}. A lezione il risultato è stato disegnato senza calcoli. Durata e altezza della rampa sono scelte dal redattore.}
 
 % ------------------------------------------------------------------ onda quadra nei filtri
 \newcommand{\ondaquadra}{\addplot[segn] coordinates {(-1.25,0)(-1.25,1)(-0.75,1)(-0.75,0)(-0.25,0)(-0.25,1)(0.25,1)(0.25,0)(0.75,0)(0.75,1)(1.25,1)(1.25,0)};}
 \begin{consegna}{Un treno di impulsi attraverso tre filtri}
-Il segnale $x(t)$ è un treno di impulsi di ampiezza $A$, periodo $T_0$ e durata $\tau = T_0/2$.
+Il segnale $x(t)$ è un treno di impulsi di ampiezza $A$, periodo $T_0$ e durata $\tau$, con $\tau = T_0/2$ come in figura.
 \solofig{\begin{tikzpicture}\begin{axis}[righe, width=9.5cm, height=3.2cm, xmin=-1.4, xmax=1.5, ymin=-0.15, ymax=1.5, xtick={-1,-0.25,0.25,1}, xticklabels={$-T_0$,$-\frac{\tau}{2}$,$\frac{\tau}{2}$,$T_0$}, ytick=\empty, xlabel={$t$}, ylabel={$x(t)$}]
   \ondaquadra \node[font=\scriptsize, above right] at (axis cs:0,1) {$A$}; \end{axis}\end{tikzpicture}}
-\begin{richieste}
-  \item Scrivere la serie di Fourier di $x(t)$ fino alla quinta armonica.
-  \item Determinare l'uscita di un passa-basso ideale che taglia fra $f_0$ e $3f_0$.
-  \item Determinare l'uscita di un passa-alto ideale con lo stesso taglio.
-  \item Determinare l'uscita di un passa-banda ideale stretto intorno a $3f_0$.
-\end{richieste}
+\richiesta Disegnare che cosa esce da ciascuno di questi filtri ideali:
+\begin{enumerate}[label=\alph*), nosep, leftmargin=1.8em]
+  \item un passa-basso che lascia passare la continua e la prima armonica;
+  \item un passa-alto che lascia passare le componenti dalla terza in poi;
+  \item un passa-banda che lascia passare soltanto una componente, per esempio la terza.
+\end{enumerate}
 \end{consegna}
 \svolgimento
-\textbf{a)} I coefficienti del treno di impulsi sono $c_n = A\dfrac{\tau}{T_0}\,\sinc\!\left(n\dfrac{\tau}{T_0}\right)$. Con $\tau/T_0 = 1/2$ quelli di indice pari diversi da zero si annullano, e raccogliendo $c_n$ e $c_{-n}$ resta
+Un filtro ideale lascia intatte le righe dello spettro che cadono nella sua banda e cancella le altre. Serve quindi la serie di Fourier del segnale. I coefficienti del treno di impulsi sono $c_n = A\dfrac{\tau}{T_0}\,\sinc\!\left(n\dfrac{\tau}{T_0}\right)$. Con $\tau/T_0 = 1/2$ quelli di indice pari diversi da zero si annullano, e raccogliendo $c_n$ e $c_{-n}$ resta
 \[
   x(t) = \frac A2 + \frac{2A}{\pi}\left[\cos\omega_0t - \frac13\cos3\omega_0t + \frac15\cos5\omega_0t - \dots\right] .
 \]
-Un filtro ideale lascia intatte le righe dentro la banda e cancella le altre, quindi per ogni uscita basta scegliere i termini della serie.
 \annotata{\begin{tikzpicture}
-  \begin{axis}[righe, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.35, ymax=1.35, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize b) passa-basso}]
+  \begin{axis}[righe, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.35, ymax=1.35, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize a) passa-basso}]
     \ondaquadra \addplot[usc, domain=-1.2:1.2, samples=80] {0.5+0.6366*cos(360*x)}; \end{axis}
-  \begin{axis}[righe, xshift=4.8cm, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.85, ymax=0.85, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize c) passa-alto}]
+  \begin{axis}[righe, xshift=4.8cm, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.85, ymax=0.85, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize b) passa-alto}]
     \foreach \i/\j in {-1.2/-0.75,-0.25/0.25,0.75/1.2} {\edef\t{\noexpand\addplot[usc, domain=\i:\j, samples=40] {0.5-0.6366*cos(360*x)};}\t}
     \foreach \i/\j in {-0.75/-0.25,0.25/0.75} {\edef\t{\noexpand\addplot[usc, domain=\i:\j, samples=40] {-0.5-0.6366*cos(360*x)};}\t}
     \foreach \i in {-0.75,-0.25,0.25,0.75} {\edef\t{\noexpand\addplot[usc, thin] coordinates {(\i,-0.5)(\i,0.5)};}\t} \end{axis}
-  \begin{axis}[righe, xshift=9.6cm, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.85, ymax=0.85, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize d) passa-banda}]
+  \begin{axis}[righe, xshift=9.6cm, width=5.3cm, height=4cm, xmin=-1.2, xmax=1.35, ymin=-0.85, ymax=0.85, xtick=\empty, ytick=\empty, xlabel={$t$}, title={\footnotesize c) passa-banda}]
     \addplot[usc, domain=-1.2:1.2, samples=140] {-0.2122*cos(1080*x)}; \end{axis}
   \legenda{\voce{segn}{ingresso}\quad\voce{usc}{uscita}}
-\end{tikzpicture}}{Le tre uscite, nella stessa scala. Sommando b) e c) si riottiene l'onda di partenza.}
-\textbf{b)} Passano la continua e la prima armonica, $y = \dfrac A2+\dfrac{2A}\pi\cos\omega_0t$. Oscilla fra $\num{1.14}A$ e $-\num{0.14}A$, quindi esce un poco dai limiti dell'ingresso.
+\end{tikzpicture}}{Le tre uscite, nella stessa scala. Sommando a) e b) si riottiene l'onda di partenza.}
+\textbf{a)} Passano la continua e la prima armonica, $y = \dfrac A2+\dfrac{2A}\pi\cos\omega_0t$. Oscilla fra $\num{1.14}A$ e $-\num{0.14}A$, quindi esce un poco dai limiti dell'ingresso.
 
-\textbf{c)} Passa tutto ciò che il filtro precedente ferma, $y = x(t)-\dfrac A2-\dfrac{2A}\pi\cos\omega_0t$. Il valore medio è nullo, e i salti di ampiezza $A$ restano perché sono fatti di frequenze alte.
+\textbf{b)} Passa tutto ciò che il filtro precedente ferma, $y = x(t)-\dfrac A2-\dfrac{2A}\pi\cos\omega_0t$. Il valore medio è nullo, e i salti di ampiezza $A$ restano perché sono fatti di frequenze alte.
 
-\textbf{d)} Passa soltanto la terza armonica, $y = -\dfrac{2A}{3\pi}\cos3\omega_0t$, una sinusoide di ampiezza $\num{0.21}A$ e frequenza tripla.
-\risultati{b) continua $A/2$ più un coseno di ampiezza $\num{0.64}A$; c) il resto del segnale; d) $\num{0.21}A$ a $3f_0$.}
-\fonte{Dalla \rif{p04:sec:treno}. La scelta della terza armonica per il passa-banda è del redattore.}
+\textbf{c)} Passa soltanto la terza armonica, $y = -\dfrac{2A}{3\pi}\cos3\omega_0t$, una sinusoide di ampiezza $\num{0.21}A$ e frequenza tripla.
+\risultati{a) continua $A/2$ più un coseno di ampiezza $\num{0.64}A$; b) il resto del segnale; c) $\num{0.21}A$ a $3f_0$.}
+\fonte{Dalla \rif{p04:sec:treno}. A lezione le uscite sono solo disegnate. La durata $\tau = T_0/2$ e la terza armonica per il passa-banda sono scelte dal redattore.}
 
 % ------------------------------------------------------------------ decibel
 \newcommand{\catenadb}{\begin{tikzpicture}[font=\small]
@@ -100,22 +103,19 @@ I guadagni in cascata si moltiplicano, $10\cdot100\cdot2 = 2000$. In decibel il 
 \fonte{Dalla \rif{p04:sec:bode}.}
 
 % ------------------------------------------------------------------ campionamento
-\newcommand{\spettro}[1]{\begin{tikzpicture}\begin{axis}[righe, width=6.6cm, height=3.3cm, xmin=-75, xmax=80, ymin=-0.12, ymax=1.45, xtick={-45,45}, xticklabels={$-45$,$45$}, ytick=\empty, xlabel={$f$ [kHz]}, #1]
-  \addplot[cars] coordinates {(-45,0)(0,1)(45,0)}; \end{axis}\end{tikzpicture}}
 \begin{consegna}{Scelta della frequenza di campionamento}
-Lo spettro di un segnale occupa le frequenze fino a $f_1$, come in figura. Per campionarlo sono disponibili quattro frequenze, 90, 91, 99 e \SI{100}{\kilo\hertz}.
-\solofig{\spettro{ylabel={$|X(f)|$}}}
-\richiesta Dire quali frequenze permettono di ricostruire il segnale e quale conviene scegliere.
+Un segnale è limitato in banda, con banda $f_1 = \SI{45}{\kilo\hertz}$.
+\richiesta Dire quali di questi valori sono accettabili per la frequenza di campionamento $f_0$: 90, 91, 99, \SI{100}{\kilo\hertz}.
 \end{consegna}
 \svolgimento
-Il campionamento ripete lo spettro a distanza $f_s$. Fra una replica e la successiva deve restare un intervallo vuoto in cui possa cadere il taglio del filtro, cioè $f_s-f_1 > f_1$.
+Il campionamento ripete lo spettro a distanza $f_0$. Fra una replica e la successiva deve restare un intervallo vuoto in cui possa cadere il taglio del filtro, cioè $f_0-f_1 > f_1$.
 \annotata{\begin{tikzpicture}
-  \begin{axis}[righe, width=7.6cm, height=3.5cm, xmin=-20, xmax=160, ymin=-0.12, ymax=1.45, xtick={45,90}, xticklabel style={fill=white, inner sep=1pt, yshift=-2pt}, ytick=\empty, xlabel={$f$ [kHz]}, title={\footnotesize $f_s = \SI{90}{\kilo\hertz}$}]
+  \begin{axis}[righe, width=7.6cm, height=3.5cm, xmin=-20, xmax=160, ymin=-0.12, ymax=1.45, xtick={45,90}, xticklabel style={fill=white, inner sep=1pt, yshift=-2pt}, ytick=\empty, xlabel={$f$ [kHz]}, title={\footnotesize $f_0 = \SI{90}{\kilo\hertz}$}]
     \addplot[cars] coordinates {(-15,0.667)(0,1)(45,0)}; \addplot[usc] coordinates {(45,0)(90,1)(135,0)}; \end{axis}
-  \begin{axis}[righe, xshift=7.3cm, width=7.6cm, height=3.5cm, xmin=-20, xmax=160, ymin=-0.12, ymax=1.45, xtick={45,55,100}, xticklabels={45,\,55,100}, xticklabel style={inner sep=1pt, yshift=-2pt}, ytick=\empty, xlabel={$f$ [kHz]}, title={\footnotesize $f_s = \SI{100}{\kilo\hertz}$}]
+  \begin{axis}[righe, xshift=7.3cm, width=7.6cm, height=3.5cm, xmin=-20, xmax=160, ymin=-0.12, ymax=1.45, xtick={45,55,100}, xticklabels={45,\,55,100}, xticklabel style={inner sep=1pt, yshift=-2pt}, ytick=\empty, xlabel={$f$ [kHz]}, title={\footnotesize $f_0 = \SI{100}{\kilo\hertz}$}]
     \addplot[cars] coordinates {(-15,0.667)(0,1)(45,0)}; \addplot[usc] coordinates {(55,0)(100,1)(145,0)}; \addplot[taglio] coordinates {(50,0)(50,1.2)}; \end{axis}
   \legenda{\voce{cars}{spettro del segnale}\quad\voce{usc}{prima replica}\quad\voce{taglio}{taglio del filtro}}
 \end{tikzpicture}}{A \SI{90}{\kilo\hertz} le repliche si toccano, a \SI{100}{\kilo\hertz} restano \SI{10}{\kilo\hertz} per il filtro.}
-La condizione è $f_s > 2f_1 = \SI{90}{\kilo\hertz}$, con il segno stretto. Con 90 le repliche si toccano e servirebbe un filtro ideale. Con 91 il margine è di \SI{1}{\kilo\hertz}, con 99 di 9 e con 100 di \SI{10}{\kilo\hertz}. Le ultime tre vanno bene in teoria, ma un filtro reale scende con pendenza finita e l'intervallo più largo è il più facile da sfruttare.
-\risultati{90 non basta; 91, 99 e 100 sì, e conviene \SI{100}{\kilo\hertz}.}
+La condizione è $f_0 > 2f_1 = \SI{90}{\kilo\hertz}$, con il segno stretto. Con 90 le repliche si toccano e il valore va scartato. Con 91 il margine per il filtro è di \SI{1}{\kilo\hertz}, con 99 di 9 e con 100 di \SI{10}{\kilo\hertz}, e questi tre valori sono accettabili.
+\risultati{90 non è accettabile; 91, 99 e 100 sì.}
 \fonte{Dalla \rif{p04:sec:campionamento}.}
