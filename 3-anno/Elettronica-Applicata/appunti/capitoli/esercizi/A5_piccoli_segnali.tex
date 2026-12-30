@@ -14,7 +14,6 @@ Un piccolo segnale $v_{gs}$ è sovrapposto alla tensione continua di gate.
 \begin{richieste}
   \item Determinare il punto di lavoro e il guadagno di tensione.
   \item Calcolare la variazione dell'uscita per $v_{gs} = \SI{0.1}{\volt}$ con il modello lineare e con la legge completa.
-  \item Si porta $R_D$ a \SI{50}{\kilo\ohm} per aumentare il guadagno. Dire se funziona e, se no, quale alimentazione serve.
 \end{richieste}
 \end{consegna}
 \svolgimento
@@ -27,13 +26,41 @@ Un piccolo segnale $v_{gs}$ è sovrapposto alla tensione continua di gate.
 \]
 \textbf{b)} Il modello lineare dà $v_{ds} = -20\cdot\num{0.1} = \SI{-2}{\volt}$. Con la legge completa la corrente sale a $\num{1.1}^2 = \SI{1.21}{\milli\ampere}$ e l'uscita scende di $\num{0.21}\cdot10 = \SI{2.1}{\volt}$. La differenza è del 5\,\%.
 
-\textbf{c)} Con \SI{50}{\kilo\ohm} la corrente di cortocircuito è $20/50 = \SI{0.4}{\milli\ampere}$, meno di \SI{1}{\milli\ampere}. Il transistor va in triodo e non amplifica più. Per restare in saturazione serve
-\[
-  V_{DD} \ge R_DI_D+(V_{GS}-V_t) = 50+1 = \SI{51}{\volt} ,
-\]
-senza alcun margine per il segnale. Con $V_{DD} = \SI{100}{\volt}$ si torna a metà della retta, $V_{DS} = \SI{50}{\volt}$ e $A_v = -100$. Il prezzo è nella potenza, che passa da $10+10$ a $50+\SI{50}{\milli\watt}$ fra resistenza e transistor.
-\risultati{a) \SI{1}{\milli\ampere}, \SI{10}{\volt}, $A_v=-20$; b) \SI{-2}{\volt} contro \SI{-2.1}{\volt}; c) no, servono almeno \SI{51}{\volt}.}
+\risultati{a) \SI{1}{\milli\ampere}, \SI{10}{\volt}, $A_v=-20$; b) \SI{-2}{\volt} contro \SI{-2.1}{\volt}.}
 \fonte{Dalla \rif{l18:sec:esempio}.}
+
+% ------------------------------------------------------------------ alzare il guadagno
+\newcommand{\cirAmpL}{\begin{circuitikz}
+  \stadio{nmos}{$R_L$}{$V_{DD}$}{}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_{gs}$] ++(0,-1.3) to[V, l_=$V_{GS}$] ++(0,-1.2) node[ground]{};
+  \usc{U}{$v_{DS}$}
+  \ann{\node[volt, left] at (U) {\SI{50}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Aumentare il guadagno con la resistenza di carico}
+Nello stadio dell'esercizio precedente $V_{GS}$ resta di \SI{3}{\volt}. Per portare il guadagno da $-20$ a $-100$ si alza la resistenza di carico da 10 a \SI{50}{\kilo\ohm}.
+\figdati{\cirAmpL}{$V_{GS}$ & \SI{3}{\volt}\\ $R_L$ & \SI{50}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Dire se con $V_{DD} = \SI{20}{\volt}$ il circuito amplifica.
+  \item Ripetere con $V_{DD} = \SI{100}{\volt}$ e calcolare la potenza dissipata nella resistenza e nel transistor.
+\end{richieste}
+\end{consegna}
+\svolgimento
+La formula $A_v = -g_mR_L = -\SI{2}{\milli\siemens}\cdot\SI{50}{\kilo\ohm} = -100$ vale soltanto se il transistor è in saturazione, e questo va controllato prima.
+
+\textbf{a)} In saturazione servirebbe $I_D^* = \SI{1}{\milli\ampere}$, ma la corrente di cortocircuito è $20/50 = \SI{0.4}{\milli\ampere}$. Il transistor è in triodo e il guadagno sperato non c'è.
+
+\textbf{b)} Con \SI{100}{\volt} la corrente di cortocircuito sale a \SI{2}{\milli\ampere}.
+\annotatadue[0.40]{\cirAmpL}{\begin{tikzpicture}\begin{axis}[piano, width=7.4cm, height=4.8cm, xmin=0, xmax=108, ymin=0, ymax=2.4, xtick={20,50,100}, ytick={0.4,1,2}, yticklabels={0{,}4,1,2}, xlabel={$V_{DS}$ [V]}, ylabel={$I_D$ [mA]}]
+  \addplot[cars, domain=0:1] {2*x-x*x}; \addplot[cars] coordinates {(1,1)(104,1)};
+  \addplot[caric, dashed] coordinates {(0,0.4)(20,0)}; \addplot[caric] coordinates {(0,2)(100,0)};
+  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(50,1)(0.22,0.396)};
+  \end{axis}\legenda{\voce{cars}{$V_{GS}=3$ V}\\ \voce{caric, dashed}{carico con $V_{DD}=20$ V}\\ \voce{caric}{carico con $V_{DD}=100$ V}}\end{tikzpicture}}{Il punto di lavoro con $V_{DD} = \SI{100}{\volt}$ e le due rette di carico. Quella tratteggiata incontra la curva nel tratto in triodo.}
+Il transistor torna in saturazione, con
+\[
+  I_D = \SI{1}{\milli\ampere} , \qquad V_{DS} = 100-50\cdot1 = \SI{50}{\volt} > \SI{1}{\volt} , \qquad A_v = -100 .
+\]
+Le potenze sono $\SI{50}{\volt}\cdot\SI{1}{\milli\ampere} = \SI{50}{\milli\watt}$ sulla resistenza e altrettanti sul transistor. Con \SI{20}{\volt} e \SI{10}{\kilo\ohm} erano \SI{10}{\milli\watt} ciascuno. Il guadagno si paga con un'alimentazione alta e con più potenza, e per questo al posto della resistenza si preferisce un carico attivo.
+\risultati{a) no, il transistor è in triodo; b) $V_{DS} = \SI{50}{\volt}$, $A_v = -100$, \SI{50}{\milli\watt} su ciascuno.}
+\fonte{Dalla \rif{l23:sec:caricogrande}. Negli appunti a mano è scritto $k = 2$, ma $g_m = \SI{2}{\milli\siemens}$ e $I_D = \SI{1}{\milli\ampere}$ richiedono $k = \SI{1}{\milli\ampere\per\volt\squared}$, come nell'esercizio precedente.}
 
 % ------------------------------------------------------------------ effetto di ro
 \begin{consegna}{Il limite imposto dalla resistenza d'uscita}
@@ -60,32 +87,32 @@ Con il carico piccolo $r_o$ quasi non si sente. Con quello grande quasi tutta la
 
 % ------------------------------------------------------------------ inseguitore
 \newcommand{\cirInseg}{\begin{circuitikz}
-  \stadio{nmos}{}{$V_{DD}$}{$R_L$}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_g$] ++(0,-1.3) to[V, l_=$V_G$] ++(0,-1.2) node[ground]{}; \usc{D}{$v_O$}
+  \stadio{nmos}{}{$V_{DD}$}{$R_L$}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_g$] ++(0,-1.3) to[V, l_=$V_{G0}$] ++(0,-1.2) node[ground]{}; \usc{D}{$v_O$}
   \ann{\node[volt, below right] at (D) {\SI{1.6}{\volt}}; \draw[corr] (0.9,-1.4) -- ++(0,-0.7) node[midway, right, etc]{\SI{0.32}{\milli\ampere}};}
 \end{circuitikz}}
 \begin{consegna}{Inseguitore di source}
 Il carico è sul source, e il drain è collegato all'alimentazione.
 \figdati{\cirInseg}{$V_{DD}$ & \SI{5}{\volt}\\ $R_L$ & \SI{5}{\kilo\ohm}\\ $V_t$ & \SI{1.5}{\volt}\\ $k$ & \SI{2}{\milli\ampere\per\volt\squared}}
-\richiesta Determinare il punto di lavoro, $g_m$ e il guadagno con $V_G = \SI{2.5}{\volt}$ e con $V_G = \SI{3.5}{\volt}$.
+\richiesta Determinare il punto di lavoro, $g_m$ e il guadagno con $V_{G0} = \SI{2.5}{\volt}$ e con $V_{G0} = \SI{3.5}{\volt}$.
 \end{consegna}
 \svolgimento
-Il gate è sotto l'alimentazione, quindi il transistor è in saturazione. Con $x = V_{GS}-V_t$ e $R_Lk = \SI{10}{\per\volt}$ la maglia d'ingresso è $10x^2+x-(V_G-V_t) = 0$.
+Il gate è sotto l'alimentazione, quindi il transistor è in saturazione. Con $x = V_{GS}-V_t$ e $R_Lk = \SI{10}{\per\volt}$ la maglia d'ingresso è $10x^2+x-(V_{G0}-V_t) = 0$.
 \annotatadue[0.44]{\cirInseg}{\begin{circuitikz}
   \draw (0,2.2) coordinate(g) -- (-1.0,2.2) to[V, l_=$v_g$] (-1.0,0) -- (2.2,0); \draw (g) to[short, -o] (0.4,2.2);
   \draw (2.2,3.2) node[ground, yscale=-1]{} to[I, l=$g_mv_{gs}$] (2.2,1.5) coordinate(s) to[R, l=$R_L$] (2.2,0); \draw (s) to[short, *-o] ++(0.8,0) node[right]{$v_o$}; \draw (0.6,0) node[ground]{};
-  \draw[tensa] (1.9,1.5) to[bend left=15] node[midway, below left, volt]{$v_{gs}$} (0.5,2.1);\end{circuitikz}}{Il punto di lavoro con $V_G = \SI{3.5}{\volt}$ e il modello per piccoli segnali.}
+  \draw[tensa] (1.9,1.5) to[bend left=15] node[midway, below left, volt]{$v_{gs}$} (0.5,2.1);\end{circuitikz}}{Il punto di lavoro con $V_{G0} = \SI{3.5}{\volt}$ e il modello per piccoli segnali.}
 Nel modello $v_o = g_mR_Lv_{gs}$ e $v_g = v_{gs}+v_o$, da cui $A_v = \dfrac{g_mR_L}{1+g_mR_L}$.
 \begin{center}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}cccccc@{}}
   \toprule
-  $V_G$ & $x$ & $I_D$ & $V_O$ & $g_m = 2kx$ & $A_v$ \\ \midrule
+  $V_{G0}$ & $x$ & $I_D$ & $V_O$ & $g_m = 2kx$ & $A_v$ \\ \midrule
   \SI{2.5}{\volt} & \SI{0.27}{\volt} & \SI{0.146}{\milli\ampere} & \SI{0.73}{\volt} & \SI{1.08}{\milli\siemens} & 0,84 \\
   \SI{3.5}{\volt} & \SI{0.40}{\volt} & \SI{0.32}{\milli\ampere} & \SI{1.6}{\volt} & \SI{1.6}{\milli\siemens} & $8/9 = \num{0.89}$ \\ \bottomrule
 \end{tabular}
 \end{center}
 Verifica: $V_{DS} = V_{DD}-V_O$ vale 4,27 e \SI{3.4}{\volt}, molto più di $x$. L'uscita segue l'ingresso con un guadagno poco minore di uno, che migliora al crescere di $g_mR_L$.
 \risultati{$A_v \simeq \num{0.84}$ e \num{0.89}.}
-\fonte{Dalla \rif{l1125:sec:esempio}. Nel primo caso a lezione $x$ è arrotondata a \SI{0.25}{\volt}, e si trova $A_v = 5/6 = \num{0.83}$.}
+\fonte{Dalla \rif{l1125:sec:esempio}. Negli appunti a mano fra i dati c'è $V_{DD} = \SI{3}{\volt}$, ma i calcoli usano \SI{5}{\volt}. Nel primo caso a lezione $x$ è arrotondata a \SI{0.25}{\volt}, e si trova $A_v = 5/6 = \num{0.83}$.}
 
 % ------------------------------------------------------------------ source comune con RS
 \newcommand{\cirDeg}{\begin{circuitikz}
@@ -94,7 +121,7 @@ Verifica: $V_{DS} = V_{DD}-V_O$ vale 4,27 e \SI{3.4}{\volt}, molto più di $x$. 
 \end{circuitikz}}
 \begin{consegna}{Source comune con resistenza di source}
 \figdati{\cirDeg}{$V_{DD}$ & \SI{40}{\volt}\\ $V_{G0}$ & \SI{4}{\volt}\\ $R_D$ & \SI{2}{\kilo\ohm}\\ $R_S$ & \SI{100}{\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{10}{\milli\ampere\per\volt\squared}\\ $V_A$ & \SI{50}{\volt}}
-\richiesta Determinare il punto di lavoro, $g_m$, $r_o$ e il guadagno $v_o/v_{in}$, senza e con $r_o$.
+\richiesta Determinare il punto di lavoro, $g_m$, $r_o$ e il guadagno $v_o/v_{in}$, tenendo conto di $r_o$.
 \end{consegna}
 \svolgimento
 Con $R_Sk = \SI{1}{\per\volt}$ la maglia d'ingresso è $x^2+x-2 = 0$, che ha la soluzione $x = V_{GS}-V_t = \SI{1}{\volt}$. Quindi $I_D = \SI{10}{\milli\ampere}$, $V_S = \SI{1}{\volt}$, $V_D = 40-20 = \SI{20}{\volt}$. Risulta $V_{DS} = \SI{19}{\volt} > \SI{1}{\volt}$ e la saturazione è verificata.
@@ -107,7 +134,7 @@ Con $R_Sk = \SI{1}{\per\volt}$ la maglia d'ingresso è $x^2+x-2 = 0$, che ha la 
   \qquad
   r_o = \frac{V_A}{I_D} = \frac{\SI{50}{\volt}}{\SI{10}{\milli\ampere}} = \SI{5}{\kilo\ohm} .
 \]
-Senza $r_o$ la corrente del segnale è $g_mv_{in}/(1+g_mR_S)$, e
+Se $r_o$ fosse infinita la corrente del segnale è $g_mv_{in}/(1+g_mR_S)$, e
 \[
   A_v = -\frac{g_mR_D}{1+g_mR_S} = -\frac{40}{1+2} = -\num{13.3} .
 \]
@@ -119,8 +146,8 @@ Questa formula trascura il fatto che anche la controreazione su $R_S$ si riduce.
 \[
   A_v = -\frac{g_mr_oR_D}{R_D+R_S+r_o+g_mr_oR_S} = -\frac{200}{\num{17.1}} = -\num{11.7} .
 \]
-\risultati{\SI{10}{\milli\ampere}, $g_m = \SI{20}{\milli\siemens}$, $r_o = \SI{5}{\kilo\ohm}$; $A_v = -\num{13.3}$ senza $r_o$, $-\num{9.4}$ con la formula della lezione, $-\num{11.7}$ esatto.}
-\fonte{Dalla \rif{l1126:sec:esempio}. Il valore esatto è un'aggiunta del redattore.}
+\risultati{\SI{10}{\milli\ampere}, $g_m = \SI{20}{\milli\siemens}$, $r_o = \SI{5}{\kilo\ohm}$; $A_v = -\num{9.4}$ con la formula della lezione, $-\num{11.7}$ con il calcolo completo.}
+\fonte{Dalla \rif{l1126:sec:esempio}. Il calcolo completo è un'aggiunta del redattore.}
 
 % ------------------------------------------------------------------ controreazione
 \newcommand{\blocchi}{\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]

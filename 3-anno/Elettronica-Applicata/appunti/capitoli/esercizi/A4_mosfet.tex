@@ -4,95 +4,104 @@ Il metodo è sempre lo stesso. Si suppone una zona di funzionamento, si calcolan
 
 % ------------------------------------------------------------------ zona ohmica
 \newcommand{\cirOhm}{\begin{circuitikz}
-  \stadio{nmos}{$R_D$}{$V_{DD}$}{}{}\ingr{$V_{GS}$}
+  \stadio{nmos}{$R_D$}{$V_{CC}$}{}{}\ingr{$V_{GS}$}
   \usc{U}{$V_{DS}$}
   \ann{\node[volt, above left] at (G) {\SI{6}{\volt}};}
 \end{circuitikz}}
 \newcommand{\eqOhm}[3]{\begin{circuitikz}
-  \draw (0,0) node[ground]{} to[R, l=$R_{DS}$] (0,1.6) coordinate(U) -- ++(0,0.25) to[R, l=$R_D$] ++(0,1.35) node[vcc]{$V_{DD}$}; \usc{U}{$V_{DS}$}
+  \draw (0,0) node[ground]{} to[R, l=$R_{DS}$] (0,1.6) coordinate(U) -- ++(0,0.25) to[R, l=$R_D$] ++(0,1.35) node[vcc]{$V_{CC}$}; \usc{U}{$V_{DS}$}
   \node[volt, right] at (0.25,0.8) {#1}; \node[volt, below right] at (0.15,1.6) {#2}; \draw[corr] (0.4,3.0) -- ++(0,-0.7) node[midway, right, etc]{#3};\end{circuitikz}}
 \begin{consegna}{MOSFET in zona ohmica}
 Il gate è comandato da una tensione molto più alta della soglia.
 \figdati{\cirOhm}{$V_{GS}$ & \SI{6}{\volt}\\ $R_D$ & \SI{10}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
-\richiesta Determinare $I_D$ e $V_{DS}$ con $V_{DD} = \SI{10}{\volt}$ e poi con $V_{DD} = \SI{2}{\volt}$.
+\richiesta Determinare $I_D$ e $V_{DS}$ con $V_{CC} = \SI{10}{\volt}$ e poi con $V_{CC} = \SI{2}{\volt}$.
 \end{consegna}
 \svolgimento
-In saturazione il transistor porterebbe $I_D^* = 1\cdot4^2 = \SI{16}{\milli\ampere}$, ma attraverso $R_D$ non ne può arrivare più di $V_{DD}/R_D = \SI{1}{\milli\ampere}$. Il transistor è quindi in triodo, con $V_{DS}$ molto piccola, e si può sostituire con la resistenza
+In saturazione il transistor porterebbe $I_D^* = 1\cdot4^2 = \SI{16}{\milli\ampere}$, ma attraverso $R_D$ non ne può arrivare più di $V_{CC}/R_D = \SI{1}{\milli\ampere}$. Il transistor è quindi in triodo, con $V_{DS}$ molto piccola, e si può sostituire con la resistenza
 \[
   R_{DS} = \frac{1}{2k(V_{GS}-V_t)} = \frac{1}{2\cdot\SI{1}{\milli\ampere\per\volt\squared}\cdot\SI{4}{\volt}} = \SI{125}{\ohm} .
 \]
-\annotatadue[0.42]{\cirOhm}{\eqOhm{\SI{125}{\ohm}}{\SI{0.12}{\volt}}{\SI{0.988}{\milli\ampere}}}{Il circuito e il suo equivalente in zona ohmica, con i valori per $V_{DD} = \SI{10}{\volt}$.}
+\annotatadue[0.42]{\cirOhm}{\eqOhm{\SI{125}{\ohm}}{\SI{0.12}{\volt}}{\SI{0.988}{\milli\ampere}}}{Il circuito e il suo equivalente in zona ohmica, con i valori per $V_{CC} = \SI{10}{\volt}$.}
 \begin{align*}
-  V_{DD} = \SI{10}{\volt}:\quad I_D &= \frac{\SI{10}{\volt}}{\SI{10.125}{\kilo\ohm}} = \SI{0.988}{\milli\ampere} , & V_{DS} &= R_{DS}I_D = \SI{0.12}{\volt} ; \\
-  V_{DD} = \SI{2}{\volt}:\quad I_D &= \frac{\SI{2}{\volt}}{\SI{10.125}{\kilo\ohm}} = \SI{0.198}{\milli\ampere} , & V_{DS} &= \SI{25}{\milli\volt} .
+  V_{CC} = \SI{10}{\volt}:\quad I_D &= \frac{\SI{10}{\volt}}{\SI{10.125}{\kilo\ohm}} = \SI{0.988}{\milli\ampere} , & V_{DS} &= R_{DS}I_D = \SI{0.12}{\volt} ; \\
+  V_{CC} = \SI{2}{\volt}:\quad I_D &= \frac{\SI{2}{\volt}}{\SI{10.125}{\kilo\ohm}} = \SI{0.198}{\milli\ampere} , & V_{DS} &= \SI{25}{\milli\volt} .
 \end{align*}
 Verifica: $V_{DS}$ è in entrambi i casi molto minore di $V_{GS}-V_t = \SI{4}{\volt}$, quindi il termine quadratico del triodo è trascurabile e l'uso di $R_{DS}$ è giustificato.
 \risultati{\SI{0.988}{\milli\ampere} e \SI{0.12}{\volt}; \SI{0.198}{\milli\ampere} e \SI{25}{\milli\volt}.}
-\fonte{Dalla \rif{l1105:sec:circuito}.}
+\fonte{Dalla \rif{l1105:sec:circuito}. Negli appunti a mano il primo caso è scritto con $V_{GS} = \SI{5}{\volt}$, ma i calcoli usano \SI{6}{\volt}, come nel secondo. Qui si è tenuto \SI{6}{\volt}.}
 
 % ------------------------------------------------------------------ source comune
 \newcommand{\cirSC}{\begin{circuitikz}
-  \stadio{nmos}{$R_D$}{$V_{DD}$}{}{}\ingr{$V_{GS}$}\usc{U}{$V_{DS}$}
+  \stadio{nmos}{$R_L$}{$V_{DD}$}{}{}\ingr{$V_{GS}$}\usc{U}{$V_{DS}$}
 \end{circuitikz}}
 \begin{consegna}{Source comune al variare di $V_{GS}$}
 Nel circuito in figura si fa variare la tensione di gate.
-\figdati{\cirSC}{$V_{DD}$ & \SI{10}{\volt}\\ $R_D$ & \SI{1}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\figdati{\cirSC}{$V_{DD}$ & \SI{10}{\volt}\\ $R_L$ & \SI{1}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
 \begin{richieste}
-  \item Determinare $I_D$ e $V_{DS}$ per $V_{GS} = 3$, 4, 5 e \SI{6}{\volt}, indicando la zona di funzionamento.
-  \item Calcolare il guadagno $\Delta V_{DS}/\Delta V_{GS}$ per un aumento di \SI{0.1}{\volt} a partire da \SI{3}{\volt} e da \SI{4}{\volt}, e confrontarlo con la formula di piccolo segnale.
-  \item Dire quanto vale la corrente per $V_{GS} = \SI{2.1}{\volt}$.
+  \item Determinare $I_D$ e $V_{DS}$ per $V_{GS} = \num{2.1}$, 3, 3,1, 4 e \SI{4.1}{\volt}.
+  \item Calcolare il guadagno $G = \Delta V_{DS}/\Delta V_{GS}$ intorno a \SI{3}{\volt} e intorno a \SI{4}{\volt}.
+  \item Dire che cosa succede con $V_{GS} = \SI{5}{\volt}$ e con $V_{GS} = \SI{6}{\volt}$.
 \end{richieste}
 \end{consegna}
 \svolgimento
-\textbf{a)} Si suppone la saturazione, $I_D^* = k(V_{GS}-V_t)^2$ e $V_{DS} = V_{DD}-R_DI_D^*$, e si confronta $V_{DS}$ con $V_{GS}-V_t$.
+\textbf{a)} Si suppone la saturazione, $I_D = k(V_{GS}-V_t)^2$ e $V_{DS} = V_{DD}-R_LI_D$, e si confronta $V_{DS}$ con $V_{GS}-V_t$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccc@{}}
+  \toprule
+  $V_{GS}$ [V] & 2,1 & 3 & 3,1 & 4 & 4,1 \\ \midrule
+  $I_D$ [mA] & 0,01 & 1 & 1,21 & 4 & 4,41 \\
+  $V_{DS}$ [V] & 9,99 & 9 & 8,79 & 6 & 5,59 \\
+  $V_{GS}-V_t$ [V] & 0,1 & 1 & 1,1 & 2 & 2,1 \\ \bottomrule
+\end{tabular}
+\end{center}
+In tutti e cinque i casi $V_{DS}$ è maggiore di $V_{GS}-V_t$ e la saturazione è verificata. A \SI{2.1}{\volt}, poco sopra la soglia, il transistor è quasi spento.
+
+\textbf{b)} I guadagni sono
+\[
+  G = \frac{\num{8.79}-9}{\num{0.1}} = -\num{2.1} , \qquad G = \frac{\num{5.59}-6}{\num{0.1}} = -\num{4.1} .
+\]
+Per variazioni molto piccole si ha la derivata, $G = -2k(V_{GS}-V_t)R_L$, che vale $-2$ e $-4$. Il guadagno cresce con la polarizzazione.
 \annotata{\begin{tikzpicture}\begin{axis}[piano, width=9.6cm, height=5.8cm, xmin=0, xmax=11, ymin=0, ymax=17.5, xlabel={$V_{DS}$ [V]}, ylabel={$I_D$ [mA]}, xtick={0,1.3,2,6,9,10}, ytick={1,4,8,8.7,10,16}, yticklabels={1,4,8,{},10,16}, xticklabels={0,1{,}3,2\vphantom{,},6,9,10}]
   \foreach \v/\n in {1/3,2/4,3/5,4/6} {\edef\t{\noexpand\addplot[cars, domain=0:\v] {2*\v*x-x*x}; \noexpand\addplot[cars] coordinates {(\v,\v*\v)(10.4,\v*\v)} node[pos=0.97, above left, font=\noexpand\scriptsize, inner sep=1.5pt] {$V_{GS}=\n$ V};}\t}
   \addplot[caric] coordinates {(0,10)(10,0)};
   \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(9,1)(6,4)(2,8)(1.3,8.7)};
   \addplot[tratt] coordinates {(2,0)(2,8)(0,8)}; \addplot[tratt] coordinates {(6,0)(6,4)(0,4)};
-  \end{axis}\legenda{\voce{cars}{caratteristiche del MOS}\quad\voce{caric}{retta di carico}\quad\vocep{black}{punti di lavoro}}\end{tikzpicture}}{I quattro punti di lavoro sulla stessa retta di carico. Gli ultimi due stanno nel tratto in triodo.}
-Con 3 e \SI{4}{\volt} l'ipotesi regge. Si trovano \SI{1}{\milli\ampere} con $V_{DS} = \SI{9}{\volt} > \SI{1}{\volt}$ e \SI{4}{\milli\ampere} con $V_{DS} = \SI{6}{\volt} > \SI{2}{\volt}$. Con \SI{5}{\volt} si avrebbero $I_D^* = \SI{9}{\milli\ampere}$ e $V_{DS} = \SI{1}{\volt}$, meno di $V_{GS}-V_t = \SI{3}{\volt}$, e quindi il transistor è in triodo. L'equazione da risolvere è
+  \end{axis}\legenda{\voce{cars}{caratteristiche del MOS}\quad\voce{caric}{retta di carico}\quad\vocep{black}{punti di lavoro}}\end{tikzpicture}}{I punti di lavoro per 3, 4, 5 e \SI{6}{\volt} sulla stessa retta di carico. Gli ultimi due stanno nel tratto in triodo.}
+\textbf{c)} Con \SI{5}{\volt} la saturazione darebbe $I_D^* = \SI{9}{\milli\ampere}$ e $V_{DS} = \SI{1}{\volt}$, meno di $V_{GS}-V_t = \SI{3}{\volt}$. Con \SI{6}{\volt} darebbe \SI{16}{\milli\ampere} e $V_{DS} = \SI{-6}{\volt}$, che è impossibile. In entrambi i casi l'ipotesi cade e il transistor è in triodo. Con \SI{5}{\volt} l'equazione da risolvere è
 \[
-  \frac{V_{DD}-V_{DS}}{R_D} = k\left[2\cdot3\,V_{DS}-V_{DS}^2\right]
+  \frac{V_{DD}-V_{DS}}{R_L} = k\left[2\cdot3\,V_{DS}-V_{DS}^2\right]
   \quad\Longrightarrow\quad
   V_{DS}^2-7V_{DS}+10 = 0 ,
 \]
-con le soluzioni 2 e \SI{5}{\volt}. La seconda supera \SI{3}{\volt} e non sta in triodo. Resta $V_{DS} = \SI{2}{\volt}$, $I_D = \SI{8}{\milli\ampere}$. Con \SI{6}{\volt} l'equazione è $V_{DS}^2-9V_{DS}+10 = 0$, e la soluzione minore di \SI{4}{\volt} è $V_{DS} = \SI{1.30}{\volt}$, con $I_D = \SI{8.70}{\milli\ampere}$.
-
-\textbf{b)} A \SI{3.1}{\volt} la corrente è \SI{1.21}{\milli\ampere} e $V_{DS} = \SI{8.79}{\volt}$. A \SI{4.1}{\volt} si hanno \SI{4.41}{\milli\ampere} e \SI{5.59}{\volt}. I guadagni sono
-\[
-  \frac{8{,}79-9}{0{,}1} = -2{,}1 , \qquad \frac{5{,}59-6}{0{,}1} = -4{,}1 .
-\]
-La formula $A_v = -g_mR_D = -2k(V_{GS}-V_t)R_D$ dà $-2$ e $-4$. La differenza è il termine quadratico di $\Delta V_{GS}$, che si annulla quando il segnale diventa molto piccolo.
-
-\textbf{c)} $I_D = 1\cdot\num{0.1}^2 = \SI{0.01}{\milli\ampere}$ e $V_{DS} = \SI{9.99}{\volt}$. Poco sopra la soglia il transistor è quasi spento.
-\risultati{a) 1, 4, 8 e \SI{8.70}{\milli\ampere}, gli ultimi due in triodo; b) guadagno circa $-2$ e $-4$; c) \SI{0.01}{\milli\ampere}.}
-\fonte{Dalle sezioni~\ref{l1105:sec:sourcecomune} e~\ref{l1105:sec:guadagno}, p.~\pageref{l1105:sec:sourcecomune}.}
+con le soluzioni 2 e \SI{5}{\volt}. La seconda supera \SI{3}{\volt} e non sta in triodo. Resta $V_{DS} = \SI{2}{\volt}$, $I_D = \SI{8}{\milli\ampere}$. Con \SI{6}{\volt} l'equazione è $V_{DS}^2-9V_{DS}+10 = 0$, e la soluzione minore di \SI{4}{\volt} è $V_{DS} = \SI{1.30}{\volt}$, con $I_D = \SI{8.70}{\milli\ampere}$. In questa zona l'uscita si muove poco e il circuito non amplifica più.
+\risultati{a) la tabella; b) circa $-2$ e $-4$; c) triodo, con 2 e \SI{1.30}{\volt} in uscita.}
+\fonte{Dalle sezioni~\ref{l1105:sec:sourcecomune} e~\ref{l1105:sec:guadagno}, p.~\pageref{l1105:sec:sourcecomune}. Per il punto c) a lezione si è visto soltanto che la saturazione non regge, i valori in triodo sono del redattore.}
 
 % ------------------------------------------------------------------ interruttore con RDS0
 \begin{consegna}{Interruttore con resistenza serie}
 Il transistor ha una resistenza parassita $R_{DS0}$ in serie al canale.
-\figdati{\begin{circuitikz}\stadio{nmos}{$R_D$}{$V_{DD}$}{}{}\ingr{$V_{GS}$}\usc{U}{$V_{DS}$}\end{circuitikz}}{$V_{DD}$ & \SI{10}{\volt}\\ $R_D$ & \SI{1}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{5}{\milli\ampere\per\volt\squared}\\ $R_{DS0}$ & \SI{1}{\ohm}}
-\richiesta Determinare $I_D$ e $V_{DS}$ con $V_{GS} = \SI{7}{\volt}$ e con $V_{GS} = \SI{10}{\volt}$.
+\figdati{\begin{circuitikz}\stadio{nmos}{$R_L$}{$V_{DD}$}{}{}\ingr{$V_{GS}$}\usc{U}{$V_{DS}$}\end{circuitikz}}{$V_{DD}$ & \SI{10}{\volt}\\ $R_L$ & \SI{1}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{5}{\milli\ampere\per\volt\squared}\\ $R_{DS0}$ & \SI{1}{\ohm}}
+\richiesta Determinare $I_D$ e $V_{DS}$ con $V_{GS} = \SI{7}{\volt}$, con $V_{GS} = \SI{10}{\volt}$ e con $V_{GS}-V_t = \SI{20}{\volt}$.
 \end{consegna}
 \svolgimento
-Con \SI{7}{\volt} la corrente di saturazione sarebbe $I_D^* = 5\cdot5^2 = \SI{125}{\milli\ampere}$, contro i \SI{10}{\milli\ampere} al massimo che lascia passare $R_D$. Con \SI{10}{\volt} il divario è ancora maggiore. In entrambi i casi il transistor è in zona ohmica.
+Con \SI{7}{\volt} la corrente di saturazione sarebbe $I_D^* = 5\cdot5^2 = \SI{125}{\milli\ampere}$, contro i \SI{10}{\milli\ampere} al massimo che lascia passare $R_L$. Negli altri due casi il divario è ancora maggiore. Il transistor è sempre in zona ohmica.
 \annotata{\begin{circuitikz}
-  \draw (0,0) node[ground]{} to[R, l=$R_{DS0}$] (0,1.4) to[R, l=$R_{DS}$] (0,2.8) coordinate(U) -- ++(0,0.1) to[R, l=$R_D$] ++(0,1.35) node[vcc]{$V_{DD}$}; \usc{U}{$V_{DS}$}
-  \node[volt, right] at (0.25,0.7) {\SI{1}{\ohm}}; \node[volt, right] at (0.25,2.0) {\SI{20}{\ohm}\ \ oppure\ \ \SI{12.5}{\ohm}};\end{circuitikz}}{L'equivalente in zona ohmica, con $R_{DS}$ per i due valori di $V_{GS}$.}
+  \draw (0,0) node[ground]{} to[R, l=$R_{DS0}$] (0,1.4) to[R, l=$R_{DS}$] (0,2.8) coordinate(U) -- ++(0,0.1) to[R, l=$R_L$] ++(0,1.35) node[vcc]{$V_{DD}$}; \usc{U}{$V_{DS}$}
+  \node[volt, right] at (0.25,0.7) {\SI{1}{\ohm}}; \node[volt, right] at (0.25,2.0) {20, 12,5 oppure \SI{5}{\ohm}};\end{circuitikz}}{L'equivalente in zona ohmica, con $R_{DS}$ per i tre valori di $V_{GS}$.}
 \begin{align*}
-  V_{GS} = \SI{7}{\volt}:\quad R_{DS} &= \frac{1}{2\cdot5\cdot5}\,\si{\kilo\ohm} = \SI{20}{\ohm} , & I_D &= \frac{\SI{10}{\volt}}{\SI{1021}{\ohm}} = \SI{9.79}{\milli\ampere} , & V_{DS} &= \SI{0.21}{\volt} ; \\
-  V_{GS} = \SI{10}{\volt}:\quad R_{DS} &= \frac{1}{2\cdot5\cdot8}\,\si{\kilo\ohm} = \SI{12.5}{\ohm} , & I_D &= \frac{\SI{10}{\volt}}{\SI{1013.5}{\ohm}} = \SI{9.87}{\milli\ampere} , & V_{DS} &= \SI{0.13}{\volt} .
+  V_{GS} = \SI{7}{\volt}:\ \ R_{DS} &= \frac{1}{2\cdot5\cdot5}\,\si{\kilo\ohm} = \SI{20}{\ohm} , & I_D &= \frac{\SI{10}{\volt}}{\SI{1021}{\ohm}} = \SI{9.79}{\milli\ampere} , & V_{DS} &= \SI{0.21}{\volt} ; \\
+  V_{GS} = \SI{10}{\volt}:\ \ R_{DS} &= \frac{1}{2\cdot5\cdot8}\,\si{\kilo\ohm} = \SI{12.5}{\ohm} , & I_D &= \frac{\SI{10}{\volt}}{\SI{1013.5}{\ohm}} = \SI{9.87}{\milli\ampere} , & V_{DS} &= \SI{0.13}{\volt} ; \\
+  V_{GS}-V_t = \SI{20}{\volt}:\ \ R_{DS} &= \frac{1}{2\cdot5\cdot20}\,\si{\kilo\ohm} = \SI{5}{\ohm} , & I_D &= \frac{\SI{10}{\volt}}{\SI{1006}{\ohm}} = \SI{9.94}{\milli\ampere} , & V_{DS} &= \SI{0.06}{\volt} .
 \end{align*}
-La tensione sul canale è molto minore di $V_{GS}-V_t$, quindi l'approssimazione vale. Aumentare $V_{GS}$ serve a ridurre la tensione residua, mentre la corrente è decisa da $R_D$.
-\risultati{\SI{9.79}{\milli\ampere} e \SI{0.21}{\volt}; \SI{9.87}{\milli\ampere} e \SI{0.13}{\volt}.}
+La tensione sul canale è molto minore di $V_{GS}-V_t$, quindi l'approssimazione vale. Aumentare $V_{GS}$ serve a ridurre la tensione residua, mentre la corrente è decisa da $R_L$.
+\risultati{\SI{9.79}{\milli\ampere} e \SI{0.21}{\volt}; \SI{9.87}{\milli\ampere} e \SI{0.13}{\volt}; \SI{9.94}{\milli\ampere} e \SI{0.06}{\volt}.}
 \fonte{Dalla \rif{l1111:sec:ohmica}.}
 
 % ------------------------------------------------------------------ LED
 \newcommand{\cirLedA}{\begin{circuitikz}
   \draw (0,0) node[nmos](M){}; \coordinate(U) at (M.drain); \coordinate(G) at (M.gate); \sotto{M.source}{}{}
-  \draw (U) to[leDo, invert, l_=LED] ++(0,1.2) to[R, l_=$R_D$] ++(0,1.3) node[vcc]{$V_{DD}$}; \draw (G) -- ++(-0.5,0) -- ++(0,1.2) node[vcc]{$V_{DD}$};
-  \ann{\draw[corr] (-0.35,3.2) -- ++(0,-0.7) node[midway, left, etc]{\SI{500}{\milli\ampere}}; \node[volt, right] at (U) {\SI{1}{\volt}};}
+  \draw (U) to[R, l_=$R_L$] ++(0,1.3) to[leDo, invert, l_=LED] ++(0,1.2) node[vcc]{$V_{DD}$}; \draw (G) -- ++(-0.5,0) -- ++(0,1.2) node[vcc]{$V_{DD}$};
+  \ann{\draw[corr] (0.95,1.8) -- ++(0,-0.7) node[midway, right, etc]{\SI{500}{\milli\ampere}}; \node[volt, right] at (U) {\SI{1}{\volt}};}
 \end{circuitikz}}
 \newcommand{\cirLedB}{\begin{circuitikz}
   \draw (0,0) node[nmos](M){}; \coordinate(U) at (M.drain); \coordinate(G) at (M.gate); \sotto{M.source}{}{}
@@ -101,10 +110,10 @@ La tensione sul canale è molto minore di $V_{GS}-V_t$, quindi l'approssimazione
   \ann{\draw[corr] (1.35,1.9) -- ++(0,-0.7) node[midway, right, etc]{\SI{500}{\milli\ampere}}; \node[volt, right] at (U) {\SI{10}{\volt}}; \node[volt, below right] at (g) {\SI{5.16}{\volt}};}
 \end{circuitikz}}
 \begin{consegna}{Due modi di alimentare un LED}
-In un LED, che in conduzione ha ai suoi capi \SI{2}{\volt}, devono scorrere \SI{500}{\milli\ampere}. Si dispone di un transistor con $k = \SI{50}{\milli\ampere\per\volt\squared}$, $V_t = \SI{2}{\volt}$, $R_{DS0} = \SI{1}{\ohm}$ e di un'alimentazione $V_{DD} = \SI{12}{\volt}$.
+In un LED con $V_{\gamma} = \SI{2}{\volt}$ si vogliono far passare \SI{500}{\milli\ampere}. Si dispone di un transistor con $k = \SI{50}{\milli\ampere\per\volt\squared}$, $V_t = \SI{2}{\volt}$, $R_{DS0} = \SI{1}{\ohm}$ e di un'alimentazione $V_{DD} = \SI{12}{\volt}$.
 \solofig{\begin{minipage}{0.4\linewidth}\centering\cirLedA\par (a)\end{minipage}\begin{minipage}{0.45\linewidth}\centering\cirLedB\par (b)\end{minipage}}
 \begin{richieste}
-  \item Nel circuito (a) il transistor fa da interruttore. Dimensionare $R_D$ e calcolare le potenze.
+  \item Nel circuito (a) il transistor fa da interruttore. Dimensionare $R_L$ e calcolare le potenze.
   \item Nel circuito (b) il transistor fa da generatore di corrente. Dimensionare il partitore con $R_1+R_2 = \SI{12}{\kilo\ohm}$ e calcolare le potenze.
 \end{richieste}
 \end{consegna}
@@ -113,17 +122,17 @@ In un LED, che in conduzione ha ai suoi capi \SI{2}{\volt}, devono scorrere \SI{
 \[
   R_{DS}+R_{DS0} = \frac{1}{2\cdot\SI{50}{\milli\ampere\per\volt\squared}\cdot\SI{10}{\volt}}+\SI{1}{\ohm} = \SI{2}{\ohm} ,
   \qquad
-  R_D = \SI{18}{\ohm} .
+  R_L = \SI{18}{\ohm} .
 \]
 \annotatadue[0.44]{\cirLedA}{\cirLedB}{Le tensioni e la corrente nei due progetti. La differenza è dove cadono i \SI{10}{\volt} che il LED non usa.}
-Ai capi del transistor resta \SI{1}{\volt}, molto meno di $V_{GS}-V_t = \SI{10}{\volt}$, e la zona ohmica è confermata. Le potenze sono \SI{4.5}{\watt} in $R_D$, \SI{0.5}{\watt} nel transistor e \SI{1}{\watt} nel LED, in tutto i \SI{6}{\watt} erogati.
+Ai capi del transistor resta \SI{1}{\volt}, molto meno di $V_{GS}-V_t = \SI{10}{\volt}$, e la zona ohmica è confermata. Le potenze sono \SI{4.5}{\watt} in $R_L$, \SI{0.5}{\watt} nel transistor e \SI{1}{\watt} nel LED, in tutto i \SI{6}{\watt} erogati.
 
 \textbf{b)} Senza resistenza in serie il transistor deve lavorare in saturazione, con
 \[
   V_{GS} = V_t+\sqrt{\frac{I_D}{k}} = \SI{2}{\volt}+\sqrt{\frac{500}{50}}\,\si{\volt} = \SI{5.16}{\volt} .
 \]
 Il partitore è percorso da $\SI{12}{\volt}/\SI{12}{\kilo\ohm} = \SI{1}{\milli\ampere}$, quindi $R_2 = \SI{5.16}{\kilo\ohm}$ e $R_1 = \SI{6.84}{\kilo\ohm}$. Sul transistor ci sono $V_{DS} = 12-2 = \SI{10}{\volt}$, più di \SI{3.16}{\volt}, e la saturazione è verificata. Il transistor dissipa \SI{5}{\watt} e il LED ancora \SI{1}{\watt}.
-\risultati{a) $R_D = \SI{18}{\ohm}$, \SI{0.5}{\watt} nel MOS; b) $R_1 = \SI{6.84}{\kilo\ohm}$, $R_2 = \SI{5.16}{\kilo\ohm}$, \SI{5}{\watt} nel MOS.}
+\risultati{a) $R_L = \SI{18}{\ohm}$, \SI{0.5}{\watt} nel MOS; b) $R_1 = \SI{6.84}{\kilo\ohm}$, $R_2 = \SI{5.16}{\kilo\ohm}$, \SI{5}{\watt} nel MOS.}
 \fonte{Dalla \rif{l1111:sec:led}.}
 
 % ------------------------------------------------------------------ RS
@@ -152,7 +161,7 @@ La maglia d'ingresso è $V_{GG} = V_{GS}+R_SI_D$. Con $x = V_{GS}-V_t$ e $R_Sk =
 \end{align*}
 Per controllo $V_{GS}+V_S$ dà di nuovo $V_{GG}$ in entrambi i casi.
 \risultati{\SI{2.5}{\volt} e \SI{0.5}{\milli\ampere}; \SI{2.78}{\volt} e \SI{1.22}{\milli\ampere}.}
-\fonte{Dalla \rif{l1111:sec:rs}.}
+\fonte{Dalla \rif{l1111:sec:rs}. Per $V_{GG} = \SI{4}{\volt}$ gli appunti a mano riportano $I_D \simeq \SI{1.05}{\milli\ampere}$, che non soddisfa la maglia. Il valore corretto è \SI{1.22}{\milli\ampere}.}
 
 % ------------------------------------------------------------------ 12 novembre
 \begin{consegna}{Dalla saturazione al triodo con la resistenza sul source}
@@ -218,34 +227,53 @@ Il valore non cambia più. $V_{DS} = \SI{0.29}{\volt}$ è molto minore di \SI{11
 
 % ------------------------------------------------------------------ PMOS
 \newcommand{\cirP}{\begin{circuitikz}
-  \stadiop{pmos}{}{$V_{DD}$}{$R_D$}{}
+  \stadiop{pmos}{}{$V_{DD}$}{$R_L$}{}
   \draw (G) -- ++(-1.2,0) coordinate(g); \draw (g) to[V, l=$V_{SG}$, invert] (g |- 0,1.3) -- (U |- 0,1.3); \punto{U |- 0,1.3}
   \usc{D}{$V_o$}
   \ann{\draw[tensa] (0.35,-0.6) -- (0.35,0.6) node[midway, right, volt]{$V_{SD}$}; \draw[corr] (-0.35,-1.4) -- ++(0,-0.7) node[midway, left, etc]{$I_D$};}
 \end{circuitikz}}
 \begin{consegna}{PMOS con resistenza sul drain}
 Il source del transistor è collegato all'alimentazione e la resistenza al drain. $V_{SG}$ è imposta da un generatore.
-\figdati{\cirP}{$V_{DD}$ & \SI{12}{\volt}\\ $|V_t|$ & \SI{1}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\figdati{\cirP}{$V_{DD}$ & \SI{12}{\volt}\\ $R_L$ & \SI{3}{\kilo\ohm}\\ $|V_t|$ & \SI{1}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
 \begin{richieste}
-  \item Determinare $I_D$ e $V_{SD}$ con $R_D = \SI{3}{\kilo\ohm}$ e $V_{SG} = \SI{2.41}{\volt}$.
-  \item Ripetere con $R_D = \SI{3}{\kilo\ohm}$ e $V_{SG} = \SI{4}{\volt}$.
-  \item Ripetere con $R_D = \SI{1}{\kilo\ohm}$ e il gate portato a \SI{8}{\volt} rispetto a massa.
+  \item Determinare $I_D$ e $V_{SD}$ con $V_{SG} = \SI{2.41}{\volt}$.
+  \item Ripetere con $V_{SG} = \SI{4}{\volt}$.
 \end{richieste}
 \end{consegna}
 \svolgimento
-Nel PMOS si usano $V_{SG}$ e $V_{SD}$, positive. Si confrontano la corrente di saturazione $I_D^* = k(V_{SG}-|V_t|)^2$ e quella massima del circuito, $I_{sc} = V_{DD}/R_D$.
-\annotatadue[0.42]{\cirP}{\begin{tikzpicture}\begin{axis}[piano, width=7.6cm, height=5.2cm, xmin=0, xmax=13.4, ymin=0, ymax=13.2, xtick={0,3,6,12}, ytick={2,4,9,12}, xlabel={$V_{SD}$ [V]}, ylabel={$I_D$ [mA]}]
+Nel PMOS si usano $V_{SG}$ e $V_{SD}$, positive. Si confrontano la corrente di saturazione $I_D^* = k(V_{SG}-|V_t|)^2$ e quella massima del circuito, $I_{sc} = V_{DD}/R_L$.
+\annotatadue[0.42]{\cirP}{\begin{tikzpicture}\begin{axis}[piano, width=7.6cm, height=5.2cm, xmin=0, xmax=13.4, ymin=0, ymax=10.6, xtick={0,3,6,12}, ytick={2,4,9}, xlabel={$V_{SD}$ [V]}, ylabel={$I_D$ [mA]}]
   \addplot[cars, domain=0:1.414] {2*1.414*x-x*x}; \addplot[cars] coordinates {(1.414,2)(12.8,2)}; \addplot[cars, domain=0:3] {6*x-x*x}; \addplot[cars] coordinates {(3,9)(12.8,9)};
-  \addplot[caric] coordinates {(0,4)(12,0)}; \addplot[caric, dashed] coordinates {(0,12)(12,0)};
-  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(6,2)(0.71,3.76)(3,9)};
-  \node[above, font=\scriptsize] at (axis cs:6,2) {a)}; \node[right, font=\scriptsize] at (axis cs:0.8,4.4) {b)}; \node[above right, font=\scriptsize] at (axis cs:3,9) {c)};
-  \end{axis}\legenda{\voce{cars}{caratteristiche}\quad\voce{caric}{$R_D=3$ k$\Omega$}\quad\voce{caric, dashed}{$R_D=1$ k$\Omega$}}\end{tikzpicture}}{I versi di tensione e corrente nel PMOS e i tre punti di lavoro.}
+  \addplot[caric] coordinates {(0,4)(12,0)};
+  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(6,2)(0.71,3.76)};
+  \node[above, font=\scriptsize] at (axis cs:6,2) {a)}; \node[right, font=\scriptsize] at (axis cs:0.8,4.4) {b)};
+  \end{axis}\legenda{\voce{cars}{caratteristiche}\quad\voce{caric}{retta di carico}\quad\vocep{black}{punti di lavoro}}\end{tikzpicture}}{I versi di tensione e corrente nel PMOS e i due punti di lavoro.}
 \textbf{a)} $I_D^* = (\num{1.41})^2 = \SI{2}{\milli\ampere}$ e $V_{SD} = 12-3\cdot2 = \SI{6}{\volt}$. Poiché $6 > \num{1.41}$, il transistor è in saturazione.
 
 \textbf{b)} $I_D^* = 3^2 = \SI{9}{\milli\ampere}$ supera $I_{sc} = \SI{4}{\milli\ampere}$, quindi il transistor è in triodo. Con $R_{SD} = 1/(2k\cdot3) = \SI{167}{\ohm}$ si trovano $I_D = 12/\num{3.167} = \SI{3.79}{\milli\ampere}$ e $V_{SD} = \SI{0.63}{\volt}$. È un quinto di $V_{SG}-|V_t|$, quindi l'approssimazione è discreta. L'equazione completa del triodo dà \SI{3.76}{\milli\ampere} e \SI{0.71}{\volt}.
 
-\textbf{c)} $V_{SG} = 12-8 = \SI{4}{\volt}$, dunque ancora $I_D^* = \SI{9}{\milli\ampere}$. Ora $V_{SD} = 12-1\cdot9 = \SI{3}{\volt}$, esattamente $V_{SG}-|V_t|$. Il transistor è al limite della saturazione, e la corrente è \SI{9}{\milli\ampere}.
-\risultati{a) \SI{2}{\milli\ampere}, \SI{6}{\volt}; b) \SI{3.79}{\milli\ampere}, \SI{0.63}{\volt}; c) \SI{9}{\milli\ampere}, \SI{3}{\volt}.}
+\risultati{a) \SI{2}{\milli\ampere}, \SI{6}{\volt}; b) \SI{3.79}{\milli\ampere}, \SI{0.63}{\volt}.}
+\fonte{Dalla \rif{l1111:sec:confronto}.}
+
+% ------------------------------------------------------------------ PMOS con gate riferito a massa
+\newcommand{\cirPgate}{\begin{circuitikz}
+  \stadiop{pmos}{}{$V_{DD}$}{$R_L$}{}\ingr{$V_{GG}$}\usc{D}{$V_o$}
+  \ann{\node[volt, above] at ($(G)+(-0.45,0)$) {\SI{8}{\volt}}; \node[volt, below right] at (D) {\SI{9}{\volt}}; \node[volt, right] at ($(U)+(0.05,0.1)$) {\SI{12}{\volt}}; \draw[corr] (-0.35,-1.4) -- ++(0,-0.7) node[midway, left, etc]{\SI{9}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{PMOS con il gate riferito a massa}
+Il source è all'alimentazione, e la tensione del gate è data rispetto a massa.
+\figdati{\cirPgate}{$V_{DD}$ & \SI{12}{\volt}\\ $V_{GG}$ & \SI{8}{\volt}\\ $R_L$ & \SI{1}{\kilo\ohm}\\ $|V_t|$ & \SI{1}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\richiesta Determinare $I_D$, $V_{SD}$ e la zona di funzionamento.
+\end{consegna}
+\svolgimento
+Il transistor non sente $V_{GG}$ ma la differenza fra source e gate, $V_{SG} = V_{DD}-V_{GG} = 12-8 = \SI{4}{\volt}$. La corrente di saturazione è $I_D^* = 1\cdot(4-1)^2 = \SI{9}{\milli\ampere}$, meno dei $V_{DD}/R_L = \SI{12}{\milli\ampere}$ che il circuito può dare al massimo.
+\annotata{\cirPgate}{Le tensioni dei nodi rispetto a massa. $V_{SG}$ e $V_{SD}$ si leggono per differenza.}
+Supponendo la saturazione,
+\[
+  I_D = \SI{9}{\milli\ampere} , \qquad V_{SD} = V_{DD}-R_LI_D = 12-1\cdot9 = \SI{3}{\volt} .
+\]
+Verifica: $V_{SD}$ è uguale a $V_{SG}-|V_t| = \SI{3}{\volt}$. Il transistor è esattamente al limite fra saturazione e triodo, dove le due formule danno la stessa corrente, e il risultato è valido.
+\risultati{\SI{9}{\milli\ampere}, \SI{3}{\volt}, al limite della saturazione.}
 \fonte{Dalla \rif{l1111:sec:confronto}.}
 
 % ------------------------------------------------------------------ PMOS per casa
@@ -254,6 +282,7 @@ Nel PMOS si usano $V_{SG}$ e $V_{SD}$, positive. Si confrontano la corrente di s
   \ann{\node[volt, above right] at (U) {\SI{14.37}{\volt}}; \node[volt, left] at ($(D)+(0,-0.1)$) {\SI{11.26}{\volt}}; \draw[corr] (-0.35,-1.4) -- ++(0,-0.7) node[midway, left, etc]{\SI{5.63}{\milli\ampere}};}
 \end{circuitikz}}
 \begin{consegna}{PMOS con due resistenze}
+Il circuito è quello con le resistenze sul drain e sul source, realizzato con un PMOS.
 \figdati{\cirPcasa}{$V_{DD}$ & \SI{20}{\volt}\\ $R_S$ & \SI{1}{\kilo\ohm}\\ $R_D$ & \SI{2}{\kilo\ohm}\\ $|V_t|$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
 \richiesta Determinare la corrente, $V_{SD}$ e la zona di funzionamento con $V_{GG} = 16$, 10 e \SI{0}{\volt}.
 \end{consegna}
@@ -272,7 +301,7 @@ Con $x = V_{SG}-|V_t|$ l'equazione è $x^2+x-(V_{DD}-V_{GG}-|V_t|) = 0$.
 \end{center}
 Nell'ultimo caso la saturazione darebbe \SI{14.2}{\milli\ampere}, più dei \SI{6.67}{\milli\ampere} disponibili, e il conto si fa con $R_{SD}$ come nell'esercizio con l'NMOS. I potenziali si ricavano da $V_S = V_{DD}-R_SI_D$ e $V_D = R_DI_D$.
 \risultati{1, 5,63 e \SI{6.57}{\milli\ampere}; l'ultimo caso è in triodo.}
-\fonte{Esercizio assegnato per casa, \rif{l1118:sec:casa}. I tre valori di $V_{GG}$ sono scelti dal redattore.}
+\fonte{Esercizio assegnato per casa, \rif{l1118:sec:casa}. A lezione sono stati dati il circuito, $k$, $|V_t|$ e $V_{DD}$. Le resistenze sono riprese dall'esercizio con l'NMOS e i tre valori di $V_{GG}$ sono scelti dal redattore.}
 
 % ------------------------------------------------------------------ due transistor
 \newcommand{\cirDueT}{\begin{circuitikz}
@@ -300,33 +329,7 @@ La maglia è $V_{DD} = V_{GS1}+R_gI_{D1}$. Con $x = V_{GS1}-V_t$ e $R_gk = \SI{1
 \]
 Il source di $T_2$ è all'alimentazione e il suo gate è sul source di $T_1$, quindi $V_{SG2} = V_{GS1} = \SI{2}{\volt}$ e in saturazione $I_{D2} = \SI{1}{\milli\ampere}$. Verifica: $V_{SD2} = 12-2\cdot1 = \SI{10}{\volt}$, più di $V_{SG2}-|V_t| = \SI{1}{\volt}$.
 \risultati{$I_{D1} = I_{D2} = \SI{1}{\milli\ampere}$, $V_{SD2} = \SI{10}{\volt}$, entrambi in saturazione.}
-\fonte{Dalla \rif{l1111:sec:esercizio}.}
-
-% ------------------------------------------------------------------ carico a svuotamento
-\newcommand{\cirSvuot}{\begin{circuitikz}
-  \draw (0,0) node[nmos](A){}; \coordinate(G) at (A.gate); \ingr{$V_{GS1}$} \sotto{A.source}{}{}
-  \draw (0,1.9) node[nmosd](B){}; \draw (B.source) -- (A.drain) coordinate[midway](o); \draw (B.drain) -- ++(0,0.4) node[vcc]{$V_{DD}$};
-  \draw (B.gate) -- ++(-0.2,0) |- (o); \usc{o}{$V_o$} \node at (0.45,0) {$T_1$}; \node at (0.45,1.9) {$T_2$};
-  \ann{\draw[corr] (1.0,2.7) -- ++(0,-0.7) node[midway, right, etc]{$I_D$};}
-\end{circuitikz}}
-\begin{consegna}{Transistor a svuotamento usato come carico}
-$T_1$ è ad arricchimento, $T_2$ è a svuotamento e ha il gate collegato al source.
-\figdati{\cirSvuot}{$V_{DD}$ & \SI{10}{\volt}\\ $V_{t1}$ & \SI{2}{\volt}\\ $V_{t2}$ & \SI{-2}{\volt}\\ $k_1 = k_2$ & \SI{1}{\milli\ampere\per\volt\squared}}
-\richiesta Determinare $V_o$ con $V_{GS1} = \SI{3.5}{\volt}$ e con $V_{GS1} = \SI{4.5}{\volt}$.
-\end{consegna}
-\svolgimento
-Per $T_2$ si ha $V_{GS2} = 0$, quindi in saturazione porta una corrente fissa, $I_0 = k_2V_{t2}^2 = \SI{4}{\milli\ampere}$. In serie i due transistor hanno la stessa corrente, e quello che in saturazione ne chiederebbe di più finisce in triodo.
-\annotatadue[0.42]{\cirSvuot}{\begin{tikzpicture}\begin{axis}[piano, width=7.6cm, height=5cm, xmin=0, xmax=11, ymin=0, ymax=7.4, xtick={0,1,9.32,10}, xticklabels={0,1,9{,}32\ \ ,\ 10}, ytick={2.25,4,6.25}, yticklabels={2{,}25,4,6{,}25}, xlabel={$V_{DS1}$ [V]}, ylabel={$I_D$ [mA]}]
-  \addplot[cars, domain=0:1.5] {3*x-x*x}; \addplot[cars] coordinates {(1.5,2.25)(10.4,2.25)}; \addplot[cars, domain=0:2.5] {5*x-x*x}; \addplot[cars] coordinates {(2.5,6.25)(10.4,6.25)};
-  \addplot[caric] coordinates {(0,4)(8,4)}; \addplot[caric, domain=8:10] {4*(10-x)-(10-x)^2};
-  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(1,4)(9.32,2.25)};
-  \node[above left, font=\scriptsize] at (axis cs:10.4,2.25) {}; \node[above, font=\scriptsize] at (axis cs:5,2.25) {$V_{GS1}=3{,}5$ V}; \node[above, font=\scriptsize] at (axis cs:6,6.25) {$V_{GS1}=4{,}5$ V};
-  \end{axis}\legenda{\voce{cars}{$T_1$}\quad\voce{caric}{$T_2$, carico}\quad\vocep{black}{punti di lavoro}}\end{tikzpicture}}{La curva di $T_2$, ribaltata, prende il posto della retta di carico.}
-Con \SI{3.5}{\volt} la corrente di saturazione di $T_1$ è $\num{1.5}^2 = \SI{2.25}{\milli\ampere}$, minore di $I_0$. $T_1$ è in saturazione e $T_2$ in triodo, con $4V_{DS2}-V_{DS2}^2 = \num{2.25}$. La soluzione minore di \SI{2}{\volt} è $V_{DS2} = \SI{0.68}{\volt}$, e $V_o = 10-\num{0.68} = \SI{9.32}{\volt}$.
-
-Con \SI{4.5}{\volt} la corrente di saturazione di $T_1$ sarebbe \SI{6.25}{\milli\ampere}, maggiore di $I_0$. Ora è $T_1$ in triodo, con $5V_o-V_o^2 = 4$ e quindi $V_o = \SI{1}{\volt}$, minore di $V_{GS1}-V_{t1} = \SI{2.5}{\volt}$. $T_2$ ha \SI{9}{\volt} ai suoi capi ed è in saturazione. Un volt sul gate sposta l'uscita di più di otto volt.
-\risultati{\SI{9.32}{\volt} con \SI{2.25}{\milli\ampere}; \SI{1}{\volt} con \SI{4}{\milli\ampere}.}
-\fonte{Dalla \rif{l1118:sec:attivo}. I valori numerici sono scelti dal redattore.}
+\fonte{Dalla \rif{l1111:sec:esercizio}. Negli appunti a mano i risultati sono arrotondati a \SI{0.95}{\volt}, \SI{0.9}{\milli\ampere} e \SI{10.2}{\volt}. La radice di 441 è però esattamente 21, e i valori giusti sono \SI{1}{\volt}, \SI{1}{\milli\ampere} e \SI{10}{\volt}.}
 
 % ------------------------------------------------------------------ pilotaggio
 \begin{consegna}{Corrente per pilotare un gate}
