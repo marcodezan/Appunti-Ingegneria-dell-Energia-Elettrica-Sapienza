@@ -1,0 +1,228 @@
+\section{Diodi e semiconduttori}
+
+In tutti gli esercizi il diodo in conduzione equivale a un generatore di tensione $V_\gamma$, e in interdizione a un circuito aperto.
+
+% ------------------------------------------------------------------ due generatori
+\newcommand{\cirDueserie}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[V, l=$V_1$, invert] (0,2.1) coordinate(a) to[R, l=$R$] (2.6,2.1) coordinate(c) to[Do, l=$D$] (2.6,0.9) to[V, l=$V_2$] (2.6,0) coordinate(d) -- (b);
+  \draw (b) node[ground]{};
+  \ann{\node[volt, above] at (a) {\SI{3}{\volt}}; \node[volt, above] at (c) {\SI{1.8}{\volt}}; \node[volt, left] at (2.5,1.0) {\SI{1.2}{\volt}};
+    \draw[corr] (0.9,1.75) -- (1.7,1.75) node[midway, below, etc]{\SI{0.12}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Un generatore in serie al diodo}
+Nel ramo del diodo c'è un secondo generatore di tensione continua.
+\figdati{\cirDueserie}{$V_1$ & \SI{3}{\volt}\\ $V_2$ & \SI{1.2}{\volt}\\ $R$ & \SI{10}{\kilo\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\richiesta Dire se il diodo conduce e calcolare la corrente.
+\end{consegna}
+\svolgimento
+Si suppone il diodo spento. In $R$ non passa corrente e ai suoi capi non c'è caduta, quindi l'anodo è a \SI{3}{\volt} e il catodo a \SI{1.2}{\volt}. La differenza, \SI{1.8}{\volt}, supera la soglia. L'ipotesi è sbagliata e il diodo conduce.
+\annotata{\cirDueserie}{Con il diodo acceso l'anodo si porta a $V_2+V_\gamma = \SI{1.8}{\volt}$.}
+Sostituendo il diodo con $V_\gamma$, la maglia dà
+\[
+  I = \frac{V_1-V_2-V_\gamma}{R} = \frac{(3-\num{1.2}-\num{0.6})\,\si{\volt}}{\SI{10}{\kilo\ohm}} = \SI{0.12}{\milli\ampere} .
+\]
+La corrente è positiva nel verso della freccia del diodo, come richiede la conduzione.
+\risultati{Diodo acceso, $I = \SI{0.12}{\milli\ampere}$.}
+\fonte{Dalla \rif{p05:sec:secondo}.}
+
+% ------------------------------------------------------------------ partitore
+\newcommand{\cirPart}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[V, l=$V_1$, invert] (0,2.1) to[R, l=$R_1$] (2.2,2.1) coordinate(c) to[R, l=$R_2$] (2.2,0) coordinate(d) -- (b);
+  \draw (c) -- (4.0,2.1) coordinate(e) to[Do, l=$D$] (4.0,0) -- (d); \draw (b) node[ground]{}; \draw (e) to[short, *-o] ++(0.8,0) node[right]{$V_o$}; \punto{c}\punto{d}
+  \ann{\draw[taglio] (3.05,2.45) -- (3.05,-0.35); \draw[corr] (3.75,1.75) -- ++(0,-0.75) node[midway, left, etc]{$I$};}
+\end{circuitikz}}
+\begin{consegna}{Diodo alimentato da un partitore}
+Un partitore alimenta un diodo collegato verso massa.
+\figdati{\cirPart}{$V_1$ & \SI{2}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\begin{richieste}
+  \item Calcolare la corrente nel diodo con $R_2 = \SI{1}{\kilo\ohm}$.
+  \item Ripetere il calcolo con $R_2 = \SI{0.5}{\kilo\ohm}$.
+  \item Determinare per quali valori di $R_2$ il diodo è spento.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Tutto ciò che sta a sinistra del diodo è lineare. Lo si taglia lungo la linea arancio e lo si sostituisce con l'equivalente di Thévenin,
+\[
+  E_{TH} = V_1\,\frac{R_2}{R_1+R_2} , \qquad R_{TH} = R_1\pll R_2 .
+\]
+\annotatadue[0.56]{\cirPart}{\begin{circuitikz}\maglia{R, l=$R_{TH}$}{Do, l=$D$}{$E_{TH}$}
+  \node[volt, above] at (c) {$V_\gamma$}; \draw[corr] (1.0,1.75) -- ++(0.75,0) node[midway, below, etc]{$I$};\end{circuitikz}}{Il punto in cui si taglia il circuito e la maglia che resta.}
+\textbf{a)} $E_{TH} = \SI{1}{\volt}$ e $R_{TH} = \SI{500}{\ohm}$. La tensione a vuoto supera la soglia, il diodo conduce e $I = (1-\num{0.6})\,\si{\volt}/\SI{500}{\ohm} = \SI{0.8}{\milli\ampere}$.
+
+\textbf{b)} $E_{TH} = 2\cdot\num{0.5}/\num{1.5} = \SI{0.67}{\volt}$ e $R_{TH} = \SI{333}{\ohm}$. Il diodo conduce ancora, con $I = \SI{0.067}{\volt}/\SI{333}{\ohm} = \SI{0.2}{\milli\ampere}$.
+
+\textbf{c)} Il diodo resta spento se $E_{TH} < V_\gamma$, cioè
+\[
+  2R_2 < \num{0.6}\,(R_1+R_2) \quad\Longrightarrow\quad R_2 < \frac{\num{0.6}}{\num{1.4}}\,R_1 = \SI{429}{\ohm} .
+\]
+\risultati{a) \SI{0.8}{\milli\ampere}; b) \SI{0.2}{\milli\ampere}; c) $R_2 < \SI{429}{\ohm}$.}
+\fonte{Dalla \rif{p05:sec:thevenin}.}
+
+% ------------------------------------------------------------------ due generatori, massa in mezzo
+\newcommand{\cirDuegen}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[V, l=$V_2$, invert] (0,1.7) coordinate(m) to[V, l=$V_1$, invert] (0,3.4) coordinate(t);
+  \draw (t) -- (2.4,3.4) to[R, l_=$R_1$] (2.4,1.7) coordinate(N) to[R, l_=$R_2$] (2.4,0) -- (b);
+  \draw (m) -- ++(-1.0,0) node[ground]{};
+  \draw (N) -- ++(1.5,0) coordinate(x) to[Do, l=$D$] ++(0,-1.4) node[ground]{}; \punto{m}\punto{N}
+  \ann{\node[volt, above] at (t) {\SI{3}{\volt}}; \node[volt, below] at (b) {\SI{-7}{\volt}}; \node[volt, above right] at (N) {$N$: \SI{-2}{\volt}};
+    \draw[corr] (2.75,2.95) -- ++(0,-0.7) node[midway, right, etc]{\SI{0.5}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Diodo fra due generatori}
+Il punto comune ai due generatori è a massa.
+\figdati{\cirDuegen}{$V_1$ & \SI{3}{\volt}\\ $V_2$ & \SI{7}{\volt}\\ $R_1$ & \SI{10}{\kilo\ohm}\\ $R_2$ & \SI{10}{\kilo\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\richiesta Determinare lo stato del diodo, la tensione ai suoi capi e la corrente nelle resistenze.
+\end{consegna}
+\svolgimento
+Con la massa nel punto comune, il capo superiore è a \SI{3}{\volt} e quello inferiore a \SI{-7}{\volt}. Si suppone il diodo spento.
+\annotata{\cirDuegen}{Con il diodo spento le due resistenze formano un partitore fra \SI{3}{\volt} e \SI{-7}{\volt}.}
+Le resistenze uguali portano il nodo $N$ alla media dei due valori,
+\[
+  V_N = \frac{3-7}{2}\,\si{\volt} = \SI{-2}{\volt} ,
+  \qquad
+  I = \frac{\SI{10}{\volt}}{\SI{20}{\kilo\ohm}} = \SI{0.5}{\milli\ampere} .
+\]
+Il catodo è a massa, quindi $V_D = \SI{-2}{\volt} < V_\gamma$ e l'ipotesi è confermata. L'ipotesi opposta porterebbe a una contraddizione. Con $V_N = \SI{0.6}{\volt}$ da $R_1$ arriverebbero \SI{0.24}{\milli\ampere} e $R_2$ ne assorbirebbe \SI{0.76}{\milli\ampere}, quindi nel diodo ne scorrerebbero \SI{-0.52}{\milli\ampere}, un verso che il diodo non permette.
+\risultati{Diodo spento, $V_D = \SI{-2}{\volt}$, $I = \SI{0.5}{\milli\ampere}$.}
+\fonte{Dalla \rif{p05:sec:thevenin}. Negli appunti c'è solo il circuito, la soluzione è del redattore.}
+
+% ------------------------------------------------------------------ Zener e onda triangolare
+\begin{consegna}{Zener con un'onda triangolare}
+Un'onda triangolare simmetrica $v(t)$, di ampiezza $V_P$ maggiore di $V_Z$, è applicata a uno Zener attraverso una resistenza. All'inizio $v=0$ e l'onda scende.
+\solofig{\begin{circuitikz}\maglia{R, l=$R$}{zDo, l=$D$}{$v(t)$}\node at (1.4,-0.6) {(a)};
+  \begin{scope}[xshift=6cm]\maglia{R, l=$R$}{zDo, l=$D$, invert}{$v(t)$}\node at (1.4,-0.6) {(b)};\end{scope}\end{circuitikz}}
+\begin{richieste}
+  \item Disegnare la corrente e la tensione sullo Zener nel circuito (a), con l'anodo in alto.
+  \item Ripetere con il circuito (b), in cui lo Zener è girato.
+\end{richieste}
+Indicare i valori dei picchi in funzione di $V_P$, $V_Z$, $V_\gamma$ e $R$.
+\end{consegna}
+\svolgimento
+Lo Zener ha due soglie. In diretta conduce a $V_\gamma$, in breakdown a $V_Z$ con il catodo positivo. Fra le due è aperto, in $R$ non passa corrente e la tensione ai suoi capi segue l'ingresso. Il verso del diodo decide quale soglia sta dalla parte positiva.
+\newcommand{\ondez}[4]{% soglia +, soglia -, xshift, titolo ; Vp=6
+  \begin{axis}[onda, xshift=#3, width=6.6cm, height=3.9cm, xmin=0, xmax=4.4, ymin=-7, ymax=7.6, xtick=\empty, ytick={-6,6}, yticklabels={$-V_P$,$V_P$}, xlabel={$t$}, ylabel={}, title={\footnotesize #4}]
+    \addplot[segn] coordinates {(0,0)(1,-6)(3,6)(4,0)};
+    \addplot[cars, thick] coordinates {(0,0)({#2/6},-#2)({2-#2/6},-#2)({2+#1/6},#1)({4-#1/6},#1)(4,0)};
+  \end{axis}
+  \begin{axis}[onda, xshift=#3, yshift=-2.0cm, width=6.6cm, height=3.4cm, xmin=0, xmax=4.4, ymin=-6.2, ymax=6.8, xtick=\empty, ytick=\empty, xlabel={$t$}]
+    \addplot[corr, -, very thick] coordinates {(0,0)({#2/6},0)(1,{-(6-#2)})({2-#2/6},0)({2+#1/6},0)(3,{6-#1})({4-#1/6},0)(4,0)};
+  \end{axis}}
+\annotata{\begin{tikzpicture}\ondez{1}{3.6}{0cm}{(a) soglie $V_\gamma$ e $-V_Z$}\ondez{3.6}{1}{6.7cm}{(b) soglie $V_Z$ e $-V_\gamma$}
+  \legenda{\voce{segn}{ingresso $v(t)$}\quad\voce{cars, thick}{tensione sullo Zener}\quad\voce{very thick, rosso}{corrente}}
+\end{tikzpicture}}{Le forme d'onda dei due circuiti. La tensione sullo Zener segue l'ingresso finché non incontra una soglia.}
+\textbf{a)} La tensione, presa con il $+$ in alto, resta fra $-V_Z$ e $V_\gamma$. Nella semionda negativa la corrente comincia quando $v = -V_Z$ e arriva a $-(V_P-V_Z)/R$. In quella positiva comincia a $V_\gamma$ e arriva a $(V_P-V_\gamma)/R$. Poiché $V_\gamma < V_Z$, il picco diretto è più alto e dura di più.
+
+\textbf{b)} Girando il diodo le soglie si scambiano. La tensione resta fra $-V_\gamma$ e $V_Z$, il picco positivo è $(V_P-V_Z)/R$ e quello negativo $-(V_P-V_\gamma)/R$.
+\risultati{Picchi a) $\dfrac{V_P-V_\gamma}{R}$ e $-\dfrac{V_P-V_Z}{R}$; b) $\dfrac{V_P-V_Z}{R}$ e $-\dfrac{V_P-V_\gamma}{R}$.}
+\fonte{Dalla \rif{p05:sec:zener}. Il punto b) era assegnato per casa.}
+
+% ------------------------------------------------------------------ rivelatore di picco
+\newcommand{\cirPicco}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[sV, l=$v_1$] (0,2.1) coordinate(a) to[Do, l=$D$] (2.6,2.1) coordinate(c) to[C, l=$C$] (2.6,0) coordinate(d) -- (b);
+  \draw (b) node[ground]{}; \draw (c) to[short, *-o] ++(0.9,0) node[right]{$v_C$};
+  \ann{\node[volt, above] at (a) {$-V_P$}; \node[volt, above] at ($(c)+(0.1,0.05)$) {$V_P-V_\gamma$}; \node[volt, below] at (1.3,1.75) {$-(2V_P-V_\gamma)$};}
+\end{circuitikz}}
+\begin{consegna}{Rivelatore di picco sulla rete}
+Il condensatore è inizialmente scarico e il circuito si accende quando la tensione di rete passa per lo zero salendo.
+\figdati{\cirPicco}{$V_{\mathrm{eff}}$ & \SI{230}{\volt}\\ $f$ & \SI{50}{\hertz}\\ $C$ & \SI{1}{\milli\farad}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\begin{richieste}
+  \item Determinare la tensione a regime sul condensatore e la tensione inversa che il diodo deve sopportare.
+  \item Calcolare la corrente di spunto.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il picco della rete è $V_P = \sqrt2\cdot\SI{230}{\volt} = \SI{325}{\volt}$. Nel primo quarto di periodo il diodo conduce e il condensatore sale fino a $V_P-V_\gamma \simeq \SI{324.7}{\volt}$. Poi non trova una via per scaricarsi e resta lì.
+\annotatadue[0.44]{\cirPicco}{\begin{tikzpicture}\begin{axis}[onda, width=7cm, height=4.2cm, xmin=0, xmax=760, ymin=-1.25, ymax=1.35, xtick=\empty, ytick={-1,1}, yticklabels={$-V_P$,$V_P$}, xlabel={$t$}]
+  \addplot[segn, domain=0:720, samples=120] {sin(x)};
+  \addplot[cars, domain=0:90, samples=40] {max(0,sin(x)-0.06)}; \addplot[cars] coordinates {(90,0.94)(720,0.94)};
+  \draw[tensa] (axis cs:270,0.94) -- (axis cs:270,-1) node[pos=0.72, right, volt]{$v_D$};
+  \end{axis}\legenda{\voce{segn}{$v_1$}\quad\voce{cars}{$v_C$}}\end{tikzpicture}}{A sinistra le tensioni nell'istante peggiore, quando l'ingresso è al minimo.}
+Nel minimo dell'ingresso l'anodo è a $-V_P$ e il catodo è ancora a $V_P-V_\gamma$, quindi
+\[
+  |V_{BR}| > 2V_P-V_\gamma = 2\cdot\SI{325}{\volt}-\SI{0.6}{\volt} \simeq \SI{650}{\volt} .
+\]
+\textbf{b)} Durante la carica la corrente è $C\,\mathrm{d}v_C/\mathrm{d}t = \omega CV_P\cos\omega t$, massima all'accensione:
+\[
+  I_{max} = 2\pi\cdot\SI{50}{\hertz}\cdot\SI{1}{\milli\farad}\cdot\SI{325}{\volt} = \SI{102}{\ampere} .
+\]
+\risultati{$v_C \simeq \SI{325}{\volt}$, inversa \SI{650}{\volt}, spunto \SI{102}{\ampere}.}
+\fonte{Dalla \rif{p06:sec:picco}.}
+
+% ------------------------------------------------------------------ OR cablato
+\newcommand{\cirOr}{\begin{circuitikz}
+  \draw (0,1.6) coordinate(a) to[Do, l=$D_1$] (2.4,1.6) -- (3.0,1.6) coordinate(o); \draw (1.0,0.4) coordinate(b) to[Do, l_=$D_2$] (2.7,0.4) -- (3.0,0.4) -- (o);
+  \draw (a) -- ++(0,-0.6) coordinate(aa); \gen{aa}{$V_1$} \draw (b) -- ++(0,-0.1) coordinate(bb); \gen{bb}{$V_2$}
+  \draw (o) -- ++(1.0,0) coordinate(r) to[R, l=$R_L$] ++(0,-1.7) node[ground]{}; \draw (r) to[short, *-o] ++(0.8,0) node[right]{$V_o$}; \punto{o}
+  \ann{\node[volt, above] at (a) {\SI{3}{\volt}}; \node[volt, above] at (b) {\SI{5}{\volt}}; \node[volt, above] at (o) {\SI{4.4}{\volt}};
+    \draw[rosso, thick] (1.0,1.4) -- (1.4,1.8) (1.0,1.8) -- (1.4,1.4);}
+\end{circuitikz}}
+\begin{consegna}{OR cablato}
+Due generatori alimentano lo stesso carico, ciascuno attraverso un diodo.
+\figdati{\cirOr}{$V_1$ & \SI{3}{\volt}\\ $V_2$ & \SI{5}{\volt}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\richiesta Determinare lo stato dei due diodi e la tensione $V_o$.
+\end{consegna}
+\svolgimento
+I catodi sono in comune, quindi conduce il diodo con l'anodo più alto. Si suppone $D_2$ acceso e $D_1$ spento.
+\annotata{\cirOr}{Conduce soltanto $D_2$, e $D_1$ resta polarizzato in inversa.}
+Con questa ipotesi $V_o = V_2-V_\gamma = \SI{4.4}{\volt}$. Ai capi di $D_1$ si trovano $V_1-V_o = \SI{-1.4}{\volt}$, sotto la soglia, e la corrente di $D_2$ va verso il carico, quindi è positiva. Le due verifiche confermano l'ipotesi.
+\risultati{$D_1$ spento, $D_2$ acceso, $V_o = \SI{4.4}{\volt}$.}
+\fonte{Dalla \rif{p06:sec:or}. Negli appunti ci sono solo i dati, la soluzione è del redattore.}
+
+% ------------------------------------------------------------------ raddrizzatore e Zener
+\newcommand{\cirRadZ}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[sV, l=$v_1$] (0,2.1) to[Do, l=$D$] (1.9,2.1) coordinate(c) to[C, l_=$C$] (1.9,0);
+  \draw (c) to[R, l=$R_1$] (4.2,2.1) coordinate(o) to[zDo, l_=$D_Z$, invert] (4.2,0); \draw (o) -- (5.6,2.1) coordinate(e) to[R, l_=$R_2$] (5.6,0) -- (b);
+  \draw (b) node[ground]{}; \draw (e) to[short, *-o] ++(0.6,0) node[right]{$V_o$}; \punto{c}\punto{o}
+  \ann{\node[volt, above] at (c) {\num{9}--\SI{10}{\volt}}; \node[volt, above] at (o) {\SI{5}{\volt}};
+    \draw[corr] (2.7,1.75) -- ++(0.8,0) node[midway, below, etc]{$I_1$}; \draw[corr] (4.55,0.6) -- ++(0,-0.55) node[midway, right, etc]{$I_Z$}; \draw[corr] (5.95,0.6) -- ++(0,-0.55) node[midway, right, etc]{$I_2$};}
+\end{circuitikz}}
+\begin{consegna}{Dal raddrizzatore alla tensione continua}
+Un raddrizzatore con condensatore è seguito da uno stabilizzatore con Zener. A regime la tensione sul condensatore oscilla fra 9 e \SI{10}{\volt}.
+\figdati[0.72]{\cirRadZ}{$V_{C,min}$ & \SI{9}{\volt}\\ $V_{C,max}$ & \SI{10}{\volt}\\ $V_Z$ & \SI{5}{\volt}}
+\richiesta Determinare la relazione fra $R_1$ e $R_2$ che mantiene costante l'uscita.
+\end{consegna}
+\svolgimento
+Si suppone lo Zener in breakdown, quindi $V_o = V_Z$. L'ipotesi vale finché la sua corrente resta positiva, e il caso peggiore è il minimo della tensione sul condensatore.
+\annotata{\cirRadZ}{La corrente $I_1$ deve bastare al carico anche nel minimo dell'ondulazione.}
+\[
+  I_Z = I_1-I_2 = \frac{V_{C,min}-V_Z}{R_1}-\frac{V_Z}{R_2} > 0
+  \quad\Longrightarrow\quad
+  \frac{\SI{4}{\volt}}{R_1} > \frac{\SI{5}{\volt}}{R_2}
+  \quad\Longrightarrow\quad
+  R_1 < \num{0.8}\,R_2 .
+\]
+Nel massimo la corrente $I_1$ cresce e lo Zener assorbe tutto l'aumento, mentre $V_o$ non cambia.
+\risultati{$R_1 < \num{0.8}\,R_2$, e allora $V_o = \SI{5}{\volt}$.}
+\fonte{Dalla parte iniziale della lezione del 2 novembre, p.~\pageref{sc:fig:zener}. A lezione la condizione è letterale con 9 e \SI{10}{\volt}, il risultato numerico è del redattore.}
+
+% ------------------------------------------------------------------ drogaggio
+\begin{consegna}{Concentrazioni nel silicio drogato}
+Un campione di silicio a temperatura ambiente ha concentrazione intrinseca $n_i = \num{1.4e10}\,\mathrm{cm^{-3}}$.
+\begin{richieste}
+  \item Calcolare $n$ e $p$ se è drogato con $N_D = \num{e16}\,\mathrm{cm^{-3}}$ atomi di fosforo.
+  \item Calcolare $n$ e $p$ se è drogato con $N_A = \num{e15}\,\mathrm{cm^{-3}}$ atomi di boro.
+\end{richieste}
+\end{consegna}
+\svolgimento
+A temperatura ambiente tutti gli atomi droganti sono ionizzati, e la loro concentrazione è molto maggiore di $n_i$. I portatori maggioritari coincidono quindi con il drogaggio, i minoritari si ricavano dall'equilibrio $np = n_i^2 \simeq \num{2e20}\,\mathrm{cm^{-6}}$.
+\annotata{\begin{tikzpicture}\begin{axis}[ybar, bar width=14pt, width=9.5cm, height=4.4cm, ymin=0, ymax=18, xmin=0.4, xmax=2.6, xtick={1,2}, xticklabels={a) fosforo,b) boro}, ytick={0,4,8,12,16}, yticklabels={1,$10^4$,$10^8$,$10^{12}$,$10^{16}$}, tick label style={font=\scriptsize}, ylabel={\small $\mathrm{cm^{-3}}$}, axis lines=left]
+  \addplot[fill=blu, draw=none] coordinates {(1,16)(2,5.3)}; \addplot[fill=arancio, draw=none] coordinates {(1,4.3)(2,15)};
+  \draw[tratt] (axis cs:0.4,10.15) -- (axis cs:2.6,10.15) node[above left, font=\scriptsize]{$n_i$};
+  \end{axis}\legenda{\vocea{fill=blu}{elettroni}\quad\vocea{fill=arancio}{lacune}\quad\voce{tratt}{silicio puro}}\end{tikzpicture}}{Le concentrazioni in scala logaritmica. Se una sale sopra $n_i$, l'altra scende della stessa quantità.}
+\textbf{a)} Il fosforo cede elettroni, quindi $n \simeq N_D = \num{e16}$ e $p = n_i^2/N_D = \num{2e20}/\num{e16} = \num{2e4}\,\mathrm{cm^{-3}}$.
+
+\textbf{b)} Il boro cede lacune, quindi $p \simeq N_A = \num{e15}$ e $n = n_i^2/N_A = \num{2e20}/\num{e15} = \num{2e5}\,\mathrm{cm^{-3}}$.
+\risultati{a) tipo $n$, $p = \num{2e4}\,\mathrm{cm^{-3}}$; b) tipo $p$, $n = \num{2e5}\,\mathrm{cm^{-3}}$.}
+\fonte{Dalle sezioni~\ref{sc:sec:fosforo} e~\ref{sc:sec:boro}, p.~\pageref{sc:sec:fosforo}.}
+
+% ------------------------------------------------------------------ cella solare
+\begin{consegna}{Potenza di una cella solare}
+Un pannello fornisce \SI{250}{\watt\per\square\metre} in condizioni standard, cioè con \SI{1}{\kilo\watt\per\square\metre} di radiazione incidente. Una sua cella è un quadrato di lato \SI{10}{\centi\metre}.
+\richiesta Calcolare il rendimento e la potenza fornita dalla cella.
+\end{consegna}
+\svolgimento
+Il rendimento è il rapporto fra la potenza elettrica e quella incidente, $\eta = 250/1000 = \SI{25}{\percent}$. In unità più comode per una cella, \SI{250}{\watt\per\square\metre} sono \SI{25}{\milli\watt\per\square\centi\metre}. La superficie è \SI{100}{\square\centi\metre}, quindi
+\[
+  P = \SI{100}{\square\centi\metre}\cdot\SI{25}{\milli\watt\per\square\centi\metre} = \SI{2.5}{\watt} .
+\]
+\risultati{$\eta = \SI{25}{\percent}$, $P = \SI{2.5}{\watt}$.}
+\fonte{Dalla \rif{sc:sec:4n-luce}. A lezione il conto finale non è stato completato.}

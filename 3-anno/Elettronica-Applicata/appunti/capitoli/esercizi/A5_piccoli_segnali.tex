@@ -1,0 +1,151 @@
+\section{MOSFET per piccoli segnali e controreazione}
+
+Le tensioni e le correnti continue hanno pedici maiuscoli, quelle del segnale sono tutte minuscole. Ogni esercizio parte dal punto di lavoro, perché da quello dipendono $g_m$ e $r_o$.
+
+% ------------------------------------------------------------------ stadio elementare
+\newcommand{\cirAmp}[2]{\begin{circuitikz}
+  \stadio{nmos}{$R_D$}{$V_{DD}$}{}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_{gs}$] ++(0,-1.3) to[V, l_=$V_{GS}$] ++(0,-1.2) node[ground]{};
+  \usc{U}{$v_{DS}$}
+  \ann{\node[volt, left] at (U) {#1}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{#2};}
+\end{circuitikz}}
+\begin{consegna}{Guadagno di un source comune}
+Un piccolo segnale $v_{gs}$ è sovrapposto alla tensione continua di gate.
+\figdati{\cirAmp{\SI{10}{\volt}}{\SI{1}{\milli\ampere}}}{$V_{DD}$ & \SI{20}{\volt}\\ $V_{GS}$ & \SI{3}{\volt}\\ $R_D$ & \SI{10}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Determinare il punto di lavoro e il guadagno di tensione.
+  \item Calcolare la variazione dell'uscita per $v_{gs} = \SI{0.1}{\volt}$ con il modello lineare e con la legge completa.
+  \item Si porta $R_D$ a \SI{50}{\kilo\ohm} per aumentare il guadagno. Dire se funziona e, se no, quale alimentazione serve.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} In saturazione $I_D = 1\cdot1^2 = \SI{1}{\milli\ampere}$ e $V_{DS} = 20-10 = \SI{10}{\volt} > \SI{1}{\volt}$. Il transistor è in saturazione e il punto di lavoro è a metà dell'alimentazione. Nel modello per piccoli segnali l'alimentazione diventa massa.
+\annotatadue[0.40]{\cirAmp{\SI{10}{\volt}}{\SI{1}{\milli\ampere}}}{\begin{circuitikz}\piccoli{$v_{gs}$}{}{}{$g_mv_{gs}$}{}{$R_D$}\end{circuitikz}}{Il punto di lavoro e il modello per piccoli segnali.}
+\[
+  g_m = 2k(V_{GS}-V_t) = \SI{2}{\milli\siemens} ,
+  \qquad
+  A_v = -g_mR_D = -\SI{2}{\milli\siemens}\cdot\SI{10}{\kilo\ohm} = -20 .
+\]
+\textbf{b)} Il modello lineare dà $v_{ds} = -20\cdot\num{0.1} = \SI{-2}{\volt}$. Con la legge completa la corrente sale a $\num{1.1}^2 = \SI{1.21}{\milli\ampere}$ e l'uscita scende di $\num{0.21}\cdot10 = \SI{2.1}{\volt}$. La differenza è del 5\,\%.
+
+\textbf{c)} Con \SI{50}{\kilo\ohm} la corrente di cortocircuito è $20/50 = \SI{0.4}{\milli\ampere}$, meno di \SI{1}{\milli\ampere}. Il transistor va in triodo e non amplifica più. Per restare in saturazione serve
+\[
+  V_{DD} \ge R_DI_D+(V_{GS}-V_t) = 50+1 = \SI{51}{\volt} ,
+\]
+senza alcun margine per il segnale. Con $V_{DD} = \SI{100}{\volt}$ si torna a metà della retta, $V_{DS} = \SI{50}{\volt}$ e $A_v = -100$. Il prezzo è nella potenza, che passa da $10+10$ a $50+\SI{50}{\milli\watt}$ fra resistenza e transistor.
+\risultati{a) \SI{1}{\milli\ampere}, \SI{10}{\volt}, $A_v=-20$; b) \SI{-2}{\volt} contro \SI{-2.1}{\volt}; c) no, servono almeno \SI{51}{\volt}.}
+\fonte{Dalla \rif{l18:sec:esempio}.}
+
+% ------------------------------------------------------------------ effetto di ro
+\begin{consegna}{Il limite imposto dalla resistenza d'uscita}
+Uno stadio a source comune ha $g_m = \SI{10}{\milli\siemens}$ e $r_o = \SI{50}{\kilo\ohm}$. Il punto di lavoro resta lo stesso al variare del carico $R_L$, collegato fra drain e alimentazione.
+\richiesta Calcolare il modulo del guadagno con $R_L = \SI{5}{\kilo\ohm}$, \SI{50}{\kilo\ohm} e \SI{1}{\mega\ohm}, e dire quale valore non si può superare.
+\end{consegna}
+\svolgimento
+Per il segnale l'alimentazione è massa, quindi $r_o$ e $R_L$ sono in parallelo e $|A_v| = g_m(r_o\pll R_L)$.
+\annotatadue[0.53]{\begin{circuitikz}\piccoli{$v_{gs}$}{}{}{$g_mv_{gs}$}{$r_o$}{$R_L$}\end{circuitikz}}{\begin{tikzpicture}\begin{axis}[piano, xmode=log, width=6.8cm, height=4.4cm, xmin=1, xmax=3000, ymin=0, ymax=590, xtick={5,50,1000}, xticklabels={5,50,1000}, ytick={45,250,476}, xlabel={$R_L$ [k$\Omega$]}, ylabel={$|A_v|$}]
+  \addplot[cars, domain=1:2500, samples=80] {10*50*x/(50+x)}; \addplot[tratt] coordinates {(1,500)(2500,500)}; \node[above, font=\scriptsize] at (axis cs:5,500) {$g_mr_o = 500$};
+  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(5,45.4)(50,250)(1000,476)};\end{axis}\end{tikzpicture}}{Le due resistenze si dividono la corrente del generatore. A destra il guadagno in funzione del carico.}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccc@{}}
+  \toprule
+  $R_L$ & $r_o\pll R_L$ & $|A_v|$ & senza $r_o$ \\ \midrule
+  \SI{5}{\kilo\ohm} & \SI{4.55}{\kilo\ohm} & 45 & 50 \\
+  \SI{50}{\kilo\ohm} & \SI{25}{\kilo\ohm} & 250 & 500 \\
+  \SI{1}{\mega\ohm} & \SI{47.6}{\kilo\ohm} & 476 & 10000 \\ \bottomrule
+\end{tabular}
+\end{center}
+Con il carico piccolo $r_o$ quasi non si sente. Con quello grande quasi tutta la corrente passa in $r_o$, e il guadagno si ferma a $g_mr_o = 500$.
+\risultati{45, 250, 476; il limite è $g_mr_o = 500$.}
+\fonte{Dalla \rif{l23:sec:ro}.}
+
+% ------------------------------------------------------------------ inseguitore
+\newcommand{\cirInseg}{\begin{circuitikz}
+  \stadio{nmos}{}{$V_{DD}$}{$R_L$}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_g$] ++(0,-1.3) to[V, l_=$V_G$] ++(0,-1.2) node[ground]{}; \usc{D}{$v_O$}
+  \ann{\node[volt, below right] at (D) {\SI{1.6}{\volt}}; \draw[corr] (0.9,-1.4) -- ++(0,-0.7) node[midway, right, etc]{\SI{0.32}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Inseguitore di source}
+Il carico è sul source, e il drain è collegato all'alimentazione.
+\figdati{\cirInseg}{$V_{DD}$ & \SI{5}{\volt}\\ $R_L$ & \SI{5}{\kilo\ohm}\\ $V_t$ & \SI{1.5}{\volt}\\ $k$ & \SI{2}{\milli\ampere\per\volt\squared}}
+\richiesta Determinare il punto di lavoro, $g_m$ e il guadagno con $V_G = \SI{2.5}{\volt}$ e con $V_G = \SI{3.5}{\volt}$.
+\end{consegna}
+\svolgimento
+Il gate è sotto l'alimentazione, quindi il transistor è in saturazione. Con $x = V_{GS}-V_t$ e $R_Lk = \SI{10}{\per\volt}$ la maglia d'ingresso è $10x^2+x-(V_G-V_t) = 0$.
+\annotatadue[0.44]{\cirInseg}{\begin{circuitikz}
+  \draw (0,2.2) coordinate(g) -- (-1.0,2.2) to[V, l_=$v_g$] (-1.0,0) -- (2.2,0); \draw (g) to[short, -o] (0.4,2.2);
+  \draw (2.2,3.2) node[ground, yscale=-1]{} to[I, l=$g_mv_{gs}$] (2.2,1.5) coordinate(s) to[R, l=$R_L$] (2.2,0); \draw (s) to[short, *-o] ++(0.8,0) node[right]{$v_o$}; \draw (0.6,0) node[ground]{};
+  \draw[tensa] (1.9,1.5) to[bend left=15] node[midway, below left, volt]{$v_{gs}$} (0.5,2.1);\end{circuitikz}}{Il punto di lavoro con $V_G = \SI{3.5}{\volt}$ e il modello per piccoli segnali.}
+Nel modello $v_o = g_mR_Lv_{gs}$ e $v_g = v_{gs}+v_o$, da cui $A_v = \dfrac{g_mR_L}{1+g_mR_L}$.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccccc@{}}
+  \toprule
+  $V_G$ & $x$ & $I_D$ & $V_O$ & $g_m = 2kx$ & $A_v$ \\ \midrule
+  \SI{2.5}{\volt} & \SI{0.27}{\volt} & \SI{0.146}{\milli\ampere} & \SI{0.73}{\volt} & \SI{1.08}{\milli\siemens} & 0,84 \\
+  \SI{3.5}{\volt} & \SI{0.40}{\volt} & \SI{0.32}{\milli\ampere} & \SI{1.6}{\volt} & \SI{1.6}{\milli\siemens} & $8/9 = \num{0.89}$ \\ \bottomrule
+\end{tabular}
+\end{center}
+Verifica: $V_{DS} = V_{DD}-V_O$ vale 4,27 e \SI{3.4}{\volt}, molto più di $x$. L'uscita segue l'ingresso con un guadagno poco minore di uno, che migliora al crescere di $g_mR_L$.
+\risultati{$A_v \simeq \num{0.84}$ e \num{0.89}.}
+\fonte{Dalla \rif{l1125:sec:esempio}. Nel primo caso a lezione $x$ è arrotondata a \SI{0.25}{\volt}, e si trova $A_v = 5/6 = \num{0.83}$.}
+
+% ------------------------------------------------------------------ source comune con RS
+\newcommand{\cirDeg}{\begin{circuitikz}
+  \stadio{nmos}{$R_D$}{$V_{DD}$}{$R_S$}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_{in}$] ++(0,-1.3) to[V, l_=$V_{G0}$] ++(0,-1.2) node[ground]{}; \usc{U}{$v_O$}
+  \ann{\node[volt, left] at (U) {\SI{20}{\volt}}; \node[volt, right] at (D) {\SI{1}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{10}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Source comune con resistenza di source}
+\figdati{\cirDeg}{$V_{DD}$ & \SI{40}{\volt}\\ $V_{G0}$ & \SI{4}{\volt}\\ $R_D$ & \SI{2}{\kilo\ohm}\\ $R_S$ & \SI{100}{\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{10}{\milli\ampere\per\volt\squared}\\ $V_A$ & \SI{50}{\volt}}
+\richiesta Determinare il punto di lavoro, $g_m$, $r_o$ e il guadagno $v_o/v_{in}$, senza e con $r_o$.
+\end{consegna}
+\svolgimento
+Con $R_Sk = \SI{1}{\per\volt}$ la maglia d'ingresso è $x^2+x-2 = 0$, che ha la soluzione $x = V_{GS}-V_t = \SI{1}{\volt}$. Quindi $I_D = \SI{10}{\milli\ampere}$, $V_S = \SI{1}{\volt}$, $V_D = 40-20 = \SI{20}{\volt}$. Risulta $V_{DS} = \SI{19}{\volt} > \SI{1}{\volt}$ e la saturazione è verificata.
+\annotatadue[0.40]{\cirDeg}{\begin{circuitikz}
+  \draw (0,2.7) -- (-1.0,2.7) to[V, l_=$v_{in}$] (-1.0,0) -- (3.4,0); \draw (0,2.7) to[short, -o] (0.3,2.7);
+  \draw (1.7,2.7) coordinate(d) to[I, l_=$g_mv_{gs}$] (1.7,1.3) coordinate(s) to[R, l_=$R_S$] (1.7,0); \draw (d) -- (2.7,2.7) to[R, l=$r_o$] (2.7,1.3) -- (s); \draw (2.7,2.7) -- (4.0,2.7) coordinate(q) to[R, l=$R_D$] (4.0,0) -- (3.4,0);
+  \draw (q) to[short, *-o] ++(0.6,0) node[right]{$v_o$}; \draw (0.4,0) node[ground]{};\end{circuitikz}}{Il punto di lavoro e il modello per piccoli segnali, con $r_o$ fra drain e source.}
+\[
+  g_m = 2kx = \SI{20}{\milli\siemens} ,
+  \qquad
+  r_o = \frac{V_A}{I_D} = \frac{\SI{50}{\volt}}{\SI{10}{\milli\ampere}} = \SI{5}{\kilo\ohm} .
+\]
+Senza $r_o$ la corrente del segnale è $g_mv_{in}/(1+g_mR_S)$, e
+\[
+  A_v = -\frac{g_mR_D}{1+g_mR_S} = -\frac{40}{1+2} = -\num{13.3} .
+\]
+Con $r_o$ una parte della corrente si richiude nel transistor. La formula usata a lezione moltiplica il risultato per la frazione che arriva al carico,
+\[
+  A_v \simeq -\frac{g_mR_D}{1+g_mR_S}\cdot\frac{r_o}{r_o+R_D+R_S} = -\frac{40}{3}\cdot\frac{5}{\num{7.1}} = -\num{9.4} .
+\]
+Questa formula trascura il fatto che anche la controreazione su $R_S$ si riduce. Il calcolo completo della maglia dà
+\[
+  A_v = -\frac{g_mr_oR_D}{R_D+R_S+r_o+g_mr_oR_S} = -\frac{200}{\num{17.1}} = -\num{11.7} .
+\]
+\risultati{\SI{10}{\milli\ampere}, $g_m = \SI{20}{\milli\siemens}$, $r_o = \SI{5}{\kilo\ohm}$; $A_v = -\num{13.3}$ senza $r_o$, $-\num{9.4}$ con la formula della lezione, $-\num{11.7}$ esatto.}
+\fonte{Dalla \rif{l1126:sec:esempio}. Il valore esatto è un'aggiunta del redattore.}
+
+% ------------------------------------------------------------------ controreazione
+\newcommand{\blocchi}{\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
+  \node[circle, draw, thick, inner sep=2pt](s) at (0,0) {$+$}; \node[draw, thick, minimum width=1.4cm, minimum height=0.8cm](A) at (2.6,0) {$A$}; \node[draw, thick, minimum width=1.4cm, minimum height=0.8cm](B) at (2.6,-1.4) {$\beta$};
+  \draw[->] (-1.4,0) node[left]{$x_i$} -- (s); \draw[->] (s) -- (A); \draw[->] (A) -- (5.6,0) node[right]{$x_o$}; \fill (4.6,0) circle (1.6pt);
+  \draw[->] (4.6,0) |- (B); \draw[->] (B) -| node[pos=0.93, left]{$-$} (s);
+  \ann{\node[volt, above] at (1.25,0) {$x_i-\beta x_o$}; \node[volt, above] at (0.95,-1.4) {$\beta x_o$};}
+\end{tikzpicture}}
+\begin{consegna}{Quanto conta il guadagno dell'amplificatore}
+Un amplificatore di guadagno $A$ è inserito in un anello di controreazione negativa.
+\solofig{\blocchi}
+\richiesta Calcolare il guadagno ad anello chiuso con $\beta = \num{0.1}$ e con $\beta = \num{0.5}$, per $A = 1000$, $A = 100$ e $A = 0$. Confrontarlo con $1/\beta$.
+\end{consegna}
+\svolgimento
+Si segue il segnale lungo l'anello. L'amplificatore riceve la differenza fra l'ingresso e la parte di uscita riportata indietro.
+\annotata{\blocchi}{I segnali lungo l'anello.}
+Da $x_o = A(x_i-\beta x_o)$ si ricava $A_f = \dfrac{x_o}{x_i} = \dfrac{A}{1+\beta A}$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+   & $1/\beta$ & $A = 1000$ & $A = 100$ & $A = 0$ \\ \midrule
+  $\beta = \num{0.1}$ & 10 & 9,90 & 9,09 & 0 \\
+  $\beta = \num{0.5}$ & 2 & 1,996 & 1,96 & 0 \\ \bottomrule
+\end{tabular}
+\end{center}
+Se $A$ si riduce di dieci volte il guadagno ad anello chiuso cambia dell'8\,\% con $\beta = \num{0.1}$ e del 2\,\% con $\beta = \num{0.5}$. Conta il prodotto $\beta A$, che deve essere molto maggiore di uno. Se l'amplificatore si guasta e $A = 0$, la controreazione non può fare nulla.
+\risultati{$A_f = 9{,}90$, $9{,}09$, 0 con $\beta = \num{0.1}$; $1{,}996$, $1{,}96$, 0 con $\beta = \num{0.5}$.}
+\fonte{Dalla \rif{l18:sec:beta}.}

@@ -1,0 +1,174 @@
+% Macro delle appendici di esercizi (A e B). Le legge ogni appendice in testa,
+% dentro il proprio gruppo, quindi restano locali.
+%
+% Un esercizio e' fatto cosi':
+%   \begin{consegna}[label]{titolo}  testo, \figdati{figura}{righe della tabella}, \richiesta  \end{consegna}
+%   \svolgimento  testo, \annotata{disegno}{didascalia}
+%   \risultati{...}  \fonte{...}
+%
+% Lo stesso circuito serve due volte. Dentro \figdati esce pulito, dentro \annotata
+% compaiono anche le istruzioni racchiuse in \ann{...} (tensioni, correnti, punti).
+\input{capitoli/macro}
+
+\providecommand{\sinc}{\operatorname{sinc}}
+\newif\ifannotato
+\newcommand{\ann}[1]{\ifannotato #1\fi}
+
+% ------------------------------------------------------------------ struttura
+\newtcolorbox[auto counter, number within=chapter]{consegna}[2][]{%
+  titolato, colback=sabbia, colframe=arancio!70!black, before skip=16pt, breakable=false,
+  boxed title style={colback=arancio!70!black,arc=1pt},
+  title={Esercizio~\thetcbcounter: #2}, #1}
+\newcommand{\dati}{\par\noindent\textbf{Dati.}\enspace\ignorespaces}
+\newcommand{\richiesta}{\par\noindent\textbf{Richiesta.}\enspace\ignorespaces}
+\newenvironment{richieste}{\par\noindent\textbf{Richieste.}\begin{enumerate}[label=\alph*), nosep, leftmargin=1.8em]}{\end{enumerate}}
+\newcommand{\svolgimento}{\par\smallskip\Needspace*{6\baselineskip}\noindent
+  {\color{arancio!70!black}\bfseries Svolgimento}\enspace
+  {\color{arancio!70!black}\leaders\hrule height 0.7ex depth -0.6ex\hfill\kern0pt}\par\nobreak\smallskip}
+\newcommand{\risultati}[1]{\par\smallskip\noindent\textbf{Risultati.}\enspace #1\par}
+\newcommand{\fonte}[1]{\par\smallskip\noindent{\footnotesize\color{grigio}#1\par}}
+\newcommand{\rif}[1]{sezione~\ref{#1}, p.~\pageref{#1}}
+
+% figura a sinistra, tabella dei dati a destra, come nei compiti
+\newcommand{\figdati}[3][0.64]{\par\smallskip\noindent
+  \begin{minipage}[c]{#1\linewidth}\centering #2\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr0.97\linewidth-#1\linewidth}\centering\small\renewcommand{\arraystretch}{1.15}%
+    \begin{tabular}{@{}r@{${}={}$}l@{}}#3\end{tabular}\end{minipage}\par\smallskip}
+\newcommand{\solofig}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering #1\end{minipage}\par\smallskip}
+
+% disegni annotati dello svolgimento
+% sono figure mobili: se non entrano vanno in cima alla pagina dopo e il testo riempie questa
+\newcommand{\annotata}[2]{\par\begin{figure}[!ht]\centering\annotatotrue #1\caption{#2}\end{figure}}
+\newcommand{\annotatadue}[4][0.46]{\par\begin{figure}[!ht]\centering\annotatotrue
+  \begin{minipage}[c]{#1\linewidth}\centering #2\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr0.99\linewidth-#1\linewidth}\centering #3\end{minipage}
+  \caption{#4}\end{figure}}
+
+% ------------------------------------------------------------------ circuiti
+\ctikzset{bipoles/length=1.05cm, transistors/scale=1.15, tripoles/pmos style/nocircle,
+  tripoles/mos style/arrows, voltage/american plus=\scriptsize$+$, voltage/american minus=\scriptsize$-$}
+\tikzset{
+  every circuitikz/.style={font=\small},
+  volt/.style={font=\footnotesize, blu, inner sep=2pt},
+  corr/.style={-{Stealth[length=2mm]}, thick, rosso},
+  etc/.style={font=\footnotesize, rosso, inner sep=2pt},
+  tens/.style={-{Stealth[length=2mm]}, thin},
+  tensa/.style={-{Stealth[length=2mm]}, semithick, blu},
+  taglio/.style={dashed, thick, arancio},
+}
+\newcommand{\vuoto}[3]{\if\relax\detokenize{#1}\relax #2\else #3\fi}
+% \sopra{punto}{resistenza}{alimentazione}    ramo verso l'alto, con la R se c'e'
+\newcommand{\sopra}[3]{\vuoto{#2}{\draw (#1) -- ++(0,0.55) node[vcc]{#3};}%
+  {\draw (#1) -- ++(0,0.25) to[R, l=#2] ++(0,1.35) node[vcc]{#3};}}
+% \sotto{punto}{resistenza}{alimentazione}    verso il basso; senza alimentazione va a massa
+\newcommand{\sotto}[3]{%
+  \vuoto{#2}{\draw (#1) -- ++(0,-0.45) coordinate(fine);}{\draw (#1) -- ++(0,-0.25) to[R, l=#2] ++(0,-1.35) coordinate(fine);}%
+  \vuoto{#3}{\draw (fine) node[ground]{};}{\draw (fine) node[vee]{#3};}}
+% \gen{punto}{nome}  generatore verso massa, il piu' in alto
+\newcommand{\gen}[2]{\draw (#1) to[V, l_=#2] ++(0,-1.5) node[ground]{};}
+% \usc{punto}{nome}  morsetto d'uscita a destra
+\newcommand{\usc}[2]{\draw (#1) to[short, *-o] ++(1.0,0) node[right]{#2};}
+% \mors{punto}{nome}  morsetto d'ingresso a sinistra, con la tensione riferita a massa
+\newcommand{\mors}[2]{\draw (#1) to[short, -o] ++(-0.3,0) node[left]{#2};}
+% \giuI, \suI, \destraI{punto}{nome}: frecce di corrente accanto al filo
+\newcommand{\giuI}[2]{\draw[corr] ($(#1)+(-0.28,0.32)$) -- ++(0,-0.64) node[midway, left, etc]{#2};}
+\newcommand{\suI}[2]{\draw[corr] ($(#1)+(-0.28,-0.32)$) -- ++(0,0.64) node[midway, left, etc]{#2};}
+\newcommand{\destraI}[2]{\draw[corr] ($(#1)+(-0.32,0.26)$) -- ++(0.64,0) node[midway, above, etc]{#2};}
+\newcommand{\sinistraI}[2]{\draw[corr] ($(#1)+(0.32,0.26)$) -- ++(-0.64,0) node[midway, above, etc]{#2};}
+\newcommand{\punto}[1]{\fill (#1) circle (1.6pt);}
+
+% \stadio{tipo}{R sopra}{alim. sopra}{R sotto}{alim. sotto}  transistor M in (0,0)
+% tipo: nmos o npn. Per PMOS e PNP: \stadiop, con source o emettitore in alto.
+\newcommand{\stadio}[5]{\draw (0,0) node[#1](M){};
+  \ifstrequal{#1}{npn}{\coordinate(U) at (M.collector); \coordinate(D) at (M.emitter); \coordinate(G) at (M.base);}%
+    {\coordinate(U) at (M.drain); \coordinate(D) at (M.source); \coordinate(G) at (M.gate);}
+  \sopra{U}{#2}{#3}\sotto{D}{#4}{#5}}
+\newcommand{\stadiop}[5]{\draw (0,0) node[#1](M){};
+  \ifstrequal{#1}{pnp}{\coordinate(U) at (M.emitter); \coordinate(D) at (M.collector); \coordinate(G) at (M.base);}%
+    {\coordinate(U) at (M.source); \coordinate(D) at (M.drain); \coordinate(G) at (M.gate);}
+  \sopra{U}{#2}{#3}\sotto{D}{#4}{#5}}
+% \ingr{nome}      generatore sul gate;  \ingrR{R}{nome}  con una resistenza in serie
+\newcommand{\ingr}[1]{\draw (G) -- ++(-0.8,0) coordinate(in); \gen{in}{#1}}
+\newcommand{\ingrR}[2]{\draw (G) -- ++(-0.15,0) to[R, l_=#1] ++(-1.5,0) coordinate(in); \gen{in}{#2}}
+
+% \opinv{elemento 1}{elemento 2}{V1}{uscita}  invertente, ingresso + a massa
+\newcommand{\opbase}{\draw (0,0) node[op amp](A){};
+  \coordinate(n) at ($(A.-)+(-0.7,0)$); \coordinate(p) at ($(A.+)+(-0.45,0)$);
+  \coordinate(o) at ($(A.out)+(0.3,0)$); \coordinate(f) at ($(n)+(0,1.15)$);
+  \draw (A.-) -- (n) (A.+) -- (p) (A.out) -- (o);}
+\newcommand{\retro}[1]{\draw (n) -- (f) to[#1] (f -| o) -- (o); \punto{n}\punto{o}}
+\newcommand{\opinv}[4]{\opbase\retro{#2}
+  \draw (n) to[#1] ++(-1.9,0) coordinate(in); \gen{in}{#3}
+  \draw (p) -- ++(0,-0.6) node[ground]{};
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{#4};}
+% come \opbase, con l'ingresso + in alto
+\newcommand{\opbasep}{\draw (0,0) node[op amp, noinv input up](A){};
+  \coordinate(p) at ($(A.+)+(-0.45,0)$); \coordinate(n) at ($(A.-)+(-0.45,0)$);
+  \coordinate(o) at ($(A.out)+(0.3,0)$);
+  \draw (A.-) -- (n) (A.+) -- (p) (A.out) -- (o);}
+
+% ------------------------------------------------------------------ grafici
+\pgfplotsset{
+  piano/.style={axis lines=left, width=7.4cm, height=5.2cm, enlargelimits=false, clip=false,
+    axis line style={-{Stealth[length=2mm]}, semithick}, tick label style={font=\scriptsize},
+    xlabel style={at={(rel axis cs:1,0)}, anchor=north, yshift=-13pt, font=\small},
+    ylabel style={at={(rel axis cs:0,1)}, rotate=-90, anchor=south, font=\small},
+    samples=60, /pgf/number format/use comma, every axis plot/.append style={line join=round}},
+  onda/.style={axis x line=middle, axis y line=left, width=10.5cm, height=2.9cm, scale only axis=false,
+    enlargelimits=false, clip=false, axis line style={-{Stealth[length=1.8mm]}, thin},
+    tick label style={font=\scriptsize}, xlabel style={at={(rel axis cs:1,0.5)}, anchor=west, font=\small},
+    ylabel style={at={(rel axis cs:0,1)}, rotate=-90, anchor=south, font=\small},
+    /pgf/number format/use comma},
+  righe/.style={axis x line=middle, axis y line=middle, width=7.6cm, height=3.9cm, enlargelimits=false, clip=false,
+    axis line style={-{Stealth[length=1.8mm]}, thin}, tick label style={font=\scriptsize},
+    xlabel style={anchor=north west, font=\small}, ylabel style={anchor=south, font=\small},
+    /pgf/number format/use comma},
+  riga/.style={ycomb, very thick, verde, mark=*, mark size=1.3pt},
+  rigano/.style={ycomb, thick, grigio!60, mark=*, mark size=1.1pt},
+}
+\tikzset{
+  segn/.style={thick, arancio}, usc/.style={very thick, verde}, sogl/.style={thick, rosso}, tratt/.style={thin, dashed, grigio},
+  cars/.style={very thick, blu}, caric/.style={thick, rosso},
+}
+% \pianoMOS{V al cortocircuito}{I_sc}{k}{V_GS-V_t}{V di lavoro}{I di lavoro}{I max del disegno}{altro}
+%   caratteristica del MOS, retta di carico e punto Q (volt e milliampere)
+\newcommand{\pianoMOS}[9][V_{DS}]{\begin{tikzpicture}\begin{axis}[piano, xmin=0, xmax=1.12*#2, ymin=0, ymax=#8,
+    xlabel={$#1$ [V]}, ylabel={$I_D$ [mA]}]
+    \begin{scope}\clip (axis cs:0,0) rectangle (axis cs:{1.1*#2},#8);
+    \addplot[cars, domain=0:#5] {#4*(2*#5*x-x*x)};
+    \addplot[cars, domain=#5:1.1*#2, samples=2] {#4*#5*#5};\end{scope}
+    \addplot[caric] coordinates {(0,#3) (#2,0)};
+    \addplot[tratt] coordinates {(0,#7) (#6,#7) (#6,0)};
+    \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(#6,#7)};
+    \node[above right, font=\small, inner sep=2pt] at (axis cs:#6,#7) {$Q$};
+    #9
+  \end{axis}
+  \legenda{\voce{cars}{caratteristica}\quad\voce{caric}{retta di carico}\quad\vocep{black}{punto di lavoro}}\end{tikzpicture}}
+% \pianoBJT{V}{I_sc}{beta I_B}{V_CE}{I_C}{I max}{altro}
+\newcommand{\pianoBJT}[8][V_{CE}]{\begin{tikzpicture}\begin{axis}[piano, xmin=0, xmax=1.12*#2, ymin=0, ymax=#7,
+    xlabel={$#1$ [V]}, ylabel={$I_C$ [mA]}]
+    \addplot[cars] coordinates {(0,0) (0.2,#4) ({1.1*#2},#4)};
+    \addplot[caric] coordinates {(0,#3) (#2,0)};
+    \addplot[tratt] coordinates {(0,#6) (#5,#6) (#5,0)};
+    \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(#5,#6)};
+    \node[above right, font=\small, inner sep=2pt] at (axis cs:#5,#6) {$Q$};
+    #8
+  \end{axis}
+  \legenda{\voce{cars}{caratteristica}\quad\voce{caric}{retta di carico}\quad\vocep{black}{punto di lavoro}}\end{tikzpicture}}
+% \piccoli{ingresso}{R serie}{R verso massa}{g_m v}{r_o}{carico}  modello per piccoli segnali con il
+%   terzo morsetto a massa; gli elementi vuoti non si disegnano. Punti: g (gate o base), o (uscita)
+\newcommand{\piccoli}[6]{%
+  \coordinate(g) at (0,2);
+  \vuoto{#2}{\draw (g) -- (-1.1,2) coordinate(in);}{\draw (g) -- (-0.1,2) to[R, l_=#2] (-1.7,2) coordinate(in);}
+  \draw (in) to[V, l_=#1] (in |- 0,0) coordinate(inm);
+  \vuoto{#3}{\draw (g) to[short, -o] (0.35,2);}{\draw (g) -- (0.3,2) to[R, l_=#3] (0.3,0);}
+  \draw (2.0,2) coordinate(o) to[I, l_=#4] (2.0,0);
+  \draw (inm) -- (2.0,0) coordinate(fine);
+  \vuoto{#5}{\coordinate(q) at (o);}{\draw (o) -- (3.2,2) coordinate(q) to[R, l=#5] (3.2,0) -- (fine); \coordinate(fine) at (3.2,0);}
+  \draw (q) -- ++(1.3,0) coordinate(r) to[R, l=#6] ($(r)+(0,-2)$) -- (fine);
+  \draw (r) to[short, *-o] ++(0.8,0) node[right]{$v_o$};
+  \draw (1.0,0) node[ground]{};
+}
+% \maglia{elemento in alto}{elemento a destra}{generatore}   punti a, b (generatore), c, d (elemento)
+\newcommand{\maglia}[3]{\draw (0,0) coordinate(b) to[V, l=#3, invert] (0,2.1) coordinate(a) to[#1] (2.8,2.1) coordinate(c) to[#2] (2.8,0) coordinate(d) -- (0,0);
+  \draw (b) node[ground]{};}

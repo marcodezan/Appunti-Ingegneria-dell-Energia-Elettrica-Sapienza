@@ -1,0 +1,184 @@
+\section{Operazionali e comparatori}
+
+% ------------------------------------------------------------------ B1
+\newcommand{\cirBdiff}{\begin{circuitikz}[scale=0.9, transform shape]
+  \opbase\retro{R, l=$R_2$}
+  \draw (n) to[R, l_=$R_1$] ++(-1.7,0) coordinate(a); \mors{a}{$V_1$}
+  \draw (p) -- ++(0,-0.75) coordinate(b) to[R, l=$R_3$] ++(-1.7,0) coordinate(c); \mors{c}{$V_2$} \draw (b) to[R, l=$R_4$] ++(0,-1.4) node[ground]{}; \punto{b}
+  \draw (o) -- ++(0.7,0) coordinate(m); \draw (m) ++(1.2,-0.49) node[op amp, noinv input up](B){}; \draw (m) -- (B.+);
+  \coordinate(oo) at ($(B.out)+(0.3,0)$); \draw (B.out) -- (oo); \draw (B.-) -- ++(-0.15,0) -- ++(0,-0.75) coordinate(d); \draw (d) to[R, l=$R_6$] (d -| oo) -- (oo); \draw (d) to[R, l_=$R_5$] ++(0,-1.4) node[ground]{}; \punto{d}\punto{oo}
+  \draw (oo) to[short, -o] ++(0.5,0) node[right]{$V_o$}; \node[above] at (m) {$V_A$};
+  \ann{\node[volt, left] at (b) {}; \node[volt, below left] at (b) {\SI{2}{\volt}}; \node[volt, anchor=north west] at (n) {\SI{2}{\volt}}; \node[volt, below] at (m) {\SI{2}{\volt}}; \node[volt, below left] at (d) {\SI{2}{\volt}}; \node[volt, above] at ($(oo)+(0.2,0.05)$) {\SI{5}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Amplificatore differenziale seguito da un non invertente}
+I due operazionali in figura sono alimentati in modo che le uscite restino fra \SI{-12}{\volt} e \SI{12}{\volt}.
+\solofig{\cirBdiff}
+\dati $V_1 = \SI{2}{\volt}$, $R_1 = \SI{2}{\kilo\ohm}$, $R_2 = \SI{6}{\kilo\ohm}$, $R_3 = \SI{1}{\kilo\ohm}$, $R_4 = \SI{2}{\kilo\ohm}$, $R_5 = \SI{2}{\kilo\ohm}$, $R_6 = \SI{3}{\kilo\ohm}$.
+\begin{richieste}
+  \item Calcolare $V_A$ e $V_o$ con $V_2 = \SI{3}{\volt}$.
+  \item Scrivere $V_o$ in funzione di $V_1$ e $V_2$. Dire se il primo stadio amplifica soltanto la differenza.
+  \item Determinare il valore di $V_2$ oltre il quale l'uscita satura.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Entrambi gli stadi hanno retroazione negativa, quindi in ciascuno i due ingressi stanno alla stessa tensione. L'ingresso $+$ non assorbe corrente, e $R_3$ e $R_4$ sono un partitore.
+\annotata{\cirBdiff}{Le tensioni dei nodi con $V_2 = \SI{3}{\volt}$.}
+\[
+  V^+ = V_2\frac{R_4}{R_3+R_4} = \SI{2}{\volt} ,
+  \qquad
+  I_{R_1} = \frac{V_1-V^+}{R_1} = 0 ,
+  \qquad
+  V_A = V^+-R_2I_{R_1} = \SI{2}{\volt} .
+\]
+Il secondo stadio ha guadagno $1+R_6/R_5 = \num{2.5}$, quindi $V_o = \SI{5}{\volt}$.
+
+\textbf{b)} Per sovrapposizione
+\[
+  V_A = V_2\,\frac{R_4}{R_3+R_4}\left(1+\frac{R_2}{R_1}\right)-V_1\frac{R_2}{R_1} = \num{2.67}\,V_2-3V_1 ,
+  \qquad
+  V_o = \num{6.67}\,V_2-\num{7.5}\,V_1 .
+\]
+I due coefficienti sono diversi, perché $R_4/R_3 = 2$ mentre $R_2/R_1 = 3$. Per amplificare soltanto la differenza i due rapporti dovrebbero essere uguali, per esempio con $R_4 = \SI{3}{\kilo\ohm}$.
+
+\textbf{c)} Satura per primo il secondo stadio, quando $\num{6.67}\,V_2-15 = 12$, cioè per $V_2 = \SI{4.05}{\volt}$. In quel momento $V_A = \SI{4.8}{\volt}$ e il primo stadio è ancora lineare.
+\risultati{a) $V_A = \SI{2}{\volt}$, $V_o = \SI{5}{\volt}$; b) no; c) $V_2 = \SI{4.05}{\volt}$.}
+\fonte{Da ripassare: sezioni~\ref{p01:sec:differenziale} e~\ref{p01:sec:noninv}, p.~\pageref{p01:sec:noninv}. Tipo: compiti d'esame con due operazionali.}
+
+% ------------------------------------------------------------------ B2
+\newcommand{\cirBint}{\begin{circuitikz}[scale=0.9, transform shape]
+  \opbase\retro{R, l=$R_2$}
+  \draw (n) to[R, l_=$R_1$] ++(-1.7,0) coordinate(a); \mors{a}{$V_1$}
+  \draw (p) -- ++(0,-0.75) coordinate(b) to[R, l=$R_3$] ++(-1.7,0) coordinate(c); \mors{c}{$V_2$} \draw (b) to[R, l=$R_4$] ++(0,-1.4) node[ground]{}; \punto{b}
+  \draw (o) to[R, l_=$R_5$] ++(1.9,0) coordinate(m); \draw (m) ++(1.2,-0.49) node[op amp](B){}; \draw (m) -- (B.-); \punto{m}
+  \coordinate(oo) at ($(B.out)+(0.3,0)$); \draw (B.out) -- (oo); \draw (m) -- ++(0,1.1) coordinate(mm) to[C, l=$C$] (mm -| oo) -- (oo); \punto{oo}
+  \draw (B.+) -- ++(-0.15,0) -- ++(0,-0.5) node[ground]{}; \draw (oo) to[short, -o] ++(0.5,0) node[right]{$V_o$}; \node[above right] at (o) {$V_A$};
+  \ann{\node[volt, below] at ($(o)+(0.1,-0.05)$) {\SI{2}{\volt}}; \node[volt, anchor=north] at ($(m)+(0,-0.05)$) {\SI{0}{\volt}}; \draw[corr] ($(o)+(0.6,-0.75)$) -- ++(0.7,0) node[midway, below, etc]{\SI{20}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Amplificatore differenziale e integratore}
+Un sensore fornisce le tensioni $V_1$ e $V_2$ a un amplificatore differenziale, seguito da un integratore. Il condensatore è scarico all'istante $t=0$ e l'uscita non può scendere sotto \SI{-12}{\volt}.
+\solofig{\cirBint}
+\dati $V_1 = \SI{50}{\milli\volt}$, $V_2 = \SI{150}{\milli\volt}$, $R_1 = R_3 = \SI{1}{\kilo\ohm}$, $R_2 = R_4 = \SI{20}{\kilo\ohm}$, $R_5 = \SI{100}{\kilo\ohm}$, $C = \SI{1}{\micro\farad}$.
+\begin{richieste}
+  \item Calcolare $V_A$ e la pendenza dell'uscita.
+  \item Disegnare $V_o(t)$ per un secondo, sapendo che a $t = \SI{0.2}{\second}$ i valori di $V_1$ e $V_2$ si scambiano e restano così fino alla fine.
+  \item Dire dopo quanto tempo l'uscita saturerebbe senza lo scambio.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Qui $R_2/R_1 = R_4/R_3 = 20$, quindi il primo stadio amplifica la sola differenza, $V_A = 20\,(V_2-V_1) = \SI{2}{\volt}$. La corrente in $R_5$ carica il condensatore e
+\[
+  \frac{\mathrm{d}V_o}{\mathrm{d}t} = -\frac{V_A}{R_5C} = -\frac{\SI{2}{\volt}}{\SI{0.1}{\second}} = \SI{-20}{\volt\per\second} .
+\]
+\annotata{\cirBint}{Prima dello scambio. Il nodo $-$ del secondo stadio è a massa virtuale.}
+\textbf{b)} In \SI{0.2}{\second} l'uscita arriva a \SI{-4}{\volt}. Dopo lo scambio $V_A = \SI{-2}{\volt}$ e la pendenza diventa \SI{+20}{\volt\per\second}. L'uscita ripassa per zero a \SI{0.4}{\second} e poi sale. Al livello positivo di \SI{12}{\volt}, se l'alimentazione è simmetrica, arriva a $t = \SI{1}{\second}$.
+\annotata{\begin{tikzpicture}\begin{axis}[righe, width=9.5cm, height=4.2cm, xmin=0, xmax=1.12, ymin=-6, ymax=14, xtick={0.2,0.4,1}, xticklabels={,0{,}4,1}, ytick={-4,12}, xlabel={$t$ [s]}, ylabel={$V_o$ [V]}, xticklabel style={anchor=north west}]
+  \addplot[usc] coordinates {(0,0)(0.2,-4)(1,12)}; \addplot[tratt] coordinates {(0.2,0)(0.2,-4)(0,-4)}; \addplot[tratt] coordinates {(1,0)(1,12)(0,12)}; \node[font=\scriptsize, above] at (axis cs:0.2,0.2) {0{,}2};\end{axis}\end{tikzpicture}}{L'uscita dell'integratore. Allo scambio cambia la pendenza, mentre la tensione è continua.}
+\textbf{c)} Con la pendenza iniziale i \SI{-12}{\volt} si raggiungono in $12/20 = \SI{0.6}{\second}$.
+\risultati{a) \SI{2}{\volt} e \SI{-20}{\volt\per\second}; b) minimo \SI{-4}{\volt} a \SI{0.2}{\second}; c) \SI{0.6}{\second}.}
+\fonte{Da ripassare: sezioni~\ref{p01:sec:differenziale} e~\ref{p01:sec:integratore}, p.~\pageref{p01:sec:differenziale}.}
+
+% ------------------------------------------------------------------ B3
+\newcommand{\cirBdue}{\begin{circuitikz}
+  \opbasep \draw (p) -- ++(-1.0,0) coordinate(b); \draw (b) -- ++(0,0.75) coordinate(t) to[R, l_=$R_1$] ++(-1.8,0) coordinate(a); \mors{a}{$V_1$}
+  \draw (b) to[R, l_=$R_2$] ++(-1.8,0) coordinate(c); \mors{c}{$V_2$} \draw (b) to[R, l_=$R_3$] ++(0,-1.4) node[ground]{}; \punto{b}
+  \draw (n) -- ++(0,-1.0) coordinate(d); \draw (d) to[R, l=$R_5$] ++(0,-1.3) node[ground]{}; \draw (d) to[R, l=$R_4$] (d -| o) -- (o); \punto{d}\punto{o}
+  \draw (o) to[short, -o] ++(0.6,0) node[right]{$V_o$};
+  \ann{\node[volt, above right] at (b) {\SI{1.25}{\volt}}; \node[volt, below right] at (d) {\SI{1.25}{\volt}}; \node[volt, above] at ($(o)+(0.3,0)$) {\SI{5}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Sommatore non invertente}
+Due tensioni arrivano all'ingresso $+$ attraverso una rete di resistenze.
+\figdati{\cirBdue}{$V_1$ & \SI{3}{\volt}\\ $V_2$ & \SI{-1}{\volt}\\ $R_1$ & \SI{2}{\kilo\ohm}\\ $R_2 = R_3$ & \SI{4}{\kilo\ohm}\\ $R_4$ & \SI{3}{\kilo\ohm}\\ $R_5$ & \SI{1}{\kilo\ohm}}
+\begin{richieste}
+  \item Calcolare $V^+$ e $V_o$.
+  \item Calcolare la corrente che ciascun generatore eroga.
+  \item Determinare il valore di $V_2$ che annulla l'uscita.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} In questo circuito gli ingressi non sono a massa virtuale, quindi la corrente di un generatore dipende anche dall'altro. L'ingresso $+$ non assorbe corrente, e la legge dei nodi dà
+\[
+  V^+ = \frac{\dfrac{V_1}{R_1}+\dfrac{V_2}{R_2}}{\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}} = \frac{\num{1.5}-\num{0.25}}{\num{0.5}+\num{0.25}+\num{0.25}}\,\si{\volt} = \SI{1.25}{\volt} .
+\]
+\annotata{\cirBdue}{L'ingresso $-$ copia la tensione del nodo comune.}
+Il guadagno del non invertente è $1+R_4/R_5 = 4$ e $V_o = \SI{5}{\volt}$.
+
+\textbf{b)} $I_1 = (3-\num{1.25})/2 = \SI{0.875}{\milli\ampere}$ e $I_2 = (-1-\num{1.25})/4 = \SI{-0.563}{\milli\ampere}$. Il secondo generatore assorbe corrente. La differenza, \SI{0.313}{\milli\ampere}, scorre in $R_3$, dove infatti $\num{1.25}/4 = \SI{0.313}{\milli\ampere}$.
+
+\textbf{c)} L'uscita è nulla se $V^+ = 0$, cioè $V_1/R_1 = -V_2/R_2$, da cui $V_2 = -V_1R_2/R_1 = \SI{-6}{\volt}$.
+\risultati{a) \SI{1.25}{\volt} e \SI{5}{\volt}; b) \num{0.875} e \SI{-0.563}{\milli\ampere}; c) \SI{-6}{\volt}.}
+\fonte{Da ripassare: \rif{p01:sec:noninv}.}
+
+% ------------------------------------------------------------------ B4
+\newcommand{\cirBcomp}{\begin{circuitikz}
+  \opbase \draw (p) -- ++(0,-1.0) coordinate(b); \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o}
+  \draw (b) -- ++(-0.1,0) to[R, l_=$R_1$] ++(-1.7,0) coordinate(r); \mors{r}{$V_{RIF}$} \mors{n}{$V_{IN}$}
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, below] at ($(b)+(0,-0.3)$) {$V^+ = 3$ o \SI{5}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Progetto di un comparatore con isteresi}
+Il comparatore ha i livelli d'uscita $V_H = \SI{12}{\volt}$ e $V_L = 0$. L'uscita deve passare da alta a bassa quando $V_{IN}$ sale oltre \SI{5}{\volt}, e tornare alta quando $V_{IN}$ scende sotto \SI{3}{\volt}.
+\figdati{\cirBcomp}{$V_H$ & \SI{12}{\volt}\\ $V_L$ & 0\\ $R_1$ & \SI{2}{\kilo\ohm}}
+\begin{richieste}
+  \item Dimensionare $R_2$ e $V_{RIF}$.
+  \item L'ingresso è un'onda triangolare fra 0 e \SI{8}{\volt} con periodo \SI{8}{\milli\second}, che parte da zero salendo. Disegnare $V_o(t)$, con l'uscita inizialmente alta, e calcolarne il duty cycle.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} La retroazione è positiva. Per sovrapposizione
+\[
+  V^+ = V_o\frac{R_1}{R_1+R_2}+V_{RIF}\frac{R_2}{R_1+R_2} .
+\]
+Il secondo termine non dipende dall'uscita, quindi la distanza fra le soglie è tutta nel primo:
+\[
+  V_{HL}-V_{LH} = (V_H-V_L)\frac{R_1}{R_1+R_2} = \SI{2}{\volt}
+  \quad\Longrightarrow\quad
+  \frac{R_1}{R_1+R_2} = \frac16
+  \quad\Longrightarrow\quad
+  R_2 = 5R_1 = \SI{10}{\kilo\ohm} .
+\]
+La soglia inferiore si ha con $V_o = 0$, quindi $\frac56V_{RIF} = \SI{3}{\volt}$ e $V_{RIF} = \SI{3.6}{\volt}$. Verifica: con l'uscita alta $V^+ = 2+3 = \SI{5}{\volt}$.
+\annotatadue[0.47]{\cirBcomp}{\begin{tikzpicture}
+  \begin{axis}[onda, width=6.7cm, height=4.0cm, axis x line=bottom, xmin=0, xmax=17, ymin=0, ymax=9, xtick=\empty, ytick={3,5,8}, xlabel={$t$}, xlabel style={at={(rel axis cs:1,0)}}, ylabel={$V_{IN}$ [V]}]
+    \addplot[segn] coordinates {(0,0)(4,8)(8,0)(12,8)(16,0)}; \addplot[tratt] coordinates {(0,5)(16,5)}; \addplot[tratt] coordinates {(0,3)(16,3)};
+    \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.5,5)(6.5,3)(10.5,5)(14.5,3)}; \end{axis}
+  \begin{axis}[onda, yshift=-2.1cm, width=6.7cm, height=3.0cm, axis x line=bottom, xmin=0, xmax=17, ymin=0, ymax=15, xtick={2.5,6.5,10.5,14.5}, xticklabels={2{,}5,6{,}5,10{,}5,14{,}5}, ytick={12}, xlabel={$t$ [ms]}, xlabel style={at={(rel axis cs:1,0)}}, ylabel={$V_o$ [V]}]
+    \addplot[usc] coordinates {(0,12)(2.5,12)(2.5,0)(6.5,0)(6.5,12)(10.5,12)(10.5,0)(14.5,0)(14.5,12)(16,12)}; \end{axis}
+\end{tikzpicture}}{A destra le forme d'onda del punto b). I punti segnano gli scatti.}
+\textbf{b)} L'onda varia di \SI{8}{\volt} in \SI{4}{\milli\second}, cioè di \SI{2}{\volt\per\milli\second}. Salendo arriva a \SI{5}{\volt} dopo \SI{2.5}{\milli\second} e l'uscita va a zero. Il primo passaggio per \SI{3}{\volt} non ha effetto, perché con l'uscita alta conta solo la soglia superiore. Scendendo dal vertice l'onda arriva a \SI{3}{\volt} dopo \SI{2.5}{\milli\second}, a $t = \SI{6.5}{\milli\second}$. L'uscita è bassa per \SI{4}{\milli\second} su 8, quindi il duty cycle è 50\,\%.
+\risultati{a) $R_2 = \SI{10}{\kilo\ohm}$, $V_{RIF} = \SI{3.6}{\volt}$; b) scatti a 2,5 e \SI{6.5}{\milli\second}, duty cycle 50\,\%.}
+\fonte{Da ripassare: \rif{p02:sec:ciclo}. Tipo: comparatori della raccolta e degli esoneri, qui con le soglie assegnate.}
+
+% ------------------------------------------------------------------ B5
+\newcommand{\cirBic}{\begin{circuitikz}[scale=0.9, transform shape]
+  \opbase\retro{C, l=$C$} \draw (n) -- ++(-0.2,0) coordinate(k) to[R, l=$R_2$] ++(-1.7,0) coordinate(a); \mors{a}{$V_2$} \draw (k) -- ++(0,0.95) to[R, l_=$R_1$] ++(-1.7,0) coordinate(c); \mors{c}{$V_1$} \punto{k}
+  \draw (p) -- ++(0,-0.5) node[ground]{};
+  \draw (o) to[R, l_=$R_3$] ++(2.0,0) coordinate(b); \draw (b) ++(1.5,-0.49) node[op amp, noinv input up](B){}; \draw (b) -- (B.+); \punto{b}
+  \coordinate(oo) at ($(B.out)+(0.3,0)$); \draw (B.out) -- (oo); \punto{oo} \draw (b) -- ++(0,1.1) coordinate(bb) to[R, l=$R_4$] (bb -| oo) -- (oo);
+  \draw (B.-) -- ++(-0.1,0) coordinate(rr) -- ++(0,-0.5) coordinate(rs); \draw (rs) to[short, -o] ++(-0.5,0) node[left]{$V_{RIF}$};
+  \draw (oo) to[short, -o] ++(0.5,0) node[right]{$V_o$}; \node[above right] at (o) {$V_X$};
+  \ann{\node[volt, anchor=north west] at (n) {\SI{0}{\volt}}; \node[volt, above left] at (b) {$V^+$}; \draw[corr] ($(k)+(-1.25,1.6)$) -- ++(0.6,0) node[midway, above, etc]{\SI{2}{\milli\ampere}}; \draw[corr] ($(k)+(-0.6,-0.65)$) -- ++(-0.6,0) node[midway, below, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Integratore con due ingressi e comparatore}
+$V_2$ è costante. $V_1$ vale \SI{4}{\volt} nei primi \SI{2}{\milli\second}, è nulla fino a \SI{10}{\milli\second} e poi torna a \SI{4}{\volt}. All'inizio il condensatore è scarico e $V_o = 0$. Il secondo operazionale ha i livelli $V_H = \SI{8}{\volt}$ e $V_L = 0$, il primo non satura.
+\solofig{\cirBic}
+\dati $V_2 = \SI{-4}{\volt}$, $V_{RIF} = \SI{3.2}{\volt}$, $R_1 = \SI{2}{\kilo\ohm}$, $R_2 = \SI{4}{\kilo\ohm}$, $R_3 = \SI{1}{\kilo\ohm}$, $R_4 = \SI{4}{\kilo\ohm}$, $C = \SI{1}{\micro\farad}$.
+\richiesta Determinare le soglie del comparatore e disegnare $V_X(t)$ e $V_o(t)$ fino a \SI{16}{\milli\second}.
+\end{consegna}
+\svolgimento
+Il secondo stadio è un comparatore non invertente con riferimento diverso da zero. Lo scatto avviene quando
+\[
+  V^+ = \frac{R_4}{R_3+R_4}V_X+\frac{R_3}{R_3+R_4}V_o = \num{0.8}\,V_X+\num{0.2}\,V_o = V_{RIF} .
+\]
+Con l'uscita a 0 si trova $V_{LH} = \num{3.2}/\num{0.8} = \SI{4}{\volt}$, con l'uscita a \SI{8}{\volt} si trova $V_{HL} = (\num{3.2}-\num{1.6})/\num{0.8} = \SI{2}{\volt}$.
+\annotata{\cirBic}{Le correnti che arrivano al nodo $-$ quando $V_1 = \SI{4}{\volt}$. Quella di $V_2$ esce, perché $V_2$ è negativa.}
+Nel condensatore va la somma delle due correnti. Con $V_1 = \SI{4}{\volt}$ è $2-1 = \SI{1}{\milli\ampere}$ e $V_X$ scende di \SI{1}{\volt\per\milli\second}. Con $V_1 = 0$ resta \SI{-1}{\milli\ampere} e $V_X$ sale di \SI{1}{\volt\per\milli\second}.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[onda, height=4.4cm, xmin=0, xmax=17, ymin=-2.6, ymax=7, xtick=\empty, ytick={-2,2,4,6}, xlabel={$t$}, xlabel style={at={(rel axis cs:1,0.27)}}, ylabel={$V_X$ [V]}]
+    \addplot[cars, thick] coordinates {(0,0)(2,-2)(10,6)(16,0)}; \addplot[tratt] coordinates {(0,4)(16,4)}; \addplot[tratt] coordinates {(0,2)(16,2)};
+    \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(8,4)(14,2)}; \end{axis}
+  \begin{axis}[onda, axis x line=bottom, yshift=-1.9cm, height=2.9cm, xmin=0, xmax=17, ymin=0, ymax=10, xtick={2,4,8,10,14}, ytick={8}, xlabel={$t$ [ms]}, xlabel style={at={(rel axis cs:1,0)}}, ylabel={$V_o$ [V]}]
+    \addplot[usc] coordinates {(0,0)(8,0)(8,8)(14,8)(14,0)(16,0)}; \end{axis}
+\end{tikzpicture}}{L'uscita scatta a \SI{8}{\milli\second} sulla soglia superiore e a \SI{14}{\milli\second} su quella inferiore.}
+$V_X$ arriva a \SI{-2}{\volt} dopo \SI{2}{\milli\second}, poi sale e tocca \SI{4}{\volt} a $t = \SI{8}{\milli\second}$, quando l'uscita va alta. Prosegue fino a \SI{6}{\volt}, e da \SI{10}{\milli\second} scende. Tocca \SI{4}{\volt} a \SI{12}{\milli\second} senza conseguenze, e \SI{2}{\volt} a \SI{14}{\milli\second}, dove l'uscita torna a zero.
+\risultati{Soglie 4 e \SI{2}{\volt}; $V_o$ alta fra 8 e \SI{14}{\milli\second}.}
+\fonte{Da ripassare: \rif{p02:sec:catena}. Tipo: integratore e comparatore degli esoneri.}

@@ -1,0 +1,91 @@
+\section{Amplificatori a due stadi e controreazione}
+
+% ------------------------------------------------------------------ B22
+\newcommand{\cirBdues}{\begin{circuitikz}[scale=0.94, transform shape]
+  \draw (0,0) node[nmos](A){}; \draw (A.drain) -- ++(0,0.2) coordinate(x) to[R, l=$R_D$] ++(0,1.4) node[vcc]{$V_{DD}$}; \sotto{A.source}{}{}
+  \draw (A.gate) -- ++(-0.6,0) coordinate(in) to[sV, l_=$v_{in}$] ++(0,-1.3) to[V, l_=$V_{GS1}$] ++(0,-1.2) node[ground]{};
+  \draw (2.8,0 |- x) node[nmos](B){}; \draw (x) -- (B.gate); \punto{x} \draw (B.drain) -- ++(0,0.5) node[vcc]{$V_{DD}$}; \draw (B.source) -- ++(0,-0.15) coordinate(o) to[R, l=$R_S$] ++(0,-1.4) node[ground]{}; \draw (o) to[short, *-o] ++(0.8,0) node[right]{$v_O$};
+  \node[right] at (0.05,-0.1) {$T_1$}; \node[right] at ($(B)+(0.05,0)$) {$T_2$};
+  \ann{\node[volt, above right] at (x) {\SI{6}{\volt}}; \node[volt, below right] at (o) {\SI{4}{\volt}}; \draw[corr] (0.35,2.35) -- ++(0,-0.7) node[midway, right, etc]{\SI{2}{\milli\ampere}}; \draw[corr] (2.4,-0.35) -- ++(0,-0.7) node[midway, left, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Source comune seguito da un inseguitore}
+Il drain del primo transistor è collegato direttamente al gate del secondo.
+\figdati[0.68]{\cirBdues}{$V_{DD}$ & \SI{12}{\volt}\\ $V_{GS1}$ & \SI{2}{\volt}\\ $R_D$ & \SI{3}{\kilo\ohm}\\ $R_S$ & \SI{4}{\kilo\ohm}\\ $V_{t1} = V_{t2}$ & \SI{1}{\volt}\\ $k_1$ & \SI{2}{\milli\ampere\per\volt\squared}\\ $k_2$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Determinare il punto di lavoro dei due transistor.
+  \item Calcolare il guadagno $v_o/v_{in}$.
+  \item All'uscita si collega, attraverso una capacità che per il segnale è un cortocircuito, un carico di \SI{1}{\kilo\ohm}. Calcolare il nuovo guadagno e confrontarlo con quello che si avrebbe collegando il carico direttamente al drain di $T_1$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il gate di $T_2$ non assorbe corrente, quindi $T_1$ si risolve da solo. In saturazione $I_{D1} = 2\cdot1^2 = \SI{2}{\milli\ampere}$ e $V_{D1} = 12-6 = \SI{6}{\volt} > \SI{1}{\volt}$. Per $T_2$, con $x = V_{GS2}-V_t$ e $R_Sk_2 = \SI{4}{\per\volt}$, la maglia è $4x^2+x-5 = 0$, da cui $x = \SI{1}{\volt}$. Quindi $I_{D2} = \SI{1}{\milli\ampere}$, $V_O = \SI{4}{\volt}$ e $V_{DS2} = \SI{8}{\volt} > \SI{1}{\volt}$. Entrambi sono in saturazione.
+\annotata{\cirBdues}{Il punto di lavoro. La tensione continua del primo drain polarizza il secondo gate.}
+\textbf{b)} $g_{m1} = 2\cdot2\cdot1 = \SI{4}{\milli\siemens}$ e $g_{m2} = 2\cdot1\cdot1 = \SI{2}{\milli\siemens}$. I due stadi si moltiplicano, perché il secondo non carica il primo:
+\[
+  A_v = -g_{m1}R_D\cdot\frac{g_{m2}R_S}{1+g_{m2}R_S} = -12\cdot\frac89 = -\num{10.7} .
+\]
+\textbf{c)} Per il segnale il carico è in parallelo a $R_S$, $4\pll1 = \SI{0.8}{\kilo\ohm}$. L'inseguitore guadagna $\num{1.6}/\num{2.6} = \num{0.62}$ e in totale si ha $-\num{7.4}$. Collegando il carico al drain di $T_1$ si avrebbe $-4\cdot(3\pll1) = -3$. L'inseguitore serve a questo, a non far perdere guadagno quando la resistenza di carico è piccola.
+\risultati{a) \SI{2}{\milli\ampere}, \SI{6}{\volt}; \SI{1}{\milli\ampere}, \SI{4}{\volt}; b) $-\num{10.7}$; c) $-\num{7.4}$ contro $-3$.}
+\fonte{Da ripassare: \rif{l18:sec:esempio} e \rif{l1125:sec:esempio}.}
+
+% ------------------------------------------------------------------ B23
+\newcommand{\cirBcr}{\begin{circuitikz}
+  \opbasep \draw (n) -- ++(0,-1.0) coordinate(b); \draw (b) to[R, l_=$R_1$] ++(0,-1.4) node[ground]{}; \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o} \mors{p}{$v_i$}
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$v_o$}; \ann{\node[volt, left] at (b) {$\beta v_o$};}
+\end{circuitikz}}
+\begin{consegna}{Impedenze e precisione con la controreazione}
+L'amplificatore operazionale non è ideale. Ha guadagno $A_0$, resistenza fra gli ingressi $R_i$ e resistenza d'uscita $R_o$.
+\figdati{\cirBcr}{$A_0$ & 5000\\ $R_i$ & \SI{2}{\kilo\ohm}\\ $R_o$ & \SI{500}{\ohm}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{49}{\kilo\ohm}}
+\begin{richieste}
+  \item Calcolare il guadagno ad anello chiuso e confrontarlo con quello ideale.
+  \item Calcolare le resistenze d'ingresso e d'uscita del circuito.
+  \item Dire di quanto varia il guadagno se $A_0$ si dimezza.
+\end{richieste}
+Trascurare l'effetto di carico della rete $R_1$, $R_2$.
+\end{consegna}
+\svolgimento
+Il partitore riporta all'ingresso $-$ la frazione $\beta = R_1/(R_1+R_2) = 1/50 = \num{0.02}$ dell'uscita. Il prodotto che conta è $1+\beta A_0 = 101$.
+\annotata{\cirBcr}{La rete di retroazione preleva la tensione d'uscita e la confronta in serie con l'ingresso.}
+\textbf{a)} Con la controreazione
+\[
+  A_f = \frac{A_0}{1+\beta A_0} = \frac{5000}{101} = \num{49.5} ,
+\]
+contro il valore ideale $1/\beta = 50$, con un errore dell'1\,\%.
+
+\textbf{b)} Il confronto in serie aumenta la resistenza d'ingresso, il prelievo di tensione riduce quella d'uscita, entrambe del fattore 101:
+\[
+  R_{if} = 101\cdot\SI{2}{\kilo\ohm} = \SI{202}{\kilo\ohm} ,
+  \qquad
+  R_{of} = \frac{\SI{500}{\ohm}}{101} = \SI{4.95}{\ohm} .
+\]
+\textbf{c)} Con $A_0 = 2500$ si ha $A_f = 2500/51 = \num{49.0}$. Il guadagno dell'operazionale è cambiato del 50\,\%, quello del circuito dell'1\,\%.
+\risultati{a) \num{49.5}; b) \SI{202}{\kilo\ohm} e \SI{4.95}{\ohm}; c) circa l'1\,\% in meno.}
+\fonte{Da ripassare: \rif{l1125:sec:impedenze}.}
+
+% ------------------------------------------------------------------ B24
+\begin{consegna}{Banda e margine di fase}
+Un operazionale ha guadagno in continua $A_0 = 10^5$ e un polo a $f_1 = \SI{10}{\hertz}$. È usato con una controreazione $\beta = \num{0.01}$.
+\begin{richieste}
+  \item Calcolare il guadagno e la banda ad anello chiuso, e il prodotto guadagno-banda.
+  \item Disegnare il diagramma di Bode di $|\beta A|$ e trovare il margine di fase.
+  \item Ripetere il punto b) se c'è un secondo polo a $f_2 = \SI{10}{\kilo\hertz}$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} In continua $\beta A_0 = 1000$, quindi $A_f = 10^5/1001 = \num{99.9}$. La banda si allarga dello stesso fattore, $f_1(1+\beta A_0) = \SI{10}{\kilo\hertz}$. Il prodotto guadagno-banda non cambia. È $10^5\cdot\SI{10}{\hertz} = \SI{1}{\mega\hertz}$ prima e circa $100\cdot\SI{10}{\kilo\hertz}$ dopo.
+
+\textbf{b)} $\beta A$ parte da \SI{60}{dB} e dopo $f_1$ scende di \SI{20}{dB} per decade. Arriva a \SI{0}{dB} dopo tre decadi, a \SI{10}{\kilo\hertz}.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[piano, xmode=log, width=11cm, height=4.9cm, xmin=1, xmax=2e5, ymin=-40, ymax=72, axis x line=middle, xtick={10,100,1000,10000,100000}, xticklabels={10,100,1\,k,\ \ \ \ \ \ \ ,100\,k}, ytick={-20,0,20,40,60}, xlabel={$f$ [Hz]}, xlabel style={at={(axis cs:2e5,0)}, anchor=south, yshift=4pt}, ylabel={$|\beta A|$ [dB]}, xticklabel style={fill=white, inner sep=1pt}]
+    \addplot[cars] coordinates {(1,60)(10,60)(1e4,0)(1e5,-20)}; \addplot[caric, dashed] coordinates {(1e4,0)(9e4,-38)};
+    \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(1e4,0)}; \end{axis}
+  \begin{axis}[piano, yshift=-3.9cm, xmode=log, width=11cm, height=4.6cm, xmin=1, xmax=2e5, ymin=-190, ymax=10, xtick={10,100,1000,10000,100000}, xticklabels={10,100,1\,k,10\,k,100\,k}, ytick={0,-45,-90,-135,-180}, xlabel={$f$ [Hz]}, ylabel={fase [$^\circ$]}]
+    \addplot[cars, domain=1:1.5e5, samples=80] {-atan(x/10)}; \addplot[caric, dashed, domain=1:1.5e5, samples=80] {-atan(x/10)-atan(x/1e4)}; \addplot[tratt] coordinates {(1,-180)(1.5e5,-180)}; \addplot[tratt] coordinates {(1e4,-180)(1e4,0)};
+    \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(1e4,-90)(1e4,-135)}; \end{axis}
+  \legenda{\voce{cars}{un polo}\quad\voce{caric, dashed}{due poli}\quad\vocep{black}{attraversamento degli \SI{0}{dB}}}
+\end{tikzpicture}}{Il modulo asintotico e la fase dell'anello. Il margine è la distanza da $-180^\circ$ alla frequenza in cui il modulo vale \SI{0}{dB}.}
+Mille volte sopra il polo la fase è $-90^\circ$, quindi il margine è $180^\circ-90^\circ = 90^\circ$ e il circuito è stabile.
+
+\textbf{c)} Il secondo polo cade proprio sull'attraversamento e lì aggiunge $-45^\circ$. Sul diagramma asintotico il margine è $45^\circ$. Il modulo vero, sul secondo polo, è già \SI{3}{dB} più basso, perciò attraversa gli \SI{0}{dB} un po' prima. La condizione $f\sqrt{1+(f/f_2)^2} = \SI{10}{\kilo\hertz}$ dà \SI{7.9}{\kilo\hertz}, dove il margine è $90^\circ-\arctan\num{0.79} = 52^\circ$. Il circuito è ancora stabile.
+\risultati{a) \num{99.9}, \SI{10}{\kilo\hertz}, \SI{1}{\mega\hertz}; b) $90^\circ$; c) $45^\circ$ dagli asintoti, $52^\circ$ esatto.}
+\fonte{Da ripassare: \rif{l18:sec:due-poli} e \rif{l12:sec:banda}.}

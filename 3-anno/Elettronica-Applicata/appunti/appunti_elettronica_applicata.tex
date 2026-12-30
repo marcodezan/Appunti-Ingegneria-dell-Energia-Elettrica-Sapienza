@@ -52,6 +52,8 @@ I capitoli sono ordinati per argomento, così che ognuno parta da ciò che il pr
 
 Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizzazione ($V_{DS}$, $I_D$), lettera e pedice minuscoli per il piccolo segnale ($v_{ds}$, $i_d$) e lettera minuscola con pedice maiuscolo per le grandezze totali ($v_{DS} = V_{DS} + v_{ds}$). I circuiti usano gli stessi simboli degli appunti a mano.
 
+In fondo ci sono due appendici di esercizi, ognuno con una consegna da compito e uno svolgimento con i disegni annotati. L'appendice~\ref{app:lezione} raccoglie quelli svolti a lezione, l'appendice~\ref{app:nuovi} ne propone di nuovi, scritti da chi ha redatto gli appunti.
+
 % Nell'indice i numeri come 10.13 e le pagine a tre cifre hanno bisogno di piu' spazio.
 \makeatletter
 \renewcommand*{\@pnumwidth}{2.2em}
@@ -92,5 +94,13 @@ Per le grandezze elettriche si usano lettera e pedice maiuscoli per la polarizza
 \begingroup\input{capitoli/23_circuiti_sequenziali}\endgroup
 \begingroup\input{capitoli/24_campionamento_e_da}\endgroup
 \begingroup\input{capitoli/25_convertitori_ad}\endgroup
+
+% ================================================================== appendici
+% Gli esercizi stanno in capitoli/esercizi/, un file per argomento. Le macro comuni
+% sono in capitoli/esercizi/macro_esercizi.tex.
+\appendix
+\input{capitoli/esercizi/macro_esercizi}
+\begingroup\input{capitoli/esercizi/A_lezione}\endgroup
+\begingroup\input{capitoli/esercizi/B_nuovi}\endgroup
 
 \end{document}

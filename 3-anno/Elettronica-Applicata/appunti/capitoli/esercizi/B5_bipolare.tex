@@ -1,0 +1,119 @@
+\section{Transistor bipolare}
+
+% ------------------------------------------------------------------ B18
+\newcommand{\cirBnpn}{\begin{circuitikz}
+  \stadio{npn}{$R_L$}{$V_{CC1}$}{}{$-V_{CC2}$}\ingrR{$R_B$}{$V_{BB}$}\usc{U}{$V_U$}
+  \ann{\node[volt, left] at (U) {\SI{4}{\volt}}; \node[volt, above] at ($(G)+(-0.05,0)$) {\SI{-1.4}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{2}{\milli\ampere}}; \draw[corr] (-1.75,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{20}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{NPN con l'emettitore a tensione negativa}
+\figdati{\cirBnpn}{$V_{CC1}$ & \SI{8}{\volt}\\ $V_{CC2}$ & \SI{2}{\volt}\\ $R_B$ & \SI{50}{\kilo\ohm}\\ $R_L$ & \SI{2}{\kilo\ohm}\\ $\beta = h_{fe}$ & 100}
+\begin{richieste}
+  \item Determinare $V_U$ e la regione di funzionamento con $V_{BB} = \num{-1.6}$, \num{-0.4} e \SI{2}{\volt}.
+  \item Per il caso in regione attiva calcolare il guadagno per piccoli segnali $v_u/v_{bb}$.
+  \item Determinare gli estremi di $V_{BB}$ fra i quali il transistor è in regione attiva.
+\end{richieste}
+\end{consegna}
+\svolgimento
+L'emettitore è a \SI{-2}{\volt}, quindi la giunzione comincia a condurre quando $V_{BB}$ supera $-2+\num{0.6} = \SI{-1.4}{\volt}$. Quando conduce la base resta a \SI{-1.4}{\volt} e $I_B = (V_{BB}+\num{1.4})/R_B$.
+\annotatadue[0.44]{\cirBnpn}{\pianoBJT{10}{5}{2}{6}{2}{6.4}{\addplot[cars, dashed] coordinates {(0,0)(0.2,4.9)(1.5,6.2)}; \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(0.2,4.9)(10,0)};}}{Il caso in regione attiva e i tre punti sulla retta di carico. $V_{CE}$ parte dall'emettitore, quindi arriva a \SI{10}{\volt}.}
+\textbf{a)} Con \SI{-1.6}{\volt} la giunzione ha solo \SI{0.4}{\volt}. Il transistor è spento e $V_U = \SI{8}{\volt}$.
+
+Con \SI{-0.4}{\volt} si ha $I_B = 1/50 = \SI{20}{\micro\ampere}$, $I_C = \SI{2}{\milli\ampere}$ e $V_U = 8-4 = \SI{4}{\volt}$. Verifica: $V_{CE} = 4+2 = \SI{6}{\volt} > \SI{0.2}{\volt}$, regione attiva.
+
+Con \SI{2}{\volt} si ha $I_B = \num{3.4}/50 = \SI{68}{\micro\ampere}$ e $\beta I_B = \SI{6.8}{\milli\ampere}$. Il circuito non può dare più di $(10-\num{0.2})/2 = \SI{4.9}{\milli\ampere}$. Il transistor è saturo e $V_U = -2+\num{0.2} = \SI{-1.8}{\volt}$.
+
+\textbf{b)} $g_m = 2/25 = \SI{80}{\milli\siemens}$ e $r_\pi = 100/80 = \SI{1.25}{\kilo\ohm}$, da cui
+\[
+  A_v = -g_mR_L\,\frac{r_\pi}{R_B+r_\pi} = -160\cdot\frac{\num{1.25}}{\num{51.25}} = -\num{3.9} .
+\]
+\textbf{c)} L'estremo inferiore è \SI{-1.4}{\volt}. Quello superiore si ha quando $\beta I_B = \SI{4.9}{\milli\ampere}$, cioè $I_B = \SI{49}{\micro\ampere}$, e quindi $V_{BB} = -\num{1.4}+50\cdot\num{0.049} = \SI{1.05}{\volt}$.
+\risultati{a) \SI{8}{\volt} spento, \SI{4}{\volt} attiva, \SI{-1.8}{\volt} saturazione; b) $-\num{3.9}$; c) da \num{-1.4} a \SI{1.05}{\volt}.}
+\fonte{Da ripassare: \rif{l1202:sec:esempi} e \rif{l1209:sec:esercizio}. Tipo: compiti d'esame con il bipolare.}
+
+% ------------------------------------------------------------------ B19
+\newcommand{\cirBpnp}{\begin{circuitikz}
+  \stadiop{pnp}{}{$V_{CC}$}{$R_L$}{}\ingrR{$R_B$}{$V_{BB}$}\usc{D}{$V_U$}
+  \ann{\node[volt, below right] at (D) {\SI{3}{\volt}}; \node[volt, above] at ($(G)+(-0.05,0)$) {\SI{4.4}{\volt}}; \draw[corr] (0.9,-1.4) -- ++(0,-0.7) node[midway, right, etc]{\SI{2}{\milli\ampere}}; \draw[corr] (-1.05,-0.35) -- ++(-0.7,0) node[midway, below, etc]{\SI{20}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Stadio con PNP}
+\figdati{\cirBpnp}{$V_{CC}$ & \SI{5}{\volt}\\ $R_B$ & \SI{40}{\kilo\ohm}\\ $R_L$ & \SI{1.5}{\kilo\ohm}\\ $\beta$ & 100\\ $V_\gamma$ & \SI{0.6}{\volt}\\ $V_{ECsat}$ & \SI{0.2}{\volt}}
+\begin{richieste}
+  \item Determinare $V_U$, $I_C$ e la regione con $V_{BB} = \SI{3.6}{\volt}$ e con $V_{BB} = \SI{2}{\volt}$.
+  \item Trovare il valore di $V_{BB}$ al confine fra le due regioni.
+  \item Dire per quali $V_{BB}$ il transistor è spento.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Nel PNP l'emettitore è in alto e la corrente di base esce dalla base. Quando conduce, la base sta a $V_{CC}-V_\gamma = \SI{4.4}{\volt}$ e $I_B = (\num{4.4}-V_{BB})/R_B$.
+\annotata{\cirBpnp}{Il caso $V_{BB} = \SI{3.6}{\volt}$. Tutte le correnti hanno verso opposto rispetto all'NPN.}
+\textbf{a)} Con \SI{3.6}{\volt} si ha $I_B = \num{0.8}/40 = \SI{20}{\micro\ampere}$, $I_C = \SI{2}{\milli\ampere}$ e $V_U = \num{1.5}\cdot2 = \SI{3}{\volt}$. Verifica: $V_{EC} = 5-3 = \SI{2}{\volt} > \SI{0.2}{\volt}$, regione attiva.
+
+Con \SI{2}{\volt} si ha $I_B = \num{2.4}/40 = \SI{60}{\micro\ampere}$ e $\beta I_B = \SI{6}{\milli\ampere}$, che darebbe $V_U = \SI{9}{\volt}$, più dell'alimentazione. Il transistor è saturo, $V_U = 5-\num{0.2} = \SI{4.8}{\volt}$ e $I_C = \num{4.8}/\num{1.5} = \SI{3.2}{\milli\ampere} < \SI{6}{\milli\ampere}$.
+
+\textbf{b)} Al confine $I_C = \SI{3.2}{\milli\ampere}$ e insieme $I_B = I_C/\beta = \SI{32}{\micro\ampere}$, quindi $V_{BB} = \num{4.4}-40\cdot\num{0.032} = \SI{3.12}{\volt}$.
+
+\textbf{c)} Il transistor è spento se la giunzione ha meno di \SI{0.6}{\volt}, cioè per $V_{BB} > \SI{4.4}{\volt}$.
+\risultati{a) \SI{3}{\volt} attiva, \SI{4.8}{\volt} saturazione; b) \SI{3.12}{\volt}; c) sopra \SI{4.4}{\volt}.}
+\fonte{Da ripassare: \rif{l1203:sec:pnp}. Tipo: compiti d'esame con il PNP.}
+
+% ------------------------------------------------------------------ B20
+\newcommand{\cirBdegb}{\begin{circuitikz}
+  \stadio{npn}{$R_C$}{$V_{CC}$}{$R_E$}{}\draw (G) -- ++(-0.15,0) to[R, l_=$R_B$] ++(-1.5,0) coordinate(in) to[sV, l_=$v_{bb}$] ++(0,-1.3) to[V, l_=$V_{BB}$] ++(0,-1.2) node[ground]{}; \usc{U}{$v_C$}\usc{D}{$v_E$}
+  \ann{\node[volt, left] at (U) {\SI{7.08}{\volt}}; \node[volt, below right] at (D) {\SI{2}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{0.99}{\milli\ampere}}; \draw[corr] (-1.8,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{10}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Uno stadio con due uscite}
+Si possono usare due uscite, una sul collettore e una sull'emettitore.
+\figdati{\cirBdegb}{$V_{CC}$ & \SI{15}{\volt}\\ $V_{BB}$ & \SI{3}{\volt}\\ $R_B$ & \SI{40}{\kilo\ohm}\\ $R_C$ & \SI{8}{\kilo\ohm}\\ $R_E$ & \SI{2}{\kilo\ohm}\\ $\beta = h_{fe}$ & 99\\ $V_A$ & $\infty$}
+\begin{richieste}
+  \item Determinare il punto di lavoro.
+  \item Calcolare i guadagni $v_c/v_{bb}$ e $v_e/v_{bb}$.
+  \item Dire quanto vale il primo guadagno se si elimina $R_B$, lasciando invariato il punto di lavoro.
+  \item Determinare il massimo valore di $R_C$ per restare in regione attiva.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} In regione attiva la maglia d'ingresso dà
+\[
+  I_B = \frac{V_{BB}-V_\gamma}{R_B+(\beta+1)R_E} = \frac{\SI{2.4}{\volt}}{(40+200)\,\si{\kilo\ohm}} = \SI{10}{\micro\ampere} ,
+\]
+quindi $I_C = \SI{0.99}{\milli\ampere}$, $V_E = \SI{2}{\volt}$ e $V_C = 15-8\cdot\num{0.99} = \SI{7.08}{\volt}$. Verifica: $V_{CE} = \SI{5.08}{\volt} > \SI{0.2}{\volt}$.
+\annotata{\cirBdegb}{Il punto di lavoro. Le due uscite si muovono in versi opposti.}
+\textbf{b)} $g_m = \num{0.99}/25 = \SI{39.6}{\milli\siemens}$ e $r_\pi = 99/\num{39.6} = \SI{2.5}{\kilo\ohm}$. La corrente di base del segnale è la stessa per le due uscite, $i_b = v_{bb}/[R_B+r_\pi+(h_{fe}+1)R_E] = v_{bb}/\SI{242.5}{\kilo\ohm}$:
+\[
+  \frac{v_c}{v_{bb}} = -\frac{h_{fe}R_C}{\num{242.5}} = -\frac{792}{\num{242.5}} = -\num{3.27} ,
+  \qquad
+  \frac{v_e}{v_{bb}} = \frac{(h_{fe}+1)R_E}{\num{242.5}} = \frac{200}{\num{242.5}} = \num{0.82} .
+\]
+\textbf{c)} Senza $R_B$ il denominatore scende a \SI{202.5}{\kilo\ohm} e il guadagno è $-\num{3.91}$, molto vicino a $-R_C/R_E = -4$.
+
+\textbf{d)} Al limite $V_{CE} = \SI{0.2}{\volt}$, quindi $R_C = (15-2-\num{0.2})/\num{0.99} = \SI{12.9}{\kilo\ohm}$.
+\risultati{a) \SI{0.99}{\milli\ampere}, $V_{CE} = \SI{5.08}{\volt}$; b) $-\num{3.27}$ e \num{0.82}; c) $-\num{3.91}$; d) \SI{12.9}{\kilo\ohm}.}
+\fonte{Da ripassare: \rif{l1210:sec:degenere} e \rif{l1209:sec:cc}.}
+
+% ------------------------------------------------------------------ B21 LED
+\newcommand{\cirBled}{\begin{circuitikz}
+  \draw (0,0) node[npn](M){}; \coordinate(U) at (M.collector); \coordinate(G) at (M.base); \sotto{M.emitter}{}{} \draw (U) to[leDo, invert, l_=LED] ++(0,1.2) to[R, l_=$R_C$] ++(0,1.3) node[vcc]{$V_{CC}$};
+  \draw (G) to[R, l_=$R_B$] ++(-1.6,0) coordinate(a); \mors{a}{$V_{IN}$}
+  \ann{\node[volt, right] at (U) {\SI{0.2}{\volt}}; \node[volt, above] at ($(G)+(-0.1,0)$) {\SI{0.6}{\volt}}; \draw[corr] (-0.35,3.0) -- ++(0,-0.7) node[midway, left, etc]{\SI{100}{\milli\ampere}}; \draw[corr] (-1.3,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{3}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Bipolare come interruttore per un LED}
+Un segnale logico da 0 o \SI{5}{\volt} deve accendere un LED con \SI{100}{\milli\ampere}. Quando conduce il LED ha ai suoi capi \SI{2}{\volt}.
+\figdati{\cirBled}{$V_{CC}$ & \SI{12}{\volt}\\ $V_{LED}$ & \SI{2}{\volt}\\ $I_{LED}$ & \SI{100}{\milli\ampere}\\ $\beta$ & 100\\ $V_{CEsat}$ & \SI{0.2}{\volt}}
+\begin{richieste}
+  \item Dimensionare $R_C$ e $R_B$, con una corrente di base tre volte il minimo necessario.
+  \item Calcolare le potenze nella resistenza $R_C$, nel LED e nel transistor.
+  \item Dire che cosa succede se il transistor montato ha $\beta = 50$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il transistor acceso deve essere saturo, così ai suoi capi resta solo $V_{CEsat}$:
+\[
+  R_C = \frac{V_{CC}-V_{LED}-V_{CEsat}}{I_{LED}} = \frac{\SI{9.8}{\volt}}{\SI{100}{\milli\ampere}} = \SI{98}{\ohm} .
+\]
+La corrente di base minima è $100/100 = \SI{1}{\milli\ampere}$. Con il fattore 3 si prende $I_B = \SI{3}{\milli\ampere}$ e $R_B = (5-\num{0.6})/3 = \SI{1.47}{\kilo\ohm}$.
+\annotata{\cirBled}{L'interruttore chiuso, con $V_{IN} = \SI{5}{\volt}$.}
+\textbf{b)} $P_{R_C} = \num{9.8}\cdot\num{0.1} = \SI{0.98}{\watt}$, $P_{LED} = \SI{0.2}{\watt}$. Nel transistor $V_{CEsat}I_C = \SI{20}{\milli\watt}$, più i \SI{1.8}{\milli\watt} della base.
+
+\textbf{c)} Con $\beta = 50$ servirebbero almeno \SI{2}{\milli\ampere}. Ne arrivano 3, quindi il transistor resta saturo e il LED non cambia luminosità. Il margine serve a questo.
+\risultati{a) \SI{98}{\ohm} e \SI{1.47}{\kilo\ohm}; b) \SI{0.98}{\watt}, \SI{0.2}{\watt}, circa \SI{22}{\milli\watt}; c) nulla.}
+\fonte{Da ripassare: \rif{l1202:sec:esempi} e \rif{l1111:sec:led}, dove lo stesso problema è risolto con un MOSFET.}
