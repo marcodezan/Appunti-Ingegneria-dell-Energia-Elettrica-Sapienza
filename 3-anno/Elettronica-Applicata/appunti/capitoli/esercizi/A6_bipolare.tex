@@ -1,0 +1,103 @@
+\section{Transistor bipolare}
+
+Per il transistor in regione attiva la giunzione base-emettitore vale $V_\gamma = \SI{0.6}{\volt}$ e $I_C = \beta I_B$. In saturazione $V_{CE} = V_{CEsat} = \SI{0.2}{\volt}$ e $I_C$ è decisa dal circuito esterno. L'ipotesi di regione attiva si controlla con $V_{CE} > V_{CEsat}$.
+
+% ------------------------------------------------------------------ partitore
+\newcommand{\cirBpart}{\begin{circuitikz}
+  \stadio{npn}{$R_C$}{$V_{CC}$}{}{}\draw (G) -- ++(-0.9,0) coordinate(g); \punto{g}
+  \draw (g) to[R, l=$R_1$] ++(0,1.6) node[vcc]{$V_{CC}$}; \draw (g) to[R, l_=$R_2$] ++(0,-1.6) node[ground]{}; \usc{U}{$V_o$}
+  \ann{\draw[taglio] (-1.0,1.2) -- (-1.0,-1.2); \draw[corr] ($(G)+(-0.25,0.25)$) -- ++(0.55,0) node[midway, above, etc]{$I_B$}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{$I_C$};}
+\end{circuitikz}}
+\begin{consegna}{Bipolare polarizzato con un partitore}
+\figdati{\cirBpart}{$V_{CC}$ & \SI{10}{\volt}\\ $R_C$ & \SI{1}{\kilo\ohm}\\ $\beta$ & 100\\ $V_\gamma$ & \SI{0.6}{\volt}\\ $V_{CEsat}$ & \SI{0.2}{\volt}}
+\richiesta Determinare la regione di funzionamento, $I_C$ e $V_{CE}$ con $R_1 = R_2 = \SI{8.8}{\kilo\ohm}$ e poi con $R_1 = R_2 = \SI{176}{\kilo\ohm}$.
+\end{consegna}
+\svolgimento
+Si taglia il circuito a sinistra della base e si sostituisce il partitore con Thévenin. Le due resistenze sono uguali, quindi $V_{TH} = \SI{5}{\volt}$ e $R_{TH} = R_1/2$.
+\annotatadue[0.46]{\cirBpart}{\begin{circuitikz}\stadio{npn}{$R_C$}{$V_{CC}$}{}{}\ingrR{$R_{TH}$}{$V_{TH}$}\end{circuitikz}}{Il taglio sulla base e il circuito equivalente.}
+\textbf{Resistenze da \SI{8.8}{\kilo\ohm}.} $R_{TH} = \SI{4.4}{\kilo\ohm}$ e $I_B = (5-\num{0.6})/\num{4.4} = \SI{1}{\milli\ampere}$. In regione attiva si avrebbe $I_C^* = \SI{100}{\milli\ampere}$, dieci volte i $V_{CC}/R_C = \SI{10}{\milli\ampere}$ che il circuito può dare. Il transistor è saturo, $V_{CE} = \SI{0.2}{\volt}$ e
+\[
+  I_C = \frac{V_{CC}-V_{CEsat}}{R_C} = \SI{9.8}{\milli\ampere} < \beta I_B .
+\]
+\textbf{Resistenze da \SI{176}{\kilo\ohm}.} $R_{TH} = \SI{88}{\kilo\ohm}$ e $I_B = \num{4.4}/88 = \SI{50}{\micro\ampere}$. Quindi $I_C = \SI{5}{\milli\ampere}$ e $V_{CE} = 10-5 = \SI{5}{\volt} > \SI{0.2}{\volt}$, e la regione attiva è confermata.
+\risultati{Saturazione con \SI{9.8}{\milli\ampere} e \SI{0.2}{\volt}; regione attiva con \SI{5}{\milli\ampere} e \SI{5}{\volt}.}
+\fonte{Dalla \rif{l1202:sec:esempi}.}
+
+% ------------------------------------------------------------------ collettore comune
+\newcommand{\cirCC}{\begin{circuitikz}
+  \stadio{npn}{}{$V_{CC}$}{$R_L$}{}\ingrR{$R_B$}{$V_{BB}$}\usc{D}{$V_o$}
+  \ann{\node[volt, above] at ($(G)+(-0.05,0)$) {\SI{2.6}{\volt}}; \node[volt, below right] at (D) {\SI{2}{\volt}}; \draw[corr] (-1.8,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{10}{\micro\ampere}}; \draw[corr] (-0.35,-1.4) -- ++(0,-0.7) node[midway, left, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Collettore comune}
+\figdati{\cirCC}{$V_{CC}$ & \SI{10}{\volt}\\ $V_{BB}$ & \SI{3}{\volt}\\ $R_B$ & \SI{40}{\kilo\ohm}\\ $R_L$ & \SI{2}{\kilo\ohm}\\ $\beta$ & 99\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\richiesta Determinare $I_B$, la tensione d'uscita e $V_{CE}$.
+\end{consegna}
+\svolgimento
+Si suppone la regione attiva. In $R_L$ scorre la corrente di emettitore $I_E = (\beta+1)I_B = 100\,I_B$, quindi vista dalla base $R_L$ pesa cento volte.
+\annotata{\cirCC}{Le tensioni dei nodi e le correnti nel punto di lavoro.}
+\[
+  I_B = \frac{V_{BB}-V_\gamma}{R_B+(\beta+1)R_L} = \frac{\SI{2.4}{\volt}}{(40+200)\,\si{\kilo\ohm}} = \SI{10}{\micro\ampere} ,
+  \qquad
+  V_o = R_LI_E = \SI{2}{\kilo\ohm}\cdot\SI{1}{\milli\ampere} = \SI{2}{\volt} .
+\]
+Verifica: $V_{CE} = 10-2 = \SI{8}{\volt} > \SI{0.2}{\volt}$, quindi regione attiva.
+\risultati{$I_B = \SI{10}{\micro\ampere}$, $V_o = \SI{2}{\volt}$, $V_{CE} = \SI{8}{\volt}$.}
+\fonte{Dalla \rif{l1203:sec:esempio}.}
+
+% ------------------------------------------------------------------ emettitore comune
+\newcommand{\cirCE}{\begin{circuitikz}
+  \stadio{npn}{$R_C$}{$V_{CC}$}{}{}\draw (G) -- ++(-0.15,0) to[R, l_=$R_B$] ++(-1.5,0) coordinate(in) to[sV, l_=$v_{bb}$] ++(0,-1.3) to[V, l_=$V_{BB0}$] ++(0,-1.2) node[ground]{}; \usc{U}{$v_O$}
+  \ann{\node[volt, left] at (U) {\SI{10}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{2}{\milli\ampere}}; \draw[corr] (-1.8,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{20}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Emettitore comune per piccoli segnali}
+\figdati{\cirCE}{$V_{CC}$ & \SI{20}{\volt}\\ $V_{BB0}$ & \SI{2.6}{\volt}\\ $R_B$ & \SI{100}{\kilo\ohm}\\ $R_C$ & \SI{5}{\kilo\ohm}\\ $\beta = h_{fe}$ & 100\\ $V_A$ & \SI{100}{\volt}\\ $V_T$ & \SI{25}{\milli\volt}}
+\richiesta Determinare il punto di lavoro, i parametri del modello e il guadagno $v_o/v_{bb}$.
+\end{consegna}
+\svolgimento
+\textbf{Punto di lavoro.} In regione attiva $I_B = (\num{2.6}-\num{0.6})/100 = \SI{20}{\micro\ampere}$, $I_C = \SI{2}{\milli\ampere}$ e $V_{CE} = 20-5\cdot2 = \SI{10}{\volt}$. Poiché $V_{CE} > \SI{0.2}{\volt}$ l'ipotesi è giusta.
+\annotatadue[0.42]{\cirCE}{\begin{circuitikz}\piccoli{$v_{bb}$}{$R_B$}{$r_\pi$}{$g_mv_{be}$}{$r_o$}{$R_C$}\node[volt, above] at (g) {$v_{be}$};\end{circuitikz}}{Il punto di lavoro e il modello per piccoli segnali.}
+\textbf{Parametri.}
+\[
+  g_m = \frac{I_C}{V_T} = \SI{80}{\milli\siemens} ,
+  \qquad
+  r_\pi = \frac{h_{fe}}{g_m} = \SI{1250}{\ohm} ,
+  \qquad
+  r_o = \frac{V_A}{I_C} = \SI{50}{\kilo\ohm} .
+\]
+\textbf{Guadagno.} All'ingresso $R_B$ e $r_\pi$ formano un partitore, all'uscita $r_o$ e $R_C$ sono in parallelo:
+\[
+  A_v = -g_m(r_o\pll R_C)\,\frac{r_\pi}{R_B+r_\pi} = -80\cdot\num{4.55}\cdot\frac{\num{1.25}}{\num{101.25}} = -\num{4.5} .
+\]
+Fra base e collettore il guadagno sarebbe $-364$. Quasi tutto il segnale però si perde su $R_B$.
+\risultati{\SI{2}{\milli\ampere}, \SI{10}{\volt}, $g_m = \SI{80}{\milli\siemens}$, $r_\pi = \SI{1.25}{\kilo\ohm}$, $r_o = \SI{50}{\kilo\ohm}$, $A_v = -\num{4.5}$.}
+\fonte{Dalla \rif{l1209:sec:esercizio}.}
+
+% ------------------------------------------------------------------ degenerazione
+\newcommand{\cirBdeg}{\begin{circuitikz}
+  \stadio{npn}{$R_C$}{$V_{CC}$}{$R_E$}{}\draw (G) -- ++(-0.15,0) to[R, l_=$R_B$] ++(-1.5,0) coordinate(in) to[sV, l_=$v_{bb}$] ++(0,-1.3) to[V, l_=$V_{BB}$] ++(0,-1.2) node[ground]{}; \usc{U}{$v_O$}
+  \ann{\node[volt, left] at (U) {\SI{10.1}{\volt}}; \node[volt, right] at (D) {\SI{2}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{1.98}{\milli\ampere}}; \draw[corr] (-1.8,-0.35) -- ++(0.7,0) node[midway, below, etc]{\SI{20}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Degenerazione d'emettitore}
+\figdati{\cirBdeg}{$V_{CC}$ & \SI{20}{\volt}\\ $V_{BB}$ & \SI{3}{\volt}\\ $R_B$ & \SI{20}{\kilo\ohm}\\ $R_C$ & \SI{5}{\kilo\ohm}\\ $R_E$ & \SI{1}{\kilo\ohm}\\ $\beta = h_{fe}$ & 99\\ $V_A$ & $\infty$\\ $V_T$ & \SI{25}{\milli\volt}}
+\richiesta Determinare il punto di lavoro e il guadagno, e confrontarlo con il valore approssimato $-R_C/R_E$.
+\end{consegna}
+\svolgimento
+\textbf{Punto di lavoro.} In regione attiva $R_E$ è percorsa da $100\,I_B$, quindi
+\[
+  I_B = \frac{\num{2.4}}{20+100\cdot1}\,\si{\milli\ampere} = \SI{20}{\micro\ampere} ,
+  \quad
+  I_C = \SI{1.98}{\milli\ampere} ,
+  \quad
+  V_{CE} = 20-5\cdot\num{1.98}-1\cdot2 = \SI{8.1}{\volt} > \SI{0.2}{\volt} .
+\]
+\annotatadue[0.42]{\cirBdeg}{\begin{circuitikz}
+  \draw (-1.9,2.7) to[R, l=$R_B$] (0,2.7) coordinate(g) -- (0.3,2.7) to[R, l_=$r_\pi$] (0.3,1.3) coordinate(e) -- (1.9,1.3) coordinate(e2); \draw (-1.9,2.7) to[V, l_=$v_{bb}$] (-1.9,0) -- (3.4,0);
+  \draw (1.9,2.7) coordinate(c) to[I, l_=$g_mv_{be}$] (1.9,1.3); \draw (1.1,1.3) to[R, l=$R_E$, *-] (1.1,0); \draw (c) -- (3.4,2.7) coordinate(q) to[R, l=$R_C$] (3.4,0);
+  \draw (q) to[short, *-o] ++(0.6,0) node[right]{$v_o$}; \draw (-0.6,0) node[ground]{};\end{circuitikz}}{Il punto di lavoro e il modello per piccoli segnali. In $R_E$ passano la corrente di base e quella di collettore.}
+\textbf{Guadagno.} $g_m = \num{1.98}/25\ \si{\ampere\per\volt} = \SI{79.2}{\milli\siemens}$ e $r_\pi = 99/\num{79.2} = \SI{1.25}{\kilo\ohm}$. La maglia d'ingresso è $v_{bb} = [R_B+r_\pi+(h_{fe}+1)R_E]\,i_b$, perciò
+\[
+  A_v = -\frac{h_{fe}R_C}{R_B+r_\pi+(h_{fe}+1)R_E} = -\frac{99\cdot5}{20+\num{1.25}+100} = -\num{4.08} .
+\]
+Il valore approssimato è $-5$, quindi sbaglia del 22\,\%. La differenza viene quasi tutta da $R_B$, che con la polarizzazione a partitore non si può eliminare.
+\risultati{$I_C = \SI{1.98}{\milli\ampere}$, $V_{CE} = \SI{8.1}{\volt}$, $A_v = -\num{4.08}$ contro $-5$.}
+\fonte{Dalla \rif{l1210:sec:esempio}. A lezione, con i parametri arrotondati, il risultato è $-\num{4.1}$.}

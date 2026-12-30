@@ -1,0 +1,113 @@
+\section{Circuiti digitali e convertitori}
+
+% ------------------------------------------------------------------ B25
+\newcommand{\cirBinv}{\begin{circuitikz}
+  \stadio{nmos}{$R$}{$V_{CC}$}{}{}\draw (G) -- ++(-0.4,0) coordinate(g); \mors{g}{$V_{IN}$}\usc{U}{$V_o$}
+\end{circuitikz}}
+\begin{consegna}{Invertitore con resistenza e invertitore CMOS}
+L'ingresso dell'invertitore in figura vale 0 oppure \SI{5}{\volt}.
+\figdati{\cirBinv}{$V_{CC}$ & \SI{5}{\volt}\\ $R$ & \SI{5}{\kilo\ohm}\\ $V_t$ & \SI{1}{\volt}\\ $k$ & \SI{2}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Calcolare l'uscita nei due stati logici.
+  \item Calcolare la potenza assorbita nei due stati.
+  \item Disegnare lo schema CMOS equivalente e dire che cosa cambia.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Con l'ingresso a 0 il transistor è spento, in $R$ non passa corrente e $V_o = \SI{5}{\volt}$. Con l'ingresso a \SI{5}{\volt} la corrente di saturazione sarebbe \SI{32}{\milli\ampere}, molto più di $V_{CC}/R = \SI{1}{\milli\ampere}$, quindi il transistor è in zona ohmica:
+\[
+  R_{DS} = \frac{1}{2\cdot2\cdot4}\,\si{\kilo\ohm} = \SI{62.5}{\ohm} ,
+  \qquad
+  V_o = \SI{5}{\volt}\cdot\frac{\num{62.5}}{\num{5062.5}} = \SI{62}{\milli\volt} .
+\]
+\annotata{\begin{circuitikz}
+  \draw (0,0) node[ground]{} to[R, l=$R_{DS}$] (0,1.4) coordinate(U) to[R, l=$R$] (0,2.9) node[vcc]{$V_{CC}$}; \usc{U}{$V_o$} \node[volt, right] at (0.25,0.6) {\SI{62.5}{\ohm}}; \node[volt, above right] at (U) {\SI{62}{\milli\volt}}; \draw[corr] (0.4,2.7) -- ++(0,-0.7) node[midway, right, etc]{\SI{0.99}{\milli\ampere}}; \node at (0,-0.9) {ingresso alto};
+  \begin{scope}[xshift=5.8cm, yshift=0.5cm]\draw (0,0) node[nmos](N){}; \draw (0,1.55) node[pmos](P){}; \draw (N.drain) -- (P.drain); \coordinate(m) at ($(N.drain)!0.5!(P.drain)$); \draw (P.source) -- ++(0,0.2) node[vcc]{$V_{CC}$}; \draw (N.source) -- ++(0,-0.2) node[ground]{};
+    \draw (N.gate) -- (P.gate); \coordinate(g) at ($(N.gate)!0.5!(P.gate)$); \mors{g}{$V_{IN}$}\punto{g} \usc{m}{$V_o$} \node at (0,-1.65) {schema CMOS};\end{scope}
+\end{circuitikz}}{A sinistra l'equivalente dell'invertitore con ingresso alto, a destra la versione CMOS.}
+\textbf{b)} Con l'uscita alta non passa corrente e la potenza è nulla. Con l'uscita bassa $P = V_{CC}^2/(R+R_{DS}) = \SI{4.9}{\milli\watt}$, consumati anche se l'ingresso non cambia mai.
+
+\textbf{c)} Nel CMOS al posto di $R$ c'è un PMOS comandato dallo stesso ingresso. Con l'ingresso alto conduce solo l'NMOS, con l'ingresso basso solo il PMOS. Uno dei due è sempre spento, quindi a riposo la corrente è nulla in entrambi gli stati e l'uscita arriva esattamente a 0 o a \SI{5}{\volt}. L'energia si spende soltanto durante le commutazioni, per caricare le capacità.
+\risultati{a) \SI{5}{\volt} e \SI{62}{\milli\volt}; b) 0 e \SI{4.9}{\milli\watt}; c) nel CMOS la potenza a riposo è nulla.}
+\fonte{Da ripassare: \rif{l1126:sec:invertitore} e \rif{l1202:sec:cmos}. Tipo: domanda sull'invertitore dei compiti d'esame.}
+
+% ------------------------------------------------------------------ B26
+\begin{consegna}{Dalla tavola della verità al circuito}
+Una rete ha tre ingressi $A$, $B$, $C$. L'uscita $Y$ vale 1 soltanto per le combinazioni $ABC = 001$, 011 e 101.
+\begin{richieste}
+  \item Scrivere la tavola della verità e l'espressione di $Y$ come somma di prodotti.
+  \item Semplificare l'espressione.
+  \item Disegnare il circuito con due porte e verificarlo su $ABC = 111$ e 101.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Per ogni riga con $Y=1$ si scrive un prodotto, negando le variabili che valgono 0:
+\[
+  Y = \overline A\,\overline B\,C+\overline A\,B\,C+A\,\overline B\,C .
+\]
+\textbf{b)} $C$ si raccoglie, e in parentesi resta un'espressione vera in tutti i casi tranne $A=B=1$:
+\[
+  Y = C\,(\overline A\,\overline B+\overline A\,B+A\,\overline B) = C\cdot\overline{A\,B} .
+\]
+\annotatadue[0.38]{\small\begin{tabular}{@{}ccc|c@{}} $A$ & $B$ & $C$ & $Y$\\ \hline 0&0&0&0\\ 0&0&1&\textcolor{rosso}{1}\\ 0&1&0&0\\ 0&1&1&\textcolor{rosso}{1}\\ 1&0&0&0\\ 1&0&1&\textcolor{rosso}{1}\\ 1&1&0&0\\ 1&1&1&0 \end{tabular}}{\begin{circuitikz}
+  \draw (0,0) node[nand port](n){}; \draw (3.0,-0.35) node[and port](a){}; \draw (n.out) -- ++(0.2,0) |- (a.in 1); \draw (n.in 1) to[short, -o] ++(-0.4,0) node[left]{$A$}; \draw (n.in 2) to[short, -o] ++(-0.4,0) node[left]{$B$};
+  \draw (a.in 2) -- ++(0,-0.55) coordinate(q) -- (q -| n.in 2) to[short, -o] ++(-0.4,0) node[left]{$C$}; \draw (a.out) to[short, -o] ++(0.4,0) node[right]{$Y$}; \node[volt, above] at ($(n.out)+(0.15,0)$) {$\overline{AB}$};
+\end{circuitikz}}{La tavola della verità e il circuito, una NAND seguita da una AND.}
+\textbf{c)} Con $111$ la NAND dà 0 e l'uscita è 0. Con $101$ la NAND dà 1, $C$ vale 1 e l'uscita è 1. Entrambi i valori coincidono con la tavola.
+\risultati{$Y = C\cdot\overline{AB}$.}
+\fonte{Da ripassare: \rif{l1126:sec:porte}.}
+
+% ------------------------------------------------------------------ B27
+\begin{consegna}{Scelta di un convertitore analogico-digitale}
+Un segnale fra 0 e \SI{5}{\volt}, con banda di \SI{25}{\kilo\hertz}, va convertito con un errore massimo dello 0,05\,\% del fondo scala. Il campionamento avviene con un margine del 20\,\% sulla frequenza minima.
+\begin{richieste}
+  \item Determinare la frequenza di campionamento.
+  \item Determinare il numero di bit con la quantizzazione per difetto e con quella simmetrica.
+  \item Con il primo dei due numeri di bit, calcolare il quanto, il clock di un convertitore ad approssimazioni successive e il numero di comparatori di un flash. Dire quale conviene.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} La frequenza minima è $2\cdot25 = \SI{50}{\kilo\hertz}$. Con il margine $f_s = \SI{60}{\kilo\hertz}$, quindi c'è un campione ogni \SI{16.7}{\micro\second}.
+
+\textbf{b)} Per difetto l'errore massimo è un quanto intero e servono $1/\num{0.0005} = 2000$ intervalli. $2^{11} = 2048$, quindi 11 bit. Con la quantizzazione simmetrica l'errore è mezzo quanto, bastano 1000 intervalli e 10 bit, perché $2^{10} = 1024$.
+\annotata{\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2mm]}]
+  \foreach \i in {0,...,10} {\draw[thick] (\i*0.85,0) rectangle ++(0.85,0.6); \node at (\i*0.85+0.42,0.3) {\pgfmathparse{int(10-\i)}bit \pgfmathresult};}
+  \draw[<->] (0,-0.3) -- node[below]{un campione, $1/f_s = \SI{16.7}{\micro\second}$} (9.35,-0.3); \draw[<->] (0,0.9) -- node[above]{un colpo di clock, \SI{1.5}{\micro\second}} (0.85,0.9);
+\end{tikzpicture}}{Il convertitore ad approssimazioni successive decide un bit per colpo di clock, dal più significativo.}
+\textbf{c)} Il quanto è $\SI{5}{\volt}/2048 = \SI{2.44}{\milli\volt}$. Il convertitore ad approssimazioni successive fa un confronto per bit, quindi il clock è $11\cdot\SI{60}{\kilo\hertz} = \SI{660}{\kilo\hertz}$, facile da ottenere. Il flash userebbe $2^{11}-1 = 2047$ comparatori per una velocità che qui non serve. Conviene il primo.
+\risultati{a) \SI{60}{\kilo\hertz}; b) 11 e 10 bit; c) \SI{2.44}{\milli\volt}, \SI{660}{\kilo\hertz}, 2047 comparatori.}
+\fonte{Da ripassare: \rif{l1214:sec:digitale}, \rif{l1217:sec:flash} e \rif{l1217:sec:sar}. Tipo: domande sui convertitori dei compiti d'esame.}
+
+% ------------------------------------------------------------------ B28
+\newcommand{\cirBda}{\begin{circuitikz}[scale=0.88, transform shape]
+  \draw (0,0) coordinate(a0) to[R, l=$R$] (2,0) coordinate(a1) to[R, l=$R$] (4,0) coordinate(a2) to[R, l=$R$] (6,0) coordinate(a3); \draw (a3) -- (6.6,0) node[right]{$V_{CC}$};
+  \draw (a0) -- (-0.9,0) to[R, l_=$2R$] (-0.9,-1.7) node[ground]{};
+  \foreach \i in {0,1,2,3} {\draw (a\i) to[R, l=$2R$] ++(0,-1.7) coordinate(b\i); \node[draw, thick, minimum width=0.7cm, minimum height=0.45cm, anchor=north] (s\i) at (b\i) {$D_\i$}; \punto{a\i}}
+  \foreach \i in {0,1,2,3} {\draw ($(s\i.south)+(-0.2,0)$) -- ++(0,-0.35) node[ground]{}; \draw ($(s\i.south)+(0.2,0)$) -- ++(0,-1.15) coordinate(c\i);}
+  \draw (c0) -- (c3) -- (7.2,0 |- c3) coordinate(n); \draw (n) ++(1.6,-0.49) node[op amp](A){}; \draw (n) -- (A.-); \draw (A.+) -- ++(-0.2,0) -- ++(0,-0.3) node[ground]{}; \draw (n) -- ++(0,1.2) coordinate(f) to[R, l=$R_f$] (f -| 9.7,0) coordinate(g) -- (g |- A.out) coordinate(o) -- (A.out); \punto{n}\punto{o} \foreach \i in {1,2,3} {\punto{c\i}} \draw (o) to[short, -o] ++(0.5,0) node[right]{$V_o$};
+  \ann{\foreach \i/\v in {3/8,2/4,1/2,0/1} {\node[volt, above] at (a\i) {\SI{\v}{\volt}};} \node[etc, right] at ($(b3)+(0.05,0.35)$) {\SI{0.4}{\milli\ampere}}; \node[etc, right] at ($(b2)+(0.05,0.35)$) {\SI{0.2}{\milli\ampere}}; \node[etc, right] at ($(b1)+(0.05,0.35)$) {\SI{0.1}{\milli\ampere}}; \node[etc, right] at ($(b0)+(0.05,0.35)$) {\SI{0.05}{\milli\ampere}}; \node[volt, below] at ($(n)+(-0.3,0)$) {\SI{0}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Convertitore digitale-analogico a scala R-2R}
+Ogni deviatore porta la corrente del proprio ramo al nodo $-$ dell'operazionale se il bit vale 1, a massa se vale 0. $D_3$ è il bit più significativo.
+\solofig{\cirBda}
+\dati $V_{CC} = \SI{8}{\volt}$, $R = \SI{10}{\kilo\ohm}$, $R_f = \SI{10}{\kilo\ohm}$.
+\begin{richieste}
+  \item Calcolare le tensioni dei nodi della scala e le correnti nei rami.
+  \item Calcolare $V_o$ per il dato $D_3D_2D_1D_0 = 1011$.
+  \item Calcolare la variazione di $V_o$ per un bit meno significativo e il valore estremo dell'uscita.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il nodo $-$ è a massa virtuale, quindi i rami da $2R$ finiscono a \SI{0}{\volt} qualunque sia la posizione del deviatore, e le correnti non dipendono dal dato. Partendo dal fondo, $2R$ in parallelo a $2R$ fa $R$, che in serie alla $R$ successiva torna $2R$. A ogni nodo la tensione si dimezza.
+\annotata{\cirBda}{Le tensioni della scala e le correnti nei rami, ognuna la metà di quella alla sua destra.}
+Le tensioni sono 8, 4, 2 e \SI{1}{\volt}, e le correnti $V/(2R)$ sono \num{0.4}, \num{0.2}, \num{0.1} e \SI{0.05}{\milli\ampere}.
+
+\textbf{b)} Con 1011 arrivano al nodo $-$ le correnti di $D_3$, $D_1$ e $D_0$:
+\[
+  I = (\num{0.4}+\num{0.1}+\num{0.05})\,\si{\milli\ampere} = \SI{0.55}{\milli\ampere} ,
+  \qquad
+  V_o = -R_fI = \SI{-5.5}{\volt} .
+\]
+\textbf{c)} Il bit meno significativo vale $\SI{10}{\kilo\ohm}\cdot\SI{0.05}{\milli\ampere} = \SI{0.5}{\volt}$. Il dato 1011 è il numero 11, e infatti $11\cdot\num{0.5} = \num{5.5}$. Con 1111 l'uscita arriva a \SI{-7.5}{\volt}.
+\risultati{b) \SI{-5.5}{\volt}; c) \SI{0.5}{\volt} per bit, estremo \SI{-7.5}{\volt}.}
+\fonte{Da ripassare: \rif{l1214:sec:da}.}

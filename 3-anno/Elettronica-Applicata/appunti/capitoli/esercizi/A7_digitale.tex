@@ -1,0 +1,112 @@
+\section{Circuiti digitali e convertitori}
+
+% ------------------------------------------------------------------ ripple adder
+\newcommand{\catFA}{\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=1.8mm]}]
+  \foreach \x/\n in {0/63,2.2/62,6.2/1} {\node[draw, thick, minimum width=1.2cm, minimum height=0.9cm] at (\x,0) {FA};
+    \draw[->] (\x-0.3,1.0) node[above]{$A_{\n}$} -- (\x-0.3,0.45); \draw[->] (\x+0.3,1.0) node[above]{$B_{\n}$} -- (\x+0.3,0.45); \draw[->] (\x,-0.45) -- (\x,-0.95) node[below]{$S_{\n}$};}
+  \node[draw, thick, minimum width=1.2cm, minimum height=0.9cm] at (8.4,0) {HA};
+  \draw[->] (8.1,1.0) node[above]{$A_0$} -- (8.1,0.45); \draw[->] (8.7,1.0) node[above]{$B_0$} -- (8.7,0.45); \draw[->] (8.4,-0.45) -- (8.4,-0.95) node[below]{$S_0$};
+  \node at (4.2,0) {$\cdots$}; \draw[->] (7.8,0) -- (6.8,0); \draw[->] (5.6,0) -- (4.7,0); \draw[->] (3.7,0) -- (2.8,0); \draw[->] (1.6,0) -- (0.6,0); \draw[->] (-0.6,0) -- (-1.3,0) node[left]{$C$};
+  \ann{\draw[corr] (8.4,-1.7) -- node[below, etc]{il riporto attraversa 64 stadi, \SI{2}{\nano\second} ciascuno} (-0.6,-1.7);}
+\end{tikzpicture}}
+\begin{consegna}{Ritardo di un sommatore a 64 bit}
+Un sommatore a propagazione del riporto somma due numeri di 64 bit. Ogni stadio impiega \SI{2}{\nano\second} per produrre la somma e il riporto.
+\solofig{\catFA}
+\richiesta Determinare dopo quanto tempo il risultato è corretto e la frequenza massima con cui si possono presentare i dati.
+\end{consegna}
+\svolgimento
+Il caso peggiore è quello in cui un riporto nato nello stadio 0 arriva fino all'ultimo. Ogni stadio deve aspettare il precedente.
+\annotata{\catFA}{Il percorso più lungo, da destra a sinistra.}
+\[
+  t = 64\cdot\SI{2}{\nano\second} = \SI{128}{\nano\second} ,
+  \qquad
+  f_{max} = \frac{1}{\SI{128}{\nano\second}} = \SI{7.8}{\mega\hertz} .
+\]
+In pratica si sta più bassi, intorno a \SI{7}{\mega\hertz}, per leggere sempre un risultato già stabile.
+\risultati{\SI{128}{\nano\second}, meno di \SI{7.8}{\mega\hertz}.}
+\fonte{Dalla \rif{l1202:sec:propagazione}.}
+
+% ------------------------------------------------------------------ quantizzazione
+\begin{consegna}{Quantizzazione e numero di bit}
+\begin{richieste}
+  \item Un intervallo da 0 a \SI{10}{\volt} è diviso in quattro livelli. Scrivere i livelli, l'ampiezza di un quanto e l'errore massimo in percentuale del fondo scala, assegnando a ogni tensione il livello immediatamente inferiore.
+  \item Determinare quanti bit servono per una precisione dell'1\,\%.
+  \item Un segnale con banda di \SI{20}{\kilo\hertz} va convertito con la precisione dell'uno per mille. Determinare la frequenza di campionamento e il numero di bit.
+\end{richieste}
+Nei punti b) e c) considerare sia la quantizzazione per difetto sia quella simmetrica.
+\end{consegna}
+\svolgimento
+Con $n$ bit i livelli sono $2^n$. Se si assegna il livello inferiore l'errore arriva a un quanto intero, se si assegna il più vicino si ferma a mezzo quanto.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[piano, width=6.8cm, height=5.2cm, xmin=0, xmax=10.8, ymin=0, ymax=10.5, xtick={0,2.5,5,7.5,10}, ytick={0,2.5,5,7.5}, xlabel={$V_{IN}$ [V]}, ylabel={livello [V]}, title={\footnotesize per difetto}]
+    \addplot[tratt] coordinates {(0,0)(10,10)}; \addplot[usc] coordinates {(0,0)(2.5,0)(2.5,2.5)(5,2.5)(5,5)(7.5,5)(7.5,7.5)(10,7.5)}; \draw[corr] (axis cs:9.9,7.5) -- (axis cs:9.9,9.9) node[midway, left, etc]{25\,\%}; \end{axis}
+  \begin{axis}[piano, xshift=7.3cm, width=6.8cm, height=5.2cm, xmin=0, xmax=10.8, ymin=0, ymax=10.5, xtick={0,2.5,5,7.5,10}, ytick={0,2.5,5,7.5}, xlabel={$V_{IN}$ [V]}, ylabel={livello [V]}, title={\footnotesize simmetrica}]
+    \addplot[tratt] coordinates {(0,0)(8.75,8.75)}; \addplot[usc] coordinates {(0,0)(1.25,0)(1.25,2.5)(3.75,2.5)(3.75,5)(6.25,5)(6.25,7.5)(8.75,7.5)}; \draw[corr] (axis cs:8.7,7.5) -- (axis cs:8.7,8.7) node[midway, left, etc]{12,5\,\%}; \end{axis}
+  \legenda{\voce{usc}{livello assegnato}\quad\voce{tratt}{tensione vera}\quad\voce{rosso, thick}{errore massimo}}
+\end{tikzpicture}}{I quattro livelli con le due regole di quantizzazione.}
+\textbf{a)} Il quanto è $10/4 = \SI{2.5}{\volt}$ e i livelli sono 0, 2,5, 5 e \SI{7.5}{\volt}. L'errore massimo è un quanto, il 25\,\% del fondo scala.
+
+\textbf{b)} Per difetto servono 100 intervalli. La prima potenza di 2 sufficiente è $2^7 = 128$, quindi 7 bit. Con la quantizzazione simmetrica bastano 50 intervalli, $2^6 = 64$, quindi 6 bit.
+
+\textbf{c)} Per il teorema del campionamento $f_s > 2\cdot\SI{20}{\kilo\hertz} = \SI{40}{\kilo\hertz}$. Per difetto servono 1000 intervalli, $2^{10} = 1024$, quindi 10 bit. Con la simmetrica 500, $2^9 = 512$, quindi 9 bit.
+\risultati{a) quanto \SI{2.5}{\volt}, errore 25\,\%; b) 7 oppure 6 bit; c) più di \SI{40}{\kilo\hertz}, 10 oppure 9 bit.}
+\fonte{Dalla \rif{l1214:sec:digitale}.}
+
+% ------------------------------------------------------------------ SAR
+\begin{consegna}{Clock di un convertitore ad approssimazioni successive}
+Un convertitore ad approssimazioni successive decide un bit per ogni colpo di clock.
+\begin{richieste}
+  \item Determinare la frequenza di clock per ottenere \num{1000} conversioni al secondo con 3 bit e con 10 bit.
+  \item Determinare il clock necessario per \num{2e9} conversioni al secondo con 8 bit, e commentare.
+  \item Per il caso a 3 bit, con fondo scala \SI{8}{\volt} e ingresso \SI{5.3}{\volt}, scrivere i confronti e il risultato.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Il convertitore cerca il risultato per dimezzamenti. A ogni colpo confronta l'ingresso con il centro dell'intervallo rimasto e scarta la metà sbagliata, partendo dal bit più significativo.
+\annotata{\begin{tikzpicture}\begin{axis}[piano, width=8.6cm, height=5.2cm, xmin=0, xmax=3.3, ymin=0, ymax=8.6, xtick={0.5,1.5,2.5}, xticklabels={bit 2,bit 1,bit 0}, ytick={0,1,...,8}, xlabel={colpi di clock}, ylabel={tensione [V]}]
+  \addplot[segn, domain=0:3.1, samples=2] {5.3}; \addplot[usc] coordinates {(0,4)(1,4)(1,6)(2,6)(2,5)(3,5)}; 
+  \node[above, font=\scriptsize] at (axis cs:0.5,4) {tiene, 1}; \node[above, font=\scriptsize] at (axis cs:1.5,6) {scarta, 0}; \node[below, font=\scriptsize] at (axis cs:2.5,5) {tiene, 1};
+  \end{axis}\legenda{\voce{segn}{ingresso}\quad\voce{usc}{uscita del D/A}}\end{tikzpicture}}{I tre confronti del punto c). Un bit resta a 1 se la tensione proposta non supera l'ingresso.}
+\textbf{a)} Con 3 bit servono tre colpi per conversione, quindi \SI{3}{\kilo\hertz}. Con 10 bit \SI{10}{\kilo\hertz}.
+
+\textbf{b)} $8\cdot\SI{2}{\giga\hertz} = \SI{16}{\giga\hertz}$, una frequenza troppo alta per il comparatore e la logica. A queste velocità si usa il convertitore flash, che fa tutti i confronti insieme.
+
+\textbf{c)} Si prova con \SI{4}{\volt}, minore di 5,3, e il primo bit è 1. Si prova con \SI{6}{\volt}, maggiore, e il secondo è 0. Si prova con \SI{5}{\volt}, minore, e il terzo è 1. Il risultato è 101, cioè \SI{5}{\volt}, con un errore di \SI{0.3}{\volt} che sta dentro il quanto di \SI{1}{\volt}.
+\risultati{a) 3 e \SI{10}{\kilo\hertz}; b) \SI{16}{\giga\hertz}; c) 101.}
+\fonte{Dalla \rif{l1217:sec:sar}. I valori del punto c) sono scelti dal redattore.}
+
+% ------------------------------------------------------------------ delta-sigma
+\newcommand{\cirDS}{\begin{circuitikz}[scale=0.86, transform shape]
+  \opbase\retro{C, l=$C$} \draw (n) -- ++(-0.7,0) to[R, l_=$R_2$] ++(-1.6,0) node[left]{$V_{IN}$}; \draw (p) -- ++(0,-0.4) node[ground]{};
+  \draw (o) ++(1.75,-0.49) node[op amp, noinv input up](B){}; \draw (o) -- (B.+); \draw (B.-) -- ++(-0.2,0) -- ++(0,-0.4) node[ground]{}; \node[above] at ($(o)+(0.3,0)$) {$V_I$};
+  \draw (B.out) -- ++(0.6,0) coordinate(d) node[midway, above]{$V_D$}; \draw[thick] ($(d)+(0,0.4)$) rectangle ++(1.4,-1.8); \node at ($(d)+(0.25,0)$) {D}; \node at ($(d)+(1.1,0)$) {Q}; \node at ($(d)+(1.1,-1.0)$) {$\overline{\mathrm{Q}}$};
+  \draw ($(d)+(0,-0.85)$) -- ++(0.18,-0.15) -- ++(-0.18,-0.15); \draw ($(d)+(0,-1.0)$) -- ++(-0.4,0) node[left]{ck}; \draw ($(d)+(1.4,-1.0)$) to[short, -o] ++(1.1,0) node[right]{uscita};
+  \draw ($(d)+(1.4,0)$) -- ++(0.5,0) coordinate(q) -- (q |- 0,-2.6) coordinate(q2) -- ++(-1.8,0) node[draw, thick, anchor=east, fill=white](DA){D/A 1 bit}; \draw (DA.west) -- node[above, pos=0.3]{$V_C$} (DA.west -| -2.4,0) coordinate(c) to[R, l=$R_1$] (c |- 0,-0.6) -- (c |- n) coordinate(k); \punto{k}
+\end{circuitikz}}
+\begin{consegna}{Convertitore delta-sigma}
+Nel convertitore in figura il D/A a un bit fornisce $V_C = +V_{CC}$ quando $Q = 1$ e $V_C = -V_{CC}$ quando $Q = 0$. Il comparatore dà 1 se $V_I > 0$.
+\solofig{\cirDS}
+\dati $V_{CC} = \SI{5}{\volt}$, $V_{IN} = \SI{2}{\volt}$, $R_1 = R_2 = \SI{1}{\kilo\ohm}$.
+\richiesta Calcolare la corrente nel condensatore nei due stati e la frazione di tempo in cui l'uscita $\overline Q$ è alta.
+\end{consegna}
+\svolgimento
+Il nodo $-$ dell'integratore è a massa virtuale, quindi le correnti di $R_1$ e $R_2$ si sommano nel condensatore,
+\[
+  Q = 1:\ \ I = \frac{V_{IN}+V_{CC}}{R} = \SI{7}{\milli\ampere} ,
+  \qquad
+  Q = 0:\ \ I = \frac{V_{IN}-V_{CC}}{R} = \SI{-3}{\milli\ampere} .
+\]
+\annotata{\begin{tikzpicture}
+  \begin{axis}[onda, width=11cm, height=3.6cm, xmin=0, xmax=20.8, ymin=-9, ymax=9.6, xtick=\empty, ytick=\empty, ylabel={$V_I$}, xlabel={$t$}]
+    \addplot[cars, thick] coordinates {(0,6.5)(1,-0.5)(2,2.5)(3,-4.5)(5,1.5)(6,-5.5)(8,0.5)(9,-6.5)(12,2.5)(13,-4.5)(15,1.5)(16,-5.5)(18,0.5)(19,-6.5)(20,-3.5)};\end{axis}
+  \begin{axis}[onda, yshift=-1.75cm, width=11cm, height=2.7cm, xmin=0, xmax=20.8, ymin=-0.3, ymax=1.5, xtick=\empty, ytick={0,1}, ylabel={$\overline Q$}, xlabel={$t$}, xlabel style={at={(rel axis cs:1,0.15)}}]
+    \addplot[usc] coordinates {(0,0)(1,0)(1,1)(2,1)(2,0)(3,0)(3,1)(5,1)(5,0)(6,0)(6,1)(8,1)(8,0)(9,0)(9,1)(12,1)(12,0)(13,0)(13,1)(15,1)(15,0)(16,0)(16,1)(18,1)(18,0)(19,0)(19,1)(20,1)};\end{axis}
+\end{tikzpicture}}{La rampa scende più ripida di quanto salga. Il flip-flop cambia stato solo ai fronti del clock, dopo il passaggio per lo zero.}
+In media il condensatore non accumula carica, quindi $7\,t_1 = 3\,t_0$, dove $t_1$ e $t_0$ sono i tempi con $Q=1$ e $Q=0$. L'uscita $\overline Q$ è alta per la frazione
+\[
+  \frac{t_0}{t_0+t_1} = \frac{7}{7+3} = \SI{70}{\percent}
+  = \frac12\left(1+\frac{V_{IN}}{V_{CC}}\right) .
+\]
+Il risultato della conversione è quindi il duty cycle, che con ingresso nullo vale 50\,\%.
+\risultati{7 e \SI{-3}{\milli\ampere}, $\overline Q$ alta per il 70\,\% del tempo.}
+\fonte{Dalla \rif{l1217:sec:deltasigma}. A lezione $R = 1$ senza unità, e il duty cycle è calcolato dal redattore.}

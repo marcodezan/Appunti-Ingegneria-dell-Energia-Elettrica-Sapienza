@@ -1,0 +1,67 @@
+\section{Segnali e filtri}
+
+% ------------------------------------------------------------------ B6
+\begin{consegna}{Spettro di un treno di impulsi e filtro}
+Il segnale $x(t)$ è un treno di impulsi rettangolari, applicato a un passa-basso ideale con frequenza di taglio $f_c$ e guadagno unitario.
+\figdati[0.66]{\begin{tikzpicture}\begin{axis}[righe, width=8.4cm, height=3.4cm, xmin=-13.5, xmax=15, ymin=-0.8, ymax=7, xtick={-10,10}, xticklabels={$-T_0$,$T_0$}, ytick=\empty, xlabel={$t$}, ylabel={$x(t)$}]
+  \addplot[usc] coordinates {(-13,0)(-11.25,0)(-11.25,5)(-8.75,5)(-8.75,0)(-1.25,0)(-1.25,5)(1.25,5)(1.25,0)(8.75,0)(8.75,5)(11.25,5)(11.25,0)(13,0)};
+  \node[font=\scriptsize, above right] at (axis cs:0,5) {$A$}; \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, thin] (axis cs:8.75,6) -- node[above, font=\scriptsize]{$\tau$} (axis cs:11.25,6);\end{axis}\end{tikzpicture}}{$A$ & \SI{5}{\volt}\\ $T_0$ & \SI{10}{\micro\second}\\ $\tau$ & \SI{2.5}{\micro\second}\\ $f_c$ & \SI{250}{\kilo\hertz}}
+\begin{richieste}
+  \item Calcolare i coefficienti di Fourier fino alla quarta armonica e disegnare lo spettro.
+  \item Scrivere il segnale all'uscita del filtro e il suo valore massimo.
+  \item Dire quale durata $\tau$ annullerebbe la terza armonica.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} La frequenza fondamentale è $f_0 = 1/T_0 = \SI{100}{\kilo\hertz}$ e il rapporto $\tau/T_0$ vale \num{0.25}. I coefficienti sono
+\[
+  c_n = A\frac{\tau}{T_0}\,\sinc\!\left(n\frac{\tau}{T_0}\right) = \num{1.25}\,\frac{\sin(n\pi/4)}{n\pi/4}\ \si{\volt} .
+\]
+\annotata{\begin{tikzpicture}\begin{axis}[righe, width=11.5cm, height=4.8cm, xmin=-540, xmax=590, ymin=-0.4, ymax=1.65, xtick={-400,-300,-200,-100,100,200,300,400}, ytick=\empty, xlabel={$f$ [kHz]}, ylabel={$c_n$ [V]}]
+  \addplot[tratt, domain=-520:520, samples=140] {1.25*sin(180*(x+0.01)/400)/(pi*(x+0.01)/400)};
+  \addplot[riga] coordinates {(-200,0.796)(-100,1.125)(0,1.25)(100,1.125)(200,0.796)}; \addplot[rigano] coordinates {(-500,-0.225)(-400,0)(-300,0.375)(300,0.375)(400,0)(500,-0.225)};
+  \addplot[taglio] coordinates {(-250,0)(-250,1.45)(250,1.45)(250,0)};
+  \node[font=\scriptsize, above right] at (axis cs:4,1.24) {1{,}25}; \node[font=\scriptsize, right] at (axis cs:102,1.16) {1{,}125}; \node[font=\scriptsize, right] at (axis cs:252,0.75) {0{,}796}; \node[font=\scriptsize, above right] at (axis cs:300,0.375) {0{,}375};
+  \end{axis}\legenda{\voce{verde, very thick}{righe che passano}\quad\voce{grigio!60, thick}{righe fermate}\quad\voce{taglio}{banda del filtro}\quad\voce{tratt}{inviluppo}}\end{tikzpicture}}{Lo spettro del treno di impulsi e la banda del filtro. L'inviluppo si annulla a $1/\tau = \SI{400}{\kilo\hertz}$.}
+Si trovano $c_0 = \SI{1.25}{\volt}$, $c_1 = \SI{1.125}{\volt}$, $c_2 = \SI{0.796}{\volt}$, $c_3 = \SI{0.375}{\volt}$ e $c_4 = 0$.
+
+\textbf{b)} Passano le righe fino a \SI{250}{\kilo\hertz}, cioè la continua e le prime due armoniche. Unendo le righe $+n$ e $-n$
+\[
+  y(t) = \num{1.25}+\num{2.25}\cos\omega_0t+\num{1.59}\cos2\omega_0t \quad [\si{\volt}] .
+\]
+Il massimo è in $t=0$, dove i coseni valgono 1, ed è \SI{5.09}{\volt}.
+
+\textbf{c)} La terza armonica è nulla se $\sinc(3\tau/T_0) = 0$, cioè per $\tau = T_0/3 = \SI{3.33}{\micro\second}$.
+\risultati{b) $1{,}25+2{,}25\cos\omega_0t+1{,}59\cos2\omega_0t$, massimo \SI{5.09}{\volt}; c) \SI{3.33}{\micro\second}.}
+\fonte{Da ripassare: \rif{p04:sec:treno}. Tipo: domande sugli spettri degli esoneri.}
+
+% ------------------------------------------------------------------ B7
+\begin{consegna}{Sinusoide trasmessa a intervalli}
+Una sinusoide $v(t) = \cos2\pi f_1t$, di ampiezza \SI{1}{\volt}, viene accesa per un tempo $\tau$ ogni $T_0$. Il segnale entra in un passa-banda ideale centrato su $f_1$ e largo $B$.
+\figdati[0.66]{\begin{tikzpicture}\begin{axis}[righe, width=8.6cm, height=3.3cm, xmin=-27, xmax=30, ymin=-1.3, ymax=1.7, xtick={-20,20}, xticklabels={$-T_0$,$T_0$}, ytick=\empty, xlabel={$t$}, ylabel={$x(t)$}]
+  \foreach \c in {-20,0,20} {\edef\t{\noexpand\addplot[usc, thin, domain=\c-2.5:\c+2.5, samples=160] {cos(720*(x-\c))};}\t}
+  \addplot[usc, thin] coordinates {(-26,0)(-22.5,0)}; \addplot[usc, thin] coordinates {(-17.5,0)(-2.5,0)}; \addplot[usc, thin] coordinates {(2.5,0)(17.5,0)}; \addplot[usc, thin] coordinates {(22.5,0)(27,0)};
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, thin] (axis cs:17.5,1.2) -- node[above, font=\scriptsize]{$\tau$} (axis cs:22.5,1.2);\end{axis}\end{tikzpicture}}{$f_1$ & \SI{2}{\mega\hertz}\\ $T_0$ & \SI{20}{\micro\second}\\ $\tau$ & \SI{5}{\micro\second}\\ $B$ & \SI{250}{\kilo\hertz}}
+\begin{richieste}
+  \item Disegnare lo spettro del segnale intorno a $f_1$ e calcolare le righe principali.
+  \item Dire quali righe passano dal filtro.
+  \item Dire come cambia lo spettro se $\tau$ raddoppia a parità di $T_0$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il segnale è il prodotto di una sinusoide per un treno di impulsi di ampiezza 1. Moltiplicare per la sinusoide sposta lo spettro del treno intorno a $+f_1$ e a $-f_1$, dimezzandolo. Le righe intorno a $f_1$ sono quindi alla distanza $f_0 = 1/T_0 = \SI{50}{\kilo\hertz}$ e valgono
+\[
+  \frac12\,\frac{\tau}{T_0}\,\sinc\!\left(n\frac{\tau}{T_0}\right) = \num{0.125}\,\sinc\!\left(\frac n4\right)\ \si{\volt} .
+\]
+\annotata{\begin{tikzpicture}\begin{axis}[piano, axis y line=left, width=11.5cm, height=4.6cm, xmin=1680, xmax=2330, ymin=-0.035, ymax=0.165, axis x line=middle, xtick={1800,1900,2000,2100,2200}, xticklabels={1{,}8,1{,}9,2,2{,}1,2{,}2}, ytick={0.125}, yticklabels={0{,}125}, scaled ticks=false, xlabel={$f$ [MHz]}, xlabel style={at={(axis cs:2330,0)}, anchor=north}, ylabel={[V]}]
+  \addplot[tratt, domain=1700:2300, samples=140] {0.125*sin(180*(x-2000.01)/200)/(pi*(x-2000.01)/200)};
+  \addplot[riga] coordinates {(1900,0.0796)(1950,0.1125)(2000,0.125)(2050,0.1125)(2100,0.0796)}; \addplot[rigano] coordinates {(1750,-0.0225)(1800,0)(1850,0.0375)(2150,0.0375)(2200,0)(2250,-0.0225)};
+  \addplot[taglio] coordinates {(1875,0)(1875,0.148)(2125,0.148)(2125,0)};
+  \end{axis}\legenda{\voce{verde, very thick}{righe che passano}\quad\voce{grigio!60, thick}{righe fermate}\quad\voce{taglio}{banda del filtro}\quad\voce{tratt}{inviluppo}}\end{tikzpicture}}{Lo spettro intorno a $f_1$. A $-f_1$ ce n'è una copia uguale.}
+La riga centrale vale \SI{0.125}{\volt}, le due vicine \SI{0.1125}{\volt}, le seconde \SI{0.0796}{\volt}, le terze \SI{0.0375}{\volt}, e le quarte sono nulle.
+
+\textbf{b)} Il filtro lascia passare da \num{1.875} a \SI{2.125}{\mega\hertz}. Passano la riga centrale e due per lato, a \SI{\pm 50}{\kilo\hertz} e \SI{\pm 100}{\kilo\hertz}.
+
+\textbf{c)} Le righe restano alle stesse frequenze, perché dipendono da $T_0$. L'ampiezza di quella centrale raddoppia, $\num{0.25}\,\si{\volt}$, e l'inviluppo si restringe della metà, con il primo zero a $1/\tau = \SI{100}{\kilo\hertz}$ da $f_1$. Si annullano quindi le seconde righe.
+\risultati{Righe a passo \SI{50}{\kilo\hertz}, massima \SI{0.125}{\volt}; ne passano cinque.}
+\fonte{Da ripassare: \rif{p03:sec:trasformata} e \rif{p04:sec:treno}.}

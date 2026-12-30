@@ -147,7 +147,7 @@
 % ---------------------------------------------------------------- titoli
 \titleformat{\chapter}[display]
   {\normalfont\color{blu}\raggedright}
-  {\small\color{grigio}\bfseries CAPITOLO \thechapter\quad\textperiodcentered\quad\MakeUppercase{\datalezione}}
+  {\small\color{grigio}\bfseries \occhiello\ \thechapter\quad\textperiodcentered\quad\MakeUppercase{\datalezione}}
   {6pt}
   {\LARGE\bfseries}
   [\vspace{2pt}{\color{grigio}\titlerule}]
@@ -158,6 +158,13 @@
 \titlespacing*{\subsection}{0pt}{12pt}{4pt}
 
 \newcommand{\datalezione}{}
+\newcommand{\occhiello}{CAPITOLO}
+% \appendice{sottotitolo}{titolo}: apre un'appendice di esercizi
+\newcommand{\appendice}[2]{%
+  \renewcommand{\occhiello}{APPENDICE}%
+  \renewcommand{\datalezione}{#1}%
+  \chapter{#2}%
+  \markboth{Appendice \thechapter: #2}{}}
 % \lezione{data}{titolo}: apre il capitolo di una lezione
 \newcommand{\lezione}[2]{%
   \renewcommand{\datalezione}{#1}%

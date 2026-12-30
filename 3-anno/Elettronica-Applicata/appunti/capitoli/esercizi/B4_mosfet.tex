@@ -1,0 +1,169 @@
+\section{MOSFET e specchi}
+
+% ------------------------------------------------------------------ B13
+\newcommand{\cirBneg}{\begin{circuitikz}
+  \stadio{nmos}{$R_L$}{$V_{CC}$}{}{$-V_{CC}$}\draw (G) -- ++(-0.4,0) coordinate(g); \draw (g) to[R, l_=$R_4$] ++(-1.7,0) coordinate(a); \mors{a}{$V_{IN}$}
+  \draw (g) to[R, l_=$R_3$] ++(0,-1.5) node[vee]{$-V_{CC}$}; \punto{g} \usc{U}{$V_U$}
+  \ann{\node[volt, above] at (g) {\SI{-4}{\volt}}; \node[volt, left] at (U) {\SI{-2}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{2}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{NMOS con doppia alimentazione}
+Il source è collegato all'alimentazione negativa, e un partitore porta sul gate una parte dell'ingresso.
+\figdati{\cirBneg}{$V_{CC}$ & \SI{6}{\volt}\\ $R_4$ & \SI{12}{\kilo\ohm}\\ $R_3$ & \SI{4}{\kilo\ohm}\\ $R_L$ & \SI{4}{\kilo\ohm}\\ $V_t$ & \SI{1}{\volt}\\ $k$ & \SI{2}{\milli\ampere\per\volt\squared}\\ $R_{DS0}$ & \SI{75}{\ohm}}
+\begin{richieste}
+  \item Determinare $V_U$ e la zona di funzionamento con $V_{IN} = \SI{2}{\volt}$.
+  \item Nello stesso punto calcolare il guadagno per piccoli segnali $v_u/v_{in}$.
+  \item Determinare $V_U$ con $V_{IN} = \SI{6}{\volt}$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Il riferimento del transistor è il source, che sta a \SI{-6}{\volt} e non a massa. Il partitore è fra $V_{IN}$ e $-V_{CC}$, e la tensione $V_{GS}$ è quella ai capi di $R_3$:
+\[
+  V_{GS} = (V_{IN}+V_{CC})\frac{R_3}{R_3+R_4} = \frac{V_{IN}+6}{4}\ \si{\volt} .
+\]
+\annotata{\cirBneg}{Il caso a). Le tensioni sono riferite a massa, quindi $V_{GS} = -4-(-6) = \SI{2}{\volt}$.}
+\textbf{a)} $V_{GS} = \SI{2}{\volt}$. Si suppone la saturazione, $I_D = 2\cdot1^2 = \SI{2}{\milli\ampere}$, e quindi $V_U = 6-4\cdot2 = \SI{-2}{\volt}$. Verifica: $V_{DS} = -2+6 = \SI{4}{\volt} > \SI{1}{\volt}$.
+
+\textbf{b)} $g_m = 2k(V_{GS}-V_t) = \SI{4}{\milli\siemens}$. Fra gate e uscita il guadagno è $-g_mR_L = -16$, e il partitore lascia passare un quarto del segnale. Il guadagno complessivo è $-4$.
+
+\textbf{c)} $V_{GS} = \SI{3}{\volt}$ e in saturazione si avrebbero \SI{8}{\milli\ampere}, mentre il circuito ne può dare al massimo $12/4 = 3$. Il transistor è in triodo e in zona ohmica, con $R_{DS} = 1/(2\cdot2\cdot2) = \SI{125}{\ohm}$ e
+\[
+  I_D = \frac{\SI{12}{\volt}}{(4+\num{0.125}+\num{0.075})\,\si{\kilo\ohm}} = \SI{2.86}{\milli\ampere} ,
+  \qquad
+  V_U = -6+\num{0.2}\cdot\num{2.86} = \SI{-5.43}{\volt} .
+\]
+Sul canale cadono \SI{0.36}{\volt}, molto meno di $V_{GS}-V_t = \SI{2}{\volt}$, quindi l'ipotesi regge.
+\risultati{a) \SI{-2}{\volt}, saturazione; b) $-4$; c) \SI{-5.43}{\volt}, triodo.}
+\fonte{Da ripassare: \rif{l1105:sec:sourcecomune} e \rif{l1111:sec:ohmica}. Tipo: compiti d'esame con doppia alimentazione.}
+
+% ------------------------------------------------------------------ B14
+\newcommand{\cirBpm}{\begin{circuitikz}
+  \stadiop{pmos}{}{$V_{CC}$}{$R_L$}{}\draw (G) -- ++(-0.5,0) coordinate(g); \mors{g}{$V_{IN}$}\usc{D}{$V_U$}
+  \ann{\draw[tensa] (-0.65,0.15) to[bend left=25] node[midway, above left, volt]{$V_{SG}$} (-0.12,0.75); \draw[corr] (-0.35,-1.4) -- ++(0,-0.7) node[midway, left, etc]{$I_D$};}
+\end{circuitikz}}
+\begin{consegna}{Caratteristica di uno stadio con PMOS}
+\figdati{\cirBpm}{$V_{CC}$ & \SI{9}{\volt}\\ $R_L$ & \SI{2}{\kilo\ohm}\\ $|V_t|$ & \SI{1}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Determinare $V_U$ con $V_{IN} = 6$, 7 e \SI{8.5}{\volt}. Usare l'equazione completa del triodo.
+  \item Determinare per quale $V_{IN}$ il transistor passa dalla saturazione al triodo.
+  \item Disegnare $V_U(V_{IN})$ fra 0 e \SI{9}{\volt}.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Il source è a \SI{9}{\volt}, quindi $V_{SG} = 9-V_{IN}$ e $V_U = R_LI_D$. Più l'ingresso scende, più il transistor conduce.
+
+\textbf{a)} Con \SI{8.5}{\volt} si ha $V_{SG} = \SI{0.5}{\volt}$, sotto la soglia. Il transistor è spento e $V_U = 0$.
+
+Con \SI{7}{\volt} si ha $V_{SG} = \SI{2}{\volt}$, $I_D^* = \SI{1}{\milli\ampere}$, $V_U = \SI{2}{\volt}$ e $V_{SD} = \SI{7}{\volt} > \SI{1}{\volt}$. Il transistor è in saturazione.
+
+Con \SI{6}{\volt} si ha $V_{SG} = \SI{3}{\volt}$ e $I_D^* = \SI{4}{\milli\ampere}$. Risulterebbe $V_U = \SI{8}{\volt}$ e $V_{SD} = \SI{1}{\volt} < \SI{2}{\volt}$. Il transistor è in triodo e
+\[
+  \frac{9-V_{SD}}{2} = 4V_{SD}-V_{SD}^2
+  \quad\Longrightarrow\quad
+  2V_{SD}^2-9V_{SD}+9 = 0 .
+\]
+Le soluzioni sono 1,5 e \SI{3}{\volt}, e soltanto la prima è minore di \SI{2}{\volt}. Quindi $I_D = \SI{3.75}{\milli\ampere}$ e $V_U = \SI{7.5}{\volt}$.
+\annotatadue[0.36]{\cirBpm}{\begin{tikzpicture}\begin{axis}[piano, width=8.4cm, height=5.4cm, xmin=0, xmax=10, ymin=0, ymax=10, xtick={0,6,6.11,7,8,8.5}, xticklabels={0,6,,7,8\ \ ,\ \ 8{,}5}, ytick={2,7.5,9}, yticklabels={2,7{,}5,9}, xlabel={$V_{IN}$ [V]}, ylabel={$V_U$ [V]}]
+  \addplot[cars, domain=0:6.11, samples=60] {9-((8-x)+0.25-sqrt(((8-x)+0.25)^2-4.5))}; \addplot[cars, domain=6.11:8, samples=40] {2*(8-x)^2}; \addplot[cars] coordinates {(8,0)(9,0)};
+  \addplot[tratt] coordinates {(6.11,0)(6.11,7.11)}; \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(6,7.5)(7,2)(8.5,0)};
+  \node[font=\scriptsize] at (axis cs:3,6.2) {triodo}; \node[font=\scriptsize, right] at (axis cs:7.05,3.4) {saturazione}; \node[font=\scriptsize, above] at (axis cs:8.9,0.3) {spento};\end{axis}\end{tikzpicture}}{La tensione di comando del PMOS e la caratteristica dello stadio.}
+\textbf{b)} Con $x = V_{SG}-|V_t|$ il confine è $V_{SD} = x$, cioè $9-2x^2 = x$. La soluzione positiva è $x = (-1+\sqrt{73})/4 = \SI{1.89}{\volt}$, che corrisponde a $V_{IN} = 9-1-\num{1.89} = \SI{6.11}{\volt}$.
+
+\textbf{c)} Il transistor è spento sopra \SI{8}{\volt}, in saturazione fra 6,11 e \SI{8}{\volt}, in triodo sotto. Con l'ingresso a zero l'uscita è vicina all'alimentazione, quindi lo stadio inverte.
+\risultati{a) \SI{7.5}{\volt} (triodo), \SI{2}{\volt} (saturazione), 0 (spento); b) \SI{6.11}{\volt}.}
+\fonte{Da ripassare: \rif{l1111:sec:confronto}. Tipo: PMOS degli esoneri.}
+
+% ------------------------------------------------------------------ B15
+\newcommand{\cirBdeg}{\begin{circuitikz}
+  \stadio{nmos}{$R_D$}{$V_{DD}$}{$R_S$}{}\draw (G) -- ++(-0.8,0) coordinate(in) to[sV, l_=$v_{gg}$] ++(0,-1.3) to[V, l_=$V_{GG}$] ++(0,-1.2) node[ground]{}; \usc{U}{$v_U$}
+  \ann{\node[volt, left] at (U) {\SI{14}{\volt}}; \node[volt, right] at (D) {\SI{2}{\volt}}; \draw[corr] (0.35,2.1) -- ++(0,-0.7) node[midway, right, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Source comune con resistenza sul source}
+\figdati{\cirBdeg}{$V_{DD}$ & \SI{24}{\volt}\\ $V_{GG}$ & \SI{5}{\volt}\\ $R_D$ & \SI{10}{\kilo\ohm}\\ $R_S$ & \SI{2}{\kilo\ohm}\\ $V_t$ & \SI{2}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Determinare il punto di lavoro.
+  \item Calcolare il guadagno e confrontarlo con $-R_D/R_S$.
+  \item Determinare il massimo valore di $R_D$ che lascia il transistor in saturazione.
+  \item Calcolare di quanto cambia il guadagno se $r_o = \SI{100}{\kilo\ohm}$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} In saturazione, con $x = V_{GS}-V_t$ e $R_Sk = \SI{2}{\per\volt}$, la maglia d'ingresso è $2x^2+x-3 = 0$, che dà $x = (-1+5)/4 = \SI{1}{\volt}$. Quindi $I_D = \SI{1}{\milli\ampere}$, $V_S = \SI{2}{\volt}$, $V_U = 24-10 = \SI{14}{\volt}$ e $V_{DS} = \SI{12}{\volt} > \SI{1}{\volt}$. La saturazione è verificata.
+\annotatadue[0.40]{\cirBdeg}{\begin{circuitikz}
+  \draw (0,2.7) -- (-1.0,2.7) to[V, l_=$v_{gg}$] (-1.0,0) -- (3.6,0); \draw (0,2.7) to[short, -o] (0.3,2.7);
+  \draw (1.9,2.7) coordinate(d) to[I, l=$g_mv_{gs}$] (1.9,1.3) coordinate(s) to[R, l_=$R_S$] (1.9,0); \draw (d) -- (3.6,2.7) coordinate(q) to[R, l=$R_D$] (3.6,0);
+  \draw (q) to[short, *-o] ++(0.7,0) node[right]{$v_u$}; \draw (0.4,0) node[ground]{}; \draw[tensa] (1.6,1.3) to[bend left=15] node[midway, below left, volt]{$v_{gs}$} (0.4,2.6);\end{circuitikz}}{Il punto di lavoro e il modello per piccoli segnali.}
+\textbf{b)} $g_m = 2kx = \SI{2}{\milli\siemens}$. Nel modello $v_{gg} = v_{gs}+R_Sg_mv_{gs}$, quindi
+\[
+  A_v = -\frac{g_mR_D}{1+g_mR_S} = -\frac{20}{5} = -4 .
+\]
+L'approssimazione $-R_D/R_S = -5$ sbaglia del 25\,\%, perché $g_mR_S = 4$ non è molto maggiore di 1.
+
+\textbf{c)} La corrente non dipende da $R_D$ finché il transistor resta in saturazione. Il limite è $V_{DS} = x$, cioè $24-R_DI_D-2 = 1$, da cui $R_D = \SI{21}{\kilo\ohm}$.
+
+\textbf{d)} Con la formula esatta
+\[
+  A_v = -\frac{g_mr_oR_D}{R_D+R_S+r_o+g_mr_oR_S} = -\frac{200\cdot10}{10+2+100+400} = -\num{3.91} ,
+\]
+quindi il modulo scende del 2\,\%. La formula semplificata vista a lezione darebbe $-4\cdot100/112 = -\num{3.57}$ e sopravvaluta l'effetto.
+\risultati{a) \SI{1}{\milli\ampere}, $V_{DS} = \SI{12}{\volt}$; b) $-4$; c) \SI{21}{\kilo\ohm}; d) $-\num{3.91}$.}
+\fonte{Da ripassare: \rif{l1126:sec:degenerato}.}
+
+% ------------------------------------------------------------------ B16
+\newcommand{\cirBspe}{\begin{circuitikz}
+  \draw (0,0) node[nmos, xscale=-1](A){}; \draw (3.0,0) node[nmos](B){}; \draw (A.gate) -- (B.gate); \coordinate(g) at ($(A.gate)+(0.35,0)$); \draw (g) |- (A.drain); \punto{g}\punto{A.drain}
+  \sotto{A.source}{}{}\sotto{B.source}{}{}\draw (A.drain) -- ++(0,0.3) to[R, l=$R$] ++(0,1.4) node[vcc]{$V_{DD}$}; \draw (B.drain) -- ++(0,0.3) to[R, l_=$R_L$] ++(0,1.4) node[vcc]{$V_{DD}$}; \draw (B.drain) to[short, *-o] ++(0.7,0) node[right]{$V_o$};
+  \node[left] at (-0.15,0) {$T_1$}; \node[right] at (3.15,0) {$T_2$};
+  \ann{\draw[corr] (0.35,2.2) -- ++(0,-0.7) node[midway, right, etc]{$I_0$}; \draw[corr] (2.65,2.2) -- ++(0,-0.7) node[midway, left, etc]{$I_L$}; \node[volt, below] at (1.5,-0.02) {\SI{3}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Progetto di uno specchio di corrente}
+Lo specchio deve far scorrere in $R_L$ una corrente di \SI{4}{\milli\ampere}. I due transistor sono uguali.
+\figdati{\cirBspe}{$V_{DD}$ & \SI{10}{\volt}\\ $V_t$ & \SI{1}{\volt}\\ $k_1 = k_2$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Dimensionare $R$.
+  \item Determinare il massimo valore di $R_L$ per cui la corrente è quella voluta.
+  \item Ripetere il punto b) se $T_2$ ha $k_2 = 2k_1$, e dire quanto vale la corrente.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} $T_1$ ha gate e drain uniti, quindi è in saturazione. Per portare \SI{4}{\milli\ampere} gli serve $V_{GS} = V_t+\sqrt{I_0/k_1} = 1+2 = \SI{3}{\volt}$. Il resto dell'alimentazione cade su $R$:
+\[
+  R = \frac{V_{DD}-V_{GS}}{I_0} = \frac{\SI{7}{\volt}}{\SI{4}{\milli\ampere}} = \SI{1.75}{\kilo\ohm} .
+\]
+\annotatadue[0.52]{\cirBspe}{\begin{tikzpicture}\begin{axis}[piano, width=6.6cm, height=4.6cm, xmin=0, xmax=5.6, ymin=0, ymax=6, xtick={2,5}, xticklabels={2,5}, ytick={4}, xlabel={$R_L$ [k$\Omega$]}, ylabel={$I_L$ [mA]}]
+  \addplot[cars] coordinates {(0,4)(2,4)}; \addplot[cars, domain=2:5.2, samples=40] {(10-((4*x+1)-sqrt((4*x+1)^2-40*x))/(2*x))/x}; \addplot[tratt] coordinates {(2,0)(2,4)};\node[font=\scriptsize, above] at (axis cs:1,4) {saturazione}; \node[font=\scriptsize, right] at (axis cs:3.0,3.4) {triodo};\end{axis}\end{tikzpicture}}{La stessa $V_{GS}$ comanda i due transistor. A destra la corrente copiata, che è costante solo finché $T_2$ è in saturazione.}
+\textbf{b)} $T_2$ ha la stessa $V_{GS}$ e porta la stessa corrente finché $V_{DS2} \ge V_{GS}-V_t = \SI{2}{\volt}$. Quindi $10-4R_L \ge 2$, cioè $R_L \le \SI{2}{\kilo\ohm}$.
+
+\textbf{c)} La corrente raddoppia, \SI{8}{\milli\ampere}. La condizione è $10-8R_L \ge 2$ e il massimo scende a \SI{1}{\kilo\ohm}.
+\risultati{a) \SI{1.75}{\kilo\ohm}; b) \SI{2}{\kilo\ohm}; c) \SI{8}{\milli\ampere} e \SI{1}{\kilo\ohm}.}
+\fonte{Da ripassare: \rif{l1118:sec:specchio}.}
+
+% ------------------------------------------------------------------ B17
+\newcommand{\cirBdif}{\begin{circuitikz}[scale=0.92, transform shape]
+  \draw (0,0) node[nmos](A){}; \draw (3.8,0) node[nmos, xscale=-1](B){};
+  \draw (A.drain) -- ++(0,0.2) to[R, l=$R_D$] ++(0,1.4) node[vcc]{$V_{DD}$}; \draw (B.drain) -- ++(0,0.2) to[R, l_=$R_D$] ++(0,1.4) node[vcc]{$V_{DD}$};
+  \draw (A.source) -- ++(0,-0.2) coordinate(a) -- (a -| B.source) -- (B.source); \coordinate(s) at ($(a)!0.5!(a -| B.source)$); \draw (s) to[I, l=$I_Q$] ++(0,-1.4) node[vee]{$-V_{SS}$}; \punto{s}
+  \mors{A.gate}{$V_{G1}$} \draw (B.gate) to[short, -o] ++(0.3,0) node[right]{$V_{G2}$};
+  \draw (A.drain) to[short, *-o] ++(0.6,0) node[right]{$V_{D1}$}; \draw (B.drain) to[short, *-o] ++(-0.6,0) node[left]{$V_{D2}$}; \node[right] at (0.1,0) {$T_1$}; \node[left] at (3.7,0) {$T_2$};
+  \ann{\node[volt, left] at (A.drain) {\SI{7}{\volt}}; \node[volt, right] at (B.drain) {\SI{7}{\volt}}; \node[volt, above] at (s) {\SI{-2}{\volt}}; \draw[corr] (0.35,1.95) -- ++(0,-0.6) node[midway, right, etc]{\SI{1}{\milli\ampere}}; \draw[corr] (3.45,1.95) -- ++(0,-0.6) node[midway, left, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Cella differenziale}
+I due transistor sono uguali e il generatore $I_Q$ è ideale.
+\figdati[0.68]{\cirBdif}{$V_{DD}$ & \SI{12}{\volt}\\ $R_D$ & \SI{5}{\kilo\ohm}\\ $I_Q$ & \SI{2}{\milli\ampere}\\ $V_t$ & \SI{1}{\volt}\\ $k$ & \SI{1}{\milli\ampere\per\volt\squared}}
+\begin{richieste}
+  \item Determinare il punto di lavoro con entrambi i gate a massa.
+  \item Calcolare il guadagno differenziale e $v_{D2}-v_{D1}$ per $v_{G1} = -v_{G2} = \SI{10}{\milli\volt}$.
+  \item Determinare la differenza $V_{G1}-V_{G2}$ che porta tutta la corrente in $T_1$, e le tensioni dei drain in quel caso.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Per simmetria ogni transistor porta \SI{1}{\milli\ampere}. Quindi $V_{GS} = 1+1 = \SI{2}{\volt}$, i source sono a \SI{-2}{\volt} e i drain a $12-5 = \SI{7}{\volt}$. Verifica: $V_{DS} = \SI{9}{\volt} > \SI{1}{\volt}$.
+\annotata{\cirBdif}{Il punto di lavoro con i due gate a massa. La corrente si divide a metà.}
+\textbf{b)} $g_m = 2k(V_{GS}-V_t) = \SI{2}{\milli\siemens}$. Con un segnale differenziale i source restano fermi e ogni metà è un source comune con metà del segnale. Fra i due drain
+\[
+  A_d = \frac{v_{D2}-v_{D1}}{v_{G1}-v_{G2}} = g_mR_D = 10 ,
+  \qquad
+  v_{D2}-v_{D1} = 10\cdot\SI{20}{\milli\volt} = \SI{0.2}{\volt} .
+\]
+\textbf{c)} $T_2$ si spegne quando $V_{GS2} = V_t$, mentre $T_1$ porta \SI{2}{\milli\ampere} con $V_{GS1}-V_t = \sqrt2 = \SI{1.41}{\volt}$. I source sono in comune, quindi $V_{G1}-V_{G2} = V_{GS1}-V_{GS2} = \SI{1.41}{\volt}$. Oltre questo valore la corrente non cambia più. I drain sono a $V_{D1} = 12-10 = \SI{2}{\volt}$ e $V_{D2} = \SI{12}{\volt}$.
+\risultati{a) \SI{1}{\milli\ampere} e \SI{7}{\volt}; b) $A_d = 10$, \SI{0.2}{\volt}; c) \SI{1.41}{\volt}, 2 e \SI{12}{\volt}.}
+\fonte{Da ripassare: \rif{l1130:sec:cella} e \rif{l1130:sec:piccoli}.}

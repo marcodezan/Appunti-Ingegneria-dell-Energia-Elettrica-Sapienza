@@ -1,0 +1,370 @@
+\section{L'amplificatore operazionale}
+
+% ------------------------------------------------------------------ invertente
+\newcommand{\cirInv}{\begin{circuitikz}
+  \opinv{R, l_=$R_1$}{R, l=$R_2$}{$V_1$}{$V_o$}
+  \ann{\node[volt, anchor=north west] at (n) {\SI{0}{\volt}};
+    \draw[corr] ($(n)+(-1.9,0.3)$) -- ++(0.65,0) node[midway, above, etc]{\SI{2}{\milli\ampere}};
+    \draw[corr] ($(f)+(0.15,-0.25)$) -- ++(0.7,0) node[midway, below, etc]{\SI{2}{\milli\ampere}};
+    \node[volt, below] at ($(o)+(0.5,-0.12)$) {\SI{-6}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Amplificatore invertente}
+Il circuito in figura è realizzato con un operazionale ideale.
+\figdati{\cirInv}{$V_1$ & \SI{2}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{3}{\kilo\ohm}}
+\richiesta Determinare la tensione d'uscita $V_o$.
+\end{consegna}
+\svolgimento
+La retroazione arriva all'ingresso $-$, quindi è negativa e i due ingressi stanno alla stessa tensione. L'ingresso $+$ è a massa, perciò anche il nodo $-$ è a \SI{0}{\volt} (massa virtuale).
+\annotata{\cirInv}{La corrente fissata da $V_1$ e $R_1$ non può entrare nell'operazionale e prosegue in $R_2$.}
+La tensione $V_1$ si trova tutta su $R_1$ e la corrente che ne risulta attraversa anche $R_2$,
+\[
+  I_1 = \frac{V_1}{R_1} = \frac{\SI{2}{\volt}}{\SI{1}{\kilo\ohm}} = \SI{2}{\milli\ampere} = I_2 ,
+  \qquad
+  V_o = 0 - R_2 I_2 = -\SI{3}{\kilo\ohm}\cdot\SI{2}{\milli\ampere} = \SI{-6}{\volt} .
+\]
+\risultati{$V_o = \SI{-6}{\volt}$, guadagno $-R_2/R_1 = -3$.}
+\fonte{Dalla \rif{p01:sec:invertente}.}
+
+% ------------------------------------------------------------------ sommatore
+\newcommand{\cirSomma}{\begin{circuitikz}
+  \opbase\retro{R, l=$R_2$}
+  \draw (f) to[R, l_=$R_1$] ++(-3.4,0) coordinate(ina); \draw (ina) -- ++(0,-0.6) coordinate(inb); \gen{inb}{$V_{IN}$} \punto{f}
+  \draw (n) to[R, l_=$R_3$] ++(-1.9,0) coordinate(inc); \gen{inc}{$V_3$}
+  \draw (p) -- ++(0,-0.6) node[ground]{};
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, anchor=north west] at (n) {\SI{0}{\volt}};
+    \draw[corr] ($(f)+(-1.05,0.25)$) -- ++(0.7,0) node[midway, above, etc]{$I_1$};
+    \draw[corr] ($(n)+(-0.75,0.25)$) -- ++(0.6,0) node[midway, above, etc]{$I_3$};
+    \draw[corr] ($(f)+(0.15,-0.25)$) -- ++(0.7,0) node[midway, below, etc]{$I_1+I_3$};}
+\end{circuitikz}}
+\begin{consegna}{Sommatore}
+Due generatori sono collegati allo stesso ingresso di un operazionale ideale.
+\figdati{\cirSomma}{$V_{IN}$ & \SI{2}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{3}{\kilo\ohm}}
+\begin{richieste}
+  \item Determinare $V_o$ con $V_3 = \SI{1}{\volt}$ e $R_3 = \SI{1}{\kilo\ohm}$.
+  \item Determinare $V_o$ con $V_3 = \SI{-1}{\volt}$ e $R_3 = \SI{1}{\kilo\ohm}$.
+  \item Ripetere il punto b) con $R_3 = \SI{500}{\ohm}$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Il nodo $-$ è a massa virtuale, quindi ciascun generatore vi manda la propria corrente senza risentire dell'altro.
+\annotata{\cirSomma}{Le due correnti si sommano nel nodo $-$ e proseguono insieme in $R_2$.}
+In ogni caso $I_1 = V_{IN}/R_1 = \SI{2}{\milli\ampere}$, $I_3 = V_3/R_3$ e $V_o = -R_2(I_1+I_3)$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+   & $I_3$ & corrente in $R_2$ & $V_o$ \\ \midrule
+  a) & \SI{1}{\milli\ampere} & \SI{3}{\milli\ampere} & \SI{-9}{\volt} \\
+  b) & \SI{-1}{\milli\ampere} & \SI{1}{\milli\ampere} & \SI{-3}{\volt} \\
+  c) & \SI{-2}{\milli\ampere} & 0 & \SI{0}{\volt} \\ \bottomrule
+\end{tabular}
+\end{center}
+Nell'ultimo caso la corrente di $V_3$ compensa esattamente quella di $V_{IN}$, e in $R_2$ non ne passa.
+\risultati{a) \SI{-9}{\volt}; b) \SI{-3}{\volt}; c) \SI{0}{\volt}.}
+\fonte{Dalla \rif{p01:sec:invertente}.}
+
+% ------------------------------------------------------------------ integratore
+\newcommand{\cirInt}{\begin{circuitikz}
+  \opinv{R, l_=$R_1$}{C, l=$C$}{$V_1$}{$V_o$}
+  \ann{\node[volt, anchor=north west] at (n) {\SI{0}{\volt}};
+    \draw[corr] ($(n)+(-1.9,0.3)$) -- ++(0.65,0) node[midway, above, etc]{\SI{1}{\milli\ampere}};
+    \draw[corr] ($(f)+(0.15,-0.25)$) -- ++(0.7,0) node[midway, below, etc]{\SI{1}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Integratore}
+All'istante $t=0$ il condensatore è scarico e il generatore $V_1$ è costante. L'operazionale è ideale.
+\figdati{\cirInt}{$V_1$ & \SI{5}{\volt}\\ $R_1$ & \SI{5}{\kilo\ohm}\\ $C$ & \SI{1}{\micro\farad}}
+\richiesta Determinare la corrente in $R_1$ e disegnare $V_o(t)$, indicandone la pendenza.
+\end{consegna}
+\svolgimento
+Per la massa virtuale la corrente in $R_1$ è costante, e carica il condensatore con velocità costante.
+\annotatadue{\cirInt}{\begin{tikzpicture}\begin{axis}[piano, width=5.6cm, height=4.2cm, xmin=0, xmax=5.6, ymin=-5.4, ymax=0.9, axis x line=middle, xtick={1,2,3,4,5}, ytick={-5,-4,-3,-2,-1}, xlabel={$t$ [ms]}, ylabel={$V_o$ [V]}, xlabel style={at={(axis cs:5.6,0)}, anchor=south, yshift=8pt}, xticklabel style={anchor=south}]
+  \addplot[usc] coordinates {(0,0)(5,-5)};
+  \addplot[tratt] coordinates {(3,0)(3,-3)(0,-3)};
+  \end{axis}\end{tikzpicture}}{L'integratore con un ingresso costante. A destra la rampa d'uscita, che perde un volt ogni millisecondo.}
+\[
+  I_1 = \frac{V_1}{R_1} = \frac{\SI{5}{\volt}}{\SI{5}{\kilo\ohm}} = \SI{1}{\milli\ampere} ,
+  \qquad
+  \frac{\mathrm{d}V_o}{\mathrm{d}t} = -\frac{I_1}{C} = -\frac{\SI{1}{\milli\ampere}}{\SI{1}{\micro\farad}} = \SI{-1}{\volt\per\milli\second} .
+\]
+Poiché il condensatore parte scarico, $V_o(t) = -(\SI{1}{\volt\per\milli\second})\,t$. La rampa continua finché l'operazionale non arriva al proprio livello minimo.
+\risultati{$I_1 = \SI{1}{\milli\ampere}$, rampa discendente di \SI{1}{\volt\per\milli\second}.}
+\fonte{Dalla \rif{p01:sec:integratore}.}
+
+% ------------------------------------------------------------------ non invertente
+\newcommand{\cirNoninv}{\begin{circuitikz}
+  \opbasep \draw (n) -- ++(0,-1.0) coordinate(b); \draw (b) to[R, l_=$R_1$] ++(0,-1.4) node[ground]{};
+  \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o}
+  \draw (p) -- ++(-0.9,0) coordinate(in); \gen{in}{$V_1$}
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, left] at (b) {\SI{2}{\volt}}; \node[volt, above] at (p) {\SI{2}{\volt}};
+    \draw[corr] ($(b)+(0.3,-0.75)$) -- ++(0,-0.6) node[midway, right, etc]{\SI{2}{\milli\ampere}};
+    \draw[corr] ($(b)+(1.15,-0.25)$) -- ++(-0.7,0) node[midway, below, etc]{\SI{2}{\milli\ampere}};
+    \node[volt, above] at ($(o)+(0.4,0)$) {\SI{10}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Amplificatore non invertente}
+L'operazionale in figura è ideale.
+\figdati{\cirNoninv}{$V_1$ & \SI{2}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{4}{\kilo\ohm}}
+\richiesta Determinare la tensione d'uscita $V_o$.
+\end{consegna}
+\svolgimento
+La retroazione è negativa, quindi $V^- = V^+ = V_1$.
+\annotata{\cirNoninv}{Il nodo $-$ copia $V_1$. La corrente in $R_1$ arriva tutta da $R_2$.}
+Su $R_1$ ci sono \SI{2}{\volt}, e la corrente che vi scorre può arrivare soltanto dall'uscita attraverso $R_2$:
+\[
+  I = \frac{V_1}{R_1} = \SI{2}{\milli\ampere} ,
+  \qquad
+  V_o = V_1 + R_2 I = \SI{2}{\volt} + \SI{4}{\kilo\ohm}\cdot\SI{2}{\milli\ampere} = \SI{10}{\volt} .
+\]
+Lo stesso si ottiene dal guadagno $1+R_2/R_1 = 5$.
+\risultati{$V_o = \SI{10}{\volt}$.}
+\fonte{Dalla \rif{p01:sec:noninv}.}
+
+% ------------------------------------------------------------------ rete lineare
+\newcommand{\cirRete}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[V, l=$V_2$, invert] (0,1.7) coordinate(m) to[V, l=$V_1$, invert] (0,3.4) coordinate(t);
+  \draw (t) -- (2.4,3.4) to[R, l_=$R_1$] (2.4,1.7) coordinate(N) to[R, l_=$R_2$] (2.4,0) -- (b);
+  \draw (m) -- ++(-1.1,0) node[ground]{};
+  \draw (N) to[R, l=$R_3$] ++(2.1,0) coordinate(x) to[R, l=$R_4$] ++(0,-1.5) node[ground]{};
+  \punto{m}\punto{N}
+  \ann{\node[volt, above] at (t) {\SI{6}{\volt}}; \node[volt, below] at (b) {\SI{-4}{\volt}};
+    \node[volt, left] at (N) {$N$: \SI{0.9}{\volt}}; \node[volt, above right] at (x) {\SI{10}{\milli\volt}};
+    \draw[corr] ($(N)+(0.25,-0.5)$) -- ++(0,-0.7) node[midway, right, etc]{\SI{245}{\micro\ampere}};
+    \draw[corr] ($(x)+(0.85,-0.4)$) -- ++(0,-0.7) node[midway, right, etc]{\SI{10}{\micro\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Rete lineare con due generatori}
+Nel circuito in figura il punto fra i due generatori è a massa.
+\figdati{\cirRete}{$V_1$ & \SI{6}{\volt}\\ $V_2$ & \SI{4}{\volt}\\ $R_1$ & \SI{20}{\kilo\ohm}\\ $R_2$ & \SI{20}{\kilo\ohm}\\ $R_3$ & \SI{89}{\kilo\ohm}\\ $R_4$ & \SI{1}{\kilo\ohm}}
+\richiesta Determinare la corrente in $R_2$ e la tensione ai capi di $R_4$.
+\end{consegna}
+\svolgimento
+Con la massa fra i generatori, il capo alto di $R_1$ è a \SI{+6}{\volt} e quello basso di $R_2$ a \SI{-4}{\volt}. Al nodo comune $N$ arrivano tre rami, quindi si trova prima la sua tensione. Ogni generatore con la resistenza in serie si trasforma in un generatore di corrente con la stessa resistenza in parallelo.
+\annotatadue[0.55]{\cirRete}{\begin{circuitikz}
+  \draw (0,0) to[I, l=$I_S$] (0,2) -- (1.9,2) coordinate(N) to[R, l=$R_P$] (1.9,0) -- (0,0);
+  \node[volt, above] at (N) {\SI{0.9}{\volt}}; \node[etc, left] at (-0.45,0.4) {\SI{100}{\micro\ampere}}; \node[volt, right] at (2.1,0.4) {\SI{9}{\kilo\ohm}};
+\end{circuitikz}}{Il circuito con le tensioni dei nodi e, a destra, la rete ridotta a un generatore e a una resistenza.}
+\[
+  I_S = \frac{V_1}{R_1}-\frac{V_2}{R_2} = (300-200)\,\si{\micro\ampere} = \SI{100}{\micro\ampere} ,
+  \qquad
+  R_P = \SI{20}{\kilo\ohm}\pll\SI{20}{\kilo\ohm}\pll\SI{90}{\kilo\ohm} = \SI{9}{\kilo\ohm} ,
+\]
+dove \SI{90}{\kilo\ohm} è la serie $R_3+R_4$. Il nodo $N$ si trova quindi a $V_N = R_P I_S = \SI{0.9}{\volt}$. Tornando al circuito di partenza,
+\[
+  I_{R_2} = \frac{V_N-(-V_2)}{R_2} = \frac{\SI{4.9}{\volt}}{\SI{20}{\kilo\ohm}} = \SI{245}{\micro\ampere} ,
+  \qquad
+  V_{R_4} = V_N\,\frac{R_4}{R_3+R_4} = \SI{0.9}{\volt}\cdot\frac{1}{90} = \SI{10}{\milli\volt} .
+\]
+Verifica al nodo: da $R_1$ arrivano $(6-\num{0.9})\,\si{\volt}/\SI{20}{\kilo\ohm} = \SI{255}{\micro\ampere}$, che sono i 245 di $R_2$ più i 10 che vanno in $R_3$.
+\risultati{$I_{R_2} = \SI{245}{\micro\ampere}$, $V_{R_4} = \SI{10}{\milli\volt}$.}
+\fonte{Esercizio assegnato per casa, \rif{p01:sec:differenziale}.}
+
+% ------------------------------------------------------------------ rete a T
+\newcommand{\cirT}{\begin{circuitikz}
+  \opbase \coordinate(x) at ($(f)+(2.1,0)$); \coordinate(y) at ($(x)+(2.0,0)$);
+  \draw (n) -- (f) to[R, l_=$R_2$] (x) to[R, l_=$R_4$] (y) -- (y |- o) coordinate(oo) -- (o);
+  \draw (x) to[R, l=$R_3$] ++(0,1.5) node[ground, yscale=-1]{};
+  \draw (n) to[R, l_=$R_1$] ++(-1.9,0) coordinate(in); \gen{in}{$V_1$}
+  \draw (p) -- ++(0,-0.6) node[ground]{};
+  \draw (oo) to[short, *-o] ++(0.6,0) node[right]{$V_o$}; \punto{n}\punto{x}
+  \ann{\node[volt, anchor=north west] at (n) {\SI{0}{\volt}}; \node[volt, above left] at (x) {$V_X$};
+    \draw[corr] ($(f)+(0.7,0.32)$) -- ++(0.7,0) node[midway, above, etc]{$I_1$};
+    \draw[corr] ($(x)+(0.3,1.1)$) -- ++(0,-0.7) node[midway, right, etc]{$I_3$};
+    \draw[corr] ($(x)+(0.75,0.32)$) -- ++(0.7,0) node[midway, above, etc]{$I_1+I_3$};}
+\end{circuitikz}}
+\begin{consegna}{Rete a T in retroazione}
+La resistenza di retroazione di un invertente è sostituita da tre resistenze collegate a T.
+\figdati[0.70]{\cirT}{$R_1$ & \SI{10}{\mega\ohm}\\ $R_2$ & \SI{10}{\mega\ohm}\\ $R_3$ & \SI{10}{\kilo\ohm}\\ $R_4$ & \SI{100}{\kilo\ohm}}
+\richiesta Determinare il guadagno $V_o/V_1$.
+\end{consegna}
+\svolgimento
+Si segue la corrente dalla sorgente all'uscita, un nodo alla volta. Il nodo $-$ è a massa virtuale.
+\annotata{\cirT}{Le correnti nella rete a T. Con $V_1>0$ il nodo $X$ è negativo e $R_3$ gli manda corrente da massa.}
+In $R_2$ passa la stessa corrente di $R_1$, $I_1 = V_1/R_1$, quindi il nodo centrale è a
+\[
+  V_X = -R_2 I_1 = -\frac{R_2}{R_1}V_1 = -V_1 .
+\]
+Attraverso $R_3$ arriva da massa $I_3 = -V_X/R_3 = V_1/R_3$, e le due correnti proseguono insieme in $R_4$:
+\[
+  V_o = V_X - R_4(I_1+I_3) = -V_1 - \SI{100}{\kilo\ohm}\left(\frac{1}{\SI{10}{\mega\ohm}}+\frac{1}{\SI{10}{\kilo\ohm}}\right)V_1 = -(1+\num{0.01}+10)\,V_1 .
+\]
+Il guadagno è $-11$, mentre il generatore continua a vedere una resistenza d'ingresso di \SI{10}{\mega\ohm}. Un invertente semplice con la stessa $R_1$ avrebbe bisogno di \SI{110}{\mega\ohm} in retroazione.
+\risultati{$V_o/V_1 \simeq -11$.}
+\fonte{Dalla \rif{p01:sec:retet}.}
+
+% ------------------------------------------------------------------ saturazione
+\section{Saturazione e comparatori}
+\newcommand{\cirNoninvsat}{\begin{circuitikz}
+  \opbasep \draw (n) -- ++(0,-1.0) coordinate(b); \draw (b) to[R, l_=$R_1$] ++(0,-1.4) node[ground]{};
+  \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o}
+  \draw (p) -- ++(-0.9,0) coordinate(in); \gen{in}{$V_{IN}$}
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, left] at (b) {$V_o/3$};}
+\end{circuitikz}}
+\begin{consegna}{Non invertente che satura}
+L'uscita dell'operazionale può variare soltanto fra un livello basso $V_L$ e un livello alto $V_H$.
+\figdati{\cirNoninvsat}{$R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{2}{\kilo\ohm}}
+\richiesta Disegnare la caratteristica $V_o(V_{IN})$ e dire per quali valori di $V_{IN}$ il circuito amplifica.
+\end{consegna}
+\svolgimento
+Finché l'uscita non tocca uno dei due livelli la retroazione tiene $V^- = V^+$ e il guadagno è $1+R_2/R_1 = 3$.
+\annotatadue{\cirNoninvsat}{\begin{tikzpicture}\begin{axis}[piano, axis lines=middle, width=6cm, height=4.6cm, xmin=-6, xmax=6.4, ymin=-12.5, ymax=13, xtick={-3.333,3.333}, xticklabels={$V_L/3$,$V_H/3$}, ytick={-10,10}, yticklabels={$V_L$,$V_H$}, xlabel={$V_{IN}$}, ylabel={$V_o$}, xlabel style={at={(axis cs:6.4,0)}, anchor=south, yshift=8pt}, ylabel style={at={(axis cs:0,13)}, anchor=west, yshift=4pt}, xticklabel style={fill=white, inner sep=1pt, yshift=-2pt}]
+  \addplot[usc] coordinates {(-5.8,-10)(-3.333,-10)(3.333,10)(5.8,10)};
+  \addplot[tratt] coordinates {(3.333,0)(3.333,10)(0,10)}; \addplot[tratt] coordinates {(-3.333,0)(-3.333,-10)(0,-10)};
+  \end{axis}\end{tikzpicture}}{A sinistra il partitore che riporta un terzo dell'uscita sull'ingresso $-$, a destra la caratteristica.}
+L'uscita arriva a $V_H$ quando $3V_{IN} = V_H$ e a $V_L$ quando $3V_{IN} = V_L$. Fuori da questi limiti resta ferma sul livello raggiunto, i due ingressi non sono più uguali e il circuito non amplifica. Con $V_H = -V_L = \SI{10}{\volt}$, per esempio, i limiti sono \SI{\pm 3.33}{\volt}.
+\risultati{Guadagno 3 per $V_L/3 < V_{IN} < V_H/3$; fuori, $V_o = V_L$ oppure $V_o = V_H$.}
+\fonte{Dalla \rif{p02:sec:reale}. Il valore numerico finale è un'aggiunta del redattore.}
+
+% ------------------------------------------------------------------ comparatore invertente
+\newcommand{\cirCompinv}{\begin{circuitikz}
+  \opbase \draw (p) -- ++(0,-1.0) coordinate(b); \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o}
+  \draw (b) -- ++(-0.1,0) to[R, l_=$R_1$] ++(-1.7,0) coordinate(r); \draw (r) to[V, l_=$V_{RIF}$] ++(0,-1.4) node[ground]{};
+  \draw (n) -- ++(-3.3,0) coordinate(in); \draw (in) -- ++(0,-0.9) coordinate(inb); \gen{inb}{$V_{IN}$}
+  \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, below] at ($(b)+(0,-0.3)$) {$V^+$: soglia attiva};}
+\end{circuitikz}}
+\newcommand{\cicloinv}[4]{\begin{tikzpicture}\begin{axis}[piano, axis lines=middle, width=5.9cm, height=4.3cm, xmin=-1.6, xmax=5.6, ymin=-12.5, ymax=13.5, xtick={#1,#2}, xticklabels={#3,#4}, ytick={-10,10}, yticklabel style={anchor=south east}, xlabel={$V_{IN}$ [V]}, ylabel={$V_o$ [V]}, xlabel style={at={(axis cs:5.6,0)}, anchor=south, yshift=8pt}, ylabel style={at={(axis cs:0,13.5)}, anchor=west, yshift=3pt}, xticklabel style={fill=white, inner sep=1pt, yshift=-2pt}]
+  \addplot[usc] coordinates {(-1.4,10)(#2,10)(#2,-10)(5.2,-10)}; \addplot[usc] coordinates {(#1,-10)(#1,10)};
+  \draw[corr, black, thin] (axis cs:#2,5) -- (axis cs:#2,1.6); \draw[corr, black, thin] (axis cs:#1,-6) -- (axis cs:#1,-2.6);
+  \end{axis}\end{tikzpicture}}
+\begin{consegna}{Comparatore invertente con isteresi}
+Nel comparatore in figura l'uscita vale $V_H$ oppure $V_L$.
+\figdati{\cirCompinv}{$V_{RIF}$ & \SI{2}{\volt}\\ $V_H$ & \SI{10}{\volt}\\ $V_L$ & \SI{-10}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{9}{\kilo\ohm}}
+\begin{richieste}
+  \item Determinare le due soglie $V_{HL}$ e $V_{LH}$ e disegnare il ciclo di isteresi.
+  \item Ripetere il calcolo delle soglie con $V_L = 0$, $R_1 = \SI{2}{\kilo\ohm}$, $R_2 = \SI{8}{\kilo\ohm}$.
+  \item Ripeterlo con i dati iniziali e $V_{RIF} = 0$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+La retroazione arriva all'ingresso $+$, quindi è positiva e l'uscita sta sempre su uno dei due livelli. Lo scatto avviene quando $V_{IN}$ raggiunge $V^+$, che dipende dallo stato dell'uscita.
+\annotatadue[0.57]{\cirCompinv}{\cicloinv{0.8}{2.8}{0{,}8}{2{,}8}}{Il partitore riporta sull'ingresso $+$ una parte dell'uscita. A destra il ciclo del caso a), con i versi di percorrenza.}
+Per sovrapposizione
+\[
+  V^+ = V_o\,\frac{R_1}{R_1+R_2} + V_{RIF}\,\frac{R_2}{R_1+R_2} .
+\]
+Con l'uscita alta si ha la soglia superiore $V_{HL}$, con l'uscita bassa quella inferiore $V_{LH}$.
+\begin{align*}
+  \text{a)}\quad V_{HL} &= 10\cdot\num{0.1}+2\cdot\num{0.9} = \SI{2.8}{\volt} , & V_{LH} &= -10\cdot\num{0.1}+2\cdot\num{0.9} = \SI{0.8}{\volt} ; \\
+  \text{b)}\quad V_{HL} &= 10\cdot\num{0.2}+2\cdot\num{0.8} = \SI{3.6}{\volt} , & V_{LH} &= 0+2\cdot\num{0.8} = \SI{1.6}{\volt} ; \\
+  \text{c)}\quad V_{HL} &= 10\cdot\num{0.1} = \SI{1}{\volt} , & V_{LH} &= \SI{-1}{\volt} .
+\end{align*}
+Verifica: la distanza fra le soglie deve essere $(V_H-V_L)R_1/(R_1+R_2)$, cioè \SI{2}{\volt} in tutti e tre i casi.
+\risultati{a) 2,8 e \SI{0.8}{\volt}; b) 3,6 e \SI{1.6}{\volt}; c) \SI{\pm 1}{\volt}.}
+\fonte{Dalle sezioni~\ref{p02:sec:ciclo} e~\ref{p02:sec:esempiinv}, p.~\pageref{p02:sec:ciclo}.}
+
+% ------------------------------------------------------------------ comparatore non invertente
+\newcommand{\cirCompnon}{\begin{circuitikz}
+  \opbasep \draw (p) -- ++(0,0.8) coordinate(b); \draw (b) to[R, l=$R_2$] (b -| o) -- (o); \punto{b}\punto{o}
+  \draw (b) -- ++(-0.1,0) to[R, l_=$R_1$] ++(-1.7,0) coordinate(in); \gen{in}{$V_{IN}$}
+  \draw (n) -- ++(0,-0.5) node[ground]{}; \draw (o) to[short, -o] ++(0.7,0) node[right]{$V_o$};
+  \ann{\node[volt, above] at (b) {$V^+$}; \node[volt, left] at (n) {\SI{0}{\volt}};}
+\end{circuitikz}}
+\newcommand{\triang}{\addplot[segn] coordinates {(0,0)(1,2.6)(3,-2.6)(5,2.6)(6,0)};}
+\begin{consegna}{Comparatore non invertente con ingresso triangolare}
+L'ingresso è un'onda triangolare simmetrica di ampiezza maggiore delle soglie. All'inizio $V_{IN} = 0$ e l'uscita è bassa.
+\figdati{\cirCompnon}{$V_H$ & \SI{10}{\volt}\\ $V_L$ & \SI{-10}{\volt}\\ $R_1$ & \SI{1}{\kilo\ohm}\\ $R_2$ & \SI{9}{\kilo\ohm}}
+\richiesta Determinare le soglie e disegnare $V_o(t)$ e $V^+(t)$ insieme all'ingresso.
+\end{consegna}
+\svolgimento
+Il riferimento sull'ingresso $-$ è la massa, quindi l'uscita scatta quando $V^+$ passa per lo zero. Per sovrapposizione
+\[
+  V^+ = \frac{9}{10}V_{IN} + \frac{1}{10}V_o = 0
+  \quad\Longrightarrow\quad
+  V_{IN} = -\frac{V_o}{9} ,
+\]
+cioè $V_{LH} = \SI{1.1}{\volt}$ partendo dall'uscita bassa e $V_{HL} = \SI{-1.1}{\volt}$ partendo dall'uscita alta.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[onda, height=3.7cm, xmin=0, xmax=6.3, ymin=-3.8, ymax=4, xtick=\empty, ytick={-1.1,1.1}, yticklabels={$V_{HL}$,$V_{LH}$}, ylabel={[V]}, xlabel={$t$}]
+    \triang
+    \addplot[cars, thick] coordinates {(0,-1)(0.427,0)(0.427,2)(1,3.34)(2.427,0)(2.427,-2)(3,-3.34)(4.427,0)(4.427,2)(5,3.34)(6,1)};
+    \addplot[tratt] coordinates {(0,1.11)(6,1.11)}; \addplot[tratt] coordinates {(0,-1.11)(6,-1.11)};
+  \end{axis}
+  \begin{axis}[onda, yshift=-1.95cm, height=2.6cm, xmin=0, xmax=6.3, ymin=-13, ymax=13, xtick=\empty, ytick={-10,10}, ylabel={}, xlabel={$t$}]
+    \addplot[usc] coordinates {(0,-10)(0.427,-10)(0.427,10)(2.427,10)(2.427,-10)(4.427,-10)(4.427,10)(6,10)};
+  \end{axis}
+  \legenda{\voce{segn}{$V_{IN}$}\quad\voce{cars, thick}{$V^+$}\quad\voce{usc}{$V_o$ [V]}}
+\end{tikzpicture}}{L'uscita scatta negli istanti in cui $V^+$ tocca lo zero, cioè quando $V_{IN}$ raggiunge la soglia.}
+A ogni scatto l'uscita salta di \SI{20}{\volt} e $V^+$ di un decimo, cioè \SI{2}{\volt}, sempre allontanandosi dallo zero. È questo salto a rendere lo scatto netto.
+\risultati{$V_{LH} = \SI{1.1}{\volt}$, $V_{HL} = \SI{-1.1}{\volt}$.}
+\fonte{Dalla \rif{p02:sec:noninv}.}
+
+% ------------------------------------------------------------------ integratore + comparatore
+\newcommand{\cirCatena}[1]{\begin{circuitikz}[scale=0.82, transform shape]
+  \opbase\retro{C, l=$C$} \draw (n) to[R, l_=$R_1$] ++(-1.9,0) coordinate(in); #1
+  \draw (p) -- ++(0,-0.5) node[ground]{};
+  \draw (o) to[R, l_=$R_2$] ++(2.1,0) coordinate(b);
+  \draw (b) ++(1.65,-0.49) node[op amp, noinv input up](B){}; \draw (b) -- (B.+); \punto{b}
+  \coordinate(oo) at ($(B.out)+(0.3,0)$); \draw (B.out) -- (oo); \punto{oo}
+  \draw (b) -- ++(0,1.1) coordinate(bb); \draw (bb) to[R, l=$R_3$] (bb -| oo) -- (oo);
+  \draw (B.-) -- ++(-0.2,0) -- ++(0,-0.4) node[ground]{};
+  \draw (oo) to[short, -o] ++(0.7,0) node[right]{$V_o$}; \node[above right] at (o) {$V_2$};
+  \ann{\node[volt, above left] at (b) {$V^+$};}
+\end{circuitikz}}
+\newcommand{\cirCatenainv}{\begin{circuitikz}[scale=0.82, transform shape]
+  \opbase\retro{C, l=$C$} \draw (n) to[R, l_=$R_1$] ++(-1.9,0) coordinate(in); \gen{in}{$V_{IN}$}
+  \draw (p) -- ++(0,-0.5) node[ground]{};
+  \draw (o) -- ++(1.7,0) coordinate(b);
+  \draw (b) ++(1.25,-0.49) node[op amp](B){}; \draw (b) -- (B.-);
+  \coordinate(oo) at ($(B.out)+(0.3,0)$); \draw (B.out) -- (oo); \punto{oo}
+  \coordinate(c) at ($(B.+)+(-0.2,-0.8)$); \draw (B.+) -| (c); \draw (c) to[R, l=$R_2$] (c -| oo) -- (oo);
+  \draw (c) to[R, l_=$R_3$] ++(0,-1.4) node[ground]{}; \punto{c}
+  \draw (oo) to[short, -o] ++(0.7,0) node[right]{$V_o$}; \node[above right] at (o) {$V_2$};
+\end{circuitikz}}
+\begin{consegna}{Integratore seguito da un comparatore}
+Un'onda quadra $V_{IN}$ di \SI{\pm 10}{\volt} e periodo $T = \SI{5}{\milli\second}$ alimenta un integratore, seguito da un comparatore con livelli $V_H = -V_L = \SI{10}{\volt}$. All'inizio $V_{IN} = \SI{+10}{\volt}$ per un quarto di periodo, $V_2 = 0$ e l'uscita è bassa.
+\solofig{\cirCatena{\gen{in}{$V_{IN}$}}}
+\dati $R_1 = \SI{1}{\kilo\ohm}$, $C = \SI{1}{\micro\farad}$, $R_2 = R_3 = \SI{10}{\kilo\ohm}$. L'integratore non satura.
+\begin{richieste}
+  \item Determinare la pendenza di $V_2$ e le soglie del comparatore, poi disegnare $V_2(t)$ e $V_o(t)$.
+  \item Determinare le soglie se il secondo stadio viene sostituito da quello qui sotto.
+\end{richieste}
+\solofig{\cirCatenainv}
+\end{consegna}
+\svolgimento
+\textbf{a)} L'integratore trasforma l'onda quadra in un'onda triangolare con pendenza
+\[
+  \frac{\mathrm{d}V_2}{\mathrm{d}t} = -\frac{V_{IN}}{R_1C} = \mp\frac{\SI{10}{\volt}}{\SI{1}{\milli\second}} .
+\]
+Il comparatore è non invertente e il suo ingresso $-$ è a massa. Scatta quando $V^+ = \frac12V_2+\frac12V_o = 0$, cioè per $V_2 = -V_o$. Le soglie sono $V_{LH} = \SI{10}{\volt}$ e $V_{HL} = \SI{-10}{\volt}$.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[onda, height=3.9cm, xmin=0, xmax=10.5, ymin=-14, ymax=15, xtick={1.25,3.5,6,8.5}, xticklabels={1{,}25,3{,}5,6,8{,}5}, xticklabel style={fill=white, inner sep=1pt, yshift=-1pt}, ytick={-10,10}, ylabel={[V]}, xlabel={$t$ [ms]}]
+    \addplot[segn] coordinates {(0,10)(1.25,10)(1.25,-10)(3.75,-10)(3.75,10)(6.25,10)(6.25,-10)(8.75,-10)(8.75,10)(10,10)};
+    \addplot[cars, thick] coordinates {(0,0)(1.25,-12.5)(3.75,12.5)(6.25,-12.5)(8.75,12.5)(10,0)};
+    \addplot[tratt] coordinates {(0,10)(10,10)}; \addplot[tratt] coordinates {(0,-10)(10,-10)};
+  \end{axis}
+  \begin{axis}[onda, yshift=-1.95cm, height=2.5cm, xmin=0, xmax=10.5, ymin=-13, ymax=13, xtick=\empty, ytick={-10,10}, xlabel={$t$}]
+    \addplot[usc] coordinates {(0,-10)(3.5,-10)(3.5,10)(6,10)(6,-10)(8.5,-10)(8.5,10)(10,10)};
+  \end{axis}
+  \legenda{\voce{segn}{$V_{IN}$}\quad\voce{cars, thick}{$V_2$}\quad\voce{usc}{$V_o$}\quad\voce{tratt}{soglie}}
+\end{tikzpicture}}{Le forme d'onda del punto a). Il primo passaggio sotto \SI{-10}{\volt} non fa scattare nulla, perché con l'uscita bassa conta soltanto la soglia superiore.}
+Il primo tratto dura $T/4 = \SI{1.25}{\milli\second}$, quindi la triangolare ha ampiezza \SI{12.5}{\volt} e supera le soglie. Partendo da \SI{-12.5}{\volt} arriva a \SI{+10}{\volt} dopo \SI{2.25}{\milli\second}, cioè a $t = \SI{3.5}{\milli\second}$, e da lì l'uscita commuta ogni \SI{2.5}{\milli\second}.
+
+\textbf{b)} Il secondo stadio ora è un comparatore invertente. $V_2$ va direttamente all'ingresso $-$ e il partitore riporta sull'ingresso $+$ metà dell'uscita, $V^+ = V_oR_3/(R_2+R_3) = \SI{\pm 5}{\volt}$. Con l'uscita alta la soglia è \SI{5}{\volt}, con l'uscita bassa \SI{-5}{\volt}, e l'uscita si muove al contrario di prima.
+\risultati{Pendenza \SI{10}{\volt\per\milli\second}; soglie a) \SI{\pm 10}{\volt}, b) \SI{\pm 5}{\volt}.}
+\fonte{Dalla \rif{p02:sec:catena}. Il periodo dell'onda quadra è scelto dal redattore, negli appunti non c'è.}
+
+% ------------------------------------------------------------------ generatore
+\begin{consegna}{Generatore di forme d'onda}
+Nel circuito in figura l'uscita del comparatore, che può valere $V_H$ o $V_L$, è riportata all'ingresso dell'integratore.
+\solofig{\cirCatena{\coordinate(z) at ($(in)+(0,2.35)$); \draw (in) -- (z) -- (z -| oo) -- (bb -| oo); \punto{bb -| oo}}}
+\dati $R_1 = \SI{1}{\kilo\ohm}$, $C = \SI{1}{\micro\farad}$, $R_2 = R_3 = \SI{10}{\kilo\ohm}$, $V_H = -V_L = \SI{10}{\volt}$. All'inizio $V_2 = 0$ e l'uscita è bassa.
+\richiesta Disegnare $V_o(t)$ e $V_2(t)$ e determinare la frequenza.
+\end{consegna}
+\svolgimento
+È il circuito precedente con $V_{IN} = V_o$. Le soglie restano \SI{\pm 10}{\volt}, ma ora è il comparatore a decidere il verso della rampa. Quando $V_2$ arriva a una soglia l'uscita cambia segno e la rampa si inverte in quel punto.
+\annotata{\begin{tikzpicture}
+  \begin{axis}[onda, height=3.8cm, xmin=0, xmax=9.4, ymin=-13, ymax=14, xtick={1,3,5,7}, xticklabel style={fill=white, inner sep=1pt, yshift=-1pt}, ytick={-10,10}, ylabel={[V]}, xlabel={$t$ [ms]}]
+    \addplot[usc] coordinates {(0,-10)(1,-10)(1,10)(3,10)(3,-10)(5,-10)(5,10)(7,10)(7,-10)(9,-10)};
+    \addplot[cars, thick] coordinates {(0,0)(1,10)(3,-10)(5,10)(7,-10)(9,10)};
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thin] (axis cs:1,12.3) -- node[above, font=\scriptsize, inner sep=1.5pt]{$T = \SI{4}{\milli\second}$} (axis cs:5,12.3);
+  \end{axis}
+  \legenda{\voce{usc}{$V_o$, onda quadra}\quad\voce{cars, thick}{$V_2$, onda triangolare}}
+\end{tikzpicture}}{Il circuito oscilla da solo. I vertici della triangolare stanno sulle soglie.}
+In mezzo periodo la rampa percorre \SI{20}{\volt} a \SI{10}{\volt\per\milli\second},
+\[
+  \frac T2 = \frac{\SI{20}{\volt}}{\SI{10}{\volt\per\milli\second}} = \SI{2}{\milli\second} ,
+  \qquad T = 4R_1C\,\frac{R_2}{R_3} = \SI{4}{\milli\second} ,
+  \qquad f = \frac1T = \SI{250}{\hertz} .
+\]
+\risultati{$T = \SI{4}{\milli\second}$, $f = \SI{250}{\hertz}$.}
+\fonte{Dalla \rif{p02:sec:generatore}. Il calcolo del periodo è del redattore.}

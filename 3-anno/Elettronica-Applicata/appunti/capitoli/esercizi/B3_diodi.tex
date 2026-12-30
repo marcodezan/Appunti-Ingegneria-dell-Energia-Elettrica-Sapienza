@@ -1,0 +1,160 @@
+\section{Diodi e raddrizzatori}
+
+% ------------------------------------------------------------------ B8
+\newcommand{\cirBpar}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[sV, l=$v_1$] (0,2.1) to[R, l=$R$] (2.6,2.1) coordinate(c) to[Do, l=$D$, invert] (2.6,0) -- (b); \draw (b) node[ground]{}; \draw (c) to[short, *-o] ++(0.9,0) node[right]{$v_o$};
+  \ann{\draw[corr] (0.95,1.75) -- ++(0.8,0) node[midway, below, etc]{$i$};}
+\end{circuitikz}}
+\begin{consegna}{Diodo in parallelo all'uscita}
+Il diodo ha il catodo collegato all'uscita e l'anodo a massa.
+\figdati{\cirBpar}{$V_{1,\mathrm{eff}}$ & \SI{120}{\volt}\\ $f$ & \SI{50}{\hertz}\\ $R$ & \SI{1}{\kilo\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\begin{richieste}
+  \item Disegnare $v_o(t)$ e $i(t)$.
+  \item Calcolare la massima tensione inversa e la massima corrente nel diodo.
+  \item Calcolare la massima potenza istantanea in $R$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il diodo conduce quando il suo catodo scende sotto massa di $V_\gamma$, quindi soltanto nella semionda negativa. Finché $v_1 > \SI{-0.6}{\volt}$ è spento, non passa corrente e l'uscita è uguale all'ingresso. Quando conduce, l'uscita si ferma a \SI{-0.6}{\volt}.
+\annotatadue[0.40]{\cirBpar}{\begin{tikzpicture}
+  \begin{axis}[onda, width=8cm, height=3.8cm, xmin=0, xmax=760, ymin=-1.2, ymax=1.35, xtick=\empty, ytick={-1,1}, yticklabels={$-V_P$,$V_P$}, xlabel={$t$}]
+    \addplot[segn, domain=0:720, samples=120] {sin(x)}; \addplot[cars, domain=0:720, samples=240] {max(sin(x),-0.05)}; \end{axis}
+  \begin{axis}[onda, yshift=-1.75cm, width=8cm, height=2.9cm, xmin=0, xmax=760, ymin=-1.2, ymax=0.4, xtick=\empty, ytick=\empty, xlabel={$t$}, xlabel style={at={(rel axis cs:1,0.75)}}]
+    \addplot[corr, -, very thick, domain=0:720, samples=240] {min(sin(x)+0.05,0)}; \end{axis}
+  \legenda{\voce{segn}{$v_1$}\quad\voce{cars}{$v_o$}\quad\voce{rosso, very thick}{$i$}}
+\end{tikzpicture}}{Il diodo taglia la semionda negativa. La corrente scorre solo in quell'intervallo, in verso opposto alla freccia.}
+\textbf{b)} Il picco dell'ingresso è $V_P = \sqrt2\cdot120 = \SI{169.7}{\volt}$. Nel massimo positivo il diodo è spento e ha ai suoi capi tutta la tensione, quindi l'inversa massima è \SI{169.7}{\volt}. Nel minimo la corrente è
+\[
+  I_{max} = \frac{V_P-V_\gamma}{R} = \frac{\SI{169.1}{\volt}}{\SI{1}{\kilo\ohm}} = \SI{169}{\milli\ampere} .
+\]
+\textbf{c)} $P_{max} = RI_{max}^2 = \SI{1}{\kilo\ohm}\cdot(\SI{0.169}{\ampere})^2 = \SI{28.6}{\watt}$. Una comune resistenza da un quarto di watt non andrebbe bene.
+\risultati{b) \SI{169.7}{\volt} e \SI{169}{\milli\ampere}; c) \SI{28.6}{\watt}.}
+\fonte{Da ripassare: \rif{p05:sec:alternata}.}
+
+% ------------------------------------------------------------------ B9
+\newcommand{\cirBrad}{\begin{circuitikz}
+  \draw (0,0) coordinate(b) to[sV, l=$v_1$] (0,2.1) to[Do, l=$D$] (2.2,2.1) coordinate(c) to[C, l_=$C$] (2.2,0); \draw (c) -- (3.7,2.1) coordinate(e) to[R, l=$R_L$] (3.7,0) -- (b); \draw (b) node[ground]{}; \punto{c} \draw (e) to[short, *-o] ++(0.7,0) node[right]{$v_o$};
+  \ann{\draw[corr] (3.35,1.45) -- ++(0,-0.7) node[midway, left, etc]{$I_L$};}
+\end{circuitikz}}
+\begin{consegna}{Raddrizzatore a semionda con condensatore}
+Il raddrizzatore si accende con il condensatore scarico, quando $v_1$ passa per lo zero salendo.
+\figdati{\cirBrad}{$V_{1,\mathrm{eff}}$ & \SI{24}{\volt}\\ $f$ & \SI{50}{\hertz}\\ $C$ & \SI{2.2}{\milli\farad}\\ $R_L$ & \SI{100}{\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\begin{richieste}
+  \item Calcolare la tensione massima d'uscita e l'ondulazione, supponendo la scarica lineare.
+  \item Scegliere la tensione di breakdown del diodo fra 25, 50, 100 e \SI{200}{\volt}.
+  \item Calcolare la corrente di spunto.
+  \item Dire come cambierebbe l'ondulazione con un ponte a quattro diodi.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} $V_P = \sqrt2\cdot24 = \SI{33.9}{\volt}$ e l'uscita arriva a $V_P-V_\gamma = \SI{33.3}{\volt}$. Fra un picco e il successivo il diodo è spento e il condensatore alimenta da solo il carico, con una corrente circa costante $I_L = \num{33.3}/100 = \SI{333}{\milli\ampere}$, per un tempo circa uguale al periodo:
+\[
+  \Delta V = \frac{I_LT}{C} = \frac{\SI{333}{\milli\ampere}\cdot\SI{20}{\milli\second}}{\SI{2.2}{\milli\farad}} = \SI{3.0}{\volt} .
+\]
+\annotatadue[0.44]{\cirBrad}{\begin{tikzpicture}\begin{axis}[onda, width=7.4cm, height=4.6cm, xmin=0, xmax=960, ymin=-1.15, ymax=1.35, xtick=\empty, ytick={-1,1}, yticklabels={$-V_P$,$V_P$}, xlabel={$t$}]
+  \addplot[segn, domain=0:900, samples=140] {sin(x)}; \addplot[cars, domain=0:90, samples=30] {max(0,sin(x)-0.02)};
+  \addplot[cars] coordinates {(90,0.98)(424,0.885)}; \addplot[cars, domain=424:450, samples=12] {sin(x)-0.02}; \addplot[cars] coordinates {(450,0.98)(784,0.885)}; \addplot[cars, domain=784:810, samples=12] {sin(x)-0.02}; \addplot[cars] coordinates {(810,0.98)(900,0.955)};
+  \end{axis}\legenda{\voce{segn}{$v_1$}\quad\voce{cars}{$v_o$}}\end{tikzpicture}}{Il condensatore si scarica lentamente sul carico e si ricarica in prossimità di ogni picco.}
+La tensione minima è circa \SI{30.3}{\volt}. L'ondulazione è il 9\,\% del massimo, e la scarica lineare è un'approssimazione accettabile.
+
+\textbf{b)} Nel minimo dell'ingresso l'anodo è a \SI{-33.9}{\volt} e il catodo vicino a \SI{33.3}{\volt}. Nel caso peggiore, a carico staccato, l'inversa è $2V_P-V_\gamma = \SI{67.3}{\volt}$. Il valore da \SI{50}{\volt} non basta e si sceglie \SI{100}{\volt}.
+
+\textbf{c)} $I = \omega CV_P = 2\pi\cdot50\cdot\num{2.2e-3}\cdot\num{33.9} = \SI{23.5}{\ampere}$, circa settanta volte la corrente del carico.
+
+\textbf{d)} Con il ponte il condensatore si ricarica a ogni semionda, ogni \SI{10}{\milli\second}. L'ondulazione si dimezza, circa \SI{1.5}{\volt}, e il massimo scende di un'altra soglia perché i diodi in serie sono due.
+\risultati{a) \SI{33.3}{\volt} e \SI{3.0}{\volt}; b) \SI{100}{\volt}; c) \SI{23.5}{\ampere}; d) si dimezza.}
+\fonte{Da ripassare: \rif{p06:sec:picco}, \rif{p06:sec:semionda} e \rif{p06:sec:ponte}.}
+
+% ------------------------------------------------------------------ B10
+\newcommand{\cirBor}{\begin{circuitikz}
+  \draw (0,1.5) coordinate(a) to[R, l=$R_1$] (1.7,1.5) to[Do, l=$D_1$] (3.3,1.5) -- (3.6,1.5) coordinate(o); \draw (0,0) coordinate(b) to[R, l_=$R_2$] (1.7,0) to[Do, l_=$D_2$] (3.3,0) -- (3.6,0) -- (o); \mors{a}{$V_1$}\mors{b}{$V_2$}
+  \draw (o) -- ++(1.1,0) coordinate(r) to[R, l=$R_L$] ++(0,-1.8) node[ground]{}; \punto{o}\draw (r) to[short, *-o] ++(0.6,0) node[right]{$V_o$};
+  \ann{\node[volt, above] at (o) {\SI{3.45}{\volt}}; \draw[corr] (0.5,1.2) -- ++(0.7,0) node[midway, below, etc]{\SI{1.24}{\milli\ampere}}; \draw[corr] (0.5,0.3) -- ++(0.7,0) node[midway, above, etc]{\SI{0.49}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Due diodi con resistenze in serie}
+A differenza dell'OR cablato, ogni generatore ha una resistenza in serie.
+\figdati{\cirBor}{$V_1$ & \SI{9}{\volt}\\ $R_1 = R_2$ & \SI{4}{\kilo\ohm}\\ $R_L$ & \SI{2}{\kilo\ohm}\\ $V_\gamma$ & \SI{0.6}{\volt}}
+\begin{richieste}
+  \item Determinare lo stato dei diodi, le correnti e $V_o$ con $V_2 = \SI{6}{\volt}$.
+  \item Ripetere con $V_2 = \SI{3}{\volt}$.
+  \item Determinare il valore di $V_2$ al quale $D_2$ comincia a condurre.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Nell'OR cablato vinceva sempre il generatore più alto. Qui la caduta sulle resistenze può lasciare accesi entrambi i diodi, e bisogna procedere per ipotesi.
+
+\textbf{a)} Si suppongono accesi tutti e due. Al nodo d'uscita
+\[
+  \frac{V_1-V_\gamma-V_o}{R_1}+\frac{V_2-V_\gamma-V_o}{R_2} = \frac{V_o}{R_L}
+  \quad\Longrightarrow\quad
+  V_o = \frac{\num{8.4}+\num{5.4}}{4}\,\si{\volt} = \SI{3.45}{\volt} .
+\]
+\annotata{\cirBor}{Il caso a), con entrambi i diodi in conduzione.}
+Le correnti sono $(\num{8.4}-\num{3.45})/4 = \SI{1.24}{\milli\ampere}$ e $(\num{5.4}-\num{3.45})/4 = \SI{0.49}{\milli\ampere}$. Sono entrambe positive, quindi l'ipotesi è giusta. La loro somma, \SI{1.73}{\milli\ampere}, è la corrente $V_o/R_L$.
+
+\textbf{b)} La stessa ipotesi darebbe $V_o = (\num{8.4}+\num{2.4})/4 = \SI{2.7}{\volt}$ e $I_{D2} = (\num{2.4}-\num{2.7})/4 = \SI{-0.075}{\milli\ampere}$, impossibile. $D_2$ è spento e resta una maglia sola,
+\[
+  I_{D1} = \frac{V_1-V_\gamma}{R_1+R_L} = \frac{\num{8.4}}{6}\,\si{\milli\ampere} = \SI{1.4}{\milli\ampere} ,
+  \qquad V_o = \SI{2.8}{\volt} .
+\]
+Verifica: su $D_2$ ci sono $3-\num{2.8} = \SI{0.2}{\volt}$. La tensione è positiva, ma minore della soglia.
+
+\textbf{c)} $D_2$ comincia a condurre quando $V_2-\num{2.8} = \num{0.6}$, cioè per $V_2 = \SI{3.4}{\volt}$.
+\risultati{a) entrambi accesi, \SI{3.45}{\volt}; b) $D_2$ spento, \SI{2.8}{\volt}; c) \SI{3.4}{\volt}.}
+\fonte{Da ripassare: \rif{p06:sec:or} e \rif{p05:sec:thevenin}. Tipo: circuiti con due generatori e due diodi della raccolta.}
+
+% ------------------------------------------------------------------ B11
+\newcommand{\cirBzen}{\begin{circuitikz}
+  \draw (0,3.4) node[vcc]{$V_{CC}$} to[R, l_=$R_1$] (0,1.7) coordinate(c) to[zDo, l_=$D_Z$, invert] (0,0) coordinate(d) node[ground]{}; \draw (c) -- (1.7,1.7) coordinate(e) to[R, l=$R_2$] (1.7,0) -- (d); \punto{c} \draw (e) to[short, *-o] ++(0.8,0) node[right]{$V_o$};
+  \ann{\node[volt, above right] at (c) {\SI{5}{\volt}}; \draw[corr] (0.35,2.95) -- ++(0,-0.7) node[midway, right, etc]{\SI{2.33}{\milli\ampere}}; \draw[corr] (0.4,1.2) -- ++(0,-0.7) node[midway, right, etc]{\SI{1.5}{\milli\ampere}};}
+\end{circuitikz}}
+\begin{consegna}{Zener acceso o spento}
+Uno Zener è in parallelo al carico $R_2$.
+\figdati{\cirBzen}{$V_{CC}$ & \SI{12}{\volt}\\ $R_1$ & \SI{3}{\kilo\ohm}\\ $V_Z$ & \SI{5}{\volt}}
+\begin{richieste}
+  \item Determinare $V_o$, la corrente e la potenza nello Zener con $R_2 = \SI{6}{\kilo\ohm}$.
+  \item Ripetere con $R_2 = \SI{2}{\kilo\ohm}$.
+  \item Trovare il valore di $R_2$ al confine fra i due casi e disegnare $V_o$ in funzione di $R_2$.
+\end{richieste}
+\end{consegna}
+\svolgimento
+Si suppone sempre lo Zener spento e si guarda la tensione del partitore. Se supera $V_Z$ l'ipotesi è falsa.
+
+\textbf{a)} Il partitore darebbe $12\cdot6/9 = \SI{8}{\volt} > \SI{5}{\volt}$, quindi lo Zener è in breakdown e $V_o = \SI{5}{\volt}$. In $R_1$ scorrono $(12-5)/3 = \SI{2.33}{\milli\ampere}$, nel carico $5/6 = \SI{0.83}{\milli\ampere}$, e la differenza va nello Zener, $I_Z = \SI{1.5}{\milli\ampere}$ con $P_Z = \SI{7.5}{\milli\watt}$. La corrente entra dal catodo, come deve.
+\annotatadue[0.42]{\cirBzen}{\begin{tikzpicture}\begin{axis}[piano, width=6.8cm, height=4.6cm, xmin=0, xmax=8.6, ymin=0, ymax=9.2, xtick={2.14,6}, xticklabels={2{,}14,6}, ytick={4.8,5,8}, yticklabels={,5,8}, xlabel={$R_2$ [k$\Omega$]}, ylabel={$V_o$ [V]}]
+  \addplot[tratt, domain=2.14:8, samples=40] {12*x/(3+x)}; \addplot[cars, domain=0:2.143, samples=40] {12*x/(3+x)}; \addplot[cars] coordinates {(2.143,5)(8.2,5)};
+  \addplot[only marks, mark=*, mark size=1.9pt] coordinates {(6,5)(2,4.8)};\end{axis}\legenda{\voce{cars}{$V_o$}\quad\voce{tratt}{senza Zener}}\end{tikzpicture}}{A sinistra il caso a). A destra lo Zener interviene solo se il carico è abbastanza grande.}
+\textbf{b)} Il partitore dà $12\cdot2/5 = \SI{4.8}{\volt} < \SI{5}{\volt}$. Lo Zener è spento, $V_o = \SI{4.8}{\volt}$ e $I_Z = 0$. In $R_1$ e $R_2$ scorrono \SI{2.4}{\milli\ampere}.
+
+\textbf{c)} Al confine $12R_2/(3+R_2) = 5$, da cui $R_2 = 15/7 = \SI{2.14}{\kilo\ohm}$. Per valori minori il carico chiede tutta la corrente disponibile.
+\risultati{a) \SI{5}{\volt}, \SI{1.5}{\milli\ampere}, \SI{7.5}{\milli\watt}; b) \SI{4.8}{\volt}, spento; c) \SI{2.14}{\kilo\ohm}.}
+\fonte{Da ripassare: \rif{p05:sec:stabilizzatore}. Tipo: Zener dei compiti d'esame.}
+
+% ------------------------------------------------------------------ B12
+\newcommand{\cirBstab}{\begin{circuitikz}
+  \draw (0,0) coordinate(d) to[V, l=$v_T$, invert] (0,2.1) to[R, l=$R_1$] (2.4,2.1) coordinate(c) to[zDo, l_=$D_Z$, invert] (2.4,0); \draw (c) -- (4.0,2.1) coordinate(e) to[R, l=$R_L$] (4.0,0) -- (d); \draw (d) node[ground]{}; \punto{c}
+  \draw (e) to[short, *-o] ++(0.6,0) node[right]{$V_o$};
+  \ann{\draw[corr] (0.85,1.75) -- ++(0.8,0) node[midway, below, etc]{$I_1$}; \draw[corr] (2.75,1.4) -- ++(0,-0.7) node[midway, right, etc]{$I_Z$}; \node[volt, above] at (c) {\SI{10}{\volt}};}
+\end{circuitikz}}
+\begin{consegna}{Progetto di uno stabilizzatore}
+La tensione $v_T$ viene da un raddrizzatore e oscilla fra 14 e \SI{18}{\volt}. L'uscita deve restare a \SI{10}{\volt}.
+\figdati{\cirBstab}{$v_{T,min}$ & \SI{14}{\volt}\\ $v_{T,max}$ & \SI{18}{\volt}\\ $V_Z$ & \SI{10}{\volt}\\ $R_L$ & \SI{500}{\ohm}}
+\begin{richieste}
+  \item Determinare il massimo valore di $R_1$.
+  \item Con $R_1 = \SI{150}{\ohm}$ calcolare la corrente minima e massima nello Zener e la potenza massima che dissipa.
+  \item Dire quale potenza deve sopportare lo Zener se il carico può essere scollegato.
+\end{richieste}
+\end{consegna}
+\svolgimento
+\textbf{a)} Il carico assorbe $I_L = 10/500 = \SI{20}{\milli\ampere}$. Il caso peggiore per l'accensione è la tensione minima, quando $R_1$ deve ancora portare almeno i \SI{20}{\milli\ampere} del carico:
+\[
+  \frac{v_{T,min}-V_Z}{R_1} > I_L
+  \quad\Longrightarrow\quad
+  R_1 < \frac{\SI{4}{\volt}}{\SI{20}{\milli\ampere}} = \SI{200}{\ohm} .
+\]
+\annotata{\cirBstab}{La corrente $I_1$ varia con l'ingresso, quella del carico no. La differenza va nello Zener.}
+\textbf{b)} Con \SI{150}{\ohm} la corrente $I_1$ va da $4/150 = \SI{26.7}{\milli\ampere}$ a $8/150 = \SI{53.3}{\milli\ampere}$. Tolti i 20 del carico, nello Zener restano da 6,7 a \SI{33.3}{\milli\ampere}, sempre positivi. La potenza massima è $\SI{10}{\volt}\cdot\SI{33.3}{\milli\ampere} = \SI{333}{\milli\watt}$.
+
+\textbf{c)} Senza carico tutta la corrente $I_1$ passa nello Zener, e nel massimo $P = 10\cdot\num{53.3} = \SI{533}{\milli\watt}$. Lo Zener va scelto per questo caso.
+\risultati{a) \SI{200}{\ohm}; b) da 6,7 a \SI{33.3}{\milli\ampere}, \SI{333}{\milli\watt}; c) \SI{533}{\milli\watt}.}
+\fonte{Da ripassare: \rif{p05:sec:stabilizzatore}.}
