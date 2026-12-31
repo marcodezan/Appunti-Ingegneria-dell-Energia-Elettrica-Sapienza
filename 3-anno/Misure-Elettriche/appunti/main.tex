@@ -1,0 +1,92 @@
+% ============================================================
+%  Appunti di Misure Elettriche — documento principale
+%  Compilare con:  latexmk -pdf main.tex
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{book}
+\input{preambolo}
+
+\hypersetup{pdftitle={Misure Elettriche - Appunti dal materiale del corso},
+            pdfauthor={Appunti dal materiale del corso (prof. Luca Podestà)}}
+
+\begin{document}
+
+% ---------------- Frontespizio ----------------
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\sffamily\large\color{titcol} Sapienza Università di Roma\par}
+  \vspace{0.3cm}
+  {\sffamily\normalsize Corso di Laurea in Ingegneria dell'Energia Elettrica\par}
+  \vspace{2.4cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{0.6cm}
+  {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{titcol} Misure Elettriche\par}
+  \vspace{0.4cm}
+  {\sffamily\Large Appunti dal materiale del corso\par}
+  \vspace{0.6cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{1.6cm}
+  {\large Prof.\ Luca Podestà\par}
+  \vspace{0.3cm}
+  {\normalsize Anno accademico 2026/2027\par}
+  \vfill
+  \begin{minipage}{0.86\textwidth}\small
+    Questi appunti sono costruiti \emph{esclusivamente} sul materiale del corso
+    (programma dettagliato al 18/11 e materiale del corso in PDF). Ogni blocco riporta la sua fonte nella forma
+    \fontecap{file, p.~N}, dove N è il numero di pagina del PDF.
+    I riquadri
+    \textcolor{laccol!85!black}{\sffamily\bfseries Lacuna} segnalano
+    argomenti o passaggi assenti nel materiale; i riquadri
+    \textcolor{vercol!85!black}{\sffamily\bfseries Da verificare} segnalano
+    testi o formule poco leggibili o in contraddizione. L'elenco completo
+    è in fondo al documento.
+  \end{minipage}
+  \vspace{1.2cm}
+\end{titlepage}
+
+\tableofcontents
+
+% ---------------- Capitoli ----------------
+\mainmatter
+
+\part{Metrologia}
+\include{capitoli/cap01}
+\include{capitoli/cap02}
+\include{capitoli/cap03}
+\include{capitoli/cap04}
+\include{capitoli/cap05}
+\include{capitoli/cap06}
+\include{capitoli/cap07}
+\include{capitoli/cap08}
+
+\part{Valutazione ed espressione dell'incertezza di misura}
+\include{capitoli/cap09}
+\include{capitoli/cap10}
+\include{capitoli/cap11}
+\include{capitoli/cap12}
+\include{capitoli/cap13}
+
+\part{Strumentazione di misura}
+\include{capitoli/cap14}
+\include{capitoli/cap15}
+\include{capitoli/cap16}
+\include{capitoli/cap17}
+\include{capitoli/cap18}
+\include{capitoli/cap19}
+\include{capitoli/cap20}
+\include{capitoli/cap21}
+
+\part{Metodi di misura di resistenza}
+\include{capitoli/cap22}
+\include{capitoli/cap23}
+\include{capitoli/cap24}
+
+\part{Condizionamento dei segnali e metodi potenziometrici}
+\include{capitoli/cap25}
+
+% ---------------- Elenco finale ----------------
+\backmatter
+\elencoavvisi
+
+\end{document}
