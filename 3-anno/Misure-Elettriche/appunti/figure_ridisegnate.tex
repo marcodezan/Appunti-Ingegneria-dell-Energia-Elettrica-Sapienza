@@ -1,0 +1,90 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[italian]{babel}
+\usepackage{lmodern}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,babel}
+\definecolor{bl}{HTML}{1F4E79}\definecolor{rs}{HTML}{B03A2E}\definecolor{vd}{HTML}{1E8449}\definecolor{gr}{HTML}{5D6D7E}
+\tikzset{>={Stealth},box/.style={draw=bl,rounded corners=2pt,fill=bl!6,align=center,minimum height=9mm,text width=28mm,font=\footnotesize}}
+\begin{document}
+% 2.1
+\begin{tikzpicture}[font=\footnotesize]
+ \fill[orange!20] (4.32,0) rectangle (5.28,3.2);
+ \draw[->] (0,0)--(9,0) node[below left] {colesterolo (mg/dL)}; \draw[->] (0,0)--(0,3.6) node[left,rotate=90,yshift=3mm] {numero di persone};
+ \draw[bl,very thick,domain=0.3:8.6,samples=120] plot (\x,{2.9*exp(-2.6*(ln(\x/3.6))^2*1.6)});
+ \draw[rs,very thick] (4.8,0)--(4.8,3.3) node[above right] {limite di intervento, 240};
+ \draw[dashed] (4.32,0)--(4.32,3.2) (5.28,0)--(5.28,3.2);
+ \node[below] at (4.0,0) {$-10\,\%$}; \node[below] at (5.6,0) {$+10\,\%$};
+ \node[align=center] at (7.3,1.7) {nella fascia, una misura\\inaccurata può portare a\\una decisione sbagliata};
+\end{tikzpicture}
+% 2.2
+\begin{tikzpicture}[node distance=5mm]
+ \node[box,draw=vd,fill=vd!8,text width=36mm] (a) {\textbf{In rimonta}\\(catching up)\\[2pt]Repubblica Ceca, Turchia};
+ \node[box,draw=rs,fill=rs!8,text width=36mm,right=of a] (b) {\textbf{In ritardo}\\(falling behind)\\[2pt]Francia, Italia};
+ \node[box,text width=36mm,right=of b] (c) {\textbf{In vantaggio}\\(forging ahead)\\[2pt]Germania};
+ \node[below=4mm of b,font=\footnotesize,align=center] {Addetti in metrologia rispetto al fatturato manifatturiero, classificazione qualitativa.\\L'Italia ha il minor numero di addetti fra i Paesi considerati.};
+\end{tikzpicture}
+% 4.2
+\begin{tikzpicture}[font=\footnotesize]
+ \shade[left color=gray!75,right color=gray!25,middle color=white] (-0.8,0) arc (180:360:0.8 and 0.25) -- (0.8,1.6) -- (-0.8,1.6) -- cycle;
+ \shade[left color=gray!40,right color=gray!60] (0,1.6) ellipse (0.8 and 0.25);
+ \draw[->,very thick,rs] (1.8,0.8)--(3.8,0.8) node[midway,above] {2019};
+ \shade[ball color=gray!55] (5.4,0.8) circle (1.05);
+ \node[align=center] at (0,-0.8) {cilindro di platino-iridio}; \node at (5.4,-0.8) {sfera di $^{28}$Si};
+\end{tikzpicture}
+% 8.4
+\begin{tikzpicture}[node distance=9mm and 7mm]
+ \node[box] (miur) {MIUR}; \node[box,right=45mm of miur] (mise) {MISE};
+ \node[box,below=of miur] (ist) {Istituti di metrologia\\INRIM, ENEA};
+ \node[box,below=of mise] (acc) {Ente di accreditamento\\ACCREDIA};
+ \node[box,right=of acc] (leg) {Metrologia legale};
+ \node[box,below=of acc] (lab) {Laboratori di taratura e di prova accreditati};
+ \node[box,below=of ist,draw=gr] (forn) {Fornitori di strumenti e servizi};
+ \node[box,below=12mm of lab,xshift=-22mm,draw=vd,fill=vd!8,text width=50mm] (soc) {Industria e società};
+ \draw[->] (miur)--(ist); \draw[->] (mise)--(acc); \draw[->] (mise)-|(leg); \draw[<->] (ist)--(acc);
+ \draw[->] (acc)--(lab); \draw[->] (ist)--(lab); \draw[->] (ist.west)--++(-6mm,0)|-(soc.west);
+ \draw[->] (forn)|-([yshift=2mm]soc.west); \draw[->] (leg)|-(soc.east);
+\end{tikzpicture}
+% 11.1
+\begin{tikzpicture}[font=\footnotesize]
+ \draw[->] (-2.8,0)--(2.9,0);
+ \draw[bl,very thick,domain=-2.7:2.7,samples=100] plot (\x,{2.4*exp(-\x*\x/1.3)});
+ \draw[dashed] (0,0)--(0,2.8) node[above] {media};
+ \draw[<->,rs] (-0.8,1.3)--(0.8,1.3); \node[rs,right] at (0.95,1.5) {$2s$, con $s=0{,}34\,\Omega$};
+ \draw[<->,vd] (0,0.45)--(0.45,0.45); \node[vd,right] at (0.5,0.45) {$u_1$};
+ \node at (0,-0.5) {categoria A, 24 letture};
+ \begin{scope}[xshift=7cm]
+  \draw[->] (-2.2,0)--(2.3,0); \fill[bl!15] (-1.4,0) rectangle (1.4,1.6); \draw[bl,very thick] (-1.4,0)--(-1.4,1.6)--(1.4,1.6)--(1.4,0);
+  \draw[dashed] (0,0)--(0,2.1) node[above] {lettura};
+  \node[below] at (-1.4,0) {$-0{,}02$}; \node[below] at (1.4,0) {$+0{,}02$};
+  \node at (0,-0.7) {categoria B, distribuzione rettangolare};
+ \end{scope}
+\end{tikzpicture}
+% 17.5
+\begin{tikzpicture}[font=\footnotesize]
+ \draw[rounded corners=4pt,thick] (-0.3,-0.3) rectangle (12.3,5.3);
+ \fill[vd!8] (0,0.5) rectangle (6,4.5); \draw[gray!50,step=0.5] (0,0.5) grid (6,4.5); \draw[thick] (0,0.5) rectangle (6,4.5);
+ \draw[vd,very thick,domain=0:6,samples=120] plot (\x,{2.5+1.2*sin(\x*150)});
+ \node at (3,4.9) {schermo (modo $Y$-$t$)}; \node at (3,0.15) {tempo $\rightarrow$};
+ \foreach \y/\t/\a/\b/\c in {3.9/{Sezione verticale $Y$}/CH1/CH2/Volts{/}Div, 2.3/{Sezione orizzontale $X$}/Posizione//Time{/}Div, 0.7/{Trigger}/Level/Edge/Source}{
+   \draw[bl,rounded corners] (6.5,\y-0.65) rectangle (12,\y+0.75); \node[bl] at (9.25,\y+0.5) {\textbf{\t}};
+   \foreach \x/\l in {7.4/\a,9.25/\b,11.1/\c}{\ifx\l\empty\else\draw[fill=gray!15] (\x,\y) circle (0.22); \node at (\x,\y-0.42) {\l};\fi}}
+\end{tikzpicture}
+% 17.9
+\begin{tikzpicture}[font=\footnotesize]
+ \foreach \dx/\ph/\tit in {0/30/{fronte di salita},6.5/150/{fronte di discesa}}{
+  \begin{scope}[xshift=\dx cm]
+   \draw[gray!40,step=0.5] (0,-1.5) grid (5,1.5); \draw (0,-1.5) rectangle (5,1.5);
+   \draw[bl,very thick,domain=0:5,samples=120] plot (\x,{1.2*sin(\x*144+\ph)});
+   \draw[rs,dashed] (0,0.6)--(5,0.6); \fill[rs] (0,0.6) circle (2pt);
+   \node at (2.5,1.85) {\tit}; \node[rs] at (2.5,-1.85) {livello di trigger diverso da zero};
+  \end{scope}}
+\end{tikzpicture}
+% 17.15
+\begin{tikzpicture}[font=\footnotesize]
+ \foreach \dx/\a/\b in {0/3/2,3.6/5/3,7.2/6/5}{
+  \begin{scope}[xshift=\dx cm]
+   \draw[gray!50] (-1.5,-1.5) rectangle (1.5,1.5); \draw[gray!50] (-1.5,0)--(1.5,0) (0,-1.5)--(0,1.5);
+   \draw[bl,thick,domain=0:360,samples=400] plot ({1.3*sin(\a*\x)},{1.3*sin(\b*\x+20)});
+   \node at (0,-1.85) {$\a:\b$};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}
