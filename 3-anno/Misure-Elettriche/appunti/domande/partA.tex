@@ -294,3 +294,60 @@ sono usati come sinonimi, mentre le slide definiscono separatamente l'incertezza
 \end{studenti}
 
 \approfondisci{sez.~\ref{A-sec:06-errore}, \ref{A-sec:06-incertezza}}
+
+% ============================================================
+\section{Come può essere utilizzato l'effetto Josephson in metrologia?}\label{dom:D47}
+\aggiunta{37}
+
+In metrologia l'effetto Josephson serve a realizzare il \textbf{campione di tensione}: lega una
+tensione a una frequenza, che si sa misurare con elevatissima accuratezza. Con
+questo campione si tarano poi gli altri campioni di tensione, per esempio la pila Weston.
+
+\paragraph{Campione di tensione.} Una giunzione Josephson (due superconduttori separati da un isolante
+estremamente sottile) è irradiata da una sorgente di frequenza nota $f$, dell'ordine di decine di GHz.
+La tensione ai suoi capi si ottiene moltiplicando $f$ per la costante di Josephson $K_{\mathrm{J}}$,
+che dipende solo dalla carica dell'elettrone $e$ e dalla costante di Planck $h$ (formule e
+avvertenza su $K_{\mathrm{J}}$ nella sezione~\ref{dom:D04}).
+\fonte{JosephsonHall.pdf, pp. 2-4}
+La tensione si misura quindi \emph{indirettamente}, con una misura di frequenza, e con incertezza
+inferiore a una parte su un miliardo. Il volt risulta \enquote{riferito al} secondo: il campione
+Josephson trasferisce alle misure di tensione l'accuratezza dei campioni di tempo e frequenza.
+\fonte{JosephsonHall.pdf, pp. 3-4}
+I campioni in uso si realizzano collegando decine di migliaia di giunzioni.
+\fonte{JosephsonHall.pdf, p. 1}
+
+\paragraph{Taratura della pila Weston.} Il metodo è di tipo \emph{potenziometrico}
+(figura~\ref{fig:d47-weston}): si confronta la tensione Josephson $U_n$ con la f.e.m.\ $E$ della pila
+per mezzo di due resistori campione in serie, $R_1$ e $R_2$, percorsi dalla stessa corrente $I'$.
+I galvanometri $D_1$ e $D_2$ sono usati come rivelatori di zero di corrente.
+\fonte{TaraturaWestonJosephson.pdf, p. 1}
+\begin{enumerate}
+  \item Si regola $I'$ finché la caduta di tensione su $R_2$ equilibra $E$: $D_2$ segna zero. La pila
+        Weston non può erogare corrente, quindi un dispositivo la protegge durante la regolazione.
+  \item Si regola la frequenza $f$ della radiazione, e con essa $U_n$, finché $U_n$ equilibra la caduta
+        di tensione su $R_1$: $D_1$ segna zero.
+\end{enumerate}
+Con $D_1$ e $D_2$ entrambi a zero le correnti nei due circuiti di confronto sono nulle, $R_1$ e $R_2$
+sono percorsi dalla stessa $I'$ e risulta
+\begin{equation}\label{eq:d47-weston}
+  \frac{U_n}{E} = \frac{R_1}{R_2} ,
+\end{equation}
+con $U_n$ tensione della giunzione, $E$ f.e.m.\ della pila in taratura, $R_1$ e $R_2$ resistori
+campione. Noti $U_n$ e il rapporto $R_1/R_2$, si ricava $E$.
+\fonte{TaraturaWestonJosephson.pdf, p. 2}
+
+\begin{figure}[htbp]
+  \centering
+  \schemaweston
+  \caption{Schema di principio della taratura della pila Weston con la tensione Josephson. Disegno
+  semplificato: sono omessi il sistema a microonde, la polarizzazione della giunzione e la
+  compensazione delle f.t.e.m. \fontecap{TaraturaWestonJosephson.pdf, p. 1}}
+  \label{fig:d47-weston}
+\end{figure}
+
+I resistori sono in bagno termostatico, così da trovarsi alla stessa temperatura. Le forze
+termoelettromotrici, dovute al salto di circa \qty{300}{\kelvin} tra la giunzione e $R_1$, sono
+compensate con una tensione continua uguale e opposta.
+\fonte{TaraturaWestonJosephson.pdf, p. 2}
+
+\approfondisci{sez.~\ref{A-sec:03-josephson}, \ref{A-sec:03-taratura}}

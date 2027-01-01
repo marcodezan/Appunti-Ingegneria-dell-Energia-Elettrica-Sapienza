@@ -1,4 +1,4 @@
-% Risposte sintetiche, parte A — Metrologia, SI e campioni (D01-D07)
+% Risposte sintetiche, parte A — Metrologia, SI e campioni (D01-D07, D47)
 % Ristretta da domande/partA.tex (verificata il 2026-11-21).
 \chapter{Metrologia, Sistema Internazionale e campioni}
 
@@ -136,3 +136,31 @@ il segno: qui è scritta come valore vero meno valore misurato.
 \fonte{risposte-domande-misure-2.pdf, p. 17; a1_dizionario_minimo.pdf, p. 11}
 \end{studenti}
 \estesa{D07}
+
+% ------------------------------------------------------------
+\section{Come può essere utilizzato l'effetto Josephson in metrologia?}\label{dom:D47}
+\aggiunta{37}
+\parolachiave{campione di tensione}
+
+L'effetto Josephson serve a realizzare il \textbf{campione di tensione}: una giunzione irradiata a
+frequenza nota $f$ (decine di GHz) dà una tensione proporzionale a $f$, con una costante che dipende
+solo dalla carica dell'elettrone e dalla costante di Planck. La tensione si ricava così da una misura
+di frequenza, con incertezza inferiore a una parte su un miliardo.
+\fonte{JosephsonHall.pdf, pp. 3-4}
+Con questo campione si \textbf{tara la pila Weston}, con un metodo potenziometrico. I resistori campione
+$R_1$ e $R_2$ sono in serie, percorsi dalla stessa corrente $I'$:
+\begin{enumerate}
+  \item si regola $I'$ finché la caduta su $R_2$ equilibra la f.e.m.\ $E$ della pila ($D_2$ a zero);
+  \item si regola $f$ finché la tensione Josephson $U_n$ equilibra la caduta su $R_1$ ($D_1$ a zero).
+\end{enumerate}
+\begin{center}
+  \schemaweston
+\end{center}
+Con i due rivelatori di zero $D_1$ e $D_2$ azzerati i circuiti di confronto non assorbono corrente:
+$U_n$ ed $E$ sono le cadute di tensione della stessa $I'$ su $R_1$ e su $R_2$, quindi
+\[
+  \frac{U_n}{E} = \frac{R_1}{R_2} ,
+\]
+da cui si ricava $E$.
+\fonte{TaraturaWestonJosephson.pdf, pp. 1-2 (schema semplificato)}
+\estesa{D47}

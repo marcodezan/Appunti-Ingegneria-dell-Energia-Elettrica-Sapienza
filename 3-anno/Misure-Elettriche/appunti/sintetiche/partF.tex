@@ -1,4 +1,4 @@
-% Risposte sintetiche, parte F — Sistemi di condizionamento (D44-D46)
+% Risposte sintetiche, parte F — Sistemi di condizionamento (D44-D46, D49)
 % Riscritta il 2026-11-28 sulle slide della lezione finale (lezione1, lezione4).
 \chapter{Sistemi di condizionamento}
 
@@ -59,3 +59,23 @@ Wheatstone. Le funzioni di condizionamento sono:
 \end{itemize}
 \fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 8; lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 15-16, 20-22}
 \estesa{D46}
+
+% ------------------------------------------------------------
+\section{Cosa sono gli estensimetri?}\label{dom:D49}
+\aggiunta{31}
+\parolachiave{resistenza che varia con lo sforzo}
+
+L'estensimetro è un dispositivo la cui resistenza elettrica varia con lo sforzo
+$\varepsilon = \Delta L/L$, cioè con la variazione relativa della lunghezza $L$ del corpo su cui è
+montato. Il più usato è una griglia di lamina metallica su un supporto sottile, attaccato al campione in
+prova.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 14-15}
+La sensibilità è il gauge factor
+\[
+  GF = \frac{\Delta R/R}{\varepsilon} ,
+\]
+con $R$ resistenza dell'estensimetro e $\Delta R$ sua variazione; per quelli metallici vale circa 2. Le
+variazioni sono minime (\qty{0,12}{\ohm} su \qty{120}{\ohm} per $500\,\mu\varepsilon$), perciò si misurano
+con un ponte di Wheatstone.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 15-16}
+\estesa{D49}

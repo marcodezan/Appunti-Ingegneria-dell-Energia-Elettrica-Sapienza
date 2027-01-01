@@ -25,6 +25,12 @@
 \newtcolorbox{web}[1][]{blocco colore=webcol,
   title={Da internet, non dal materiale del corso\titoloblocco{#1}}}
 
+% Domanda assente da Domande-Misure-Elettriche.pdf e presa da risposte-domande-misure-2.pdf (solo la domanda)
+\newcommand{\aggiunta}[1]{{\small\sffamily\color{osscol}Domanda aggiunta: compare solo in
+  \emph{risposte-domande-misure-2.pdf}, p.~#1. La risposta è ricavata dal materiale del corso.\par}\smallskip}
+\usetikzlibrary{decorations.pathmorphing}
+\input{schemi/taratura_weston}
+
 \begin{document}
 
 \frontmatter
@@ -48,7 +54,8 @@
   \begin{minipage}{0.86\textwidth}\small
     Le domande sono quelle del file \emph{Domande-Misure-Elettriche.pdf}, raggruppate per
     argomento: le domande ripetute o formulate in modo diverso sono riunite in una sola, con le
-    altre formulazioni indicate sotto il titolo. Le risposte sono ricavate dal materiale del
+    altre formulazioni indicate sotto il titolo. In coda ai capitoli 1, 3 e 6 ci sono tre domande
+    in più, segnalate sotto il titolo, prese da un file di risposte degli studenti. Le risposte sono ricavate dal materiale del
     corso, con la fonte di ogni blocco nella forma \fontecap{file, p.~N}; il simbolo
     {\sffamily\color{titcol}$\triangleright$} rimanda alla sezione degli appunti completi
     (\emph{main.pdf}) dove l'argomento è trattato per intero. Le parti che il materiale del
