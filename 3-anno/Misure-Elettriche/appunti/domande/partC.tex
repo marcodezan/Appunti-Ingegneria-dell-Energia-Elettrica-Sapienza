@@ -302,6 +302,7 @@ collegato al secondario sia minore dell'impedenza massima ammissibile
 se la condizione non è verificata il nucleo magnetico satura, con derive termiche e gravi rischi di
 sicurezza.
 \fonte{risposte-domande-misure-2.pdf, pp. 33-34}
+La versione corretta di questa risposta è nella sezione~\ref{dom:D48}.
 \end{studenti}
 
 \input{targa/ta}
@@ -441,30 +442,28 @@ usato per la teoria (figura~\ref{fig:d28-schema-ta}), che non è uno schema d'in
 
 % ============================================================
 \section{Come si effettua la verifica della prestazione di un TA?}\label{dom:D48}
-\aggiunta{33}
+\aggiunta[La risposta è quella degli studenti, corretta dove non coincide con le slide.]{33}
 
-La \textbf{prestazione} di un TA è il limite massimo della potenza apparente, in VA, assorbita dagli
-strumenti alimentati dal secondario, per un dato fattore di potenza, per cui valgono ancora le
-garanzie della classe di precisione.
-\fonte{tatv.pdf, p. 1}
-In base a questa definizione, verificare la prestazione significa controllare che la potenza apparente
-assorbita dagli strumenti collegati al secondario non superi quel limite. Se lo supera, gli errori
-di rapporto e d'angolo non sono più garantiti entro la classe.
-
-\paragraph{Perché il carico conta.} Gli errori del TA dipendono dall'impedenza collegata al secondario:
-\begin{equation}\label{eq:d48-errori}
-  \eta = -r\cos\varphi , \qquad \varepsilon_i \cong -r\sin\varphi , \qquad
-  r = \frac{|Z_{cp}|}{|Z_0|} ,
+\begin{studenti}[risposta corretta]
+Verificare la prestazione di un TA significa accertare che l'impedenza $Z$ collegata al secondario
+(strumenti di misura e cavi) non superi l'impedenza massima ammissibile
+\begin{equation}\label{eq:d48-zmax}
+  Z_{max} = \frac{\text{Prestazione}}{(I_{2n})^2} ,
 \end{equation}
-con $\eta$ errore di rapporto, $\varepsilon_i$ errore d'angolo, $Z_{cp}$ impedenza del carico riportata
-al primario, $Z_0$ impedenza del ramo percorso dalla corrente a vuoto $I_0$ e
-$\varphi = \varphi_0 - \varphi_s$. Per avere errori piccoli $r$ deve essere piccolo, cioè $Z_0$ deve
-essere grande rispetto all'impedenza totale secondaria.
-\fonte{tatv.pdf, pp. 2-3}
+con la prestazione in VA e $I_{2n}$ corrente nominale secondaria, entrambe lette sulla targa.
+\fonte{risposte-domande-misure-2.pdf, p. 33; formula confermata da \href{https://online.scuola.zanichelli.it/mirandola-files/Elettronica_V02/Capitolo_10/Mirandola_V2_10-4_Trasformatori_misura.pdf}{Mirandola, Zanichelli 2012}, p. 4}
+Se $Z$ supera $Z_{max}$, gli errori di rapporto e d'angolo non sono più garantiti entro la classe di
+precisione.
+\fonte{tatv.pdf, p. 1}
+\end{studenti}
 
-\lacuna{procedura di verifica della prestazione del TA non presente nel materiale del corso: il
-programma la nomina (ProgrammaDett2026_2027.pdf, p. 2), ma tatv.pdf dà solo la definizione di
-prestazione. La formula dell'impedenza massima $Z_{max}$ si trova solo nelle risposte degli studenti,
-riportate nel riquadro della sezione~\ref{dom:D26}.}
+\textbf{Che cosa è stato corretto.} Gli studenti scrivono che, se la condizione non è verificata, il nucleo
+satura, con derive termiche e gravi rischi di sicurezza. Le slide descrivono questi effetti per un altro
+caso, il \emph{secondario aperto} con il primario inserito: tutta la corrente diventa magnetizzante, la
+tensione al secondario sale a valori pericolosi, limitata solo dalla saturazione, e il nucleo può
+surriscaldarsi. Inoltre gli studenti contano solo lo strumento, mentre nel carico entrano anche i cavi.
+\fonte{tatv.pdf, p. 4; risposte-domande-misure-1.pdf, p. 9}
 
-\approfondisci{sez.~\ref{A-sec:15-ta-parametri}, \ref{A-sec:15-ta-reale}, \ref{A-sec:n20-verifica}}
+\lacuna{Il materiale del corso definisce la prestazione (tatv.pdf, p. 1) ma non descrive come verificarla.}
+
+\approfondisci{sez.~\ref{A-sec:15-ta-parametri}, \ref{A-sec:15-ta-secondario}, \ref{A-sec:n20-verifica}}
