@@ -1,0 +1,16 @@
+% Schema di principio della taratura della pila Weston con la tensione Josephson.
+% Disegno originale semplificato, usato da domande/partA.tex e sintetiche/partA.tex (D47).
+\newcommand{\schemaweston}{%
+\begin{circuitikz}[font=\small,>={Latex[length=2mm]}]
+  \node[draw,thick,align=center,minimum width=2.3cm,minimum height=1.1cm] (J) at (0,3.3)
+    {giunzione\\Josephson};
+  \draw[->,decorate,decoration={snake,post length=2mm}] (-2.9,3.3) -- (J.west)
+    node[midway,above=2pt] {$f$};
+  \draw (J.north) -- (0,4.4) to[rmeter,t=$D_1$] (4.5,4.4);
+  \draw (J.south) -- (0,2.2) -- (4.5,2.2);
+  \node[right] at (1.3,3.3) {$U_n$};
+  \draw (4.5,4.4) to[R,l_=$R_1$,*-*] (4.5,2.2) -- (4.5,1.3) to[R,l_=$R_2$,*-*] (4.5,-0.9);
+  \draw (4.5,1.3) to[rmeter,t=$D_2$] (0,1.3) to[battery1,l=$E$] (0,-0.9) -- (4.5,-0.9);
+  \draw (4.5,4.4) -- (7,4.4) to[american current source,invert,l=$I'$] (7,-0.9) -- (4.5,-0.9);
+  \node[left,align=right] at (-0.9,0.2) {pila\\Weston};
+\end{circuitikz}}

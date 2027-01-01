@@ -144,3 +144,45 @@ alimentazione in tensione. Entrambi gli elenchi coincidono con voci delle slide.
 \end{studenti}
 
 \approfondisci{sez.~\ref{A-sec:n25-estensimetri}}
+
+% ============================================================
+\section{Cosa sono gli estensimetri?}\label{dom:D49}
+\aggiunta{31}
+
+L'estensimetro è un dispositivo la cui \textbf{resistenza elettrica varia con lo sforzo}: è il modo più
+comune di misurare gli sforzi.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 15}
+Le slide chiamano \emph{sforzo} la deformazione relativa di un corpo dovuta a una forza applicata,
+\begin{equation}\label{eq:d49-sforzo}
+  \varepsilon = \frac{\Delta L}{L} ,
+\end{equation}
+con $L$ lunghezza e $\Delta L$ sua variazione: positivo in trazione, negativo in compressione.
+Essendo molto piccolo si esprime in microstrain, $\varepsilon\times10^{-6}$.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 14}
+
+\paragraph{Com'è fatto.} Il tipo più usato è l'estensimetro metallico vincolato: un filo molto sottile o,
+più spesso, una lamina metallica disposta a griglia, che massimizza la parte di metallo soggetta allo
+sforzo nella direzione parallela. La griglia è fissata a un supporto sottile (\emph{carrier}) attaccato
+direttamente al campione in prova, che così le trasferisce il proprio sforzo. Le resistenze nominali
+più comuni sono \qty{120}{\ohm}, \qty{350}{\ohm} e \qty{1000}{\ohm}.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 15}
+
+\paragraph{Sensibilità.} È espressa dal \emph{gauge factor}
+\begin{equation}\label{eq:d49-gf}
+  GF = \frac{\Delta R/R}{\Delta L/L} = \frac{\Delta R/R}{\varepsilon} ,
+\end{equation}
+con $R$ resistenza dell'estensimetro e $\Delta R$ sua variazione; per gli estensimetri metallici vale
+circa 2.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 15-16}
+
+\paragraph{Come si usa.} Le variazioni di resistenza sono minime: con $500\,\mu\varepsilon$ e $GF = 2$
+la variazione è dello \qty{0,1}{\percent}, cioè \qty{0,12}{\ohm} su \qty{120}{\ohm}. Inoltre la
+resistenza cambia anche con la temperatura. Per questi due motivi gli estensimetri si usano quasi sempre
+in un ponte di Wheatstone; il condizionamento necessario è nella sezione~\ref{dom:D46}.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 16}
+
+\verificare{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 15: la stessa pagina dice prima che la
+resistenza varia «in modo non lineare» con gli sforzi e poi che l'estensimetro risponde con una
+«variazione lineare» di resistenza.}
+
+\approfondisci{sez.~\ref{A-sec:n25-estensimetri}}

@@ -438,3 +438,33 @@ usato per la teoria (figura~\ref{fig:d28-schema-ta}), che non è uno schema d'in
 \end{figure}
 
 \approfondisci{sez.~\ref{A-sec:15-ta-funzione}, \ref{A-sec:09-tatv}, \ref{A-sec:15-ta-secondario}}
+
+% ============================================================
+\section{Come si effettua la verifica della prestazione di un TA?}\label{dom:D48}
+\aggiunta{33}
+
+La \textbf{prestazione} di un TA è il limite massimo della potenza apparente, in VA, assorbita dagli
+strumenti alimentati dal secondario, per un dato fattore di potenza, per cui valgono ancora le
+garanzie della classe di precisione.
+\fonte{tatv.pdf, p. 1}
+In base a questa definizione, verificare la prestazione significa controllare che la potenza apparente
+assorbita dagli strumenti collegati al secondario non superi quel limite. Se lo supera, gli errori
+di rapporto e d'angolo non sono più garantiti entro la classe.
+
+\paragraph{Perché il carico conta.} Gli errori del TA dipendono dall'impedenza collegata al secondario:
+\begin{equation}\label{eq:d48-errori}
+  \eta = -r\cos\varphi , \qquad \varepsilon_i \cong -r\sin\varphi , \qquad
+  r = \frac{|Z_{cp}|}{|Z_0|} ,
+\end{equation}
+con $\eta$ errore di rapporto, $\varepsilon_i$ errore d'angolo, $Z_{cp}$ impedenza del carico riportata
+al primario, $Z_0$ impedenza del ramo percorso dalla corrente a vuoto $I_0$ e
+$\varphi = \varphi_0 - \varphi_s$. Per avere errori piccoli $r$ deve essere piccolo, cioè $Z_0$ deve
+essere grande rispetto all'impedenza totale secondaria.
+\fonte{tatv.pdf, pp. 2-3}
+
+\lacuna{procedura di verifica della prestazione del TA non presente nel materiale del corso: il
+programma la nomina (ProgrammaDett2026_2027.pdf, p. 2), ma tatv.pdf dà solo la definizione di
+prestazione. La formula dell'impedenza massima $Z_{max}$ si trova solo nelle risposte degli studenti,
+riportate nel riquadro della sezione~\ref{dom:D26}.}
+
+\approfondisci{sez.~\ref{A-sec:15-ta-parametri}, \ref{A-sec:15-ta-reale}, \ref{A-sec:n20-verifica}}
