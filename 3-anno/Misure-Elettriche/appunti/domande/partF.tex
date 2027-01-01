@@ -1,0 +1,146 @@
+\chapter{Sistemi di condizionamento}
+
+I sistemi di condizionamento non sono nel programma dettagliato al 18/11, ma erano nel programma
+precedente
+\fonte{ProgrammaDett2026_2027.pdf, pp. 1-3; Programma2026_2027.pdf, p. 2}
+e sono stati trattati nella lezione finale, con le slide \emph{lezione1} (trasduttori e
+condizionamento) e \emph{lezione4} (condizionamento dei segnali). Le pagine barrate dallo studente,
+non svolte, non sono usate.
+
+% ============================================================
+\section{Quali sono le principali funzioni di un sistema di condizionamento?}\label{dom:D44}
+
+Quasi tutti i sensori e trasduttori generano segnali che vanno condizionati prima che il dispositivo
+di acquisizione dati (DAQ) possa acquisirli in modo affidabile e accurato. Il condizionamento
+comprende amplificazione, filtraggio, isolamento elettrico e multiplexing.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 2}
+\begin{itemize}
+  \item \textbf{Amplificazione}: porta il segnale alla portata dell'ADC, aumentando risoluzione e
+        sensibilità; va fatta il più vicino possibile alla sorgente, così il rumore raccolto dai
+        collegamenti pesa meno (migliore rapporto segnale/rumore).
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 2-3; lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 7}
+  \item \textbf{Filtraggio}: elimina il rumore in un intervallo di frequenze, tipicamente con un
+        passa-basso contro il rumore a \qty{50}{\hertz} della rete; hardware o software.
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 3; lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, pp. 7-8}
+  \item \textbf{Isolamento}: porta il segnale al dispositivo di misura senza collegamento fisico
+        (accoppiamento a trasformatore, ottico o capacitivo), interrompe i circuiti di terra, blocca
+        le alte tensioni e reietta la tensione di modo comune.
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 8}
+  \item \textbf{Alimentazione del trasduttore} (tensione o corrente) e \textbf{linearizzazione}
+        (hardware o software) dei trasduttori non lineari.
+        \fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 7}
+\end{itemize}
+Nella catena di misura il blocco di condizionamento sta tra l'elemento sensibile e l'unità di
+misura ed elaborazione (figura~\ref{fig:d44-catena}).
+\fonte{Caratteristiche.pdf, pp. 1-2}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      blocco/.style={draw, thick, minimum width=2.6cm, minimum height=1.4cm,
+                     align=center, font=\small\sffamily},
+      freccia/.style={-{Stealth[length=6pt]}, thick},
+      node distance=0.6cm]
+    \node[blocco] (sens) {Elemento\\sensibile};
+    \node[blocco, right=of sens, fill=titcol!8] (cond) {Blocco di\\Condizionamento};
+    \node[blocco, right=of cond] (elab) {Misura/\\Elaborazione};
+    \node[blocco, right=of elab] (pres) {Presentazione\\del\\risultato};
+    \draw[freccia] (sens) -- (cond);
+    \draw[freccia] (cond) -- (elab);
+    \draw[freccia] (elab) -- (pres);
+  \end{tikzpicture}
+  \caption{Schematizzazione di un sistema di misura: il blocco di condizionamento è il secondo
+  dei quattro blocchi funzionali. \fontecap{Caratteristiche.pdf, p. 1}}
+  \label{fig:d44-catena}
+\end{figure}
+
+\begin{studenti}
+Le risposte degli studenti aggiungono l'\textbf{antialiasing}: eliminare con un passa-basso le
+componenti sopra la frequenza di Nyquist (metà della frequenza di campionamento), oppure aumentare
+la frequenza di campionamento.
+\fonte{risposte-domande-misure-1.pdf, p. 1; risposte-domande-misure-2.pdf, p. 29}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n25-condizionamento}, \ref{A-sec:n25-isolamento}, \ref{A-sec:08-catena}}
+
+% ============================================================
+\section{Di quali tipi di condizionamento hanno bisogno le termocoppie? (indicarne almeno
+due)}\label{dom:D45}
+\varianti{Di quali funzioni di condizionamento hanno bisogno le termocoppie?}
+
+Le termocoppie richiedono \textbf{amplificazione}, \textbf{linearizzazione} e
+\textbf{compensazione del giunto freddo}.
+\fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 8}
+\begin{itemize}
+  \item \emph{Amplificazione}: la termocoppia dà tensioni molto piccole (il tipo J varia di circa
+        \qty{50}{\micro\volt/\celsius}), quindi va amplificata vicino alla sorgente; nell'esempio
+        delle slide \qty{200}{\micro\volt} di rumore su \qty{10}{\metre} di cavo danno circa
+        \qty{4}{\celsius} di errore senza amplificazione e \qty{0,03}{\celsius} con guadagno 500
+        vicino alla termocoppia.
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 2-3}
+  \item \emph{Linearizzazione}: la tensione di Seebeck non è lineare con la temperatura; per piccole
+        variazioni $\Delta V \approx S\,\Delta T$, con $\Delta V$ variazione di tensione, $S$
+        coefficiente di Seebeck (che varia con la temperatura) e $\Delta T$ variazione di
+        temperatura. Una variazione di \qty{10}{\milli\volt} non corrisponde a 10 gradi.
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 9; lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 7}
+  \item \emph{Compensazione del giunto freddo}: collegando la termocoppia ai morsetti di rame del
+        dispositivo si creano altre giunzioni (J2, J3) con tensioni proprie; bisogna conoscerne la
+        temperatura e sottrarne il contributo. Il nome viene dalla pratica di tenere la giunzione di
+        riferimento a \qty{0}{\celsius} in un bagno di ghiaccio.
+        \fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 10}
+\end{itemize}
+Una termocoppia non ha bisogno di alimentazione.
+\fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 3}
+Con macchine ad alta tensione serve anche l'\textbf{isolamento}: la termocoppia dà meno di
+\qty{50}{\milli\volt} differenziali, ma può trovarsi a un'elevata tensione di modo comune.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 8}
+
+\begin{studenti}
+Le risposte degli studenti indicano le stesse tre funzioni; per la compensazione descrivono la
+tecnica software, che misura con un sensore la temperatura del giunto di riferimento. L'altra
+raccolta cita solo compensazione e linearizzazione.
+\fonte{risposte-domande-misure-1.pdf, p. 2; risposte-domande-misure-2.pdf, p. 30}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n25-termocoppie}}
+
+% ============================================================
+\section{Di quali tipi di condizionamento hanno bisogno gli estensimetri?}\label{dom:D46}
+
+Gli estensimetri richiedono \textbf{alimentazione in tensione}, \textbf{configurazione a ponte} e
+\textbf{linearizzazione}.
+\fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 8}
+L'estensimetro è un dispositivo la cui resistenza varia con lo sforzo $\varepsilon = \Delta L/L$;
+la sensibilità è il gauge factor $GF = (\Delta R/R)/\varepsilon$, circa 2 per gli estensimetri
+metallici. Le variazioni di resistenza sono minime (\qty{0,12}{\ohm} su \qty{120}{\ohm} per
+$500\,\mu\varepsilon$), quindi si usa un ponte di Wheatstone.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 14-16}
+Le funzioni del condizionatore per estensimetri sono:
+\begin{itemize}
+  \item \emph{completamento del ponte}, con resistenze ben adattate che danno il riferimento
+        $V_{EX}/2$;
+  \item \emph{alimentazione del ponte} con tensione costante (circa \qty{3}{\volt} o
+        \qty{10}{\volt}), eventualmente con \emph{rilevamento remoto} della tensione;
+  \item \emph{amplificazione}, perché l'uscita è in genere sotto \qty{10}{\micro\volt/\volt};
+  \item \emph{bilanciamento del ponte} (azzeramento dell'offset), via software, con un potenziometro
+        o con azzeramento bufferizzato;
+  \item \emph{taratura dello shunt}: una resistenza nota su un ramo simula uno sforzo noto.
+\end{itemize}
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 20-22}
+Il quarto di ponte è non lineare,
+$V_O/V_{EX} = -\tfrac{GF\,\varepsilon}{4}\cdot\tfrac{1}{1+GF\,\varepsilon/2}$; il mezzo ponte
+($-GF\,\varepsilon/2$) e il ponte intero raddoppiano e quadruplicano la sensibilità, e un estensimetro
+\emph{dummy} compensa la temperatura.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 17-18}
+Nelle annotazioni dello studente: lo sforzo si misura con un ponte di Wheatstone incorporato sulle
+schede.
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 14 (annotazione a mano)}
+
+\begin{studenti}
+Le due raccolte di risposte elencano, rispettivamente, alimentazione in tensione, configurazione a
+ponte e linearizzazione; e amplificazione, completamento del ponte, azzeramento del ponte,
+alimentazione in tensione. Entrambi gli elenchi coincidono con voci delle slide.
+\fonte{risposte-domande-misure-1.pdf, p. 14; risposte-domande-misure-2.pdf, p. 31}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n25-estensimetri}}

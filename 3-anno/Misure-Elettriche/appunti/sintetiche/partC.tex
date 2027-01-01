@@ -1,0 +1,165 @@
+% Risposte sintetiche, parte C — Strumenti elettromeccanici, inserzione, TA e TV (D21-D28)
+% Ristretta da domande/partC.tex (verificata il 2026-11-21) e dalla correzione del 25/11.
+\chapter{Strumenti elettromeccanici, inserzione degli strumenti, TA e TV}
+
+% ------------------------------------------------------------
+\section{In che cosa consistono gli errori d'inserzione in un metodo di misurazione?}\label{dom:D21}
+\parolachiave{errori sistematici dovuti all'inserzione degli strumenti di misura}
+
+Per misurare bisogna inserire gli strumenti nel sistema, e l'inserzione altera sempre il sistema e
+in generale la grandezza che si vuole misurare: questa alterazione è l'\emph{errore di inserzione}. È
+un errore sistematico, dovuto agli strumenti senza i quali la misura non si potrebbe fare.
+\fonte{Caratteristiche.pdf, p. 9; Correzione_simulazione_scritto_2026-11-25.md, dom. 8}
+La sua entità dipende dall'energia scambiata tra sistema e strumento. Lo strumento si schematizza
+con la sua impedenza d'ingresso: l'errore è piccolo se l'impedenza del \textbf{voltmetro} è molto
+più elevata di quella equivalente del sistema vista dai punti di inserzione, e se quella
+dell'\textbf{amperometro} è molto più piccola di quella del sistema.
+\fonte{Caratteristiche.pdf, p. 9}
+Gli strumenti elettromeccanici prelevano energia dal circuito in cui sono inseriti e provocano
+così un \emph{errore di consumo}: è sistematico e richiede una correzione del valore misurato.
+\fonte{strelemec.pdf, pp. 20, 30}
+
+\begin{correzione}
+La risposta \enquote{errori derivanti dall'aggiunta di componenti al circuito principale} è giusta
+ma generica:
+\enquote{non scrivete \textquotedblleft componente\textquotedblright\ generico}. Vanno nominati gli
+strumenti, che alterano sistematicamente le condizioni del circuito.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 8}
+\end{correzione}
+\estesa{D21}
+
+% ------------------------------------------------------------
+\section{Descrivere il principio di funzionamento di uno strumento magnetoelettrico}\label{dom:D22}
+\varianti{Descrivere il funzionamento di uno strumento magnetoelettrico}
+\parolachiave{coppia tra il campo del magnete permanente e la corrente nella bobina mobile}
+
+Un magnete permanente fisso genera un'induzione $B$ costante e radiale nel traferro; una bobina
+mobile, percorsa dalla corrente continua $I$ da misurare, è immersa in questo campo. Sui lati attivi
+nasce una forza e quindi una coppia motrice proporzionale alla corrente:
+\[
+  F = m\,B\,\ell\,I, \qquad C_m = m\,B\,\ell\,d\,I = K_m\,I .
+\]
+Le molle antagoniste danno la coppia resistente $C_r = K_r\,\delta$. All'equilibrio $C_m = C_r$:
+\[
+  K_m\,I = K_r\,\delta \quad\Longrightarrow\quad \delta \propto I ,
+\]
+quindi la scala è lineare. I termini:
+\begin{itemize}
+  \item $m$ numero di spire della bobina mobile; $\ell$ lato attivo e $d$ altra dimensione del
+        telaietto $\ell\times d$ su cui è avvolta la bobina;
+  \item $B$ induzione nel traferro; $I$ corrente nella bobina;
+  \item $K_m = m\,B\,\ell\,d$ costante; $K_r$ fattore che tiene conto del coefficiente di torsione
+        delle molle;
+        $\delta$ angolo di deflessione dell'indice.
+\end{itemize}
+Poiché $C_m$ cambia segno con il verso della corrente, lo strumento funziona solo in continua.
+\fonte{strelemec.pdf, pp. 2, 14-16}
+
+\begin{correzione}
+Il magnete permanente \emph{non} è percorso da corrente: genera un flusso magnetico costante, cioè
+un'induzione; l'altro elemento è la bobina percorsa da corrente. Di una risposta il professore ha
+apprezzato l'equilibrio tra coppia motrice e coppia resistente (\enquote{l'equilibrio l'hai detto
+benissimo; il resto non è essenziale}: il resto erano sospensione e smorzamento). Se si scrive la
+formula, vanno definiti tutti i termini.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 3}
+\end{correzione}
+\estesa{D22}
+
+% ------------------------------------------------------------
+\section{Descrivere il principio di funzionamento di uno strumento elettrodinamico}\label{dom:D23}
+\varianti{Qual’è il principio di funzionamento di uno strumento elettrodinamico?}
+\parolachiave{coppia tra due bobine percorse da corrente, una fissa e una mobile}
+
+È lo strumento a bobina mobile in cui il magnete permanente è sostituito da una bobina fissa,
+senza parti ferromagnetiche. La bobina fissa, percorsa da $I_f$, crea in aria l'induzione
+$B = K\,N_f\,I_f$; la bobina mobile, percorsa da $I_m$, subisce la coppia motrice
+\[
+  C_m = K'\,I_m\,I_f \quad\text{(continua)}, \qquad
+  C_m = K''\,I_m\,I_f\cos\varphi \quad\text{(alternata)} .
+\]
+Con la coppia resistente delle molle $C_r = K_r\,\delta$, all'equilibrio
+$\delta \propto I_m\,I_f$. I termini: $N_f$ numero di conduttori della bobina fissa; $K$, $K'$,
+$K''$ costanti; $K_r$ costante delle molle; $\delta$ angolo di deflessione; in alternata $I_f$, $I_m$
+sono valori efficaci di correnti della stessa frequenza e $\varphi$ il loro sfasamento.
+\fonte{strelemec.pdf, pp. 21-23}
+In alternata l'equipaggio mobile, per la sua inerzia, segue il valore medio della coppia. Lo
+strumento funziona quindi in continua e in alternata e, collegando opportunamente le bobine, dà
+voltmetro, amperometro e wattmetro.
+\fonte{strelemec.pdf, pp. 2, 23-24, 27, 30}
+\estesa{D23}
+
+% ------------------------------------------------------------
+\section{Come si può misurare in c.c.\ una tensione troppo elevata rispetto alla portata del voltmetro?}\label{dom:D24}
+\parolachiave{resistore addizionale in serie allo strumento}
+
+Si pone in serie allo strumento magnetoelettrico, che per principio è un amperometro in continua,
+un \emph{resistore addizionale} di valore elevato (in manganina): si ottiene un voltmetro di portata
+maggiore, fino a $4\div5$~\unit{\kilo\volt}. Il voltmetro così ottenuto si caratterizza con la
+resistenza specifica, cioè la resistenza che presenta nella portata \qty{1}{\volt}:
+\[
+  R_{\mathrm{sp}} = \frac{1}{I_{\mathrm{f.s.}}}\quad[\unit{\ohm\per\volt}],
+\]
+dove $I_{\mathrm{f.s.}}$ è la corrente di fondo scala dello strumento. Lo strumento preleva energia
+dal circuito e introduce un errore di consumo.
+\fonte{strelemec.pdf, pp. 18-20}
+\lacuna{Lo schema e la formula di dimensionamento del resistore addizionale non sono nel
+materiale: strelemec.pdf, p.~18 lo descrive solo a parole.}
+\estesa{D24}
+
+% ------------------------------------------------------------
+\section{Come si può misurare in c.a.\ una tensione troppo elevata rispetto alla portata del voltmetro?}\label{dom:D25}
+\parolachiave{trasformatore di tensione (TV)}
+
+Si antepone al voltmetro un trasformatore di tensione: il primario è \emph{in derivazione} sulla
+linea, il secondario alimenta il voltmetro. Il rapporto nominale è $K_n = V_{1n}/V_{2n}$, con
+$V_{1n}$ e $V_{2n}$ tensioni nominali di primario e secondario; le tensioni secondarie superano
+raramente i $100\div120$~\unit{\volt}. La carcassa e un morsetto del secondario vanno a terra, per
+la sicurezza in caso di guasto dell'isolamento. Il TV conviene per sicurezza, perché isola
+galvanicamente il circuito di misura, e per economia, perché permette portate normalizzate e
+strumenti di serie.
+\fonte{tatv.pdf, pp. 7, 10}
+\estesa{D25}
+
+% ------------------------------------------------------------
+\section{Quali sono i dati di targa di un TA?}\label{dom:D26}
+\parolachiave{correnti nominali primaria e secondaria, prestazione, classe di precisione}
+
+Nelle slide il TA è caratterizzato dal rapporto nominale $K_n = I_{1n}/I_{2n}$ tra le correnti
+nominali primaria e secondaria, dalla prestazione (massima potenza apparente in VA assorbibile dagli
+strumenti sul secondario con le garanzie di classe) e dalla classe di precisione (\num{0,1},
+\num{0,2}, \num{0,5}, 1, 3, 5).
+\fonte{tatv.pdf, pp. 1-2}
+\lacuna{Le slide non usano l'espressione «dati di targa» e non elencano i dati della targa del TA.}
+
+\input{targa/ta}
+\estesa{D26}
+
+% ------------------------------------------------------------
+\section{Quali sono i dati di targa principali dei TV?}\label{dom:D27}
+\parolachiave{tensioni nominali primaria e secondaria, prestazione, classe di precisione}
+
+Nelle slide il TV è caratterizzato dal rapporto nominale $K_n = V_{1n}/V_{2n}$ tra le tensioni
+nominali di primario e secondario e dalla classe di precisione (\num{0,1}, \num{0,2}, \num{0,5},
+1, 3, 5); le tensioni secondarie superano raramente i $100\div120$~\unit{\volt}.
+\fonte{tatv.pdf, pp. 2, 7-8, 10}
+\lacuna{Le slide non usano l'espressione «dati di targa», non elencano i dati della targa del TV e
+definiscono la prestazione solo per il TA (per il TV la citano a proposito delle alte tensioni,
+tatv.pdf, p.~10).}
+
+\input{targa/tv}
+\estesa{D27}
+
+% ------------------------------------------------------------
+\section{Disegnare lo schema d'inserzione di un TA in un circuito monofase}\label{dom:D28}
+\parolachiave{primario in serie, secondario chiuso sull'amperometro}
+
+Il primario del TA è \emph{in serie} al circuito ed è attraversato dalla corrente da misurare; il
+secondario è chiuso su un amperometro di portata adatta (di solito 5 o \qty{10}{\ampere}). Il TA
+isola galvanicamente i due circuiti.
+\fonte{tatv.pdf, p. 1}
+Il secondario non va mai aperto con il primario inserito: prima si cortocircuitano i suoi
+morsetti, altrimenti tutta la corrente diventa magnetizzante e la tensione al secondario sale a
+valori pericolosi.
+\fonte{tatv.pdf, p. 4}
+\lacuna{Il materiale non contiene uno schema d'inserzione del TA in un circuito monofase.}
+\estesa{D28}

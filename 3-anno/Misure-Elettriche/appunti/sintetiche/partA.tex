@@ -1,0 +1,138 @@
+% Risposte sintetiche, parte A — Metrologia, SI e campioni (D01-D07)
+% Ristretta da domande/partA.tex (verificata il 2026-11-21).
+\chapter{Metrologia, Sistema Internazionale e campioni}
+
+% ------------------------------------------------------------
+\section{Che cos'è il SIT?}\label{dom:D01}
+\parolachiave{organismo che accredita i centri di taratura}
+
+Il SIT (Sistema Italiano di Taratura) è l'organismo di accreditamento dei centri di taratura,
+gestito da INRIM ed ENEA; fa parte del Sistema Nazionale di Taratura istituito con la legge
+n.~273 del 1991. Gli Istituti Metrologici Primari (INRIM, ENEA) realizzano, conservano e
+disseminano i campioni primari delle unità SI; la disseminazione avviene direttamente o tramite i
+centri di taratura accreditati dal SIT.
+\fonte{Riferibilita1.pdf, pp. 10-11; ProgrammaDett2026_2027.pdf, p. 1}
+Le fonti INRIM indicano invece come ente di accreditamento ACCREDIA, che accredita i laboratori di
+taratura (centri LAT).
+\fonte{NuovoSI_INRIM.pdf, p. 16; 3_FERNICOLA.pdf, p. 13}
+\estesa{D01}
+
+% ------------------------------------------------------------
+\section{Elencare le costanti universali su cui si basa il nuovo Sistema Internazionale delle
+unità di misura}\label{dom:D02}
+\parolachiave{sette costanti definitorie con valore numerico esatto}
+
+Dal 20 maggio 2019 tutte le unità del SI sono definite tramite sette \emph{costanti definitorie},
+di cui si fissa il valore numerico esatto (senza incertezza):
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Costante definitoria & Simbolo & Valore numerico & Unità \\
+  \midrule
+  frequenza della transizione iperfine del Cs-133 & $\Delta\nu_{\mathrm{Cs}}$ & \num{9192631770} & \unit{Hz} \\
+  velocità della luce nel vuoto & $c$ & \num{299792458} & \unit{m.s^{-1}} \\
+  costante di Planck & $h$ & \num{6.62607015e-34} & \unit{J.s} \\
+  carica elementare & $e$ & \num{1.602176634e-19} & \unit{C} \\
+  costante di Boltzmann & $k$ & \num{1.380649e-23} & \unit{J.K^{-1}} \\
+  costante di Avogadro & $N_{\mathrm A}$ & \num{6.02214076e23} & \unit{mol^{-1}} \\
+  efficienza luminosa (rad.\ monocromatica a \qty{540e12}{\hertz}) & $K_{\mathrm{cd}}$ & \num{683} & \unit{lm.W^{-1}} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Qualunque unità del SI si scrive tramite una costante definitoria o tramite prodotti e quozienti
+di costanti definitorie.
+\fonte{NuovoSI_INRIM.pdf, pp. 11-13; SI-Brochure-9.pdf, pp. 129-130}
+\estesa{D02}
+
+% ------------------------------------------------------------
+\section{Spiegare in cosa consiste l'effetto Hall}\label{dom:D03}
+\parolachiave{tensione trasversale in un conduttore percorso da corrente e immerso in un campo magnetico}
+
+Se un conduttore percorso dalla corrente $I$ è immerso in un campo magnetico perpendicolare
+(induzione $B$), oltre alla tensione nella direzione della corrente compare una tensione
+trasversale $V_H$. Il rapporto $V_H/I$ è la \emph{resistenza di Hall}, proporzionale a $B$.
+\fonte{JosephsonHall.pdf, p. 6}
+
+\emph{Effetto Hall quantistico}: in un gas elettronico bidimensionale, con $B$ dell'ordine di
+\qty{10}{\tesla} e temperature di pochi kelvin, la resistenza di Hall assume valori discreti
+\[
+  R_H = \frac{V_H}{I} = \frac{h}{i\,e^2} = \frac{\qty{25812,807}{\ohm}}{i},
+\]
+dove $h$ è la costante di Planck, $e$ la carica dell'elettrone e $i$ un numero intero. È quindi un
+campione naturale di resistenza, riproducibile con accuratezza migliore di $1\times10^{-9}$.
+\fonte{JosephsonHall.pdf, pp. 5-7}
+\estesa{D03}
+
+% ------------------------------------------------------------
+\section{In che cosa consiste l'effetto Josephson in alternata?}\label{dom:D04}
+\parolachiave{legame tra tensione e frequenza in una giunzione Josephson}
+
+Una giunzione Josephson è formata da due superconduttori separati da un isolante estremamente
+sottile. Nell'effetto in alternata, se alla giunzione si applica una tensione $V$, essa genera una
+corrente alternata di frequenza
+\[
+  f = \frac{2e}{h}\,V ,
+\]
+con $e$ carica dell'elettrone e $h$ costante di Planck.
+\fonte{JosephsonHall.pdf, pp. 2-3}
+In pratica si usa il procedimento inverso: si irradia la giunzione con una sorgente di frequenza
+dell'ordine di decine di GHz e la tensione ai suoi capi si ricava dalla frequenza della sorgente.
+Una tensione si misura così con una misura di frequenza, con incertezza inferiore a una parte su un
+miliardo: il volt è riferito al secondo.
+\fonte{JosephsonHall.pdf, pp. 3-4}
+\estesa{D04}
+
+% ------------------------------------------------------------
+\section{Come si può modellizzare un campione di L?}\label{dom:D05}
+\parolachiave{induttanza con la sua resistenza: non è un'induttanza pura}
+
+L'induttore campione è un filo avvolto su un supporto isolante (per evitare le correnti di
+Foucault). Non è un'induttanza pura: la resistenza ohmica dell'avvolgimento non è mai nulla e va
+considerata nei parametri del circuito.
+\fonte{Campioni_di_Laboratorio_Slides.pdf, p. 30}
+Nei ponti in alternata l'induttore compare quindi come induttanza $L$ con la sua resistenza $R$;
+il modello equivalente va conosciuto prima ed è legato alla frequenza a cui si opera.
+\fonte{ponticcca.pdf, p. 3; Ponti_in_alternata.pdf, pp. 7-8}
+\lacuna{Le slide non riportano uno schema circuitale equivalente dell'induttore campione.}
+\estesa{D05}
+
+% ------------------------------------------------------------
+\section{Come si può modellizzare una resistenza in c.a.?}\label{dom:D06}
+\parolachiave{reattanza trascurabile, costante di tempo $\tau = L/R$}
+
+Un resistore usato in alternata deve avere reattanza trascurabile; lo si descrive con la
+resistenza $R$ e con la costante di tempo
+\[
+  \tau = \frac{L}{R},
+\]
+dove $L$ è l'induttanza del resistore; si cercano valori di $\tau$ da \qty{e-6}{\second} a
+\qty{e-8}{\second}.
+\fonte{Campioni_di_Laboratorio_Slides.pdf, p. 17}
+Per ridurre $L$ si usa l'\emph{avvolgimento bifilare}: il filo è ripiegato a metà e le due metà,
+percorse dalla corrente in senso opposto, producono flussi che tendono ad annullarsi. Resta però la
+capacità tra le due metà: in genere prevale l'induttanza per $R<\qty{100}{\ohm}$ e la capacità per
+$R>\qty{100}{\ohm}$, dove si usano $n$ sezioni da $R/n$ in serie.
+\fonte{Campioni_di_Laboratorio_Slides.pdf, pp. 17-19}
+\estesa{D06}
+
+% ------------------------------------------------------------
+\section{Come si definisce l'errore assoluto di una misura?}\label{dom:D07}
+\varianti{Come di definisce l’errore assoluto di misura?}
+\parolachiave{differenza tra valore misurato e valore di riferimento}
+
+Le slide non definiscono un \enquote{errore assoluto} generico; definiscono l'\emph{errore di
+misura} come differenza tra il valore misurato e un valore di riferimento (VIM 2.16), oppure, nella
+guida NPL, tra il valore misurato e il valore vero, cioè quello di una misurazione teoricamente
+perfetta.
+\fonte{a1_dizionario_minimo.pdf, p. 11; gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 17}
+Se l'errore è noto (per esempio da un certificato di taratura) si applica una correzione; se non è
+noto, è una fonte di incertezza.
+\fonte{gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 17}
+
+\begin{studenti}
+Una raccolta scrive $E_{ass} = V_{esatto} - V_{misurato}$. Non coincide con le slide, che parlano
+di differenza tra valore misurato e valore di riferimento (o vero) senza scrivere una formula con
+il segno: qui è scritta come valore vero meno valore misurato.
+\fonte{risposte-domande-misure-2.pdf, p. 17; a1_dizionario_minimo.pdf, p. 11}
+\end{studenti}
+\estesa{D07}

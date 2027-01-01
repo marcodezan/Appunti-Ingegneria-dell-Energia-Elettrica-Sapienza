@@ -1,0 +1,183 @@
+% ============================================================
+%  Preambolo — Appunti di Misure Elettriche
+% ============================================================
+
+% ---------- Codifica, lingua, font ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,mathtools}
+\usepackage{libertinus}            % testo e matematica Libertinus (pdflatex)
+\usepackage{bm}
+\usepackage[final]{microtype}
+\usepackage{csquotes}
+% caratteri Unicode che possono comparire nel testo
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+
+% ---------- Pagina ----------
+\usepackage[a4paper,top=2.6cm,bottom=2.8cm,inner=2.7cm,outer=2.7cm,
+            headheight=14pt,headsep=0.9cm,footskip=1.2cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\linespread{1.06}
+\emergencystretch=1.5em
+
+% ---------- Colori ----------
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\definecolor{titcol}{RGB}{28,62,108}     % titoli
+\definecolor{defcol}{RGB}{31,88,150}     % definizioni
+\definecolor{teocol}{RGB}{112,48,130}    % teoremi / leggi
+\definecolor{esecol}{RGB}{28,112,72}     % esempi
+\definecolor{osscol}{RGB}{95,99,104}     % osservazioni
+\definecolor{laccol}{RGB}{214,118,0}     % lacune
+\definecolor{vercol}{RGB}{192,28,48}     % punti da verificare
+\definecolor{fontecol}{RGB}{110,110,110} % fonti
+
+% ---------- Pacchetti vari ----------
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em,parsep=0.2em}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period,
+            margin=0.5cm,skip=6pt]{caption}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={\,},
+         exponent-product=\cdot,inter-unit-product=\ensuremath{{}\cdot{}},
+         list-final-separator={ e },per-mode=symbol,
+         range-open-phrase={},range-phrase={\,\textendash\,},range-units=single}
+
+% ---------- Figure: TikZ, pgfplots, circuitikz ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes,decorations.pathreplacing,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18,
+  /pgf/number format/use comma,
+  every axis/.append style={font=\small,line width=0.6pt},
+  every axis plot/.append style={line width=0.9pt}}
+\usepackage[european,straightvoltages]{circuitikz}
+\ctikzset{bipoles/length=1.0cm}
+\usepackage[strings]{underscore}   % "_" nei nomi dei file in \fonte (va dopo pgfplots)
+
+% ---------- Titoli ----------
+\usepackage{titlesec}
+\titleformat{\part}[display]
+  {\centering\sffamily\bfseries\color{titcol}}
+  {\Large\MakeUppercase{Parte}~\thepart}{1.2em}{\Huge}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{titcol}}
+  {\large\MakeUppercase{Capitolo}~\thechapter}{0.5em}
+  {\huge}[\vspace{3pt}{\color{titcol}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{26pt}
+\titleformat{\section}
+  {\sffamily\bfseries\Large\color{titcol}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\sffamily\bfseries\large\color{titcol}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\normalsize\color{titcol}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- Testatine ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{titcol}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Ambienti (definizione, teorema, esempio, osservazione) ----------
+\usepackage[most]{tcolorbox}
+\tcbset{
+  blocco/.style={enhanced,breakable,sharp corners,
+    boxrule=0pt,leftrule=2.4pt,toprule=0pt,bottomrule=0pt,rightrule=0pt,
+    left=9pt,right=8pt,top=2pt,bottom=5pt,
+    fonttitle=\sffamily\bfseries\small,titlerule=0pt,
+    toptitle=4pt,bottomtitle=1pt,lefttitle=9pt,
+    before skip=9pt plus 2pt,after skip=9pt plus 2pt,
+    parbox=false},
+  blocco colore/.style={blocco,colframe=#1,colback=#1!5,
+    colbacktitle=#1!5,coltitle=#1!85!black}
+}
+\newcommand{\titoloblocco}[1]{\if\relax\detokenize{#1}\relax\else\ \textendash\ #1\fi}
+\newtcolorbox[auto counter,number within=chapter]{definizione}[1][]{%
+  blocco colore=defcol,title={Definizione~\thetcbcounter\titoloblocco{#1}}}
+\newtcolorbox[use counter from=definizione]{teorema}[1][]{%
+  blocco colore=teocol,title={Teorema~\thetcbcounter\titoloblocco{#1}}}
+\newtcolorbox[use counter from=definizione]{esempio}[1][]{%
+  blocco colore=esecol,title={Esempio~\thetcbcounter\titoloblocco{#1}}}
+\newtcolorbox[use counter from=definizione]{osservazione}[1][]{%
+  blocco colore=osscol,title={Osservazione~\thetcbcounter\titoloblocco{#1}}}
+
+% ---------- \fonte{file, p. N} ----------
+%  A fine blocco, allineata a destra, in piccolo. Se è lunga va a capo da sola.
+\makeatletter
+\newlength{\fonte@wd}
+\newcommand{\fonte@fmt}[1]{{\color{fontecol}\sffamily\footnotesize[\,#1\,]}}
+\DeclareRobustCommand{\fonte}[1]{%
+  \settowidth{\fonte@wd}{\fonte@fmt{#1}}%
+  \ifdim\fonte@wd>0.72\linewidth
+    \par\nopagebreak{\raggedleft\fonte@fmt{#1}\par}%
+  \else
+    \ifvmode\noindent\else\unskip\fi
+    \nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill
+    \hbox{\fonte@fmt{#1}}%
+    {\parfillskip=0pt\finalhyphendemerits=0\par}%
+  \fi}
+% versione in linea, per le didascalie
+\DeclareRobustCommand{\fontecap}[1]{{\color{fontecol}\sffamily\footnotesize[\,#1\,]}}
+
+% ---------- \lacuna{...} e \verificare{...} ----------
+\tcbset{
+  avviso/.style={enhanced,breakable,arc=1.5pt,boxrule=0.9pt,
+    left=7pt,right=7pt,top=4pt,bottom=4pt,
+    before skip=8pt plus 2pt,after skip=8pt plus 2pt,
+    fontupper=\small,parbox=false}
+}
+\newcommand{\elencocap}{\ifnum\value{chapter}>0 \thechapter\else --\fi}
+\newcommand{\lacuna}[1]{%
+  \begin{tcolorbox}[avviso,colframe=laccol,colback=laccol!9]%
+    \addcontentsline{lac}{voceavviso}{\protect\numberline{\elencocap}#1}%
+    {\sffamily\bfseries\color{laccol!85!black}Lacuna.}\ #1%
+  \end{tcolorbox}}
+\newcommand{\verificare}[1]{%
+  \begin{tcolorbox}[avviso,colframe=vercol,colback=vercol!7]%
+    \addcontentsline{ver}{voceavviso}{\protect\numberline{\elencocap}#1}%
+    {\sffamily\bfseries\color{vercol!85!black}Da verificare.}\ #1%
+  \end{tcolorbox}}
+\newcommand{\l@voceavviso}{\@dottedtocline{1}{0em}{2.2em}}
+% Elenco automatico finale (con numero di pagina)
+\newcommand{\elencoavvisi}{%
+  \chapter*{Elenco delle lacune e dei punti da verificare}%
+  \addcontentsline{toc}{chapter}{Elenco delle lacune e dei punti da verificare}%
+  \markboth{Lacune e punti da verificare}{}%
+  {\small La prima colonna indica il capitolo, l'ultima la pagina.\par}
+  \section*{\textcolor{laccol!85!black}{Lacune}}%
+  {\small\@starttoc{lac}}%
+  \section*{\textcolor{vercol!85!black}{Punti da verificare}}%
+  {\small\@starttoc{ver}}}
+\makeatother
+
+% ---------- Utilità ----------
+% (le unità si scrivono con siunitx: \qty{3}{\volt}, \unit{\ohm}, \num{1,5e-3})
+\newcommand{\dd}{\mathrm{d}}
+
+% ---------- Collegamenti ----------
+\usepackage[colorlinks=true,linkcolor=titcol,urlcolor=titcol,
+            citecolor=titcol,pdfusetitle,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}

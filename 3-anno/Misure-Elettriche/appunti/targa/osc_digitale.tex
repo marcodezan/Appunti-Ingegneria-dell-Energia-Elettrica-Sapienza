@@ -1,0 +1,34 @@
+% Dati di targa dell'oscilloscopio digitale da fonte esterna (internet), richiesti dallo studente il 2026-11-28.
+% Incluso sia da domande/partD.tex sia da sintetiche/partD.tex.
+\begin{web}[i 6 dati di targa principali dell'oscilloscopio digitale]
+\begin{enumerate}
+  \item \textbf{Banda passante}: per Rohde \& Schwarz è la specifica più importante di ogni
+        oscilloscopio digitale; è la frequenza alla quale una sinusoide è attenuata di
+        \qty{3}{dB}, cioè al \qty{70,7}{\percent} dell'ampiezza vera.
+        \fonte{Rohde \& Schwarz, Oscilloscope Fundamentals, p. 14}
+  \item \textbf{Frequenza di campionamento}, in S/s: numero di campioni acquisiti in un secondo;
+        secondo Rohde \& Schwarz deve essere almeno \num{2,5} volte la banda dell'oscilloscopio.
+        Più è alta, più dettagliata è la forma d'onda visualizzata.
+        \fonte{Rohde \& Schwarz, Oscilloscope Fundamentals, p. 15; Tektronix, XYZs of Oscilloscopes, p. 38}
+  \item \textbf{Lunghezza del record} (profondità di memoria), in punti: quanti dati si catturano
+        per canale; a memoria fissata, la durata acquisita è inversamente proporzionale alla
+        frequenza di campionamento.
+        \fonte{Tektronix, XYZs of Oscilloscopes, p. 39}
+  \item \textbf{Risoluzione verticale}, in bit dell'ADC: con 8 bit il segnale è convertito in 256
+        livelli distribuiti sulla scala in V/div; a \qty{1}{\milli\volt}/div il bit meno
+        significativo vale \qty{39}{\micro\volt}.
+        \fonte{Rohde \& Schwarz, Oscilloscope Fundamentals, p. 16}
+  \item \textbf{Tempo di salita} $t_r$: legato alla banda $B$ da $B = k/t_r$, con $k$ tra
+        \num{0,35} e \num{0,45}.
+        \fonte{Tektronix, XYZs of Oscilloscopes, p. 37}
+  \item \textbf{Numero di canali}: di solito 2 o 4 canali analogici; gli oscilloscopi a segnali
+        misti aggiungono 16 canali logici.
+        \fonte{Rohde \& Schwarz, Oscilloscope Fundamentals, p. 15}
+\end{enumerate}
+La regola di Rohde \& Schwarz confronta la frequenza di campionamento con la banda
+dell'oscilloscopio; quella delle slide ($f_c \ge 5\cdot f_{\max\_segnale}$) la confronta con la
+frequenza massima del segnale.
+\par{\small\raggedright Consultate il 28/11/2026:\\
+\url{https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_brochures_and_datasheets/pdf_1/Oscilloscope-Fundamentals_bro_en_3608-2720-62_v0200.pdf}\\
+\url{https://engineering.purdue.edu/~aae520/tek-scope-primer.pdf}\par}
+\end{web}

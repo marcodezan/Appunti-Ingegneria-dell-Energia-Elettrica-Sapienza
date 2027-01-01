@@ -1,0 +1,105 @@
+% ============================================================
+%  Misure Elettriche — Risposte sintetiche alle domande d'esame
+%  Versione ristretta di domande_esame.tex, allineata alle richieste del
+%  professore emerse dalla correzione della simulazione dello scritto (25/11).
+%  Compilare con:  latexmk -pdf domande_sintetiche.tex
+%  (per i rimandi alla versione estesa va compilato prima domande_esame.tex)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{book}
+\input{preambolo}
+\usepackage{xr}
+\externaldocument[E-]{domande_esame}
+
+\hypersetup{pdftitle={Misure Elettriche - Risposte sintetiche alle domande d'esame}}
+
+% ---------- Macro di questo documento ----------
+% Il concetto da cui partire nella risposta
+\newcommand{\parolachiave}[1]{\par\noindent{\sffamily\bfseries\color{titcol}Parola chiave:}\ \emph{#1}\par\smallskip}
+% Altre formulazioni della stessa domanda
+\newcommand{\varianti}[1]{{\small\sffamily\color{osscol}Altre formulazioni: \itshape #1\par}\smallskip}
+% Rimando alla versione estesa (domande_esame.pdf)
+\newcommand{\estesa}[1]{\par\smallskip{\small\sffamily\color{titcol}$\triangleright$ Versione estesa:
+  sez.~\ref{E-dom:#1} di \emph{domande\_esame.pdf}\par}}
+% Contenuto preso SOLO dalle risposte degli studenti (non dalle slide del corso)
+\definecolor{stucol}{RGB}{120,96,60}
+\newtcolorbox{studenti}[1][]{blocco colore=stucol,
+  title={Solo dalle risposte degli studenti\titoloblocco{#1}}}
+% Commento del professore alla correzione della simulazione del 25/11
+\definecolor{profcol}{RGB}{28,112,72}
+\newtcolorbox{correzione}[1][]{blocco colore=profcol,
+  title={Alla correzione della simulazione (25/11)\titoloblocco{#1}}}
+% Contenuto preso da internet su richiesta dello studente (dati di targa, 28/11), non dal materiale del corso
+\definecolor{webcol}{RGB}{0,105,135}
+\newtcolorbox{web}[1][]{blocco colore=webcol,
+  title={Da internet, non dal materiale del corso\titoloblocco{#1}}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\sffamily\large\color{titcol} Sapienza Università di Roma\par}
+  \vspace{2.4cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{0.6cm}
+  {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{titcol} Misure Elettriche\par}
+  \vspace{0.4cm}
+  {\sffamily\Large Risposte sintetiche alle domande d'esame\par}
+  \vspace{0.6cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{1.6cm}
+  {\large Prof.\ Luca Podestà\par}
+  \vspace{0.3cm}
+  {\normalsize Anno accademico 2026/2027\par}
+  \vfill
+  \begin{minipage}{0.86\textwidth}\small
+    Le domande e il loro ordine sono quelli di \emph{domande\_esame.pdf}; qui le risposte sono
+    ridotte a quello che il professore ha chiesto alla correzione della simulazione dello
+    scritto del 25 novembre. Le risposte partono dalla parola chiave, spiegano tutti i termini delle
+    formule e, per i metodi di misura, riportano lo schema di principio quando è nel materiale. La
+    fonte di ogni blocco è
+    indicata nella forma \fontecap{file, p.~N}; il simbolo {\sffamily\color{titcol}$\triangleright$}
+    rimanda alla risposta estesa. I riquadri \textcolor{stucol}{\sffamily\bfseries marroni}
+    contengono parti prese solo dalle risposte che circolano tra gli studenti; quelli
+    \textcolor{profcol}{\sffamily\bfseries verdi} riportano i commenti del professore in aula;
+    quelli \textcolor{webcol}{\sffamily\bfseries azzurri}, solo nelle domande sui dati di targa,
+    vengono da schede tecniche e guide di costruttori trovate su internet.
+  \end{minipage}
+  \vspace{1.2cm}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter{Come rispondere allo scritto}
+
+Alla correzione della simulazione il professore ha detto che non serve scrivere \enquote{otto
+pagine}: basta cogliere il succo della domanda. Le sue indicazioni:
+\begin{itemize}
+  \item partire sempre dalla \textbf{parola chiave} (nella progettazione: \emph{lo scopo della
+        misurazione}); \enquote{sono parole, però hanno un peso};
+  \item ogni \textbf{formula} va accompagnata dal significato di \emph{tutti} i termini, scritto
+        sotto la formula: la sola formula non è una risposta esaustiva;
+  \item ogni \textbf{calcolo} va giustificato a parole (per esempio perché si divide per
+        $\sqrt{3}$), dicendo anche perché si può usare quella formula;
+  \item nominare le cose con precisione: per esempio \emph{gli strumenti di misura}, non
+        \enquote{componenti} generici;
+  \item nelle domande sui \textbf{metodi di misura} disegnare lo schema, almeno quello di
+        principio;
+  \item poca forma e niente frasi fatte: dire le cose con parole proprie, facendo capire di aver
+        capito, con una calligrafia leggibile.
+\end{itemize}
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, domande 1, 3, 6, 7, 8, 10 e indicazioni finali}
+
+\mainmatter
+\input{sintetiche/partA}
+\input{sintetiche/partB}
+\input{sintetiche/partC}
+\input{sintetiche/partD}
+\input{sintetiche/partE}
+\input{sintetiche/partF}
+
+\backmatter
+\elencoavvisi
+
+\end{document}

@@ -1,0 +1,249 @@
+% Risposte sintetiche, parte B — Incertezza di misura (D08-D20)
+% Ristretta da domande/partB.tex (verificata il 2026-11-21) e dalla correzione del 25/11.
+\chapter{Incertezza di misura}
+
+% ------------------------------------------------------------
+\section{Quali sono i tre blocchi componenti del diagramma di produzione della misura?}\label{dom:D08}
+\varianti{Descrivere i tre blocchi principali del diagramma di produzione di una misure;
+Quali sono le parti principali del diagramma di produzione della misura?}
+\parolachiave{progettazione, esecuzione, presentazione}
+
+Il diagramma di produzione della misura è un diagramma di flusso diviso in tre fasi:
+\begin{itemize}
+  \item \textbf{progettazione}: dallo scopo della misurazione fino alla stima dell'incertezza
+        attesa $I_A$, che deve risultare minore dell'incertezza richiesta $I_R$;
+  \item \textbf{esecuzione}: dalla realizzazione del campione locale e dello schema di misurazione
+        fino alla stima dell'incertezza ottenuta $I_O$, che deve risultare minore di $I_R$;
+  \item \textbf{presentazione}: comunicare il risultato della misurazione e le informazioni
+        aggiuntive.
+\end{itemize}
+\fonte{prodince.pdf, pp. 1-2}
+\estesa{D08}
+
+% ------------------------------------------------------------
+\section{Descrivere il blocco «PROGETTAZIONE» del diagramma di produzione della misura}\label{dom:D09}
+\parolachiave{lo scopo della misurazione}
+
+Si parte stabilendo lo \textbf{scopo della misurazione}, da cui discendono l'incertezza richiesta
+$I_R$ e la definizione del misurando, con la sua incertezza intrinseca $I_I$. Se $I_R>I_I$ si
+prosegue, altrimenti si affina il modello e si ridefinisce il misurando. Poi si sceglie il metodo
+di misurazione, si analizzano le grandezze di influenza, si scelgono l'unità di misura e i
+campioni e il numero $N$ di letture per misurazione, e si stima l'incertezza attesa $I_A$. Se
+$I_A<I_R$ si passa all'esecuzione; altrimenti si torna alla scelta del metodo.
+\fonte{prodince.pdf, p. 1}
+
+\begin{correzione}
+La parola chiave che il professore voleva è \emph{lo scopo della misurazione}: \enquote{prima si
+stabilisce lo scopo, poi si inizia a fare tutto il resto}. Una risposta che partiva
+dall'incertezza richiesta, giudicata buona ma senza lo scopo, ha preso \enquote{due}.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 1}
+\end{correzione}
+\estesa{D09}
+
+% ------------------------------------------------------------
+\section{Descrivere il blocco «ESECUZIONE» del diagramma di produzione della misura}\label{dom:D10}
+\parolachiave{confronto tra campione locale e schema di misurazione, $N$ letture}
+
+Si realizzano il campione locale dell'unità di misura e lo schema di misurazione e li si
+confronta, ripetendo la lettura fino a eseguire le $N$ letture stabilite nella progettazione. Poi
+si stima la dispersione $D$, che deve essere minore di $I_R$, e l'incertezza ottenuta $I_O$, che
+deve essere anch'essa minore di $I_R$. Se uno dei due controlli fallisce si migliora il controllo
+delle grandezze di influenza, si scelgono campioni locali più stabili e si ripete; con $I_O<I_R$ si
+passa alla presentazione.
+\fonte{prodince.pdf, p. 2}
+\estesa{D10}
+
+% ------------------------------------------------------------
+\section{Descrivere il blocco «PRESENTAZIONE» del diagramma di produzione della misura}\label{dom:D11}
+\parolachiave{comunicare il risultato e le informazioni aggiuntive}
+
+Alla presentazione si arriva quando, nell'esecuzione, l'incertezza ottenuta è minore di quella
+richiesta ($I_O<I_R$). Il blocco ha due passi in sequenza: comunicare il risultato della
+misurazione e comunicare le informazioni aggiuntive. Il diagramma non specifica quali informazioni
+aggiuntive.
+\fonte{prodince.pdf, p. 2}
+\estesa{D11}
+
+% ------------------------------------------------------------
+\section{Esprimere con una formula l'incertezza tipo di categoria A e spiegare il significato dei termini}\label{dom:D12}
+\varianti{Esprimere con una formula l’incertezza tipo di categoria A; Cos’è l’incertezza di
+categoria A}
+\parolachiave{analisi statistica di una serie di osservazioni ripetute}
+
+L'incertezza di categoria A si valuta con l'analisi statistica di una serie di osservazioni
+ripetute; il valore del misurando si stima con la loro media. L'incertezza tipo è lo scarto tipo
+della media:
+\[
+  u_A = s(\bar{x}) = \frac{s(x_k)}{\sqrt{n}}
+      = \sqrt{\frac{\sum_{k=1}^{n}(x_k-\bar{x})^2}{n(n-1)}},
+  \qquad
+  \bar{x} = \frac{1}{n}\sum_{k=1}^{n} x_k ,
+\]
+dove
+\begin{itemize}
+  \item $n$ è il numero di osservazioni;
+  \item $x_k$ è la $k$-esima osservazione e $\bar{x}$ il valore medio delle osservazioni;
+  \item $s(x_k)$ è lo scarto tipo sperimentale delle singole osservazioni, che ne stima la
+        dispersione;
+  \item $s(\bar{x})$ è lo scarto tipo della media.
+\end{itemize}
+\fonte{incert_eq1.pdf, pp. 1-3; Incert1.pdf, pp. 5, 12; Correzione_simulazione_scritto_2026-11-25.md, dom. 6}
+
+\begin{correzione}
+Della risposta con la formula il professore ha sottolineato che spiegava i termini:
+\enquote{se uno scrive solo la formula, la risposta non è esaustiva}.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 6}
+\end{correzione}
+\estesa{D12}
+
+% ------------------------------------------------------------
+\section{Cos'è l'incertezza di categoria B?}\label{dom:D13}
+\parolachiave{valutazione senza analisi statistica, per giudizio scientifico}
+
+L'incertezza di categoria B si valuta con metodi diversi dall'analisi statistica, quando non si
+hanno serie di osservazioni: la si stima per \emph{giudizio scientifico}, usando le informazioni
+disponibili, cioè dati di misure precedenti, esperienza sul comportamento di materiali e
+strumenti, specifiche del costruttore, certificati di taratura, valori di riferimento presi da
+manuali.
+\fonte{incert_eq1.pdf, p. 1; Incert1.pdf, p. 6}
+Se di un effetto si conoscono solo i limiti $\pm a$, si assume una distribuzione rettangolare e
+l'incertezza tipo è $u = a/\sqrt{3}$, con $a$ semiampiezza dell'intervallo (per una distribuzione
+triangolare $a/\sqrt{6}$, a U $a/\sqrt{2}$).
+\fonte{gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 27; Incert1.pdf, pp. 11-12}
+\estesa{D13}
+
+% ------------------------------------------------------------
+\section{Esprimere con una formula l'incertezza composta e spiegare quando si usa}\label{dom:D14}
+\varianti{Descrivere la formula che esprime l’incertezza composta.}
+\parolachiave{misurando funzione di altre grandezze}
+
+Si usa quando il misurando $Y$ non si misura direttamente ma si ricava da altre grandezze con una
+relazione $Y = f(X_1,\dots,X_N)$. Per grandezze d'ingresso non correlate
+\[
+  u_c(y) = \sqrt{\sum_{i=1}^{N}\left(\frac{\partial f}{\partial x_i}\right)^2 u^2(x_i)} ,
+\]
+dove $N$ è il numero delle grandezze d'ingresso, $y$ la stima di $Y$, $x_i$ la stima della
+grandezza d'ingresso $X_i$, $u(x_i)$ la sua
+incertezza tipo, $\partial f/\partial x_i$ la derivata parziale di $f$ calcolata in $X_i=x_i$ e
+$u_c(y)$ l'incertezza tipo composta.
+\fonte{incert_eq1.pdf, p. 5; Incert1.pdf, pp. 4, 14}
+Per $y = a_1x_1 + a_2x_2 + \dots$ si ha $u_c^2(y) = a_1^2u^2(x_1) + a_2^2u^2(x_2) + \dots$; per un
+prodotto di potenze si sommano in quadratura le incertezze relative, ciascuna moltiplicata per il
+proprio esponente.
+\fonte{Incert1.pdf, p. 15}
+\estesa{D14}
+
+% ------------------------------------------------------------
+\section{Descrivere la formula che esprime l'incertezza espansa}\label{dom:D15}
+\parolachiave{incertezza composta per un fattore di copertura $k$}
+
+L'incertezza espansa (nelle dispense \enquote{estesa}) è
+\[
+  U = k\cdot u_c(y),
+\]
+dove $u_c(y)$ è l'incertezza tipo composta e $k$ il fattore di copertura, scelto in base al
+livello di confidenza richiesto. Il risultato si scrive $y \pm U$, con $y$ stima del misurando:
+in questo intervallo ci si
+aspetta che cada una certa percentuale dei valori attribuibili al misurando.
+\fonte{incert_part2.pdf, pp. 1, 4}
+Per una distribuzione gaussiana la dispensa associa $k=1$ al \qty{68,27}{\percent}, $k=2$ al
+\qty{95,45}{\percent} e $k=3$ al \qty{99,73}{\percent}; la guida NPL associa $k=2$ al
+\qty{95}{\percent}.
+\fonte{incert_part2.pdf, p. 2; gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, pp. 30-31}
+\estesa{D15}
+
+% ------------------------------------------------------------
+\section{Come si definisce la classe di precisione di uno strumento elettromeccanico?}\label{dom:D16}
+\varianti{Esprimere con una formula la classe di precisione di uno strumento elettromeccanico}
+\parolachiave{errore massimo in percentuale del fondo scala}
+
+La classe è il rapporto percentuale tra l'errore massimo e il fondo scala:
+\[
+  c = \frac{E_{\max}}{\text{f.s.}}\cdot 100 ,
+\]
+dove $E_{\max}$ è la massima deviazione che lo strumento può avere in qualunque punto della scala
+e f.s.\ è il fondo scala, cioè la portata. Classi usuali: \num{0,05}; \num{0,1}; \num{0,2};
+\num{0,5}; \num{1}; \num{1,5}; \num{2,5}; \num{5}.
+\fonte{Caratteristiche.pdf, p. 6; Multimetri_digitali.pdf, p. 6}
+
+\begin{correzione}
+La risposta \enquote{errore massimo in percentuale fratto il fondo scala},
+$c = 100\cdot e_{\max}/P$ con $P$ portata, è stata giudicata \enquote{perfetta}.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 4}
+\end{correzione}
+\estesa{D16}
+
+% ------------------------------------------------------------
+\section{Spiegare con le formule come si può convertire la classe di precisione di uno strumento elettromeccanico in incertezza di categoria B}\label{dom:D17}
+\parolachiave{distribuzione rettangolare}
+
+Dalla classe si ricava l'errore massimo e lo si divide per $\sqrt{3}$:
+\[
+  E_{\max} = \frac{c}{100}\cdot\text{f.s.}, \qquad
+  u_B = \frac{E_{\max}}{\sqrt{3}} ,
+\]
+con $c$ classe, f.s.\ fondo scala (portata) e $u_B$ incertezza tipo di categoria B.
+\fonte{Prova03042017SOL.pdf, p. 1; Caratteristiche.pdf, p. 6}
+\textbf{Perché $\sqrt{3}$}: per come è definita la classe, l'errore massimo è supposto costante in
+qualsiasi punto della scala; si può quindi assumere una distribuzione rettangolare di semiampiezza
+$E_{\max}$, la cui incertezza tipo è la semiampiezza divisa per $\sqrt{3}$ (motivazione letta in aula
+da chi rispondeva e giudicata \enquote{giusta} dal professore).
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 7; Incert1.pdf, p. 12}
+\estesa{D17}
+
+% ------------------------------------------------------------
+\section{Convertire in incertezza la classe di precisione di un voltmetro elettromeccanico con classe pari a 0,1 e portata 100 V}\label{dom:D18}
+\parolachiave{errore massimo dalla classe, poi divisione per $\sqrt{3}$}
+
+Dalla classe si ricava l'errore massimo, $E_{\max} = c\cdot\text{f.s.}/100$. Poiché la classe lo
+definisce costante in qualsiasi punto della scala, si assume una distribuzione rettangolare di
+semiampiezza $E_{\max}$ e l'incertezza tipo è $u = E_{\max}/\sqrt{3}$.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 7}
+
+Applicazione della formula ai dati della domanda ($c = \num{0,1}$, f.s.\ $=\qty{100}{\volt}$):
+\[
+  E_{\max} = \frac{\num{0,1}\cdot\qty{100}{\volt}}{100} = \qty{0,1}{\volt},
+  \qquad
+  u = \frac{\qty{0,1}{\volt}}{\sqrt{3}} \approx \qty{0,058}{\volt}.
+\]
+
+\begin{correzione}
+\enquote{Se uno fa direttamente il calcolo senza spiegarlo a parole, non va bene}: la frase sul
+perché si divide per $\sqrt{3}$ è \enquote{quella frase che non ha scritto quasi nessuno}.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 7}
+\end{correzione}
+\estesa{D18}
+
+% ------------------------------------------------------------
+\section{Come faccio a convertire in incertezza la tolleranza di un resistore?}\label{dom:D19}
+\parolachiave{categoria B: semiampiezza divisa per il fattore della distribuzione}
+
+La tolleranza è un dato, quindi l'incertezza è di categoria B. Dalla tolleranza si ricava la
+semiampiezza e la si divide per il fattore della distribuzione ipotizzata:
+\[
+  a = t\cdot R, \qquad u(R) = \frac{a}{\sqrt{3}}\ \text{(rettangolare)}, \qquad
+  u(R) = \frac{a}{\sqrt{6}}\ \text{(triangolare)},
+\]
+dove $R$ è il valore del resistore, $t$ la tolleranza relativa e $a$ la semiampiezza.
+Per esempio, per \qty{1}{\mega\ohm} $\pm\qty{1}{\percent}$ con distribuzione rettangolare
+$u = \num{0,01}\cdot\qty{1}{\mega\ohm}/\sqrt{3} = \qty{5,77}{\kilo\ohm}$.
+\fonte{compito_incertezzacomposta.pdf, pp. 1-2; Soluzione wheatstone testo.pdf, p. 1}
+\estesa{D19}
+
+% ------------------------------------------------------------
+\section{Perché in uno strumento elettromeccanico conviene portare l'indice il più possibile sul fondo scala durante la misurazione?}\label{dom:D20}
+\parolachiave{l'errore della classe è riferito al fondo scala}
+
+Perché l'errore massimo dato dalla classe è riferito al fondo scala: ha lo stesso valore assoluto
+in ogni punto della scala, quindi pesa in percentuale molto di più sulle letture piccole. Per
+esempio, un'accuratezza del $\pm 2\div3\,\%$ del fondo scala diventa, a un decimo del fondo scala,
+il $20\div30\,\%$ del valore misurato.
+\fonte{Multimetri_digitali.pdf, pp. 6-7; dmm.pdf, p. 1}
+
+\begin{studenti}
+L'errore relativo è
+$\dot{\varepsilon} = \dfrac{\text{Classe}\cdot\text{Portata}}{100\cdot\text{Lettura}}$,
+tanto maggiore quanto più piccola è la lettura rispetto alla portata.
+\fonte{risposte-domande-misure-1.pdf, p. 5}
+\end{studenti}
+\estesa{D20}

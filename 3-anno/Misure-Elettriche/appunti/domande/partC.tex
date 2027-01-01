@@ -1,0 +1,440 @@
+\chapter{Strumenti elettromeccanici, inserzione degli strumenti, TA e TV}
+
+% ============================================================
+\section{In che cosa consistono gli errori d'inserzione in un metodo di misurazione?}\label{dom:D21}
+
+Per misurare, lo strumento deve essere posto \enquote{in contatto} con la grandezza da rilevare, e la
+sua inserzione nel sistema ne comporta sempre un'alterazione, cui in generale corrisponde una
+variazione della grandezza che si vuole misurare: questa alterazione si chiama \emph{errore di
+inserzione}. Esempio: un termometro posto a contatto con un corpo di massa comparabile scambia calore
+con esso, e all'equilibrio indica una temperatura intermedia tra quella \enquote{vera} del corpo e
+quella iniziale del termometro.
+\fonte{Caratteristiche.pdf, p. 9}
+
+L'entità dell'errore dipende dal trasferimento di energia tra il sistema e lo strumento: con un flusso
+di energia idealmente nullo l'effetto di inserzione sarebbe nullo. Per valutarlo si usano schemi a
+parametri concentrati, nei quali lo strumento è schematizzato mediante la sua \emph{impedenza di
+ingresso}. Le condizioni per un errore piccolo sono opposte nei due casi:
+\begin{itemize}
+  \item \textbf{misura di tensione}: l'errore dipende dal rapporto tra l'impedenza equivalente
+        \enquote{vista} dai punti di inserzione del voltmetro e l'impedenza del voltmetro, e tende a
+        zero quando l'impedenza del voltmetro è molto più elevata di quella equivalente del sistema;
+  \item \textbf{misura di corrente}: l'impedenza del misuratore deve essere molto più piccola di
+        quella del sistema.
+\end{itemize}
+\fonte{Caratteristiche.pdf, p. 9}
+
+\verificare{Caratteristiche.pdf, p. 9: nella frase sul voltmetro manca il verbo
+(\enquote{l'errore di inserzione dal rapporto tra l'impedenza equivalente \dots}); qui è reso con
+\enquote{dipende dal rapporto}.}
+
+\textbf{Errore di consumo.} Gli strumenti elettromeccanici sono prevalentemente passivi: prelevano
+energia dal circuito sotto misura e provocano un \emph{errore di consumo}, per cui la grandezza da
+misurare è diversa da quella misurata e va fatta una correzione; è un errore sistematico. Gli
+strumenti elettronici hanno invece resistenze d'ingresso molto elevate (tipicamente circa
+\qty{10}{\mega\ohm}) e non danno particolari problemi di consumo.
+\fonte{strelemec.pdf, pp. 20, 30}
+
+Esempio: nel wattmetro l'errore di consumo dipende dall'inserzione del circuito voltmetrico. Con
+inserzione \emph{a monte} e \emph{a valle} il wattmetro indica rispettivamente
+\begin{equation}\label{eq:d21-wattmetro}
+  P_m = P + R_f I^2 , \qquad\qquad P_m = P + \frac{V^2}{R_m} ,
+\end{equation}
+dove $P_m$ è la potenza indicata, $P$ la potenza assorbita dal carico, $R_f$ la resistenza della
+bobina amperometrica (fissa) percorsa dalla corrente $I$ del carico, $V$ la tensione del carico e
+$R_m$ la resistenza di manganina del circuito voltmetrico. Quando si deve tenere conto dell'errore di
+consumo, nel caso più frequente di misura di potenza sul carico è da preferire l'inserzione a valle,
+perché il consumo voltmetrico $V^2/R_m$ è più facile da valutare ($R_m$ è generalmente nota e costante).
+\fonte{strelemec.pdf, pp. 30-32}
+
+\approfondisci{sez.~\ref{A-sec:09-inserzione}, \ref{A-sec:09-consumo}, \ref{A-sec:09-wattmetro}}
+
+% ============================================================
+\section{Descrivere il principio di funzionamento di uno strumento magnetoelettrico}\label{dom:D22}
+\varianti{Descrivere il funzionamento di uno strumento magnetoelettrico}
+
+Nello strumento magnetoelettrico (a magnete permanente e bobina mobile, b.m.) un magnete permanente
+fisso genera un campo magnetico costante, che crea un'azione motrice su una bobina libera di muoversi
+e percorsa da corrente continua. La b.m.\ è formata da $m$ spire di rame isolate, avvolte su un
+telaietto di alluminio di dimensioni $\ell\times d$ che la sostiene e ne produce anche lo smorzamento;
+il lato attivo $\ell$ è investito ortogonalmente dall'induzione $\overline{B}$, radiale per la presenza
+del nucleo ferromagnetico cilindrico fisso tra le espansioni polari N-S
+(figura~\ref{fig:d22-magnetoelettrico}).
+\fonte{strelemec.pdf, p. 14}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figure/cap10-magnetoelettrico.png}
+\caption{Strumento a bobina mobile: bobina sul telaietto $\ell\times d$ tra le espansioni polari S-N
+e vista con l'indice. \fontecap{strelemec.pdf, p. 14}}
+\label{fig:d22-magnetoelettrico}
+\end{figure}
+
+La forza sui lati attivi e la coppia motrice valgono
+\begin{equation}\label{eq:d22-cm}
+  F = m\,B\,\ell\,I , \qquad C_m = m\,B\,\ell\,I\,d = K_m\,I , \qquad K_m = m\,B\,\ell\,d = \text{costante},
+\end{equation}
+con $I$ corrente nella b.m. Le molle antagoniste a spirale danno $C_r = K_r\,\delta$, con $\delta$
+angolo di deflessione e $K_r$ fattore che tiene conto del coefficiente di torsione della molla.
+All'equilibrio
+\begin{equation}\label{eq:d22-equilibrio}
+  K_m\,I = K_r\,\delta \;\Longrightarrow\; \delta \propto I ,
+\end{equation}
+e la lettura $\lambda = h\,\delta$ ($h$ lunghezza dell'indice) è proporzionale alla corrente: la
+\emph{scala è lineare} e si tara direttamente in \unit{\ampere} (\unit{\milli\ampere}).
+\fonte{strelemec.pdf, pp. 15-16}
+
+\begin{itemize}
+  \item Poiché $C_m$ dipende dal verso della corrente, lo strumento si usa solo in continua (in
+        alternata servono convertitori, per esempio raddrizzatori).
+        \fonte{strelemec.pdf, p. 2}
+  \item È di per sé un amperometro di piccola portata: portate proprie di pochi \unit{\milli\ampere}
+        (massimo $30\div50$~\unit{\milli\ampere}), perché la corrente passa nelle sottili molle;
+        limite inferiore $\approx 10\div20$~\unit{\micro\ampere}, imposto dalla coppia di attrito.
+        \fonte{strelemec.pdf, pp. 16-17}
+  \item Smorzamento elettromagnetico (correnti di Foucault nel telaietto di alluminio); praticamente
+        insensibile ai campi magnetici esterni per l'elevata induzione al traferro; si realizzano
+        strumenti di classe \num{0,2}--\num{0,1}.
+        \fonte{strelemec.pdf, pp. 17-18}
+\end{itemize}
+
+\begin{studenti}
+Questa risposta non coincide con le slide: nel file di risposte la formula $F = m\,B\,L\,i$ è
+commentata con \enquote{m = massa della bobina}, mentre nelle slide $m$ è il numero di spire; inoltre
+la bobina vi è detta \enquote{solidale ad un nucleo cilindrico metallico} che produce un effetto
+smorzante (poco dopo lo stesso file attribuisce un effetto smorzante anche al telaio di alluminio),
+mentre nelle slide il nucleo è fisso e lo smorzamento è dato dal telaietto di alluminio.
+\fonte{risposte-domande-misure-1.pdf, p. 6; strelemec.pdf, p. 14}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:10-magnetoelettrico}, \ref{A-sec:10-principio}}
+
+% ============================================================
+\section{Descrivere il principio di funzionamento di uno strumento elettrodinamico}\label{dom:D23}
+\varianti{Qual’è il principio di funzionamento di uno strumento elettrodinamico?}
+
+Lo strumento elettrodinamico sfrutta le azioni elettrodinamiche tra due circuiti, uno fisso (bobina
+fissa, b.f.) e uno mobile (bobina mobile, b.m.), percorsi dalle correnti $I_f$ e $I_m$, senza elementi
+ferromagnetici: la b.m.\ è immersa nel campo creato dalla b.f.\ (figura~\ref{fig:d23-elettrodinamico}).
+Si può pensare derivato dallo strumento a b.m.\ sostituendo il magnete permanente con la b.f.; a
+differenza del magnetoelettrico, il campo è influenzabile da campi esterni (per esempio quello
+terrestre).
+\fonte{strelemec.pdf, pp. 2, 21}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\linewidth]{figure/cap10-elettrodinamico.png}
+\caption{Strumento elettrodinamico: $B_f$ bobina fissa, $B_m$ bobina mobile, $S$ paletta e $T$
+scatola dello smorzatore. \fontecap{strelemec.pdf, p. 21}}
+\label{fig:d23-elettrodinamico}
+\end{figure}
+
+\textbf{In continua.} Su ciascun conduttore attivo della b.m.\ agisce $F = B\,\ell\,I_m$; poiché la
+b.f.\ è avvolta in aria, $B = K\,N_f\,I_f$. Con $N_m$ conduttori attivi e braccio $d$:
+\begin{equation}\label{eq:d23-cm-dc}
+  C_m = F\,d\,N_m = K\,N_f\,I_f\,\ell\,I_m\,N_m\,d = K'\,I_m\,I_f ,
+\end{equation}
+dove $B$ è l'induzione prodotta dalla b.f., $\ell$ la lunghezza del conduttore attivo, $N_f$ il
+numero di conduttori della b.f.\ e $K$, $K'$ costanti. Con la coppia resistente delle molle
+$C_r = K_r\,\delta$, all'equilibrio $K'\,I_m\,I_f = K_r\,\delta$, cioè $\delta \propto I_m\,I_f$: la
+deviazione è proporzionale al prodotto delle correnti.
+\fonte{strelemec.pdf, p. 22}
+
+\textbf{In alternata.} Con correnti isofrequenziali di valore efficace $I_f$, $I_m$ sfasate di
+$\varphi$:
+\begin{equation}\label{eq:d23-cm-ac}
+  C_m = K''\,I_m\,I_f\cos\varphi .
+\end{equation}
+Già a frequenze industriali l'equipaggio mobile, per la sua inerzia, non segue la coppia istantanea
+$c_m(t) = K''\,i_f(t)\,i_m(t)$ e si porta nella posizione determinata dal \emph{valore medio} della
+coppia. Lo smorzamento è viscoso ad aria (paletta solidale all'equipaggio mobile), perché il campo in
+aria della b.f.\ è debole.
+\fonte{strelemec.pdf, p. 23}
+
+Lo strumento funziona quindi sia in c.c.\ sia in c.a.; in alternata l'impiego è limitato dal consumo,
+nettamente superiore a quello degli strumenti a b.m. Collegando opportunamente le bobine se ne
+ricavano voltmetro, amperometro e wattmetro elettrodinamici.
+\fonte{strelemec.pdf, pp. 2, 24, 27, 30}
+
+\begin{studenti}
+Questa risposta non coincide con le slide: nel file di risposte \enquote{alla bf sono collegate delle
+molle per la creazione di una coppia smorzante Cr}; nelle slide $C_r$ è la coppia resistente data
+dalle molle che adducono corrente alla b.m., e lo smorzamento è viscoso ad aria.
+\fonte{risposte-domande-misure-1.pdf, p. 14; strelemec.pdf, pp. 22-23}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:10-elettrodinamici}, \ref{A-sec:10-voltmetro}}
+
+% ============================================================
+\section{Come si può misurare in c.c.\ una tensione troppo elevata rispetto alla portata del voltmetro?}\label{dom:D24}
+
+Si estende la portata con un \emph{resistore addizionale} di valore elevato (in manganina) posto
+\emph{in serie} allo strumento magnetoelettrico, che per principio è un amperometro in continua:
+si ottiene un voltmetro amperometrico e, tarando direttamente la scala in volt, un voltmetro
+magnetoelettrico di portata qualsiasi. Con questo artificio si realizzano voltmetri in continua fino
+a $4\div5$~\unit{\kilo\volt}.
+\fonte{strelemec.pdf, pp. 18-19}
+
+Per il voltmetro così ottenuto conta la \emph{resistenza specifica}, cioè la resistenza presentata
+nella portata \qty{1}{\volt}:
+\begin{equation}\label{eq:d24-rsp}
+  R_{\mathrm{sp}} = \frac{1}{I_{\mathrm{f.s.}}} \quad [\unit{\ohm\per\volt}],
+\end{equation}
+con $I_{\mathrm{f.s.}}$ corrente di fondo scala dello strumento (per esempio
+$I_{\mathrm{f.s.}} = \qty{40}{\micro\ampere}$ dà $R_{\mathrm{sp}} = \qty{25}{\kilo\ohm\per\volt}$).
+Lo strumento preleva energia dal circuito e introduce un errore di consumo.
+\fonte{strelemec.pdf, p. 20}
+
+Nei voltmetri digitali la portata massima per le tensioni di norma non supera \qty{1000}{\volt}; le
+portate si impostano nel blocco attenuatore con un partitore resistivo (per esempio
+\qty{9}{\mega\ohm}, \qty{900}{\kilo\ohm} e \qty{100}{\kilo\ohm}, con portate da \qty{5}{\volt},
+\qty{50}{\volt} e \qty{500}{\volt}), ed è bene iniziare dalla portata più alta.
+\fonte{Multimetri_digitali.pdf, p. 2}
+
+\lacuna{Lo schema e la formula di dimensionamento del resistore addizionale dello strumento
+magnetoelettrico non sono nel materiale: strelemec.pdf, p.~18 lo descrive solo a parole. L'unico
+schema con resistenza addizionale è quello del voltmetro elettrodinamico a più portate
+(strelemec.pdf, p.~25).}
+
+\begin{studenti}
+Si usa un partitore di tensione: collegando delle resistenze in serie, la tensione si ripartisce su
+ciascuna; si misura la tensione ai capi di ogni resistenza e la somma restituisce la tensione
+incognita. Il partitore introduce un carico nel circuito, e le resistenze vanno scelte in modo da non
+influenzarlo in modo significativo.
+\fonte{risposte-domande-misure-2.pdf, p. 19}
+
+Questa risposta non coincide con le slide: per la c.c.\ le slide descrivono il resistore addizionale
+in serie allo strumento; per i voltmetri il partitore resistivo vi compare come attenuatore d'ingresso
+del multimetro digitale.
+\fonte{strelemec.pdf, p. 18; Multimetri_digitali.pdf, p. 2}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:09-portata}, \ref{A-sec:09-consumo}, \ref{A-sec:n21-attenuatore}}
+
+% ============================================================
+\section{Come si può misurare in c.a.\ una tensione troppo elevata rispetto alla portata del voltmetro?}\label{dom:D25}
+
+Si antepone al voltmetro un \emph{trasformatore di tensione} (TV). Quando il circuito in c.a.\ ha
+tensioni di esercizio superiori a qualche centinaio di volt conviene usarlo per ragioni
+\emph{economiche} (si ottengono portate normalizzate e si usano strumenti di serie, intercambiabili e
+più economici) e \emph{di sicurezza} (si isola galvanicamente tutto il circuito di misura).
+\fonte{tatv.pdf, p. 7}
+
+\begin{itemize}
+  \item \textbf{Inserzione}: il primario è \emph{in derivazione} sulla linea (sottoposto alla tensione
+        da misurare); il secondario alimenta il voltmetro (o l'avvolgimento voltmetrico di un
+        wattmetro).
+  \item \textbf{Messa a terra}: la carcassa del TV e uno dei morsetti del secondario vanno collegati a
+        terra, per la sicurezza del personale in caso di guasto dell'isolamento.
+  \item \textbf{Rapporto}: il rapporto nominale è $K_n = V_{1n}/V_{2n}$, con $V_{1n}$ e $V_{2n}$
+        tensioni nominali di primario e secondario.
+\end{itemize}
+\fonte{tatv.pdf, p. 7}
+
+Le tensioni del secondario superano raramente i $100\div120$~\unit{\volt}.
+\fonte{tatv.pdf, p. 10}
+
+Per i voltmetri elettrodinamici il limite superiore delle portate è di circa 100:600~V con
+l'impiego di trasformatori di tensione e resistori di manganina; più portate si ottengono con prese
+intermedie sulla resistenza addizionale $R_m$.
+\fonte{strelemec.pdf, pp. 24-26}
+
+\approfondisci{sez.~\ref{A-sec:09-tatv}, \ref{A-sec:15-tv}, \ref{A-sec:10-voltmetro}}
+
+% ============================================================
+\section{Quali sono i dati di targa di un TA?}\label{dom:D26}
+
+Le slide non parlano di \enquote{dati di targa}, ma definiscono i parametri che caratterizzano un
+trasformatore di corrente (TA):
+\begin{itemize}
+  \item \textbf{rapporto nominale} $K_n = I_{1n}/I_{2n}$, rapporto tra i moduli delle correnti
+        nominali primaria e secondaria;
+  \item \textbf{rapporto effettivo} $K = I_1/I_2$, rapporto tra i moduli delle correnti effettive;
+  \item \textbf{prestazione}: limite massimo della potenza apparente, in VA, assorbita dagli strumenti
+        alimentati dal secondario, per un dato fattore di potenza, per cui valgono ancora le garanzie
+        della classe di precisione;
+  \item \textbf{errore di rapporto} $\eta_{\%} = 100\cdot(K_n - K)/K$ ed \textbf{errore d'angolo}
+        (in centiradianti), spostamento di fase tra corrente primaria e corrente secondaria ruotata di
+        \ang{180}, positivo se $I_2$ ruotata precede la grandezza primaria;
+  \item \textbf{classe di precisione}: le norme CEI fissano i limiti ammessi degli errori di rapporto
+        e d'angolo; classi \num{0,1}, \num{0,2}, \num{0,5}, 1, 3, 5, in ordine decrescente di
+        precisione.
+\end{itemize}
+Il secondario è chiuso su un amperometro di portata adatta (in commercio di solito 5 o
+\qty{10}{\ampere}).
+\fonte{tatv.pdf, pp. 1-2}
+
+\lacuna{argomento non presente nelle slide: tatv.pdf non usa l'espressione «dati di targa» e non
+elenca i dati riportati sulla targa del TA, né descrive la verifica della prestazione. Questi punti
+si trovano solo nelle risposte degli studenti riportate qui sotto.}
+
+\begin{studenti}
+I dati di targa riportano i valori nominali di funzionamento, che servono a definire le prestazioni
+agli effetti delle garanzie e del collaudo. Per il TA:
+\begin{itemize}
+  \item \emph{frequenza nominale}, a cui sono riferite tutte le caratteristiche funzionali;
+  \item \emph{corrente primaria nominale} $I_{1,N}$, a cui sono riferiti gli errori di rapporto e di
+        fase e i limiti di sovratemperatura (valori interi, per esempio 10, 20, 100, 500, 1000,
+        \qty{5000}{\ampere});
+  \item \emph{corrente secondaria nominale} $I_{2,N}$, normalizzata a 5, 2, \qty{1}{\ampere} (la più
+        usata è \qty{5}{\ampere});
+  \item \emph{rapporto di trasformazione nominale} $k_{TA,N} = I_{1,N}/I_{2,N}$;
+  \item \emph{prestazione nominale}, a cui si riferiscono i limiti della classe di precisione,
+        espressa in siemens o in voltampere riferiti alla corrente secondaria nominale.
+\end{itemize}
+\fonte{risposte-domande-misure-1.pdf, p. 9}
+\begin{itemize}
+  \item \emph{classe di precisione}, che definisce i limiti massimi dell'errore di rapporto e di fase,
+        con significato diverso per TA di misura o di protezione.
+\end{itemize}
+\fonte{risposte-domande-misure-1.pdf, p. 10}
+
+L'altro file di risposte elenca: rapporto nominale $K_n = I_{1n}/I_{2n}$, \enquote{rapporto efficace}
+$K = I_1/I_2$, prestazione, \emph{banda passante} (voce non presente nelle slide), classe di
+precisione valutata in base agli errori d'angolo e di rapporto.
+\fonte{risposte-domande-misure-2.pdf, p. 32}
+
+\textbf{Verifica della prestazione.} Consiste nell'accertare che l'impedenza $Z$ dello strumento
+collegato al secondario sia minore dell'impedenza massima ammissibile
+\begin{equation}\label{eq:d26-zmax}
+  Z_{max} = \frac{\text{Prestazione}}{(I_{2n})^2} ;
+\end{equation}
+se la condizione non è verificata il nucleo magnetico satura, con derive termiche e gravi rischi di
+sicurezza.
+\fonte{risposte-domande-misure-2.pdf, pp. 33-34}
+\end{studenti}
+
+\input{targa/ta}
+
+\approfondisci{sez.~\ref{A-sec:15-ta-parametri}, \ref{A-sec:15-ta-errori}, \ref{A-sec:n20-targa-verifica}}
+
+% ============================================================
+\section{Quali sono i dati di targa principali dei TV?}\label{dom:D27}
+
+Anche per i TV le slide non parlano di \enquote{dati di targa}; definiscono i parametri:
+\begin{itemize}
+  \item \textbf{rapporto nominale di trasformazione} $K_n = V_{1n}/V_{2n}$, tra i moduli delle
+        tensioni nominali di primario e secondario;
+  \item \textbf{rapporto effettivo} $K = V_1/V_2$, tra le tensioni effettive;
+  \item \textbf{errore di rapporto} $\eta_{\%} = 100\times(K - K_n)/K$;
+  \item \textbf{errore d'angolo} $\varepsilon_v$: differenza di fase tra $V_1$ e la tensione
+        secondaria ribaltata di \ang{180}, positivo se $-V_2$ è in anticipo.
+\end{itemize}
+\fonte{tatv.pdf, pp. 7-8}
+
+Le classi di precisione dei trasformatori di misura (norme CEI, in relazione ai limiti degli errori
+di rapporto e d'angolo) sono \num{0,1}, \num{0,2}, \num{0,5}, 1, 3, 5.
+\fonte{tatv.pdf, p. 2}
+
+Caratteristiche di funzionamento: tensioni secondarie che superano raramente i
+$100\div120$~\unit{\volt}; induzione nel nucleo che arriva generalmente a
+\qty{1}{\weber\per\square\metre}; oltre i \qty{50}{\kilo\volt} costo e dimensioni dell'isolamento
+possono risultare predominanti e si hanno facilmente prestazioni esuberanti ($200\div500$~VA). Nei TV per linee trifasi oltre \qty{50}{\kilo\volt} (tre trasformatori tra linea e
+terra) le tensioni nominali sono indicate come $V/\sqrt{3}$.
+\fonte{tatv.pdf, pp. 10-11}
+
+\verificare{tatv.pdf, pp. 1 e 8: l'errore di rapporto è scritto $100(K_n - K)/K$ per il TA e
+$100(K - K_n)/K$ per il TV (segni opposti); si riportano come nella fonte.}
+
+\lacuna{argomento non presente nelle slide: tatv.pdf non usa l'espressione «dati di targa» e
+definisce la prestazione solo per il TA (per il TV la cita a proposito delle alte tensioni, p.~10).
+L'elenco dei dati di targa si trova solo nelle risposte degli studenti riportate qui sotto.}
+
+\begin{studenti}
+Dati di targa del TV:
+\begin{itemize}
+  \item \emph{frequenza nominale}, a cui sono riferite le caratteristiche funzionali;
+  \item \emph{tensione primaria nominale} $V_{1,N}$, a cui si riferiscono gli errori di rapporto e di
+        fase e i limiti di sovratemperatura;
+  \item \emph{tensione secondaria nominale} $V_{2,N}$, scelta secondo le apparecchiature da alimentare;
+  \item \emph{prestazione nominale}, riferimento per i limiti della classe di precisione, espressa in
+        ohm o in voltampere riferiti alla tensione secondaria nominale;
+  \item \emph{classe di precisione}, limiti massimi degli errori di rapporto e di fase, con significato
+        diverso per strumenti di misura o apparecchi di protezione;
+  \item \emph{rapporto di trasformazione nominale} $k_{TV,N} = V_{1,N}/V_{2,N}$.
+\end{itemize}
+L'elenco termina con una voce \enquote{Corrente nominale In} lasciata senza spiegazione
+(\enquote{??}).
+\fonte{risposte-domande-misure-1.pdf, p. 3}
+
+L'altro file di risposte elenca: $K_n = V_{1n}/V_{2n}$, \enquote{rapporto efficace} $K = V_1/V_2$,
+prestazione (massima potenza apparente assorbita al secondario, per un dato fattore di potenza, che
+non modifica la classe di precisione), classe di precisione (errori d'angolo e di rapporto),
+frequenza nominale $f_n$.
+\fonte{risposte-domande-misure-2.pdf, p. 35}
+\end{studenti}
+
+\input{targa/tv}
+
+\approfondisci{sez.~\ref{A-sec:15-tv-parametri}, \ref{A-sec:15-tv-prestazioni}, \ref{A-sec:n20-targa}}
+
+% ============================================================
+\section{Disegnare lo schema d'inserzione di un TA in un circuito monofase}\label{dom:D28}
+
+Il primario del TA si pone \emph{in serie} al circuito in esame ed è attraversato dalla corrente da
+misurare; il secondario è chiuso su un amperometro di portata adatta (di solito 5 o
+\qty{10}{\ampere}). Il rapporto tra corrente primaria e secondaria è circa uguale al rapporto tra le
+spire del secondario e quelle del primario (coefficiente $k_i$), e il TA isola galvanicamente i due
+circuiti.
+\fonte{tatv.pdf, p. 1}
+
+\begin{itemize}
+  \item Se il TA alimenta il circuito amperometrico di un wattmetro, diventa importante l'errore di
+        fase $\varepsilon_i$.
+  \item Se si deve aprire il secondario lasciando inserito il primario, bisogna prima mettere in
+        cortocircuito i morsetti del secondario: altrimenti tutta la corrente diventa magnetizzante e
+        la tensione al secondario cresce fino a valori pericolosi.
+\end{itemize}
+\fonte{tatv.pdf, p. 4}
+
+Con un multimetro digitale il TA si usa come sonda di corrente solo in ac: i suoi cavi si collegano
+ai connettori \texttt{mA} e \texttt{COM}, con il selettore su \texttt{mA ac}.
+\fonte{dmm.pdf, p. 2}
+
+\lacuna{argomento non presente nel materiale: né le slide né le risposte degli studenti contengono
+uno schema d'inserzione del TA in un circuito monofase. L'unico schema del TA nel materiale è quello
+usato per la teoria (figura~\ref{fig:d28-schema-ta}), che non è uno schema d'inserzione.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}[>={Latex[length=2mm]}]
+    % lato primario
+    \draw (0,3) to[R, l=$R_p$, o-] (2.2,3)
+                to[cute inductor, l=$L_p$] (4.2,3) -- (5.4,3) -- (5.4,2.1);
+    \draw (4.2,3) to[generic] (4.2,0);
+    % trasformatore
+    \draw (5.4,1.5) circle (0.6);
+    \draw (6.2,1.5) circle (0.6);
+    \draw (5.4,0.9) -- (5.4,0);
+    \draw (6.2,0.9) -- (6.2,0);
+    % lato secondario
+    \draw (6.2,2.1) -- (6.2,3) to[R, l=$R_s$] (8.4,3)
+                to[cute inductor, l=$L_s$] (10.4,3) -- (11.4,3)
+                to[R] (11.4,0);
+    \draw (0,0) to[short, o-] (11.4,0);
+    % terra
+    \draw (4.2,0) -- (4.2,-0.25) node[cground, scale=1.6]{};
+    \node[right] at (4.6,-0.7) {M};
+    % grandezze
+    \draw[->] (0.6,2.55) -- (1.6,2.55);
+    \node[below] at (1.1,2.5) {$I_p = I_p^{*} + I_0$};
+    \draw[->] (4.55,3.25) -- (5.25,3.25) node[midway, above] {$I_p^{*}$};
+    \node[left] at (4.0,2.15) {$X_0$};
+    \draw[->] (3.75,1.75) -- (3.75,0.95) node[midway, left] {$I_0$};
+    \node[left] at (5.4,2.45) {$N_p$};
+    \node[right] at (6.2,2.45) {$N_s$};
+    \draw[->] (4.6,1.1) -- (4.6,1.9);
+    \node[below] at (4.6,1.05) {$V_p^{*}$};
+    \draw[->] (7.0,1.1) -- (7.0,1.9);
+    \node[below] at (7.0,1.05) {$V_s^{*}$};
+    \draw[->] (8.6,2.55) -- (9.4,2.55) node[midway, below] {$I_s$};
+    \draw[->] (10.85,1.1) -- (10.85,1.9) node[midway, left] {$V_s$};
+    \node[right] at (11.75,1.5) {$R_c$};
+  \end{circuitikz}
+  \caption{Schema del trasformatore di corrente usato nella dispensa per la teoria del TA (Fig.~1),
+  non uno schema d'inserzione: primario con $R_p$, $L_p$ e ramo $X_0$, $N_p$ e $N_s$ spire,
+  secondario con $R_s$, $L_s$ e carico $R_c$. \fontecap{tatv.pdf, p. 2}}
+  \label{fig:d28-schema-ta}
+\end{figure}
+
+\approfondisci{sez.~\ref{A-sec:15-ta-funzione}, \ref{A-sec:09-tatv}, \ref{A-sec:15-ta-secondario}}
