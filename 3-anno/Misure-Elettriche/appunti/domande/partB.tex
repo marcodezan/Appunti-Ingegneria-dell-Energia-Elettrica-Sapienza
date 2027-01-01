@@ -1,0 +1,591 @@
+% ====================================================================
+%  Domande d'esame, parte B — Incertezza di misura (D08-D20)
+% ====================================================================
+\chapter{Incertezza di misura}
+
+% --------------------------------------------------------------------
+\section{Quali sono i tre blocchi componenti del diagramma di produzione della misura?}\label{dom:D08}
+\varianti{Descrivere i tre blocchi principali del diagramma di produzione di una misure;
+Quali sono le parti principali del diagramma di produzione della misura?}
+
+Il diagramma di produzione di una misura è un diagramma di flusso su due pagine, i cui blocchi sono
+raggruppati in tre fasi: \textbf{PROGETTAZIONE}, \textbf{ESECUZIONE} e \textbf{PRESENTAZIONE}. La
+prima pagina contiene la progettazione, la seconda l'esecuzione e la presentazione; il passaggio
+dalla prima alla seconda avviene attraverso due connettori, $\alpha$ e $\beta$.
+\fonte{prodince.pdf, pp. 1-2}
+
+\begin{itemize}
+  \item \textbf{Progettazione}: da «Stabilire lo scopo della misurazione» fino alla decisione
+        «$I_A<I_R$?» (figura~\ref{fig:d09-progettazione}).
+  \item \textbf{Esecuzione}: dalla «Realizzazione del campione locale dell'unità di misura» e
+        «Realizzazione dello schema di misurazione» fino alla decisione «$I_O<I_R$?»
+        (figura~\ref{fig:d10-esecuzione}).
+  \item \textbf{Presentazione}: «Comunicare il risultato della misurazione» e «Comunicare
+        informazioni aggiuntive».
+\end{itemize}
+Le incertezze sono indicate con $I_R$ (richiesta), $I_I$ (intrinseca), $I_A$ (attesa), $I_O$
+(ottenuta); $D$ è la dispersione e $N$ il numero di letture per misurazione. Il diagramma non ha
+testo di commento: i blocchi sono descritti con le parole del diagramma nelle
+sezioni~\ref{dom:D09}--\ref{dom:D11}.
+\fonte{prodince.pdf, pp. 1-2}
+
+\approfondisci{sez.~\ref{A-sec:n10-diagramma}}
+
+% --------------------------------------------------------------------
+\section{Descrivere il blocco «PROGETTAZIONE» del diagramma di produzione della misura}\label{dom:D09}
+
+Nella progettazione si stabilisce lo scopo della misurazione, si confrontano l'incertezza
+richiesta con quella intrinseca e, se il confronto è favorevole, si scelgono metodo, unità,
+campioni e numero di letture, fino a una stima dell'incertezza attesa che deve risultare minore
+di quella richiesta (figura~\ref{fig:d09-progettazione}).
+\fonte{prodince.pdf, p. 1}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.0215cm, y=-0.0215cm, >=Stealth,
+      blk/.style={draw, fill=white, font=\sffamily\bfseries\scriptsize, align=center,
+                  inner sep=2.5pt, minimum height=0.55cm},
+      dec/.style={draw, fill=white, diamond, aspect=1.6, inner sep=1.2pt,
+                  font=\sffamily\bfseries\scriptsize, align=center},
+      con/.style={regular polygon, regular polygon sides=8, draw=blue!45!black,
+                  fill=blue!70!black, text=white, minimum size=0.75cm, inner sep=0pt},
+      lbl/.style={font=\sffamily\bfseries\scriptsize}]
+    \draw[rounded corners=0.55cm, fill=yellow!12] (172,253) rectangle (773,848);
+    \node[anchor=south east, font=\sffamily\bfseries] at (765,845) {PROGETTAZIONE};
+    % blocchi
+    \node[blk, fill=yellow, minimum width=6cm] (scopo) at (441,291)
+      {Stabilire lo scopo della misurazione};
+    \node[blk] (IR)  at (281,365) {Incertezza\\richiesta $I_R$};
+    \node[blk] (def) at (578,365) {Definizione\\misurando};
+    \node[blk] (II)  at (578,428) {Incertezza\\intrinseca $I_I$};
+    \node[blk] (aff) at (706,402) {Affinare il\\modello};
+    \node[dec] (d1)  at (441,472) {$I_R\!>\!I_I$?};
+    \node[blk, minimum width=6cm]   (met) at (441,535) {Scelta del metodo di misurazione};
+    \node[blk, minimum width=6cm]   (ana) at (441,587) {Analisi delle grandezze di influenza};
+    \node[blk, minimum width=7.1cm] (uni) at (441,639) {Scelta dell'unità di misura e dei campioni};
+    \node[blk, minimum width=7.3cm] (num) at (441,690)
+      {Scelta del numero di letture $N$ per misurazione};
+    \node[blk, minimum width=6cm]   (att) at (441,742) {Stima dell'incertezza attesa $I_A$};
+    \node[dec] (d2)  at (441,800) {$I_A\!<\!I_R$?};
+    \node[con] (alpha) at (441,890) {$\alpha$};
+    \node[con] (beta)  at (213,890) {$\beta$};
+    % collegamenti
+    \draw (scopo.south) -- (441,318);
+    \draw[->] (441,318) -| (IR.north);
+    \draw[->] (441,318) -| (def.north);
+    \draw[->] (def.south) -- (II.north);
+    \draw[->] (II.west) -| (d1.north);
+    \draw (IR.south) -- (IR.south |- d1.west);
+    \draw[->] (213,472) -- (d1.west);
+    \draw[->] (213,472) -- (beta.north);
+    \draw[->] (d1.east) -| node[lbl, pos=0.12, above] {NO} (aff.south);
+    \draw[->] (aff.north) |- (def.east);
+    \draw[->] (d1.south) -- node[lbl, left] {SI} (met.north);
+    \draw[->] (met) -- (ana);
+    \draw[->] (ana) -- (uni);
+    \draw[->] (uni) -- (num);
+    \draw[->] (num) -- (att);
+    \draw[->] (att) -- (d2);
+    \draw[->] (213,800) -- (d2.west);
+    \draw[->] (d2.east) -- node[lbl, pos=0.12, above] {NO} (706,800) |- (met.east);
+    \draw[->] (d2.south) -- node[lbl, left] {SI} (alpha.north);
+  \end{tikzpicture}
+  \caption{Diagramma di produzione di una misura: fase di progettazione. $I_R$, $I_I$, $I_A$:
+    incertezza richiesta, intrinseca e attesa; $N$: numero di letture per misurazione; $\alpha$,
+    $\beta$: connettori verso la fase di esecuzione (figura~\ref{fig:d10-esecuzione}).
+    \fontecap{prodince.pdf, p. 1}}
+  \label{fig:d09-progettazione}
+\end{figure}
+
+Il percorso, con le parole del diagramma:
+\begin{enumerate}
+  \item «Stabilire lo scopo della misurazione», da cui discendono «Incertezza richiesta $I_R$» e
+        «Definizione misurando», seguita da «Incertezza intrinseca $I_I$».
+  \item Decisione «$I_R>I_I$?»: con NO si passa ad «Affinare il modello» e si torna a
+        «Definizione misurando»; con SI si prosegue.
+  \item «Scelta del metodo di misurazione», «Analisi delle grandezze di influenza», «Scelta
+        dell'unità di misura e dei campioni», «Scelta del numero di letture $N$ per misurazione»,
+        «Stima dell'incertezza attesa $I_A$».
+  \item Decisione «$I_A<I_R$?»: con NO si torna a «Scelta del metodo di misurazione»; con SI si
+        esce verso il connettore $\alpha$ (inizio dell'esecuzione). La linea che scende da
+        «Incertezza richiesta $I_R$» prosegue fino al connettore $\beta$.
+\end{enumerate}
+\fonte{prodince.pdf, p. 1}
+
+\begin{studenti}
+Le risposte degli studenti interpretano così i confronti del diagramma. L'incertezza richiesta
+$I_R$ va confrontata con l'incertezza intrinseca «di cui è affetto il misurando»: se $I_R<I_I$
+bisogna affinare il modello; se invece $I_R>I_I$ si sceglie il metodo e si stima l'incertezza
+attesa $I_A$; se $I_A>I_R$ «si cambia metodo di misurazione e si rieseguono i passaggi
+precedenti», altrimenti si passa all'esecuzione.
+\fonte{risposte-domande-misure-1.pdf, p. 4}
+Il secondo file la riassume dicendo che si decide «un modello teorico per cui l'incertezza
+intrinseca sarà minore dell'incertezza richiesta».
+\fonte{risposte-domande-misure-2.pdf, p. 9}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n10-diagramma}}
+
+% --------------------------------------------------------------------
+\section{Descrivere il blocco «ESECUZIONE» del diagramma di produzione della misura}\label{dom:D10}
+
+Nell'esecuzione si realizzano il campione locale e lo schema di misurazione, li si confronta fino
+a eseguire le $N$ letture, e si verifica che la dispersione $D$ e l'incertezza ottenuta $I_O$
+siano minori dell'incertezza richiesta $I_R$; se non lo sono si migliora il controllo delle
+grandezze di influenza e si scelgono campioni più stabili (figura~\ref{fig:d10-esecuzione}).
+\fonte{prodince.pdf, p. 2}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.0215cm, y=-0.0215cm, >=Stealth,
+      blk/.style={draw, fill=white, font=\sffamily\bfseries\scriptsize, align=center,
+                  inner sep=2.5pt, minimum height=0.55cm},
+      dec/.style={draw, fill=white, diamond, aspect=1.6, inner sep=1.2pt,
+                  font=\sffamily\bfseries\scriptsize, align=center},
+      con/.style={regular polygon, regular polygon sides=8, draw=blue!45!black,
+                  fill=blue!70!black, text=white, minimum size=0.75cm, inner sep=0pt},
+      lbl/.style={font=\sffamily\bfseries\scriptsize}]
+    \draw[rounded corners=0.55cm, fill=yellow!12] (170,247) rectangle (775,778);
+    \node[anchor=south east, font=\sffamily\bfseries] at (767,775) {ESECUZIONE};
+    \draw[rounded corners=0.55cm, fill=yellow!12] (235,800) rectangle (702,942);
+    \node[anchor=south east, font=\sffamily\bfseries] at (694,939) {PRESENTAZIONE};
+    % connettori
+    \node[con] (alpha) at (447,215) {$\alpha$};
+    \node[con] (beta)  at (186,215) {$\beta$};
+    % blocchi
+    \node[blk] (camp) at (345,326) {Realizzazione del campione\\locale dell'unità di misura};
+    \node[blk] (sch)  at (566,326) {Realizzazione dello\\schema di misurazione};
+    \node[blk, minimum width=2.3cm] (conf) at (455,378) {Confronto};
+    \node[dec] (d3)   at (455,465) {Eseguite\\$N$ letture?};
+    \node[blk, minimum width=4.3cm] (disp) at (455,540) {Stima della dispersione $D$};
+    \node[dec] (d4)   at (455,595) {$D\!<\!I_R$?};
+    \node[blk, minimum width=5.6cm] (ott)  at (455,662) {Stima dell'incertezza ottenuta $I_O$};
+    \node[dec] (d5)   at (455,727) {$I_O\!<\!I_R$?};
+    \node[blk] (mig) at (708,520) {Migliorare il\\controllo delle\\grandezze di\\influenza};
+    \node[blk] (sce) at (708,421) {Scegliere\\campioni locali\\più stabili};
+    \node[blk, minimum width=6.6cm] (res) at (455,836) {Comunicare il risultato della misurazione};
+    \node[blk, minimum width=6.6cm] (inf) at (455,892) {Comunicare informazioni aggiuntive};
+    % collegamenti
+    \draw (alpha.south) -- (447,282);
+    \draw[->] (447,282) -| (camp.north);
+    \draw[->] (447,282) -| (sch.north);
+    \draw[->] (camp.south) |- (conf.west);
+    \draw[->] (sch.south) |- (conf.east);
+    \draw[->] (conf.south) -- node[lbl, right] {Lettura} (d3.north);
+    \draw[->] (d3.west) -- node[lbl, pos=0.25, above] {NO} (228,465) -- (228,266) -- (447,266);
+    \draw[->] (d3.south) -- node[lbl, left] {SI} (disp.north);
+    \draw[->] (disp.south) -- (d4.north);
+    \draw (beta.south) -- (186,727);
+    \draw[->] (186,595) -- (d4.west);
+    \draw[->] (186,727) -- (d5.west);
+    \draw[->] (d4.east) -- node[lbl, pos=0.12, above] {NO} (708,595) -- (mig.south);
+    \draw[->] (d4.south) -- node[lbl, left] {SI} (ott.north);
+    \draw[->] (ott.south) -- (d5.north);
+    \draw (d5.east) -- node[lbl, pos=0.12, above] {NO} (708,727) -- (708,595);
+    \draw[->] (mig.north) -- (sce.south);
+    \draw[->] (sce.north) |- (447,254);
+    \draw[->] (d5.south) -- node[lbl, left, pos=0.4] {SI} (res.north);
+    \draw[->] (res.south) -- (inf.north);
+  \end{tikzpicture}
+  \caption{Diagramma di produzione di una misura: fasi di esecuzione e di presentazione. $D$:
+    dispersione; $I_O$: incertezza ottenuta; $\alpha$, $\beta$: connettori provenienti dalla
+    fase di progettazione (figura~\ref{fig:d09-progettazione}). \fontecap{prodince.pdf, p. 2}}
+  \label{fig:d10-esecuzione}
+\end{figure}
+
+Il percorso, con le parole del diagramma:
+\begin{enumerate}
+  \item Dal connettore $\alpha$ il flusso si divide tra «Realizzazione del campione locale
+        dell'unità di misura» e «Realizzazione dello schema di misurazione», che confluiscono nel
+        blocco «Confronto»; la sua uscita, indicata come «Lettura», porta alla decisione «Eseguite
+        $N$ letture?». Con NO si ritorna sulla linea che scende da $\alpha$.
+  \item Con SI: «Stima della dispersione $D$» e decisione «$D<I_R$?»; poi «Stima dell'incertezza
+        ottenuta $I_O$» e decisione «$I_O<I_R$?». In entrambe le decisioni entra lateralmente la
+        linea del connettore $\beta$, che porta $I_R$ dalla progettazione.
+  \item Se una delle due risposte è NO: «Migliorare il controllo delle grandezze di influenza»,
+        poi «Scegliere campioni locali più stabili», e si torna sulla linea che scende da
+        $\alpha$.
+  \item Se «$I_O<I_R$?» dà SI si passa alla presentazione.
+\end{enumerate}
+\fonte{prodince.pdf, pp. 1-2}
+
+\begin{studenti}
+Il confronto tra campione locale e schema di misurazione si effettua per $N$ letture del
+misurando, con il numero $N$ stabilito nella progettazione. Se $D>I_R$ «si dovranno scegliere
+campioni locali più stabili al fine di migliorare il controllo delle grandezze di influenza»;
+se $D<I_R$ si stima $I_O$, che dovrà essere minore di $I_R$ per passare alla presentazione.
+\fonte{risposte-domande-misure-1.pdf, pp. 4-5}
+Questa risposta non coincide con le slide: nel diagramma «Migliorare il controllo
+delle grandezze di influenza» e «Scegliere campioni locali più stabili» sono due blocchi
+distinti, in sequenza: prima il primo, poi il secondo.
+\fonte{prodince.pdf, p. 2}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n10-diagramma}}
+
+% --------------------------------------------------------------------
+\section{Descrivere il blocco «PRESENTAZIONE» del diagramma di produzione della misura}\label{dom:D11}
+
+Alla presentazione si arriva quando, nell'esecuzione, la decisione «$I_O<I_R$?» dà esito SI,
+cioè quando l'incertezza ottenuta è minore di quella richiesta. Il blocco contiene due passi in
+sequenza: «Comunicare il risultato della misurazione» e poi «Comunicare informazioni aggiuntive»
+(parte inferiore della figura~\ref{fig:d10-esecuzione}). Il diagramma non specifica quali
+informazioni aggiuntive vadano comunicate.
+\fonte{prodince.pdf, p. 2}
+
+\begin{studenti}
+Nel blocco presentazione «si comunica il risultato della misurazione insieme ad informazioni
+aggiuntive».
+\fonte{risposte-domande-misure-1.pdf, p. 5}
+Il secondo file aggiunge che la presentazione del risultato può essere svolta in due modi:
+analogico, attraverso un equipaggio mobile, oppure digitale, attraverso un display (in genere a 7
+segmenti).
+\fonte{risposte-domande-misure-2.pdf, p. 9}
+Questa risposta non coincide con le slide: il diagramma non parla di indicazione analogica o
+digitale, ma solo di comunicare il risultato e le informazioni aggiuntive.
+\fonte{prodince.pdf, p. 2}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n10-diagramma}; sull'espressione del risultato con la sua
+incertezza, sez.~\ref{A-sec:06-espressione}}
+
+% --------------------------------------------------------------------
+\section{Esprimere con una formula l'incertezza tipo di categoria A e spiegare il significato dei termini}\label{dom:D12}
+\varianti{Esprimere con una formula l’incertezza tipo di categoria A; Cos’è l’incertezza di
+categoria A}
+
+La valutazione di \textbf{categoria A} è la valutazione dell'incertezza a partire dall'analisi
+statistica di serie di osservazioni. Presuppone la ripetizione delle osservazioni e la stima del
+valore del misurando come media dei valori ottenuti.
+\fonte{incert_eq1.pdf, p. 1; Incert1.pdf, p. 5}
+
+Con $n$ osservazioni $x_1,\dots,x_n$ della grandezza $x$ (corrette degli effetti sistematici):
+\begin{align}
+  \bar{x} &= \frac{x_1 + x_2 + \dots + x_n}{n}
+    && \text{media aritmetica (stima del valore atteso } \mu_x), \label{eq:d12-media}\\
+  s^2(x_k) &= \frac{1}{n-1}\sum_{k=1}^{n} d_k^2, \quad d_k = x_k - \bar{x}
+    && \text{varianza sperimentale; } d_k \text{ deviazione}, \label{eq:d12-varianza}\\
+  s^2(\bar{x}) &= \frac{s^2(x_k)}{n}
+    && \text{varianza sperimentale della media.} \label{eq:d12-varmedia}
+\end{align}
+$s^2(x_k)$ è una stima della varianza $\sigma^2(x)$ e $s(x_k)$ è la deviazione standard
+sperimentale. L'\textbf{incertezza standard di categoria A} è lo scarto tipo della media:
+\begin{equation}\label{eq:d12-uA}
+  u(x) = s(\bar{x}) = \frac{s(x_k)}{\sqrt{n}} .
+\end{equation}
+\fonte{incert_eq1.pdf, pp. 1-3}
+
+La seconda uguaglianza è la riga «scarto della media: $s/\sqrt{n}$» della tabella delle
+incertezze tipo; la guida NPL la scrive come incertezza tipo $=$ scarto tipo$/\sqrt{n}$. Lo scarto
+tipo $s(x_k)$ stima la dispersione delle singole letture; aumentando $n$ la variabilità delle
+singole letture non cambia, ma cresce la fiducia nella stima della media.
+\fonte{Incert1.pdf, p. 12; gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 26}
+
+\approfondisci{sez.~\ref{A-sec:06-catA}, \ref{A-sec:07-es-cat-a}}
+
+% --------------------------------------------------------------------
+\section{Cos'è l'incertezza di categoria B?}\label{dom:D13}
+
+La valutazione di \textbf{categoria B} comprende tutti i metodi che non utilizzano l'analisi
+statistica (non si hanno a disposizione serie di osservazioni). Per una stima $x_i$ non ottenuta
+da osservazioni ripetute, la varianza $u^2(x_i)$ o l'incertezza tipo $u(x_i)$ si valuta mediante
+\emph{giudizio scientifico} basato su tutte le informazioni disponibili sulla possibile
+variabilità di $x_i$.
+\fonte{incert_eq1.pdf, p. 1; Incert1.pdf, p. 6}
+
+Le informazioni utilizzabili sono:
+\begin{itemize}
+  \item dati di misure precedenti;
+  \item esperienza o conoscenza generale del comportamento e delle proprietà dei materiali e
+        degli strumenti (e dei campioni di confronto);
+  \item specifiche del produttore;
+  \item dati forniti in certificati di taratura o in altri certificati;
+  \item incertezze assegnate a valori di riferimento presi da manuali.
+\end{itemize}
+Non esistono regole generali per la valutazione di tipo B: è una questione di esperienza.
+\fonte{Incert1.pdf, p. 6; incert_eq1.pdf, p. 4}
+
+Di un effetto si possono conoscere solo il limite inferiore e quello superiore: lo si descrive
+allora con una distribuzione rettangolare e, per confrontare l'incertezza di categoria B con
+quella di categoria A, si converte la semiampiezza $a$ in incertezza tipo dividendola per
+$\sqrt{3}$. Per le altre distribuzioni l'incertezza tipo è nella
+tabella~\ref{tab:d13-distribuzioni}.
+\fonte{gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 27; Incert1.pdf, p. 12}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Incertezza tipo per le diverse distribuzioni ($a$: semiampiezza; $s$: scarto tipo;
+    $\sigma$: deviazione standard; $n$: numero di osservazioni).
+    \fontecap{Incert1.pdf, pp. 11-12; incert_part2.pdf, p. 2}}
+  \label{tab:d13-distribuzioni}
+  \begin{tabular}{lcc}
+    \toprule
+    Distribuzione & Categoria & Incertezza tipo \\
+    \midrule
+    triangolare & B & $a/\sqrt{6}$ \\
+    rettangolare & B & $a/\sqrt{3}$ \\
+    a U (\emph{U-shape}) & B & $a/\sqrt{2}$ \\
+    normale & B & $\sigma$ \\
+    scarto della media & A & $s/\sqrt{n}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{studenti}
+Una delle risposte degli studenti, dopo aver descritto le informazioni su cui si basa la
+categoria B, aggiunge che essa «prevede la conoscenza a priori della distribuzione probabilistica
+associata ai risultati della misurazione» e chiama «incertezza di categoria B» la grandezza
+$u_c=\sqrt{u^2(y)}$, con $u_c^2(Y)=\sum_{i=1}^{N}\left(\partial f/\partial X_i\right)^2_{X_i=x_i} u^2(x_i)$.
+\fonte{risposte-domande-misure-1.pdf, p. 8}
+Questa risposta non coincide con le slide: nel materiale del corso questa formula è quella
+dell'\emph{incertezza composta} (sezione~\ref{dom:D14}).
+\fonte{incert_eq1.pdf, p. 5}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:06-catB}, \ref{A-sec:06-distribuzioni}}
+
+% --------------------------------------------------------------------
+\section{Esprimere con una formula l'incertezza composta e spiegare quando si usa}\label{dom:D14}
+\varianti{Descrivere la formula che esprime l’incertezza composta.}
+
+L'incertezza composta si usa quando il misurando $Y$ non è misurato direttamente ma è determinato
+da $N$ altre grandezze $X_1,\dots,X_N$ tramite una relazione funzionale
+\begin{equation}\label{eq:d14-modello}
+  Y = f(X_1, X_2, \dots, X_N),
+\end{equation}
+con $x_i$ stima di $X_i$ e $y$ stima di $Y$. L'\textbf{incertezza tipo composta} $u_c(y)$ è la
+radice quadrata positiva della varianza composta, che per grandezze d'ingresso non correlate
+(indipendenti) vale
+\begin{equation}\label{eq:d14-composta}
+  u_c^2(y) = \sum_{i=1}^{N} \left(\frac{\partial f}{\partial x_i}\right)^2 u^2(x_i),
+\end{equation}
+dove $u(x_i)$ è l'incertezza tipo della $i$-esima grandezza d'ingresso e le derivate parziali
+sono calcolate in $X_i=x_i$.
+\fonte{incert_eq1.pdf, p. 5; Incert1.pdf, pp. 4, 6, 14}
+
+Casi particolari:
+\begin{itemize}
+  \item $f$ lineare, $y = a_1x_1 + a_2x_2 + \dots$:\quad
+        $u_c^2(y) = a_1^2u^2(x_1) + a_2^2u^2(x_2) + \dots + a_N^2u^2(x_N)$;
+  \item $f$ prodotto di potenze, $y = x_1^{p_1}x_2^{p_2}\cdots$: si usano le incertezze relative,
+        \[
+          \left[\frac{u_c(y)}{y}\right]^2 = \left[\frac{p_1u(x_1)}{x_1}\right]^2
+          + \left[\frac{p_2u(x_2)}{x_2}\right]^2 + \dots + \left[\frac{p_Nu(x_N)}{x_N}\right]^2 .
+        \]
+\end{itemize}
+\fonte{Incert1.pdf, p. 15}
+
+Per combinare i contributi di categoria A e B di una stessa misura, la guida NPL osserva che
+sommarli semplicemente darebbe una valutazione pessimistica, perché è poco probabile che entrambi
+i fattori siano al limite del loro intervallo; si sommano quindi in quadratura,
+$\sqrt{u_1^2 + u_2^2 + \dots}$. Ciò vale se gli errori sono indipendenti; in caso contrario
+servono calcoli aggiuntivi.
+\fonte{gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, pp. 28-29}
+
+\approfondisci{sez.~\ref{A-sec:06-modello}, \ref{A-sec:06-composta}}
+
+% --------------------------------------------------------------------
+\section{Descrivere la formula che esprime l'incertezza espansa}\label{dom:D15}
+
+Le dispense chiamano questa grandezza \emph{incertezza estesa}. È l'incertezza tipo composta
+moltiplicata per un \textbf{fattore di copertura} $k$:
+\begin{equation}\label{eq:d15-estesa}
+  U = k \cdot u_c(y),
+\end{equation}
+dove $u_c(y)$ è l'incertezza composta e $k$ si sceglie in base al livello di confidenza richiesto.
+$U$ definisce un intervallo $y-U$, $y+U$ in cui ci si aspetta che cada una certa percentuale della
+distribuzione dei valori che possono essere ragionevolmente attribuiti al misurando $Y$.
+Analogamente, per una grandezza $X$ stimata con la media $\bar{x}$, $U = k\cdot u(x)$ e il
+risultato si esprime come $X = \bar{x} \pm U$.
+\fonte{incert_part2.pdf, pp. 1, 4}
+
+Per distribuzione gaussiana il livello di confidenza $p$ è la probabilità che un risultato cada
+in $\mu \pm k\sigma$; la corrispondenza è nella tabella~\ref{tab:d15-copertura}.
+\fonte{incert_part2.pdf, p. 2}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Livello di confidenza e fattore di copertura (distribuzione gaussiana).
+    \fontecap{incert_part2.pdf, p. 2}}
+  \label{tab:d15-copertura}
+  \begin{tabular}{cc}
+    \toprule
+    Livello di confidenza $p$ (\%) & Fattore di copertura $k$ \\
+    \midrule
+    \num{68.27} & 1 \\
+    90 & \num{1.645} \\
+    95 & \num{1.960} \\
+    \num{95.45} & 2 \\
+    99 & \num{2.576} \\
+    \num{99.73} & 3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La guida NPL associa invece $k=2$ al livello di confidenza del \qty{95}{\percent} (e $k=3$ al
+\qty{99.8}{\percent}). La dispensa avverte inoltre che $k=2$ ha significato solo per
+$n\to\infty$: nel suo esempio, con $n=10$, non si può usare.
+\fonte{gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, pp. 30-31; incert_part2.pdf, p. 2}
+
+\approfondisci{sez.~\ref{A-sec:06-estesa}}
+
+% --------------------------------------------------------------------
+\section{Come si definisce la classe di precisione di uno strumento elettromeccanico?}\label{dom:D16}
+\varianti{Esprimere con una formula la classe di precisione di uno strumento elettromeccanico}
+
+Negli strumenti analogici l'accuratezza è espressa in termini di \textbf{classe}: la classe di
+precisione $c$ è il rapporto percentuale tra l'errore massimo $E_{\max}$ che lo strumento può
+commettere e il fondo scala f.s.:
+\begin{equation}\label{eq:d16-classe}
+  c = \frac{E_{\max}}{\text{f.s.}}\cdot 100
+  \qquad\Longleftrightarrow\qquad
+  E_{\max} = \frac{c}{100}\,\text{f.s.}
+\end{equation}
+$E_{\max}$ è la massima deviazione che si può avere \emph{in qualunque punto della scala}. Le
+classi normalmente impiegate sono \num{0,05}; \num{0,1}; \num{0,2}; \num{0,5}; \num{1,0};
+\num{1,5}; \num{2,5}; \num{5}.
+\fonte{Caratteristiche.pdf, p. 6; Multimetri_digitali.pdf, p. 6}
+
+Esempio: un voltmetro con portata \qty{500}{\volt} e classe $c=\num{0,5}$ può presentare in ogni
+punto della scala una massima deviazione $E_{\max} = (\num{0,5}/100)\cdot 500 = \qty{2,5}{\volt}$.
+\fonte{Multimetri_digitali.pdf, p. 6}
+
+\begin{studenti}
+La classe (indice di classe) rappresenta i limiti di errore percentuale che lo strumento non deve
+superare in determinate condizioni di riferimento, indicate dal costruttore o specificate dalla
+norma: temperatura ambiente, posizione dello strumento, orientamento rispetto al campo magnetico
+terrestre, frequenza della corrente in misura (se alternata). Facendo variare queste condizioni
+entro i limiti delle norme, l'errore di indicazione non deve variare oltre il limite della classe.
+La classe coincide con l'errore relativo quando la grandezza misurata è pari alla portata.
+\fonte{risposte-domande-misure-1.pdf, p. 5}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n03-classe}, \ref{A-sec:08-precisione}, \ref{A-sec:n13-classe}}
+
+% --------------------------------------------------------------------
+\section{Spiegare con le formule come si può convertire la classe di precisione di uno strumento elettromeccanico in incertezza di categoria B}\label{dom:D17}
+
+Dalla classe si calcola l'errore massimo sulla portata e lo si divide per $\sqrt{3}$:
+\begin{equation}\label{eq:d17-conversione}
+  a = E_{\max} = \frac{c}{100}\cdot\text{f.s.},
+  \qquad
+  u = \frac{a}{\sqrt{3}} ,
+\end{equation}
+con $c$ classe, f.s.\ portata (fondo scala), $a$ errore massimo (semiampiezza) e $u$ incertezza
+tipo di categoria B. È il procedimento della soluzione dell'esercitazione del 3~aprile~2017:
+voltmetro di portata \qty{200}{\volt} e classe \num{0,5} (il testo chiama «fondo scala» le 50
+divisioni: il calcolo usa la portata in volt); la classe corrisponde a un errore
+massimo $e = (\num{0,5}/100)\cdot 200 = \qty{1}{\volt}$, «che viene convertito in incertezza»
+tramite $u(V_m) = 1/\sqrt{3} = \qty{0,577}{\volt}$.
+\fonte{Prova03042017SOL.pdf, p. 1; ProvaIncertezza.pdf, p. 1}
+
+Il fattore $1/\sqrt{3}$ è quello della distribuzione rettangolare di semiampiezza $a$
+(tabella~\ref{tab:d13-distribuzioni}), che la guida NPL usa quando di un effetto si conoscono
+soltanto il limite inferiore e quello superiore.
+\fonte{Incert1.pdf, p. 12; gpg-132-beg-guide-measurement-electronic-electrical-eng.pdf, p. 27}
+
+\lacuna{Prova03042017SOL.pdf, p. 1: per l'errore massimo ricavato dalla classe la soluzione non
+nomina la distribuzione ipotizzata né motiva la divisione per $\sqrt{3}$; nessun altro PDF del
+corso tratta esplicitamente la conversione della classe in incertezza tipo.}
+
+\begin{studenti}
+L'errore massimo $E_{\max} = c\cdot\text{fondo scala}/100$ è considerato costante su tutta la
+scala di misura; per questo si può considerare una distribuzione rettangolare dell'errore,
+delimitata dai limiti di classe, che porta a
+\[
+  u = \frac{E_{\max}}{\sqrt{3}} = \frac{\text{Classe}\cdot\text{Portata}}{100\cdot\sqrt{3}} ;
+\]
+il primo file scrive poi l'incertezza tipo come $\dot{u} = u/\text{Lettura}$.
+\fonte{risposte-domande-misure-2.pdf, p. 5; risposte-domande-misure-1.pdf, p. 5}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n13-conversione}, \ref{A-sec:07-es-prova}}
+
+% --------------------------------------------------------------------
+\section{Convertire in incertezza la classe di precisione di un voltmetro elettromeccanico con classe pari a 0,1 e portata 100 V}\label{dom:D18}
+
+Si applica la conversione della sezione~\ref{dom:D17}: errore massimo dalla classe,
+$E_{\max} = (c/100)\cdot\text{f.s.}$, e incertezza tipo $u = E_{\max}/\sqrt{3}$.
+\fonte{Prova03042017SOL.pdf, p. 1}
+
+Applicazione della formula ai dati della domanda:
+\[
+  E_{\max} = \frac{\num{0,1}}{100}\cdot\qty{100}{\volt} = \qty{0,1}{\volt},
+  \qquad
+  u = \frac{\qty{0,1}{\volt}}{\sqrt{3}} \cong \qty{0,0577}{\volt}.
+\]
+
+\begin{studenti}
+Il secondo file di risposte svolge lo stesso esercizio così:
+$c = (E_{\max}/\text{fondo scala})\cdot 100 \;\rightarrow\; E_{\max} = c\cdot\text{fondo
+scala}/100 = \num{0,1}$, e poi $U = \num{0,1}/\sqrt{3} = \num{0,13}$ (senza unità di misura).
+\fonte{risposte-domande-misure-2.pdf, p. 6}
+\end{studenti}
+
+\verificare{risposte-domande-misure-2.pdf, p. 6: il risultato è scritto chiaramente «0,13», ma
+non è coerente con il quoziente $0{,}1/\sqrt{3}$ scritto a sinistra; il manoscritto inoltre usa
+il simbolo letto come $U$ (la grafia potrebbe essere anche $V$; nelle dispense $U$ indica
+l'incertezza estesa) e non indica l'unità di misura.
+Riportato come scritto.}
+
+\approfondisci{sez.~\ref{A-sec:n13-conversione}}
+
+% --------------------------------------------------------------------
+\section{Come faccio a convertire in incertezza la tolleranza di un resistore?}\label{dom:D19}
+
+La tolleranza di un resistore è data: il
+problema di valutazione dell'incertezza è quindi di \textbf{categoria B}. Dalla tolleranza si
+ricava la semiampiezza $a$ (incertezza assoluta) e la si divide per il fattore della
+distribuzione ipotizzata:
+\begin{equation}\label{eq:d19-tolleranza}
+  a = t\cdot R, \qquad
+  u(R) = \frac{a}{\sqrt{3}} \ \ \text{(rettangolare)}, \qquad
+  u(R) = \frac{a}{\sqrt{6}} \ \ \text{(triangolare)},
+\end{equation}
+dove $R$ è il valore del resistore e $t$ la tolleranza relativa (per $\pm\qty{1}{\percent}$,
+$a = \num{0,01}\,R$).
+\fonte{compito_incertezzacomposta.pdf, pp. 1-2; Soluzione wheatstone testo.pdf, p. 1}
+
+\begin{itemize}
+  \item \emph{Dieci resistori in serie} da \qty{1}{\mega\ohm} $\pm\qty{1}{\percent}$ ($R=\sum r_k$):
+        per distribuzione rettangolare $u(r_k) = \num{0,01}\,r_k/\sqrt{3} = \qty{5,77}{\kilo\ohm}$ e
+        $u_c(R) = \sqrt{10\,u^2(r_k)} = \qty{18,24}{\kilo\ohm}$; per distribuzione triangolare
+        $u(r_k) = \num{0,01}\,r_k/\sqrt{6} = \qty{4,08}{\kilo\ohm}$ e $u_c(R) = \qty{12,90}{\kilo\ohm}$.
+        \fonte{compito_incertezzacomposta.pdf, pp. 1-2}
+  \item \emph{Ponte con Pt100}: per $R_2 = \qty{100}{\kilo\ohm} \pm \qty{0,1}{\percent}$ la
+        soluzione scrive
+        $u(R_2) = \dfrac{100\cdot 10^3\cdot \num{0,1}}{100\cdot\sqrt{3}} = \qty{57,7}{\ohm}$.
+        \fonte{WheatstoneTesto.pdf, p. 1; Soluzione wheatstone testo.pdf, p. 1}
+\end{itemize}
+
+Lo stesso procedimento è usato per la tolleranza del \qty{3}{\percent} sul fattore di deflessione
+di un oscilloscopio, che «viene trasformata in incertezza supponendo una distribuzione
+rettangolare»: $u(K_V) = \num{0,03}/\sqrt{3}$.
+\fonte{ProvaIncertezza.pdf, p. 1; Prova03042017SOL.pdf, p. 1}
+
+\approfondisci{sez.~\ref{A-sec:07-es-serie}, \ref{A-sec:n23-pt100}}
+
+% --------------------------------------------------------------------
+\section{Perché in uno strumento elettromeccanico conviene portare l'indice il più possibile sul fondo scala durante la misurazione?}\label{dom:D20}
+
+Perché l'errore dato dalla classe è riferito al fondo scala: i contributi di incertezza legati al
+fondo scala pesano con lo stesso valore assoluto in ogni punto del campo di misura, e determinano
+quindi errori relativi consistenti sui valori letti all'inizio della portata. Per questo è buona
+norma, qualunque sia il tipo di strumento, fare le misure il più possibile verso il fondo scala.
+\fonte{Multimetri_digitali.pdf, pp. 6-7}
+
+Ordine di grandezza: le specifiche degli strumenti analogici indicano la deviazione rispetto al
+fondo scala e non rispetto al valore visualizzato; un'accuratezza tipica del $\pm 2\div3\,\%$ del
+fondo scala diventa, a un decimo del fondo scala, il $20\div30\,\%$ del valore misurato.
+\fonte{dmm.pdf, p. 1}
+
+\begin{studenti}
+L'errore relativo dello strumento risulta
+\[
+  \dot{\varepsilon} = \frac{\text{Classe}\cdot\text{Portata}}{100\cdot\text{Lettura}} ,
+\]
+tanto maggiore quanto più piccola è la lettura rispetto al fondo scala (portata).
+\fonte{risposte-domande-misure-1.pdf, p. 5}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:n03-fondoscala}}

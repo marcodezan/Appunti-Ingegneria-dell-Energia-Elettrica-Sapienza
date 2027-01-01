@@ -1,0 +1,25 @@
+% Dati di targa del TV da fonte esterna (internet), richiesti dallo studente il 2026-11-28.
+% Incluso sia da domande/partC.tex sia da sintetiche/partC.tex.
+\begin{web}[i 6 dati di targa principali del TV]
+Esempio reale: scheda tecnica di un TV per reti in bassa tensione, conforme alle norme
+EN/IEC 61869-1 e 61869-3.
+\begin{enumerate}
+  \item \textbf{Tensione nominale primaria} $U_{pr}$: per esempio da 230 a \qty{690}{\volt} con
+        inserzione fase-fase, da $230/\sqrt{3}$ a $690/\sqrt{3}$~\unit{\volt} con inserzione
+        fase-neutro.
+  \item \textbf{Tensione nominale secondaria} $U_{sr}$: \qty{100}{\volt} (fase-fase) oppure
+        $100/\sqrt{3}$~\unit{\volt} (fase-neutro). Con la primaria dà il rapporto nominale
+        $U_{pr}/U_{sr}$.
+  \item \textbf{Prestazione nominale}, in VA: per esempio \qty{4}{VA} (fase-fase) e \qty{2}{VA}
+        (fase-neutro).
+  \item \textbf{Classe di precisione}: per esempio \num{0,2}.
+  \item \textbf{Frequenza nominale}: \qty{50}{\hertz} (funzionamento da 47 a \qty{63}{\hertz}).
+  \item \textbf{Fattore di tensione nominale}: per esempio $1{,}2\,U_{pr}$ in servizio continuo e
+        $1{,}9\,U_{pr}$ per 8 ore (inserzione fase-neutro).
+\end{enumerate}
+Secondo la stessa scheda, i limiti dell'errore di tensione e dell'errore d'angolo valgono per
+tensioni comprese tra l'\qty{80}{\percent} e il \qty{120}{\percent} della tensione nominale.
+\fonte{Legrand, scheda tecnica NT837 (TV), pp. 1-2}
+\par{\small\raggedright Consultata il 28/11/2026:
+\url{https://assets.legrand.com/pim/NP-FT-GT/NT-837.PDF}\par}
+\end{web}

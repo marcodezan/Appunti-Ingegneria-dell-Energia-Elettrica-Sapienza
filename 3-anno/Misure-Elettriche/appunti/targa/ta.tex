@@ -1,0 +1,23 @@
+% Dati di targa del TA da fonte esterna (internet), richiesti dallo studente il 2026-11-28.
+% Incluso sia da domande/partC.tex sia da sintetiche/partC.tex.
+\begin{web}[i 6 dati di targa principali del TA]
+Esempio reale: scheda tecnica di un TA per reti in bassa tensione, conforme alle norme
+EN/IEC 61869-1 e 61869-2.
+\begin{enumerate}
+  \item \textbf{Corrente nominale primaria} $I_{pr}$: per esempio da 250 a \qty{1600}{\ampere}.
+  \item \textbf{Corrente nominale secondaria} $I_{sr}$: \qty{5}{\ampere} oppure \qty{1}{\ampere}.
+        Con la primaria dà il rapporto nominale $I_{pr}/I_{sr}$.
+  \item \textbf{Prestazione nominale}, in VA: per esempio da 2 a \qty{12}{VA}, secondo la corrente
+        primaria e la classe.
+  \item \textbf{Classe di precisione}: per esempio \num{0,5} oppure 1.
+  \item \textbf{Fattore di sicurezza} (FS): per esempio $\mathrm{FS}\le 5$.
+  \item \textbf{Corrente termica nominale di cortocircuito} $I_{th}$: per esempio $I_{th} < 60\,I_{pr}$
+        (al massimo \qty{90}{\kilo\ampere}), con corrente nominale dinamica $I_{dyn} = 2{,}5\,I_{th}$.
+\end{enumerate}
+La scheda riporta anche la frequenza nominale (\qty{50}{\hertz}) e la tensione massima di
+riferimento per l'isolamento, $U_m = \qty{0,72}{\kilo\volt}$, con livello di isolamento nominale
+di \qty{3}{\kilo\volt} a \qty{50}{\hertz} per 1 minuto.
+\fonte{Legrand, scheda tecnica NT569 (TA), pp. 1-2}
+\par{\small\raggedright Consultata il 28/11/2026:
+\url{https://assets.legrand.com/pim/NP-FT-GT/NT569.pdf}\par}
+\end{web}

@@ -1,0 +1,61 @@
+% Risposte sintetiche, parte F — Sistemi di condizionamento (D44-D46)
+% Riscritta il 2026-11-28 sulle slide della lezione finale (lezione1, lezione4).
+\chapter{Sistemi di condizionamento}
+
+Il condizionamento non è nel programma dettagliato al 18/11, ma è stato trattato nella lezione
+finale.
+\fonte{ProgrammaDett2026_2027.pdf, pp. 1-3; lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, p. 1}
+
+% ------------------------------------------------------------
+\section{Quali sono le principali funzioni di un sistema di condizionamento?}\label{dom:D44}
+\parolachiave{adattare il segnale del trasduttore al dispositivo di acquisizione}
+
+Quasi tutti i trasduttori danno segnali che vanno condizionati prima che il dispositivo di
+acquisizione li possa acquisire in modo affidabile e accurato. Le funzioni principali sono:
+\begin{itemize}
+  \item \textbf{amplificazione}, il più vicino possibile alla sorgente, per adattare il segnale alla
+        portata dell'ADC e migliorare il rapporto segnale/rumore;
+  \item \textbf{filtraggio}, tipicamente un passa-basso contro il rumore a \qty{50}{\hertz};
+  \item \textbf{isolamento}, senza collegamento fisico, contro alte tensioni e tensioni di modo
+        comune;
+  \item \textbf{alimentazione} dei trasduttori e \textbf{linearizzazione};
+  \item \textbf{multiplexing}.
+\end{itemize}
+\fonte{lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 2-3, 8; lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, pp. 7-8}
+\estesa{D44}
+
+% ------------------------------------------------------------
+\section{Di quali tipi di condizionamento hanno bisogno le termocoppie? (indicarne almeno
+due)}\label{dom:D45}
+\varianti{Di quali funzioni di condizionamento hanno bisogno le termocoppie?}
+\parolachiave{amplificazione, linearizzazione, compensazione del giunto freddo}
+
+\begin{itemize}
+  \item \textbf{Amplificazione}: le tensioni sono molto piccole (tipo J circa
+        \qty{50}{\micro\volt/\celsius}) e il rumore dei collegamenti le corrompe; si amplifica vicino
+        alla termocoppia.
+  \item \textbf{Linearizzazione}: la tensione di Seebeck non è lineare; solo per piccole variazioni
+        $\Delta V \approx S\,\Delta T$, con $S$ coefficiente di Seebeck, che varia con la temperatura.
+  \item \textbf{Compensazione del giunto freddo}: il collegamento ai morsetti del dispositivo crea
+        altre giunzioni, il cui contributo va sottratto conoscendone la temperatura (un tempo la
+        giunzione di riferimento si teneva a \qty{0}{\celsius} in un bagno di ghiaccio).
+\end{itemize}
+\fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 8; lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 2-3, 9-10}
+\estesa{D45}
+
+% ------------------------------------------------------------
+\section{Di quali tipi di condizionamento hanno bisogno gli estensimetri?}\label{dom:D46}
+\parolachiave{alimentazione in tensione, configurazione a ponte, amplificazione}
+
+L'estensimetro varia la sua resistenza con lo sforzo $\varepsilon = \Delta L/L$, con sensibilità
+$GF = (\Delta R/R)/\varepsilon \approx 2$: le variazioni sono minime, quindi serve un ponte di
+Wheatstone. Le funzioni di condizionamento sono:
+\begin{itemize}
+  \item \textbf{configurazione a ponte} e completamento del ponte;
+  \item \textbf{alimentazione in tensione} del ponte (circa 3 o \qty{10}{\volt}), stabile;
+  \item \textbf{amplificazione}, perché l'uscita è sotto \qty{10}{\micro\volt/\volt};
+  \item \textbf{bilanciamento del ponte} (azzeramento dell'offset) e \textbf{linearizzazione};
+  \item \textbf{taratura dello shunt}, per verificare la catena di misura.
+\end{itemize}
+\fonte{lezione1_f826d4632caafb9fb8b4dd06c8ff6ee9.pdf, p. 8; lezione4_8c48e4da7d9fe46d04b6478a74c7c6c6.pdf, pp. 15-16, 20-22}
+\estesa{D46}

@@ -1,0 +1,203 @@
+% Risposte sintetiche, parte E — Misure di resistenza e metodi di ponte (D40-D43)
+% Ristretta da domande/partE.tex (verificata il 2026-11-21) e dalla correzione del 25/11.
+\chapter{Misure di resistenza e metodi di ponte}
+
+% ------------------------------------------------------------
+\section{In quali modi si può misurare una resistenza?}\label{dom:D40}
+\varianti{Elenca almeno tre modi con cui si può misurare una resistenza}
+\parolachiave{ohmmetro (metodo diretto), voltamperometrico, ponti}
+
+\begin{enumerate}
+  \item \textbf{Ohmmetro del multimetro digitale}, l'unico metodo diretto: un generatore interno
+        inietta una corrente nota $I_0$ nella resistenza incognita $R_x$ e lo strumento misura la
+        caduta di tensione $V_x$ ai suoi capi. A \emph{due morsetti} la caduta sulle resistenze di
+        contatto altera la misura delle resistenze piccole; a \emph{quattro morsetti} la tensione
+        si preleva con due morsetti separati (sensing) vicino a $R_x$ e quelle cadute sono
+        escluse.
+        \fonte{Multimetri_digitali.pdf, pp. 3-5; Correzione_simulazione_scritto_2026-11-25.md, dom. 2}
+  \item \textbf{Metodo voltamperometrico} (indiretto): si misurano tensione $V_m$ e corrente $I_m$
+        e si calcola $R = V_m/I_m$.
+        \fonte{ProvaIncertezza.pdf, p. 1; Prova03042017SOL.pdf, p. 1}
+  \item \textbf{Ponte di Wheatstone}, per misure di precisione tra \qty{0,1}{\ohm} e
+        \qty{e6}{\ohm}: all'equilibrio $R_x = R_1R_3/R_2$ (domanda~\ref{dom:D41}).
+        \fonte{ponticc.pdf, pp. 1-2}
+  \item \textbf{Doppio ponte di Thomson}, per resistenze inferiori all'ohm, dove nel Wheatstone le
+        resistenze dei contatti darebbero errori inaccettabili.
+        \fonte{ponticc.pdf, p. 4}
+\end{enumerate}
+
+\begin{correzione}
+Vanno citati i modi visti a lezione (\enquote{non dobbiamo inventarci niente}), che sono
+\enquote{almeno tre}: a una risposta che citava l'ohmmetro (il resto non si sente) il professore
+avrebbe dato \enquote{massimo due}, in dubbio tra uno e due. \enquote{L'unico metodo diretto che
+avete visto} è l'ohmmetro (parola integrata nella trascrizione dal contesto).
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 2}
+\end{correzione}
+\estesa{D40}
+
+% ------------------------------------------------------------
+\section{Descrivere il principio di funzionamento di un metodo di ponte in c.c.}\label{dom:D41}
+\parolachiave{equilibrio: corrente nulla nel galvanometro}
+
+Il ponte di Wheatstone ha quattro lati resistivi: l'incognita $R_x$ e tre resistenze di precisione
+$R_1$, $R_2$, $R_3$, tarate e variabili (può bastare che una sola sia variabile). Su una diagonale c'è il generatore in
+continua, sull'altra il galvanometro (figura~\ref{fig:d41-wheatstone}). Si regola la resistenza
+variabile finché il galvanometro indica zero: allora $V_B = V_D$ e
+\[
+  I_1 = I_x,\quad I_2 = I_3,\quad R_1I_1 = R_2I_2,\quad R_xI_x = R_3I_3
+  \;\Longrightarrow\; R_1R_3 = R_2R_x
+  \;\Longrightarrow\; R_x = \frac{R_1R_3}{R_2},
+\]
+dove $I_1$, $I_x$, $I_2$, $I_3$ sono le correnti nei lati $R_1$, $R_x$, $R_2$, $R_3$. All'equilibrio
+il prodotto delle resistenze di due lati opposti è uguale al prodotto delle altre due.
+\fonte{ponticc.pdf, pp. 1-2}
+
+\begin{figure}[htbp]
+\centering
+\begin{circuitikz}[american resistors,font=\small,scale=0.75,transform shape]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,3);
+  \coordinate (C) at (6,0);
+  \coordinate (D) at (3,-3);
+  \draw (A) to[R, *-*] (B);
+  \draw (B) to[R, -*] (C);
+  \draw (A) to[R] (D);
+  \draw (D) to[vR, *-] (C);
+  \node at (1.85,1.15) {$R_1$};
+  \node at (4.15,1.15) {$R_x$};
+  \node at (1.85,-1.15) {$R_2$};
+  \node at (3.8,-1.15) {$R_3$};
+  \draw (B) to[nos] (3,1.6) to[rmeterwa] (3,-0.6) -- (D);
+  \node[right] at (3.2,2.2) {$T_g$};
+  \node[left] at (2.45,0.5) {$G$};
+  \draw[{Latex}-{Latex}] (3.45,1.2) -- (3.45,-0.1) node[midway,right] {$I_g$};
+  \node[left]  at (A) {A};
+  \node[above] at (B) {B};
+  \node[right] at (C) {C};
+  \node[below] at (D) {D};
+  \draw[-{Latex}] (0.68,1.52) -- (1.48,2.32);
+  \node[left] at (0.68,1.6) {$I_1$};
+  \draw[-{Latex}] (4.52,2.32) -- (5.32,1.52);
+  \node[right] at (5.32,1.6) {$I_x$};
+  \draw[-{Latex}] (0.68,-1.52) -- (1.48,-2.32);
+  \node[left] at (0.9,-2.3) {$I_2$};
+  \draw[-{Latex}] (4.52,-2.32) -- (5.32,-1.52);
+  \node[right] at (5.1,-2.3) {$I_3$};
+  \draw (A) -- (0,-4.2) to[nos] (2.4,-4.2)
+        to[battery1] (3.6,-4.2) -- (6,-4.2) -- (C);
+  \node[below] at (1.2,-4.35) {$T_p$};
+  \node at (2.7,-4.65) {$+$};
+  \node at (3.3,-4.65) {$-$};
+  \node[right] at (3.5,-4.65) {Pila};
+\end{circuitikz}
+\caption{Ponte di Wheatstone: $R_1$, $R_x$, $R_2$, $R_3$ (variabile) sui lati; galvanometro $G$
+con tasto $T_g$ sulla diagonale B--D; pila con tasto $T_p$ tra A e C.
+\fontecap{ponticc.pdf, p. 1}}
+\label{fig:d41-wheatstone}
+\end{figure}
+
+\begin{correzione}
+\enquote{Nello scritto il disegno va fatto, almeno quello di principio.} Il professore preferisce
+una trattazione fatta bene, con parole proprie, a frasi fatte.
+\fonte{Correzione_simulazione_scritto_2026-11-25.md, dom. 10}
+\end{correzione}
+\estesa{D41}
+
+% ------------------------------------------------------------
+\section{Descrivere il principio di funzionamento di un metodo di ponte in c.a.}\label{dom:D42}
+\parolachiave{metodo di zero con quattro impedenze: $\dot{Z}_1\dot{Z}_4 = \dot{Z}_2\dot{Z}_3$}
+
+Quattro impedenze, un generatore sinusoidale di pulsazione $\omega$ e un rivelatore di zero
+(figura~\ref{fig:d42-schema}). Quando nel rivelatore la corrente è nulla il ponte è in equilibrio e
+\[
+  \dot{Z}_1\cdot\dot{Z}_4 = \dot{Z}_2\cdot\dot{Z}_3 ,
+\]
+dove $\dot{Z}_1,\dots,\dot{Z}_4$ sono le impedenze complesse dei lati: tre sono note e la quarta,
+incognita, si ricava dalle altre. È un'uguaglianza tra numeri complessi, quindi dà \emph{due}
+condizioni (parti reali e parti immaginarie, oppure moduli e argomenti): per raggiungere
+l'equilibrio si regolano due elementi del ponte. Se nelle condizioni non compare $\omega$,
+l'equilibrio non dipende dalla frequenza.
+\fonte{Ponti_in_alternata.pdf, pp. 1-2}
+
+\begin{figure}[htbp]
+\centering
+\begin{circuitikz}[font=\small]
+  \ctikzset{bipoles/length=1cm}
+  \draw (0,0) -- (0,2);
+  \draw (6,0) -- (6,2);
+  \draw (3,2) to[rmeterwa] (3,0);
+  \draw (0,0) -- (0,-1.3) to[sV] (6,-1.3) -- (6,0);
+  \draw (0,2) -- (6,2);
+  \draw (0,0) -- (6,0);
+  \fill (0,0) circle (1.6pt) (6,0) circle (1.6pt) (3,0) circle (1.6pt) (3,2) circle (1.6pt);
+  \node[draw,fill=white,minimum width=1.1cm,minimum height=0.45cm,inner sep=1pt] at (1.5,2) {$Z_1$};
+  \node[draw,fill=white,minimum width=1.1cm,minimum height=0.45cm,inner sep=1pt] at (4.5,2) {$Z_2$};
+  \node[draw,fill=white,minimum width=1.1cm,minimum height=0.45cm,inner sep=1pt] at (1.5,0) {$Z_3$};
+  \node[draw,fill=white,minimum width=1.1cm,minimum height=0.45cm,inner sep=1pt] at (4.5,0) {$Z_4$};
+  \node[left]  at (0,0) {A};
+  \node[right] at (6,0) {B};
+  \node[above] at (3,2.25) {C};
+  \node[below] at (3,-0.05) {D};
+\end{circuitikz}
+\caption{Schema del ponte in alternata: $Z_1$ (A--C), $Z_2$ (C--B), $Z_3$ (A--D), $Z_4$ (D--B),
+rivelatore di zero tra C e D, generatore sinusoidale tra A e B.
+\fontecap{Ponti_in_alternata.pdf, p. 1}}
+\label{fig:d42-schema}
+\end{figure}
+
+\begin{studenti}
+Attenzione: una raccolta scrive l'equilibrio come $Z_1\cdot Z_2 = Z_3\cdot Z_4$, che non coincide
+con la relazione delle slide per lo schema della figura~\ref{fig:d42-schema}.
+\fonte{risposte-domande-misure-1.pdf, p. 13; Ponti_in_alternata.pdf, p. 1}
+\end{studenti}
+\estesa{D42}
+
+% ------------------------------------------------------------
+\section{Fornire lo schema di principio di un metodo potenziometrico in c.c.\ e descriverne il
+funzionamento}\label{dom:D43}
+\parolachiave{confronto a vuoto dell'incognita con un campione, tramite un partitore di precisione}
+
+Il metodo potenziometrico misura una tensione incognita $E_x$ confrontandola con un campione $E_c$,
+come una bilancia a due braccia. La misura è fatta \enquote{a vuoto}, senza derivazione di corrente,
+quindi non altera il sistema sotto misura; il partitore di precisione riduce di un fattore noto la
+tensione campione, perché non esistono campioni di f.e.m.\ variabili.
+\fonte{MetodoPot_a2b4993b5bac97eb3d8e8eec728a6d93.pdf, p. 1}
+
+\begin{figure}[htbp]
+\centering
+\begin{circuitikz}[american resistors,font=\small,scale=0.9,transform shape]
+  \draw (0,2.4) to[battery1, l_=$E_c$] (0,0);
+  \draw (0,2.4) -- (2,2.4) to[R] (2,0) -- (0,0);
+  \draw (2,0) -- (6,0);
+  \draw[-{Latex}] (2.9,1.2) -- (2.35,1.2);
+  \draw (2.9,1.2) -- (2.9,2.4) node[circ]{} node[above] {$E_{\mathrm{out}}$}
+        to[rmeterwa] (6,2.4);
+  \draw (6,2.4) to[battery1, l=$E_x$] (6,0);
+  \node[left] at (1.7,1.2) {$R$};
+  \node at (2.75,0.55) {$R\,a$};
+  \draw (4,0) node[circ]{} -- (4,-0.3) node[ground]{};
+\end{circuitikz}
+\caption{Singolo equilibrio (Poggendorff): campione $E_c$ sul partitore $R$, frazione $R\,a$ prelevata
+dal cursore, rivelatore di zero e incognita $E_x$. \fontecap{MetodoPot_a2b4993b5bac97eb3d8e8eec728a6d93.pdf, pp. 1-2}}
+\label{fig:d43-potenziometrico}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Singolo equilibrio (Poggendorff)}: l'incognita si confronta con una frazione della
+        tensione campione, fino ad azzerare il rivelatore. Il campione deve erogare la corrente del
+        partitore, quindi niente pila Weston (oggi si usano campioni a diodo zener). È rapido, ma
+        l'incertezza dipende dal partitore e dal campione.
+  \item \textbf{Doppio equilibrio (Clark)}: prima l'incognita si confronta con una frazione di una
+        tensione ausiliaria, poi il campione con la stessa tensione; dal rapporto dei due risultati si
+        ricava $E_x$. Il campione non eroga corrente, si può usare la pila Weston: più complesso, ma
+        con incertezza minore.
+\end{itemize}
+\fonte{MetodoPot_a2b4993b5bac97eb3d8e8eec728a6d93.pdf, pp. 1-2}
+
+\begin{studenti}
+All'equilibrio la corrente nel partitore è $E_c/R$ e attraversa anche la parte prelevata $r$, quindi
+$E_x = \dfrac{E_c}{R}\,r$, con $R$ resistenza totale del partitore e $r$ parte prelevata dal cursore;
+si misurano solo tensioni $E_x \le E_c$.
+\fonte{risposte-domande-misure-1.pdf, p. 10; risposte-domande-misure-2.pdf, p. 22}
+\end{studenti}
+\estesa{D43}

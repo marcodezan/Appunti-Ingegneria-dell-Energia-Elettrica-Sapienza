@@ -1,0 +1,536 @@
+\chapter{Oscilloscopi, conversione analogico-digitale e DMM}
+
+% ============================================================
+\section{Che cos'è la banda passante dell'oscilloscopio analogico?}\label{dom:D29}
+\varianti{In un oscilloscopio analogico che cosa rappresenta la banda passante?}
+
+La banda passante (\emph{banda utile}) dell'oscilloscopio, espressa in \unit{\mega\hertz}, è la
+frequenza massima che un segnale sinusoidale può avere perché l'oscilloscopio consenta di
+effettuare su di esso misure affidabili. Più ci si avvicina alla frequenza massima di lavoro,
+meno precisa diventa la misura delle ampiezze, perché il guadagno degli amplificatori interni
+dell'oscilloscopio diminuisce vicino al limite superiore della banda.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 11}
+
+La definizione quantitativa è data nella stessa appendice fra i parametri degli oscilloscopi
+digitali: la banda va da frequenza 0 alla frequenza alla quale un segnale sinusoidale
+visualizzato ha un'ampiezza pari a $1/\sqrt{2}$ di quella del segnale applicato in ingresso, per
+via della diminuzione del guadagno dell'amplificatore d'ingresso (frequenza di taglio a
+\qty{3}{dB}). Per non avere errori significativi nelle misure è consigliabile che
+\begin{equation}\label{eq:d29-banda}
+  B_{oscill} \ge 5 \cdot B_{segnale} ,
+\end{equation}
+dove $B_{oscill}$ è la banda dell'oscilloscopio e $B_{segnale}$ la banda del segnale da
+misurare; il fattore 5 tiene conto di eventuali componenti spurie presenti fuori banda.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 14}
+
+Con la sonda compensata 10X, se la resistenza interna $R_s$ del generatore è molto più piccola
+della somma $R_1 + R_2$ delle resistenze di sonda e oscilloscopio, la frequenza di taglio a
+\qty{3}{dB} del collegamento fra generatore di segnale e oscilloscopio diventa circa dieci volte
+più grande che con l'accoppiamento diretto, indipendentemente dalla banda passante dei circuiti
+elettronici (per esempio l'amplificatore) presenti subito dopo, all'ingresso dell'oscilloscopio.
+\fonte{Oscill_analogico.pdf, pp. 8-9}
+
+\approfondisci{sez.~\ref{A-sec:n17-banda}, \ref{A-sec:n19-criteri}, \ref{A-sec:11-sonde}}
+
+% ============================================================
+\section{In un oscilloscopio analogico quali sono i dati di targa principali?}\label{dom:D30}
+
+Le slide non usano l'espressione \enquote{dati di targa}. Le caratteristiche dell'oscilloscopio
+analogico che vi compaiono sono la banda passante, il numero di canali (tracce), il parametro
+\textsf{Volts/Div.} della sezione verticale e l'impedenza d'ingresso.
+\begin{itemize}
+  \item \textbf{Banda utile}, in \unit{\mega\hertz}: frequenza massima di un segnale sinusoidale
+        su cui l'oscilloscopio consente misure affidabili; vicino al limite superiore della
+        banda il guadagno degli amplificatori interni diminuisce e la misura delle ampiezze è
+        meno precisa (domanda~\ref{dom:D29}).
+        \fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 11}
+  \item \textbf{Numero di tracce}: normalmente gli oscilloscopi analogici visualizzano due
+        segnali contemporaneamente (\emph{doppia traccia}, canali \textsf{CH1} e \textsf{CH2});
+        sono stati prodotti anche oscilloscopi a quattro tracce.
+        \fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, pp. 3, 11-12}
+  \item \textbf{Volts/Div.} (sezione verticale): la deflessione verticale $D$ del punto luminoso
+        è proporzionale alla tensione $U_y$ applicata alle placche di deflessione verticale
+        \fonte{Oscill_analogico.pdf, p. 2}
+        e il parametro \textsf{Volts/Div.} è il valore di ciascuna divisione dell'asse Y. Nell'esempio delle slide l'asse Y ha
+        8 divisioni e \textsf{Volts/Div.} va da \qty{15}{\volt} a \qty{5}{\milli\volt}: con
+        \qty{5}{\milli\volt}/div l'escursione massima visualizzabile è
+        $V_{pp\_\max} = 0{,}005\cdot 8 = \qty{40}{\milli\volt}$. Si consiglia che il segnale
+        occupi più di 3~Div.
+        \fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 3}
+  \item \textbf{Impedenza d'ingresso}: tipicamente una resistenza $R_{in}$ di
+        \qty{1}{\mega\ohm} in parallelo con una capacità $C_{in}$ fra \num{10} e
+        \qty{30}{\pico\farad}.
+        \fonte{Oscill_analogico.pdf, p. 5}
+\end{itemize}
+
+\lacuna{il materiale non usa il termine \enquote{sensibilità} per l'oscilloscopio e non ne dà una
+definizione.}
+
+\begin{studenti}
+Secondo R1, i dati di targa dell'oscilloscopio analogico sono: la banda passante (con la stessa
+descrizione delle slide); il numero di canali (tipicamente \textsf{CH1} e \textsf{CH2}, per
+visualizzare insieme due segnali, confrontarli e misurarne lo sfasamento); la risoluzione
+verticale, cioè il rapporto fra il massimo segnale d'ingresso gestibile e la minima ampiezza
+rilevabile, quantificata dal numero di bit del convertitore A/D ($2^{\text{n.\ bit}}$: un
+convertitore a 8 bit ha risoluzione $2^8$); l'impedenza d'ingresso; la sensibilità dei canali;
+l'alimentazione.
+\fonte{risposte-domande-misure-1.pdf, pp. 5-6}
+Questa risposta non coincide con le slide sulla risoluzione: la risoluzione in bit della
+conversione A/D compare nelle slide solo fra i parametri degli oscilloscopi digitali.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 15}
+
+Secondo R2: la banda passante, il numero dei canali in ingresso, la possibilità di comporre i
+canali.
+\fonte{risposte-domande-misure-2.pdf, p. 11}
+\verificare{risposte-domande-misure-2.pdf, p. 11: la parola letta \enquote{comporre} (canali) è
+scritta in modo incerto nel manoscritto.}
+\end{studenti}
+
+\input{targa/osc_analogico}
+
+\approfondisci{sez.~\ref{A-sec:n17-banda}, \ref{A-sec:n17-sensibilita}, \ref{A-sec:n17-doppiatraccia}, \ref{A-sec:11-impedenza}}
+
+% ============================================================
+\section{Spiegare cosa sono e a cosa servono le figure di Lissajous}\label{dom:D31}
+
+Le figure di Lissajous sono le curve che si ottengono sullo schermo dell'oscilloscopio in
+modalità XY applicando ai due canali due segnali sinusoidali con frequenze che stanno tra loro
+come numeri interi. Servono a misurare la frequenza di un segnale sinusoidale per
+\emph{confronto di frequenze}; in XY, con due segnali della stessa frequenza, si misura anche
+l'angolo di sfasamento.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, pp. 2-4}
+
+\paragraph{Modalità XY.} Nel funzionamento standard le deflessioni sono $x(t) = k_x\cdot t$,
+$y(t) = k_y\cdot V(t)$; in XY sull'asse orizzontale si ha una seconda tensione:
+\begin{equation}\label{eq:d31-xy}
+  x(t) = k_x\cdot V_b(t),\qquad y(t) = k_y\cdot V_a(t),
+\end{equation}
+con $k_x$, $k_y$ coefficienti che le slide non definiscono, $V_a$ e $V_b$ le tensioni applicate ai due canali;
+servono sempre due segnali esterni.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, p. 1}
+In XY la sezione di trigger viene esclusa e la base dei tempi è disabilitata.
+\fonte{Oscill_analogico.pdf, p. 5; Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 10}
+
+\paragraph{Formazione.} Due generatori con le masse in comune, collegati ai canali degli assi
+$x$ e $y$, forniscono
+\begin{equation}\label{eq:d31-v1v2}
+  V_1(t) = A\sin\left(2\pi f_1 t + \phi_1\right),\qquad
+  V_2(t) = B\sin\left(2\pi f_2 t + \phi_2\right),
+\end{equation}
+dove $A$, $B$ sono le ampiezze (uguali), $f_1$, $f_2$ le frequenze (in rapporto fra numeri
+interi) e $\phi_1$, $\phi_2$ le fasi. I generatori devono avere una relazione di fase
+rigorosamente costante, altrimenti la figura non appare ferma.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, p. 3}
+
+\paragraph{Confronto di frequenze.} Si tracciano una retta orizzontale e una verticale e si
+contano le intersezioni con la curva (figura~\ref{fig:d31-lissajous21}):
+\begin{equation}\label{eq:d31-rapporto}
+  \frac{f_2}{f_1} = \frac{\text{N° intersezioni orizzontali}}{\text{N° intersezioni verticali}}\,.
+\end{equation}
+A parità di rapporto delle frequenze la forma della figura cambia con la fase $\phi_2$.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, pp. 4-6}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.62\linewidth,height=5cm,xmin=-1.1,xmax=1.1,ymin=-1.1,ymax=1.1,
+      xlabel={$v(X)$},ylabel={$v(Y)$},grid=major,grid style={gray!25},
+      title={Rapporto delle frequenze 2\,:\,1},title style={font=\small}]
+      \addplot[green!50!black,domain=0:360,samples=241,variable=\t]
+        ({sin(\t)},{sin(2*\t)});
+      \addplot[black,thick] coordinates {(-1.1,0.6) (1.1,0.6)};
+      \addplot[red,thick] coordinates {(-0.6,-1.1) (-0.6,1.1)};
+      \addplot[only marks,mark=*,mark size=1.6pt,black] coordinates
+        {(-0.9487,0.6) (-0.3162,0.6) (0.3162,0.6) (0.9487,0.6)};
+      \addplot[only marks,mark=*,mark size=1.6pt,red] coordinates {(-0.6,0.96) (-0.6,-0.96)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Figura di Lissajous con rapporto delle frequenze 2\,:\,1: la retta orizzontale ha 4
+    intersezioni con la curva, la retta verticale 2.
+    \fontecap{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, p. 4}}
+  \label{fig:d31-lissajous21}
+\end{figure}
+
+\paragraph{Sfasamento (stessa frequenza).} Con l'ingresso di un dispositivo sul canale $x$ e
+l'uscita sul canale $y$ si osserva un'ellisse; detto $y_{\max}$ il valore massimo di $y$ e
+$y_{\text{intercetta}}$ l'intercetta della curva sull'asse $y$ (all'origine),
+\begin{equation}\label{eq:d31-sinphi}
+  \sin\phi = \frac{y_{\text{intercetta all'origine}}}{y_{\max}}\,,
+\end{equation}
+con $\phi$ sfasamento fra uscita e ingresso. Nell'esempio delle slide (circuito $RC$)
+$\sin\phi = \num{4,505}/\num{8,467} = \num{0,5321}$, $\phi = \ang{32,15}$.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, pp. 8-9}
+Casi particolari: segnali in fase, retta nel primo e terzo quadrante; in opposizione di fase,
+retta nel secondo e quarto quadrante; in quadratura, ellisse; in quadratura e con la stessa
+ampiezza, cerchio.
+\fonte{2009-scuolaestiva-OSCILLOSCOPIO-in-XY.pdf, pp. 9-10}
+
+\approfondisci{sez.~\ref{A-sec:n17-xy}, \ref{A-sec:n17-lissajous}, \ref{A-sec:n17-sfasamento}}
+
+% ============================================================
+\section{Come si fa a tarare le sonde compensate per oscilloscopi?}\label{dom:D32}
+
+La sonda compensata 10X contiene una resistenza $R_1 = \qty{9}{\mega\ohm}$ con in parallelo una
+capacità di compensazione $C_1$ regolabile; insieme all'ingresso dell'oscilloscopio
+($R_2 = \qty{1}{\mega\ohm}$ in parallelo alla capacità $C_2$) forma un partitore che attenua il
+segnale di 10 volte. Tarare la sonda significa regolare $C_1$ fino a rendere uguali le costanti
+di tempo:
+\begin{equation}\label{eq:d32-comp}
+  R_1C_1 = R_2C_2 .
+\end{equation}
+\fonte{Oscill_analogico.pdf, p. 6}
+
+In questa condizione la funzione di trasferimento
+\begin{equation}\label{eq:d32-W}
+  W(s) = \frac{V_{in}}{V_s}
+       = \frac{\dfrac{R_2}{sR_2C_2 + 1}}{\dfrac{R_2}{sR_2C_2 + 1} + \dfrac{R_1}{sR_1C_1 + 1}}
+  \quad\text{diventa}\quad
+  W = \frac{R_2}{R_1 + R_2} = \frac{1}{10}
+\end{equation}
+a tutte le frequenze (\emph{partitore compensato}); $V_s$ è la tensione all'ingresso della sonda,
+$V_{in}$ quella all'ingresso dell'oscilloscopio. Senza compensazione il circuito si comporta da
+filtro passa-basso, limita la banda e distorce i segnali. Nella dispensa Mirandola $W$, $R_1$,
+$C_1$, $R_2$, $C_2$ si chiamano $G$, $R_s$, $C_s$, $R_i$, $C_i$.
+\fonte{Oscill_analogico.pdf, p. 7; Mirandola_V2_Laboratorio_Partitore_compensato.pdf, pp. 1-2}
+
+\paragraph{Procedura in laboratorio.}
+\begin{itemize}
+  \item Si usa un'onda quadra di riferimento a \qty{1}{\kilo\hertz} o \qty{1}{\mega\hertz}, di
+        solito fornita dall'oscilloscopio stesso, prelevata con la sonda collegata al canale
+        scelto.
+  \item Si regola con un cacciavite il \emph{trimmer} della sonda finché l'onda quadra ha fronti
+        il più possibile verticali e ampiezze il più possibile piatte per tutto il semiperiodo
+        (figura~\ref{fig:d32-calibrazione}, caso A).
+  \item Dopo la calibrazione si dovrebbe usare sempre la stessa sonda con lo stesso canale.
+\end{itemize}
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, pp. 17-18}
+L'onda quadra contiene un elevato numero di armoniche e consente di verificare istantaneamente
+tutta la banda di frequenze in cui deve essere usato l'oscilloscopio.
+\fonte{Mirandola_V2_Laboratorio_Partitore_compensato.pdf, p. 2}
+Se $R_1C_1 > R_2C_2$ le alte frequenze sono accentuate e le transizioni ripide esaltate
+(\emph{sovracompensazione}); se $R_1C_1 < R_2C_2$ le alte frequenze sono attenuate e le
+transizioni smussate (\emph{sottocompensazione}).
+\fonte{Oscill_analogico.pdf, pp. 7-8}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.9cm,y=0.45cm]
+    \foreach \yo/\lab/\k in {0/A/0,-3.9/B/-0.4,-7.8/C/0.4} {
+      \begin{scope}[shift={(0,\yo)}]
+        \draw[gray!60] (0,-1.6) rectangle (8.4,1.6);
+        \draw[gray!40,dashed] (0,0) -- (8.4,0);
+        \node[font=\sffamily\bfseries] at (8.9,1.2) {\lab};
+        \draw[thick] (0.2,-1) -- (1,-1) -- (1,{1+\k});
+        \draw[thick] plot[domain=1:3,samples=40] (\x,{1+\k*exp(-(\x-1)/0.25)});
+        \draw[thick] (3,1) -- (3,{-1-\k});
+        \draw[thick] plot[domain=3:5,samples=40] (\x,{-1-\k*exp(-(\x-3)/0.25)});
+        \draw[thick] (5,-1) -- (5,{1+\k});
+        \draw[thick] plot[domain=5:7,samples=40] (\x,{1+\k*exp(-(\x-5)/0.25)});
+        \draw[thick] (7,1) -- (7,{-1-\k});
+        \draw[thick] plot[domain=7:8.2,samples=30] (\x,{-1-\k*exp(-(\x-7)/0.25)});
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{Segnale di riferimento visualizzato con sonda: A) correttamente compensata; B) sotto
+    compensata; C) sovracompensata. \fontecap{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 18}}
+  \label{fig:d32-calibrazione}
+\end{figure}
+
+\approfondisci{sez.~\ref{A-sec:11-sonde}, \ref{A-sec:n17-calibrazione}}
+
+% ============================================================
+\section{In un oscilloscopio digitale quali sono i due dati di targa principali?}\label{dom:D33}
+\varianti{In un oscilloscopio digitale quali sono i dati di targa principali?}
+
+Un oscilloscopio digitale è caratterizzato sia dalla \textbf{banda analogica}, in
+\unit{\mega\hertz}, riferita alla frequenza massima dei segnali (sinusoidali) in ingresso, sia
+dalla \textbf{massima frequenza di campionamento}, espressa in Sa/sec o S/s (\emph{samples per
+second}, campioni al secondo) oppure in Hz, che esprime la massima velocità di campionamento con
+cui l'oscilloscopio può acquisire i segnali d'ingresso in modo affidabile.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 14}
+\begin{itemize}
+  \item \textbf{Banda} (\emph{bandwidth}): va da frequenza 0 alla frequenza alla quale una
+        sinusoide visualizzata ha ampiezza pari a $1/\sqrt{2}$ di quella applicata
+        (frequenza di taglio a \qty{3}{dB}); si consiglia $B_{oscill} \ge 5\cdot B_{segnale}$
+        (domanda~\ref{dom:D29}).
+  \item \textbf{Frequenza di campionamento} (\emph{sample rate}) $f_c$: per il teorema di
+        Shannon deve essere almeno il doppio della frequenza massima del segnale da misurare; in
+        pratica si consiglia
+        \begin{equation}\label{eq:d33-fc}
+          f_c \ge 5\cdot f_{\max\_segnale} ,
+        \end{equation}
+        con $f_{\max\_segnale}$ frequenza massima del segnale.
+\end{itemize}
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 14}
+
+Fra i parametri di valutazione la stessa fonte elenca anche la \emph{lunghezza del record} (numero
+$N$ di campioni acquisiti), il \emph{tempo di salita} dell'oscilloscopio (determinato
+dall'amplificatore verticale) e la \emph{risoluzione} (numero di bit $n$ della conversione A/D,
+tipicamente da 8 a 16).
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, pp. 14-15}
+
+Sul legame fra le due grandezze le fonti si esprimono in modo diverso: per l'appendice Zanichelli
+\enquote{la massima frequenza di campionamento determina la banda analogica};
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 14}
+per la dispensa sul tempo equivalente i limiti dovuti al campionamento non eliminano quelli
+dovuti alla banda passante del canale verticale.
+\fonte{oscillodCATE.pdf, p. 3}
+
+\begin{studenti}
+R1 riporta banda passante e frequenza di campionamento con le stesse formule delle slide e
+aggiunge: impedenza d'ingresso ($R_{in}$ di \qty{1}{\mega\ohm} in parallelo a $C_{in}$ di
+\qtyrange{10}{20}{\pico\farad}), memoria o lunghezza del record (massimo numero di punti tenuti
+in memoria), risoluzione, tipologia di trigger, numero di canali, sensibilità dei canali,
+alimentazione, tempo di salita.
+\fonte{risposte-domande-misure-1.pdf, pp. 11-12}
+Questa risposta non coincide con le slide sul valore della capacità d'ingresso: le slide indicano
+\qtyrange{10}{30}{\pico\farad} \fonte{Oscill_analogico.pdf, p. 5}
+e \qtyrange{20}{30}{\pico\farad}.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 17}
+
+R2 elenca: banda passante (tempo reale e tempo equivalente), profondità di memoria, frequenza di
+campionamento, possibilità di comporre i canali.
+\fonte{risposte-domande-misure-2.pdf, p. 12}
+\verificare{risposte-domande-misure-2.pdf, p. 12: la parola letta \enquote{comporre} (canali) è
+scritta in modo incerto nel manoscritto.}
+\end{studenti}
+
+\input{targa/osc_digitale}
+
+\approfondisci{sez.~\ref{A-sec:n19-criteri}, \ref{A-sec:13-scelta}}
+
+% ============================================================
+\section{Come funziona il campionamento in tempo reale negli oscilloscopi digitali?}\label{dom:D34}
+\varianti{Spiegare come funziona il campionamento in tempo reale negli oscilloscopi digitali. ---
+In un oscilloscopio diigtale come funzione il campionamento in tempo reale?}
+
+Nel campionamento in tempo reale (\emph{Real Time Sampling}) il segnale viene campionato a
+intervalli di tempo regolari, pari al periodo del clock; in corrispondenza di ogni evento di
+trigger sono memorizzati nella memoria di acquisizione $N_m$ campioni, che vengono usati per la
+visualizzazione. È la modalità che tutti gli oscilloscopi digitali possiedono.
+\fonte{oscdig1.pdf, p. 5; oscillodCATE.pdf, p. 1}
+
+La memoria di acquisizione è circolare: le celle sono scritte in sequenza e, completato il giro,
+i nuovi campioni si sovrascrivono ai vecchi. Una memoria con $N_m$ locazioni conserva quindi gli
+ultimi $N_m$ campioni, che coprono un intervallo
+\begin{equation}\label{eq:d34-finestra}
+  N_m \cdot t_s , \qquad t_s = \frac{1}{\text{frequenza di campionamento}} ,
+\end{equation}
+dove $t_s$ è il tempo di campionamento. Per esempio un digitalizzatore a \qty{2}{GS/s} con una
+memoria di \num{32000} campioni immagazzina \qty{16}{\micro\second} di segnale.
+\fonte{oscdig1.pdf, p. 1}
+
+Aspetti importanti:
+\begin{enumerate}
+  \item si memorizza un'immagine \emph{completa} della forma d'onda, da visualizzare o elaborare
+        in seguito;
+  \item si possono catturare segnali che avvengono sia prima sia dopo l'evento di trigger;
+  \item si ha una vera cattura simultanea di più segnali su più canali (l'oscilloscopio
+        analogico usa invece le modalità CHOPPED e ALTERNATE).
+\end{enumerate}
+\fonte{oscdig1.pdf, p. 5}
+Il campionamento in tempo reale può essere usato in modo ripetitivo continuo ed è il solo
+utilizzabile per la cattura di transitori e, in generale, di forme d'onda non ripetitive.
+\fonte{oscdig1.pdf, p. 6}
+
+Vale il teorema del campionamento: la frequenza di campionamento deve essere almeno doppia
+della frequenza dell'armonica più elevata del segnale; in pratica conviene campionare a decine
+di volte la massima armonica, perché sotto 10 volte la frequenza del segnale le ricostruzioni non
+sono fedeli.
+\fonte{oscdig1.pdf, pp. 8-9}
+
+\approfondisci{sez.~\ref{A-sec:13-realtime}, \ref{A-sec:13-principio}, \ref{A-sec:12-shannon}}
+
+% ============================================================
+\section{In un oscilloscopio digitale come funziona il campionamento asincrono in tempo equivalente?}\label{dom:D35}
+
+Il campionamento asincrono in tempo equivalente (\emph{Random Repetitive Sampling}) si applica
+solo a segnali \emph{ripetitivi}: la traccia viene ricostruita con campioni prelevati in
+ripetizioni diverse del segnale, ciascuno collocato nella posizione giusta grazie alla misura
+della sua distanza (casuale) dall'istante di trigger. È disponibile su molti oscilloscopi
+digitali, ma non su tutti.
+\fonte{oscillodCATE.pdf, pp. 1-2; oscdig1.pdf, p. 5}
+
+Un segnale è periodico se $x(t) = x(t + nT)$ per ogni intero $n$ ($T$ minimo valore, per $n=1$,
+che soddisfa la relazione); per il segnale \emph{ripetitivo} la relazione è ritenuta valida anche
+per $n$ finito, cioè in un intervallo di tempo: si ripete uguale a se stesso a intervalli uguali,
+ma fra un intervallo e l'altro può avere un andamento qualsiasi.
+\fonte{oscillodCATE.pdf, p. 1}
+
+\paragraph{Funzionamento (esempio della dispensa).}
+\begin{itemize}
+  \item Oscilloscopio a \qty{40}{MS/s}, base dei tempi a \qty{0,5}{ns/div}, 10 divisioni: si
+        visualizzano $10 \times 0{,}5 = \qty{5}{\nano\second}$ di segnale. Questo intervallo si
+        divide in \emph{time slot} da \qty{10}{\pico\second}, in ognuno dei quali dovrà andare un
+        campione.
+  \item Poiché il segnale è ripetitivo, il trigger avviene sempre nello stesso punto della forma
+        d'onda: i tratti fra un trigger e l'altro sono riproduzioni identiche. I campioni presi in
+        tratti diversi capitano a distanze diverse dal trigger e vanno quindi in time slot diversi
+        (figura~\ref{fig:d35-tempo-equivalente}).
+  \item Poiché la distanza fra il trigger e il primo campione successivo è casuale, continuando
+        abbastanza a lungo si riempiono tutti i time slot.
+  \item Un circuito detto \emph{interpolatore di trigger} misura con grande accuratezza
+        l'intervallo fra l'istante di trigger e il primo campione successivo, e permette di
+        collocare i campioni con la risoluzione temporale dell'interpolatore
+        (\qty{10}{\pico\second} nell'esempio).
+  \item L'immagine si forma molto lentamente: occorre attendere un certo numero di periodi, e in
+        genere i costruttori visualizzano volta per volta i punti che si aggiungono.
+\end{itemize}
+\fonte{oscillodCATE.pdf, pp. 1-2}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figure/cap13-tempo-equivalente.png}
+  \caption{Costruzione della traccia con il campionamento casuale: quattro eventi di trigger e
+    quattro spazzolamenti, con le distanze $t_1, \dots, t_4$ fra trigger e primo campione; in
+    basso la forma d'onda ricostruita. \fontecap{oscillodCATE.pdf, p. 2}}
+  \label{fig:d35-tempo-equivalente}
+\end{figure}
+
+Nell'esempio si ottiene una \emph{frequenza di campionamento equivalente} di \qty{100}{GS/s} pur
+usando un oscilloscopio a \qty{40}{MS/s}. Con la rappresentazione per punti (almeno 20 punti per
+traccia per l'aliasing visivo) si visualizzano segnali fino a $100/20 = \qty{5}{\giga\hertz}$; con
+interpolazione lineare (10 punti per traccia) fino a \qty{10}{\giga\hertz}. Restano comunque i
+limiti dovuti alla banda passante del canale verticale.
+\fonte{oscillodCATE.pdf, pp. 2-3}
+
+\approfondisci{sez.~\ref{A-sec:13-equivalente}, \ref{A-sec:13-percettivo}}
+
+% ============================================================
+\section{Come si calcolano le componenti di alias dovute a un sottocampionamento?}\label{dom:D36}
+
+Le slide descrivono il fenomeno dell'aliasing, ma non danno un procedimento per calcolare le
+componenti di alias. Il teorema del campionamento (condizione di Shannon) richiede di campionare
+a una frequenza almeno doppia della frequenza dell'armonica più elevata contenuta nel segnale;
+campionando un segnale sinusoidale a una frequenza inferiore al doppio di quella del segnale si
+ha l'\emph{aliasing}: il segnale ricostruito dai campioni non è quello in ingresso.
+\fonte{oscdig1.pdf, p. 8}
+In pratica si consiglia $f_c \ge 5\cdot f_{\max\_segnale}$ ($f_c$ frequenza di campionamento,
+$f_{\max\_segnale}$ frequenza massima del segnale).
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 14}
+
+Nell'oscilloscopio digitale conta anche la frequenza di campionamento della
+\emph{visualizzazione}, decisa dalla scala dei tempi: con 50 campioni per divisione e
+\qty{1}{s/div}
+\begin{equation}\label{eq:d36-fsv}
+  f_{sv} = \frac{\qty{50}{S/div}}{\qty{1}{s/div}} = \qty{50}{S/s},
+\end{equation}
+e un segnale da \qty{10}{\kilo\hertz} appare fortemente affetto da aliasing, anche se la
+frequenza di campionamento dello strumento (\qty{1}{MS/s}) sarebbe adeguata.
+\fonte{oscdig1.pdf, pp. 7-8}
+
+\lacuna{argomento non presente nel materiale: le slide non indicano come si calcolano la
+frequenza o le componenti di alias prodotte da un sottocampionamento.}
+
+\begin{studenti}
+Quando non è rispettato il teorema del campionamento ($f_c > 2f_{max}$, con $f_c$ frequenza di
+campionamento e $f_{max}$ frequenza massima del segnale) il segnale è disturbato da una
+frequenza di alias, che si calcola come
+\begin{equation}\label{eq:d36-falias}
+  f_{alias} = \lvert\,\text{M.I.F.C.} - \text{F.I.}\,\rvert ,
+\end{equation}
+dove M.I.F.C. è il \enquote{multiplo intero più vicino alla freq.\ di campionamento} e F.I. la
+\enquote{frequenza del segnale che vogliamo} (definizioni riportate come scritte).
+\fonte{risposte-domande-misure-2.pdf, p. 27}
+
+Con una frequenza di campionamento troppo bassa rispetto alla frequenza dei segnali, sullo
+schermo compaiono segnali a frequenza diversa da quella reale; per segnali periodici a frequenza
+superiore alla massima frequenza di campionamento si possono usare tecniche di
+sotto-campionamento o di campionamento casuale, che sfruttano l'aliasing in modo controllato.
+\fonte{risposte-domande-misure-1.pdf, p. 8}
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:12-shannon}, \ref{A-sec:12-visualizzazione}, \ref{A-sec:13-percettivo}}
+
+% ============================================================
+\section{Nei sistemi di acquisizione digitale cos'è la profondità del codice? (formula e significato dei termini)}\label{dom:D37}
+\varianti{Nei sistemi di acquisizione digitale esprimere la profondità del codice e gli elementi
+che la rappresentano.}
+
+Le slide non usano il termine \enquote{profondità del codice}. Sulla conversione A/D riportano la
+\emph{risoluzione}: il numero di bit $n$ con cui viene effettuata la conversione di un campione,
+tipicamente da 8 a 16 bit. Maggiore è la risoluzione, più piccolo è l'errore
+di quantizzazione e più precisa è la misura, ma maggiori sono il tempo di elaborazione e la
+quantità di memoria necessaria.
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 15}
+La memoria di acquisizione deve avere lo stesso numero di bit per campione del convertitore A/D.
+\fonte{oscdig1.pdf, p. 1}
+
+\lacuna{argomento non presente nel materiale: la profondità del codice e la sua formula non
+compaiono nelle slide; della quantizzazione compare solo l'espressione \enquote{errore di
+quantizzazione}, senza definizione.}
+
+\begin{studenti}
+La profondità del codice è la più piccola variazione di un segnale che un sistema può rilevare;
+combina risoluzione, portata e guadagno:
+\begin{equation}\label{eq:d37-profondita}
+  \text{profondità del codice} = \frac{\text{portata}}{\text{guadagno}\cdot 2^{\text{risoluzione}}}
+\end{equation}
+\begin{itemize}
+  \item \emph{risoluzione}: numero di bit usati per rappresentare il segnale analogico;
+  \item \emph{portata} del dispositivo: livelli minimo e massimo del segnale analogico che l'ADC
+        può digitalizzare (spesso selezionabile, sempre positiva o simmetrica);
+  \item \emph{guadagno}: amplificazione o attenuazione applicata al segnale (dall'amplificatore
+        interno) prima della digitalizzazione.
+\end{itemize}
+Minore è la profondità del codice, migliore è la rappresentazione del segnale: maggiore
+risoluzione o maggiore guadagno la riducono, maggiore portata la aumenta.
+\fonte{risposte-domande-misure-1.pdf, pp. 3-4}
+
+R2 scrive la stessa formula con \enquote{fondo scala} al posto di \enquote{portata} e con il
+guadagno \enquote{applicato dall'amplificatore interno}, ma definisce la profondità del codice come
+la massima lunghezza di registrazione disponibile per l'acquisizione (fino al completo
+riempimento della memoria): quanto più è profonda la memoria (o il codice), \enquote{tanto
+maggiore può essere mantenuta elevata la frequenza di campionamento} nella cattura di un segnale,
+a parità di tempo di registrazione.
+\fonte{risposte-domande-misure-2.pdf, p. 15}
+Le due risposte degli studenti danno quindi definizioni diverse della stessa grandezza.
+\end{studenti}
+
+\approfondisci{sez.~\ref{A-sec:12-quantizzazione}, \ref{A-sec:n19-criteri}}
+
+% ============================================================
+\section{Nei sistemi di acquisizione digitale cos'è il leakage spettrale?}\label{dom:D38}
+\varianti{Che cos'è il leakage spettrale?}
+
+\lacuna{argomento non presente nel materiale: il leakage spettrale non è trattato né nelle
+slide né nelle risposte degli studenti (R1, R2); il termine compare solo nel testo delle domande
+d'esame.}
+
+Il materiale non collega esplicitamente alcun passo al leakage. L'unico passo che parla di
+variazioni indesiderate delle componenti spettrali riguarda l'analizzatore di spettro FFT
+integrato negli oscilloscopi digitali, e viene riportato qui senza poterlo identificare con il
+leakage sulla base del materiale: poiché l'analisi FFT viene fatta record per record, se un record
+non contiene un numero intero di cicli del segnale possono nascere discontinuità che determinano
+variazioni indesiderate nelle componenti spettrali, e quindi nella fedeltà dello spettro. Per
+mitigare questo effetto si può inserire una \emph{finestra} (\emph{windowing}) che smussa le
+discontinuità nelle transizioni da un record all'altro: rettangolare (lascia le transizioni
+inalterate), Hanning, Hamming, Bartlett, Blackman (spesso consigliata).
+\fonte{Zanichelli_Bertazioli_TLC_info1_Appendice_lab.pdf, p. 16}
+
+\approfondisci{l'argomento non è trattato; per la lunghezza del record si veda la
+sez.~\ref{A-sec:n19-basetempi}}
+
+% ============================================================
+\section{Cosa vuol dire che un multimetro digitale ha un display a \texorpdfstring{$3\frac{1}{2}$}{3 1/2} cifre?}\label{dom:D39}
+
+Vuol dire che il display ha tre cifre piene più una \enquote{mezza} cifra. I display dei
+multimetri digitali sono normalmente a sette segmenti e si caratterizzano con il numero di cifre:
+ogni cifra piena può assumere qualunque valore intero da 0 a 9, quindi con tre cifre piene il
+massimo rappresentabile è 999. La mezza cifra, a sinistra del display, non può assumere tutti i
+valori fra 0 e 9 ma, per esempio, solo 0 e 1: il massimo valore rappresentabile con
+$3\frac{1}{2}$ cifre è quindi \num{1999}.
+\fonte{Multimetri_digitali.pdf, p. 3}
+
+Cifre e punti descrivono la risoluzione dello strumento: un DMM a $3\frac{1}{2}$ cifre visualizza
+tre cifre complete (da 0 a 9) e una mezza cifra che mostra solo 1 oppure nulla, e offre una
+risoluzione di \num{1999} punti; un modello a $4\frac{1}{2}$ cifre ne offre \num{19999}.
+\fonte{dmm.pdf, p. 1}
+
+Per un'indicazione digitale la risoluzione coincide con la variazione di una unità della cifra
+meno significativa (la più a destra). Per esempio, un voltmetro che visualizza al massimo
+\num{49999} conteggi, sulla portata di \qty{500}{\milli\volt}, indica al massimo
+\qty{499,99}{\milli\volt} e ha risoluzione \qty{10}{\micro\volt}.
+\fonte{Multimetri_digitali.pdf, p. 5}
+
+\approfondisci{sez.~\ref{A-sec:n21-display}, \ref{A-sec:n21-risoluzione}}

@@ -1,0 +1,76 @@
+% ============================================================
+%  Misure Elettriche — Domande d'esame con risposte
+%  Versione breve, costruita sulle domande di Domande-Misure-Elettriche.pdf.
+%  Compilare con:  latexmk -pdf domande_esame.tex
+%  (per i rimandi agli appunti completi va compilato prima main.tex)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{book}
+\input{preambolo}
+\usepackage{xr}
+\externaldocument[A-]{main}
+
+\hypersetup{pdftitle={Misure Elettriche - Domande d'esame con risposte}}
+
+% ---------- Macro di questo documento ----------
+% Altre formulazioni della stessa domanda nel file delle domande
+\newcommand{\varianti}[1]{{\small\sffamily\color{osscol}Altre formulazioni: \itshape #1\par}\medskip}
+% Rimando agli appunti completi (main.pdf): \approfondisci{sez.~\ref{A-sec:...}}
+\newcommand{\approfondisci}[1]{\par\smallskip{\small\sffamily\color{titcol}$\triangleright$ Negli appunti completi: #1\par}}
+% Contenuto preso SOLO dalle risposte degli studenti (non dalle slide del corso)
+\definecolor{stucol}{RGB}{120,96,60}
+\newtcolorbox{studenti}[1][]{blocco colore=stucol,
+  title={Dalle risposte degli studenti, non dalle slide del corso\titoloblocco{#1}}}
+% Contenuto preso da internet su richiesta dello studente (dati di targa, 28/11), non dal materiale del corso
+\definecolor{webcol}{RGB}{0,105,135}
+\newtcolorbox{web}[1][]{blocco colore=webcol,
+  title={Da internet, non dal materiale del corso\titoloblocco{#1}}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\sffamily\large\color{titcol} Sapienza Università di Roma\par}
+  \vspace{2.4cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{0.6cm}
+  {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{titcol} Misure Elettriche\par}
+  \vspace{0.4cm}
+  {\sffamily\Large Domande d'esame con risposte\par}
+  \vspace{0.6cm}
+  {\color{titcol}\rule{\textwidth}{0.8pt}\par}
+  \vspace{1.6cm}
+  {\large Prof.\ Luca Podestà\par}
+  \vspace{0.3cm}
+  {\normalsize Anno accademico 2026/2027\par}
+  \vfill
+  \begin{minipage}{0.86\textwidth}\small
+    Le domande sono quelle del file \emph{Domande-Misure-Elettriche.pdf}, raggruppate per
+    argomento: le domande ripetute o formulate in modo diverso sono riunite in una sola, con le
+    altre formulazioni indicate sotto il titolo. Le risposte sono ricavate dal materiale del
+    corso, con la fonte di ogni blocco nella forma \fontecap{file, p.~N}; il simbolo
+    {\sffamily\color{titcol}$\triangleright$} rimanda alla sezione degli appunti completi
+    (\emph{main.pdf}) dove l'argomento è trattato per intero. Le parti che il materiale del
+    corso non copre sono prese dai file di risposte che circolano tra gli studenti e stanno
+    nei riquadri \textcolor{stucol}{\sffamily\bfseries marroni}: vanno studiate con cautela. Nelle
+    domande sui dati di targa i riquadri \textcolor{webcol}{\sffamily\bfseries azzurri} riportano
+    i dati principali presi da schede tecniche e guide di costruttori trovate su internet.
+  \end{minipage}
+  \vspace{1.2cm}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\input{domande/partA}
+\input{domande/partB}
+\input{domande/partC}
+\input{domande/partD}
+\input{domande/partE}
+\input{domande/partF}
+
+\backmatter
+\elencoavvisi
+
+\end{document}
