@@ -11,7 +11,7 @@ Gli appunti sono ricavati dal materiale del corso del Prof. Luca Podestà e cond
 - [Domande d'esame con risposte](appunti/domande_esame.pdf)
 - [Risposte sintetiche](appunti/domande_sintetiche.pdf)
 
-Le risposte sono ricavate dal materiale del corso. I riquadri marroni contengono parti prese dalle risposte che circolano tra gli studenti e vanno studiati con cautela; i riquadri azzurri riportano dati di targa tratti da schede tecniche e guide di costruttori.
+Le risposte sono ricavate dal materiale del corso. I riquadri marroni contengono parti prese dalle risposte che circolano tra gli studenti e vanno studiati con cautela; i riquadri azzurri riportano contenuti trovati su internet: i dati di targa, da schede tecniche e guide di costruttori, e un chiarimento sulla linearità degli estensimetri.
 
 ### Sorgenti LaTeX
 
