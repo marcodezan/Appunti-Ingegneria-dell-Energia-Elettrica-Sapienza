@@ -1,0 +1,31 @@
+% Verifica della prestazione del TA da fonti esterne (internet), chiesta dallo studente il 2027-01-01.
+% Fonti consultate il 2027-01-01 (i nomi nei riferimenti sono collegamenti).
+% Incluso sia da domande/partC.tex sia da sintetiche/partC.tex (D48).
+\newcommand{\urlmirandola}[1]{\href{https://online.scuola.zanichelli.it/mirandola-files/Elettronica_V02/Capitolo_10/Mirandola_V2_10-4_Trasformatori_misura.pdf}{#1}}
+\newcommand{\urlabb}[1]{\href{https://library.e.abb.com/public/888a896ad6314399bb8cae28d621d121/AP_Cabine-MT-BT(IT)A-_1VCP000591\%20-\%202017.01.pdf}{#1}}
+\begin{web}[verifica della prestazione di un TA]
+\begin{enumerate}
+  \item Dalla targa si leggono la prestazione nominale $A_n$ (in VA) e la corrente nominale secondaria
+        $I_{2n}$, e si ricava la \textbf{massima impedenza} collegabile al secondario:
+        \[
+          Z_{2max} = \frac{A_n}{I_{2n}^2} .
+        \]
+        \fonte{\urlmirandola{Mirandola, \emph{Trasformatori di misura}, Zanichelli 2012}, p. 4}
+  \item Si calcola il \textbf{carico reale} alla corrente nominale, sommando gli strumenti e i cavi di
+        collegamento, tutti in serie:
+        \[
+          S_{vero} = I_{2n}^2\,(R_{strumenti} + R_C) ,
+        \]
+        con $R_{strumenti}$ resistenza degli strumenti e $R_C$ resistenza del cablaggio.
+        \fonte{\urlabb{ABB, Quaderno di Applicazioni Tecniche n. 15}, p. 28}
+  \item La verifica è positiva se $S_{vero} \le A_n$, cioè se l'impedenza collegata non supera
+        $Z_{2max}$. Per i TA di misura il carico deve anche essere \textbf{maggiore del
+        \qty{25}{\percent}} di $A_n$: sotto questo valore la classe non è garantita.
+        \fonte{Mirandola, p. 4; ABB, Quaderno n. 15, pp. 27-28}
+\end{enumerate}
+\textbf{Esempio.} TA 100/1, classe \num{0,5}, $A_n = \qty{4}{VA}$, con due strumenti da \qty{0,5}{VA}
+ciascuno e cavi da \qty{0,1}{\ohm}. Il carico reale è
+$S_{vero} = 0{,}5 + 0{,}5 + 0{,}1\cdot 1^2 = \qty{1,1}{VA}$, cioè il \qty{27,5}{\percent} di $A_n$: sta tra il
+\qty{25}{\percent} e il \qty{100}{\percent}, quindi la classe è garantita.
+\fonte{dati da ABB, Quaderno n. 15, p. 28}
+\end{web}
