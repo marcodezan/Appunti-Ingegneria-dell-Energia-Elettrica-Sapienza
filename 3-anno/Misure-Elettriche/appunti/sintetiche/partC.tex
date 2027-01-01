@@ -166,18 +166,19 @@ valori pericolosi.
 
 % ------------------------------------------------------------
 \section{Come si effettua la verifica della prestazione di un TA?}\label{dom:D48}
-\aggiunta[La definizione viene dal materiale del corso, il procedimento di verifica da internet.]{33}
-\parolachiave{potenza apparente assorbita dagli strumenti sul secondario}
+\aggiunta[La risposta è quella degli studenti, corretta dove non coincide con le slide.]{33}
+\parolachiave{impedenza sul secondario minore di quella massima ammissibile}
 
-La prestazione è la massima potenza apparente, in VA, che gli strumenti alimentati dal secondario
-possono assorbire, per un dato fattore di potenza, con le garanzie della classe di precisione.
+\begin{studenti}[risposta corretta]
+Verificare la prestazione di un TA significa accertare che l'impedenza $Z$ collegata al secondario
+(strumenti di misura e cavi) non superi l'impedenza massima ammissibile
+\[
+  Z_{max} = \frac{\text{Prestazione}}{(I_{2n})^2} ,
+\]
+con la prestazione in VA e $I_{2n}$ corrente nominale secondaria, entrambe lette sulla targa.
+\fonte{risposte-domande-misure-2.pdf, p. 33; formula confermata da \href{https://online.scuola.zanichelli.it/mirandola-files/Elettronica_V02/Capitolo_10/Mirandola_V2_10-4_Trasformatori_misura.pdf}{Mirandola, Zanichelli 2012}, p. 4}
+Se $Z$ supera $Z_{max}$, gli errori di rapporto e d'angolo non sono più garantiti entro la classe di
+precisione.
 \fonte{tatv.pdf, p. 1}
-Verificarla significa quindi controllare che la potenza apparente assorbita dagli strumenti collegati
-al secondario non superi questo limite. Gli errori di rapporto e d'angolo crescono infatti
-con l'impedenza del carico.
-\fonte{tatv.pdf, p. 3}
-\lacuna{Il materiale del corso non descrive la procedura di verifica: quella qui sotto viene da fonti
-esterne.}
-
-\input{targa/ta_prestazione}
+\end{studenti}
 \estesa{D48}
